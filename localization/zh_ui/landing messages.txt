@@ -11,7 +11,7 @@
 # You should have received a copy of the GNU General Public License along with
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
-"landing message" "你无法降落在这颗气态巨行星上。"
+"landing message" "目标为气态巨行星，缺乏固态着陆表面。"
 	"planet/gas0"
 	"planet/gas0-b"
 	"planet/gas1"
@@ -55,7 +55,7 @@
 	"planet/uranus"
 	"planet/uranus-b"
 
-"landing message" "这颗星球地质活动过于剧烈，无法安全降落。"
+"landing message" "该行星构造运动过于剧烈，着陆窗口无法保证安全。"
 	"planet/lava0"
 	"planet/lava0-b"
 	"planet/lava1"
@@ -73,7 +73,7 @@
 	"planet/lava7"
 	"planet/lava7-b"
 
-"landing message" "你无法降落在环形世界的这个区域。"
+"landing message" "无法降落在该环形世界结构段。"
 	"planet/ringworld left"
 	"planet/ringworld"
 	"planet/ringworld right"
@@ -83,23 +83,23 @@
 	"planet/panels4"
 	"planet/panels5"
 
-"landing message" "你不确定这是什么，但它肯定不是能降落的地方。"
+"landing message" "未知空间异常体，不具备着陆条件。"
 	"planet/wisp"
 	"planet/wormhole"
 	"planet/wormhole-red"
 
-"landing message" "你无法降落在黑洞上！"
+"landing message" "警告：目标为黑洞视界，严禁接近或着陆！"
 	"star/black-hole"
 	"star/black-hole-core"
 	"star/small-black-hole"
 	"star/coal-black-hole"
 
-"landing message" "你无法降落在戴森球的这个区域。"
+"landing message" "无法降落在该戴森球结构区。"
 	"planet/dyson1"
 	"planet/dyson2"
 	"planet/dyson3"
 
-"landing message" "你无法降落在这颗褐矮星上。"
+"landing message" "目标为褐矮星，大气与引力环境不支持着陆。"
 	"planet/browndwarf-l"
 	"planet/browndwarf-l-rogue"
 	"planet/browndwarf-t"
@@ -107,7 +107,7 @@
 	"planet/browndwarf-y"
 	"planet/browndwarf-y-rogue"
 
-"landing message" "这里的环境过于恶劣，你的飞船无法降落。"
+"landing message" "周边宇宙环境过于恶劣，舰体无法承受着陆载荷。"
 	"star/nova-small"
 	"star/nova"
 	"star/nova-old"

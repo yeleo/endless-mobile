@@ -76,89 +76,89 @@
 # Engine messages:
 
 message "no formations available"
-	text "没有可用编队。"
+	text "当前无可用舰队编队。"
 
 message "disengaging autopilot"
-	text "正在脱离自动驾驶。"
+	text "正在脱离自动驾驶状态。"
 
 message "coming to a stop"
-	text "正在停泊。"
+	text "正在施加制动，减速悬停。"
 
 message "engaging cloaking device"
-	text "启动隐形装置。"
+	text "隐蔽力场已启动。"
 
 message "disengaging cloaking device"
-	text "解除隐形装置。"
+	text "隐蔽力场已解除。"
 
 message "no landables"
-	text "此星系中没有可着陆的星球。"
+	text "当前星系内不存在可着陆天体。"
 	category "high"
 
 message "no hyperdrive"
-	text "未安装超光速引擎。"
+	text "未安装超空间引擎，无法执行星际跃迁。"
 	category "high"
 
 message "cannot jump"
-	text "无法跳跃至所选星系。"
+	text "无法跃迁至选定星系。"
 	category "high"
 
 message "no fuel"
-	text "你没有足够的燃料进行超空间跳跃。"
+	text "推进燃料不足，无法启动超空间跃迁。"
 	category "high"
 
 message "cannot jump while landing"
-	text "着陆时无法跳跃。"
+	text "着陆程序中禁止启动超空间跃迁。"
 	category "high"
 
 message "undercrewed flagship"
-	text "你的飞船移动不稳定，因为没有足够的船员来驾驶它。"
+	text "舰员数量不足，旗舰姿态与航向控制失稳。"
 	category "low"
 
 message "cannot board while cloaked"
-	text "隐形状态下无法登船。"
+	text "隐蔽力场开启期间无法执行登舰接舷。"
 	category "high no repeat"
 
 message "overheated"
-	text "你的飞船过热了。"
+	text "警告：舰体热负荷已达上限，系统过热！"
 	category "high no repeat"
 
 message "basics 1"
-	text `按<View star map>打开星图。选择目的地，关闭星图后按<Initiate hyperspace jump>进行跳跃。按<Land on planet / station>着陆。`
+	text `按 <View star map> 展开星图并选定目的星系，关闭星图后按 <Initiate hyperspace jump> 启动超空间跃迁；接近天体时按 <Land on planet / station> 执行着陆。`
 
 message "basics 2"
-	text `在主菜单中，按<Show main menu>键。控制键位可在偏好设置中查看和更改。`
+	text `按 <Show main menu> 调出主菜单；各项控制键位可在“偏好设置”中查阅或调整。`
 
 message "basics 3"
-	text `若要再次查看帮助信息，请按 <Show help>。若要重新显示所有帮助信息，请进入主菜单，选择偏好设置，进入设置，找到并选择“重新激活首次帮助”。`
+	text `按 <Show help> 可随时重温当前提示。若需重置全部新手引导，请打开主菜单“偏好设置 -> 设置”，启用“重新激活首次帮助”。`
 
 message "map received"
-	text "你收到了附近星系的星图。"
+	text "已接收周边星域星图数据。"
 
 message "turret tracking focused"
-	text "炮塔追踪模式已设为：集中。"
+	text "炮塔火控模式：集中锁定。"
 
 message "turret tracking opportunistic"
-	text "炮塔跟踪模式：机会主义"
+	text "炮塔火控模式：自主择机。"
 
 message "expend ammo frugally"
-	text "你的护航舰现在将节俭使用弹药。"
+	text "护航舰弹药策略：节约使用。"
 
 message "expend ammo always"
-	text "您的护卫舰现在将始终消耗弹药。"
+	text "护航舰弹药策略：全时投入。"
 
 message "expend ammo never"
-	text "您的护卫舰将永不消耗弹药。"
+	text "护航舰弹药策略：严禁消耗弹药。"
 
 message "cannot hail while jumping"
-	text "无法发送通信：您的旗舰正在进入超空间。"
+	text "呼叫失败：旗舰正在进入超空间。"
 	category "high"
 
 message "cannot hail while cloaked"
-	text "无法发送呼叫：你的旗舰已隐形。"
+	text "呼叫失败：旗舰处于隐蔽力场状态。"
 	category "high"
 
 message "cannot hail"
-	text "无法发送呼叫。"
+	text "无法建立通信呼叫。"
 	category "high"
 
 message "wormhole hail"
@@ -166,5 +166,5 @@ message "wormhole hail"
 	category "high"
 
 message "cannot hail without target"
-	text "无法发送呼叫：未选择目标。"
+	text "呼叫失败：尚未锁定通信目标。"
 	category "high"
