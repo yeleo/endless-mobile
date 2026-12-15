@@ -1,0 +1,229 @@
+# Display-name translations for governments (C++ retains English internal IDs).
+
+tip "display name: government: ???"
+	"未知势力"
+
+tip "display name: government: Aberrant"
+	"畸变体"
+
+tip "display name: government: Alpha"
+	"阿尔法叛军"
+
+tip "display name: government: Author"
+	"创世者"
+
+tip "display name: government: Avgi"
+	"阿夫吉"
+
+tip "display name: government: Bad Trip"
+	"幻觉体"
+
+tip "display name: government: Bounty"
+	"通缉目标"
+
+tip "display name: government: Bounty Hunter"
+	"赏金猎人"
+
+tip "display name: government: Builder"
+	"筑造者"
+
+tip "display name: government: Bunrodea"
+	"布罗迪亚"
+
+tip "display name: government: Coalition"
+	"联合体"
+
+tip "display name: government: Conlatio"
+	"康拉提奥"
+
+tip "display name: government: Consonance"
+	"协和派"
+
+tip "display name: government: Deep Security"
+	"深空安全部"
+
+tip "display name: government: Derelict"
+	"废弃残骸"
+
+tip "display name: government: Dissonance"
+	"不谐派"
+
+tip "display name: government: Drak"
+	"德拉克"
+
+tip "display name: government: Escort"
+	"护航编队"
+
+tip "display name: government: Free Worlds"
+	"自由世界"
+
+tip "display name: government: Gegno"
+	"格格诺"
+
+tip "display name: government: Gegno Scin"
+	"格格诺·辛派"
+
+tip "display name: government: Gegno Vi"
+	"格格诺·维派"
+
+tip "display name: government: Hai"
+	"海伊族"
+
+tip "display name: government: Hai (Unfettered)"
+	"海伊（放逐派）"
+
+tip "display name: government: Heliarch"
+	"执政官团"
+
+tip "display name: government: Hicemus"
+	"希塞穆斯"
+
+tip "display name: government: House Aqrabe"
+	"阿克拉贝家族"
+
+tip "display name: government: House Chydiyi"
+	"奇迪伊家族"
+
+tip "display name: government: House Kaatrij"
+	"卡特里伊家族"
+
+tip "display name: government: House Myurej"
+	"缪雷伊家族"
+
+tip "display name: government: House Seineq"
+	"塞内克家族"
+
+tip "display name: government: House Sioeora"
+	"西奥埃拉家族"
+
+tip "display name: government: Incipias Civilian"
+	"因西皮亚斯平民"
+
+tip "display name: government: Independent"
+	"独立势力"
+
+tip "display name: government: Indigenous Lifeform"
+	"原生星际生命"
+
+tip "display name: government: Ka'het"
+	"卡赫特"
+
+tip "display name: government: Ka'sei"
+	"卡塞伊"
+
+tip "display name: government: Kor Efret"
+	"科尔·埃弗雷特"
+
+tip "display name: government: Kor Mereti"
+	"科尔·梅雷蒂"
+
+tip "display name: government: Kor Sestor"
+	"科尔·塞斯托"
+
+tip "display name: government: Korath"
+	"科拉斯"
+
+tip "display name: government: Korath Nanobots"
+	"科拉斯纳米蜂群"
+
+tip "display name: government: Lunarium"
+	"月隐会"
+
+tip "display name: government: Marauder"
+	"掠夺者"
+
+tip "display name: government: Merchant"
+	"商船队"
+
+tip "display name: government: Militia"
+	"地方民兵"
+
+tip "display name: government: Navy (Oathkeeper)"
+	"海军（守誓派）"
+
+tip "display name: government: Navy Intelligence"
+	"海军情报部"
+
+tip "display name: government: Neutral"
+	"中立势力"
+
+tip "display name: government: New Houses"
+	"新贵族盟"
+
+tip "display name: government: Old Houses"
+	"旧贵族盟"
+
+tip "display name: government: Parrot"
+	"鹦鹉号"
+
+tip "display name: government: People's Houses"
+	"平民议会"
+
+tip "display name: government: Pirate"
+	"星际海盗"
+
+tip "display name: government: Predecessor"
+	"先驱遗族"
+
+tip "display name: government: Pug"
+	"帕格族"
+
+tip "display name: government: Quarg"
+	"夸格族"
+
+tip "display name: government: Remnant"
+	"遗民"
+
+tip "display name: government: Republic"
+	"共和国"
+
+tip "display name: government: Rulei"
+	"鲁雷伊"
+
+tip "display name: government: Scar's Legion"
+	"疤痕军团"
+
+tip "display name: government: Sheragi"
+	"谢拉吉"
+
+tip "display name: government: Silent Ones"
+	"静默者"
+
+tip "display name: government: Solitude Enforcer"
+	"孤寂执法者"
+
+tip "display name: government: Successor"
+	"继业者"
+
+tip "display name: government: Syndicate"
+	"辛迪加"
+
+tip "display name: government: Syndicate (Extremist)"
+	"辛迪加（极端派）"
+
+tip "display name: government: Team Blue"
+	"蓝队"
+
+tip "display name: government: Team Red"
+	"红队"
+
+tip "display name: government: Test Dummy"
+	"测试靶舰"
+
+tip "display name: government: Twilight Guard"
+	"暮光守卫"
+
+tip "display name: government: Uninhabited"
+	"无人星系"
+
+tip "display name: government: Unknown"
+	"未知"
+
+tip "display name: government: Wanderer"
+	"漫游者"
+
+tip "display name: government: Wandering Fleet"
+	"流浪舰队"
+
+tip "display name: government: Wormhole Alpha"
+	"阿尔法虫洞"

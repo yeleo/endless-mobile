@@ -1,121 +1,121 @@
-# Translated display labels. C++ retains the English tooltip and settings keys.
+# Translated display labels (Liu Cixin aerospace/military style). C++ retains the English lookup keys.
 
 tip "display label:     engine capacity:"
-	"    引擎容量:"
+	"    引擎舱容："
 
 tip "display label:     reversed:"
-	"    反向:"
+	"    反向："
 
 tip "display label:     w/ afterburner:"
-	"    使用加力燃烧室:"
+	"    启用加力推进："
 
 tip "display label:     weapon capacity:"
-	"    武器容量:"
+	"    武器载荷："
 
 tip "display label:    Maximum distance"
-	"   最大距离"
+	"   最大抵达距离"
 
 tip "display label:    Minimum distance"
-	"   最小距离"
+	"   最小抵达距离"
 
 tip "display label:    Show enemy overlays"
-	"   显示敌方状态叠加"
+	"   显示敌舰态势标示"
 
 tip "display label:    Show escort overlays"
-	"   显示护卫舰状态叠加"
+	"   显示护航舰态势标示"
 
 tip "display label:    Show flagship overlay"
-	"   显示旗舰状态叠加"
+	"   显示旗舰态势标示"
 
 tip "display label:    Show neutral overlays"
-	"   显示中立状态叠加"
+	"   显示中立舰态势标示"
 
 tip "display label:   + outfits:"
-	"  + 装备:"
+	"  + 舰载装备："
 
 tip "display label: (No description given.)"
-	"（无描述。）"
+	"（暂无说明。）"
 
 tip "display label: (unset)"
-	"（未设置）"
+	"（未设定）"
 
 tip "display label: Aim turrets with mouse"
-	"用鼠标瞄准炮塔"
+	"鼠标操控炮塔瞄准"
 
 tip "display label: Alert indicator"
-	"警报提示"
+	"高危警报指示"
 
 tip "display label: Allows you to make hyperjumps."
-	"允许你进行超空间跳跃。"
+	"赋予飞船超空间跃迁能力。"
 
 tip "display label: Always underline shortcuts"
-	"始终给快捷键加下划线"
+	"始终标示快捷键下划线"
 
 tip "display label: Animate main menu background"
-	"主菜单背景动画"
+	"主界面动态星域背景"
 
 tip "display label: Asteroid targeting"
-	"小行星目标选择"
+	"小行星目标锁定"
 
 tip "display label: Auto refill ammo"
-	"自动补充弹药"
+	"自动补给弹药"
 
 tip "display label: Automatic aiming"
-	"自动瞄准"
+	"自动辅助瞄准"
 
 tip "display label: Automatic firing"
-	"自动开火"
+	"自动接敌开火"
 
 tip "display label: Automatically unpark flagship"
-	"自动解除旗舰停泊"
+	"起航时自动解除旗舰封存"
 
 tip "display label: Block screen saver"
-	"阻止屏幕保护"
+	"运行期间禁用屏保"
 
 tip "display label: Boarding target priority"
-	"登舰目标优先级"
+	"接舷目标优先级"
 
 tip "display label: Camera acceleration"
-	"镜头加速"
+	"视口跟随加速度"
 
 tip "display label: Can be jettisoned while installed."
-	"安装后仍可抛弃。"
+	"已安装状态下仍可直接抛弃。"
 
 tip "display label: Cannot be plundered while installed."
-	"安装时无法被掠夺。"
+	"已安装状态下无法被敌方拆掠。"
 
 tip "display label: Cannot track targets behind it."
-	"无法追踪身后目标。"
+	"无法追踪后方死角目标。"
 
 tip "display label: Clickable radar display"
-	"可点击雷达"
+	"可交互式战术雷达"
 
 tip "display label: Cloaked ship outlines"
-	"隐形飞船轮廓"
+	"隐蔽态舰体轮廓线"
 
 tip "display label: Confirm selling minables"
-	"出售采矿物时确认"
+	"出售采掘矿物前确认"
 
 tip "display label: Confirm selling outfits"
-	"出售装备时确认"
+	"出售舰载装备前确认"
 
 tip "display label: Control ship with mouse"
-	"用鼠标操纵飞船"
+	"鼠标引导飞船航向"
 
 tip "display label: Daily depreciation"
-	"每日折旧"
+	"每日资产折旧率"
 
 tip "display label: Damaged fighters retreat"
-	"受损战斗机撤退"
+	"受损舰载机自动返航"
 
 tip "display label: Date format"
-	"日期格式"
+	"历法日期格式"
 
 tip "display label: Deadline blink by distance"
-	"按距离闪烁提示任务期限"
+	"按航程余量闪烁任务期限"
 
 tip "display label: Default admin cap"
-	"默认管理容量"
+	"默认舰队统御上限"
 
 tip "display label: Default max escort count"
 	"默认护航舰数量上限"
@@ -124,331 +124,331 @@ tip "display label: Default max escort crew"
 	"默认护航舰船员上限"
 
 tip "display label: Defer loading images"
-	"延迟加载图像"
+	"延迟加载高清贴图"
 
 tip "display label: Display"
 	"显示"
 
 tip "display label: Draw background haze"
-	"绘制背景雾霭"
+	"渲染星云背景尘霾"
 
 tip "display label: Draw starfield"
-	"绘制星空"
+	"渲染深空星海"
 
 tip "display label: Escorts expend ammo"
-	"护航舰消耗弹药"
+	"护航舰弹药消耗策略"
 
 tip "display label: Extended jump effects"
-	"增强跃迁效果"
+	"强化跃迁视觉特效"
 
 tip "display label: Extra fleet status messages"
-	"额外舰队状态消息"
+	"显示详尽舰队战报"
 
 tip "display label: Fighters transfer cargo"
-	"战斗机转移货物"
+	"舰载机自动转运物资"
 
 tip "display label: Fixed starfield zoom"
-	"固定星空缩放"
+	"固定背景星空缩放"
 
 tip "display label: Flagship Behavior"
-	"旗舰行为"
+	"旗舰操控策略"
 
 tip "display label: Fleet"
 	"舰队"
 
 tip "display label: Fleet Behavior"
-	"舰队行为"
+	"舰队战术行为"
 
 tip "display label: Fleet multiplier"
-	"舰队生成倍率"
+	"星域舰队生成倍率"
 
 tip "display label: Fleet size limitation"
-	"舰队规模限制"
+	"舰队规模限制机制"
 
 tip "display label: Flotsam collection"
-	"拾取太空漂浮物"
+	"空间残骸打捞方式"
 
 tip "display label: Gameplay"
-	"游戏"
+	"航行机制"
 
 tip "display label: Grace period"
-	"宽限期"
+	"免折旧宽限期"
 
 tip "display label: Graphics"
-	"图形"
+	"图像渲染"
 
 tip "display label: HUD"
-	"界面"
+	"战术抬头显示"
 
 tip "display label: Habitable arrival distance"
-	"宜居抵达距离"
+	"宜居带折跃抵达半径"
 
 tip "display label: Hardcore Settings"
-	"硬核设置"
+	"硬核拟真选项"
 
 tip "display label: Hide unexplored map regions"
-	"隐藏未探索的星图区域"
+	"隐藏未探测星域"
 
 tip "display label: Highlight ships"
-	"高亮飞船"
+	"舰体状态高亮标示"
 
 tip "display label: Interrupt fast-forward"
-	"中断快进"
+	"突发事件中断倍速"
 
 tip "display label: Keyboard Navigation"
-	"键盘导航"
+	"键盘导航模式"
 
 tip "display label: Landing zoom"
-	"降落缩放"
+	"进近着陆缩放"
 
 tip "display label: Lets you jump to any nearby system."
-	"让你跳到任何附近的星系。"
+	"无视常规航道，直接跃迁至邻近任意星系。"
 
 tip "display label: Lock gamerules"
-	"锁定游戏规则"
+	"锁定本局规则"
 
 tip "display label: Main zoom factor"
-	"主缩放倍率"
+	"主视口缩放倍率"
 
 tip "display label: Map"
-	"地图"
+	"星图"
 
 tip "display label: Maximum age"
-	"最长折旧期"
+	"最长折旧周期"
 
 tip "display label: Minimum arrival distance"
-	"最短到达距离"
+	"最短跃迁抵达距离"
 
 tip "display label: Minimum departure distance"
-	"最短离开距离"
+	"最短离港跃迁距离"
 
 tip "display label: Minimum value"
-	"最低价值"
+	"折旧最低残值率"
 
 tip "display label: Miscellaneous"
-	"其他设置"
+	"综合设定"
 
 tip "display label: N/A"
 	"不适用"
 
 tip "display label: NPC Behavior"
-	"NPC 行为"
+	"非玩家势力行为"
 
 tip "display label: NPC max mining time"
-	"NPC 最长采矿时间"
+	"NPC 最长采矿作业时长"
 
 tip "display label: No spawn weight"
-	"不生成的权重"
+	"无民用舰生成权重"
 
 tip "display label: Notify on destination"
-	"到达任务目的地时提示"
+	"抵达任务目标星系提示"
 
 tip "display label: Other"
 	"其他"
 
 tip "display label: Parallax background"
-	"视差背景"
+	"多层视差深空背景"
 
 tip "display label: Parenthesize trade profits"
-	"贸易利润加括号"
+	"贸易利润括号标注"
 
 tip "display label: Performance"
-	"性能"
+	"性能与画质"
 
 tip "display label: Permadeath"
-	"永久死亡"
+	"旗舰摧毁即永久阵亡"
 
 tip "display label: Person Ships"
-	"特殊人物飞船"
+	"特殊人物舰船"
 
 tip "display label: Player Fleet Size Limit"
-	"玩家舰队规模限制"
+	"玩家舰队编制上限"
 
 tip "display label: Prioritize flagship use"
-	"优先使用旗舰"
+	"优先响应旗舰指令"
 
 tip "display label: Projectiles can control thrust."
-	"投射物可控制推力。"
+	"弹体可自主调控推进轨迹。"
 
 tip "display label: Reactivate first-time help"
-	"重新启用首次帮助"
+	"重新激活首次航行引导"
 
 tip "display label: Reduce large graphics"
-	"缩小大型图像"
+	"降采样高分辨率贴图"
 
 tip "display label: Rehire extra crew when lost"
-	"损失船员后补招"
+	"阵亡船员离港自动补招"
 
 tip "display label: Render motion blur"
-	"渲染动态模糊"
+	"启用动态模糊"
 
 tip "display label: Repair fighters in"
-	"战斗机维修方式"
+	"舰载机整修时机"
 
 tip "display label: Restricted save loading"
-	"限制读档"
+	"严苛读档限制"
 
 tip "display label: Rotate flagship in HUD"
-	"抬头显示中的旗舰图标旋转"
+	"HUD 旗舰朝向随动旋转"
 
 tip "display label: Save message log"
-	"保存消息日志"
+	"持久化保存通信日志"
 
 tip "display label: Screen mode"
-	"屏幕模式"
+	"显示窗口模式"
 
 tip "display label: Scroll speed"
-	"滚动速度"
+	"列表滚动速率"
 
 tip "display label: Sell outfits without outfitter"
-	"在没有装备商时出售装备"
+	"无整备库时直接折价出售"
 
 tip "display label: Ship outlines in HUD"
-	"抬头显示中的飞船轮廓"
+	"HUD 显示舰体线框"
 
 tip "display label: Ship outlines in shops"
-	"商店中的飞船轮廓"
+	"船厂/整备库显示舰体轮廓"
 
 tip "display label: Show CPU / GPU load"
-	"显示 CPU 和 GPU 负载"
+	"显示 CPU / GPU 负载"
 
 tip "display label: Show asteroid scanner overlay"
-	"显示小行星扫描覆盖层"
+	"显示小行星矿物扫描标示"
 
 tip "display label: Show escort systems on map"
-	"在星图显示护航舰所在星系"
+	"星图标注护航舰所在星系"
 
 tip "display label: Show hyperspace flash"
-	"显示超空间闪光"
+	"显示超空间跃迁闪光"
 
 tip "display label: Show mini-map"
-	"显示小地图"
+	"显示星图缩略雷达"
 
 tip "display label: Show missile overlays"
-	"显示导弹覆盖层"
+	"显示导弹威胁态势标示"
 
 tip "display label: Show planet labels"
-	"显示行星标签"
+	"星系内显示行星标牌"
 
 tip "display label: Show status overlays"
-	"显示状态覆盖层"
+	"显示舰队状态态势标示"
 
 tip "display label: Show stored outfits on map"
-	"在星图显示已存放的装备"
+	"星图标注各星港库存装备"
 
 tip "display label: Single save file"
-	"单存档文件"
+	"单存档槽位模式"
 
 tip "display label: Spawn attempt period"
-	"生成尝试间隔"
+	"生成判定周期"
 
 tip "display label: Sync FF to CapsLock"
-	"快进与 CapsLock 同步"
+	"倍速航行与 CapsLock 同步"
 
 tip "display label: System Behavior"
-	"星系行为"
+	"星系生态机制"
 
 tip "display label: Targeting"
-	"目标选择"
+	"火控与锁定"
 
 tip "display label: Text alignment"
-	"文本对齐"
+	"正文对齐方式"
 
 tip "display label: Texture filtering"
-	"纹理过滤"
+	"纹理采样过滤"
 
 tip "display label: This is not an installable item."
-	"这不是可安装物品。"
+	"非舰载可装配模块。"
 
 tip "display label: This item is mined from asteroids."
-	"此物品从陨石中开采。"
+	"此物质采掘自小行星带矿脉。"
 
 tip "display label: This item is unique."
-	"此物品为唯一物品。"
+	"全星海存世孤品。"
 
 tip "display label: This map reveals minables."
-	"此地图显示可采矿物。"
+	"该星图包含小行星矿脉分布数据。"
 
 tip "display label: This outfit is considered an atrocity."
-	"此装备被视为暴行。"
+	"携带该装置将被各大政权视为反文明暴行。"
 
 tip "display label: This ship will sell for:"
-	"此飞船出售价格为:"
+	"该舰当前估值："
 
 tip "display label: Title bar theme"
-	"标题栏主题"
+	"窗口标题栏主题"
 
 tip "display label: Tooltip activation time"
-	"悬浮提示触发时间"
+	"悬浮提示延迟响应"
 
 tip "display label: Trading"
 	"贸易"
 
 tip "display label: Tribute confirmation"
-	"索要贡金时确认"
+	"征缴星球贡金前二次确认"
 
 tip "display label: Turret overlays"
-	"炮塔覆盖层"
+	"炮塔射界标示"
 
 tip "display label: Turret tracking"
-	"炮塔跟踪"
+	"炮塔火控跟踪模式"
 
 tip "display label: UI font size"
-	"界面字体大小"
+	"界面字号"
 
 tip "display label: Universal ammo stocking"
-	"通用弹药补给"
+	"全舰弹药统一补充"
 
 tip "display label: Universal frugal threshold"
-	"全局节俭阈值"
+	"节俭用弹全局阈值"
 
 tip "display label: Universal ramscoop"
-	"通用冲压集气"
+	"全舰通用星际冲压采集"
 
 tip "display label: VSync"
 	"垂直同步"
 
 tip "display label: View zoom factor"
-	"视图缩放倍率"
+	"界面缩放倍率"
 
 tip "display label: Weapons"
 	"武器"
 
 tip "display label: Window rounding"
-	"窗口圆角"
+	"窗口边角圆润化"
 
 tip "display label: Windows Options"
-	"Windows 选项"
+	"Windows 系统选项"
 
 tip "display label: You may board while cloaked."
-	"隐身时可进行登船。"
+	"隐蔽力场开启期间仍可执行接舷。"
 
 tip "display label: You may deploy from bays while cloaked."
-	"隐身时可从机库部署。"
+	"隐蔽力场开启期间仍可放出舰载机。"
 
 tip "display label: You may make hails while cloaked."
-	"隐身时可发送呼叫。"
+	"隐蔽力场开启期间仍可发送呼叫。"
 
 tip "display label: You may pick up flotsam while cloaked."
-	"隐身时可拾取漂浮物。"
+	"隐蔽力场开启期间仍可回收残骸。"
 
 tip "display label: You may scan other ships while cloaked."
-	"隐身时可扫描其他飞船。"
+	"隐蔽力场开启期间仍可扫描目标。"
 
 tip "display label: You may use afterburners while cloaked."
-	"隐身时可使用后燃器。"
+	"隐蔽力场开启期间仍可开启加力推进器。"
 
 tip "display label: acceleration:"
-	"加速度:"
+	"推进加速度："
 
 tip "display label: adaptive"
 	"自适应"
 
 tip "display label: admin cap"
-	"管理上限"
+	"统御上限"
 
 tip "display label: afterburner:"
-	"加力燃烧室:"
+	"加力推进："
 
 tip "display label: all"
 	"全部"
@@ -457,106 +457,106 @@ tip "display label: always"
 	"始终"
 
 tip "display label: always on"
-	"始终开启"
+	"常驻开启"
 
 tip "display label: ammo usage:"
-	"弹药消耗:"
+	"单发弹药消耗："
 
 tip "display label: ammo:"
-	"弹药:"
+	"配套弹药："
 
 tip "display label: anti-missile:"
-	"反导:"
+	"近防拦截："
 
 tip "display label: arc:"
-	"弧度:"
+	"射界弧度："
 
 tip "display label: ask"
-	"询问"
+	"每次询问"
 
 tip "display label: audio"
-	"音频"
+	"声效"
 
 tip "display label: blast radius:"
-	"爆炸半径:"
+	"杀伤半径："
 
 tip "display label: blindspots only"
 	"仅盲区"
 
 tip "display label: both"
-	"两者"
+	"双模式"
 
 tip "display label: capacity:"
-	"容量:"
+	"储能/热容："
 
 tip "display label: cargo"
-	"货物"
+	"货舱"
 
 tip "display label: cargo space:"
-	"货舱容量:"
+	"货舱容积："
 
 tip "display label: cargo:"
-	"货舱:"
+	"货舱："
 
 tip "display label: category:"
-	"分类:"
+	"舰船级别："
 
 tip "display label: center"
 	"居中"
 
 tip "display label: charging shields:"
-	"充能护盾:"
+	"护盾充能："
 
 tip "display label: cost:"
-	"价格:"
+	"购置费用："
 
 tip "display label: crew cap"
 	"船员上限"
 
 tip "display label: dark"
-	"深色"
+	"深邃暗色"
 
 tip "display label: default"
-	"默认"
+	"系统默认"
 
 tip "display label: delete on death"
-	"死亡时删除"
+	"阵亡即删档"
 
 tip "display label: delete on takeoff"
-	"起飞时删除"
+	"离港即锁定清除"
 
 tip "display label: disabled at:"
-	"失效于:"
+	"瘫痪阈值："
 
 tip "display label: done"
 	"完成"
 
 tip "display label: dropoff modifier:"
-	"衰减系数:"
+	"衰减系数："
 
 tip "display label: dropoff range:"
-	"衰减范围:"
+	"衰减射程："
 
 tip "display label: empty hull:"
-	"空船体:"
+	"空船体残值："
 
 tip "display label: escorts only"
 	"仅护航舰"
 
 tip "display label: expected value"
-	"预期价值"
+	"按期望残值"
 
 tip "display label: false"
 	"否"
 
 tip "display label: fancy"
-	"精细"
+	"高精特效"
 
 tip "display label: fast"
-	"快速"
+	"极速简化"
 
 tip "display label: firing:"
-	"开火:"
+	"武器齐射："
 
 tip "display label: flagship"
 	"旗舰"
@@ -565,121 +565,121 @@ tip "display label: flagship only"
 	"仅旗舰"
 
 tip "display label: fleet cost:"
-	"舰队费用:"
+	"全舰队市值："
 
 tip "display label: focused"
-	"集中"
+	"集中锁定"
 
 tip "display label: friendly only"
-	"仅友好"
+	"仅友军"
 
 tip "display label: frugally"
-	"节俭"
+	"节约使用"
 
 tip "display label: fuel capacity:"
-	"燃料容量:"
+	"燃料储备："
 
 tip "display label: fuel:"
-	"燃料:"
+	"燃料："
 
 tip "display label: fullscreen"
-	"全屏"
+	"全屏模式"
 
 tip "display label: gun ports free:"
-	"火炮位剩余:"
+	"可用火炮挂点："
 
 tip "display label: guns only"
 	"仅固定火炮"
 
 tip "display label: heavy"
-	"强烈"
+	"高强度"
 
 tip "display label: homing type:"
-	"制导类型:"
+	"制导体制："
 
 tip "display label: hull (repair):"
-	"船体（修复）:"
+	"船体（修复）："
 
 tip "display label: hull:"
-	"船体:"
+	"船体："
 
 tip "display label: idle:"
-	"待机:"
+	"静默待机："
 
 tip "display label: inaccuracy:"
-	"偏差:"
+	"散布角："
 
 tip "display label: infrared tracking:"
-	"红外追踪:"
+	"红外特征跟踪："
 
 tip "display label: justified"
 	"两端对齐"
 
 tip "display label: large"
-	"大"
+	"大号"
 
 tip "display label: largest only"
-	"仅最大的图像"
+	"仅降采样超大图"
 
 tip "display label: left"
 	"左对齐"
 
 tip "display label: license:"
-	"许可证:"
+	"所需许可："
 
 tip "display label: light"
 	"浅色"
 
 tip "display label: linear"
-	"线性"
+	"线性插值"
 
 tip "display label: lock on death"
-	"死亡时锁定"
+	"阵亡后封存"
 
 tip "display label: lock on takeoff"
-	"起飞时锁定"
+	"离港后锁定"
 
 tip "display label: mass with no cargo:"
 	"空载质量："
 
 tip "display label: mass:"
-	"质量:"
+	"质量："
 
 tip "display label: max speed:"
-	"最大速度:"
+	"最大巡航速度："
 
 tip "display label: medium"
-	"中等"
+	"适中"
 
 tip "display label: message"
-	"消息"
+	"文字提示"
 
 tip "display label: mining precision:"
-	"采矿精度:"
+	"采矿剥离精度："
 
 tip "display label: missile strength:"
-	"导弹强度:"
+	"弹体突防强度："
 
 tip "display label: mixed"
-	"综合"
+	"混合模式"
 
 tip "display label: model:"
-	"型号:"
+	"舰船型号："
 
 tip "display label: movement (full - no cargo):"
-	"机动性（满载 - 无货）:"
+	"机动性能（满载 - 空载）："
 
 tip "display label: movement:"
-	"机动性:"
+	"机动性能："
 
 tip "display label: moving:"
-	"移动:"
+	"全向机动："
 
 tip "display label: nearest"
 	"最近邻"
 
 tip "display label: net change:"
-	"净变化:"
+	"净收支："
 
 tip "display label: never"
 	"从不"
@@ -691,258 +691,256 @@ tip "display label: off"
 	"关闭"
 
 tip "display label: on"
-	"开"
+	"开启"
 
 tip "display label: opportunistic"
-	"机会"
+	"自主择机"
 
 tip "display label: optical tracking:"
-	"光学追踪:"
+	"光学目标跟踪："
 
 tip "display label: outfit space free:"
-	"装备空间剩余:"
+	"剩余装备空间："
 
 tip "display label: owned ships"
-	"自有飞船"
+	"已拥有舰只"
 
 tip "display label: parallel"
 	"并行"
 
 tip "display label: passengers"
-	"乘客"
+	"搭载旅客"
 
 tip "display label: piercing:"
-	"穿透:"
+	"穿甲穿透："
 
 tip "display label: player"
 	"玩家"
 
 tip "display label: proximity"
-	"距离"
+	"近距优先"
 
 tip "display label: quality"
-	"品质"
+	"画质优先"
 
 tip "display label: radar tracking:"
-	"雷达追踪:"
+	"雷达波束跟踪："
 
 tip "display label: range:"
-	"射程:"
+	"有效射程："
 
 tip "display label: repairing hull:"
-	"修复船体:"
+	"船体修复："
 
 tip "display label: required crew / bunks:"
-	"所需船员 / 床位:"
+	"编制 / 总铺位："
 
 tip "display label: reversed"
 	"反向"
 
 tip "display label: reversing:"
-	"反向:"
+	"反向制动："
 
 tip "display label: right"
 	"右对齐"
 
 tip "display label: sells for:"
-	"出售价格:"
+	"回收折价："
 
 tip "display label: series"
 	"串行"
 
 tip "display label: shields (charge):"
-	"护盾（充能）:"
+	"护盾（充能）："
 
 tip "display label: shields / hull:"
-	"护盾 / 船体:"
+	"护盾 / 船体："
 
 tip "display label: shields:"
-	"护盾:"
+	"护盾："
 
 tip "display label: ship cap"
-	"飞船上限"
+	"舰数上限"
 
 tip "display label: shots / second:"
-	"射速:"
+	"射速（发/秒）："
 
 tip "display label: small"
-	"小"
+	"小号"
 
 tip "display label: surge:"
-	"浪涌:"
+	"瞬时峰能："
 
 tip "display label: system default"
-	"系统默认"
+	"跟随系统"
 
 tip "display label: thrusting:"
-	"推进:"
+	"主推加速："
 
 tip "display label: tracking:"
-	"追踪:"
+	"目标跟踪度："
 
 tip "display label: tractor beam:"
-	"牵引光束:"
+	"牵引光束："
 
 tip "display label: true"
 	"是"
 
 tip "display label: turning:"
-	"转向:"
+	"转向速率："
 
 tip "display label: turning energy:"
-	"转向:"
+	"转向能耗："
 
 tip "display label: turret mounts free:"
-	"炮塔座剩余:"
+	"可用炮塔挂点："
 
 tip "display label: turret turn rate:"
-	"炮塔转速:"
+	"炮塔旋回速率："
 
 tip "display label: turrets only"
 	"仅炮塔"
 
 tip "display label: value"
-	"价值"
+	"价值优先"
 
 tip "display label: velocity:"
-	"速度:"
+	"弹速："
 
 tip "display label: visual"
-	"视觉"
+	"视觉提示"
 
 tip "display label: when firing"
-	"开火时"
+	"开火时显示"
 
 tip "display label: when free"
-	"免费时"
+	"空闲时自动"
 
 tip "display label: when jumping"
-	"跃迁时"
+	"跃迁前显示"
 
 tip "display label: windowed"
-	"窗口"
-
-# Controls page headings, command captions, and common key names.
+	"窗口模式"
 
 tip "display label: Interface"
-	"界面"
+	"交互界面"
 
 tip "display label: Key"
-	"按键"
+	"键位"
 
 tip "display label: Forward thrust"
-	"向前推进"
+	"主推进器加速"
 
 tip "display label: Turn left"
-	"左转"
+	"左偏航转向"
 
 tip "display label: Turn right"
-	"右转"
+	"右偏航转向"
 
 tip "display label: Reverse"
-	"反向推进"
+	"反向减速制动"
 
 tip "display label: Fire afterburner"
-	"启动后燃器"
+	"开启加力推进"
 
 tip "display label: Auto steer"
-	"自动转向"
+	"自动姿态对准"
 
 tip "display label: Land on planet / station"
-	"降落到行星或空间站"
+	"降落至行星 / 空间站"
 
 tip "display label: Initiate hyperspace jump"
 	"启动超空间跃迁"
 
 tip "display label: Deploy / recall fighters"
-	"部署或召回战斗机"
+	"放出 / 回收舰载机"
 
 tip "display label: Fleet: Fight my target"
-	"舰队：攻击我的目标"
+	"舰队：集火当前目标"
 
 tip "display label: Fleet: Toggle hold fire"
-	"舰队：切换停火"
+	"舰队：切换停火指令"
 
 tip "display label: Fleet: Gather around me"
-	"舰队：向我集结"
+	"舰队：向旗舰靠拢集结"
 
 tip "display label: Fleet: Hold position"
-	"舰队：保持位置"
+	"舰队：原地待命"
 
 tip "display label: Fleet: Toggle ammo usage"
-	"舰队：切换弹药使用"
+	"舰队：切换弹药策略"
 
 tip "display label: Fleet: Harvest flotsam"
-	"舰队：拾取漂浮物"
+	"舰队：打捞空间残骸"
 
 tip "display label: Fleet: Scan my target"
-	"舰队：扫描我的目标"
+	"舰队：扫描当前目标"
 
 tip "display label: Select nearest hostile ship"
-	"选择最近的敌舰"
+	"锁定最近敌舰"
 
 tip "display label: Select next ship"
-	"选择下一艘飞船"
+	"切换下一目标舰"
 
 tip "display label: Talk to selected ship"
-	"呼叫选中的飞船"
+	"向目标舰发出无线电呼叫"
 
 tip "display label: Board selected ship"
-	"登上选中的飞船"
+	"对目标舰实施登舰接舷"
 
 tip "display label: Select nearest asteroid"
-	"选择最近的小行星"
+	"锁定最近小行星"
 
 tip "display label: Scan selected ship"
-	"扫描选中的飞船"
+	"扫描目标舰船配置"
 
 tip "display label: Fire primary weapon"
-	"发射主武器"
+	"主武器系统齐射"
 
 tip "display label: Toggle turret tracking"
-	"切换炮塔跟踪"
+	"切换炮塔火控模式"
 
 tip "display label: Select secondary weapon"
-	"选择副武器"
+	"轮换副武器系统"
 
 tip "display label: Fire secondary weapon"
 	"发射副武器"
 
 tip "display label: Toggle cloaking device"
-	"切换隐形装置"
+	"启闭隐蔽力场装置"
 
 tip "display label: Mouse turning (hold)"
-	"鼠标转向（按住）"
+	"按住启用鼠标转向"
 
 tip "display label: Turret aim override (hold)"
-	"手动瞄准炮塔（按住）"
+	"按住手动接管炮塔瞄准"
 
 tip "display label: Show main menu"
-	"显示主菜单"
+	"调出主菜单"
 
 tip "display label: View star map"
-	"查看星图"
+	"展开全息星图"
 
 tip "display label: View player info"
-	"查看玩家信息"
+	"查看指挥官与舰队档案"
 
 tip "display label: Toggle fullscreen"
-	"切换全屏"
+	"切换全屏显示"
 
 tip "display label: Toggle fast-forward"
-	"切换快进"
+	"切换时间倍速"
 
 tip "display label: Pause"
-	"暂停"
+	"战术暂停"
 
 tip "display label: Show help"
-	"显示帮助"
+	"查看航行帮助"
 
 tip "display label: View message log"
-	"查看消息日志"
+	"调阅通信记录"
 
 tip "display label: Toggle performance info"
-	"切换性能信息"
+	"显示性能遥测面板"
 
 tip "display label: (none)"
 	"（未绑定）"
@@ -978,30 +976,25 @@ tip "display label: Right Shift"
 	"右 Shift"
 
 tip "display label: Space"
-	"空格"
+	"空格键"
 
 tip "display label: Return"
-	"回车"
+	"回车键"
 
 tip "display label: Escape"
 	"Esc"
 
 tip "display label: Backspace"
-	"退格"
+	"退格键"
 
 tip "display label: Delete"
-	"删除"
-
-# Dialogs, inventory readouts, and category names.
+	"Delete"
 
 tip "display label:  and "
-	"和"
+	"与"
 
 tip "display label:  tons"
 	" 吨"
-
-tip `display label: ": Please, just take my cargo and leave me alone.`
-	`"：求你们拿走我的货物，放我走吧。`
 
 tip "display label: , "
 	"、"
@@ -1013,46 +1006,46 @@ tip "display label: ."
 	"。"
 
 tip "display label: Ammunition"
-	"弹药"
+	"武器弹药"
 
 tip "display label: Deleting pilot files failed."
-	"删除驾驶员文件失败。"
+	"删除驾驶员档案失败。"
 
 tip "display label: Drone"
-	"无人机"
+	"无人战机"
 
 tip "display label: Engines"
-	"引擎"
+	"推进系统"
 
 tip "display label: Error: unable to create the file <file>."
 	"错误：无法创建文件“<file>”。"
 
 tip "display label: Fighter"
-	"战斗机"
+	"舰载歼击机"
 
 tip "display label: Game Mechanics"
-	"游戏机制"
+	"系统测试实体"
 
 tip "display label: Guns"
 	"固定火炮"
 
 tip "display label: Hand to Hand"
-	"登舰武器"
+	"接舷武装"
 
 tip "display label: Heavy Freighter"
-	"重型货船"
+	"重型货舰"
 
 tip "display label: Heavy Warship"
 	"重型战舰"
 
 tip "display label: Interceptor"
-	"拦截机"
+	"截击舰"
 
 tip "display label: Licenses"
-	"执照"
+	"航行许可"
 
 tip "display label: Light Freighter"
-	"轻型货船"
+	"轻型货舰"
 
 tip "display label: Light Warship"
 	"轻型战舰"
@@ -1061,190 +1054,184 @@ tip "display label: Medium Warship"
 	"中型战舰"
 
 tip "display label: Minerals"
-	"矿物"
+	"矿物样本"
 
 tip "display label: Power"
-	"能源"
+	"能源系统"
 
 tip "display label: Secondary Weapons"
-	"副武器"
+	"副武器系统"
 
 tip "display label: Set the NPC max mining time. (Integer value greater than or equal to 0.)"
-	"设置 NPC 最长采矿时间。（大于等于 0 的整数。）"
+	"设定 NPC 采矿作业最长持续时间。（不小于 0 的整数。）"
 
 tip "display label: Set the captured deprecation value. (Decimal value between 0 and 1.)"
-	"设置俘获物品的价值比例。（0 到 1 之间的小数。）"
+	"设定俘获舰船的折旧残值比例。（0 至 1 之间的小数。）"
 
 tip "display label: Set the daily deprecation value. (Decimal value between 0 and 1.)"
-	"设置每日折旧比例。（0 到 1 之间的小数。）"
+	"设定资产每日折旧比率。（0 至 1 之间的小数。）"
 
 tip "display label: Set the default administrative capacity. (Integer value greater than or equal to 0.)"
-	"设置默认管理容量。（大于等于 0 的整数。）"
+	"设定默认舰队统御容量。（不小于 0 的整数。）"
 
 tip "display label: Set the default max escort count. (Integer value greater than or equal to 0.)"
-	"设置默认最大护航舰数量。（大于等于 0 的整数。）"
+	"设定默认护航舰数量上限。（不小于 0 的整数。）"
 
 tip "display label: Set the default max escort crew. (Integer value greater than or equal to 0.)"
-	"设置默认最大护航舰船员数。（大于等于 0 的整数。）"
+	"设定默认护航舰船员总数上限。（不小于 0 的整数。）"
 
 tip "display label: Set the depreciation grace period. (Integer value greater than or equal to 0.)"
-	"设置折旧宽限期。（大于等于 0 的整数。）"
+	"设定购置后免折旧宽限天数。（不小于 0 的整数。）"
 
 tip "display label: Set the depreciation maximum age. (Integer value greater than or equal to 0.)"
-	"设置最长折旧年限。（大于等于 0 的整数。）"
+	"设定资产停止折旧的最长年限。（不小于 0 的整数。）"
 
 tip "display label: Set the fleet spawn multiplier. (Decimal value greater than or equal to 0.)"
-	"设置舰队生成倍率。（大于等于 0 的小数。）"
+	"设定星域舰队生成密度倍率。（不小于 0 的小数。）"
 
 tip "display label: Set the friendly fire damage multiplier. (Decimal value between 0 and 1.)"
-	"设置友军误伤的伤害倍率。（0 到 1 之间的小数。）"
+	"设定友军误伤的伤害衰减系数。（0 至 1 之间的小数。）"
 
 tip "display label: Set the jettisoned deprecation value. (Decimal value between 0 and 1.)"
-	"设置抛出物品的价值比例。（0 到 1 之间的小数。）"
+	"设定太空抛弃物资的回收残值比例。（0 至 1 之间的小数。）"
 
 tip "display label: Set the locked hull value multiplier. (Decimal value between 0 and 1.)"
-	"设置锁定船体的价值倍率。（0 到 1 之间的小数。）"
+	"设定锁死船体的拆解估值系数。（0 至 1 之间的小数。）"
 
 tip "display label: Set the maximum system arrival distance when the arrival distance is based on the habitable distance of the system. (Decimal value greater than or equal to 0.)"
-	"设置最大星系到达距离（当到达距离基于星系的宜居距离计算时）。（小数，需大于或等于 0。）"
+	"按星系宜居半径推算抵达位置时，设定最大抵达距离。（不小于 0 的小数。）"
 
 tip "display label: Set the minimum death benefit payment per casualty when capturing a ship. (Integer value greater than or equal to 0.)"
-	"设置俘获飞船时每名阵亡船员的最低抚恤金。（大于或等于 0 的整数。）"
+	"设定接舷战中每名阵亡船员的最低抚恤金额。（不小于 0 的整数。）"
 
 tip "display label: Set the minimum deprecation value. (Decimal value between 0 and 1.)"
-	"设置最低折旧比例。（0 到 1 之间的小数。）"
+	"设定资产折旧的最低残值底线。（0 至 1 之间的小数。）"
 
 tip "display label: Set the minimum system arrival distance when the arrival distance is based on the habitable distance of the system. (Decimal value greater than or equal to 0.)"
-	"设置最小星系到达距离（当到达距离基于星系的宜居距离计算时）。（小数，需大于或等于 0。）"
+	"按星系宜居半径推算抵达位置时，设定最小抵达距离。（不小于 0 的小数。）"
 
 tip "display label: Set the minimum system arrival distance. (Any decimal value.)"
-	"设置最小星系抵达距离。（任意小数。）"
+	"设定跃迁抵达星系时的最小半径偏移。（任意小数。）"
 
 tip "display label: Set the minimum system departure distance. (Decimal value greater than or equal to 0.)"
-	"设置最小星系出发距离。（大于等于 0 的小数。）"
+	"设定离港后允许启动跃迁的最小安全距离。（不小于 0 的小数。）"
 
 tip "display label: Set the no person ship spawn weight. (Integer value greater than or equal to 0.)"
-	"设置无民船生成权重。（大于等于 0 的整数。）"
+	"设定不生成特殊人物舰船的权重。（不小于 0 的整数。）"
 
 tip "display label: Set the number of raid fleet spawn attempts. (Integer value greater than or equal to 1.)"
-	"设置劫掠舰队的生成尝试次数。（大于或等于 1 的整数。）"
+	"设定劫掠舰队的生成判定次数。（不小于 1 的整数。）"
 
 tip "display label: Set the number of seconds that take off protection is active for. (Decimal value greater than or equal to 0.)"
-	"设置起飞保护的持续秒数。（大于或等于 0 的小数。）"
+	"设定离港无敌保护的持续秒数。（不小于 0 的小数。）"
 
 tip "display label: Set the number of shares that surviving crew members get when capturing a ship. (Decimal value greater than or equal to 0.)"
-	"设置俘获飞船时每名幸存船员所得的份额数。（大于或等于 0 的小数。）"
+	"设定接舷俘获战利品中，每名生还船员分配的份额。（不小于 0 的小数。）"
 
 tip "display label: Set the number of shares that the families of dead crew members get when capturing a ship. (Decimal value greater than or equal to 0.)"
-	"设置俘获飞船时每名阵亡船员的家属所得的份额数。（大于或等于 0 的小数。）"
+	"设定接舷俘获战利品中，每名阵亡船员家属分配的抚恤份额。（不小于 0 的小数。）"
 
 tip "display label: Set the number of shares the captain gets when capturing a ship. (Decimal value greater than or equal to 0.)"
-	"设置俘获飞船时船长所得的份额数。（大于或等于 0 的小数。）"
+	"设定接舷俘获战利品中，舰长本人分配的份额。（不小于 0 的小数。）"
 
 tip "display label: Set the percentage of the full value of a captured ship that is used to determine share sizes. Leave unset to use the same percentage that captured ships start at due to depreciation. (Decimal value greater than or equal to 0.)"
-	"设置用于计算分成的俘获飞船原价比例。留空时，采用折旧规则为俘获飞船设定的初始比例。（大于或等于 0 的小数。）"
+	"设定核算分红时俘获舰船的估值比例；留空则沿用其初始折旧残值比例。（不小于 0 的小数。）"
 
 tip "display label: Set the person ship spawn attempt period. (Integer value greater than or equal to 1.)"
-	"设置民船生成尝试间隔。（大于等于 1 的整数。）"
+	"设定特殊人物舰船的生成检测周期。（不小于 1 的整数。）"
 
 tip "display label: Set the plundered deprecation value. (Decimal value between 0 and 1.)"
-	"设置缴获物品的价值比例。（0 到 1 之间的小数。）"
+	"设定战利品的折旧残值比例。（0 至 1 之间的小数。）"
 
 tip "display label: Set the probability that fighters will be impacted by friendly fire. Multiplies against the base chance for friendly fire to occur. (Decimal value between 0 and 1.)"
-	"设置战斗机受友军误伤的概率倍率。此值与友军误伤基础概率相乘。（0 到 1 之间的小数。）"
+	"设定舰载机遭受友军误伤的概率乘数（与基础误伤概率相乘）。（0 至 1 之间的小数。）"
 
 tip "display label: Set the probability that projectiles can deal friendly fire damage to governments that are allied to the one that fired the projectile. (Decimal value between 0 and 1.)"
-	"设置投射物误伤友好政权飞船的概率。（0 到 1 之间的小数。）"
+	"设定投射物对友邦势力舰只造成误伤的概率。（0 至 1 之间的小数。）"
 
 tip "display label: Set the probability that projectiles can deal friendly fire damage to the government matching the one that fired the projectile. (Decimal value between 0 and 1.)"
-	"设置投射物误伤同政权飞船的概率。（0 到 1 之间的小数。）"
+	"设定投射物对同势力友舰造成误伤的概率。（0 至 1 之间的小数。）"
 
 tip "display label: Set the raid fleet attraction multiplier. (Decimal value greater than or equal to 0.)"
-	"设置劫掠舰队吸引力的倍率。（大于或等于 0 的小数。）"
+	"设定劫掠舰队被货值吸引的倍率系数。（不小于 0 的小数。）"
 
 tip "display label: Set the raid fleet deterrence multiplier. (Decimal value greater than or equal to 0.)"
-	"设置劫掠舰队威慑力的倍率。（大于或等于 0 的小数。）"
+	"设定舰队武装对劫掠者的威慑倍率系数。（不小于 0 的小数。）"
 
 tip "display label: Set the raid fleet roll chance. (Decimal value between 0 and 1.)"
-	"设置劫掠舰队的判定概率。（0 到 1 之间的小数。）"
+	"设定劫掠舰队刷新判定的触发概率。（0 至 1 之间的小数。）"
 
 tip "display label: Set the rewiring cost multiplier. (Decimal value greater than or equal to 0.)"
-	"设置飞船重布线路的费用倍率。（大于或等于 0 的小数。）"
+	"设定破解锁死舰船线路的改装费用倍率。（不小于 0 的小数。）"
 
 tip "display label: Set the universal frugal threshold. (Decimal value between 0 and 1.)"
-	"设置全局节俭阈值。（0 到 1 之间的小数。）"
+	"设定全局节俭用弹的触发阈值。（0 至 1 之间的小数。）"
 
 tip "display label: Space Liner"
-	"太空客轮"
+	"星际邮轮"
 
 tip "display label: Special"
-	"特殊装备"
+	"特殊装置"
 
 tip "display label: Superheavy"
-	"超重型舰船"
+	"超重型战舰"
 
 tip "display label: Systems"
-	"系统"
+	"舰载系统"
 
 tip "display label: The <ship> is moving erratically because there are not enough crew to pilot it."
-	"“<ship>”号因船员不足而无法平稳航行。"
+	"“<ship>”号因舰员编制严重不足而航向失稳。"
 
 tip "display label: The pilot you currently have loaded is playing with restricted save loading. You cannot load another save unless you are landed."
-	"当前驾驶员启用了限制读档。只有在已降落时才能加载另一个存档。"
-
-tip `display label: This gamerule is locked to true because "Permadeath" is set to "delete on takeoff". Change the permadeath rule to a different value to toggle this rule.`
-	"“永久死亡”设为“起飞时删除”时，此规则会锁定为开启。要切换此规则，请先更改“永久死亡”的设置。"
-
-tip `display label: This gamerule is locked to true because "Permadeath" is set to "lock on takeoff" or "delete on takeoff". Change the permadeath rule to a different value to toggle this rule.`
-	"“永久死亡”设为“起飞时锁定”或“起飞时删除”时，此规则会锁定为开启。要切换此规则，请先更改“永久死亡”的设置。"
+	"当前存档已开启严苛读档模式，仅可在停泊状态下读取其他存档。"
 
 tip "display label: This is a stop for one of your missions, but you have left a ship behind."
-	"这里是某个任务的中途停靠点，但你还有一艘飞船留在后方。"
+	"此处为任务中途停靠点，你仍有护航舰只滞留在后方星系。"
 
 tip "display label: This outfit cannot be jettisoned while it is installed."
-	"这件装备已安装，无法抛弃。"
+	"此装置处于安装状态，不可直接抛弃。"
 
 tip "display label: To purchase this outfit you must have "
-	"要购买此装备，你必须持有"
+	"购买此装备前，须持有"
 
 tip "display label: To purchase this ship you must have "
-	"要购买此飞船，你必须持有"
+	"购买此舰船前，须持有"
 
 tip "display label: Transport"
-	"运输舰"
+	"客运舰"
 
 tip "display label: Turrets"
-	"炮塔"
+	"炮塔武器"
 
 tip "display label: Unclassified"
-	"未分类"
+	"未定型舰"
 
 tip "display label: Unclassified Minor"
-	"未分类小型飞船"
+	"未定型小型舰"
 
 tip "display label: Unique"
-	"唯一装备"
+	"孤品装备"
 
 tip "display label: Utility"
-	"多用途船"
+	"勤务工程舰"
 
 tip "display label: a <name> License"
-	"“<name>”执照"
+	"“<name>”航行许可"
 
 tip "display label: an <name> License"
-	"“<name>”执照"
+	"“<name>”航行许可"
 
 tip "display label: description"
-	"说明"
+	"规格说明"
 
 tip "display label: fleet cargo:"
-	"舰队货舱："
+	"舰队总货舱："
 
 tip "display label: tons"
 	"吨"
 
 tip "display label: damaged"
-	"受损时"
+	"舰体受损时"
 
 tip "display label: on hit"
 	"受击时"
@@ -1253,43 +1240,43 @@ tip "display label: Guns:"
 	"固定火炮："
 
 tip "display label: Turrets:"
-	"炮塔："
+	"炮塔武器："
 
 tip "display label: Secondary Weapons:"
-	"副武器："
+	"副武器系统："
 
 tip "display label: Ammunition:"
-	"弹药："
+	"武器弹药："
 
 tip "display label: Systems:"
-	"系统："
+	"舰载系统："
 
 tip "display label: Power:"
-	"能源："
+	"能源系统："
 
 tip "display label: Engines:"
-	"引擎："
+	"推进系统："
 
 tip "display label: Hand to Hand:"
-	"登舰武器："
+	"接舷武装："
 
 tip "display label: Unique:"
-	"唯一装备："
+	"孤品装备："
 
 tip "display label: Minerals:"
-	"矿物："
+	"矿物样本："
 
 tip "display label: Special:"
-	"特殊装备："
+	"特殊装置："
 
 tip "display label: Licenses:"
-	"执照："
+	"航行许可："
 
 tip "display label: _Buy"
-	"购买[_B]"
+	"购置[_B]"
 
 tip "display label: _Install"
-	"安装[_I]"
+	"装配[_I]"
 
 tip "display label: _Cargo"
 	"货舱[_C]"
@@ -1298,331 +1285,311 @@ tip "display label: _Sell"
 	"出售[_S]"
 
 tip "display label: _Unload"
-	"出仓[_U]"
+	"卸载[_U]"
 
 tip "display label: _Uninstall"
-	"卸下[_U]"
+	"拆除[_U]"
 
 tip "display label: Sto_re"
-	"存入[_R]"
+	"入库[_R]"
 
 tip "display label: _Leave"
-	"离开[_L]"
+	"离港[_L]"
 
 tip "display label: _Rewire"
-	"解锁[_R]"
+	"重接线[_R]"
 
 tip "display label: Sell H_ull"
-	"售壳[_U]"
-
-# Ship capacity labels (keys kept in English in capacities.txt so tooltips match).
-
-tip "display label: outfit space free:"
-	"剩余装备空间："
-
-tip "display label:     weapon capacity:"
-	"    武器容量："
-
-tip "display label:     engine capacity:"
-	"    引擎容量："
-
-tip "display label: gun ports free:"
-	"剩余炮口："
+	"售船壳[_U]"
 
 tip "display label: spinal mounts free:"
-	"剩余轴炮挂点："
-
-tip "display label: turret mounts free:"
-	"剩余炮塔挂点："
+	"可用轴炮挂点："
 
 tip "display label: anchor points free:"
-	"剩余锚定点："
+	"可用锚定点："
 
 tip "display label: lasing power free:"
 	"剩余激光功率："
 
 tip "display label: magnetic nozzles free:"
-	"剩余磁喷管："
+	"可用磁喷管："
 
 tip "display label: reactor upgrades free:"
-	"剩余反应堆升级位："
+	"可用反应堆升级位："
 
 tip "display label: relay upgrades free:"
-	"剩余中继器升级位："
+	"可用中继器升级位："
 
 tip "display label: nanite upgrades free:"
-	"剩余纳米机械升级位："
+	"可用纳米升级位："
 
 tip "display label: solar cells free:"
-	"剩余太阳能电池位："
+	"可用聚光电池位："
 
 tip "display label: multimodal armor free"
-	"剩余多模态装甲位"
+	"可用多模态装甲位"
 
 tip "display label: shield connections free"
-	"剩余护盾连接位"
-
-# Outfit requirement & added capacity labels (keys kept in English so tooltips match).
+	"可用护盾接口"
 
 tip "display label: outfit space needed:"
-	"所需装备空间:"
+	"所需装备空间："
 
 tip "display label: weapon capacity needed:"
-	"所需武器容量:"
+	"所需武器载荷："
 
 tip "display label: engine capacity needed:"
-	"所需引擎容量:"
+	"所需引擎舱容："
 
 tip "display label: gun ports needed:"
-	"所需炮口:"
+	"所需火炮挂点："
 
 tip "display label: turret mounts needed:"
-	"所需炮塔挂点:"
+	"所需炮塔挂点："
 
 tip "display label: spinal mount needed:"
-	"所需轴炮挂点:"
+	"所需轴炮挂点："
 
 tip "display label: outfit space added:"
-	"增加装备空间:"
+	"扩充装备空间："
 
 tip "display label: weapon capacity added:"
-	"增加武器容量:"
+	"扩充武器载荷："
 
 tip "display label: engine capacity added:"
-	"增加引擎容量:"
+	"扩充引擎舱容："
 
 tip "display label: gun ports added:"
-	"增加炮口:"
+	"增设火炮挂点："
 
 tip "display label: turret mounts added:"
-	"增加炮塔挂点:"
-
-# Weapon per-second and per-shot labels (keys kept in English so tooltips match).
+	"增设炮塔挂点："
 
 tip "display label: shield damage / second:"
-	"护盾伤害 / 秒:"
+	"护盾损伤 / 秒："
 
 tip "display label: hull damage / second:"
-	"船体伤害 / 秒:"
+	"船体损伤 / 秒："
 
 tip "display label: minable damage / second:"
-	"采矿伤害 / 秒:"
+	"矿体破碎 / 秒："
 
 tip "display label: fuel damage / second:"
-	"燃料伤害 / 秒:"
+	"燃料耗损 / 秒："
 
 tip "display label: heat damage / second:"
-	"热量伤害 / 秒:"
+	"热能冲击 / 秒："
 
 tip "display label: energy damage / second:"
-	"能量伤害 / 秒:"
+	"能量抽吸 / 秒："
 
 tip "display label: ion damage / second:"
-	"离子伤害 / 秒:"
+	"离子过载 / 秒："
 
 tip "display label: scrambling damage / second:"
-	"扰频伤害 / 秒:"
+	"火控扰频 / 秒："
 
 tip "display label: slowing damage / second:"
-	"减速伤害 / 秒:"
+	"惯性阻滞 / 秒："
 
 tip "display label: disruption damage / second:"
-	"护盾干扰 / 秒:"
+	"护盾瓦解 / 秒："
 
 tip "display label: discharge damage / second:"
-	"放电伤害 / 秒:"
+	"电荷倾泻 / 秒："
 
 tip "display label: corrosion damage / second:"
-	"腐蚀伤害 / 秒:"
+	"酸蚀损伤 / 秒："
 
 tip "display label: leak damage / second:"
-	"泄漏伤害 / 秒:"
+	"燃料泄漏 / 秒："
 
 tip "display label: burn damage / second:"
-	"灼烧伤害 / 秒:"
+	"持续灼烧 / 秒："
 
 tip "display label: % shield damage / second:"
-	"% 护盾伤害 / 秒:"
+	"% 护盾损伤 / 秒："
 
 tip "display label: % hull damage / second:"
-	"% 船体伤害 / 秒:"
+	"% 船体损伤 / 秒："
 
 tip "display label: % minable damage / second:"
-	"% 采矿伤害 / 秒:"
+	"% 矿体破碎 / 秒："
 
 tip "display label: % fuel damage / second:"
-	"% 燃料伤害 / 秒:"
+	"% 燃料耗损 / 秒："
 
 tip "display label: % heat damage / second:"
-	"% 热量伤害 / 秒:"
+	"% 热能冲击 / 秒："
 
 tip "display label: % energy damage / second:"
-	"% 能量伤害 / 秒:"
+	"% 能量抽吸 / 秒："
 
 tip "display label: firing energy / second:"
-	"开火耗能 / 秒:"
+	"开火耗能 / 秒："
 
 tip "display label: firing heat / second:"
-	"开火产热 / 秒:"
+	"开火产热 / 秒："
 
 tip "display label: firing fuel / second:"
-	"开火耗油 / 秒:"
+	"开火燃料消耗 / 秒："
 
 tip "display label: firing hull / second:"
-	"开火船体消耗 / 秒:"
+	"开火船体消耗 / 秒："
 
 tip "display label: firing shields / second:"
-	"开火护盾消耗 / 秒:"
+	"开火护盾消耗 / 秒："
 
 tip "display label: firing ion / second:"
-	"开火离子负荷 / 秒:"
+	"开火离子负荷 / 秒："
 
 tip "display label: firing scramble / second:"
-	"开火扰频负荷 / 秒:"
+	"开火扰频负荷 / 秒："
 
 tip "display label: firing slowing / second:"
-	"开火减速负荷 / 秒:"
+	"开火阻滞负荷 / 秒："
 
 tip "display label: firing disruption / second:"
-	"开火干扰负荷 / 秒:"
+	"开火瓦解负荷 / 秒："
 
 tip "display label: firing discharge / second:"
-	"开火放电负荷 / 秒:"
+	"开火放电负荷 / 秒："
 
 tip "display label: firing corrosion / second:"
-	"开火腐蚀负荷 / 秒:"
+	"开火酸蚀负荷 / 秒："
 
 tip "display label: firing leak / second:"
-	"开火泄漏负荷 / 秒:"
+	"开火泄漏负荷 / 秒："
 
 tip "display label: firing burn / second:"
-	"开火灼烧负荷 / 秒:"
+	"开火灼烧负荷 / 秒："
 
 tip "display label: % firing energy / second:"
-	"% 开火耗能 / 秒:"
+	"% 开火耗能 / 秒："
 
 tip "display label: % firing heat / second:"
-	"% 开火产热 / 秒:"
+	"% 开火产热 / 秒："
 
 tip "display label: % firing fuel / second:"
-	"% 开火耗油 / 秒:"
+	"% 开火燃料消耗 / 秒："
 
 tip "display label: % firing hull / second:"
-	"% 开火船体消耗 / 秒:"
+	"% 开火船体消耗 / 秒："
 
 tip "display label: % firing shields / second:"
-	"% 开火护盾消耗 / 秒:"
+	"% 开火护盾消耗 / 秒："
 
 tip "display label: shield damage / shot:"
-	"护盾伤害 / 发:"
+	"护盾损伤 / 发："
 
 tip "display label: hull damage / shot:"
-	"船体伤害 / 发:"
+	"船体损伤 / 发："
 
 tip "display label: minable damage / shot:"
-	"采矿伤害 / 发:"
+	"矿体破碎 / 发："
 
 tip "display label: fuel damage / shot:"
-	"燃料伤害 / 发:"
+	"燃料耗损 / 发："
 
 tip "display label: heat damage / shot:"
-	"热量伤害 / 发:"
+	"热能冲击 / 发："
 
 tip "display label: energy damage / shot:"
-	"能量伤害 / 发:"
+	"能量抽吸 / 发："
 
 tip "display label: ion damage / shot:"
-	"离子伤害 / 发:"
+	"离子过载 / 发："
 
 tip "display label: scrambling damage / shot:"
-	"扰频伤害 / 发:"
+	"火控扰频 / 发："
 
 tip "display label: slowing damage / shot:"
-	"减速伤害 / 发:"
+	"惯性阻滞 / 发："
 
 tip "display label: disruption damage / shot:"
-	"护盾干扰 / 发:"
+	"护盾瓦解 / 发："
 
 tip "display label: discharge damage / shot:"
-	"放电伤害 / 发:"
+	"电荷倾泻 / 发："
 
 tip "display label: corrosion damage / shot:"
-	"腐蚀伤害 / 发:"
+	"酸蚀损伤 / 发："
 
 tip "display label: leak damage / shot:"
-	"泄漏伤害 / 发:"
+	"燃料泄漏 / 发："
 
 tip "display label: burn damage / shot:"
-	"灼烧伤害 / 发:"
+	"持续灼烧 / 发："
 
 tip "display label: % shield damage / shot:"
-	"% 护盾伤害 / 发:"
+	"% 护盾损伤 / 发："
 
 tip "display label: % hull damage / shot:"
-	"% 船体伤害 / 发:"
+	"% 船体损伤 / 发："
 
 tip "display label: % minable damage / shot:"
-	"% 采矿伤害 / 发:"
+	"% 矿体破碎 / 发："
 
 tip "display label: % fuel damage / shot:"
-	"% 燃料伤害 / 发:"
+	"% 燃料耗损 / 发："
 
 tip "display label: % heat damage / shot:"
-	"% 热量伤害 / 发:"
+	"% 热能冲击 / 发："
 
 tip "display label: % energy damage / shot:"
-	"% 能量伤害 / 发:"
+	"% 能量抽吸 / 发："
 
 tip "display label: firing energy / shot:"
-	"开火耗能 / 发:"
+	"开火耗能 / 发："
 
 tip "display label: firing heat / shot:"
-	"开火产热 / 发:"
+	"开火产热 / 发："
 
 tip "display label: firing fuel / shot:"
-	"开火耗油 / 发:"
+	"开火燃料消耗 / 发："
 
 tip "display label: firing hull / shot:"
-	"开火船体消耗 / 发:"
+	"开火船体消耗 / 发："
 
 tip "display label: firing shields / shot:"
-	"开火护盾消耗 / 发:"
+	"开火护盾消耗 / 发："
 
 tip "display label: firing ion / shot:"
-	"开火离子负荷 / 发:"
+	"开火离子负荷 / 发："
 
 tip "display label: firing scramble / shot:"
-	"开火扰频负荷 / 发:"
+	"开火扰频负荷 / 发："
 
 tip "display label: firing slowing / shot:"
-	"开火减速负荷 / 发:"
+	"开火阻滞负荷 / 发："
 
 tip "display label: firing disruption / shot:"
-	"开火干扰负荷 / 发:"
+	"开火瓦解负荷 / 发："
 
 tip "display label: firing discharge / shot:"
-	"开火放电负荷 / 发:"
+	"开火放电负荷 / 发："
 
 tip "display label: firing corrosion / shot:"
-	"开火腐蚀负荷 / 发:"
+	"开火酸蚀负荷 / 发："
 
 tip "display label: firing leak / shot:"
-	"开火泄漏负荷 / 发:"
+	"开火泄漏负荷 / 发："
 
 tip "display label: firing burn / shot:"
-	"开火灼烧负荷 / 发:"
+	"开火灼烧负荷 / 发："
 
 tip "display label: % firing energy / shot:"
-	"% 开火耗能 / 发:"
+	"% 开火耗能 / 发："
 
 tip "display label: % firing heat / shot:"
-	"% 开火产热 / 发:"
+	"% 开火产热 / 发："
 
 tip "display label: % firing fuel / shot:"
-	"% 开火耗油 / 发:"
+	"% 开火燃料消耗 / 发："
 
 tip "display label: % firing hull / shot:"
-	"% 开火船体消耗 / 发:"
+	"% 开火船体消耗 / 发："
 
 tip "display label: % firing shields / shot:"
-	"% 开火护盾消耗 / 发:"
+	"% 开火护盾消耗 / 发："
+
