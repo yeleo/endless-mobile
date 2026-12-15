@@ -25,6 +25,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
+#include "text/DisplayLabel.h"
 #include "GameData.h"
 #include "Information.h"
 #include "Interface.h"
@@ -839,12 +840,14 @@ void PreferencesPanel::DrawControls()
 			}
 			table.DrawGap(10);
 			table.DrawUnderline(medium);
-			table.Draw(categoryString, bright);
+			table.Draw(CjkDisplay::Label(categoryString), bright);
 			table.Draw("Key", bright);
 			table.DrawGap(5);
 		}
 		else
 		{
+			const string &description = command.Description();
+			const string label = CjkDisplay::Label(description);
 			int index = zones.size();
 			// Mark conflicts.
 			bool isFastForwardSyncToCapsLock = command.Has(Command::FASTFORWARD)
@@ -862,7 +865,7 @@ void PreferencesPanel::DrawControls()
 			bool isHovering = (index == hover && !isEditing);
 			if(!isHovering && index == selected)
 			{
-				auto textWidth = FontSet::Get(14).Width(command.Description());
+				auto textWidth = FontSet::Get(14).Width(label);
 				table.SetHighlight(-120, textWidth - 110);
 				table.DrawHighlight(back);
 			}
@@ -872,14 +875,14 @@ void PreferencesPanel::DrawControls()
 			if(isHovering)
 			{
 				table.DrawHighlight(back);
-				hoverItem = command.Description();
+				hoverItem = description;
 			}
 
 			zones.emplace_back(table.GetCenterPoint(), table.GetRowSize(), command);
 
 			const Color &keyColor = isFastForwardSyncToCapsLock ? dim : medium;
 			const Color &descColor = isFastForwardSyncToCapsLock ? dim : medium;
-			table.Draw(command.Description(), descColor);
+			table.Draw(label, descColor);
 			std::string controlName = "(None)";
 			if(controlTypeDropdown->Text() == SHOW_GESTURES)
 				controlName = command.GestureName();
@@ -887,7 +890,7 @@ void PreferencesPanel::DrawControls()
 				controlName = command.ButtonName();
 			else
 				controlName = command.KeyName();
-			table.Draw(controlName, isEditing ? bright : keyColor);
+			table.Draw(CjkDisplay::Label(controlName), isEditing ? bright : keyColor);
 		}
 	}
 
@@ -1087,7 +1090,7 @@ void PreferencesPanel::DrawSettings()
 			isCategory = false;
 			table.DrawGap(10);
 			table.DrawUnderline(medium);
-			table.Draw(setting, bright);
+			table.Draw(CjkDisplay::Label(setting), bright);
 			table.Advance();
 			table.DrawGap(5);
 			continue;
@@ -1351,13 +1354,13 @@ void PreferencesPanel::DrawSettings()
 		}
 		else if(setting == selectedItem)
 		{
-			auto width = FontSet::Get(14).Width(setting);
+			auto width = FontSet::Get(14).Width(CjkDisplay::Label(setting));
 			table.SetHighlight(-120, width - 110);
 			table.DrawHighlight(back);
 		}
 
-		table.Draw(setting, isOn ? medium : dim);
-		table.Draw(text, isOn ? bright : medium);
+		table.Draw(CjkDisplay::Label(setting), isOn ? medium : dim);
+		table.Draw(CjkDisplay::Label(text), isOn ? bright : medium);
 	}
 
 	// Sync the currently selected item after the preferences map has been populated.
@@ -1570,12 +1573,13 @@ void PreferencesPanel::DrawTooltips()
 
 void PreferencesPanel::Exit()
 {
-	// Ignore this error on android, since we hardcode the back button for this.
-	// if(Command::MENU.HasConflict() || !Command::MENU.HasBinding())
-	// {
-	// 	GetUI().Push(DialogPanel::Info("Menu keybind is not bound or has conflicts."));
-	// 	return;
-	// }
+#ifndef __ANDROID__
+	if(Command::MENU.HasConflict() || !Command::MENU.HasBinding())
+	{
+		GetUI().Push(DialogPanel::Info("Menu keybind is not bound or has conflicts."));
+		return;
+	}
+#endif
 
 	Command::SaveSettings(Files::Config() / "keys.txt");
 

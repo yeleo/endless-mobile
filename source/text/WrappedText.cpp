@@ -17,10 +17,31 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "DisplayText.h"
 #include "Font.h"
+#include "Utf8.h"
 
+#include <algorithm>
 #include <cstring>
+#include <string_view>
 
 using namespace std;
+
+namespace {
+	bool IsCJK(char32_t c)
+	{
+		return (c >= 0x2E80 && c <= 0x9FFF) ||   // CJK Radicals, Kangxi Radicals, CJK Unified Ideographs
+			   (c >= 0xAC00 && c <= 0xD7A3) ||   // Hangul Syllables
+			   (c >= 0xF900 && c <= 0xFAFF) ||   // CJK Compatibility Ideographs
+			   (c >= 0xFF00 && c <= 0xFFEF);      // Halfwidth and Fullwidth Forms
+	}
+
+	bool IsCJKClosingPunctuation(char32_t c)
+	{
+		// Sentence punctuation and closing quotes or brackets that stay with preceding text.
+		constexpr u32string_view closing = U"\u2019\u201D\u2026\u3001\u3002\u3009\u300B\u300D\u300F\u3011"
+			U"\u3015\u3017\u3019\u301B\uFF01\uFF09\uFF0C\uFF0E\uFF1A\uFF1B\uFF1F\uFF3D\uFF5D\uFF60\uFF63";
+		return closing.find(c) != u32string_view::npos;
+	}
+}
 
 
 
@@ -189,7 +210,7 @@ void WrappedText::Draw(const Point &topLeft, const Color &color) const
 				if(pos.Y() < topLeft.Y() || pos.Y() > maxY)
 					continue;
 			}
-			font->Draw(text.c_str() + w.Index(), pos, color);
+			font->Draw(text.substr(w.Index(), w.Length()), pos, color);
 		}
 	}
 
@@ -201,9 +222,9 @@ void WrappedText::Draw(const Point &topLeft, const Color &color) const
 		{
 			const Word &w = words[i];
 			if(h == w.y && (i != words.size() - 1 && w.y == words[i + 1].y))
-				font->Draw(text.c_str() + w.Index(), w.Pos() + topLeft, color);
+				font->Draw(string(text.c_str() + w.Index(), w.Length()), w.Pos() + topLeft, color);
 			else
-				font->Draw({text.c_str() + w.Index(), {wrapWidth, truncate}}, w.Pos() + topLeft, color);
+				font->Draw({string(text.c_str() + w.Index(), w.Length()), {wrapWidth, truncate}}, w.Pos() + topLeft, color);
 			h = w.y;
 		}
 	}
@@ -249,6 +270,13 @@ size_t WrappedText::Word::Index() const
 
 
 
+size_t WrappedText::Word::Length() const
+{
+	return length;
+}
+
+
+
 Point WrappedText::Word::Pos() const
 {
 	return Point(x, y);
@@ -264,7 +292,7 @@ void WrappedText::Wrap()
 	if(text.empty() || !font)
 		return;
 
-	// Do this as a finite state machine.
+	// Do this as a finite state machine with UTF-8 support.
 	Word word;
 	bool traversingWord = false;
 	bool currentLineHasWords = false;
@@ -275,23 +303,21 @@ void WrappedText::Wrap()
 	// This is the index in the "words" vector of the first word on this line.
 	size_t lineBegin = 0;
 
-	// TODO: handle single words that are longer than the wrap width. Right now
-	// they are simply drawn un-broken, and thus extend beyond the margin.
-	// TODO: break words at hyphens, or even do automatic hyphenation. This
-	// would require a different format for the buffer, though, because it means
-	// inserting '\0' characters even where there is no whitespace.
-
-	for(string::iterator it = text.begin(); it != text.end(); ++it)
+	size_t pos = 0;
+	while(pos < text.length())
 	{
-		const char c = *it;
+		size_t charStart = pos;
+		char32_t c = Utf8::DecodeCodePoint(text, pos);
+		bool breakableCJK = IsCJK(c);
 
 		// Whitespace signals a word end - mark it and wrap the text if needed.
 		if(c <= ' ' && traversingWord)
 		{
 			traversingWord = false;
 			// Break the string at this point, and measure the word's width.
-			*it = '\0';
-			const int width = font->Width(text.c_str() + word.index);
+			text[charStart] = '\0';
+			word.length = charStart - word.index;
+			const int width = font->Width(text.c_str() + word.index, word.length, '\0');
 			if(word.x + width > wrapWidth)
 			{
 				// If adding this word would overflow the length of the line,
@@ -323,19 +349,68 @@ void WrappedText::Wrap()
 		// Otherwise, whitespace just adds to the x position.
 		else if(c <= ' ')
 			word.x += Space(c);
+		// CJK characters can break before them.
+		else if(breakableCJK && !(traversingWord && IsCJKClosingPunctuation(c)))
+		{
+			// If we're in a word, end it at this CJK character.
+			if(traversingWord)
+			{
+				traversingWord = false;
+				word.length = charStart - word.index;
+				const int width = font->Width(text.c_str() + word.index, word.length, '\0');
+				if(word.x + width > wrapWidth)
+				{
+					word.y += lineHeight;
+					word.x = 0;
+					AdjustLine(lineBegin, lineWidth, false);
+				}
+				words.push_back(word);
+				word.x += width;
+				lineWidth = word.x;
+			}
+
+			// Keep trailing punctuation in the same run so neither wrapping nor justification splits it off.
+			while(pos < text.length())
+			{
+				size_t next = pos;
+				if(!IsCJKClosingPunctuation(Utf8::DecodeCodePoint(text, next)))
+					break;
+				pos = next;
+			}
+			const size_t cjkLength = pos - charStart;
+			const int cjkWidth = font->Width(text.c_str() + charStart, cjkLength, '\0');
+			if(word.x + cjkWidth > wrapWidth && lineBegin < words.size())
+			{
+				word.y += lineHeight;
+				word.x = 0;
+				AdjustLine(lineBegin, lineWidth, false);
+			}
+
+			// Store the run as one word.
+			Word cjkWord;
+			cjkWord.index = charStart;
+			cjkWord.length = cjkLength;
+			cjkWord.x = word.x;
+			cjkWord.y = word.y;
+			words.push_back(cjkWord);
+			word.x += cjkWidth;
+			lineWidth = word.x;
+			currentLineHasWords = true;
+		}
 		// If we've reached the start of a new word, remember where it begins.
 		else if(!traversingWord)
 		{
 			traversingWord = true;
 			currentLineHasWords = true;
-			word.index = it - text.begin();
+			word.index = charStart;
 		}
 	}
 
 	// Handle the final word.
 	if(traversingWord)
 	{
-		const int width = font->Width(text.c_str() + word.index);
+		word.length = text.length() - word.index;
+		const int width = font->Width(text.c_str() + word.index, word.length, '\0');
 		if(word.x + width > wrapWidth)
 		{
 			// If adding this word would overflow the length of the line,
@@ -352,16 +427,18 @@ void WrappedText::Wrap()
 		// Keep track of how wide this line is now that this word is added.
 		lineWidth = word.x;
 	}
-	// Advance line if we need to.
-	if(currentLineHasWords)
-		word.y += lineHeight + paragraphBreak;
 
-	// Adjust the spacing of words in the final line of text.
-	AdjustLine(lineBegin, lineWidth, true);
+	// Ensure the very last line is aligned if it hasn't been yet.
+	if(lineBegin < words.size())
+	{
+		AdjustLine(lineBegin, lineWidth, true);
+	}
 
-	// We have over-calculated the actual height by an extra paragraph break,
-	// so subtract that.
-	height = max(0, word.y - paragraphBreak);
+	// Calculate the total wrapped height, including the last line.
+	if(!words.empty())
+	{
+		height = words.back().y + lineHeight;
+	}
 }
 
 
@@ -380,8 +457,14 @@ void WrappedText::AdjustLine(size_t &lineBegin, int &lineWidth, bool isEnd)
 	// paragraph is left aligned, not justified.
 	if(alignment == Alignment::JUSTIFIED && !isEnd && wordCount > 1)
 	{
-		for(int i = 0; i < wordCount; ++i)
-			words[lineBegin + i].x += extraSpace * i / (wordCount - 1);
+		// Keep natural glyph advances on CJK lines so characters keep their horizontal positions.
+		const bool hasCJK = any_of(words.begin() + lineBegin, words.end(), [this](const Word &word) {
+			size_t pos = word.index;
+			return IsCJK(Utf8::DecodeCodePoint(text, pos));
+		});
+		if(!hasCJK)
+			for(int i = 0; i < wordCount; ++i)
+				words[lineBegin + i].x += extraSpace * i / (wordCount - 1);
 	}
 	else if(alignment == Alignment::CENTER || alignment == Alignment::RIGHT)
 	{

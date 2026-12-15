@@ -495,6 +495,7 @@ target_sources(EndlessSkyLib PRIVATE
 	text/Alignment.h
 	text/Clipboard.cpp
 	text/Clipboard.h
+	text/DisplayLabel.h
 	text/DisplayText.cpp
 	text/DisplayText.h
 	text/Font.cpp
@@ -503,9 +504,12 @@ target_sources(EndlessSkyLib PRIVATE
 	text/FontSet.h
 	text/Format.cpp
 	text/Format.h
+	text/GlyphCache.h
 	text/Layout.h
 	text/Table.cpp
 	text/Table.h
+	text/TextureAtlas.cpp
+	text/TextureAtlas.h
 	text/Truncate.h
 	text/Utf8.cpp
 	text/Utf8.h

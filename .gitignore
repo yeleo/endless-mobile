@@ -79,3 +79,9 @@ CMakeUserPresets.json
 
 # static code analysis
 /.scannerwork
+
+# Python & localization build state
+__pycache__/
+*.pyc
+scripts/.injected_state.json
+android/app/dependencies/
