@@ -1,0 +1,174 @@
+# Copyright (c) 2019 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+phrase "generic arrived-without-npc dialog"
+	word
+		`你已抵达<planet>，但目标护航舰<npc>仍滞留在外！请重新离港升空，等候其进入本恒星系会合。`
+phrase "generic safe escort completion dialog"
+	word
+		`<npc>舰长致电感谢你一路平安护航，并依约结清报酬<payment>。`
+
+phrase "generic pirate attack payment dialog"
+	word
+		`<planet>执政当局`
+	word
+		``
+		`由衷`
+	word
+		`向你支付酬金<payment>，以感谢你协助`
+	word
+		`驱离`
+		`击溃`
+	word
+		`来犯的`
+	word
+		`海盗。`
+		`劫掠舰队。`
+		`敌袭武装。`
+
+phrase "generic cargo delivery payment"
+	word
+		`你顺利卸下所承运的<commodity>，随即收讫运费报酬<payment>。`
+phrase "generic cargo on visit"
+	word
+		`你已抵达<planet>，但部分任务货物尚留在其余编队舰船上未抵本星系！请离港等候护航编队会合。`
+
+phrase "generic passenger dropoff payment"
+	word
+		`你在<planet>太空港目送同行的<passengers>踏上新程，并收讫航费报酬<payment>。`
+		`你在<planet>与搭乘本舰的<passengers>握手作别，同时结清了<payment>报酬。`
+phrase "generic passenger on visit"
+	word
+		`你已抵达<planet>，但仍有部分随行乘客所在的编队舰船尚未进入本星系！请先离港等候护航舰归队。`
+
+phrase "generic cargo and passenger on visit"
+	word
+		`你已抵达<planet>，但并非所有任务货物与随行乘客均已随行进入本星系！请升空等待其余编队会合。`
+
+phrase "generic mineral delivery payment"
+	word
+		`你向收货方交付了<amount>吨<mineral>，当即收到报酬<payment>。`
+
+phrase "generic mineral on visit"
+	word
+		`你虽已返回<origin>，但货舱内尚未装满所需的<amount>吨<mineral>。`
+
+phrase "generic missing stopover or cargo and passengers"
+	word
+		`你已抵达<planet>，但履约要素尚有缺漏！要么你尚未经停<stopovers>，要么并非全部货物与乘客都已进入本星系。`
+phrase "generic missing stopover or passengers"
+	word
+		`你已抵达<planet>，但履约要素尚有缺漏！要么你尚未经停<stopovers>，要么并非全部乘客都已随行抵达本星系。`
+phrase "generic missing stopover or cargo"
+	word
+		`你已抵达<planet>，但履约要素尚有缺漏！要么你尚未经停<stopovers>，要么并非全部货物都已随舰运抵本星系。`
+phrase "generic missing stopover or escort"
+	word
+		`你已抵达<planet>，但履约要素尚有缺漏！要么你尚未经停<stopovers>，要么护航目标<npc>仍被落在后方星域。`
+phrase "generic missing waypoint or cargo and passengers"
+	word
+		`你已抵达<planet>，但履约要素尚有缺漏！要么你尚未穿过航路点<waypoints>，要么并非全部货物与乘客都已进入本星系。`
+phrase "generic missing waypoint or passengers"
+	word
+		`你已抵达<planet>，但履约要素尚有缺漏！要么你尚未穿过航路点<waypoints>，要么并非全部乘客都已进入本星系。`
+phrase "generic missing waypoint or cargo"
+	word
+		`你已抵达<planet>，但履约要素尚有缺漏！要么你尚未穿过航路点<waypoints>，要么并非全部货物都已运抵本星系。`
+
+phrase "generic stopover on visit"
+	word
+		`你已抵达<planet>，但行程清单上的经停港尚未全部履约到访！请再次离港并逐一造访<stopovers>。`
+
+
+phrase "generic waypoint on visit"
+	word
+		`你已抵达<planet>，但指定勘测的星系尚未全部穿过！请重新启航并依次跃迁经行<waypoints>。`
+
+
+phrase "generic hunted bounty eliminated and payment dialog"
+	word
+		`通缉目标<npc>已被彻底击毁。不久后，<planet>当局发来嘉奖电文，并将<payment>赏金汇入你的账户。`
+
+phrase "generic hunted bounty eliminated dialog"
+	word
+		`通缉目标<npc>已被击毁。请返回<destination>申领本次悬赏酬金。`
+phrase "generic bounty hunting payment dialog"
+	word
+		`<planet>当局对你击毁<npc>深表赞赏，全额支付赏金<payment>。`
+phrase "generic bounty hunting on visit"
+	word
+		`你已降落于<planet>，但悬赏目标<npc>仍在逃未灭。必须先将其追猎击毁，方可回来复命。`
+phrase "generic bounty hunting boarding on visit"
+	word
+		`你已降落于<planet>，但尚未按委托要求对<npc>实施接舷登舰。请先行追猎并将其接舷制服后再返港。`
+
+phrase "generic hunted bounty fleet eliminated and payment dialog"
+	word
+		`通缉犯<npc>及其护航匪帮均已被肃清。不久后，<planet>当局发来致谢公函，并将<payment>赏金转入你的账户。`
+
+phrase "generic hunted bounty fleet eliminated dialog"
+	word
+		`<npc>及其随行匪帮已经覆灭。你可随时返回<destination>申领这笔高额赏金。`
+phrase "generic fleet bounty hunting payment dialog"
+	word
+		`<planet>当局对你一举清剿<npc>及其匪帮舰队致以谢意，并拨付赏金<payment>。`
+phrase "generic fleet bounty hunting on visit"
+	word
+		`你已降落于<planet>，但<npc>与其护航舰队仍在空域肆虐。须先将其悉数剿灭后再返港交割。`
+
+phrase "generic pirate fleet battle on visit"
+	word
+		`你虽已在<planet>着陆，但大气层外的轨道上仍有海盗舰群盘旋游弋。你应当立即升空将其彻底清除。`
+
+phrase "generic completed pirate cargo mission"
+	word
+		`你在太空港边缘寻到接头人。船员将这批<commodity>卸货交割后，对方爽快付清了<payment>酬劳。`
+
+phrase "generic completed highly illegal pirate cargo mission"
+	word
+		`你在主城区外的荒僻空地见到了接货人。待这批高危违禁<commodity>脱手后，你点清并收下了<payment>酬金。`
+
+phrase "generic aborted pirate passenger mission"
+	word
+		`那批搭船的偷渡客始终未能活着抵达<destination>。这显然砸了你在地下圈子“从不多问、准点送达”的招牌。`
+
+phrase "generic aborted pirate cargo mission"
+	word
+		`这批<commodity>终究没能送到买家手中。那伙海盗绝不会轻易揭过这笔账。`
+
+phrase "generic completed pirate slave mission"
+	word
+		`在<planet>着陆后，海盗接应人员押走了舱内的<bunks>名奴隶，随即将<payment>甩进你的结算终端。`
+
+phrase "generic aborted pirate slave mission"
+	word
+		`那批人口货物没能运抵<destination>。这种失手足够让黑道买家对你的信用大打折扣。`
+
+phrase "free worlds failed"
+	word
+		`自由世界主线战役的关键委托已告失败或被中止。若欲延续该段星际史诗进程，请回滚读档至自动存档或早先的航程快照。`
+
+phrase "free worlds declined"
+	word
+		`你已回绝了一项事关自由世界主线走向的关键邀约。若有意继起后续战役，请载入自动存档或早先备份的航程快照。`
+
+phrase "tribute pacifist undefined"
+	word
+		`这片狭小的星系容不下战火与杀戮。`
+		`何苦要掀起无谓的流血冲突？`
+		`我们拒绝应战。若愿携手共存，本港随时以和平相迎。`
+		`我方既无力与你开战，也绝不选择动武。愿星海安宁常伴于你。`
+		`祝你平安，舰长——实在没有必要用炮火撕裂这片穹宇。`
+		`我们不会开火，也不会加害于你，但一个信用点的贡金也不会交。`
+		`区区微薄之利，何至于酿成满城劫灰与生灵涂炭？`
+		`恳请三思，收回这轻率的勒索通牒。`

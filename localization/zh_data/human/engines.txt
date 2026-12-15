@@ -1,0 +1,717 @@
+# Copyright (c) 2014 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+outfit "Volcano Afterburner"
+	category "Engines"
+	series "Afterburners"
+	index 01000
+	"cost" 70000
+	thumbnail "outfit/afterburner"
+	"mass" 10
+	"outfit space" -10
+	"engine capacity" -10
+	"afterburner thrust" 40.65
+	"afterburner fuel" .1875
+	"afterburner heat" 10.0
+	"afterburner effect" "afterburner"
+	description "加力推进器的原理是将超空间燃料直接注入主喷口瞬间引爆燃烧，在短时间内榨出惊人推力。规避袭来导弹或甩开高速追兵时极为管用，但务必紧盯剩余油表——别把跃迁所需燃料一口气烧空。"
+
+effect "afterburner"
+	sprite "effect/afterburner"
+		"no repeat"
+		"frame rate" 30
+	sound "afterburner"
+	"sound category" "afterburner"
+	"lifetime" 10
+	"random angle" 30
+	"random spin" 10
+	"random velocity" 1.
+	"velocity scale" 1.
+
+outfit "Caldera Afterburner"
+	category "Engines"
+	series "Afterburners"
+	index 01010
+	"cost" 390000
+	thumbnail "outfit/caldera afterburner"
+	"mass" 37
+	"outfit space" -37
+	"engine capacity" -37
+	"afterburner thrust" 165
+	"afterburner fuel" .75
+	"afterburner heat" 42.0
+	"afterburner effect" "caldera afterburner" 5
+	description "破火山口加力推进器专为厚重庞大的主力战舰研制，令原本沉重迟缓的铁甲巨舰也能爆发出短暂疾速，用以强行追击或迅速脱离焦灼战圈。"
+
+effect "caldera afterburner"
+	sprite "effect/afterburner"
+		"no repeat"
+		"frame rate" 15
+	sound "afterburner"
+	"sound category" "afterburner"
+	"lifetime" 20
+	"random angle" 30
+	"random spin" 10
+	"random velocity" 4.
+	"velocity scale" 1.
+
+
+outfit "Ionic Afterburner"
+	category "Engines"
+	series "Afterburners"
+	index 01020
+	"cost" 340000
+	thumbnail "outfit/ionic afterburner"
+	"mass" 16
+	"outfit space" -16
+	"engine capacity" -16
+	"afterburner thrust" 47.1
+	"afterburner fuel" .045
+	"afterburner energy" 5.1
+	"afterburner heat" 4.0
+	"afterburner effect" "ionic afterburner"
+	description "离子电弧加力推进器是辛迪加为克服传统加力推进器“极度挥霍跃迁燃料”这一死穴而研发的改型：仅消耗少量超空间燃料，同时抽吸储能电池瞬间释放巨大电能，达到同等的突防加速功效。"
+
+effect "ionic afterburner"
+	sprite "effect/ionic afterburner"
+		"no repeat"
+		"frame rate" 30
+	sound "ionic afterburner"
+	"sound category" "afterburner"
+	"lifetime" 12
+	"random angle" 360
+	"random spin" 30
+	"random velocity" 1.
+	"velocity scale" 1.
+
+
+
+outfit "X1050 Ion Engines"
+	plural "X1050 Ion Engines"
+	category "Engines"
+	series "Engines"
+	index 01000
+	"cost" 20000
+	thumbnail "outfit/tiny ion engines"
+	"mass" 20
+	"outfit space" -20
+	"engine capacity" -20
+	"thrust" 9.3
+	"thrusting energy" .4
+	"thrusting heat" .6
+	"turn" 198
+	"turning energy" .25
+	"turning heat" .5
+	"flare sprite" "effect/ion flare/tiny"
+		"frame rate" 1.2
+	"flare sound" "ion tiny"
+	"steering flare sprite" "effect/ion flare/tiny"
+		"frame rate" 1.2
+	"steering flare sound" "ion tiny"
+	description `研发“倒刺”战机时，辛迪加顺手把自家最小的推进与姿态模块整合封装，造出了这具超紧凑二合一离子引擎。除了小型舰载机外它几乎派不上大用场，即便装在战机上也只算“勉强够用”；不过在舱容寸土寸金的极限改造场合，它已是能把你推进前方的最小成套动力了。`
+
+
+
+outfit "X1700 Ion Thruster"
+	category "Engines"
+	series "Engines"
+	index 01011
+	"cost" 12000
+	thumbnail "outfit/tiny ion thruster"
+	"mass" 16
+	"outfit space" -16
+	"engine capacity" -16
+	"thrust" 13.545
+	"thrusting energy" .6
+	"thrusting heat" .9
+	"flare sprite" "effect/ion flare/tiny"
+		"frame rate" 1.2
+	"flare sound" "ion tiny"
+	description "市面上能买到的最小号主推进器。推力微弱，除了轻若鸿毛的无人机外，任何大一点的舰船装上它都会起步如牛——但胜在极其省电。"
+	description "	同级出力下，离子引擎耗能更少、废热更低，但会占用更大的引擎舱容。"
+
+outfit "X2700 Ion Thruster"
+	category "Engines"
+	series "Engines"
+	index 01021
+	"cost" 26000
+	thumbnail "outfit/small ion thruster"
+	"mass" 27
+	"outfit space" -27
+	"engine capacity" -27
+	"thrust" 24.075
+	"thrusting energy" 1.1
+	"thrusting heat" 1.7
+	"flare sprite" "effect/ion flare/small"
+		"frame rate" 1.1
+	"flare sound" "ion small"
+	description "X2700 离子主推进器主要面向单双人轻型快艇与舰载歼击机，也常见于动力舱紧缺或发电能力贫弱的大型货船——代价就是那些巨舰飞起来迟缓得令人抓狂。"
+	description "	同级出力下，离子引擎耗能更少、废热更低，但会占用更大的引擎舱容。"
+
+outfit "X3700 Ion Thruster"
+	category "Engines"
+	series "Engines"
+	index 01031
+	"cost" 58000
+	thumbnail "outfit/medium ion thruster"
+	"mass" 46
+	"outfit space" -46
+	"engine capacity" -46
+	"thrust" 43.275
+	"thrusting energy" 1.9
+	"thrusting heat" 3.2
+	"flare sprite" "effect/ion flare/medium"
+		"frame rate" 1.0
+	"flare sound" "ion medium"
+	description "X3700 离子主推进器为重型货舰与中小型主力舰设计。理论上只要塞进引擎舱够大的轻型船壳里，也能迸发出近乎荒诞的高航速。"
+	description "	同级出力下，离子引擎耗能更少、废热更低，但会占用更大的引擎舱容。"
+
+outfit "X4700 Ion Thruster"
+	category "Engines"
+	series "Engines"
+	index 01041
+	"cost" 128000
+	thumbnail "outfit/large ion thruster"
+	"mass" 79
+	"outfit space" -79
+	"engine capacity" -79
+	"thrust" 80.4
+	"thrusting energy" 3.5
+	"thrusting heat" 6.2
+	"flare sprite" "effect/ion flare/large"
+		"frame rate" 0.9
+	"flare sound" "ion large"
+	description "当共和国海军开始建造体量远超 X3700 推动极限的超大型战舰时，这款 X4700 主推应运而生，使万吨主力巨舰也能维持可观的航线机动速度。"
+	description "	同级出力下，离子引擎耗能更少、废热更低，但会占用更大的引擎舱容。"
+
+outfit "X5700 Ion Thruster"
+	category "Engines"
+	series "Engines"
+	index 01051
+	"cost" 281000
+	thumbnail "outfit/huge ion thruster"
+	"mass" 121
+	"outfit space" -121
+	"engine capacity" -121
+	"thrust" 134.925
+	"thrusting energy" 6.3
+	"thrusting heat" 11.7
+	"flare sprite" "effect/ion flare/huge"
+		"frame rate" 0.8
+	"flare sound" "ion huge"
+	description "X5700 是专为超重型巨舰打造的巨无霸引擎。辛迪加刚投产该型号时，世人还嘲笑它不过是一场公关噱头——彼时银河里根本没有船壳装得下这么庞大的推进器。"
+	description "	同级出力下，离子引擎耗能更少、废热更低，但会占用更大的引擎舱容。"
+
+
+outfit "X1200 Ion Steering"
+	category "Engines"
+	series "Engines"
+	index 01010
+	"cost" 10000
+	thumbnail "outfit/tiny ion steering"
+	"mass" 12
+	"outfit space" -12
+	"engine capacity" -12
+	"turn" 288
+	"turning energy" .3
+	"turning heat" .6
+	"steering flare sprite" "effect/ion flare/tiny"
+		"frame rate" 1.2
+	"steering flare sound" "ion tiny"
+	description "市场上最小巧的姿态调整引擎组，通常只配装在无人驾驶的微型侦察/采矿无人机上。偶尔也有精打细算的船长试图用它替换原装姿态系统以腾出舱容，换来的往往是一场转向噩梦。"
+	description "	同级出力下，离子引擎耗能更少、废热更低，但会占用更大的引擎舱容。"
+
+outfit "X2200 Ion Steering"
+	category "Engines"
+	series "Engines"
+	index 01020
+	"cost" 21000
+	thumbnail "outfit/small ion steering"
+	"mass" 20
+	"outfit space" -20
+	"engine capacity" -20
+	"turn" 552
+	"turning energy" .6
+	"turning heat" 1.1
+	"steering flare sprite" "effect/ion flare/small"
+		"frame rate" 1.1
+	"steering flare sound" "ion small"
+	description "X2200 姿态引擎专为舰载机及各类小型快船打造，在不讲究转向机动性的大型民船上亦有不少装机。"
+	description "	同级出力下，离子引擎耗能更少、废热更低，但会占用更大的引擎舱容。"
+
+outfit "X3200 Ion Steering"
+	category "Engines"
+	series "Engines"
+	index 01030
+	"cost" 46000
+	thumbnail "outfit/medium ion steering"
+	"mass" 35
+	"outfit space" -35
+	"engine capacity" -35
+	"turn" 1062
+	"turning energy" 1.1
+	"turning heat" 2.0
+	"steering flare sprite" "effect/ion flare/medium"
+		"frame rate" 1.0
+	"steering flare sound" "ion medium"
+	description "X3200 姿态引擎面向轻型战舰与主力货船，产生的偏转力矩足以赋予绝大多数人类星舰灵活手感，同时比同档等离子推进方案节能得多。"
+	description "	同级出力下，离子引擎耗能更少、废热更低，但会占用更大的引擎舱容。"
+
+outfit "X4200 Ion Steering"
+	category "Engines"
+	series "Engines"
+	index 01040
+	"cost" 102000
+	thumbnail "outfit/large ion steering"
+	"mass" 59
+	"outfit space" -59
+	"engine capacity" -59
+	"turn" 2139
+	"turning energy" 1.9
+	"turning heat" 3.9
+	"steering flare sprite" "effect/ion flare/large"
+		"frame rate" 0.9
+	"steering flare sound" "ion large"
+	description "X4200 是一套大出力姿态调节引擎，主要面向战舰序列——毕竟货船设计师极少把快转敏捷性写进招标需求。"
+	description "	同级出力下，离子引擎耗能更少、废热更低，但会占用更大的引擎舱容。"
+
+outfit "X5200 Ion Steering"
+	category "Engines"
+	series "Engines"
+	index 01050
+	"cost" 225000
+	thumbnail "outfit/huge ion steering"
+	"mass" 89
+	"outfit space" -89
+	"engine capacity" -89
+	"turn" 3913.5
+	"turning energy" 3.5
+	"turning heat" 7.3
+	"steering flare sprite" "effect/ion flare/huge"
+		"frame rate" 0.8
+	"steering flare sound" "ion huge"
+	description "X5200 的体格与推力俱已突破常规尺度，放眼全星区仅有极少数主力巨舰能够容纳，因市场窄小而始终维持小批量定制生产。"
+	description "	同级出力下，离子引擎耗能更少、废热更低，但会占用更大的引擎舱容。"
+
+
+outfit "X1100 Ion Reverse Thruster"
+	category "Engines"
+	series "Engines"
+	index 01012
+	"cost" 12000
+	thumbnail "outfit/reverse thruster ion"
+	"mass" 16
+	"outfit space" -16
+	"weapon capacity" -16
+	"reverse thrust" 13.545
+	"reverse thrusting energy" .6
+	"reverse thrusting heat" .9
+	"reverse flare sprite" "effect/ion flare/tiny"
+		"frame rate" 1.2
+	"reverse flare sound" "ion tiny"
+	description "按常规航行准则，星舰须先调头 180 度再用主推点火减速。然而某些体态臃肿、不便于急转的巨船，或满载严禁剧烈甩动的精密货物时，反推引擎可让舰船在航向不变的前提下平稳施加反向制动推力。"
+	description "	因反推喷口必须朝向舰艏方向，此类装置须占装在武器载荷区，而非传统引擎舱室。"
+
+
+
+outfit "Chipmunk Plasma Thruster"
+	category "Engines"
+	series "Engines"
+	index 01101
+	"cost" 20000
+	thumbnail "outfit/tiny plasma thruster"
+	"mass" 20
+	"outfit space" -20
+	"engine capacity" -20
+	"thrust" 21.75
+	"thrusting energy" 1.0
+	"thrusting heat" 1.8
+	"flare sprite" "effect/plasma flare/tiny"
+		"frame rate" 5
+	"flare sound" "plasma tiny"
+	description "三角洲动力（Delta V）公司旗下尺寸最小的等离子推进器，专为轻盈紧凑的歼击机与入门级截击舰研制。"
+	description "	同等体积下，等离子引擎输出推力高于离子引擎，但能量转换率偏低且积热更快。"
+
+outfit "Greyhound Plasma Thruster"
+	category "Engines"
+	series "Engines"
+	index 01111
+	"cost" 45000
+	thumbnail "outfit/small plasma thruster"
+	"mass" 34
+	"outfit space" -34
+	"engine capacity" -34
+	"thrust" 38.85
+	"thrusting energy" 1.8
+	"thrusting heat" 3.4
+	"flare sprite" "effect/plasma flare/small"
+		"frame rate" 6
+	"flare sound" "plasma small"
+	description "这款中等出力推进器专为小型舰船与中轻型货舰设计。出厂装货板条箱上印着一只风格化的飞奔灵缇卡通标志。"
+	description "	同等体积下，等离子引擎输出推力高于离子引擎，但能量转换率偏低且积热更快。"
+
+outfit "Impala Plasma Thruster"
+	category "Engines"
+	series "Engines"
+	index 01121
+	"cost" 99000
+	thumbnail "outfit/medium plasma thruster"
+	"mass" 58
+	"outfit space" -58
+	"engine capacity" -58
+	"thrust" 69.9
+	"thrusting energy" 3.2
+	"thrusting heat" 6.5
+	"flare sprite" "effect/plasma flare/medium"
+		"frame rate" 7
+	"flare sound" "plasma medium"
+	description "高角羚级主推进器推力颇为强劲，足以驱动中小型主力舰；不过安装前最好给舰内补足额外散热冷却装置，否则热载荷极易过载。"
+	description "	同等体积下，等离子引擎输出推力高于离子引擎，但能量转换率偏低且积热更快。"
+
+outfit "Orca Plasma Thruster"
+	category "Engines"
+	series "Engines"
+	index 01131
+	"cost" 217000
+	thumbnail "outfit/large plasma thruster"
+	"mass" 98
+	"outfit space" -98
+	"engine capacity" -98
+	"thrust" 128.4
+	"thrusting energy" 5.8
+	"thrusting heat" 12.3
+	"flare sprite" "effect/plasma flare/large"
+		"frame rate" 8
+	"flare sound" "plasma large"
+	description "这具猛兽引擎的耗电量惊人——倘若船上没有配置像样的裂变或聚变核反应堆，大概率根本带不动它，但由此换来的加速力场同样傲视群雄。"
+	description "	同等体积下，等离子引擎输出推力高于离子引擎，但能量转换率偏低且积热更快。"
+
+outfit "Tyrant Plasma Thruster"
+	category "Engines"
+	series "Engines"
+	index 01141
+	"cost" 389000
+	thumbnail "outfit/huge plasma thruster"
+	"mass" 129
+	"outfit space" -129
+	"engine capacity" -129
+	"thrust" 180.225
+	"thrusting energy" 8.6
+	"thrusting heat" 19.1
+	"flare sprite" "effect/plasma flare/huge"
+		"frame rate" 9
+	"flare sound" "plasma huge"
+	description "运载这台引擎的巨型包装箱上绘有一只露着满嘴锋利得不合常理獠牙、咧嘴狞笑的霸王龙。全银河没几艘巨舰大到需要它，更没几艘能塞得下它。"
+	description "	同等体积下，等离子引擎输出推力高于离子引擎，但能量转换率偏低且积热更快。"
+
+
+outfit "Chipmunk Plasma Steering"
+	category "Engines"
+	series "Engines"
+	index 01100
+	"cost" 16000
+	thumbnail "outfit/tiny plasma steering"
+	"mass" 15
+	"outfit space" -15
+	"engine capacity" -15
+	"turn" 460.5
+	"turning energy" .5
+	"turning heat" 1.1
+	"steering flare sprite" "effect/plasma flare/tiny"
+		"frame rate" 5
+	"steering flare sound" "plasma tiny"
+	description "三角洲动力打造的最小型号等离子姿态系统。货箱外包装上印着一只看上去明显咖啡因严重超标的躁动花栗鼠卡通画。"
+	description "	同等体积下，等离子引擎输出推力高于离子引擎，但能量转换率偏低且积热更快。"
+
+outfit "Greyhound Plasma Steering"
+	category "Engines"
+	series "Engines"
+	index 01110
+	"cost" 36000
+	thumbnail "outfit/small plasma steering"
+	"mass" 26
+	"outfit space" -26
+	"engine capacity" -26
+	"turn" 885
+	"turning energy" 0.9
+	"turning heat" 2.1
+	"steering flare sprite" "effect/plasma flare/small"
+		"frame rate" 6
+	"steering flare sound" "plasma small"
+	description "灵缇级等离子推进序列是三角洲动力最畅销的拳头产品，完美契合绝大多数小型星舰的机动需求。"
+	description "	同等体积下，等离子引擎输出推力高于离子引擎，但能量转换率偏低且积热更快。"
+
+outfit "Impala Plasma Steering"
+	category "Engines"
+	series "Engines"
+	index 01120
+	"cost" 79000
+	thumbnail "outfit/medium plasma steering"
+	"mass" 43
+	"outfit space" -43
+	"engine capacity" -43
+	"turn" 1699.5
+	"turning energy" 1.6
+	"turning heat" 4.1
+	"steering flare sprite" "effect/plasma flare/medium"
+		"frame rate" 7
+	"steering flare sound" "plasma medium"
+	description "高角羚级等离子姿态引擎足以胜任主流货舰以及除超重型主力舰外的绝大多数战舰，且机身紧凑度远胜辛迪加出品的同类离子姿态系统。"
+	description "	同等体积下，等离子引擎输出推力高于离子引擎，但能量转换率偏低且积热更快。"
+
+outfit "Orca Plasma Steering"
+	category "Engines"
+	series "Engines"
+	index 01130
+	"cost" 174000
+	thumbnail "outfit/large plasma steering"
+	"mass" 74
+	"outfit space" -74
+	"engine capacity" -74
+	"turn" 3424.5
+	"turning energy" 2.9
+	"turning heat" 7.7
+	"steering flare sprite" "effect/plasma flare/large"
+		"frame rate" 8
+	"steering flare sound" "plasma large"
+	description "虎鲸级姿态引擎能让一艘中型舰只拥有近乎舰载战机的瞬时转向手感，其充沛力矩亦足以托举体量最为庞大的战列巨舰。"
+	description "	同等体积下，等离子引擎输出推力高于离子引擎，但能量转换率偏低且积热更快。"
+
+outfit "Tyrant Plasma Steering"
+	category "Engines"
+	series "Engines"
+	index 01140
+	"cost" 324700
+	thumbnail "outfit/huge plasma steering"
+	"mass" 101
+	"outfit space" -101
+	"engine capacity" -101
+	"turn" 5323.5
+	"turning energy" 4.4
+	"turning heat" 12.5
+	"steering flare sprite" "effect/plasma flare/huge"
+		"frame rate" 9
+	"steering flare sound" "plasma huge"
+	description "与同宗的暴君主推进器一样，暴君级姿态引擎体积之巨、力矩之强，使世间罕有星舰的舱室有余力接纳它。"
+	description "	同等体积下，等离子引擎输出推力高于离子引擎，但能量转换率偏低且积热更快。"
+
+
+outfit "Capybara Reverse Thruster"
+	category "Engines"
+	series "Engines"
+	index 01102
+	"cost" 20000
+	thumbnail "outfit/reverse thruster plasma"
+	"mass" 20
+	"outfit space" -20
+	"weapon capacity" -20
+	"reverse thrust" 21.75
+	"reverse thrusting energy" 1.0
+	"reverse thrusting heat" 1.8
+	"reverse flare sprite" "effect/plasma flare/tiny"
+		"frame rate" 5
+	"reverse flare sound" "plasma tiny"
+	description "庞然巨舰往往很难在短时间内甩身完成 180 度翻转为刹车腾出主喷口。对这类笨重巨舰而言，水豚反推能让船体不经转向直接稳步反向制动减速。"
+	description "	因反推喷口必须朝向舰艏方向，此类装置须占装在武器载荷区，而非传统引擎舱室。"
+
+
+
+outfit "A120 Atomic Thruster"
+	category "Engines"
+	series "Engines"
+	index 01201
+	"cost" 140000
+	thumbnail "outfit/tiny atomic thruster"
+	"mass" 22
+	"outfit space" -22
+	"engine capacity" -22
+	"thrust" 28.02
+	"thrusting energy" 1.8
+	"thrusting heat" 3.5
+	"flare sprite" "effect/atomic flare/tiny"
+		"frame rate" 14
+	"flare sound" "atomic tiny"
+	description "若你手头预算充裕且执意在有限空间里压榨极限加速性能，深空集团研发的原子引擎便是终极答案——前提是你的船载发电堆与主动散热系统能吞下它们惊人的能热胃口。"
+
+outfit "A250 Atomic Thruster"
+	category "Engines"
+	series "Engines"
+	index 01211
+	"cost" 280000
+	thumbnail "outfit/small atomic thruster"
+	"mass" 34
+	"outfit space" -34
+	"engine capacity" -34
+	"thrust" 45.9375
+	"thrusting energy" 3.1
+	"thrusting heat" 6.1
+	"flare sprite" "effect/atomic flare/small"
+		"frame rate" 13
+	"flare sound" "atomic small"
+	description "深空集团的原子推进序列已稳定投产数个世纪，然而高昂的造价与苛刻的供能门槛，使其始终停留在高端小众领域。"
+
+outfit "A370 Atomic Thruster"
+	category "Engines"
+	series "Engines"
+	index 01221
+	"cost" 560000
+	thumbnail "outfit/medium atomic thruster"
+	"mass" 53
+	"outfit space" -53
+	"engine capacity" -53
+	"thrust" 75.375
+	"thrusting energy" 5.1
+	"thrusting heat" 10.3
+	"flare sprite" "effect/atomic flare/medium"
+		"frame rate" 12
+	"flare sound" "atomic medium"
+	description "体量紧凑到轻型战舰或货船皆可轻松装配，出力却充沛得足以推动除了超巨型母舰之外的几乎所有舰型——当然，这等跨代性能的售价同样令人肉痛。"
+
+outfit "A520 Atomic Thruster"
+	category "Engines"
+	series "Engines"
+	index 01231
+	"cost" 1120000
+	thumbnail "outfit/large atomic thruster"
+	"mass" 82
+	"outfit space" -82
+	"engine capacity" -82
+	"thrust" 122.85
+	"thrusting energy" 8.3
+	"thrusting heat" 17.4
+	"flare sprite" "effect/atomic flare/large"
+		"frame rate" 11
+	"flare sound" "atomic large"
+	description "只要战舰尾部安上整套深空原子引擎，便足够令全银河半数驾驶员眼红。在人类已知的全部常规宇航动力科技中，没有任何装置能以如此微小的结构容积爆发出如此骇人的推力密度。"
+
+outfit "A860 Atomic Thruster"
+	category "Engines"
+	series "Engines"
+	index 01241
+	"cost" 2240000
+	thumbnail "outfit/huge atomic thruster"
+	"mass" 127
+	"outfit space" -127
+	"engine capacity" -127
+	"thrust" 199.95
+	"thrusting energy" 13.3
+	"thrusting heat" 29.1
+	"flare sprite" "effect/atomic flare/huge"
+		"frame rate" 10
+	"flare sound" "atomic huge"
+	description "A860 原子主推进器代表了人类现役民用与军用市场所能触及的推进推力巅峰，尺寸却远比同档次常规推进器纤巧。不过装舰前，你十有八九得一并升级反应堆与散热矩阵。"
+
+
+outfit "A125 Atomic Steering"
+	category "Engines"
+	series "Engines"
+	index 01200
+	"cost" 120000
+	thumbnail "outfit/tiny atomic steering"
+	"mass" 16
+	"outfit space" -16
+	"engine capacity" -16
+	"turn" 603
+	"turning energy" 0.9
+	"turning heat" 2.2
+	"steering flare sprite" "effect/atomic flare/tiny"
+		"frame rate" 14
+	"steering flare sound" "atomic tiny"
+	description "深空原子引擎是星海顶尖精锐座驾的标配象征——一套顶级原子推进器的报价盖过宿主整艘星舰裸船体，在高端整备库里并不稀奇。"
+
+outfit "A255 Atomic Steering"
+	category "Engines"
+	series "Engines"
+	index 01210
+	"cost" 240000
+	thumbnail "outfit/small atomic steering"
+	"mass" 25
+	"outfit space" -25
+	"engine capacity" -25
+	"turn" 1056
+	"turning energy" 1.5
+	"turning heat" 3.7
+	"steering flare sprite" "effect/atomic flare/small"
+		"frame rate" 13
+	"steering flare sound" "atomic small"
+	description "当你榨尽减重、改装甚至更换船体的所有常规手段，只为压出最后一丝转向灵敏度时，或许是时候斥巨资购入一套原子发动机了。"
+
+outfit "A375 Atomic Steering"
+	category "Engines"
+	series "Engines"
+	index 01220
+	"cost" 480000
+	thumbnail "outfit/medium atomic steering"
+	"mass" 38
+	"outfit space" -38
+	"engine capacity" -38
+	"turn" 1833
+	"turning energy" 2.5
+	"turning heat" 6.3
+	"steering flare sprite" "effect/atomic flare/medium"
+		"frame rate" 12
+	"steering flare sound" "atomic medium"
+	description "赏金猎人以及所有依靠速度差抢占交战先手的星际船长，夜深人静时梦里几乎都盘算着何时能攒够钱换上一套深空原子推进。"
+
+outfit "A525 Atomic Steering"
+	category "Engines"
+	series "Engines"
+	index 01230
+	"cost" 960000
+	thumbnail "outfit/large atomic steering"
+	"mass" 60
+	"outfit space" -60
+	"engine capacity" -60
+	"turn" 3151.5
+	"turning energy" 4.1
+	"turning heat" 10.5
+	"steering flare sprite" "effect/atomic flare/large"
+		"frame rate" 11
+	"steering flare sound" "atomic large"
+	description "这套来自深空星区的原子姿态系统能让轻中型战舰调头快若游隼；而对大中型舰只而言，换装高集成原子推进所省出的宝贵舱容，更能全部转化作火炮或护盾余量。"
+
+outfit "A865 Atomic Steering"
+	category "Engines"
+	series "Engines"
+	index 01240
+	"cost" 1920000
+	thumbnail "outfit/huge atomic steering"
+	"mass" 92
+	"outfit space" -92
+	"engine capacity" -92
+	"turn" 5395.5
+	"turning energy" 6.6
+	"turning heat" 17.5
+	"steering flare sprite" "effect/atomic flare/huge"
+		"frame rate" 10
+	"steering flare sound" "atomic huge"
+	description "许多星航工程师将原子推进列为深空工业皇冠上最耀眼的明珠。尽管高不可攀的造价使其仅见于少数精锐座舰，但整片星海几乎没有船长不渴望终有一日为旗舰配齐整套原子机群。"
+
+
+outfit "AR120 Reverse Thruster"
+	category "Engines"
+	series "Engines"
+	index 01202
+	"cost" 140000
+	thumbnail "outfit/reverse thruster"
+	"mass" 22
+	"outfit space" -22
+	"weapon capacity" -22
+	"reverse thrust" 28.02
+	"reverse thrusting energy" 1.8
+	"reverse thrusting heat" 3.5
+	"reverse flare sprite" "effect/atomic flare/tiny"
+		"frame rate" 14
+	"reverse flare sound" "atomic tiny"
+	description "专为执意演练高难度战术机动动作的精锐驾驶员设计——加装这具原子反推后，你的战舰可在不偏转舰艏火炮轴线的前提下直接向后高速拉升脱离。"
+	description "	因反推喷口必须朝向舰艏方向，此类装置须占装在武器载荷区，而非传统引擎舱室。"

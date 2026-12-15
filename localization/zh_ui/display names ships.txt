@@ -1,0 +1,266 @@
+# Display-name translations for ships (C++ retains English internal IDs & save keys).
+# Batch 3B: Human space ships (base models, Marauder variants, mission specials, Kestrel)
+
+tip "display name: ship: Aerie"
+	"鹰巢轻母"
+
+tip "display name: ship: Argosy"
+	"阿尔戈西武装商船"
+
+tip "display name: ship: Arrow"
+	"矢箭高速艇"
+
+tip "display name: ship: Asteroid"
+	"小行星（任务实体）"
+
+tip "display name: ship: Auxiliary"
+	"海军大型补给舰"
+
+tip "display name: ship: Bactrian"
+	"双峰驼城市舰"
+
+tip "display name: ship: Barb"
+	"倒刺战机"
+
+tip "display name: ship: Bastion"
+	"堡垒护航战舰"
+
+tip "display name: ship: Behemoth"
+	"巨兽重型货舰"
+
+tip "display name: ship: Berserker"
+	"狂飙截击舰"
+
+tip "display name: ship: Blackbird"
+	"黑鹂客运舰"
+
+tip "display name: ship: Bounder"
+	"跃界侦察舰"
+
+tip "display name: ship: Boxwing"
+	"箱翼货运机"
+
+tip "display name: ship: Bulk Freighter"
+	"巨型散货舰"
+
+tip "display name: ship: Bulwark"
+	"壁垒改装舰"
+
+tip "display name: ship: Carrier"
+	"海军航空母舰"
+
+tip "display name: ship: Class C Freighter"
+	"C级伪装货舰"
+
+tip "display name: ship: Clipper"
+	"飞剪快船"
+
+tip "display name: ship: Combat Drone"
+	"战斗无人机"
+
+tip "display name: ship: Container Transport"
+	"集装箱巨轮"
+
+tip "display name: ship: Corvette"
+	"轻型护卫舰"
+
+tip "display name: ship: Cruiser"
+	"海军巡洋舰"
+
+tip "display name: ship: Cutthroat"
+	"割喉改装船"
+
+tip "display name: ship: Dagger"
+	"匕首歼击机"
+
+tip "display name: ship: Dreadnought"
+	"无畏战列舰"
+
+tip "display name: ship: Dropship"
+	"空降突击艇"
+
+tip "display name: ship: Emergency Shuttle"
+	"应急救生艇"
+
+tip "display name: ship: Enforcer"
+	"执法官级"
+
+tip "display name: ship: Falcon"
+	"游隼重战舰"
+
+tip "display name: ship: Finch"
+	"雀雏歼击机"
+
+tip "display name: ship: Firebird"
+	"火鸟战舰"
+
+tip "display name: ship: Flivver"
+	"极光超跑艇"
+
+tip "display name: ship: Freighter"
+	"通用货舰"
+
+tip "display name: ship: Frigate"
+	"海军护卫舰"
+
+tip "display name: ship: Fury"
+	"怒火截击舰"
+
+tip "display name: ship: Gunboat"
+	"海军炮艇"
+
+tip "display name: ship: Hallucination"
+	"幻象实体"
+
+tip "display name: ship: Hauler"
+	"拖运货舰 I 型"
+
+tip "display name: ship: Hauler II"
+	"拖运货舰 II 型"
+
+tip "display name: ship: Hauler III"
+	"拖运货舰 III 型"
+
+tip "display name: ship: Hawk"
+	"苍鹰截击舰"
+
+tip "display name: ship: Headhunter"
+	"赏金猎手级"
+
+tip "display name: ship: Heavy Shuttle"
+	"重型穿梭机"
+
+tip "display name: ship: Hogshead"
+	"大桶星际客舰"
+
+tip "display name: ship: Jackal"
+	"豺狼截击舰"
+
+tip "display name: ship: Kestrel"
+	"红隼超级战舰"
+
+tip "display name: ship: Lance"
+	"长枪歼击机"
+
+tip "display name: ship: Leviathan"
+	"利维坦级"
+
+tip "display name: ship: Mammoth"
+	"猛犸重改货舰"
+
+tip "display name: ship: Manta"
+	"蝠鲼战舰"
+
+tip "display name: ship: Marauder Arrow"
+	"劫掠型·矢箭"
+
+tip "display name: ship: Marauder Bounder"
+	"劫掠型·跃界"
+
+tip "display name: ship: Marauder Falcon"
+	"劫掠型·游隼"
+
+tip "display name: ship: Marauder Firebird"
+	"劫掠型·火鸟"
+
+tip "display name: ship: Marauder Leviathan"
+	"劫掠型·利维坦"
+
+tip "display name: ship: Marauder Manta"
+	"劫掠型·蝠鲼"
+
+tip "display name: ship: Marauder Quicksilver"
+	"劫掠型·水银"
+
+tip "display name: ship: Marauder Raven"
+	"劫掠型·渡鸦"
+
+tip "display name: ship: Marauder Splinter"
+	"劫掠型·裂片"
+
+tip "display name: ship: Mining Drone"
+	"采矿无人机"
+
+tip "display name: ship: Modified Argosy"
+	"改装阿尔戈西"
+
+tip "display name: ship: Monitor"
+	"铁甲炮舰"
+
+tip "display name: ship: Mule"
+	"骡马多用途舰"
+
+tip "display name: ship: Nest"
+	"归巢携机舰"
+
+tip "display name: ship: Nighthawk"
+	"夜鹰改型舰"
+
+tip "display name: ship: Osprey"
+	"鹗鹫战舰"
+
+tip "display name: ship: Protector"
+	"守护者重炮舰"
+
+tip "display name: ship: Quicksilver"
+	"水银轻战舰"
+
+tip "display name: ship: Racing Flivver"
+	"雷纳德竞速艇"
+
+tip "display name: ship: Rainmaker"
+	"祈雨导弹舰"
+
+tip "display name: ship: Raven"
+	"渡鸦轻战舰"
+
+tip "display name: ship: Roost"
+	"群巢携机舰"
+
+tip "display name: ship: Saber"
+	"军刀战舰"
+
+tip "display name: ship: Science Drone"
+	"科研无人机"
+
+tip "display name: ship: Scout"
+	"深空侦察舰"
+
+tip "display name: ship: Scrapper"
+	"拼装废铁艇"
+
+tip "display name: ship: Shuttle"
+	"穿梭机"
+
+tip "display name: ship: Skein"
+	"雁阵携机舰"
+
+tip "display name: ship: Sparrow"
+	"麻雀截击机"
+
+tip "display name: ship: Splinter"
+	"裂片中战舰"
+
+tip "display name: ship: Star Barge"
+	"CT-50 星驳船"
+
+tip "display name: ship: Star Queen"
+	"星辰女皇号邮轮"
+
+tip "display name: ship: Sunder"
+	"裂岩采矿舰"
+
+tip "display name: ship: Surveillance Drone"
+	"侦察无人机"
+
+tip "display name: ship: Unknown Ship Type"
+	"未知构型星舰"
+
+tip "display name: ship: Valkyrie"
+	"瓦尔基里改造舰"
+
+tip "display name: ship: Vanguard"
+	"先锋重战舰"
+
+tip "display name: ship: Wasp"
+	"黄蜂截击舰"
