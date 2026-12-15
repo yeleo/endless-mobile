@@ -1,0 +1,487 @@
+# Copyright (c) 2014-2015 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Kestrel Testing"
+	name "实验战舰实弹测试"
+	description "前往<waypoints>星系迎战并瘫痪塔拉泽德公司正在试飞的一艘原型战舰。切勿将其彻底击毁，否则你将失去酬金与优先购舰资格。"
+	source "Wayfarer"
+	waypoint "Umbral"
+	# The Kestrel is a secret that can only be unlocked after completing the rest of the game. Combat rating is used to track gameplay progression.
+	# After finding the Kestrel once, the threshold is lowered so players can use the ship during the human campaign on a later playthrough.
+	# Any requests to reduce the requirements will be rejected.
+	to offer
+		or
+			"combat rating" > 6000
+			and
+				"combat rating" > 2000
+				has "global: unlocked kestrel"
+	
+	on offer
+		conversation
+			`当你在太空港酒馆小憩时，一名男子忽然辨出了你的面容。“<first> <last>舰长！”他激动地起身致意，“久仰大名，您在星海中的辉煌战绩早已传遍四方。”他端起酒杯走过来在你身旁落座。“鄙人查尔斯·阿蒂诺达，塔拉泽德造船公司的首席星舰总设计师。不知您是否愿意帮我们实弹测试一艘全新原型战舰？”`
+			choice
+				`	“说说看，怎么个测试法？”`
+				`	“抱歉，我手头眼下抽不开身。”`
+					defer
+			`	“是这样，”他压低嗓音娓娓道来，“七年前，我曾坠入一场深刻的精神危机。我辞去了塔拉泽德的职务，背囊里只装了一套换洗衣物、一壶清水和几盒应急口粮，只身漂泊银河。边缘星球上一座无政府主义公社收留了我。住满一个月后，村长察觉我心绪难平，邀我进入他们的蒸气静修屋进行‘幻境求索’。我在氤氲热气中陷入深沉恍惚，意识穿梭过无数平行宇宙，目睹了诸多奇诡景象：一柄纯粹由光凝成的剑，一颗幽蓝的太阳，甚至还有……一只威尔士柯基犬在黑进一台终端机？其中不少画面实在晦涩难解。”`
+			choice
+				`	“真是奇妙的幻象。”`
+					goto continue
+				`	“这场所谓静修……该不会掺了违禁致幻剂吧？”`
+			`	他不动声色地岔开你的调侃：“但紧接着，我看见了最震撼的一幕。”`
+				goto kestrel
+			label continue
+			`	“但紧接着，我又看见了最后一幕。”他说。`
+			label kestrel
+			`	他沉默良久，眼底泛起炽热微光：“我看见一艘通体幽暗的星舰，线条之凛冽、优雅，远超我毕生绘过的任何一张蓝图——它正与一艘斑驳赤甲的异星巨舰生死缠斗。就在那一瞬，我明白我必须亲手把它造出来。我搭便船赶回旅者星，低声下气求回了总师旧职，一头扎进船坞。七年寒暑过去，它终于接近完工。所有非破坏性试飞均以满分通过，如今唯独缺最后一道实战抗压检验。而在群星之间，又有谁能比威震八方的战士<first> <last>更适合做它的试剑石？”`
+			choice
+				`	“我很乐意效劳。”`
+					goto test
+				`	“那么，我能得到什么回报？”`
+			`	“一笔极其丰厚的酬金，”他答道，“外加一项独家特权：若您中意，可在第一批下线后优先购入一艘属于您自己的定型舰。”`
+			`	“听起来很公道。”你点头道。`
+			label test
+			`	“太棒了，”他松了口气，“按规矩需要您签几份文件：阵亡免责声明，以及授权我们在日后宣传物料中使用您的姓名与肖像——您懂的，例行法务手续。”`
+			choice
+				`	“没问题。我在哪片空域同它交手？”`
+				`	“抱歉，这类条款我没法签字。”`
+					decline
+			`	“我司主力试飞靶场设在<waypoints>星系，”他解释道，“那艘原型舰外形独一无二，绝不会认错。请您跃迁过去，将其火力瘫痪但切勿摧毁，随后返港向我们反馈测试中暴露出的短板与改良建议。当然，倘若原型舰被彻底炸毁或遭强行夺走，酬金也将一并作废。”`
+				accept
+	
+	npc disable save
+		government "Test Dummy"
+		personality disables staying nemesis heroic
+		system "Umbral"
+		ship "Unknown Ship Type" "Tarazed Prototype"
+	
+	on complete
+		payment 2000000
+		"global: unlocked kestrel" ++
+		conversation
+			`着陆不久，阿蒂诺达便迎上停机坪来见你。“看来您平安凯旋了，”他微笑道，“这仗打得吃力吗？”`
+			choice
+				`	“相当棘手，你们确实造出了一头令人敬畏的钢铁猛兽。”`
+					goto yes
+				`	“说不上多难，恐怕我三两下就把她拆趴下了。”`
+					goto no
+			
+			label yes
+			`	“太令我欣慰了，”他连连点头，“赶在量产线开闸前，我们还有余地做最后一轮微调定型。以您的实战体感，最建议从哪方面着手改进？”`
+				goto changes
+			
+			label no
+			`	“好吧，也难怪，”他自嘲地耸了耸肩，“面对鼎鼎大名的<first> <last>，恐怕银河里没几艘单舰能撑过几个回合。不过在量产开线前，我们仍可做一轮微调优化。您觉得这艘船最该强化哪一项？”`
+				goto changes
+			
+			label changes
+			choice
+				`	“充裕的武器载荷永远是战场上的第一刚需。”`
+					goto weapons
+				`	“应当扩充引擎舱容，确保能塞进顶级推进系统。”`
+					goto engines
+				`	“或许该多下功夫加固护盾强度与龙骨装甲。”`
+					goto shields
+				`	“依我看，这等体格的旗舰多备几座舰载机泊位才够气派。”`
+					goto bays
+			
+			label weapons
+			action
+				set "kestrel: more weapons"
+			`	“明白，”他飞速记下，“我们会设法拓宽武器舱容，保证连最大口径的舰炮都能顺利上舰。”`
+				goto name
+			
+			label engines
+			action
+				set "kestrel: more engines"
+			`	“明白，”他点头应道，“我们会重新排布尾部结构，把推进舱扩到足以容纳最狂暴的超重型引擎。”`
+				goto name
+			
+			label shields
+			action
+				set "kestrel: more shields"
+			`	“收到，”他立刻标注重点，“后续定型我们将全力加厚龙骨装甲并强化护盾发生矩阵。”`
+				goto name
+			
+			label bays
+			action
+				set "kestrel: more bays"
+			`	“很合理，”他思忖着回应，“我们会尝试在主甲板腹内再开辟出额外的舰载机泊位。”`
+				goto name
+			
+			label name
+			`	“这型新战舰定好名字了吗？”你问道。`
+			`	“尚未定名，”他眼前一亮，“您有什么高见？”`
+			choice
+				`	“就叫‘幽魂（Wraith）’吧。”`
+					goto wraith
+				`	“不如叫‘灰雁（Grey Goose）’？”`
+					goto goose
+			
+			label wraith
+			`	“倒也不算差，”他沉吟道，“只是我们塔拉泽德一贯惯例是用动物为舰船命名。还有别的点子吗？”`
+			choice
+				`	“‘恐狼（Dire Wolf）’如何？”`
+					goto wolf
+				`	“叫它‘红隼（Kestrel）’。”`
+					goto kestrel
+			
+			label goose
+			`	“平心而论，它在大气层掠过时轮廓是挺像只展翅大雁，”他干笑两声，“不过这名号实在缺乏震慑力。能来点更凶悍的吗？”`
+			choice
+				`	“那‘收割者（Reaper）’呢？”`
+					goto reaper
+				`	“叫它‘红隼（Kestrel）’。”`
+					goto kestrel
+			
+			label wolf
+			`	“挺霸气，”他摇摇头，“但我们全系战舰——游隼、鹗鹫、苍鹰——清一色都是猛禽。能挑个飞禽名号吗？”`
+			choice
+				`	“不如叫‘灰雁（Grey Goose）’？”`
+					goto goose
+				`	“叫它‘红隼（Kestrel）’。”`
+					goto kestrel
+			
+			label reaper
+			`	“怎么说呢……”他尴尬地搓了搓手，“听起来未免太中二张狂了些。换个名字吧？”`
+			choice
+				`	“就叫‘幽魂（Wraith）’吧。”`
+					goto wraith
+				`	“叫它‘红隼（Kestrel）’。”`
+					goto kestrel
+			
+			label kestrel
+			`	‘红隼’二字刚从你口中吐出，他浑身猛地一震，活像刚挨了一记高压电击。“对！就是它！”他失声低呼，“就叫这个名字！万分感谢，舰长。红隼一经正式投产上市，我定第一时间向您传讯通报，且您的改装建议也会原封不动汇入定型蓝图。”话音未落，他便向你的账户汇入两百万星币测试酬金，祝你在深空旅途中万事顺遂。`
+
+
+
+mission "Kestrel: More Weapons"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "kestrel: more weapons"
+	on offer
+		event "kestrel available: more weapons" 50
+		fail
+
+
+
+mission "Kestrel: More Engines"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "kestrel: more engines"
+	on offer
+		event "kestrel available: more engines" 50
+		fail
+
+
+
+mission "Kestrel: More Shields"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "kestrel: more shields"
+	on offer
+		event "kestrel available: more shields" 50
+		fail
+
+
+
+mission "Kestrel: More Bays"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "kestrel: more bays"
+	on offer
+		event "kestrel available: more bays" 50
+		fail
+
+
+
+mission "Kestrel Available"
+	landing
+	source
+		near "Tarazed" 100
+	to offer
+		has "kestrel available"
+	destination "Wayfarer"
+	on offer
+		conversation
+			branch engines
+				has "kestrel: more engines"
+			
+			branch shields
+				has "kestrel: more shields"
+			
+			branch bays
+				has "kestrel: more bays"
+			
+			scene "thumbnail/kestrelw"
+			``
+				goto message
+			
+			label engines
+			scene "thumbnail/kestrele"
+			``
+				goto message
+			
+			label shields
+			scene "thumbnail/kestrels"
+			``
+				goto message
+				
+			label bays
+			scene "thumbnail/kestrelc"
+			``
+			label message
+			`你收到一封来自塔拉泽德公司总师查尔斯·阿蒂诺达的加密贺电：“<last>舰长，谨欣然告知，我司最新一代主力战舰现已于旅者星船坞正式公开发售。定型设计已全面吸收您在试飞中提供的宝贵意见。再次致谢！”`
+				decline
+
+
+shipyard "Kestrel"
+
+event "kestrel available: more weapons"
+	set "kestrel available"
+	shipyard "Kestrel"
+		"Kestrel (More Weapons)"
+	planet Wayfarer
+		add shipyard "Kestrel"
+event "kestrel available: more engines"
+	set "kestrel available"
+	shipyard "Kestrel"
+		"Kestrel (More Engines)"
+	planet Wayfarer
+		add shipyard "Kestrel"
+event "kestrel available: more shields"
+	set "kestrel available"
+	shipyard "Kestrel"
+		"Kestrel (More Shields)"
+	planet Wayfarer
+		add shipyard "Kestrel"
+event "kestrel available: more bays"
+	set "kestrel available"
+	shipyard "Kestrel"
+		"Kestrel (More Bays)"
+	planet Wayfarer
+		add shipyard "Kestrel"
+
+
+ship "Unknown Ship Type"
+	sprite "ship/kestrel"
+	thumbnail "thumbnail/kestrel"
+	"administrative cost" 7
+	attributes
+		category "Heavy Warship"
+		"cost" 14700000
+		"shields" 19400
+		"hull" 7200
+		"required crew" 64
+		"bunks" 128
+		"mass" 2135
+		"drag" 20.9
+		"heat dissipation" .32
+		"fuel capacity" 500
+		"cargo space" 120
+		"outfit space" 810
+		"weapon capacity" 390
+		"engine capacity" 210
+		weapon
+			"blast radius" 260
+			"shield damage" 2600
+			"hull damage" 1300
+			"hit force" 3900
+	outfits
+		"Particle Cannon" 4
+		"Torpedo Launcher" 2
+		"Torpedo" 60
+		"Heavy Laser Turret" 4
+		
+		"Fusion Reactor"
+		"LP144a Battery Pack"
+		"D94-YV Shield Generator"
+		"Liquid Nitrogen Cooler"
+		"Tactical Scanner" 2
+		
+		"Orca Plasma Thruster"
+		"Orca Plasma Steering"
+		"Hyperdrive"
+	engine 13 170
+	engine -13 170
+	gun -73.5 46 "Torpedo Launcher"
+	gun 73.5 46 "Torpedo Launcher"
+	gun -51 49.5 "Particle Cannon"
+	gun 51 49.5 "Particle Cannon"
+	gun -29.5 52 "Particle Cannon"
+	gun 29.5 52 "Particle Cannon"
+	turret -8 -10.5 "Heavy Laser Turret"
+	turret 8 -10.5 "Heavy Laser Turret"
+	turret -20.5 9 "Heavy Laser Turret"
+	turret 20.5 9 "Heavy Laser Turret"
+	explode "small explosion" 25
+	explode "medium explosion" 35
+	explode "large explosion" 45
+	explode "huge explosion" 30
+	"final explode" "final explosion large"
+
+
+ship "Kestrel"
+	sprite "ship/kestrel"
+	thumbnail "thumbnail/kestrel"
+	"administrative cost" 7
+	attributes
+		category "Heavy Warship"
+		"cost" 14700000
+		"shields" 19400
+		"hull" 7200
+		"required crew" 64
+		"bunks" 128
+		"mass" 2135
+		"drag" 20.9
+		"heat dissipation" .32
+		"fuel capacity" 500
+		"cargo space" 120
+		"outfit space" 810
+		"weapon capacity" 390
+		"engine capacity" 210
+		weapon
+			"blast radius" 260
+			"shield damage" 2600
+			"hull damage" 1300
+			"hit force" 3900
+	outfits
+		"Particle Cannon" 4
+		"Torpedo Launcher" 2
+		"Torpedo" 60
+		"Heavy Laser Turret" 4
+		
+		"Fusion Reactor"
+		"LP144a Battery Pack"
+		"D94-YV Shield Generator"
+		"Liquid Nitrogen Cooler"
+		"Tactical Scanner" 2
+		
+		"Orca Plasma Thruster"
+		"Orca Plasma Steering"
+		"Hyperdrive"
+	engine 13 170
+	engine -13 170
+	gun -73.5 46 "Torpedo Launcher"
+	gun 73.5 46 "Torpedo Launcher"
+	gun -51 49.5 "Particle Cannon"
+	gun 51 49.5 "Particle Cannon"
+	gun -29.5 52 "Particle Cannon"
+	gun 29.5 52 "Particle Cannon"
+	turret -8 -10.5 "Heavy Laser Turret"
+	turret 8 -10.5 "Heavy Laser Turret"
+	turret -20.5 9 "Heavy Laser Turret"
+	turret 20.5 9 "Heavy Laser Turret"
+	bay "Fighter" -46 106 under
+		"launch effect" "human internal"
+	bay "Fighter" 46 106 under
+		"launch effect" "human internal"
+	explode "small explosion" 25
+	explode "medium explosion" 35
+	explode "large explosion" 45
+	explode "huge explosion" 30
+	"final explode" "final explosion large"
+	description "数年前，塔拉泽德造船公司首席总师在一次洗心冥想的蒸气静修中骤然陷入恍惚，神游至一处独立于现实时空之外的异界维度。在那个超越现实的幻境里，他窥见一艘线条诡谲却高贵优雅到令人窒息的超级星舰。回归现实后，心神震撼的总师重燃使命感，耗尽整整七年光阴将“红隼”变成冷冰冰、会吐火的钢铁奇迹。"
+
+
+ship "Kestrel" "Kestrel (More Engines)"
+	sprite "ship/kestrele"
+	thumbnail "thumbnail/kestrele"
+	add attributes
+		"drag" -1.9
+		"fuel capacity" 100
+		"engine capacity" 30
+	engine 13 170
+	engine -13 170
+	engine 24.5 160 0.4
+	engine -24.5 160 0.4
+
+ship "Kestrel" "Kestrel (More Shields)"
+	sprite "ship/kestrels"
+	thumbnail "thumbnail/kestrels"
+	add attributes
+		"shields" 3000
+		"hull" 1500
+		"heat dissipation" .032
+
+ship "Kestrel" "Kestrel (More Weapons)"
+	sprite "ship/kestrelw"
+	thumbnail "thumbnail/kestrelw"
+	add attributes
+		"weapon capacity" 40
+	gun -76.5 49
+	gun 76.5 49
+	gun -73.5 46 "Torpedo Launcher"
+	gun 73.5 46 "Torpedo Launcher"
+	gun -55.5 52.5
+	gun 55.5 52.5
+	gun -51 49.5 "Particle Cannon"
+	gun 51 49.5 "Particle Cannon"
+	gun -33 55
+	gun 33 55
+	gun -29.5 52 "Particle Cannon"
+	gun 29.5 52 "Particle Cannon"
+	turret -8 -10.5 "Heavy Laser Turret"
+	turret 8 -10.5 "Heavy Laser Turret"
+	turret -20.5 9 "Heavy Laser Turret"
+	turret 20.5 9 "Heavy Laser Turret"
+
+ship "Kestrel" "Kestrel (More Bays)"
+	sprite "ship/kestrelc"
+	thumbnail "thumbnail/kestrelc"
+	add attributes
+		"mass" 60
+		"weapon capacity" -20
+	outfits
+		"Particle Cannon" 2
+		"Torpedo Launcher" 2
+		"Torpedo" 60
+		"Heavy Laser Turret" 4
+		
+		"Fusion Reactor"
+		"LP144a Battery Pack"
+		"D94-YV Shield Generator"
+		"Liquid Nitrogen Cooler"
+		"Tactical Scanner" 2
+		
+		"Orca Plasma Thruster"
+		"Orca Plasma Steering"
+		"Hyperdrive"
+	gun -73.5 46 "Torpedo Launcher"
+	gun 73.5 46 "Torpedo Launcher"
+	gun -29.5 52 "Particle Cannon"
+	gun 29.5 52 "Particle Cannon"
+	turret -8 -10.5 "Heavy Laser Turret"
+	turret 8 -10.5 "Heavy Laser Turret"
+	turret -20.5 9 "Heavy Laser Turret"
+	turret 20.5 9 "Heavy Laser Turret"
+	bay "Fighter" -46 106
+		"launch effect" "human internal"
+	bay "Fighter" 46 106
+		"launch effect" "human internal"
+	bay "Fighter" -62 78
+		"launch effect" "human internal"
+	bay "Fighter" 62 78
+		"launch effect" "human internal"
+	bay "Fighter" -56 70
+		"launch effect" "human internal"
+	bay "Fighter" 56 70
+		"launch effect" "human internal"

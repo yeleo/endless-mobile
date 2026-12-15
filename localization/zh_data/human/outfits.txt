@@ -1,0 +1,606 @@
+# Copyright (c) 2014 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+outfit "Cooling Ducts"
+	plural "Cooling Ducts"
+	category "Systems"
+	series "Cooling"
+	index 01010
+	cost 10000
+	thumbnail "outfit/cooling ducts"
+	"mass" 5
+	"outfit space" -5
+	"cooling" 5
+	description "竭力往舰体内塞满高功率装备时，难免遭遇热载荷超标、系统频频触发过热停机保护的窘境。此时，便是加装散热导管的时刻了。"
+
+outfit "Water Coolant System"
+	category "Systems"
+	series "Cooling"
+	index 01020
+	cost 25000
+	thumbnail "outfit/water cooling"
+	"mass" 10
+	"outfit space" -10
+	"cooling" 12
+	description "在普通散热导管基础上的进阶方案：通过冷却液泵将循环水不断送往高温核心舱与舰体外表辐射翼之间进行热交换，将热量均匀导出。"
+
+outfit "Liquid Nitrogen Cooler"
+	category "Systems"
+	series "Cooling"
+	index 01030
+	cost 60000
+	thumbnail "outfit/liquid nitrogen"
+	"mass" 20
+	"outfit space" -20
+	"cooling" 29
+	description "应对高热负荷星舰的冷酷解法。这套液氮强冷机组足以吞吐绝大多数猛烈火力与大功率推进系统产生的巨量废热。"
+
+outfit "Liquid Helium Cooler"
+	category "Systems"
+	series "Cooling"
+	index 01040
+	cost 150000
+	thumbnail "outfit/liquid helium"
+	"mass" 40
+	"outfit space" -40
+	"cooling" 69
+	description "液氦深冷代表了常规宇航热控技术的终极高度。考虑到它体格硕大、极为占用装备空间，大多数船长宁可换装低发热组件；可若非要在狭小躯壳里驾驭极端火力，这套深冷机能消化几乎一切热浪。"
+
+
+outfit "D14-RN Shield Generator"
+	category "Systems"
+	series "Shields"
+	index 01010
+	cost 20000
+	thumbnail "outfit/tiny shield"
+	"mass" 15
+	"outfit space" -15
+	"shield generation" .2
+	"shield energy" .2
+	description "舰载战机、轻型截击舰与各类民用星舰的制式标准护盾发生器。虽然理论上飞船也可不设自充能、仅靠停泊港口补充护盾矩阵，但在瞬息万变的深空航道里，自带一台发生器远比空出那几吨空间来得性命攸关。"
+
+outfit "D23-QP Shield Generator"
+	category "Systems"
+	series "Shields"
+	index 01020
+	cost 35000
+	thumbnail "outfit/small shield"
+	"mass" 22
+	"outfit space" -22
+	"shield generation" .32
+	"shield energy" .32
+	description "出力略胜寻常小型护盾发生器一筹的强化型号。一旦陷入拉锯纠缠，高出的那一截充能速率往往便成了扭转生死的筹码——虽然要把庞大护盾池彻底注满依然漫长。"
+
+outfit "D41-HY Shield Generator"
+	category "Systems"
+	series "Shields"
+	index 01030
+	cost 65000
+	thumbnail "outfit/medium shield"
+	"mass" 30
+	"outfit space" -30
+	"shield generation" .51
+	"shield energy" .51
+	description "专为频繁直面炮火的战舰，或护盾基数极为深厚、用小型发生器补盾遥遥无期的大型星舰而设计的高输出护盾发生器。"
+
+outfit "D67-TM Shield Generator"
+	category "Systems"
+	series "Shields"
+	index 01040
+	cost 120000
+	thumbnail "outfit/large shield"
+	"mass" 45
+	"outfit space" -45
+	"shield generation" .82
+	"shield energy" .82
+	description "充能功率极为充沛——面对火力单薄的轻型敌舰时，敌方炮火摧枯拉朽倾泻半天，甚至赶不上你护盾矩阵自动愈合的脚步。"
+
+outfit "D94-YV Shield Generator"
+	category "Systems"
+	series "Shields"
+	index 01050
+	cost 200000
+	thumbnail "outfit/huge shield"
+	"mass" 60
+	"outfit space" -60
+	"shield generation" 1.31
+	"shield energy" 1.31
+	description "人类现役工业体系能够造出的最高规格民防兼军用护盾发生器。受限于惊人体积，多见于主力重舰；若肯舍弃部分火炮或引擎舱容，将其强行塞进中型舰壳亦非绝无可能。"
+
+outfit "S-270 Regenerator"
+	category "Systems"
+	series "Shields"
+	index 01060
+	cost 220000
+	thumbnail "outfit/small regenerator"
+	"mass" 12
+	"outfit space" -12
+	"shield generation" .6
+	"shield energy" .6
+	"energy consumption" .3
+	"heat generation" 2
+	description "护盾再生器通过精细微调力场拓扑几何构型，令护盾能量更易重组塑形、从而大幅加速回充；代价则是场强维系效率下跌——即便处于待机满盾状态，再生器也会持续抽吸全舰电力并释放额外废热。"
+
+outfit "S-970 Regenerator"
+	category "Systems"
+	series "Shields"
+	index 01070
+	cost 800000
+	thumbnail "outfit/large regenerator"
+	"mass" 37
+	"outfit space" -37
+	"shield generation" 2.3
+	"shield energy" 2.3
+	"energy consumption" .9
+	"heat generation" 6
+	description "S-970 属于高阶快速再生护盾科技产物。美中不足的是它耗能颇巨，且拓扑调制带来的高频场能反馈会使机组内部不断蓄积热能——哪怕整面护盾完好如初亦不休止。"
+
+
+outfit "Small Radar Jammer"
+	category "Systems"
+	series "Jammers"
+	index 01010
+	cost 24000
+	thumbnail "outfit/small radar jammer"
+	"mass" 4
+	"outfit space" -4
+	"radar jamming" 2
+	description "专用于压制“响尾蛇”及一切依赖主动雷达波束锁敌导弹的电子对抗干挠机，有一定概率迫使来袭弹头迷失目标、凌空失锁。"
+
+outfit "Large Radar Jammer"
+	category "Systems"
+	series "Jammers"
+	index 01020
+	cost 138000
+	thumbnail "outfit/large radar jammer"
+	"mass" 14
+	"outfit space" -14
+	"radar jamming" 10
+	description "大功率电子噪音压制机，令任何主动雷达制导导弹都极难稳固咬死你的信号特征；但对依靠光学制导或锁定引擎红外热羽流的弹药毫无用处。"
+
+
+outfit "Ramscoop"
+	category "Systems"
+	series "Ramscoops"
+	index 01010
+	cost 60000
+	thumbnail "outfit/ramscoop"
+	"mass" 10
+	"outfit space" -10
+	"ramscoop" 1
+	description "大航海开拓初期，星舰往往需穿越五六座荒凉恒星系才能撞见一处可补给的殖民港，能够直接从恒星风等离子体中捕集氢能补充燃料罐的冲压采集器曾是保命圣物。船体上虽可加装多台，但边际收益会随台数递增而迅速衰减。"
+	description "	不同光谱型恒星喷涌的太阳风丰度迥异，但无一例外，离日心越近捕集速率越快。作为保底救生设计，所有星舰皆可贴近恒星缓慢汲取微弱燃料；加装此采集器则能令加注速度呈数量级飙升。"
+
+outfit "Catalytic Ramscoop"
+	category "Systems"
+	series "Ramscoops"
+	index 01020
+	cost 320000
+	thumbnail "outfit/catalytic ramscoop"
+	"mass" 16
+	"outfit space" -16
+	"ramscoop" 7
+	description "随着人类星区早已港网密布，星际冲压技术沉睡数百年鲜有革新；然而自由世界战事重新切断了多条补给线，深空星区的工程师趁势推出这款催化增效型采集器，以维系远洋商队在封闭航线上的自持生存。"
+
+outfit "Hyperdrive"
+	category "Systems"
+	series "Drives"
+	index 10
+	cost 50000
+	thumbnail "outfit/hyperdrive"
+	"mass" 20
+	"outfit space" -20
+	"jump speed" .2
+	"jump fuel" 100
+	"hyperdrive" 1
+	description "这只幽暗诡秘的金属方匣静静蛰伏在星舰最核心舱位，仿佛独自酝酿着人类无法揣度的深思。跃迁启程的一瞬，它会在内部引爆足以抹平一座巨型都会的剧烈核聚变，却又不可思议地将整场狂暴炸裂精确塞进常规时空的褶皱夹缝里——一如姬蜂将卵产进橡树叶脉之中；你的星舰便乘着那道被折弯的时空涟漪瞬间渡越光年。"
+	description "	坊间传言，放眼当今茫茫人海，真正洞悉超空间引擎底层机理的人类不过寥寥十来位。"
+
+outfit "Scram Drive"
+	category "Systems"
+	series "Drives"
+	index 20
+	cost 90000
+	thumbnail "outfit/scram drive"
+	"mass" 30
+	"outfit space" -30
+	"scram drive" .2
+	"jump fuel" 150
+	"hyperdrive" 1
+	description "快切超空间引擎对跃迁入轨态做了高容差改型——即便舰船仍处在高速飞掠航姿下亦能强行起跳，代价仅是多烧一笔超空间燃料。遭海盗铁钳追杀或争分夺秒赶赴战场时，这毫秒级接续起跳的优势足可决定生死。"
+
+outfit "Jump Drive"
+	category "Systems"
+	series "Drives"
+	index 30
+	cost 1000000
+	thumbnail "outfit/jump drive"
+	"mass" 20
+	"outfit space" -20
+	"jump speed" .3
+	"jump fuel" 200
+	"jump drive" 1
+	description "空间跃迁引擎的运行法则至今仍是一个彻头彻尾的黑箱谜团。人类顶尖物理学界能探明的极限，也只知道装置中心封印着某种本不可能在常态宇宙稳态存在的奇异物质场——一旦强行拆解外壳，约束力场便瞬间坍缩，内置核心物质亦如蒸发般消弭无踪。因而多年来尽管屡有战损缴获，逆向仿制却始终颗粒无收。"
+
+outfit "Jump Drive (Broken)"
+	plural "Jump Drives (Broken)"
+	series "Drives"
+	index 40
+	category "Systems"
+	cost 25000
+	thumbnail "outfit/jump drive (broken)"
+	"mass" 20
+	"outfit space" -20
+	description "空间跃迁引擎的奥秘本就讳莫如深，眼前这具更是扭曲变形、彻底报废。它已无法再激发任何跃迁通道，或许仅剩一点科研切片解剖的残余价值。"
+
+
+outfit "Cargo Scanner"
+	category "Systems"
+	series "Scanners"
+	index 01020
+	cost 8000
+	thumbnail "outfit/cargo scanner"
+	"mass" 1
+	"outfit space" -1
+	"cargo scan power" 9
+	"cargo scan efficiency" 5
+	description "只要将与锁定目标的相对距离抵近至有效阈值，便可用主动渗透波束透视对方货舱的在载品目。各地治安巡逻舰常借此查缉违禁品；并联多台仪器可提升探测距离与解码速率。"
+
+outfit "Outfit Scanner"
+	category "Systems"
+	series "Scanners"
+	index 01030
+	cost 24000
+	thumbnail "outfit/outfit scanner"
+	"mass" 2
+	"outfit space" -2
+	"outfit scan power" 25
+	"outfit scan efficiency" 15
+	description "前提是你敢冒着挨炮的风险靠近敌舰——启动后可直接反演测绘出目标舰壳内部装配的全套系统与武器清单，共和国海军常凭它查缴非法军械。并联加装可延展作用半径并加快扫描进度。"
+
+outfit "Asteroid Scanner"
+	category "Systems"
+	series "Scanners"
+	index 01010
+	cost 61000
+	thumbnail "outfit/asteroid scanner"
+	"mass" 6
+	"outfit space" -6
+	"asteroid scan power" 40
+	description "专用天体光谱解析阵列，可对周边小行星带岩体进行无损透射成像，精准标定内含高价值稀有矿脉的目标岩块。"
+
+outfit "Tactical Scanner"
+	category "Systems"
+	series "Scanners"
+	index 01040
+	cost 144000
+	thumbnail "outfit/tactical scanner"
+	"mass" 4
+	"outfit space" -4
+	"tactical scan power" 32
+	description "能实时截取邻近目标的余油量、电网蓄能、热负载水平及舰员在编人数。数百年来这种战场感知利器始终由海军垄断列装，直到近来克拉兹控制论才获准量产以装备地方民兵舰队。"
+
+outfit "Surveillance Pod"
+	category "Systems"
+	series "Scanners"
+	index 01050
+	cost 122500
+	thumbnail "outfit/surveillance pod"
+	"mass" 5
+	"outfit space" -5
+	"outfit scan power" 16
+	"outfit scan efficiency" 20
+	"cargo scan power" 4
+	"cargo scan efficiency" 10
+	"atmosphere scan" 100
+	"tactical scan power" 9
+	description "原为海军无人侦察机量身定制的军用级高集成复合侦测吊舱。好在总线接口沿用了通用军标，你尽可直接将其挂载到自家座舰总线上运作；堆叠多组可放大扫掠距离与成图速度。"
+
+
+outfit "Cloaking Device"
+	category "Unique"
+	series "Functional Unique"
+	index 10
+	cost 1200000
+	"mass" 10
+	"outfit space" -10
+	"cloak" .01
+	"cloaking energy" 1
+	"cloaking fuel" .2
+	"cloaked regen multiplier" -1
+	"cloaked repair multiplier" -1
+	"unique" 1
+	"unplunderable" 1
+	description "你明知那台隐蔽力场装置就稳稳铆在舱室里的某处——可无论怎么擦亮眼睛去看，眼前唯有一片空荡。"
+
+
+outfit "Outfits Expansion"
+	category "Systems"
+	series "Expansions"
+	index 20
+	cost 50000
+	thumbnail "outfit/outfit expansion"
+	"mass" 5
+	"outfit space" 15
+	"cargo space" -20
+	"cooling inefficiency" 1
+	"heat dissipation" -.0065
+	"unplunderable" 1
+	description "拆除部分货舱承重格栅、将其改建为通用设备支架，专为差那几吨容积便可塞进关键系统时救急。须注意：它无法扩张武器载荷与引擎舱容。"
+	description "	遗憾的是，这样大动干戈地拆改舰体内部风道走线，难免会扰乱全舰原本畅通的散热循环通路。"
+
+outfit "Cargo Expansion"
+	category "Systems"
+	series "Expansions"
+	index 10
+	cost 30000
+	thumbnail "outfit/cargo expansion"
+	"mass" 5
+	"cargo space" 15
+	"outfit space" -20
+	"unplunderable" 1
+	description "若你眼里运货吨位远比火炮或护盾要紧，拆出部分设备舱室改造成扩容货舱，便能实打实扩充出大截商运承载力。"
+
+outfit "Bunk Room"
+	category "Systems"
+	series "Passenger"
+	index 20
+	cost 40000
+	thumbnail "outfit/bunk room"
+	"mass" 5
+	"bunks" 4
+	"outfit space" -20
+	"unplunderable" 1
+	description "若急需多挤进几位买票旅客——又或者在策划接舷夺舰前急于扩招突击手编制——大可将原本预留给机械装置的装备舱腾改作标准乘员舱室。"
+
+outfit "Small Bunk Room"
+	category "Systems"
+	series "Passenger"
+	index 10
+	cost 20000
+	thumbnail "outfit/small bunk room"
+	"mass" 3
+	"bunks" 2
+	"outfit space" -12
+	"unplunderable" 1
+	description "只要船长不太计较船员与乘客的体面感受，在发电机轰鸣的后壁塞进一套折叠双层铺、或者干脆在推进器管线之间多吊几张帆布吊床，总能在指缝里挤出几张铺位来。"
+
+outfit "Brig"
+	category "Systems"
+	series "Passenger"
+	index 30
+	cost 40000
+	thumbnail "outfit/brig"
+	"mass" 3
+	"outfit space" -3
+	"unplunderable" 1
+	description "换装特种加厚防爆舱门、电子闭锁与全时监视终端后，普通客舱立刻摇身变为星际囚笼，可用作押运重犯或涉足遭严格取缔的黑市奴隶贩运。在赏金猎人、海盗以及共和国执法押解舰上可谓屡见不鲜。"
+
+outfit "Luxury Accommodations"
+	plural "Luxury Accommodations"
+	category "Systems"
+	series "Passenger"
+	index 40
+	cost 250000
+	thumbnail "outfit/luxury accommodations"
+	"mass" 10
+	"outfit space" -10
+	"required crew" 2
+	"unplunderable" 1
+	description "绝大多数深空航程都枯燥而逼仄。只要肯划出舱室添设净水循坏罐、独立洗浴间、实木饰板与专职乘务员，即便一条平庸客舰也能吸引出手阔绰的高端头等舱贵宾。"
+
+outfit "Fuel Pod"
+	category "Systems"
+	series "Fuel"
+	index 10
+	cost 20000
+	thumbnail "outfit/fuel pod"
+	"mass" 8
+	"outfit space" -8
+	"fuel capacity" 100
+	description "额外附加的一组承压超空间燃料罐，能令星舰在必须降落或采集补给前多支撑一次满额跨星系跃迁。"
+
+outfit "Interference Plating"
+	category "Systems"
+	series "Special Systems"
+	index 01010
+	cost 50000
+	thumbnail "outfit/interference plating"
+	"mass" 4
+	"outfit space" -4
+	"scan interference" .5
+	description "倘若你的货舱常年夹带违禁品或黑市武装，这套散射降噪隔板能显著提高骗过巡逻舰主动扫描仪的概率，甚至连太空港进场安检亦有一定几率蒙混过关——铺装越多，破绽越少。"
+
+
+outfit "Laser Rifle"
+	category "Hand to Hand"
+	series "H2H"
+	index 01010
+	cost 8000
+	thumbnail "outfit/laser rifle"
+	"capture attack" .6
+	"capture defense" .8
+	"unplunderable" 1
+	"can jettison" 1
+	description "相比舰员日常配发的制式防身手枪，高能单兵激光步枪的侵彻杀伤力与指哪打哪的精度皆不可同日而语——船上每多配备一枝，无论是强行接舷夺舰还是舱道肉搏退敌，胜算都将大幅攀升。"
+
+outfit "Fragmentation Grenades"
+	plural "Fragmentation Grenades"
+	category "Hand to Hand"
+	series "H2H"
+	index 01020
+	cost 17000
+	thumbnail "outfit/fragmentation grenades"
+	"capture attack" 1.3
+	"capture defense" .3
+	"unplunderable" 1
+	"can jettison" 1
+	description "游走在星际法规边缘的狭道破门利器。发起接舷突击时，没有什么比一枚破片手雷更适合清空缩在敌舰气闸与交叉火力死角后的顽抗分子；反过来拿来守家虽然险些炸烂自家管线，到底也强过赤手空拳。"
+
+outfit "Security Station"
+	category "Hand to Hand"
+	series "Fortifications"
+	index 01010
+	cost 42000
+	thumbnail "outfit/security station"
+	"mass" 2
+	"outfit space" -2
+	"capture defense" 3.4
+	"unplunderable" 1
+	description "专设于舰内主干廊道节点的可升降特种防御掩体，配带交叉射孔与压制力场，专治企图强登夺舰的暴徒。"
+
+outfit "Nerve Gas"
+	plural "Nerve Gas"
+	category "Hand to Hand"
+	series "H2H"
+	index 01030
+	cost 75000
+	thumbnail "outfit/nerve gas"
+	"capture attack" 2.8
+	"capture defense" .8
+	"scan brightness" 1
+	"illegal" 1000000
+	"unplunderable" 1
+	"can jettison" 1
+	description "为星际公约严令禁绝的恶性化学武器。在执法星域一旦被查获携有神经毒气罐必遭巨额罚款甚至公审；然而若论在夺舰战中用最小自身伤亡以最短时间清空敌舰生命体征，它确实冷酷得无可匹敌……"
+
+outfit "Mug"
+	category "Hand to Hand"
+	series "H2H"
+	index 99010
+	cost 50
+	thumbnail "outfit/mug"
+	"capture attack" .1
+	"unique" 1
+	"unplunderable" 1
+	"can jettison" 1
+	description "真被逼上绝路时……你大概能抡起来砸人吧。"
+
+outfit "Antigrav Glass"
+	category "Hand to Hand"
+	series "H2H"
+	index 99020
+	plural "Antigrav Glasses"
+	cost 25
+	thumbnail "outfit/unknown"
+	"capture attack" .2
+	"unique" 1
+	"unplunderable" 1
+	"can jettison" 1
+	description "杯底焊装了与无人机及反重力托车同源的微缩反推力场模组。通电启动后，杯身便可凭空悬浮着供你小酌，连手指都不必搭上去。"
+	description "	加装底部的力场模块让这只酒杯沉甸甸地压手——万一哪天必须操起喝水家伙事砸晕对面某个壮汉，你隐约觉着它的杀伤力兴许比手边别的杯子更管用那么一丁点。"
+
+outfit "Old Man's Sword"
+	category "Unique"
+	series "H2H"
+	index 99030
+	cost 220000
+	thumbnail "outfit/sword"
+	"capture attack" 1.4
+	"capture defense" 1
+	"unplunderable" 1
+	"unique" 1
+	"can jettison" 1
+	description "数千年前火药统治战场之后，长剑早已退化为仪仗摆设与古董玩意；可眼前这柄古剑却截然不同：剑身看似宽厚沉重，上手却轻盈如羽，刃脊更蚀刻着一列明显不属于任何已知人类语系的幽微铭文。"
+
+outfit "Puny"
+	category "Unique"
+	series "Non-Functional Unique"
+	index 10
+	"display name" `"Puny"`
+	thumbnail "outfit/collar"
+	"unique" 1
+	"can jettison" 1
+	description `一只你从自由星那个鱼龙混杂的赛犬场救出来的小贵宾犬。小家伙似乎已跟你生出深厚依恋，寸步不离守在甲板身侧。`
+	description `	身世来历分明与“波奇（Pookie）”如出一辙，对方主人却坚称“小不点”不是她家那只；再者这小家伙显然受过黑心赛场严格的定点如厕训练，在甲板上乖巧省心得多。`
+
+outfit "Tear of Skade"
+	category "Unique"
+	series "Functional Unique"
+	index 20
+	thumbnail "outfit/skadetear"
+	"cooling" 4
+	"unique" 1
+	"can jettison" 1
+	description "斯堪登加人郑重赠予你的奇异荧光晶石。通体不见任何能量接口，触手却始终透出一股凛冽寒意。"
+
+outfit "Blood of Surtr"
+	category "Unique"
+	series "Functional Unique"
+	index 21
+	thumbnail "outfit/surtrblood"
+	"energy generation" 2
+	"heat generation" 4
+	"unique" 1
+	"can jettison" 1
+	description "伊尔迪科·德里法赠予你的炽光奇石。捧在掌中时，仿佛能听见内部正脉动着灼热高能的微弱嗡鸣。"
+
+
+outfit "Local Map"
+	category "Special"
+	cost 1000
+	thumbnail "outfit/map"
+	"map" 12
+	"map minables" 1
+	description "这枚星图存储芯片完整收录了以本星系为圆心、最邻近十二座恒星系的详尽档案：行星轨道、太空港服务、辖区势力与商贸物价应有尽有。虽然亲身跃迁踏足同样能点亮星图，但赶赴陌生疆域时带上一枚可省下无数冤枉弯路。"
+
+
+outfit "Pilot's License"
+	category "Licenses"
+	series "Licenses"
+	index 01010
+	cost 120000
+	thumbnail "outfit/license"
+	description "在共和国立国将近三百年的大部分岁月里，一个人能否驾驶星舰全看口袋里买不买得起船。可到了世纪之交，共和国议会为扩充财政税基强行颁布法案，勒令所有独立船长都必须高价申领《星舰驾驶员执照》——不用说，这项敛财政策在民间自由商船圈里历来骂声一片。"
+
+outfit "Navy License"
+	category "Licenses"
+	series "Licenses"
+	index 01020
+	thumbnail "outfit/navy license"
+	description "特批私人公民合法购置共和国海军制式舰艇虽属罕见，却也并非孤例。近些年，不少富裕行星更联名向议会递交请愿，争相申购海军战舰扩充本土防卫武备。"
+
+outfit "Navy Auxiliary License"
+	category "Licenses"
+	series "Licenses"
+	index 01030
+	thumbnail "outfit/auxiliary license"
+	description "无论哪种构型的共和国海军大型补给勤务舰，获准落入民间私人船籍名下都是凤毛麟角般的特例。"
+
+outfit "Navy Cruiser License"
+	category "Licenses"
+	series "Licenses"
+	index 01040
+	thumbnail "outfit/navy cruiser license"
+	description "获准私人名义购置海军主力巡洋舰堪称罕见的顶级特权——不仅因重炮火力凶猛，更在于海军巡洋舰历来就是共和国星际武威的实体象征。"
+
+outfit "Navy Carrier License"
+	category "Licenses"
+	series "Licenses"
+	index 01050
+	thumbnail "outfit/navy carrier license"
+	description "过去整整一百年间，能拿到许可将一艘哪怕已除役的海军航空母舰纳入私人船队者，全银河屈指可数。"
+
+outfit "Militia License"
+	category "Licenses"
+	series "Licenses"
+	index 01060
+	thumbnail "outfit/militia license"
+	description "原本是各地地方自卫民兵入役人员的标准航行执照；伴随“自由世界”正式立国建军，它亦成了为南方独立大业效力的授勋凭证，持照人可合法悬挂自由世界旗徽并采购该新兴政权自研的专属主力战舰。"
+
+outfit "City-Ship License"
+	category "Licenses"
+	series "Licenses"
+	index 01070
+	thumbnail "outfit/city-ship license"
+	description "你凑近细细端详执照钢印上的星舰剪影，却辨认不出具体舰型。那或许是一艘远古初代“城市巨舰”——曾背负最早一批人类开拓者跨越深空、将文明之火播撒向群星的巨大方舟。"
