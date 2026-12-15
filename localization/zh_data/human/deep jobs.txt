@@ -1,0 +1,1234 @@
+# Copyright (c) 2014 by Michael Zahniser and Nate Graham
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+phrase "deep mystery cube pickup"
+	word
+		`依密函指示，你`
+		`你`
+	word
+		` `
+	word
+		`启开一具保险保管箱`
+		`拧开一格无人寄存柜`
+	word
+		` `
+	word
+		`（隐于无名空置大库深处）`
+		`（就在你停机坪近旁）`
+	word
+		` `
+	word
+		`并取走了那件神秘货件——那是一枚边长仅两厘米的乌黑立方体，沉重得与其体格极不相称，通体冰冷平滑不见任何印记。`
+	word
+		` `
+	word
+		`怪哉。` 2
+		`诡谲。` 2
+		`余光仿佛扫到一道鬼祟身影正紧盯自己，许是精神太紧绷生出的幻觉吧。`
+		`你隐约听见暗处有人正在无线电低报你的体貌特征，环顾四周却根本觅不见通话人躲在何方。`
+		`迈出门口那一刻，你恰与一名神情凛冽危险的陌生人对上视线——是暗哨盯梢，抑或纯属擦肩巧合？`
+
+phrase "deep mystery cube dropoff payment"
+	word
+		`依密函指示，你`
+	word
+		` `
+	word
+		`将那枚黑方块留在距太空港数公里外的荒寂路边。`
+		`将那枚黑方块塞到一座摇摇欲坠的老旧木塔背面。`
+		`先在进港前的茫茫无人荒原挖土掩埋了那枚黑方块。`
+		`依约把黑方块递给登陆后碰见的第一名街头女乞丐——她一言不发攥入手心转身融入暗巷。`
+		`把黑方块卸在一座空寂货仓内，半天也不见半条人影前来签收。`
+	word
+		``
+		` “能明目张胆挂上太空港委托面板，总归是正经买卖吧……”你暗自安慰道。`
+	word
+		` `
+	word
+		`几乎就在下一秒，你的私人银行终端响起入账蜂鸣：全额<payment>已准时到账——他们究竟如何瞬时核实交割的？`
+
+phrase "deep mystery cube dropoff station payment"
+	word
+		`依密函指示，你`
+	word
+		` `
+	word
+		`将黑方块悄然置入沿途所经第二座物资储物柜内。`
+		`旋开一扇通风口栅格盖板，把黑方块滑入风道深处。`
+		`把黑方块塞进站廊里迎面撞上的第三对游客夫妇手里；对方神色漠然只收不问。`
+		`走过太空港大厅时顺手将黑方块投入指定铜制废纸篓中。`
+		`按暗语指示将黑方块顺着公用洗衣槽口滑落深处。`
+	word
+		``
+		` “能明目张胆挂上太空港委托面板，总归是正经买卖吧……”你暗自安慰道。`
+	word
+		` `
+	word
+		`几乎就在下一秒，你的私人银行终端响起入账蜂鸣：全额<payment>已准时到账——他们究竟如何瞬时核实交割的？`
+
+mission "Mystery Cube Delivery Job Safe [0]"
+	job
+	repeat
+	name `密件投递至<planet>`
+	description `将这件神秘封装包裹送抵<destination>。酬金为<payment>。`
+	source
+		attributes "deep"
+	destination
+		distance 7 16
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Hai" "Quarg"
+		not attributes "station"
+	cargo "未署名密件匣" 1
+	to offer
+		random < 30
+	on accept
+		dialog phrase "deep mystery cube pickup"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"mystery cube" ++
+		payment 5000 1000
+		dialog phrase "deep mystery cube dropoff payment"
+
+
+mission "Mystery Cube Delivery Job Safe [1]"
+	job
+	repeat
+	name `密件投递至<planet>`
+	description `将这件神秘封装包裹送抵<destination>。酬金为<payment>。`
+	source
+		attributes "deep"
+	destination
+		distance 9 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Hai" "Quarg"
+		not attributes "station"
+	cargo "未署名密件匣" 1
+	to offer
+		random < 15
+	on accept
+		dialog phrase "deep mystery cube pickup"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"mystery cube" ++
+		payment 5000 1000
+		dialog phrase "deep mystery cube dropoff payment"
+
+mission "Mystery Cube Delivery Job [0]"
+	job
+	repeat
+	name `密件投递至<planet>`
+	description `将这件神秘封装包裹送抵<destination>。酬金为<payment>。`
+	source
+		attributes "deep"
+	destination
+		distance 7 16
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Hai" "Quarg"
+		not attributes "station"
+	cargo "未署名密件匣" 1
+	to offer
+		random < 45
+		"combat rating" > 35
+	on accept
+		dialog phrase "deep mystery cube pickup"
+	npc
+		government "Bounty Hunter"
+		personality nemesis disables waiting plunders
+		system
+			distance 6 9
+		fleet "Bounty Hunters"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"reputation: Deep Security" += 2
+		"mystery cube" ++
+		payment 5000 1000
+		dialog phrase "deep mystery cube dropoff payment"
+
+
+mission "Mystery Cube Delivery Job [1]"
+	job
+	repeat
+	name `密件投递至<planet>`
+	description `将这件神秘封装包裹送抵<destination>。酬金为<payment>。`
+	source
+		attributes "deep"
+	destination
+		distance 9 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Hai" "Quarg"
+		not attributes "station"
+	cargo "未署名密件匣" 1
+	to offer
+		random < 30
+		"combat rating" > 35
+	on accept
+		dialog phrase "deep mystery cube pickup"
+	npc
+		government "Bounty Hunter"
+		personality nemesis disables waiting plunders
+		system
+			distance 6 9
+		fleet "Bounty Hunters"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"reputation: Deep Security" += 2
+		"mystery cube" ++
+		payment 5000 1000
+		dialog phrase "deep mystery cube dropoff payment"
+
+
+mission "Mystery Cube Delivery Job [2]"
+	job
+	repeat
+	name `密件投递至<planet>`
+	description `将这件神秘封装包裹送抵<destination>。酬金为<payment>。`
+	source
+		attributes "deep"
+	destination
+		distance 9 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Hai" "Quarg"
+		not attributes "station"
+	cargo "未署名密件匣" 1
+	to offer
+		random < 30
+		"combat rating" > 35
+	on accept
+		dialog phrase "deep mystery cube pickup"
+	npc
+		government "Bounty Hunter"
+		personality nemesis disables waiting plunders
+		system
+			distance 6 9
+		fleet "Bounty Hunters"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"reputation: Deep Security" += 2
+		"mystery cube" ++
+		payment 5000 1000
+		dialog phrase "deep mystery cube dropoff payment"
+
+
+mission "Mystery Cube Delivery Job [3]"
+	job
+	repeat
+	name `密件投递至<planet>`
+	description `将这件神秘封装包裹送抵<destination>。酬金为<payment>。`
+	source
+		attributes "deep"
+	destination
+		distance 9 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Hai" "Quarg"
+		not attributes "station"
+	cargo "未署名密件匣" 1
+	to offer
+		random < 30
+		"combat rating" > 35
+	on accept
+		dialog phrase "deep mystery cube pickup"
+	npc
+		government "Bounty Hunter"
+		personality nemesis disables waiting plunders
+		system
+			distance 6 9
+		fleet "Bounty Hunters"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"reputation: Deep Security" += 2
+		"mystery cube" ++
+		payment 5000 1000
+		dialog phrase "deep mystery cube dropoff payment"
+
+
+mission "Mystery Cube Delivery Job Station"
+	job
+	repeat
+	name `密件投递至<planet>`
+	description `将这件神秘封装包裹送抵<destination>。酬金为<payment>。`
+	source
+		attributes "deep"
+	destination
+		distance 9 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Hai" "Quarg"
+		attributes "station"
+	cargo "未署名密件匣" 1
+	to offer
+		random < 10
+		"combat rating" > 35
+	on accept
+		dialog phrase "deep mystery cube pickup"
+	npc
+		government "Bounty Hunter"
+		personality nemesis disables waiting plunders
+		system
+			distance 6 9
+		fleet "Bounty Hunters"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"reputation: Deep Security" += 2
+		"mystery cube" ++
+		payment 5000 1000
+		dialog phrase "deep mystery cube dropoff station payment"
+
+
+mission "Mystery Cube Retrieval Job"
+	job
+	repeat
+	name `从<planet stopovers>回收密件`
+	description `飞赴<stopovers>提取一枚无标识包裹，随后全速带回<destination>。酬金为<payment>。`
+	source
+		attributes "deep"
+	stopover
+		distance 9 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Hai" "Quarg"
+		attributes "spaceport"
+		not attributes "station"
+	cargo "未署名密件匣" 1
+	to offer
+		random < 30
+		"combat rating" > 35
+	npc
+		government "Bounty Hunter"
+		personality nemesis disables waiting plunders
+		system
+			distance 10 17
+		fleet "Bounty Hunters"
+	on stopover
+		dialog phrase "deep mystery cube pickup"
+	on visit
+		dialog phrase "generic missing stopover or cargo"
+	on complete
+		"reputation: Deep Security" += 2
+		"mystery cube" ++
+		payment 5000 1000
+		dialog phrase "deep mystery cube dropoff payment"
+
+
+mission "Transport scientists"
+	job
+	repeat
+	description `一支共计 <bunks> 人的学者研究组须携带绝密观测原始数据赴<stopovers>科研中心化验分析，事毕接回<planet>。往返酬金<payment>。`
+	source
+		attributes "deep"
+	stopover
+		attributes "education" "research"
+		not attributes "uninhabited"
+		distance 2 50
+	passengers 3 4 .43
+	to offer
+		random < 15
+	on stopover
+		dialog `整段航程里这帮科学家如获至宝般眉飞色舞争论实验读数。眼看他们一下船便兴冲冲奔赴那座顶级实验所上机解析，你总算换来片刻清净并着手准备返航<planet>。`
+	on visit
+		dialog phrase "generic missing stopover or passengers"
+	on complete
+		dialog `你向满脸亢奋的研究团队挥手作别，签收了<payment>包船费。`
+		payment
+		payment 30000
+
+
+mission "Transport science department"
+	job
+	repeat
+	description `一支规模高达 <bunks> 人的整建制科研院所班底亟待赴<stopovers>大型实验基地汇总化验手稿数据，事竣返航<planet>，报酬<payment>。`
+	source
+		attributes "deep"
+	stopover
+		attributes "education" "research"
+		not attributes "uninhabited"
+		distance 2 50
+	passengers 20 4 .1
+	to offer
+		random < "passenger space" - 30
+	on stopover
+		dialog `一路上几十位科研骨干在公共舱室高谈阔论各自小组的新发现，学术热潮震得耳膜发麻。目送他们涌入那座尖端研究院开始验算后，你如释重负备妥返航<planet>的航图。`
+	on visit
+		dialog phrase "generic missing stopover or passengers"
+	on complete
+		dialog `你向满脸亢奋的研究团队挥手作别，签收了<payment>包船费。`
+		payment 180000 100
+
+
+mission "Escort science vessel"
+	job
+	repeat
+	description `科考考察船“<npc>”号打算前往<stopovers>勘测一批异常天象与奇诡信号，现恳请武装伴飞护航并在考察完结后伴送返回<planet>。报酬为<payment>。`
+	source
+		attributes "research"
+	stopover
+		attributes "education" "quarg" "pirate" "volcanic" "frontier" "dirt belt" "north" "south"
+		distance 6 50
+	to offer
+		random < 15
+		"combat rating" > 50
+	npc
+		government "Pirate"
+		personality nemesis waiting plunders
+		system
+			distance 2 3
+		fleet "pirate raid"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "deep science vessel"
+			variant
+				"Scout"
+			variant
+				"Bounder"
+			variant
+				"Star Queen"
+	on stopover
+		dialog `“<npc>”号随你比翼触地停稳，身着雪白防尘实验袍与全密封靴套的学者队抱起千奇百怪的高精勘测仪涌入测绘现场。趁他们紧锣密鼓采样读取的间隙，你检修完毕准备护送他们返归<planet>。`
+	on visit
+		dialog `你虽先行抵达<planet>，可必须先与“<npc>”号共同赴<stopovers>完成实地勘察后再协同返抵本港方可结算！`
+	on complete
+		dialog `你同“<npc>”号舰长互敬一礼道别，收妥了<payment>护航酬金。`
+		payment
+		payment 60000
+
+phrase "academic conference recording payment"
+	word
+		`你在<planet>着陆后直奔名校宏伟的学术会议厅，凭委托方特批通行证顺利入内，在礼堂后排支稳了全套全息影音采集架。`
+	word
+		` `
+	word
+		`讲台上的顶尖学者个个雄辩滔滔，从深空天体物理前沿到人文星海哲思，一场场交锋字字珠玑震撼灵魂——旁听至此，你胸口不由燃起一阵久违的豪情：身处群星之间的人类文明，前途依然光明璀璨。`
+	word
+		` `
+	word
+		`你将高清会议母带压缩加密回传至<origin>委托人终端，账户随即便入账了<payment>。`
+
+mission "Record academic conference"
+	job
+	repeat
+	description `替几名因故无法抽身亲赴现场的大学教授前往<destination>全程录摄一场顶尖学术年会。媒体证照及全套摄录箱随船配齐，酬金为<payment>。`
+	source
+		attributes "deep"
+	destination
+		attributes "education" "research" "quarg" "wealthy" "paradise"
+		distance 4 10
+	cargo "专业高精摄录仪箱" 1
+	to offer
+		random < 15
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		dialog phrase "academic conference recording payment"
+		payment 5000 1000
+
+
+phrase "secure package pickup"
+	word
+		`依密函指示，你`
+		`你`
+	word
+		` `
+	word
+		`从高安保专递柜台验明指纹签收货箱`
+		`自荷枪实弹的安全查验台前领走密封匣`
+	word
+		` `
+	word
+		`（设在太空港僻静无人的侧翼）。`
+		`（近在你停机位一箭之遥）。`
+	word
+		` `
+	word
+		`这件货物笨重硕大，安放在自带主动反重力悬浮托盘的大箱里。`
+		`那是一只锁着精密多维电子密码锁的合金小匣。`
+		`裹件外表软塌却扎捆得极紧，手腕稍一用力按压便透出几声令人汗毛倒竖的怪响。`
+
+phrase "secure package dropoff payment"
+	word
+		`照指令密约，你将这批保价件送交给了`
+	word
+		` `
+	word
+		`某间前沿科技公司的总部前台。`
+		`一名满脸百无聊赖神情的港站执勤警卫。`
+		`一爿陈列着奇珍异宝的精致古董店掌柜。`
+		`一位神情冷峻的便衣探员——对方略核一眼秘钥即刻拉走。`
+		`早已孤身枯坐在长椅上迎候的一名老太太。`
+		`早已守在相邻码头栈桥下的另一名星舰船长。`
+	word
+		` `
+	word
+		`手机端瞬间清脆叮响：约定保价酬金<payment>已稳妥汇入账户。`
+
+
+mission "Secure Transport Job (Secret) [0]"
+	job
+	repeat
+	name `绝密保价快递至<planet>`
+	description `将一件严格加密密封的保价快递箱送往<destination>。酬劳为<payment>。`
+	source
+		attributes "deep"
+		not attributes "station"
+	destination
+		distance 2 7
+		attributes "deep"
+		not planet "Valhalla"
+		not attributes "station"
+	cargo "绝密加密保价箱" 1
+	to offer
+		random < 25
+		not "deep security reveal"
+		"reputation: Deep Security" >= 0
+		"reputation: Deep Security" >= "secure deep package" * -3
+	on accept
+		dialog phrase "secure package pickup"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 3
+	on complete
+		payment 3000 750
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "secure package dropoff payment"
+
+mission "Secure Transport Job (Secret) [1]"
+	job
+	repeat
+	name `绝密保价快递至<planet>`
+	description `将一件严格加密密封的保价快递箱送往<destination>。酬劳为<payment>。`
+	source
+		attributes "deep"
+		not attributes "station"
+	destination
+		distance 2 7
+		attributes "deep"
+		not planet "Valhalla"
+		not attributes "station"
+	cargo "绝密加密保价箱" 1
+	to offer
+		random < 20
+		not "deep security reveal"
+		"reputation: Deep Security" >= 0
+		"reputation: Deep Security" >= "secure deep package" * -3
+	on accept
+		dialog phrase "secure package pickup"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 3
+	on complete
+		payment 3000 750
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "secure package dropoff payment"
+
+mission "Secure Transport Job (Secret) [2]"
+	job
+	repeat
+	name `绝密保价快递至<planet>`
+	description `将一件严格加密密封的保价快递箱送往<destination>。酬劳为<payment>。`
+	source
+		attributes "deep"
+		not attributes "station"
+	destination
+		distance 2 7
+		attributes "deep"
+		not planet "Valhalla"
+		not attributes "station"
+	cargo "绝密加密保价箱" 1
+	to offer
+		random < 20
+		not "deep security reveal"
+		"reputation: Deep Security" >= 0
+		"reputation: Deep Security" >= "secure deep package" * -3
+	on accept
+		dialog phrase "secure package pickup"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 3
+	on complete
+		payment 3000 750
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "secure package dropoff payment"
+
+mission "Secure Transport Job (Secret) [3]"
+	job
+	repeat
+	name `绝密保价快递至<planet>`
+	description `将一件严格加密密封的保价快递箱送往<destination>。酬劳为<payment>。`
+	source
+		attributes "deep"
+		not attributes "station"
+	destination
+		distance 2 7
+		attributes "deep"
+		not planet "Valhalla"
+		not attributes "station"
+	cargo "绝密加密保价箱" 1
+	to offer
+		random < 20
+		not "deep security reveal"
+		"reputation: Deep Security" >= 0
+		"reputation: Deep Security" >= "secure deep package" * -3
+	on accept
+		dialog phrase "secure package pickup"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 3
+	on complete
+		payment 3000 750
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "secure package dropoff payment"
+
+mission "Secure Transport Job (Secret) [4]"
+	job
+	repeat
+	name `绝密保价快递至<planet>`
+	description `将一件严格加密密封的保价快递箱送往<destination>。酬劳为<payment>。`
+	source
+		attributes "deep"
+		not attributes "station"
+	destination
+		distance 2 7
+		attributes "deep"
+		not planet "Valhalla"
+		not attributes "station"
+	cargo "绝密加密保价箱" 1
+	to offer
+		random < 20
+		not "deep security reveal"
+		"reputation: Deep Security" >= 0
+		"reputation: Deep Security" >= "secure deep package" * -3
+	on accept
+		dialog phrase "secure package pickup"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 3
+	on complete
+		payment 3000 750
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "secure package dropoff payment"
+
+
+mission "Deep Security Package Reveal"
+	minor
+	invisible
+	source
+		attributes "deep"
+		not attributes "station"
+	to offer
+		"reputation: Deep Security" >= 40
+		"secure deep package" >= 20
+		"mystery cube" >= 5
+		not "deep security reveal"
+		or
+			not "chosen sides"
+			has "main plot completed"
+	on offer
+		log "Minor People" "Agent Wayde" `深空安全部后勤保卫科的年轻特工韦德。感念你屡次帮他平稳投递机密快件，主动担保将你列入官方特约可信飞员名录。`
+		conversation
+			`你在太空港小吃摊前刚付账转身，便见一名身着轻便运动夹克的青年男子站在主廊道旁侧长椅边朝你挥手致意。`
+			choice
+				`	（迈步走过去搭话。）`
+					goto bench
+				`	（装作没看见，径自走开。）`
+			`	见你抬步欲走，他口中突然吹出一记短促尖锐的口哨，指缝朝你飞快亮了一下深空安全部的特种徽章，随即立刻换成对熟人热情挥手的自然假动作掩人耳目——摆明了绝不肯就这么让你溜走。`
+			label bench
+			`	你走近长椅时，青年客气颔首道：“您好啊，舰长。请屈尊坐下聊几句，耽误不了您多少工夫。”`
+			`	他的一举一动显然事先演练过千百回，却偏偏透着不容推辞的干练与沉稳。`
+			choice
+				`	“行啊，说说看你是哪位？”`
+					goto who
+				`	“抱歉，眼下船期催得紧。”`
+			`	“先交个底——若能宽您的心的话，我专程来当面道谢的。”他淡定微笑。`
+			choice
+				`	“噢？究竟何事？”（在长椅旁坐下。）`
+				`	“还是改日吧，确实没空。”`
+					decline
+			label who
+			`	待你刚刚落座，他便露出轻松微笑，眼神却仍不动声色巡扫着过往人潮：“敝姓韦德——姑且算是韦德特工吧。别被吓着，说白了，咳，我就在深空安全部下属的机要物流科混口饭吃。最近您替人拉过好几票绝密保价快递，其中就有几箱出自我手。”`
+			choice
+				`	“拿钱办事，分内而已。”`
+					goto "blind acceptance"
+				`	“啊，原来如此。”`
+					goto "blind acceptance"
+				`	“难道所有保密件都归深空安全部管的？”`
+			`	“那倒不是。不少高科技财团和豪门私客也共用同套加密专线寄物——不过我们顺手把整条通道全程挂在监控底下，免得里头混进不长眼、乃至干脆违法的烂货毁掉安全部自己的传输通道。”他微微耸肩，别有深意地扫你一眼。`
+			label "blind acceptance"
+			`	“言归正传——我翻过您的全套航行履历，您在深空星区出过不少好力，口碑极佳。安全部素来留着一份特约外包船长密录，专挑十万火急或不便张扬的差事临时委派；至少在我看，您完全跨进了门槛，顺带连政审背调都一并过关了。`
+			`	“所以不管怎么说，上级批准我破格向您发一次单次邀请入会资格。请放宽心，眼下并不派发任何硬差。”`
+			`	他短暂收回扫视路人的警觉目光，正眼盯向你：“不知您感不感兴趣？”`
+			choice
+				`	“只要酬劳公道，我乐意效劳。”`
+					goto agree
+				`	“抱歉，我还是不太想扯进你们特工机构的圈子。”`
+					decline
+				`	“你刚刚连着说了两遍‘不管怎么说’。”`
+			`	他面皮微不可察地僵了一瞬，旋即失笑打趣：“呃……眼神真毒，算我念稿走嘴了。不过正题不变，您怎么看？”`
+			choice
+				`	“只要酬劳公道，我乐意效劳。”`
+					goto agree
+				`	“抱歉，我还是不太想扯进你们特工机构的圈子。”`
+					decline
+			label agree
+			`	“痛快！”他起身舒展了下腰背，演得活像朋友间闲聊散席般自然，回首笑道：“回办公室我立刻把您录入白名单——以后凭证刷进委托版，也能看明哪些加急快递是我部门真金白银派发的高级急件。另外，再次谢过！”`
+			action
+				set "deep security reveal"
+			`	韦德特工冲你极隐蔽地隔空抬手致敬了一瞬——看着倒更似拂了拂不存在的礼帽帽檐：“祝您顺风，舰长，期待日后多多合作。”`
+			`	他潇洒拨开垂在眼前的额发小跑着汇入人群，在隐没转角前最后一瞬回头对你扬手告别。`
+				decline
+
+
+mission "Secure Transport Job (Basic) [0]"
+	job
+	repeat
+	name `绝密保价快递至<planet>`
+	description `将一件严格加密密封的保价快递箱送往<destination>。酬劳为<payment>。`
+	source
+		attributes "deep"
+		not attributes "station"
+	destination
+		distance 2 7
+		attributes "deep"
+		not planet "Valhalla"
+		not attributes "station"
+	cargo "绝密加密保价箱" 1
+	to offer
+		random < 50
+		has "deep security reveal"
+		"reputation: Deep Security" >= 0
+		"reputation: Deep Security" >= "secure deep package" * -3
+	on accept
+		dialog phrase "secure package pickup"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 3
+	on complete
+		payment 3000 750
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "secure package dropoff payment"
+
+mission "Secure Transport Job (Basic) [1]"
+	job
+	repeat
+	name `绝密保价快递至<planet>`
+	description `将一件严格加密密封的保价快递箱送往<destination>。酬劳为<payment>。`
+	source
+		attributes "deep"
+		not attributes "station"
+	destination
+		distance 2 7
+		attributes "deep"
+		not planet "Valhalla"
+		not attributes "station"
+	cargo "绝密加密保价箱" 1
+	to offer
+		random < 50
+		has "deep security reveal"
+		"reputation: Deep Security" >= 0
+		"reputation: Deep Security" >= "secure deep package" * -3
+	on accept
+		dialog phrase "secure package pickup"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 3
+	on complete
+		payment 3000 750
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "secure package dropoff payment"
+
+mission "Secure Transport Job (Deep Security) [0]"
+	job
+	repeat
+	name `深空安全部加密快件（赴<planet>）`
+	description `将这件深空安全部官方密函货匣送达<destination>。酬金为<payment>。`
+	cargo "深空安全部绝密件" 1
+	to offer
+		random < 20
+		has "deep security reveal"
+		"reputation: Deep Security" >= 40
+		"secure deep package" >= 20
+	source
+		attributes "deep"
+		not attributes "station"
+	destination
+		distance 2 7
+		attributes "deep"
+		not planet "Valhalla"
+		not attributes "station"
+	on accept
+		dialog phrase "secure package pickup"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 5
+	on complete
+		payment 5000 1000
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "secure package dropoff payment"
+
+mission "Secure Transport Job (Deep Security) [1]"
+	job
+	repeat
+	name `深空安全部加密快件（赴<planet>）`
+	description `将这件深空安全部官方密函货匣送达<destination>。酬金为<payment>。`
+	source
+		attributes "deep"
+		not attributes "station"
+	destination
+		distance 2 7
+		attributes "deep"
+		not planet "Valhalla"
+		not attributes "station"
+	cargo "深空安全部绝密件" 1
+	to offer
+		random < 20
+		has "deep security reveal"
+		"reputation: Deep Security" >= 40
+		"secure deep package" >= 20
+	on accept
+		dialog phrase "secure package pickup"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 5
+	on complete
+		payment 5000 1000
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "secure package dropoff payment"
+
+
+mission "Deep Consultants"
+	minor
+	name `急救专送深空顾问前往<planet>`
+	description `顾问朱莉及其助理错过了班船，急需赶在<date>前抵达<destination>参加数场干系重大的商业峰会。`
+	source
+		attributes "deep"
+		attributes "urban"
+		not attributes "station" "moon"
+		not planet "Valhalla"
+	destination "Valhalla"
+	deadline 2 1
+	passengers 2
+	to offer
+		"reputation: Deep Security" >= 60
+		"secure deep package" >= 30
+		has "deep security reveal"
+		or
+			not "chosen sides"
+			has "main plot completed"
+	on offer
+		conversation
+			`正当你在港区走廊漫步时，一名年轻女子上气不接下气迎面拦住去路，喘着粗气连声道：“拜托了，舰长——太好了可算撵上您了！”`
+			`	她勉强顺过几口气直起身子，抬手遥指不远处急奔而来的一名女伴：“冒昧唐突了舰长，我同搭档朱莉万分火急需要雇一艘能立刻起飞的星舰——求您帮个忙行吗？”`
+			`	趁她叉腰平复呼吸的工夫，她那位年纪稍长的前辈同伴拖拽着数只大公文箱小跑赶到近前。`
+			choice
+				`	“没问题，乐意效力。”`
+					goto sure
+				`	“二位急着赶去哪颗星？”`
+				`	“火烧眉毛般催命到底出了啥急事？”`
+				`	“容我先问一句，二位贵姓大名？”`
+			`	朱莉忙伸手同你致意寒暄：“失礼了，正式拜会。我叫朱莉·吉拉。我和助理刚被公事绊住脱不开身，一眨眼耽误了原定班船。眼下我们务必赶往瓦尔哈拉出席几桩举足轻重的商务研判——可惜未来整整五天客票全数爆满售罄，我背后的雇主绝不肯容许半天延误！”`
+			choice
+				`	“没问题，乐意效力。”`
+					goto sure
+				`	“背后那位东家究竟是何方神圣？”`
+			`	朱莉眼神警惕地朝四周扫视一圈：“说穿了我同时兼着几家的顾问约——但绕了一圈算下来，眼前这桩间接买单的正是深空安全部。”`
+			`	她微微倾身贴近压低嗓音耳语：“危机时刻我们手里恰有权限查阅他们那份可信急飞船长名录……酬劳方面包您绝不吃亏。”`
+			choice
+				`	“没问题，乐意效力。”`
+					goto sure
+				`	“实在抱歉，眼前我有要事在身腾不出船期。”`
+					decline
+			label sure
+			`	“那便请前头引路吧！”朱莉干脆果断点头。你朝自家泊位一引手势，两位干练女士随即拎箱快步登舰。`
+				accept
+	on complete
+		log "Minor People" "Julie Gillar" `与深空安全部关系匪浅的外聘特约顾问朱莉·吉拉。在乘你的座舰化险抢班之后，顺手帮你在星区港网开通了接收同类深空安全顾问紧急客运单的资质频道。`
+		payment 350000
+		set "deep security consultants"
+		conversation
+			`整段航程中朱莉同助理堪称模范贵宾。停靠降落后，她不仅亲手划入账户<payment>重酬，更热心领着你在地方港口雇佣局变更了资质登记档——往后凡受深空安全部牵涉而遭耽误的要员商旅，全都会优先向你的任务版发单。`
+			`	“衷心谢过您，<last>舰长，这趟实在解了燃眉之急！往后跑船时顺道多留神附近几个大港的委派板——深空安全部拖人扣人赶不上班船可是全星区出了名的臭名昭著，隔三岔五就有倒霉顾问被晾在码头急求快船离港呢。”`
+
+
+phrase "stranded consultant pickup"
+	word
+		`照着住客留言的应急接驳说明，你`
+		`尽管出单催得万分火急，你依然`
+	word
+		` `
+	word
+		`飞赴下榻大酒店接齐<passengers>`
+		`跑去安全检录哨卡口领出焦头烂额的<passengers>`
+		`从乌烟瘴气的三流小酒馆里捞出险些喝高的<passengers>`
+		`费力从一群喋喋不休纠缠不放的冤家对头围攻中解救出<passengers>`
+	word
+		` `
+	word
+		`（地点在港郊清静街区）`
+		`（地点远在城市另端）`
+		`（地点位于港区外嘈杂混乱的街市）`
+	word
+		` `
+	word
+		`并迅速护送登舰启程。`
+
+phrase "stranded consultant dropoff payment"
+	word
+		`准时落抵目的地停机坪后，受邀顾问向你长舒一口气连声道谢。`
+	word
+		` `
+	word
+		`送客出门后你整理客舱才猛地发觉床角竟落下一双满是泥浆的皮靴。`
+		`清扫内舱时你无意看见门把手上冷不丁缠挂着一条皱巴巴的商务领带。`
+		`事后清理舱室，你在椅缝深处掏出一团揉得稀碎的绝密草稿——明智地连半个字也没偷瞥一眼，径自扔进舰载焚化炉烧成灰烬。`
+	word
+		` `
+	word
+		`没过片刻个人端响起入账回音：谈妥的<payment>酬金已顺利汇达。`
+
+
+mission "Transport Consultants (Deep Security) [0]"
+	job
+	repeat
+	name `急送滞留深空顾问团`
+	description `专程摆渡<fare>赶往<destination>——原定航期又双叒叕被深空安全部拖黄了。报酬为<payment>。`
+	source
+		attributes "deep"
+		not attributes "station"
+	destination
+		distance 2 7
+		attributes "deep"
+		attributes "urban"
+		not attributes "station"
+	passengers 1 8
+	to offer
+		random < 20
+		has "deep security consultants"
+		"reputation: Deep Security" >= 60
+		"secure deep package" >= 30
+	on accept
+		dialog phrase "stranded consultant pickup"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 7
+	on complete
+		payment 10000 300
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "stranded consultant dropoff payment"
+
+mission "Transport Consultants (Deep Security) [1]"
+	job
+	repeat
+	name `急送滞留深空顾问团`
+	description `专程摆渡<fare>赶往<destination>——原定航期又双叒叕被深空安全部拖黄了。报酬为<payment>。`
+	source
+		attributes "deep"
+		not attributes "station"
+	destination
+		distance 2 7
+		attributes "deep"
+		attributes "urban"
+		not attributes "station"
+	passengers 1 8
+	to offer
+		random < 20
+		has "deep security consultants"
+		"reputation: Deep Security" >= 60
+		"secure deep package" >= 30
+	on accept
+		dialog phrase "stranded consultant pickup"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 7
+	on complete
+		payment 10000 300
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "stranded consultant dropoff payment"
+
+
+mission "Urgent Deep Sec Package"
+	minor
+	repeat
+	name `深空安全部加急件`
+	description `十万火急！请于<date>前将这箱深空安全部绝密物件直送<destination>。酬金为<payment>。`
+	source
+		attributes "deep"
+	destination
+		distance 6 7
+		attributes "deep"
+		not planet "Valhalla"
+		not attributes "station"
+	deadline 1 1
+	cargo "深空安全部绝密件" 1
+	to offer
+		random < 3
+		has "deep security reveal"
+		"reputation: Deep Security" >= 40
+		"secure deep package" >= 20
+	on offer
+		dialog `刚走出舱口没几步，一名冷面男探员稳步迎上，袖口滑出深空安全部官方证件一闪：“幸会，<last>舰长。我们需要一位绝对可靠的快手选最短直航航线于<date>前将这枚密匣亲手交付<destination>。”`
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 7
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 30000 1000
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "secure package dropoff payment"
+
+mission "Urgent Deep Sec Consultants [0]"
+	minor
+	repeat
+	name `加急专送深空安全顾问`
+	description `务必走最直近跃迁路线，于<date>前将 <bunks> 名深空安全部顾问直接空运至<destination>。报酬为<payment>。`
+	source
+		attributes "deep"
+	destination
+		distance 6 7
+		attributes "deep"
+		attributes "urban"
+		not attributes "station"
+	deadline 1 1
+	passengers 2 6
+	to offer
+		random < 1
+		has "deep security consultants"
+		"reputation: Deep Security" >= 60
+		"secure deep package" >= 30
+	on offer
+		dialog `穿行港道时一名神情焦灼的顾问匆匆截住你：连同他本人在内的共计 <bunks> 名深空安全部顾问急需在<date>前直飞抵达<destination>，半刻多余停靠经停也耽搁不得！`
+	on visit
+		dialog phrase "generic passenger on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 9
+	on complete
+		payment 60000 300
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "stranded consultant dropoff payment"
+
+mission "Urgent Deep Sec Consultants [1]"
+	repeat
+	minor
+	name `加急专送深空安全顾问`
+	description `务必走最直近跃迁路线，于<date>前将 <bunks> 名深空安全部顾问直接空运至<destination>。报酬为<payment>。`
+	source
+		near "Epsilon Leonis" 3 4
+		attributes "deep"
+		not attributes "station"
+	destination "Valhalla"
+	deadline 1 1
+	passengers 2 6
+	to offer
+		random < 3
+		has "deep security consultants"
+		"reputation: Deep Security" >= 60
+		"secure deep package" >= 30
+	on offer
+		dialog `穿行港道时一名神情焦灼的顾问匆匆截住你：连同他本人在内的共计 <bunks> 名深空安全部顾问急需在<date>前直飞抵达<destination>，半刻多余停靠经停也耽搁不得！`
+	on visit
+		dialog phrase "generic passenger on visit"
+	on abort
+		# No penalty for aborting.
+	on fail
+		"secure deep package" -= 9
+	on complete
+		payment 60000 300
+		"reputation: Deep Security" += 1
+		"secure deep package" ++
+		dialog phrase "stranded consultant dropoff payment"
+
+
+mission "Lionheart Shipment [0]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>送抵以顶尖锐意前沿科技设计闻名银河的造舰巨头“狮心工业”总部所在地<destination>。酬金为<payment>。`
+	cargo "武器装备" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Valhalla"
+	source
+		near "Epsilon Leonis" 2 10
+		attributes factory
+	destination Valhalla
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Lionheart Shipment [1]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>送抵以顶尖锐意前沿科技设计闻名银河的造舰巨头“狮心工业”总部所在地<destination>。酬金为<payment>。`
+	cargo "Ship Alloys" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Valhalla"
+	source
+		near "Epsilon Leonis" 2 10
+		attributes factory research
+	destination Valhalla
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Lionheart Shipment [2]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>送抵以顶尖锐意前沿科技设计闻名银河的造舰巨头“狮心工业”总部所在地<destination>。酬金为<payment>。`
+	cargo "Ship Systems" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Valhalla"
+	source
+		near "Epsilon Leonis" 2 10
+		attributes factory mining
+	destination Valhalla
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Deep Sky Shipment [0]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>送抵以开发超前神经网络义体、军工重火炮与精密舰载设备著称的“深空天工（Deep Sky）”总部所在地<destination>。报酬为<payment>。`
+	cargo Metal 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Asgard"
+	source
+		near Naos 2 15
+		attributes factory
+	destination Asgard
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Deep Sky Shipment [1]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>送抵以开发超前神经网络义体、军工重火炮与精密舰载设备著称的“深空天工（Deep Sky）”总部所在地<destination>。报酬为<payment>。`
+	cargo Electronics 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Asgard"
+	source
+		near Naos 2 15
+		attributes factory research
+	destination Asgard
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Deep Hovercraft Racer Transport"
+	name `护送竞速手前往<planet>`
+	description `请于<date>前将一名竞速飞手及其心爱的悬浮赛艇准时送抵<destination>参加大奖赛。`
+	passengers 1
+	cargo "深空竞赛级悬浮艇" 1
+	job
+	repeat
+	deadline
+	deadline 8
+	to offer
+		random < 6
+		has "landing access: Sunracer"
+	source
+		attributes "deep"
+	destination Sunracer
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment
+		payment 11000
+		dialog `你将竞速飞手与悬浮赛艇稳妥卸进泊位，如数收下了<payment>运费。`
+
+mission "Deep Hovercraft Large Racer Transport"
+	name `运送竞速车队前往<planet>`
+	description `请于<date>前将这支搭载着<cargo>的专业竞速车队安全送抵<destination>赴赛，同船需随行<passengers>。`
+	passengers 50 100 .9
+	cargo "深空竞赛级悬浮艇" 50
+	job
+	repeat
+	deadline
+	deadline 8
+	to offer
+		random < 1
+		has "landing access: Sunracer"
+	source
+		attributes "deep"
+	destination Sunracer
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment
+		payment 23000
+		dialog `你将整支竞速车队连同悬浮赛艇顺利卸达港坪，结清了<payment>酬金。`

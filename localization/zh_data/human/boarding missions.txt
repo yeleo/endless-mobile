@@ -1,0 +1,960 @@
+# Copyright (c) 2015 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+conversation "assisting merchant"
+	`${assist merchant 1}「<origin>」号${assist merchant 2}${assist merchant 3}<payment>${assist merchant 4}`
+		decline
+
+conversation "assisting merchant hazardous"
+	`${assist merchant 1 hazardous}「<origin>」号${assist merchant 2}${assist merchant 3}<payment>${assist merchant 4}`
+		decline
+
+mission "Assisting Merchant (Small)"
+	assisting
+	repeat
+	minor
+	to offer
+		random < 20
+	source
+		government "Merchant"
+		category "Interceptor" "Light Warship" "Transport" "Light Freighter"
+		not attributes "automaton"
+	on offer
+		payment 10000
+		conversation "assisting merchant"
+	# A mission with no destination will not be offered, so give it one.
+	# What the destination is doesn't matter, because you always 'decline' this.
+	destination "Earth"
+
+mission "Assisting Merchant (Medium)"
+	assisting
+	repeat
+	minor
+	to offer
+		random < 15
+	source
+		government "Merchant"
+		category "Medium Warship" "Heavy Freighter"
+		not attributes "automaton"
+	on offer
+		payment 20000
+		conversation "assisting merchant"
+	destination "Earth"
+
+mission "Assisting Merchant (Large)"
+	assisting
+	repeat
+	minor
+	to offer
+		random < 10
+	source
+		government "Merchant"
+		category "Heavy Warship"
+		not attributes "automaton"
+	on offer
+		payment 30000
+		conversation "assisting merchant"
+	destination "Earth"
+
+phrase "assist merchant 1"
+	phrase
+		"assist merchant 1-1"
+	phrase
+		"assist merchant 1-2"
+	phrase
+		"assist merchant 1-3"
+
+phrase "assist merchant 1 hazardous"
+	phrase
+		"assist merchant 1-1"
+	phrase
+		"assist merchant 1-2 hazardous"
+	phrase
+		"assist merchant 1-3"
+
+phrase "assist merchant 1-1"
+	word
+		`深知`
+		`鉴于`
+		`体谅到`
+		`考虑到`
+		`眼见`
+		`明白`
+
+phrase "assist merchant 1-2"
+	word
+		`你特意改变原定航道`
+		`你不辞劳苦绕远路赶来`
+		`你特意推迟调整了自己的飞行日程`
+
+phrase "assist merchant 1-2 hazardous"
+	word
+		`你甚至拼上性命`
+		`你冒着坐舰损毁的凶险`
+		`你不惜拿自家飞船涉险`
+		`你顶着炮火飞矢`
+		`你无畏四面危机`
+
+phrase "assist merchant 1-3"
+	word
+		`只为` 4
+		`以求能` 2
+		`专门赶来`
+	word
+		`救下`
+		`抢修好`
+		`援救出`
+		`保住`
+		`驰援`
+		`救助`
+	word
+		`这艘`
+
+phrase "assist merchant 2"
+	phrase
+		`assist merchant 2 simple` 2
+		`assist merchant 2 complex`
+
+phrase "assist merchant 2 simple"
+	word
+		`之后，`
+
+phrase "assist merchant 2 complex"
+	word
+		`兼并`
+	word
+		`抢保住其宝贵货舱之后，`
+		`护稳其满舱物资之后，`
+		`救回全舰弟兄一命之后，`
+		`保住全船官兵安危之后，`
+
+phrase "assist merchant 3"
+	word
+		`该船`
+		`那位`
+		`这艘船`
+		`该舰`
+	word
+		`` 4
+		`如释重负的`
+	word
+		`舰长`
+	word
+		`亲自奉上`
+		`诚挚送出`
+		`重酬予你`
+
+phrase "assist merchant 4"
+	word
+		`。` 5
+		`以表诚挚谢意。`
+		`略申感恩之忱。`
+		`权作深衷谢礼。`
+		`聊致由衷谢忱。`
+		`聊表感恩。`
+		`酬谢你果断拔刀相助。`
+
+
+
+mission "Asteroid Course"
+	assisting
+	minor
+	name `急载遇险船员至<planet>`
+	description `妥善运送已在事故中炸毁失事的“<origin>”号幸存船员（共 <bunks> 人）前往<destination>安顿。`
+	to offer
+		random < 6
+	source
+		government "Merchant" "Syndicate"
+		category "Light Freighter" "Interceptor"
+		not attributes "automaton"
+	passengers 3 7
+	destination
+		distance 1 3
+		not government "Pirate"
+		attributes shipyard
+	on offer
+		conversation
+			`就当你操舵贴近亟待施援的“<origin>”号残骸时，舰载近距雷达刺耳警鸣陡然炸响——一块硕大无朋的小行星巨岩正沿撞击弹道高速砸向这艘失去动力的瘫痪伤舰！平常全速避让自不在话下，可此刻连偏航姿态喷口也完全失效的该舰若吃实这一击，顷刻便会碎作漫天铁粉！`
+			branch unarmed
+				not "armament deterrence"
+			choice
+				`	（果断主炮齐射轰碎那块小行星！）`
+					goto fire
+				`	（全速机动抢占身位，用自家护盾替“<origin>”号硬挡撞击！）`
+					goto move
+				`	（争分夺秒抢修“<origin>”号，争抢一线自主变轨躲避的时间！）`
+					goto repair
+				`	（果断切断接驳对接，拉高姿态加速逃离撞击区！）`
+					goto escape
+			label unarmed
+			choice
+				`	（全速机动抢占身位，用自家护盾替“<origin>”号硬挡撞击！）`
+					goto move
+				`	（争分夺秒抢修“<origin>”号，争抢一线自主变轨躲避的时间！）`
+					goto repair
+				`	（果断切断接驳对接，拉高姿态加速逃离撞击区！）`
+			label escape
+			`	你冷酷一打舵角反向猛推姿态引擎狂奔退避。数秒之后，滚滚巨石在真空中无声狠狠贯穿了“<origin>”号舰脊！耀眼火球绽放一闪，整艘星舰带着满舱无辜水手顷刻碾为粉碎尘屑，而那颗冰冷陨岩表壳仅仅多出一道微不足道的擦痕。`
+				depart
+			label fire
+			branch success
+				random < 50
+			`	你疯狂倾泻炮火企图将其就地气化，不料脆性岩体瞬间崩裂成数十块依旧沿原矢向飞向“<origin>”号的大碎岩块！来不及再度锁定拦阻，暴雨般的巨石早已纷纷狠砸进“<origin>”号舱体！失压气雾喷涌四溅，濒爆炉芯闪烁起刺目亡光，你除了悲怆后撤拉开安全距离目送其凌空殉爆外已无计可施……`
+				depart
+			label success
+			`	你精准点射连发将巨大岩块击碎成散射小片，弹道偏折恰好擦身掠过“<origin>”号外侧。紧接着你飞快接驳修妥对方的受损系统，该舰长在通讯频道激动致谢并立即汇入三万信用点酬劳。`
+				decline
+			label repair
+			branch crew
+				random < 40
+			`	你咬牙强行并靠接驳“<origin>”号试图拼出一条生路——谁料对接通道刚刚锁定的一瞬，天外巨岩正中命中对方主舰体，狂暴连环殉爆顺着龙骨一路震颤炸开！你千钧一发扑回自己驾驶舱强断接驳锁扣脱身，然而那艘友舰上的官兵却连半步也没来得及冲进你的舱门……`
+				depart
+			label crew
+			`	你拼死贴近锁稳“<origin>”号舱门企图抢修；偏偏就在你攀到对接闸口的电光火石间，巨石轰然撞上那艘伤舰并炸起一连串爆燃！险象环生之际，敌舰绝大部分船员在最后时刻拼死爬进了你的舱室，随后全舰粉碎化灰。这群捡回一命的船员绝望哀求你载他们前往<destination>落脚。`
+			choice
+				`	“行吧，离得倒也不算远，安顿下来再说。”`
+					launch
+				`	“说句现实的——逃难船费你们能凑出多少？”`
+			`	“我私人账户还攒着几十万信用点，”人群里多半是那艘船的前舰长沙哑回道，“虽说我还得扣下大半东山再起购置新船，但绝对亏待不了您的救命船资。”`
+				launch
+			label move
+			`	小行星砸在你的能量偏转护盾面上骤然爆散成千万颗闪烁微粒四散飞溅，丝毫未擦伤后方的“<origin>”号分毫！抢修完成对接起航之际，该舰长热泪盈眶地赞叹你的胆魄，当即打来三万信用点重赏。`
+				decline
+	on decline
+		payment 30000
+	on complete
+		payment
+		payment 35000
+		dialog `先前同你劫后余生的那位老船长携全船弟兄再次郑重向你致敬，双手交出了约定好的<payment>。`
+
+
+
+mission "Dangerous Journey"
+	assisting
+	minor
+	name `货运至<planet>`
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	to offer
+		random < 10
+	source
+		government "Merchant"
+		category "Light Freighter" "Heavy Freighter"
+		not attributes "automaton"
+	destination
+		government "Republic" "Syndicate" "Free Worlds"
+		attributes "frontier"
+		distance 2 3
+	cargo random 5 2 .1
+	on offer
+		conversation
+			`“<origin>”号刚被你抢修恢复供能，对方的通讯视窗便弹出了一位狼狈到极点的船长：“见鬼的跑船生涯！光是这个礼拜跑这一单我都差点送了四次小命了！听我说，这批<cargo>全归你转运去<destination>代我交单吧！雇主开出来的报酬可是足足有<payment>。”`
+			choice
+				`	（接手这单热烫货契！）`
+					accept
+				`	（摇头婉拒这烫手山芋。）`
+			`	对方闻言立刻在频道里破口狂骂不止，你面无表情按断通话按键——姑且祝这位老哥这回还能保住小命顺利抵达终点吧。`
+				decline
+	on complete
+		payment 7500
+		dialog `你稳稳卸完整批<commodity>，如实说明半路上原雇佣商船惊破胆撂挑子并将货权转托于你的来龙去脉；买家爽快查验无误，痛快结清了<payment>。`
+
+
+
+conversation "assisting law enforcement"
+	`“<origin>”号舰长由衷感恩你的妙手抢修，却神色严峻地透露了一个坏消息：刚刚把他们轰瘫在深空的那几艘海盗船仅仅只是先头部队，真正庞大的海盗舰队正杀奔<destination>准备大肆劫掠！`
+	`	<planet>守备当局事后多半愿意对出手解围者奉上极丰厚奖赏，可面对敌众我寡的亡命海盗，此去同样极易沦为陨落星空的冤魂。`
+	choice
+		`	（力单势孤，不去硬拼送死。）`
+			decline
+		`	（全速升空驰援协防！）`
+			accept
+
+mission "Assisting Free Worlds"
+	assisting
+	repeat
+	minor
+	name `血战保卫<planet>`
+	description `升空拦截并击溃进犯<destination>的海盗掠夺编队。`
+	to offer
+		"combat rating" > 100
+		random < 5
+	source
+		government "Free Worlds"
+		not category "Fighter" "Drone"
+		not attributes "automaton"
+	destination
+		government "Free Worlds"
+		distance 2 4
+	on offer
+		conversation "assisting law enforcement"
+	npc kill
+		government "Pirate"
+		personality heroic staying target harvests plunders
+		system destination
+		fleet "Large Southern Pirates" 2
+		fleet "Small Southern Pirates"
+	npc
+		government "Free Worlds"
+		personality heroic staying
+		system destination
+		fleet "Large Free Worlds"
+	on complete
+		payment 150000
+		dialog phrase "generic pirate attack payment dialog"
+
+mission "Assisting Republic"
+	assisting
+	repeat
+	minor
+	name `血战保卫<planet>`
+	description `升空拦截并击溃进犯<destination>的海盗掠夺编队。`
+	to offer
+		"combat rating" > 100
+		random < 5
+	source
+		government "Republic"
+		not category "Fighter" "Drone"
+		not attributes "automaton"
+	destination
+		government "Republic"
+		distance 2 4
+	on offer
+		conversation "assisting law enforcement"
+	npc kill
+		government "Pirate"
+		personality heroic staying target harvests plunders
+		system destination
+		fleet "Large Northern Pirates" 2
+		fleet "Small Northern Pirates"
+	npc
+		government "Republic"
+		personality heroic staying
+		system destination
+		fleet "Small Republic" 2
+	on complete
+		payment 150000
+		dialog phrase "generic pirate attack payment dialog"
+
+mission "Assisting Deep Security"
+	assisting
+	repeat
+	minor
+	name `血战保卫<planet>`
+	description `升空拦截并击溃进犯<destination>的海盗掠夺编队。`
+	to offer
+		"combat rating" > 100
+		random < 5
+	source
+		government "Deep Security"
+		not category "Fighter" "Drone"
+		not attributes "automaton"
+	destination
+		attributes "deep"
+		distance 2 4
+	on offer
+		conversation "assisting law enforcement"
+	npc kill
+		government "Pirate"
+		personality heroic staying target harvests plunders
+		system destination
+		fleet "Large Northern Pirates" 2
+		fleet "Small Northern Pirates"
+	npc
+		government "Deep Security"
+		personality heroic staying
+		system destination
+		fleet "Large Deep Security"
+	on complete
+		payment 150000
+		dialog phrase "generic pirate attack payment dialog"
+
+mission "Assisting Syndicate"
+	assisting
+	repeat
+	minor
+	name `血战保卫<planet>`
+	description `升空拦截并击溃进犯<destination>的海盗掠夺编队。`
+	to offer
+		"combat rating" > 100
+		random < 5
+	source
+		government "Syndicate"
+		not category "Fighter" "Drone"
+		not attributes "automaton"
+	destination
+		government "Syndicate"
+		distance 2 4
+	on offer
+		conversation "assisting law enforcement"
+	npc kill
+		government "Pirate"
+		personality heroic staying target harvests plunders
+		system destination
+		fleet "Large Core Pirates" 2
+		fleet "Small Core Pirates"
+	npc
+		government "Syndicate"
+		personality heroic staying
+		system destination
+		fleet "Large Syndicate"
+	on complete
+		payment 150000
+		dialog phrase "generic pirate attack payment dialog"
+
+
+
+conversation "boarding pirate"
+	`你对瘫痪的“<origin>”号内部装具与货舱进行了近距全频穿透扫描，赫然发觉货箱夹层藏着一只装满高额不记名信用点芯片的金属大匣——折值<payment>！你先手麻利把财盒拖入自家货舱封存，再从容打量这艘瘫痪猎物的去留。`
+		decline
+
+mission "Boarding Pirate (Small)"
+	boarding
+	repeat
+	minor
+	to offer
+		random < 7
+	source
+		government "Pirate"
+		category "Interceptor" "Light Warship" "Transport" "Light Freighter"
+	on offer
+		payment 50000
+		conversation "boarding pirate"
+	destination "Earth"
+
+mission "Boarding Pirate (Medium)"
+	boarding
+	repeat
+	minor
+	to offer
+		random < 5
+	source
+		government "Pirate"
+		category "Medium Warship" "Heavy Freighter"
+	on offer
+		payment 100000
+		conversation "boarding pirate"
+	destination "Earth"
+
+mission "Boarding Pirate (Large)"
+	boarding
+	repeat
+	minor
+	to offer
+		random < 3
+	source
+		government "Pirate"
+		category "Heavy Warship"
+	on offer
+		payment 150000
+		conversation "boarding pirate"
+	destination "Earth"
+
+
+
+mission "Pirate Ambush"
+	invisible
+	boarding
+	repeat
+	minor
+	deadline 1
+	to offer
+		"combat rating" > 100
+		random < 5
+	source
+		government "Pirate"
+		category "Interceptor" "Light Warship" "Transport" "Light Freighter"
+		not attributes "automaton"
+	on offer
+		conversation
+			`你全副武装突入“<origin>”号舱走廊，却发觉整舰死寂空无一人；刚冲入主控驾驶台便惊见舷窗外一颗救生舱正悄然飘离深空——而“<origin>”号正疯狂向周围海盗同伴广播求救电波，兼之核心自毁倒计时已骇然亮起！你魂飞魄散转身狂奔退回自家座舰备战迎敌！`
+				launch
+	destination "Earth"
+	npc kill
+		government "Pirate"
+		personality nemesis harvests plunders entering
+		fleet "pirate raid" 2
+
+
+
+mission "Pirate Mutiny"
+	boarding
+	minor
+	description `搭载 <bunks> 名决意洗心革面脱匪求生的原海盗船员前往<destination>重寻新生。`
+	to offer
+		random < 10
+	source
+		government "Pirate"
+		category "Medium Warship" "Heavy Warship"
+		not attributes "automaton"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		distance 2 4
+	passengers 10 20
+	on offer
+		conversation
+			`踏入“<origin>”号沾满焦灰血迹的过道，满地尽是已凉透的横尸。角落一名高举双手的幸存青年颤巍巍迎上来——看面庞顶多不过十六岁光景。他声音发抖地道出真相：在座舰遭重创瘫痪后，饱受虐待的底层水手趁机哗变干掉了残暴无比的贼首船长。原来绝大部分底层海盗根本不是亡命狂徒，而是遭劫掳逼上贼船的无辜苦工；残存这 <bunks> 名弟兄苦苦哀求你载他们一程逃赴<destination>，彻底挣脱暗无天日的贼窟奴役。`
+			`	刚刚舱室间的近战火并已把这艘船彻底打得千疮百孔无法挽救——若撒手将他们抛弃在此，残破舰壳怕是撑不过几个小时便要在真空压力下爆裂解体。`
+			choice
+				`	（救人一命，载这群起义船员脱困！）`
+					launch
+				`	（盗匪皆非善类，弃之自生自灭。）`
+					flee
+	on complete
+		payment 25000
+		dialog `脱胎换骨的前海盗船员们激动地向你鞠躬辞别<planet>，其中一位青年硬塞给你一笔不算厚却已是他全部积蓄的<payment>。你祝愿他们在新的世界洗去前尘平安安家。`
+
+
+
+mission "Slave Crew Rescue"
+	invisible
+	assisting
+	deadline 1
+	passengers 1
+	to offer
+		random < 10
+	source
+		government "Merchant"
+		category "Heavy Freighter"
+		not attributes "automaton"
+	destination "Earth"
+	on offer
+		conversation
+			branch "boarding alone" "boarding with a big boarding party"
+				"flagship crew" < 3
+
+			label "boarding alone"
+			branch "flagship is empty" "first mate left on flagship"
+				"flagship crew" == 1
+
+			label "flagship is empty"
+			`只身一人的你紧腰间手枪独闯“<origin>”号漆黑幽深的舱廊——尽管没预期真藏什么陷阱，孤军踩进死寂陌生残舰仍教人神经紧绷。走近中枢时这份疑惧越发沉重：偌大星舰竟然半分惊慌抢修喧哗也听不见，走廊见不到半个忙乱船员的影子！直至推开舰桥门板你才略微松气——只见里头孤零零站着一名俊朗挺拔、衣着考究的年轻军官正熟练地操起焊枪焊补隔板（只是你老辣的眼睛一眼便看穿这道承重隔墙早已烧伤透底、多焊也是徒劳）。听见动静他潇洒转头自报姓名“塔尔昆船长”，当即许诺愿以三十五万信用点的天价聘请你的大师手艺抢修座舰！`
+				goto "first decision"
+
+			label "first mate left on flagship"
+			`你叮嘱大副看守本舰，拔佩枪独步跨上“<origin>”号幽暗长廊。走过整排破损舱段，古怪的一幕令脊背渐渐泛起凉意：半个人影抢险呼号也没听见！待推开舰桥气门才稍觉喘息——只见一位样貌英俊、穿戴极其得体的年轻男子正全神贯注持焊枪缝补隔舱板（可惜那块烧损畸变的舱板照你行家眼光实已无可挽回）。来人敏锐昂起头，自称“塔尔昆船长”，诚恳开出三十五万信用点的惊人高价求援修舰！`
+				goto "first decision"
+
+			label "boarding with a big boarding party"
+			`领着重装跳帮水手步步深入“<origin>”号，整舰鬼魅般的空旷寂静立刻引起所有人警觉——既不见船员仓惶呼号也不见机械抢修弧光！直到鱼贯突入主舰桥，才撞见一名容貌俊雅、衣冠一丝不苟的年轻男子正在聚精会神焊补主隔舱板（外人看着手法娴熟，实则老行家一眼即明那块装甲已经彻底垮毁白费工）。他闻声转身优雅地自我介绍为“塔尔昆船长”，毫不吝惜奉上三十五万信用点重赏请阁下相助恢复这艘船的动力！`
+
+			label "first decision"
+			choice
+				`	（盛情难却，欣然领下这笔肥厚赏金帮他修船。）`
+					accept
+				`	“倒不是嫌钱咬手，只是阁下开这般天价只求搭把手修船……未免太阔绰得蹊跷了吧？”`
+					goto probe
+				`	“贵船手下弟兄们呢？找几个出来搭手帮忙岂不更快？”`
+					goto "crew missing"
+				`	“这等吨位级别的星舰，没道理只配阁下光杆司令一人吧？”`
+					goto "crew missing"
+
+			label probe
+			`	塔尔昆难堪地干笑两声：“实不相瞒，阁下，我是真急得火烧眉毛了。腹舱里塞满极其娇气的鲜活生鲜货，三天之内务必送进一位绝对得罪不起的大金主手里，一旦超期我这买卖可就全盘完蛋。早知如此，当初就不该贪省工钱招一帮毫无宇航经验的泥腿子农民凑数当船员——您瞧眼下撞一回枪子儿就全吓得缩在宿舍里抱头哭呢。索性把我抠门攒下那点黑心利润全奉给您算作买个教训吧！”`
+				goto "get to work"
+
+			label "crew missing"
+			`	塔尔昆哈哈大笑掩饰道：“别提那窝怂货啦！是我贪图人工便宜从新印度顺手抓来凑人头的土老帽，一听警报声全锁进住舱发抖躲灾呢——既不会焊接也不懂维生管线，全怪我图小便宜吃了大亏。熬出这场鬼劫难后我砸锅卖铁也得去雇正儿八经的老油条老手！”`
+
+			label "get to work"
+			`	“咱们闲话少叙，现在能动手干正事了吗？”`
+			choice
+				`	（少管闲事，埋头帮他修好飞船拿钱走人。）`
+					accept
+				`	（心生疑窦，一边假意踱步靠近船员舱一边追问细查！）`
+			`	塔尔昆这套说辞破绽百出实在滑稽，你一面拿闲言稳住他视线，脚下不动声色缓步摸向后方船员舱。越来越近的铁门深处隐隐透出绝望的砸墙闷响与凄厉哭喊救命！身旁那位英俊绅士脸皮僵成一张冷冰冰的蜡像，周身每一寸肌肉却在瞬间死死绷紧成拉满的硬弓！`
+			choice
+				`	“啊……看来走岔路了。走吧，赶紧修船要紧。”`
+					goto coward
+				`	“噢——原来船长干的竟是这路无本买卖！放心，大家原是一路人。修船分文不取。”`
+					goto "trickster or monster"
+				`	“这忙我照样能帮，不过价码眼下得翻成整整一百万信用点——否则我就放你自生自灭，顺手给治安当局发份贩奴举报！”`
+					goto blackmailer
+				`	“立即给我打开囚舱门放掉所有奴隶！”`
+					goto "the direct approach"
+				`	（抢先开火制服这厮！）`
+					goto "attack but tarquin is prepared"
+
+			label coward
+			`	“正是，那便抓紧干活吧。”塔尔昆挤出几个冷冰冰的字音。先前春风满面的温文早消失无影，整个人绷得像根随时弹断的钢丝。在一片压抑死寂之中，你帮着修妥“<origin>”号，领了酬金匆匆告辞。`
+			action
+				set "tarquin hates you"
+			`	直到踏回自家坚固熟悉的气密甲板，你才长吐一口浊气，暗幸没酿成血腥大祸。`
+				accept
+
+			label "trickster or monster"
+			`	塔尔昆紧绷的肩线缓缓松弛下来，笑意愈深：“这冷漠星海里头居然还能撞见志同道合的同道中人，真教人畅快。不过白占手艺传出去可笑掉大牙——这三十五万酬金请务必收好。”`
+			choice
+				`	（照着约定动手修船。）`
+					accept
+				`	（趁他彻底松懈麻痹，骤然翻脸暴起拔枪拿下这恶魔！）`
+					goto "attack with the element of surprise"
+
+			label "attack with the element of surprise"
+			branch "attack alone with the element of surprise" "attack with a big boarding party"
+				"flagship crew" < 3
+
+			label "attack but tarquin is prepared"
+			branch "attack alone but tarquin is prepared" "attack with a big boarding party"
+				"flagship crew" < 3
+
+			label "attack alone with the element of surprise"
+			`	你以平生最快手速猛扑向枪套拔枪而出！`
+			branch "good luck" "bad luck"
+				random < 80
+
+			label "attack alone but tarquin is prepared"
+			branch "good luck" "bad luck"
+				random < 40
+
+			label "attack with a big boarding party"
+			`	面对你背后排开一整队枪口指心的全副武装跳帮水手，纵然塔尔昆身手再诡诈也断无孤身对抗之可能，只得僵硬高举双手投降。他脸上依然挂着极尽克制的贵族式面具，唯独眼底深处闪动着一抹慑人寒光。`
+			choice
+				`	（就地正法，一枪送这人渣上西天！）`
+					goto execution
+				`	（捆结实抓作俘虏交官严惩。）`
+			branch "has brig"
+				has "outfit (flagship installed): Brig"
+
+			`	你下令水手把塔尔昆死死捆绑看押；这小子满口污秽狂骂扭动挣扎，你们从他身上摸出一柄袖珍手枪、藏刃匕首以及那枚早拟好当酬金的不记名信用芯片。留人盯着他后，你带队走向死囚般的船员区。`
+			`	原船员生活区早已被焊死改造成了坚厚绝望的合金铁笼监舱，全找不到常规控制面板，你们只能纷纷亮起切割焊枪与爆破弹直接强攻破门。`
+			`	陡然间，刺耳急促的自毁防空死神警铃划破舱廊噪音！你狂奔折返看押房，只见看守水手脸颊横贯一道惨烈刀口昏死在血泊里——老谋深算的塔尔昆不知自何处贴肉死角又抽出把隐藏暗刃越狱脱逃！仪表屏冰冷闪红显示一座近轨逃生舱刚刚喷出射离。`
+			`	自毁倒计时惨烈跌破三十秒大关！你痛心咬牙却不得不咽下冷酷事实——就算拆掉身骨也绝来不及破开那排合金厚闸放出囚徒，强撑下去唯有全体陪葬！怒火中烧的你率队疯狂抢撤冲回自家舱门切断接驳扣，堪堪在逃出生天后一瞬，亲眼看着“<origin>”号化作一团吞尽苦命奴隶哀嚎的夺目火云消散真空。`
+			action
+				set "tarquin hates you"
+			`	你对着漂散星尘的残骸暗下毒誓：倘若天网浩荡日后再狭路撞见这个名为塔尔昆的恶魔，绝不再留他多喘一口气！`
+				launch
+
+			label "has brig"
+			`	你彻底翻检这畜生周身角落，果然翻出一支藏式手枪、好几枚淬毒弹簧暗刀、说好充作修费的信用芯片，外加一把精致的微型电子开锁器！随后当场让人把满嘴污言秽语挣扎咒骂的塔尔昆用枪口顶着关死进自家黑牢，再去开启关押受害者的惨狱铁门。`
+				goto "rescue the crew with tarquin captured"
+
+			label execution
+			`	没有丝毫废话犹豫，你冷酷扣动扳机瞬间结束恶魔性命——连身后自己人都有小伙子吓了一跳，但你心中唯余除害爽意。翻遍死狗般横卧甲板的前任船长尸身，搜出隐蔽佩枪、好几把贴身利刃、三十五万信用点晶片外加一枚精密微型总控密钥——即刻开笼放人！`
+				goto "rescue the crew"
+
+			label blackmailer
+			branch "blackmailing alone" "blackmailing with a big boarding party"
+				"flagship crew" < 3
+
+			label "blackmailing with a big boarding party"
+			`	塔尔昆阴冷森寒的眼锋慢条斯理划过你身后全副武装的跳帮陆战队，硬生生与你死盯对峙了漫长煎熬五秒才咬字吐声：“……成交。”面孔冷峻如铁雕，一双瞳仁却烧着几近失控的滔天狂怒。整场“<origin>”号维修在死神般僵冷的沉默里收工结束，你攥过他狠甩过来的巨额酬劳快步撤出。`
+			action
+				set "tarquin hates you"
+			`	直到踏回自家坚固熟悉的气密甲板，你才长吐一口浊气，暗幸没酿成血腥大祸。`
+				decline
+
+			label "blackmailing alone"
+			`	“跑来光杆闯进别人瘫痪死舰还敢张口勒索——下了十八层地狱再等白日做梦吧，蠢货！”塔尔昆阴恻恻冷笑。`
+				goto "attack alone but tarquin is prepared"
+
+			label "the direct approach"
+			branch "acting stupid alone" "attack with a big boarding party"
+				"flagship crew" < 3
+
+			label "acting stupid alone"
+			`	塔尔昆仰天狂笑那一瞬掩住了手臂抽出的微弱风声——眨眼之间一柄暗藏微型手枪已闪电连喷五团夺命火舌贯穿你心肺！意识陷入黑暗前最后一瞬念头竟是悔恨自己孤身逞强实在糊涂透顶。`
+				die
+
+			label "bad luck"
+			`	未及分毫提防，毒蛇般狡猾的这厮闪电拔出隐枪对准要害一扣到底，子弹直钻脊椎——你这场自以为占尽上风的危险赌局就在瞬间仓促谢幕。`
+				die
+
+			label "good luck"
+			`	电光石火刹那这厮竟敢抽暗枪偷袭！可惜你早料半步抢先开火一枪绝其性命——这是恶贯满盈的他在人世犯下最后一桩错事。搜尸检出枪刀数枚、那笔信用点重赏与一把微型开锁密钥后，你步向监禁囚仓拯救被奴役的可怜船员。`
+				goto "rescue the crew"
+
+			label "rescue the crew"
+			`	牢门果真全凭手里这枚微型电子钥脆响弹开！近十名面容枯槁、营养严重匮乏的瘦弱船员互相搀扶跌撞爬出黑暗铁囚。哭诉原委始知过去数月间每逢停靠港站，这位衣冠禽兽就锁死气门断绝口粮把他们活生生充当契约奴隶压榨。听闻恶魔已伏诛当场，大伙儿望着甲板上那具再无生气、冰冷发僵的尸首无不吐出胸中一口长恨！`
+			`	你将修好重燃生机的“<origin>”号完整航权交予这群九死一生的受害船员自谋新生，挥别返回本舰。`
+				accept
+
+			label "rescue the crew with tarquin captured"
+			`	微型电子钥轻响解锁，近十余名饿得眼窝深陷的幸存船员连爬带滚冲出了铁牢。一经痛哭泣诉才得知这几个漫漫长月里只要泊港停靠，冷血无情的塔尔昆就把他们全当奴工锁死不给饭吃。获悉恶魔此刻正乖乖戴着手铐趴在你的禁闭牢里等候法办，大伙儿欢呼着连声致谢。`
+			action
+				set "captured tarquin"
+			`	你把“<origin>”号舰只归还给受尽凌虐的原班底层船员自谋前程，随后转身返回坐舰盘算如何把关在禁闭舱里那名恶魔押交付审。`
+			`	翻遍全银河开放刑侦通缉数据库竟不见此獠有任何旧案悬赏挂号——显然这厮先前一向伪装完美。既然如此，干脆直飞最近的有治行星将这人渣送交行星执法官署公断！`
+				accept
+
+	on decline
+		payment 1000000
+	on accept
+		payment 350000
+
+mission "Turn in Tarquin"
+	description `将在逃黑心奴主船长塔尔昆扭送至最近一颗文明定居星球的警察当局绳之以法。`
+	passengers 1
+	landing
+	to offer
+		has "captured tarquin"
+	destination "Earth"
+	on offer
+		set "turned in tarquin"
+		conversation
+			`你将五花大绑的塔尔昆一路拎进港畔警局受理大厅，同时呈交出整套胸甲执法记录仪全息影像以及全船人等签押公证的贩奴铁证供词。当班警监郑重接过案宗致谢称赞后，挥手押着恶徒入监收押——囚犯跨过铁栏回望你的那最后一眼阴鸷毒怨，教人脊背生生掠过一阵刺骨恶寒。`
+				decline
+
+mission "Boarding Derelict"
+	boarding
+	repeat
+	invisible
+	deadline 3
+	to complete
+		never
+	source
+		government "Derelict (Boardable)"
+	destination "Earth"
+	npc
+		government "Pirate"
+		personality entering nemesis vindictive staying
+		fleet "pirate raid" 2
+	on offer
+		conversation
+			`跨上寂静冷清的“<origin>”号废舰，打量着虽已搁浅废置多时、主桁架龙骨看着倒还算完整结实的庞大船壳：是豁出几分风险动手强行修复好开回船坞净赚一整艘船，还是麻利拆些值钱零部件见好就收？`
+			choice
+				`	（安稳起见，打扫一番值钱零件物资便撤。）`
+					goto salvage
+				`	（胆大搏一把！试着抢修令其重燃生机！）`
+			`	既想搏票大收获，你拎起工具包决定竭力抢救这艘废船恢复航行。`
+			choice
+				`	（先下手排查抢修推进引擎系统。）`
+					goto engines
+				`	（优先焊接修补龙骨结构舰壳。）`
+					goto hull
+				`	（先恢复反应堆供能网络试机。）`
+			branch powersurge
+				random < 80
+			`	微调几道老化电闸与熔断线路后，陈旧的船载供电主网竟然出人意料平稳地重新接通哼鸣！`
+			choice
+				`	（趁热打铁，接着抢修主推进引擎。）`
+					goto engines(p)
+				`	（紧接着焊死舰体破损破洞壳板。）`
+					goto hull(p)
+			label hull
+			branch crumple
+				random < 15
+			`	折腾费了一番劲总算把主外壳裂缝稳固拉平焊牢；检修期间恰巧撞见并顺手接理好了几束预埋在暗格内、再不动便必定激出致命反涌脉冲的裂损老旧主电缆！`
+			choice
+				`	（趁热打铁，接着抢修主推进引擎。）`
+					goto engines(h)
+				`	（下一步启动核堆恢复全船供电。）`
+					goto power(h)
+			label hull(e)
+			branch crumple
+				random < 45
+			`	折腾费了一番劲总算把主外壳裂缝稳固拉平焊牢；检修期间恰巧撞见并顺手接理好了几束预埋在暗格内、再不动便必定激出致命反涌脉冲的裂损老旧主电缆！`
+			choice
+				`	（接着动手通电重启供能核心。）`
+					goto power(eh)
+				`	（心中越修越毛骨悚然，怀疑这番胡乱拼修反惹出了更大祸端——趁早撤退溜号！）`
+					goto flee
+			label hull(p)
+			branch crumple
+				random < 25
+			`	折腾费了一番劲总算把主外壳裂缝稳固拉平焊牢；检修期间恰巧撞见并顺手接理好了几束预埋在暗格内、再不动便必定激出致命反涌脉冲的裂损老旧主电缆！`
+			choice
+				`	（最后动手调通主推进引擎系统。）`
+					goto engines(hp)
+				`	（心中越修越毛骨悚然，怀疑这番胡乱拼修反惹出了更大祸端——趁早撤退溜号！）`
+					goto flee
+			label hull(ep)
+			branch crumple
+				random < 75
+			`	折腾费了一番劲总算把主外壳裂缝稳固拉平焊牢；检修期间恰巧撞见并顺手接理好了几束预埋在暗格内、再不动便必定激出致命反涌脉冲的裂损老旧主电缆！`
+			`	总算大功告成合上机盖！你深吸一口气步入积灰驾驶席，测试“<origin>”号能否平安启动而不至炸膛；双脚半拧朝气闸逃生方向留足了撤步姿势——伸指猛按下启动全舰总电门开关！`
+			branch fail
+				random < 40
+			`	一阵厚重低沉却异常丝滑流畅的振鸣透传整条龙骨！你摒息紧绷神经死等半天想象中的爆燃炸裂却丝毫未至——成了！这整艘完整星舰彻底归你囊中所有！`
+				goto success
+			label engines
+			branch misfire
+				random < 60
+			`	正当拆装主推进管网时一道老化高压阀芯骤然轰炸飙开！万幸备用止回阀系全纯机械棘轮构造全不仰赖电力，当场喀嚓自行锁闭硬生生拦下猛冲而来的极寒冷却液喷流。你压平心跳战战兢兢收好了引擎尾修工程。`
+			choice
+				`	（紧接着焊死舰体破损破洞壳板。）`
+					goto hull(e)
+				`	（下一步启动核堆恢复全船供电。）`
+					goto power(e)
+			label engines(h)
+			branch misfire
+				random < 60
+			`	正当拆装主推进管网时一道老化高压阀芯骤然轰炸飙开！万幸备用止回阀系全纯机械棘轮构造全不仰赖电力，当场喀嚓自行锁闭硬生生拦下猛冲而来的极寒冷却液喷流。你压平心跳战战兢兢收好了引擎尾修工程。`
+			choice
+				`	（接着动手通电重启供能核心。）`
+					goto power(eh)
+				`	（心中越修越毛骨悚然，怀疑这番胡乱拼修反惹出了更大祸端——趁早撤退溜号！）`
+					goto flee
+			label engines(p)
+			`	拧动发动机阀盖的紧要关头，一只生锈减压阀毫无征兆炸出裂缝！多亏刚刚已经先行恢复了全舰供电网，自动感测二道隔离电控阀在毫秒间强行闭合死守住了喷薄欲出的液冷循环！你抹去额角冷汗加倍小心地焊好了发动机组。`
+			choice
+				`	（最后焊平修复外板结构破洞。）`
+					goto hull(ep)
+				`	（心中越修越毛骨悚然，怀疑这番胡乱拼修反惹出了更大祸端——趁早撤退溜号！）`
+					goto flee
+			label engines(hp)
+			`	拧动发动机阀盖的紧要关头，一只生锈减压阀毫无征兆炸出裂缝！多亏刚刚已经先行恢复了全舰供电网，自动感测二道隔离电控阀在毫秒间强行闭合死守住了喷薄欲出的液冷循环！你抹去额角冷汗加倍小心地焊好了发动机组。`
+			`	总算大功告成合上机盖！你深吸一口气步入积灰驾驶席，测试“<origin>”号能否平安启动而不至炸膛；双脚半拧朝气闸逃生方向留足了撤步姿势——伸指猛按下启动全舰总电门开关！`
+			branch fail
+				random < 5
+			`	一阵厚重低沉却异常丝滑流畅的振鸣透传整条龙骨！你摒息紧绷神经死等半天想象中的爆燃炸裂却丝毫未至——成了！这整艘完整星舰彻底归你囊中所有！`
+				goto success
+			label power(h)
+			branch powersurge
+				random < 5
+			`	微调几道老化电闸与熔断线路后，陈旧的船载供电主网竟然出人意料平稳地重新接通哼鸣！`
+			choice
+				`	（最后动手调通主推进引擎系统。）`
+					goto engines(hp)
+				`	（心中越修越毛骨悚然，怀疑这番胡乱拼修反惹出了更大祸端——趁早撤退溜号！）`
+					goto flee
+			label power(e)
+			branch powersurge
+				random < 55
+			`	微调几道老化电闸与熔断线路后，陈旧的船载供电主网竟然出人意料平稳地重新接通哼鸣！`
+			choice
+				`	（最后焊平修复外板结构破洞。）`
+					goto hull(ep)
+				`	（心中越修越毛骨悚然，怀疑这番胡乱拼修反惹出了更大祸端——趁早撤退溜号！）`
+					goto flee
+			label power(eh)
+			branch powersurge
+				random < 15
+			`	微调几道老化电闸与熔断线路后，陈旧的船载供电主网竟然出人意料平稳地重新接通哼鸣！`
+			`	总算大功告成合上机盖！你深吸一口气步入积灰驾驶席，测试“<origin>”号能否平安启动而不至炸膛；双脚半拧朝气闸逃生方向留足了撤步姿势——伸指猛按下启动全舰总电门开关！`
+			branch fail
+				random < 25
+			`	一阵厚重低沉却异常丝滑流畅的振鸣透传整条龙骨！你摒息紧绷神经死等半天想象中的爆燃炸裂却丝毫未至——成了！这整艘完整星舰彻底归你囊中所有！`
+				goto success
+			label powersurge
+			`	简单接通几道主闸后全舰灯阵短暂亮了起来……却紧接着一声可怕哀鸣猛地再度全黑熄灭，狂暴颤震剧烈贯透脚底！眼见这具腐朽老壳真要分崩离析，你拔腿抢步退回自家座舰甩脱“<origin>”号死地！`
+				depart
+			label crumple
+			`	正埋头补焊一段装甲破口时，焊枪照亮下竟惊恐发觉那道金属扭曲变形纹路正以肉眼可见的可怕速度啪啪蔓延撕裂——而此处偏巧就是全舰核心龙骨承力带！不敢多呆半息，你收工撤回本舰抢逃远离了即将解体的“<origin>”号。`
+				depart
+			label misfire
+			`	紧螺丝抢修动力室时一道主密封阀陡然崩裂！糟的是此刻全船尚未通电致使后备电控保护阀死寂无应，超高压液冷柱疯狂倒灌激射撞得整船钢板剧震哀叫——眼见“<origin>”号濒临解体，你立刻扭头狂奔撤回己舰！`
+				depart
+			label flee
+			action
+				payment 7500
+			`	越琢磨越觉自家那套半吊子手艺迟早把这堆废铁惹炸，索性就此收工撤手；顺路手里还抓着一把敲敲打打撬下来值<payment>的零碎紧俏构件不算全亏。`
+			`	你的绝妙直觉一语成谶——对接锁定扣刚脱开，“<origin>”号便在身后彻底分崩瓦解。`
+				depart
+			label fail
+			`	动力管网才刚轰鸣转醒，船尾陡然爆发一声撕心裂肺的狂暴炸裂！`
+			choice
+				`	（拔腿逃命！）`
+			`	你弓腰在狭窄颤栗的钢铁廊道间撒腿狂冲，四处砸落的箱板碎铁雨点般滚动砸来，连番震波几欲将人掀翻拍碎在墙角！`
+			choice
+				`	（直挺挺拼命冲刺撞进气闸门！）`
+					goto run
+				`	（飞身鱼跃扑向救命气闸仓！）`
+					goto dive
+				`	（凌空滑铲贴地滑进气闸出口！）`
+			`	顺着油滑铁板一记标准大动作长途滑铲穿过两排凌空轰爆火球，贴着倒伏门框擦进生路——一刹那几乎错觉自己正主演星海硬汉动作大片！死里逃生心惊未定，顾不得多恋战立刻催引擎疾退远避。`
+				depart
+			label run
+			`	闷头拔足奔命硬冲进连环爆炎火浪夹击的气闸门洞，一脑袋撞穿逃生防爆帘滚入安全甲板——这架势妥妥活像好莱坞大片主角！从死神指缝里侥幸拣回性命的你二话不说拉杆推车远离是非地。`
+				depart
+			label dive
+			`	纵身跃扑抱头滚团连连躲开左右同时爆开的热浪火柱，堪堪在舱口封门刹那翻滚跌入安全港湾——活脱动作巨星上身！死里余生喘息刚定，立刻拉紧安全带起飞遁逃。`
+				depart
+			label success
+			branch beacon
+				random < 15
+			branch virus
+				random < 5
+				"credits" > 1000000
+			action
+				payment 65000
+			`	任你浑身解数拧破手腕，这堆彻底坏死的铁壳子终究是无药可救瘫死当场。权作安慰的是大可趁空悠哉从其腹中挑拆些完好值钱装具充实家当——临踏出驾驶室前还在主操纵台缝隙捡到一块折值<payment>的遗落无主信用芯片。`
+				decline
+			label beacon
+			`	不料就在这时，控制中枢角落一盏微亮信号指示灯突然刺目跳闪！凑近看清警报文本一刹全身冷汗直冒——“探测到多艘敌对武装舰只已切入本星系”。彻底明白了！眼前这艘可怜残骸根本就是海盗故意设下的饵雷陷阱，且船腹早被埋满定时爆破炸药！识破诡计的你转身拔腿亡命跑向坐舰逃生！`
+				launch
+			label virus
+			action
+				payment -200000
+			`	偏偏就在最后那一刹那，仪表主屏陡然强行自亮，密密麻麻爬过几串诡异跳动的深红代码——凑近惊觉居然是一段阴毒木马入侵程序正趁接驳数据线企图直钻自家坐舰主机银行！`
+			`	你疯狂飞奔跃回自家舰桥强扯电缆起飞并用主炮轰碎了这艘有毒“<origin>”号以绝后患！可惜等网络防火墙拼尽全力抹除病毒残留时，恶意脚本早已绕道划走了一笔资金——账户余额冷冰冰变更了<payment>。`
+				depart
+			label salvage
+			`	打定主意绝拿性命犯险，你麻利穿行各个舱室拆搜值钱金属废件及完好设备构件。`
+			branch valuable
+				random < 40
+			action
+				payment 10000
+			`	仔仔细细搜罗了一大圈，整船几乎早已被啃洗一空——你费尽半天劲只从“<origin>”号里刮出寒酸可怜折值<payment>的些微散件。`
+				goto detonate
+			label valuable
+			branch rare
+				or
+					and
+						random < 25
+						or
+							not "derelict treasure map: ion cannons"
+							not "derelict family investment"
+					random < 5
+			action
+				payment 63000
+			`	细细一翻倒收获惊艳意外之喜：你从“<origin>”号隐藏货格与设备间拆获了大批成色上乘的硬通货构件，林林总总足以折合<payment>！`
+				goto detonate
+			label rare
+			branch quest
+				or
+					not "derelict treasure map: ion cannons"
+					not "derelict family investment"
+			action
+				payment 475000
+			`	撬开主操作台底下隐蔽夹层挡板，一只严丝合缝的合金暗盒映入眼帘——掀盖瞬间金光耀眼：实打实装满折合<payment>的紧俏硬通货！`
+				goto detonate
+			label quest
+			branch treasure
+				not "derelict treasure map: ion cannons"
+				or
+					random < 50
+					has "derelict family investment"
+			action
+				set "derelict family investment"
+			`	在逐层搜翻整艘死舰角落时，一只沉重的漆黑特制公文密码箱赫然撞入视线——撬锁一看竟静静躺着整整三十二万五千信用点巨款！旁侧还留有一枚存有加密文本日志的数据存储棒，你果断一并收入囊中撤离。`
+				goto detonate
+			label treasure
+			action
+				set "derelict treasure map: ion cannons"
+				payment 26500
+			`	细寻残骸舱隙时你在副控壁板缝间抽出了一卷古老陌生的星域秘图芯片，顺揣进袋后剩余工夫倒也顺便从“<origin>”号凑合又刮出值<payment>的微薄废铁。`
+				goto detonate
+			label detonate
+			choice
+				`	（引爆核心炸碎这具残骸免得被后脚捡漏，洒脱离开。）`
+				`	（再往核心暗角深翻一把，试试手气看还能否多榨出几分油水。）`
+					goto continued
+			`	离开气闸前你顺手引爆其残存自毁序列，不留半片值钱废壳给随后撞见的拾荒客，干脆俐落启程远去。`
+				depart
+			label continued
+			branch unlucky
+				random < 75
+			action
+				payment 35000
+			`	贪手摸进深舱夹角又翻出一批值<payment>的罕见珍品！可惜就在这时整片金属龙骨猛地吱呀刺耳变形呻吟起来，吓得你拔腿急退跑回自家安全舱壁之内。`
+			`	差了哪怕一秒半息便是机毁人亡——接驳爪刚收紧脱离，“<origin>”号整具残躯即刻在身后剧烈撕断崩碎！`
+				depart
+			label unlucky
+			branch pirate
+				random < 20
+			`	再度冒险深入底舱摸索竟两手空空半片值钱毛都未曾再见，反倒耳畔陡然响起合金钢梁濒临崩溃的尖利断裂呻吟！你赶紧放弃妄想狂奔回航。`
+			`	差了哪怕一秒半息便是机毁人亡——接驳爪刚收紧脱离，“<origin>”号整具残躯即刻在身后剧烈撕断崩碎！`
+				depart
+			label pirate
+			`	摸进凌乱死寂的主驾驶台搜翻一番竟一无所获，你耸了耸肩转身改去别的舱区继续碰碰手气。`
+				goto beacon

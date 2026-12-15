@@ -1,0 +1,1437 @@
+# Copyright (c) 2014 by Michael Zahniser and Nate Graham
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+mission "Paradise Job: Care Package"
+	name `寄送暖心家书包裹赴<planet>`
+	job
+	repeat
+	deadline
+	description `一位牵肠挂肚的慈母愿出资<payment>，请你在<date>前代为将一箱<cargo>慰问品送到正在<destination>求学的爱子手上。`
+	cargo "Food" 1
+	to offer
+		random < 10
+	source
+		attributes "paradise"
+	destination
+		distance 2 5
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+		attributes "paradise" "research" "wealthy"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 5000
+		dialog `哪怕心头直犯嘀咕区区一个大学本科生究竟怎么用得着海量成吨的<commodity>，你依然原封不动将跨星系爱意礼包送进校园并收下了<payment>运费。`
+
+
+mission "Paradise Job: Birthday Supplies"
+	name `庆生物资速递赴<planet>`
+	job
+	repeat
+	deadline
+	description `一对慈祥富贵老夫妇心血来潮想趁<date>前给孙辈位于<destination>的豪华生日派对添上<cargo>撑足排场。运费<payment>。`
+	cargo "Luxury Goods" 1 3
+	to offer
+		random < 10
+	source
+		attributes "paradise"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+		attributes "paradise" "wealthy" "core" "near earth"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 5000
+		dialog `你按照导航把货卸进郊区一座气派森严私家庄园的绿茵草坪——只见宾客簇拥正中央站着个鼓着腮帮子撒泼耍脾气的小少爷。主人夫妇面露难堪赔笑迎上来，塞给你<payment>连忙打发你离开。`
+
+
+mission "Paradise Job: Art Delivery"
+	name `艺术珍品快运赴<planet>`
+	job
+	repeat
+	deadline
+	description `赶在<date>前将这批供盛大艺术名流画展布展之用的<cargo>送达<destination>。酬金为<payment>。`
+	cargo "Luxury Goods" 1 2 .4
+	to offer
+		random < 10
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+		attributes "wealthy"
+	destination
+		distance 2 5
+		attributes "paradise"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 5000
+		dialog `地勤引领你拐入一座富丽堂皇艺术宫殿的后院装卸台，轻手轻脚卸完这批珍稀<commodity>，并结领了<payment>运费。`
+
+
+mission "Paradise Job: Newlyweds"
+	name `新婚夫妇蜜月渡航<planet>`
+	job
+	repeat
+	deadline
+	description `一对刚完婚的新婚璧人渴求搭乘装潢极致豪华的游船，于<date>前携手赴<destination>共度甜蜜蜜月，随舱附带重达 <tons> 的丰厚新婚贺礼。共愿支付<payment>。`
+	passengers 2
+	cargo "精装奢华新婚贺礼" 2 4
+	to offer
+		random < 10
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		attributes "paradise"
+	destination
+		distance 2 15
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Quarg"
+		attributes "paradise" "wealthy" "core" "near earth"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 250
+		dialog `你含笑送别这对沉浸在甜言蜜语里的新人踏上<planet>浪漫花海，收下了<payment>赏格。`
+
+
+mission "Paradise Job: Theater Props"
+	name `戏剧道具专送赴<planet>`
+	job
+	repeat
+	deadline
+	description `<destination>一家名声响亮的星际巡演剧团亟需赶在<date>首演大戏启幕前收到重达 <tons> 的特制<commodity>充当舞台道具。酬劳<payment>。`
+	cargo "Luxury Goods" 2 6 .35
+	to offer
+		random < 10
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+		attributes "wealthy" "urban"
+	destination
+		distance 2 8
+		attributes "paradise"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 8000
+		dialog `空管引导你降落在一座占地极广的大型歌剧娱乐殿堂后场卸货台，熟练工人卸走全套<commodity>后爽快结付了<payment>。`
+
+
+mission "Paradise Job: Fine Food"
+	name `奢华珍馐食材赴<planet>`
+	job
+	repeat
+	deadline
+	description `<destination>声誉斐然的星级奢华食府出价<payment>，急购重达 <tons> 的极品新鲜<commodity>，限期<date>前必须鲜活送进后厨。`
+	cargo "Food" 2 5 .25
+	to offer
+		random < 10
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+		attributes "farming" "fishing"
+	destination
+		distance 2 10
+		attributes "paradise"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 8000
+		dialog `飞船缓缓停靠在这间装潢考究到夸张的顶级名店后厨平台。一排佩戴雪白礼仪手套的侍应生小心翼翼捧接走这批珍馐<commodity>，顺手转交了<payment>酬资。`
+
+
+mission "Transport partiers [1]"
+	name `搭送学园狂欢派赴<planet>`
+	job
+	repeat
+	description `这帮共计 <bunks> 名的阔绰名校大学生慷慨掷出<payment>，租包豪华舱室浩浩荡荡赴<destination>赶场通宵狂欢派对——还要随身带走 <tons> “绝对合法合规”的助兴提神药剂。`
+	passengers 7 12
+	cargo "“绝对合规”派对药剂" 2 4
+	illegal 1000 `货舱一扫才暴露这帮混球嘴里“绝对合法”的药剂其实根本通不过法检！冲上船没收箱子的缉查警官紧接着跟领头那个显赫纨绔子弟站角落私语了足足一刻钟——果不其然，最后整个团伙竟然全员免予收监，只象征性地甩给你一笔零头罚单了事。`
+	stealth
+	to offer
+		random < 10
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		attributes "paradise"
+	destination
+		distance 4 12
+		attributes "tourism"
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 200
+		dialog `眼见那帮一路闹腾乱扔酒瓶毫无家教的公子哥总算滚出舱门，你长长松了一口气。事后各家阔佬爹妈打发秘书静悄悄划来<payment>车马费，连个“谢”字也吝于落笔。`
+
+
+mission "Transport partiers [2]"
+	name `搭送学园狂欢派赴<planet>`
+	job
+	repeat
+	description `这群共 <bunks> 名的名校高材生凑出<payment>，包揽精致豪华客舱结伴赶往<destination>盛大联欢晚会，顺带携行重达 <tons> 的零食点心及文具杂物。`
+	passengers 7 12
+	cargo "零食糕点与课外文具" 2 4
+	to offer
+		random < 10
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		attributes "paradise"
+	destination
+		distance 4 12
+		attributes "tourism"
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 5000 190
+		dialog `这群出人意料斯文有礼的学子们向你躬身道别；一路闲谈竟然天南海北聊过古典哲学、微流控芯片乃至跨星系宏观经济学。满怀欣慰的家长们随后汇来了全额<payment>包船费。`
+
+mission "Paradise Job: Food Donations"
+	name `慈善募捐口粮至<planet>`
+	job
+	repeat
+	description `<origin>一批热心公益的善心市民特募仁慈义士出航，将这批慈善<cargo>送赠<destination>食不果腹的困顿平民。运费补贴：<payment>。`
+	cargo "Food" 7 2 .1
+	to offer
+		random < 10
+	source
+		attributes "paradise"
+	destination
+		distance 2 16
+		attributes "rim" "south" "dirt belt" "frontier" "military"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 1000 90
+		dialog `签收下<payment>善航津贴前，你不禁顺眼一瞥：站台上一排排抢卸救援<commodity>的港口搬运工个个身材圆润、大腹便便、红光满面……`
+
+
+mission "Paradise Job: Clothing Donations"
+	name `慈善募捐冬衣至<planet>`
+	job
+	repeat
+	description `<origin>一众优雅体面的热心名流诚邀爱心船长跑一趟慈悲义举，将这批<cargo>捐助给<destination>“衣衫寒酸且缺乏时尚品味”的苦难民众。运费<payment>。`
+	cargo "Clothing" 7 2 .1
+	to offer
+		random < 10
+	source
+		attributes "paradise"
+	destination
+		distance 2 16
+		attributes "rim" "south" "dirt belt" "frontier" "military"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 1000 100
+		dialog `拿过<payment>报酬时你不经意打量了一眼码头接货工人——人家身上随随便便穿的工作服裁剪面料都透着奢靡考究……实在看不出半点缺这批<commodity>寒酸模样的影子。`
+
+
+mission "Paradise Job: Medical Aid"
+	name `人道医疗慈善捐助至<planet>`
+	job
+	repeat
+	description `<origin>的高尚善心市民慷慨发愿募捐<cargo>，聘你送去接济<destination>病痛缠身受苦煎熬的穷苦众生。善举车马费：<payment>。`
+	cargo "Medical" 7 2 .1
+	to offer
+		random < 10
+	source
+		attributes "paradise"
+	destination
+		distance 2 16
+		attributes "rim" "south" "dirt belt" "frontier" "military"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 1000 100
+		dialog `领完<payment>航费后，你眼角瞄过港台——连挥臂卸下<commodity>的苦力搬运工都个个神采奕奕健康得像头公牛，哪来半分病弱哀鸿模样……`
+
+
+mission "Paradise Job: Charity"
+	name `文化扶贫义助物资至<planet>`
+	job
+	repeat
+	description `<origin>的一班热心贵妇发起启蒙善款募捐，将这批<cargo>赠予<destination>“懵懂质朴且急需高级文明熏陶”的可怜人。佣金<payment>。`
+	cargo "Luxury Goods" 7 2 .1
+	to offer
+		random < 10
+	source
+		attributes "paradise"
+	destination
+		distance 2 16
+		attributes "rim" "south" "dirt belt" "frontier" "military"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 1000 100
+		dialog `你签领了<payment>，目光却冷不丁黏在码头搬运工身上——个个腕表金闪、衣饰名牌、掏出的个人掌机全是一水儿顶配奢品，丝毫不见半点受领救济<commodity>的寒碜味。`
+
+
+mission "Paradise Job: Party Goods"
+	name `从<planet stopovers>采购盛会派对物资`
+	job
+	repeat
+	deadline
+	description `星表一场万众瞩目的年度盛宴把本地<commodity>库存狂扫见底！请赶在<date>前飞去<stopovers>补齐 <tons> 急需品调回<origin>，报酬<payment>。`
+	cargo "Luxury Goods" 10 2 .1
+	to offer
+		random < 10
+	source
+		attributes "paradise"
+	stopover
+		distance 5 9
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+		attributes "paradise" "wealthy"
+		attributes "spaceport"
+	on stopover
+		dialog `你站在坡道边督运着整排地勤把一摞又一摞<commodity>往肚子里塞——心想那场盛大晚宴排场怕是要捅破大气层了。`
+	on visit
+		dialog `你虽降回了<planet>，可光顾着赶路竟然彻底忘了先跑去<stopovers>装上那批<commodity>！趁大宴还没开场赶紧调头补齐吧！`
+	on complete
+		payment
+		payment 10000 135
+		dialog `塔台指引你直接降落在绿草如茵、正大兴土木搭建童话景观城堡的草场旁临时坪台之上。身披燕尾礼服的管家们干练地抱走一箱箱<commodity>，递给你<payment>佣金。`
+
+
+mission "Paradise Job: Estate Assets"
+	name `运送先人遗产拍卖品赴<planet>`
+	job
+	repeat
+	description `遗产托管委员会公开寻募可靠船长，将某位新近辞世的名士名下遗物——<cargo>——分批送达<destination>即将举槌的豪门遗产拍卖会场。酬劳<payment>。`
+	cargo "Luxury Goods" 18 2 .15
+	to offer
+		random < 10
+	source
+		attributes "paradise"
+	destination
+		distance 3 12
+		attributes "wealthy"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 10000
+		dialog `站在舷梯口看着搬运工将成排重箱从你船腹里一车车往外拖，你忍不住啧啧暗叹那位已故阔佬生前究竟得有多大癖好才攒下这成吨的<commodity>。随后收下了<payment>酬劳。`
+
+
+mission "Paradise Jobs: Contract Laborers"
+	name `从<planet stopovers>接运契约劳工`
+	job
+	repeat
+	description `专程绕飞<stopovers>接载 <bunks> 名签约来见识天堂世界繁华富足的契约外劳，再一齐接返<destination>。运费为<payment>。`
+	passengers 13 30
+	to offer
+		random < 10
+	source
+		attributes "paradise"
+	stopover
+		distance 7 15
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+		attributes "mining" "fishing" "textiles" "factory" "farming" "oil"
+		attributes "spaceport"
+	on stopover
+		dialog `眼前这群衣衫褴褛、面有菜色的青年男女登船时却全然没有半分期待“步入天堂跃升人上人”的喜气，反而个个眼神灰暗疲惫、步履沉重地拖沓挪上跳板随你返航<planet>。`
+	on visit
+		dialog phrase "generic missing stopover or passengers"
+	on complete
+		payment 10000 50
+		dialog `整段星际航路上这群灰头土脸的契约劳工始终缩在角落死寂不语。唯独守在<origin>接头的那个胡子拉碴大工头满意至极地咧嘴直笑，麻利清点交付给你<payment>人头运费。`
+
+
+mission "Paradise Job: Waste Disposal"
+	name `紧急清运秽废赴<planet>`
+	job
+	repeat
+	description `豪宅区垃圾山告急！请务必赶紧将这舱<cargo>转运倾倒至<destination>，以免臭气熏跌当地昂贵地价房价！报酬为<payment>。`
+	cargo "Garbage" 30 2 .03
+	to offer
+		random < 10
+	source
+		attributes "paradise"
+	destination
+		distance 2 20
+		attributes "dirt belt"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		dialog `刚一在<planet>倾倒完那整舱臭得足以熏翻宇航员的恶臭<commodity>，你脑子里已经迫不及待琢磨起回家后得给货舱泡几次强碱消杀浴才去得了晦气。顺手收下<payment>，打心底指望这儿真有人懂得收拾这堆烂摊子。`
+
+
+mission "Transport high-class tourists"
+	description `搭载 <bunks> 名财富惊人的顶级富豪前去<destination>那颗荒野异域风情星球进行“野趣观光”。这批贵族仅考虑配备全套顶级奢华客舱设施的座驾——当然，报酬亦高达<payment>。`
+	job
+	repeat
+	passengers 5 5 .37
+	to offer
+		random < 10
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		attributes "paradise"
+	destination
+		attributes "religious" "quarg" "pirate" "volcanic" "frontier"
+		distance 8 20
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog `贵宾们陆续踱下跳板，不少人的脸庞正慢慢垮出困惑与失落——毕竟宣传册上精修闪亮的美图与眼前真实现场的落差实在有点太残酷了。你默默结清<payment>团费。`
+		payment 25000 250
+
+
+mission "Transport high-class tourist group"
+	description `搭载 <bunks> 名财富惊人的顶级富豪前去<destination>那颗荒野异域风情星球进行“野趣观光”。这批贵族仅考虑配备全套顶级奢华客舱设施的座驾——当然，报酬亦高达<payment>。`
+	job
+	repeat
+	passengers 15 5 .15
+	to offer
+		random < 30
+		random < "passenger space" - 35
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		attributes "paradise"
+	destination
+		attributes "religious" "quarg" "pirate" "volcanic" "frontier"
+		distance 8 20
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog `贵宾们陆续踱下跳板，不少人的脸庞正慢慢垮出困惑与失落——毕竟宣传册上精修闪亮的美图与眼前真实现场的落差实在有点太残酷了。你默默结清<payment>团费。`
+		payment 25000 170
+
+
+mission "Pleasure cruise security"
+	description `为极尽奢华的观光游轮“<npc>”号护航同行，陪其搭载 <tons> 之众的<commodity>游历荒野异域风情胜地<stopovers>，随后伴送返航<destination>，酬金总额<payment>。`
+	job
+	repeat
+	cargo "Luxury Goods" 15 3 .17
+	to offer
+		random < 10
+		"combat rating" > 10
+	source
+		attributes "paradise" "wealthy"
+	stopover
+		attributes "tourism" "religious" "quarg" "pirate" "volcanic" "frontier" "moon" "fishing"
+		attributes "spaceport"
+		distance 6 15
+	destination
+		attributes "paradise"
+		distance 1 6
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Star Queen"
+	on stopover
+		dialog `“<npc>”号上的贵宾团个个浑身披挂着能翻箱倒柜找到最扎眼的花哨旅装蜂拥下船，对着天涯边陲的风土奇物大呼小叫啧啧称奇——唯愿里头别有不长眼的冤大头当场遭窃贼洗劫吧。你检查完航电静候伴航返归<destination>。`
+	on visit
+		dialog `你虽先行抵达<planet>，可必须先与“<npc>”号共同赴<stopovers>完成实地勘察后再协同返抵本港方可结算！`
+	on complete
+		dialog `你同“<npc>”号舰长互敬一礼道别，收妥了<payment>护航酬金。`
+		payment
+		payment 50000
+
+
+mission "Paradise Job: Parolees"
+	name `押送社区服役犯至<planet>`
+	job
+	repeat
+	description `这批共计 <bunks> 名的非暴力累犯选择宁可领更长加倍社区劳役，也要把刑期熬在宛如天堂的世界<destination>。中途须置于安保可靠的严密客舱押运，报酬为<payment>。`
+	passengers 20 4 .1
+	to offer
+		random < 15
+		"passenger space" > 40
+	to accept
+		has "outfit (installed): Brig"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+		attributes "mining" "fishing" "textiles" "factory" "farming" "oil"
+	destination
+		distance 2 18
+		attributes "paradise"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 170000 110
+		dialog `在当地持枪护卫紧盯押送下，一干犯人无精打采挪下舰梯准备用劳作偿清欠债。<planet>一名书吏迎上来逐一核查点验面容精神状态，心满意足打勾签字，随即将<payment>押解费转付给你。`
+
+
+mission "Paradise Job: Debtors"
+	name `押送破产抵债人至<planet>`
+	job
+	repeat
+	description `这 <bunks> 名一味透支虚荣而最终宣告破产的倒霉蛋被当局强制押往<destination>靠出力气“自食其力重塑价值”。务必配稳防逃牢舱，官方支付押费<payment>。`
+	passengers 20 4 .1
+	to offer
+		random < 15
+		"passenger space" > 40
+	to accept
+		has "outfit (installed): Brig"
+	source
+		attributes "paradise"
+	destination
+		distance 2 30
+		attributes "mining" "fishing" "forest" "textiles" "factory" "farming" "oil" "frontier" "dirt belt" "south" "rim"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 170000 110
+		dialog `一干抵债人在严厉移民执法官寸步不离盯防下颓丧跨出气闸；门外一名笑得见牙不见眼的包工职业中介早就等候多时，满脸堆笑给你点交了<payment>。`
+
+
+mission "Paradise Job: Retirees"
+	name `贵宾专线运送长者颐养赴<planet>`
+	job
+	repeat
+	description `一伙人数共 <bunks> 名的银发富豪退休名流圈愿豪掷<payment>，求包一艘极具格调的高档游艇携带 <tons> 心爱藏品赴<destination>享福养老。`
+	passengers 7 12 .6
+	cargo "珍稀传家藏品" 7 12 .2
+	to offer
+		random < 10
+		"passenger space" > 15
+		"cargo space" > 40
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+		attributes "frontier" "dirt belt" "south" "farming" "mining" "rim" "forest" "urban"
+	destination
+		distance 3 16
+		attributes "paradise"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 200
+		dialog `送走了这群在飞行期间动不动打翻酒杯、偏偏还最爱趴在你驾驶台旁唠唠叨叨打断工作的豪门老人——平心而论他们言谈倒极其风雅客气，满肚子虽谈不上光彩却精彩绝伦的商海轶事。直到最后一件古董箱稳稳搬空，名下的旅行经纪商划来了<payment>足额包款。`
+
+
+mission "Paradise Job: Pirate Retirees (Illegal)"
+	name `贵宾专线运送长者颐养赴<planet>`
+	job
+	repeat
+	description `这群共 <bunks> 名出手极度豪绰的“退休老人”愿甩出<payment>高价，求租一艘装潢体面且“嘴风绝对严密”的豪华客轮将他们及 <tons> 私房秘宝藏品一道安稳送赴<destination>。`
+	passengers 4 10 .6
+	cargo "秘藏来路不明珍品" 4 10 .2
+	illegal 15000 `执法警舰一番穿舱扫描立刻拉响了通告！敢情你这一路端茶递水伺候的慈祥“离休老人”压根全员都是背着通缉令的老江湖！登船警察把所谓的“长者”全数考走，又把几箱看似寻常实则尽皆来历非法的“传家珍宝”全数充公查抄——万幸只给你甩了一张小小惩戒罚单了事。`
+	stealth
+	to offer
+		random < 5
+		"passenger space" > 15
+		"cargo space" > 40
+	to accept
+		has "outfit: Luxury Accommodations"
+	source
+		government "Pirate"
+	destination
+		distance 3 16
+		attributes "paradise"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 15000 300
+		dialog `挥别那帮自称退休养老的怪客——虽然一路爱洒美酒还成天打搅开船，好在嗓门虽响却挺懂礼数，讲起自己干过那些毫无人性底线的往事还挺叫人捧腹。随着最后一件箱笼卸清，一个彻底匿名的瑞士暗账如数转来了<payment>。`
+
+
+mission "Paradise Job: Pirate Retirees (Legal)"
+	name `贵宾专线运送长者颐养赴<planet>`
+	job
+	repeat
+	description `这群共 <bunks> 名出手极度豪绰的“退休老人”愿甩出<payment>高价，求租一艘装潢体面且“嘴风绝对严密”的豪华客轮将他们及 <tons> 私房秘宝藏品一道安稳送赴<destination>。`
+	passengers 4 10 .6
+	cargo "秘藏来路不明珍品" 4 10 .2
+	to offer
+		random < 5
+		"passenger space" > 15
+		"cargo space" > 40
+	to accept
+		has "outfit: Luxury Accommodations"
+	source
+		government "Pirate"
+	destination
+		distance 3 16
+		attributes "paradise"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 200
+		dialog `挥别那群自封“退隐名宿”的老家伙——虽说酒杯老拿不稳且总挨着你主控台胡乱评头论足，到底嘴上礼节到位、满腹听得人冷汗直冒的江湖发家奇谈颇具戏剧张力。待全部藏品卸离舱室，一笔完全匿名的源头账户悄悄打进了<payment>。`
+
+
+mission "Paradise Job: Wilderness Retreat"
+	name `荒野野趣避世静修至<planet>`
+	job
+	repeat
+	description `接载 <bunks> 位十八线伪名流与阔绰名媛前往蛮荒原生态世界<destination>参加一场“野趣避世静修营”。哪怕嘴上喊着要荒野求生，他们也坚决只搭极其奢华安逸的头等座驾，酬金<payment>。`
+	passengers 10 4 .1
+	to offer
+		random < 10
+		"passenger space" > 25
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+		attributes "urban" "near earth" "core" "paradise"
+	destination
+		distance 6 20
+		attributes "frontier" "rim" "forest" "fishing"
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 25000 250
+		dialog `刚一着陆，一队身穿夸张得可笑全新名牌徒步服的“荒野专业向导”便满面堆欢热情拥上前迎驾——打眼一瞅这群肥羊不是即将被推进真人秀出丑，便是准备被宰得一干二净；不过看在他们一路目中无人的德性上，你也半丝同情不起来。其中一位接引客笑眯眯悄悄将<payment>包款转进了你账号。`
+
+
+mission "Gemini Shipyards Shipment [0]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>送抵隶属共和国海军总船坞麾下、傲居人类文明尖端造舰水准前沿的“双子星造船厂”所在地<destination>。酬金为<payment>。`
+	cargo "武器装备" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 15
+		has "landing access: Geminus"
+		or
+			not "event: war begins"
+			has "event: geminus rebuilt"
+	source
+		near Castor 2 10
+		attributes factory
+	destination Geminus
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Gemini Shipyards Shipment [1]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>送抵隶属共和国海军总船坞麾下、傲居人类文明尖端造舰水准前沿的“双子星造船厂”所在地<destination>。酬金为<payment>。`
+	cargo "Ship Systems" 5 2 .1
+	job
+	repeat
+	to offer
+		has "landing access: Geminus"
+		random < 15
+		or
+			not "event: war begins"
+			has "event: geminus rebuilt"
+	source
+		near Castor 2 10
+		attributes factory
+	destination Geminus
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Lovelace Labs Shipment [0]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往本星域首屈一指知名高端军械重企“洛夫莱斯实验室”驻地<destination>。报酬为<payment>。`
+	cargo Metal 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Ada"
+	source
+		near Aldebaran 2 10
+		attributes core factory
+		not government "Pirate"
+	destination Ada
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Polymath Nanoinstruments Shipment [0]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>交付全人类疆域顶尖微电子制造巨头之一“博学纳米仪器公司”总部所在地<destination>。报酬为<payment>。`
+	cargo Electronics 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Vinci"
+	source
+		near Miaplacidus 2 10
+		attributes core factory
+	destination Vinci
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+
+
+# Martini Bombings jobs
+
+mission "Martini Evacuation (Resident Family)"
+	name `撤离马提尼遇难家庭至<planet>`
+	description `这户共 <bunks> 口人的马提尼星居民在惨烈核爆中失去了自己安居的<martini house>，亟盼立刻乘船远离满目疮痍的焦土。请将一家大小连同<cargo>行囊送抵在<planet>早已妥善安置的去处。报酬为<payment>。`
+	job
+	repeat
+	passengers 3 20 .96
+	cargo "劫后随身细软行囊" 2 4
+	substitutions
+		"<martini house>" "精装公寓"
+		"<martini house>" "独栋宅邸"
+			random < 50
+		"<martini house>" "产权套房"
+			random < 33
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2" # Gives the player about a month to do these missions.
+		random < 30
+	source Martini
+	destination
+		distance 2 5
+		attributes "paradise" "wealthy" "urban"
+		not attributes "station"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		dialog phrase "martini evac dialog plural"
+		payment 8000 200
+
+
+mission "Martini Evacuation (Resident Group)"
+	name `撤离马提尼受灾居民赴<planet>`
+	description `这批共计 <bunks> 名的马提尼本土住户自家的<martini house>在恐怖核袭中轰然倾覆，万分迫切逃离危墙。请载送他们及所剩<cargo>家当投奔早已落定安置住所的<planet>。报酬为<payment>。`
+	job
+	repeat
+	passengers 3 2 .68
+	cargo "劫后抢出家当行囊" 3 6
+	substitutions
+		"<martini house>" "精装公寓"
+		"<martini house>" "独栋宅邸"
+			random < 50
+		"<martini house>" "产权套房"
+			random < 33
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 30
+	source Martini
+	destination
+		distance 2 5
+		attributes "paradise" "wealthy" "urban"
+		not attributes "station"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		dialog phrase "martini evac dialog plural"
+		payment 8000 200
+
+
+mission "Martini Evacuation (Resident)"
+	name `撤离马提尼单身幸存者赴<planet>`
+	description `这名马提尼市民心爱的<martini house>已在核爆炸碎为瓦砾，只愿尽快登上驶离劫地的船只。请将他及其仅存的<cargo>送抵早就安排好新住处的<planet>。报酬为<payment>。`
+	job
+	repeat
+	passengers 1
+	cargo "随身余生细软行囊" 1 2
+	substitutions
+		"<martini house>" "精装公寓"
+		"<martini house>" "独栋宅邸"
+			random < 50
+		"<martini house>" "产权套房"
+			random < 33
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 30
+	source Martini
+	destination
+		distance 2 5
+		attributes "paradise" "wealthy" "urban"
+		not attributes "station"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		dialog phrase "martini evac dialog singular"
+		payment 6000 200
+
+
+mission "Martini Evacuation (Family, Luxury)"
+	name `撤离马提尼受灾居民赴<planet>`
+	description `这户共计 <bunks> 口人的富庶马提尼之家名下<martini house>于核闪光中化为灰烬，一家老小急求乘豪华客轮逃出劫后余悸。请带着他们与随身<cargo>送往位于<planet>的新置避难所，酬金<payment>。`
+	job
+	repeat
+	passengers 3 20 .96
+	cargo "劫后随身细软行囊" 2 4
+	substitutions
+		"<martini house>" "精装公寓"
+		"<martini house>" "独栋宅邸"
+			random < 50
+		"<martini house>" "产权套房"
+			random < 33
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 30
+	to accept
+		has "outfit: Luxury Accommodations"
+	source Martini
+	destination
+		distance 2 5
+		attributes "paradise" "wealthy" "urban"
+		not attributes "station"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		dialog phrase "martini evac dialog plural"
+		payment 12000 230
+
+
+mission "Martini Evacuation (Singular, Luxury)"
+	name `撤离马提尼单身幸存者赴<planet>`
+	description `这名马提尼显贵痛失在核袭中灰飞烟灭的<martini house>，坚决要求乘高端豪华游轮火速逃往<planet>落脚点，随附<cargo>私物。船费<payment>。`
+	job
+	repeat
+	passengers 1
+	cargo "随身余生细软行囊" 1 2
+	substitutions
+		"<martini house>" "精装公寓"
+		"<martini house>" "独栋宅邸"
+			random < 50
+		"<martini house>" "产权套房"
+			random < 33
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 30
+	to accept
+		has "outfit: Luxury Accommodations"
+	source Martini
+	destination
+		distance 2 5
+		attributes "paradise" "wealthy" "urban"
+		not attributes "station"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		dialog phrase "martini evac dialog singular"
+		payment 8000 230
+
+
+mission "Martini Evacuation (Tourist)"
+	name `送返受惊游客归乡<planet>`
+	description `这名原计划专程来马提尼观光游览、偏偏惨遇恐怖核袭惊魂的<planet>旅客急得如热锅蚂蚁，渴求立刻搭船返归家园<planet>——上岸即付<payment>（不惜血本）。`
+	job
+	repeat
+	passengers 1
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 30
+	source Martini
+	destination
+		distance 2 8
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment 3000 170
+
+
+mission "Martini Evacuation (Tourist Couple)"
+	name `护送遇难游侣返归<planet>`
+	description `这对原从<planet>结伴慕名来游览赏景的旅伴刚在马提尼目睹核爆火球冲天而起，早已魂飞魄散誓言永不再踏入半步，只想即刻飞回温暖的家园<planet>再行结付<payment>。`
+	job
+	repeat
+	passengers 2
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 30
+	source Martini
+	destination
+		distance 2 8
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment 3000 170
+
+
+mission "Martini Evacuation (Tourist Family)"
+	name `撤离观光家庭归返<planet>`
+	description `这户从<planet>举家出游偏逢马提尼天塌核暴的 <bunks> 口游客急切逃离炼狱惨状。请迅速将全员载送返抵家乡<planet>收款<payment>。`
+	job
+	repeat
+	passengers 3 20 .96
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 30
+	source Martini
+	destination
+		distance 2 5
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment 5000 170
+
+mission "Martini Evacuation (Tourist Group)"
+	name `护送惊魂游团返归<planet>`
+	description `这支共 <bunks> 名来自<planet>的游客团兴冲冲来观光竟惨遭核爆劫后惊吓，个个归心似箭亟盼即刻脱身逃归故乡<planet>结清<payment>。`
+	job
+	repeat
+	passengers 3 20 .68
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 30
+	source Martini
+	destination
+		distance 2 5
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment 5000 170
+
+
+mission "Martini Evacuation (Businessman Group)"
+	name `接运滞留马提尼商团归<planet>`
+	description `这队共 <bunks> 名的跨星系商界人士来马提尼洽谈商约时撞上核爆瘫痪交通，个个急于甩开惨景立刻飞返故土<planet>，落港后结付<payment>。`
+	job
+	repeat
+	passengers 3 6
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 30
+	source Martini
+	destination
+		distance 2 8
+		attributes "paradise" "wealthy"
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "martini evac dialog plural"
+		payment 10000 200
+
+
+mission "Martini Evacuation (Businessman)"
+	name `接运受困商客归返<planet>`
+	description `这名正来马提尼公干商旅却倒大霉撞见惨烈核袭击的商人只求赶紧遁走，立即顺路搭他返回大本营<planet>，落船结账<payment>。`
+	job
+	repeat
+	passengers 1
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 30
+	source Martini
+	destination
+		distance 2 8
+		not attributes "station"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		dialog phrase "martini evac dialog singular"
+		payment 5000 200
+
+
+mission "Martini Evacuation (Exhausted Doctors)"
+	name `送返轮休医护人员至<planet>`
+	description `这 <bunks> 名大夫自核爆惨剧以来日夜连轴抢救重伤危患终于奉准轮休撤岗。请将精疲力竭的白衣英雄平稳护送返回家乡<planet>，支付津贴<payment>。`
+	job
+	repeat
+	passengers 2 10 .9
+	to offer
+		has "event: initial deployment 1"
+		not "event: initial deployment 2"
+		random < 30
+	source Martini
+	destination
+		distance 4 12
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment 5000 170
+
+
+mission "Martini Evacuation (Exhausted Search and Rescue Team)"
+	name `送返轮休搜救特勤队员赴<planet>`
+	description `这 <bunks> 名铁血搜救干员在马提尼首府辐射焦墟中连续破拆抢险救灾现终获准撤离休整。请安全摆渡他们回返故乡<planet>，结清差旅费<payment>。`
+	job
+	repeat
+	passengers 2 10 .9
+	to offer
+		has "event: initial deployment 1"
+		not "event: initial deployment 2"
+		random < 30
+	source Martini
+	destination
+		distance 4 12
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment 5000 170
+
+
+
+# Martini evac on complete dialog
+phrase "martini evac dialog singular"
+	word
+		"漫长航程始终"
+		"在舱期间"
+		"一路驻舱之中"
+		"跃迁间隙里"
+	word
+		"，你船上那位来自马提尼星的乘客都在"
+	phrase
+		"martini evac 1"
+
+phrase "martini evac 1"
+	word
+		"声嘶力竭地指责"
+		"反反复复不停怒斥"
+		"咬牙切齿地声讨"
+	word
+		""
+	word
+		"自由世界当局"
+		"南方防御公约组织"
+		"南疆条约集团"
+		"“${insults for southerners}”"
+		"“那帮${insults for southerners}”"
+		"“这一群${insults for southerners}”"
+	word
+		"，痛骂对方正是引发"
+	word
+		"惨烈核爆恶行"
+		"毁灭性破坏"
+		"天地焚毁浩劫"
+		"弥天大祸"
+	word
+		"于马提尼头的罪魁！下船前对方付清了<payment>，转身匆匆迈向自己在"
+	word
+		" " 10
+		"保养雅致的"
+		"价值连城的"
+		"极尽奢华的"
+		"天价购置的"
+		"避暑消夏"
+		"度假享乐"
+		"闲置备用"
+		"另一套"
+		"挚友名下"
+		"亲眷宅中"
+	word
+		"云顶复式豪宅"
+		"高层产权公寓"
+		"宽敞私邸套房"
+		"华贵独栋庄园"
+		"安乐住宅"
+	word
+		"（位于<planet>）。"
+
+phrase "martini evac 1"
+	word
+		"娓娓向你诉说"
+		"心酸告之"
+		"轻声念叨"
+		"悲恸倾诉"
+	word
+		"有关于"
+		"提起过"
+	word
+		"马提尼民众满眼绝望的煎熬光景"
+		"在白光瞬间化作飞灰的至亲故友"
+		"马提尼受难群众所面对的触目惊心惨象"
+		"废墟之上日趋崩溃恶化的悲惨危情"
+		"马提尼城郭撕碎殆尽的废墟惨状"
+		"自己亲眼目睹的满地焦骸破壁"
+		"自身在那场劫难中所蒙受的心碎崩塌与失去"
+		"灾后迄今杳无音信生死未卜的昔日故旧"
+	word
+		"，更恳请你在返航后多多出手相援救灾义举"
+		"，并打心底感恩你乘危带他们脱离那片悲怆伤心地"
+		""
+	word
+		"；靠岸后对方将<payment>交予你，转身径赴位于"
+	word
+		"一处公寓居所"
+		"一幢独立小屋"
+	word
+		"（位于<planet>）。"
+
+
+phrase "martini evac dialog plural"
+	word
+		"漫长航程始终"
+		"在舱期间"
+		"一路驻舱之中"
+		"跃迁间隙里"
+	word
+		"，这群搭乘你座舰撤出马提尼的乘客全都在"
+	phrase
+		"martini evac 2"
+
+phrase "martini evac 2"
+	word
+		"声嘶力竭地指责"
+		"反反复复不停怒斥"
+		"咬牙切齿地声讨"
+	word
+		""
+	word
+		"自由世界当局"
+		"南方防御公约组织"
+		"南疆条约集团"
+		"“${insults for southerners}”"
+		"“那帮${insults for southerners}”"
+		"“这一群${insults for southerners}”"
+	word
+		"，痛骂对方正是引发"
+	word
+		"惨烈核爆恶行"
+		"毁灭性破坏"
+		"天地焚毁浩劫"
+	word
+		"于马提尼头的罪魁！众客下船前齐齐凑清<payment>，旋即动身前往各自在"
+	word
+		" " 4
+		"保养雅致的"
+		"价值连城的"
+		"极尽奢华的"
+		"天价购置的"
+	word
+		"观景顶层套房"
+		"宽绰雅居"
+		"花园宅第"
+		"海滨别馆"
+	word
+		"兼及"
+	word
+		"庄园府邸"
+		"产权豪华公寓"
+		"公馆巨邸"
+		"世袭庄园"
+	word
+		"（位于<planet>）。"
+
+phrase "martini evac 2"
+	word
+		"娓娓向你诉说"
+		"心酸告之"
+		"轻声念叨"
+		"悲恸倾诉"
+	word
+		"有关于"
+		"提起过"
+	word
+		"马提尼民众满眼绝望的煎熬光景"
+		"在白光瞬间化作飞灰的至亲故友"
+		"马提尼受难群众所面对的触目惊心惨象"
+		"废墟之上日趋崩溃恶化的悲惨危情"
+		"马提尼城郭撕碎殆尽的废墟惨状"
+		"自己亲眼目睹的满地焦骸破壁"
+		"自身在那场劫难中所蒙受的心碎崩塌与失去"
+		"灾后迄今杳无音信生死未卜的昔日故旧"
+	word
+		"。这群旅客"
+	word
+		"字字恳请你未来继续投身灾区救援善行，随后"
+		"由衷感激你力挽狂澜把他们送离险境，接着"
+	word
+		"将<payment>交于你手中便赶往早已候定之"
+	word
+		"宽绰雅居"
+		"花园宅第"
+		"一众宽敞公寓及宅邸"
+	word
+		"（位于<planet>）。"
+
+phrase "insults for southerners"
+	word
+		"天杀的"
+		"见鬼的"
+		"毛毛躁躁的"
+		"不知斤两的"
+		"满嘴苦水唧歪的"
+		"无病呻吟吵死人的"
+		"脑袋进水的"
+		"图谋煽乱的"
+		"卖主叛国的"
+		"背信卖友的"
+		"狼心狗肺的"
+		"满口瞎话骗人的"
+		"放炮吓人的"
+		"财迷心窍的"
+		"缩头缩尾的"
+		"下三滥的"
+	word
+		""
+	word
+		"南方乡巴佬"
+		"南方穷酸佬"
+		"狂热公社派"
+		"颠覆叛党分子"
+		"闹事乱民"
+		"讨吃赈济户"
+		"乱放野火箭狂徒"
+		"外环贼强盗"
+		"无法无天乱匪"
+		"走私黑枪贩"
+		"天打五雷轰混球"
+		"私掠野强盗"
+	word
+		"——一准窝藏于"
+	word
+		"伯恩星"
+		"生锈星"
+		"慰藉星"
+		"绿岩海盗港"
+		"图勒前哨"
+		"楚格"
+		"远跃前哨"
+		"南疆荒僻星区"
+		"银河外缘边陲"
+		"银河南缘蛮荒带"
+
+
+
+mission "Martini Relief (Medical) [0]"
+	name `急送救援物资驰援马提尼`
+	description `鉴于近期突发核爆浩劫，请火速抢运这批<cargo>赴<planet>用于抢救重伤民众。入轨时须主动呼叫太空港塔台核准特别通行权。运费补贴<payment>。`
+	job
+	repeat
+	cargo Medical 1 2 .2
+	clearance "When you explain to the spaceport controller that you are carrying a vital supply of <commodity> to help treat the wounded, they give you the clearance to land."
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 25
+	source
+		near Pollux 2 10
+	destination Martini
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 6000 170
+		dialog phrase "generic cargo delivery payment"
+
+
+mission "Martini Relief (Medical) [1]"
+	name `急送救援物资驰援马提尼`
+	description `鉴于近期突发核爆浩劫，请火速抢运这批<cargo>赴<planet>用于抢救重伤民众。入轨时须主动呼叫太空港塔台核准特别通行权。运费补贴<payment>。`
+	job
+	repeat
+	cargo Medical 1 2 .2
+	clearance "When you explain to the spaceport controller that you are carrying a vital supply of <commodity> to help treat the wounded, they give you the clearance to land."
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 10
+	source
+		near Pollux 2 10
+	destination Martini
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 8000 180
+		dialog phrase "generic cargo delivery payment"
+
+
+mission "Martini Relief (Reconstruction)"
+	name `灾后重建建材运抵马提尼`
+	description `核尘尚未散尽急待重建废墟，请将这批<cargo>运往<planet>支助抢建。着陆前请呼唤空港管制员申领降落放行许可。补贴<payment>。`
+	job
+	repeat
+	cargo Construction 1 2 .2
+	clearance "When you explain to the spaceport controller that you are carrying a vital supply of <commodity> for the reconstruction efforts, they give you the clearance to land."
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 20
+	source
+		near Pollux 2 10
+	destination Martini
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 7000 170
+		dialog phrase "generic cargo delivery payment"
+
+
+mission "Martini Relief (Food)"
+	name `急救口粮包裹运抵马提尼`
+	description `马提尼惨遭核袭后全星急需物资补给濒临枯竭，请火速运送这批<cargo>赴<planet>以保障供应不断档。入轨时须主动呼叫太空港塔台核准降落许可。补贴报酬<payment>。`
+	job
+	repeat
+	cargo "救济压缩口粮箱" 1 2 .2
+	clearance "When you explain to the spaceport controller that you are carrying a vital supply of <commodity> for the refugee camps, they give you the clearance to land."
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 20
+	source
+		near Pollux 2 10
+	destination Martini
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 7000 180
+		dialog phrase "generic cargo delivery payment"
+
+
+mission "Martini Relief (Water Tablets)"
+	name `急送净水药片驰援马提尼`
+	description `马提尼惨遭核袭后全星急需物资补给濒临枯竭，请火速运送这批<cargo>赴<planet>以保障供应不断档。入轨时须主动呼叫太空港塔台核准降落许可。补贴报酬<payment>。`
+	job
+	repeat
+	cargo "放射性应急净水丸" 1 2 .2
+	clearance "When you explain to the spaceport controller that you are carrying a vital supply of <commodity> for the refugee camps, they give you the clearance to land."
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 20
+	source
+		near Pollux 2 10
+	destination Martini
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 7000 180
+		dialog phrase "generic cargo delivery payment"
+
+
+mission "Martini Relief (Fire Retardant)"
+	name `运送高效阻燃剂救灾马提尼`
+	description `马提尼惨遭核袭后全星急需物资补给濒临枯竭，请火速运送这批<cargo>赴<planet>以保障供应不断档。入轨时须主动呼叫太空港塔台核准降落许可。补贴报酬<payment>。`
+	job
+	repeat
+	cargo "强效阻燃灭火浆" 1 2 .2
+	clearance "When you explain to the spaceport controller that you are carrying a vital supply of <commodity> to help defeat the growing fires around the capital, they give you the clearance to land."
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 10
+	source
+		near Pollux 2 10
+	destination Martini
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 7000 170
+		dialog phrase "generic cargo delivery payment"
+
+
+mission "Martini Relief (People) [0]"
+	name `运送专业救援人员至马提尼`
+	description `面对核袭后超负荷濒临瘫痪的野战医院，急请运载 <bunks> 名<martini relief occupations>赶赴<planet>增援救治。务必向空港塔台发出呼号申办降落特许。车马补助<payment>。`
+	job
+	repeat
+	passengers 2 2 .3
+	substitutions
+		"<martini relief occupations>" "急诊科医师"
+		"<martini relief occupations>" "医疗器械技师"
+			random < 50
+		"<martini relief occupations>" "资深专科护士"
+			random < 33
+		"<martini relief occupations>" "创伤外科主刀医师"
+			random < 25
+	clearance "When you explain to the spaceport controller that you have on board a group of <martini relief occupations> for Martini's disaster relief efforts, they give you the clearance to land."
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 25
+	source
+		near Pollux 2 10
+	destination Martini
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 180
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Martini Relief (People) [1]"
+	name `运送专业救援人员至马提尼`
+	description `核爆残垣间急救力量严重吃紧，请携载 <bunks> 名专业<martini relief occupations>急赴<planet>投入抗灾第一线。切记先向空港指挥中心呼叫获批降落。补贴酬劳<payment>。`
+	job
+	repeat
+	passengers 2 2 .3
+	substitutions
+		"<martini relief occupations>" "民众撤离统筹专员"
+		"<martini relief occupations>" "废墟生命搜救队队员"
+			random < 50
+		"<martini relief occupations>" "特种抢险消防员"
+			random < 33
+		"<martini relief occupations>" "热忱民间志愿救援员"
+			random < 25
+	clearance "When you explain to the spaceport controller that you have on board a group of <martini relief occupations> for Martini's disaster relief efforts, they give you the clearance to land."
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 15
+	source
+		near Pollux 2 10
+	destination Martini
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 180
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Martini Relief (People) [2]"
+	name `运送专业救援人员至马提尼`
+	description `为安顿数以十万计失所流民并重启危房重筑，亟需于短期内将 <bunks> 名<martini relief occupations>急运赴<planet>接手工程。抵近轨道请向空间站塔台喊话求准降落，津贴<payment>。`
+	job
+	repeat
+	passengers 2 2 .3
+	substitutions
+		"<martini relief occupations>" "结构与核清理工程师"
+		"<martini relief occupations>" "医疗器械技师"
+			random < 50
+		"<martini relief occupations>" "基建工程建筑技工"
+			random < 33
+		"<martini relief occupations>" "热忱民间志愿救援员"
+			random < 25
+	clearance "When you explain to the spaceport controller that you have on board a group of <martini relief occupations> for Martini's disaster relief efforts, they give you the clearance to land."
+	to offer
+		has "event: war begins"
+		not "event: initial deployment 2"
+		random < 10
+	source
+		near Pollux 2 10
+	destination Martini
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 180
+		dialog phrase "generic passenger dropoff payment"
