@@ -1,0 +1,2088 @@
+# Copyright (c) 2014 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Human Vacation [1]"
+	name "陪送人类观光客赴<planet>游玩"
+	job
+	repeat
+	description "这名人类游客心心念念盼去神奇的海伊星域休假胜地<destination>观光散心，并愿意付清足额<payment>包船费。"
+	passengers 1
+	to offer
+		random < 50
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		attributes "human tourism"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 8000 150
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Human Vacation [2]"
+	name "护送人类观光旅行团赴<planet>"
+	job
+	repeat
+	description "这群兴高采烈的人类驴友共<bunks>人一心想飞去海伊风光旅游胜地<destination>小住度假，并愿意痛快支付<payment>作为路费。"
+	passengers 2 12 .8
+	to offer
+		random < 20
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		attributes "human tourism"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 5000 150
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Hai Vacation [1]"
+	name "护送海伊游客前往<planet>"
+	job
+	repeat
+	description "这名特立独行爱凑热闹的海伊旅人打算深入狂风暴雨出名的海伊另类景地<destination>猎奇度假，酬金为<payment>。"
+	passengers 1
+	to offer
+		random < 70
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		attributes "hai tourism"
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 6000 150
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Hai Vacation [2]"
+	name "陪送海伊暴风探险团前往<planet>"
+	job
+	repeat
+	description "这群合共<bunks>名寻求刺激冒险的海伊自由行旅人指明要飞去气象变幻莫测的<destination>寻乐度夏，总计付出<payment>。"
+	passengers 2 12 .8
+	to offer
+		random < 50
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		attributes "hai tourism"
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 4000 150
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Hai Vacation [3]"
+	name "陪送海伊暴风探险团前往<planet>"
+	job
+	repeat
+	description "这群合共<bunks>名寻求刺激冒险的海伊自由行旅人指明要飞去气象变幻莫测的<destination>寻乐度夏，总计付出<payment>。"
+	passengers 2 12 .8
+	to offer
+		random < 30
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		attributes "hai tourism"
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 4000 150
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Hai Vacation [4]"
+	name "陪送海伊暴风探险团前往<planet>"
+	job
+	repeat
+	description "这群合共<bunks>名寻求刺激冒险的海伊自由行旅人指明要飞去气象变幻莫测的<destination>寻乐度夏，总计付出<payment>。"
+	passengers 2 12 .8
+	to offer
+		random < 20
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		attributes "hai tourism"
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 6000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic passenger dropoff payment"
+
+
+mission "Wealthy Hai [1]"
+	name "快送海伊阔绰名门赴<planet>"
+	job
+	repeat
+	description "一户家财万贯的<bunks>口海伊豪门世家开出<payment>高价，恳请最迟须赶在<date>前将他们顺遂稳妥舒坦地接送到达<planet>度假。"
+	passengers 2 4 .8
+	deadline
+	to offer
+		random < 55
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+	destination
+		government "Hai"
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 15000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Wealthy Hai [2]"
+	name "快送海伊阔绰名门赴<planet>"
+	job
+	repeat
+	description "一户家财万贯的<bunks>口海伊豪门世家开出<payment>高价，恳请最迟须赶在<date>前将他们顺遂稳妥舒坦地接送到达<planet>度假。"
+	passengers 2 4 .8
+	deadline
+	to offer
+		random < 15
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+	destination
+		government "Hai"
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 15000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+
+phrase "hai festival payment dialog"
+	word
+		"好在一路上这群兴奋过头的<passengers>倒是老实守礼没闯出什么吓人大乱子；及至安全落地后众人拎齐行囊各归其所，痛快打款付清了约定全部<payment>，随后欢天喜地直奔盛大庆典主场而去！"
+
+mission "Hai Festival [1]"
+	name "<planet>年度大节狂欢庆典"
+	job
+	repeat
+	description "每年固定整整历时一月有余的海伊传统民俗狂欢巨节近在眼前！眼前这支由<bunks>位海伊本地同胞组成的观光大队愿掏出<payment>雇请阁下在<date>限期之前顺路将诸位嘉宾连同重达<tons>巨量节庆物料全数运抵<planet>！"
+	deadline 0 2
+	passengers 10 20
+	cargo "节庆派对物料物资" 1 2
+	to offer
+		or
+			and
+				month == 3
+				day <= 17
+			and
+				month == 2
+				day >= 27
+		random < 60
+	to fail
+		month >= 4
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment 10000 200
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "hai festival payment dialog"
+
+mission "Hai Festival [2]"
+	name "<planet>年度大节狂欢庆典"
+	job
+	repeat
+	description "眼看那每年热热闹闹轰动足月之海伊星海传统盛世大节将近——这批<bunks>位人类猎奇游客愿凑付<payment>包下贵舰顺路连人带那<tons>五花八门派对大行囊在<date>死限到来前安全抛入<planet>共襄盛举！"
+	deadline 0 2
+	passengers 10 20
+	cargo "节庆派对物料物资" 1 2
+	to offer
+		or
+			and
+				month == 3
+				day <= 17
+			and
+				month == 2
+				day >= 27
+		random < 60
+	to fail
+		month >= 4
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment 10000 200
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "hai festival payment dialog"
+
+mission "Hai Festival [3]"
+	name "<planet>年度大节狂欢庆典"
+	job
+	repeat
+	description "海伊岁末全族同欢大嘉年华近在咫尺——眼前恰凑在一块的<bunks>名海伊民众暨人族老乡们诚挚愿凑钱<payment>恳求趁<date>末日钟敲响之前，连同一大车共重<tons>欢腾物什送抵<planet>凑兴赴会！"
+	deadline 0 2
+	passengers 10 20
+	cargo "节庆派对物料物资" 1 2
+	to offer
+		or
+			and
+				month == 3
+				day <= 17
+			and
+				month == 2
+				day >= 27
+		random < 60
+	to fail
+		month >= 4
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment 10000 200
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "hai festival payment dialog"
+
+
+phrase "unfettered aid payment dialog"
+	word
+		"终于妥帖卸光了这批送赴“自由海伊”手中急缺的救助粮食——或照人家倔强骄傲叫法硬撑门面的“诚意进贡厚礼”！随手与驻守在<origin>接头负责的中介人办妥确认对账后，全数约好赏钱<payment>瞬时安稳进袋落袋为安。"
+
+phrase "unfettered aid pickup dialog"
+	word
+		"几名身手健壮敏捷的海伊港口搬运大工正手脚麻利把一箱箱救济送赴自由海伊同胞口的粮食一排排推滑堆进贵舰底舱，领班汉子直起身冲你低语感叹道："
+		"正齐心协力把装满精米谷果干粮的大纸箱源源搬运上你的货运甲板间隙，当中一名海伊工人忍不住朝你感触深沉低低叨咕："
+	word
+		` `
+	word
+		"“老哥行行好替咱稳当送过去！……唉，总好过眼睁睁瞅着自个儿北疆骨肉血亲活活饿断气躺死冷沙里强吧。”"
+		"“顺便带个口信转告咱北疆离散的那班哥姐兄弟——只要回头肯放下刀叉认个实在错，老家的热茶门框几时永远宽敞等着他归来呀。”"
+
+mission "Unfettered Aid [0]"
+	name "紧急护送人道粮援交付自由海伊"
+	job
+	repeat
+	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land with the cargo."
+	description "火速运送整整<tons>紧缺充饥粮食送至自由海伊所盘踞的贫瘠前哨<destination>济困解危——全额赏金为<payment>。"
+	cargo "救助粮食（人道援助粮）" 25 2 .05
+	to offer
+		random < 40
+		"cargo space" >= 50
+		has "Ask the Hai about the Unfettered: offered"
+	source
+		government "Hai"
+		not attributes "station"
+	destination
+		distance 3 4
+		attributes "unfettered"
+	on accept
+		dialog phrase "unfettered aid pickup dialog"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 5000 1600
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 7.5
+		dialog phrase "unfettered aid payment dialog"
+
+mission "Unfettered Aid [1]"
+	name "紧急护送人道粮援交付自由海伊"
+	job
+	repeat
+	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land with the cargo."
+	description "火速运送整整<tons>紧缺充饥粮食送至自由海伊所盘踞的贫瘠前哨<destination>济困解危——全额赏金为<payment>。"
+	cargo "救助粮食（人道援助粮）" 30 2 .05
+	to offer
+		random < 30
+		"cargo space" > 60
+		has "Ask the Hai about the Unfettered: offered"
+	source
+		government "Hai"
+		not attributes "station"
+	destination
+		distance 4 5
+		attributes "unfettered"
+	on accept
+		dialog phrase "unfettered aid pickup dialog"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 6000 1800
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 7.5
+		dialog phrase "unfettered aid payment dialog"
+
+mission "Unfettered Aid [2]"
+	name "紧急护送人道粮援交付自由海伊"
+	job
+	repeat
+	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land with the cargo."
+	description "火速运送整整<tons>紧缺充饥粮食送至自由海伊所盘踞的贫瘠前哨<destination>济困解危——全额赏金为<payment>。"
+	cargo "救助粮食（人道援助粮）" 35 2 .05
+	to offer
+		random < 20
+		"cargo space" > 65
+		has "Ask the Hai about the Unfettered: offered"
+	source
+		government "Hai"
+		not attributes "station"
+	destination
+		distance 5 6
+		attributes "unfettered"
+	on accept
+		dialog phrase "unfettered aid pickup dialog"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 7000 2000
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 7.5
+		dialog phrase "unfettered aid payment dialog"
+
+
+mission "Delivery to Human Space [0]"
+	name "发往<planet>之高定特需专线急单"
+	job
+	repeat
+	description "此位出手阔绰之人类主顾指名要把手头这批精贵<cargo>稳稳跨越千难万险送返人族大本营<destination>——总计报酬高达<payment>。"
+	cargo random 2 2 .29
+	to offer
+		random < 30
+	source
+		government "Hai"
+		near "Heia Due" 2
+	destination
+		attributes "north"
+	"distance calculation settings"
+		"only unrestricted wormholes"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 50000
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 5
+		dialog phrase "generic cargo delivery payment"
+
+mission "Delivery to Human Space [1]"
+	name "发往<planet>之高定特需专线急单"
+	job
+	repeat
+	description "一名富得流油的海伊名流郑重恳求将其珍爱收揽到这批稀世人族货色<cargo>反手捎回遥远人类主疆土内部之<destination>交割！运费整整<payment>。"
+	cargo random 2 2 .29
+	to offer
+		random < 25
+	source
+		government "Hai"
+		near "Heia Due" 2
+	destination
+		attributes "north"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 50000
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 5
+		dialog phrase "generic cargo delivery payment"
+
+mission "Delivery to Human Space [2]"
+	name "发往<planet>之高定特需专线急单"
+	job
+	repeat
+	description "此位出手阔绰之人类主顾指名要把手头这批精贵<cargo>稳稳跨越千难万险送返人族大本营<destination>——总计报酬高达<payment>。"
+	cargo random 2 2 .29
+	to offer
+		random < 20
+	source
+		government "Hai"
+		near "Heia Due" 2
+	destination
+		attributes "north"
+	"distance calculation settings"
+		"only unrestricted wormholes"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 50000
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 5
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Retrieve Human Luxury Goods"
+	name "自<planet stopovers>跨境采购稀罕珍货奇单"
+	job
+	repeat
+	description "驻居<planet>的一位讲究门面海伊社交名媛急切盼在满堂名流茶会跟前大大露一把精通神秘地球文明之博学风头！她硬指名托阁下最迟赶于<date>落定之前特意飞去彼头<stopovers>替她精心套买全套这批稀世<cargo>抢送回来，愿掏<payment>巨金当打赏。"
+	cargo "Luxury Goods" 2 2 .29
+	deadline 24
+	to offer
+		random < 15
+	source
+		government "Hai"
+		near "Heia Due" 2
+		not attributes "station"
+	stopover
+		attributes "north"
+	"distance calculation settings"
+		"only unrestricted wormholes"
+	on stopover
+		dialog "依契约搜买筹齐主顾点名索要的一整船精装正牌<commodity>并严丝合缝码进底舱后，你立即稳推操控杆火速直飞冲返<planet>领赏！"
+	on visit
+		dialog phrase "generic missing stopover or cargo"
+	on complete
+		payment 100000 200
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 5
+		dialog "才刚平平顺顺压实着陆脚架踏回熟悉地坪，个人微脑随即“嘀咚”脆响报账入账整全数<payment>赏格！紧跟着同框跳出详尽交货暗码——你迅速调派专属稳健密信快递专员护带着那几箱宝贵<commodity>一路直扑主人府邸交差收工。"
+
+mission "Hai Retrieve Human Food"
+	name "自<planet stopovers>跨境采购稀罕珍货奇单"
+	job
+	repeat
+	description "蹲守在<planet>的一名资深海伊吃货老饕早已吃腻歪了家门口百年不变清汤干果老三样！日前偶然从过境人族旅人口中听得宇宙彼头各种玄乎奇妙人间烟火珍馐垂涎三尺——重金恳请贵驾抢于<date>以前专程飞一趟<stopovers>代为抢购足额正宗<cargo>急送上门开荤打牙祭！诚意筹码出到了<payment>。"
+	cargo "Food" 2 2 .29
+	deadline 24
+	to offer
+		random < 15
+	source
+		government "Hai"
+		near "Heia Due" 2
+	stopover
+		attributes "north"
+	"distance calculation settings"
+		"only unrestricted wormholes"
+	on stopover
+		dialog "依契约搜买筹齐主顾点名索要的一整船精装正牌<commodity>并严丝合缝码进底舱后，你立即稳推操控杆火速直飞冲返<planet>领赏！"
+	on visit
+		dialog phrase "generic missing stopover or cargo"
+	on complete
+		payment 100000 200
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 5
+		dialog "甚至起落架还没彻底冷下来停稳喘息半秒，你的通讯屏幕就已经疯狂飙进这位激动得快连胡须都直竖打颤之大吃货海伊发来之热泪感谢捷报——附带准时划转落账满额赏金<payment>！！"
+
+mission "Hai Retrieve Human Electronics"
+	name "自<planet stopovers>跨境采购稀罕珍货奇单"
+	job
+	repeat
+	description "<planet>城内某位闲不住毛爪的极客海伊手艺人最近对稀奇古怪人类工业粗造机器机构燃起了爆棚手痒捣鼓瘾！立求有人于<date>届期前帮跑趟遥远彼岸<stopovers>打包购返一船原生态真品<cargo>任其狠拆剖析练练手艺——愿掏整整<payment>重资！"
+	cargo "Electronics" 2 2 .29
+	deadline 24
+	to offer
+		random < 15
+	source
+		government "Hai"
+		near "Heia Due" 2
+	stopover
+		attributes "north"
+	"distance calculation settings"
+		"only unrestricted wormholes"
+	on stopover
+		dialog "依契约搜买筹齐主顾点名索要的一整船精装正牌<commodity>并严丝合缝码进底舱后，你立即稳推操控杆火速直飞冲返<planet>领赏！"
+	on visit
+		dialog phrase "generic missing stopover or cargo"
+	on complete
+		payment 100000 200
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 5
+		dialog "刚一打开尾舱滑降梯踏步出迎，这位等得望眼欲穿毛茸茸机械疯子果然早端立在机坪边缘伸脖子搓爪侯了个正着！不仅二话不说秒秒钟掏出刷卡机按清了<payment>全额大洋……转眼连正经收货签单都懒得等竟一溜烟小跑扑追着铲车拖出来的原始密封货架狂奔而去，看那狂热猴急劲儿多半巴不得直接在滚烫大水泥坪当中抄起电锯就地拆盒开箱大干一场！"
+
+
+
+mission "Escort to Human Space (Small)"
+	name "贴身保镖急护送赴<planet>"
+	description "大名鼎鼎商船<npc>船长苦于前路匪氛炽盛凶险无比，急求招募重装实力护卫亲自带队死保本船平安驶穿人族旧境抵达<destination>——务须死咬不晚过<date>！全趟护卫定额丰厚酬劳开至<payment>。"
+	repeat
+	job
+	deadline 15
+	to offer
+		random < 70
+		"combat rating" > 5
+	source
+		government "Hai"
+		near "Heia Due" 2
+	destination
+		attributes "north"
+	npc
+		government "Pirate"
+		personality nemesis waiting harvests plunders
+		system "Rajak"
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis waiting harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Freighter (Hai)"
+	on complete
+		payment 120000
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 5
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort to Human Space (Medium)"
+	name "贴身保镖急护送赴<planet>"
+	description "大名鼎鼎商船<npc>船长苦于前路匪氛炽盛凶险无比，急求招募重装实力护卫亲自带队死保本船平安驶穿人族旧境抵达<destination>——务须死咬不晚过<date>！全趟护卫定额丰厚酬劳开至<payment>。"
+	repeat
+	job
+	deadline 15
+	to offer
+		random < 40
+		"combat rating" > 20
+	source
+		government "Hai"
+		near "Heia Due" 2
+	destination
+		attributes "north"
+	npc
+		government "Pirate"
+		personality nemesis waiting harvests plunders
+		system "Cardax"
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis waiting harvests plunders
+		system "Rigel"
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis waiting harvests plunders
+		system "Rajak"
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Northern Pirates" 2
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Freighter (Hai)"
+	on complete
+		payment 180000
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 5
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort to Human Space (Large)"
+	name "贴身保镖急护送赴<planet>"
+	description "大名鼎鼎商船<npc>船长苦于前路匪氛炽盛凶险无比，急求招募重装实力护卫亲自带队死保本船平安驶穿人族旧境抵达<destination>——务须死咬不晚过<date>！全趟护卫定额丰厚酬劳开至<payment>。"
+	repeat
+	job
+	deadline 15
+	to offer
+		random < 30
+		"combat rating" > 60
+	source
+		government "Hai"
+		near "Heia Due" 2
+	destination
+		attributes "north"
+	npc
+		government "Pirate"
+		personality nemesis waiting harvests plunders
+		system "Rajak"
+		fleet "Large Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis waiting harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Large Northern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Behemoth (Hai)"
+	on complete
+		payment 240000
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 5
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort to Human Space (Extra Large)"
+	name "贴身保镖急护送赴<planet>"
+	description "大名鼎鼎商船<npc>船长苦于前路匪氛炽盛凶险无比，急求招募重装实力护卫亲自带队死保本船平安驶穿人族旧境抵达<destination>——务须死咬不晚过<date>！全趟护卫定额丰厚酬劳开至<payment>。"
+	repeat
+	job
+	deadline 15
+	to offer
+		random < 15
+		"combat rating" > 100
+	source
+		government "Hai"
+		near "Heia Due" 2
+	destination
+		attributes "north"
+	npc
+		government "Pirate"
+		personality nemesis waiting harvests plunders
+		system "Rigel"
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis waiting harvests plunders
+		system "Cardax"
+		fleet "Large Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis waiting harvests plunders
+		system "Rajak"
+		fleet "Large Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+		fleet "Large Northern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Behemoth (Hai)"
+	on complete
+		payment 300000
+		"reputation: Hai" += 5
+		"reputation: Hai (Wormhole Access)" += 5
+		"reputation: Hai Merchant" += 5
+		"reputation: Hai Merchant (Human)" += 5
+		"reputation: Hai Merchant (Sympathizers)" += 5
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+
+
+mission "Hai Passengers [1]"
+	name "护送旅人安全赴往<planet>"
+	job
+	repeat
+	description "妥善搭载好尊贵客人<fare>平安飞渡虚空移至终站<destination>，交割立结整款<payment>。"
+	passengers 1 10 .7
+	to offer
+		random < 75
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		government "Hai"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Hai Passengers [2]"
+	name "护送旅人安全赴往<planet>"
+	job
+	repeat
+	description "妥善搭载好尊贵客人<fare>平安飞渡虚空移至终站<destination>，交割立结整款<payment>。"
+	passengers 1 10 .7
+	to offer
+		random < 50
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		government "Hai"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Hai Passengers [3]"
+	name "护送旅人安全赴往<planet>"
+	job
+	repeat
+	description "妥善搭载好尊贵客人<fare>平安飞渡虚空移至终站<destination>，交割立结整款<payment>。"
+	passengers 1 10 .7
+	to offer
+		random < 25
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		government "Hai"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Hai Family [0]"
+	name "护搬迁一家子赴往<planet>谋新"
+	job
+	repeat
+	description "眼前这整整一大家子计有<bunks>老小下定决心搬家远去人杰地灵<destination>扎根重开日子——共同攒妥诚意船资<payment>请你安稳捎渡全族顺利启航！"
+	passengers 2 4 .5
+	to offer
+		random < 60
+		"passenger space" >= 5
+	source
+		government "Hai"
+		not attributes "station"
+	destination
+		distance 4 16
+		government "Hai"
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 4000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog "安安稳稳陪衬迁移落脚妥帖后，这户热心温和搬家人心怀欣喜将全数约定船费<payment>双手妥妥交付到手，兴冲冲拎包步出舱口步入前程似锦新生活去。"
+
+mission "Hai Family [1]"
+	name "护搬迁一家子赴往<planet>谋新"
+	job
+	repeat
+	description "眼前这整整一大家子计有<bunks>老小下定决心搬家远去人杰地灵<destination>扎根重开日子——共同攒妥诚意船资<payment>请你安稳捎渡全族顺利启航！"
+	passengers 2 4 .5
+	to offer
+		random < 40
+		"passenger space" >= 5
+	source
+		government "Hai"
+		not attributes "station"
+	destination
+		distance 5 20
+		government "Hai"
+		not attributes "station"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 6000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog "安安稳稳陪衬迁移落脚妥帖后，这户热心温和搬家人心怀欣喜将全数约定船费<payment>双手妥妥交付到手，兴冲冲拎包步出舱口步入前程似锦新生活去。"
+
+mission "Transport Hai miners to <planet>"
+	job
+	repeat
+	description "这一大家子拢共<bunks>口老少矿工指望着迁居矿产富饶的<destination>重新下井觅条高薪谋生热路——大伙硬凑出了<payment>作为全家包船老底船费！"
+	passengers 3 3 .6
+	to offer
+		random < 40
+	source
+		government "Hai"
+		not attributes "station"
+	destination
+		attributes "mining"
+		distance 3 12
+		government "Hai"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog "落地稳靠后你热情含笑预祝这一家辛勤质朴硬骨头矿工全家来日在新星球<planet>早日挖通富矿衣食无忧大发横财，随手接过应得酬金<payment>。"
+
+mission "Transport Hai farmers to <planet>"
+	job
+	repeat
+	description "眼前这群一共<bunks>名老老小小耕田农家满心向往迁居膏腴肥田<destination>另立庄园重新开垦新生活——合家倾尽积蓄奉予<payment>买此平安船票。"
+	passengers 3 3 .6
+	to offer
+		random < 40
+	source
+		government "Hai"
+		not attributes "station"
+	destination
+		attributes "farming"
+		distance 3 12
+		government "Hai"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog "踏实落地送妥后你暖心祝福这户纯朴踏实庄稼大家庭早日在沃野<planet>辛勤播绿迎秋丰收硕果满囤，妥稳收回辛劳运费<payment>。"
+
+mission "Transport Hai mill workers to <planet>"
+	job
+	repeat
+	description "眼前这群共<bunks>名熟练加工坊手工业工匠举家准备南下北上赶赴<destination>那头大作坊谋求好出路活计——总计共同摊凑出了<payment>包船路费！"
+	passengers 3 3 .6
+	to offer
+		random < 40
+	source
+		government "Hai"
+		not attributes "station"
+	destination
+		attributes "textiles"
+		distance 3 12
+		government "Hai"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog "安全抵达目的地后你笑容满面送别并衷心祝愿这帮心灵手巧辛劳手艺人全家日在新落脚<planet>觅得称心金饭碗稳享太平日头，顺利收清了满额船票钱<payment>。"
+
+mission "Transport Hai workers to <planet>"
+	job
+	repeat
+	description "整整一大家子计<bunks>位标准大工矿流水线熟工男女盼望移居蓬勃重工星<destination>寻找高薪岗位安家落地——凑出车马安家运载银钱计<payment>。"
+	passengers 3 3 .6
+	to offer
+		random < 70
+	source
+		government "Hai"
+		not attributes "station"
+	destination
+		attributes "factory"
+		distance 3 12
+		government "Hai"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog "安全抵达目的地后你笑容满面送别并衷心祝愿这帮心灵手巧辛劳手艺人全家日在新落脚<planet>觅得称心金饭碗稳享太平日头，顺利收清了满额船票钱<payment>。"
+
+
+
+mission "Hai Cargo [0]"
+	name "定程大宗普运直达<planet>"
+	job
+	repeat
+	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	cargo random 8 4 .1
+	to offer
+		random < 90
+	source
+		government "Hai"
+	destination
+		distance 2 8
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Cargo [1]"
+	name "定程大宗普运直达<planet>"
+	job
+	repeat
+	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	cargo random 8 4 .1
+	to offer
+		random < 70
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Cargo [2]"
+	name "定程大宗普运直达<planet>"
+	job
+	repeat
+	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	cargo random 8 4 .1
+	to offer
+		random < 60
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Hai"
+	destination
+		distance 2 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Cargo [3]"
+	name "定程大宗普运直达<planet>"
+	job
+	repeat
+	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	cargo random 8 4 .1
+	to offer
+		random < 50
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Hai"
+	destination
+		distance 3 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 2000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Cargo [4]"
+	name "定程大宗普运直达<planet>"
+	job
+	repeat
+	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	cargo random 8 4 .1
+	to offer
+		random < 40
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Hai"
+	destination
+		distance 4 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 4000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Bulk Delivery [0]"
+	name "超重散货整船重运奔向<planet>"
+	job
+	repeat
+	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	cargo random 35 3 .05
+	to offer
+		random < 70
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Bulk Delivery [1]"
+	name "超重散货整船重运奔向<planet>"
+	job
+	repeat
+	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	cargo random 35 3 .05
+	to offer
+		random < 60
+	source
+		government "Hai"
+	destination
+		distance 3 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 2000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Bulk Delivery [2]"
+	name "超重散货整船重运奔向<planet>"
+	job
+	repeat
+	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	cargo random 35 3 .05
+	to offer
+		random < 50
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Hai"
+	destination
+		distance 4 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 4000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Large Bulk Delivery [0]"
+	name "史诗特大散货重磅包船前往<planet>"
+	job
+	repeat
+	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	cargo random 50 3 .02
+	to offer
+		random < 60
+		"cargo space" > 100
+	source
+		government "Hai"
+	destination
+		distance 2 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 4000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Large Bulk Delivery [1]"
+	name "史诗特大散货重磅包船前往<planet>"
+	job
+	repeat
+	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	cargo random 50 3 .02
+	to offer
+		random < 50
+		"cargo space" > 100
+	source
+		government "Hai"
+	destination
+		distance 3 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 6000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Large Bulk Delivery [2]"
+	name "史诗特大散货重磅包船前往<planet>"
+	job
+	repeat
+	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	cargo random 50 3 .02
+	to offer
+		random < 40
+		"cargo space" > 100
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Hai"
+	destination
+		distance 4 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 8000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Rush Delivery [0]"
+	name "十万火急限时抢运奔向<planet>"
+	job
+	repeat
+	deadline
+	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	cargo random 8 3 .1
+	to offer
+		random < 70
+	source
+		government "Hai"
+	destination
+		distance 3 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 16000
+		"reputation: Hai" += 2
+		"reputation: Hai (Wormhole Access)" += 2
+		"reputation: Hai Merchant" += 2
+		"reputation: Hai Merchant (Human)" += 2
+		"reputation: Hai Merchant (Sympathizers)" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Rush Delivery [1]"
+	name "十万火急限时抢运奔向<planet>"
+	job
+	repeat
+	deadline
+	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	cargo random 8 3 .1
+	to offer
+		random < 60
+	source
+		government "Hai"
+	destination
+		distance 4 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 18000
+		"reputation: Hai" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Rush Delivery [2]"
+	name "十万火急限时抢运奔向<planet>"
+	job
+	repeat
+	deadline
+	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	cargo random 8 3 .1
+	to offer
+		random < 50
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Hai"
+	destination
+		distance 5 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 20000
+		"reputation: Hai" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Rush Delivery [3]"
+	name "十万火急限时抢运奔向<planet>"
+	job
+	repeat
+	deadline
+	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	cargo random 8 3 .1
+	to offer
+		random < 40
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Hai"
+	destination
+		distance 6 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 22000
+		"reputation: Hai" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Large Rush Delivery [0]"
+	name "超巨型万吨大单狂飙强攻火速驰援<planet>"
+	job
+	repeat
+	deadline
+	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	cargo random 30 8 .1
+	to offer
+		random < 80
+		"cargo space" >= 50
+	source
+		government "Hai"
+	destination
+		distance 3 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 36000
+		"reputation: Hai" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Large Rush Delivery [1]"
+	name "超巨型万吨大单狂飙强攻火速驰援<planet>"
+	job
+	repeat
+	deadline
+	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	cargo random 30 8 .1
+	to offer
+		random < 60
+		"cargo space" >= 50
+	source
+		government "Hai"
+	destination
+		distance 4 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 38000
+		"reputation: Hai" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Large Rush Delivery [2]"
+	name "超巨型万吨大单狂飙强攻火速驰援<planet>"
+	job
+	repeat
+	deadline
+	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	cargo random 30 8 .1
+	to offer
+		random < 40
+		"cargo space" >= 50
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Hai"
+	destination
+		distance 5 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 40000
+		"reputation: Hai" += 2
+		dialog phrase "generic cargo delivery payment"
+
+mission "Hai Large Rush Delivery [3]"
+	name "超巨型万吨大单狂飙强攻火速驰援<planet>"
+	job
+	repeat
+	deadline
+	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	cargo random 30 8 .1
+	to offer
+		random < 30
+		"cargo space" >= 50
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Hai"
+	destination
+		distance 6 7
+		government "Hai"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 42000
+		"reputation: Hai" += 2
+		dialog phrase "generic cargo delivery payment"
+
+
+
+mission "Hai Prisoner Roleplay"
+	name "体验海伊“绝世铁窗泪监牢豪华主题游”直达<planet>"
+	job
+	repeat
+	description "天下之大真是无奇不有——居然有一帮猎奇心理爆棚吃太饱闲慌了的奇葩海伊好奇宝宝集体组团求你把他们<bunks>位活宝通通真像押解穷凶极恶人族重犯那样反锁拷进黑漆漆狭逼严实船底禁闭囚室里关着一路飞奔到<planet>纯当沉浸式大戏游玩体验！！奇葩大单出价居然慷慨给了<payment>。"
+	passengers 3 20
+	to offer
+		random < 5
+	source
+		government "Hai"
+		not attributes "station"
+	destination
+		distance 3 7
+		government "Hai"
+		not attributes "station"
+	to accept
+		has "outfit (installed): Brig"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 15000 150
+		"reputation: Hai" += 5
+		dialog "刚一打开铁栅栏门释放出这帮怪奇体验发烧友，群毛绒玩家竟兴高采烈叽喳兴奋狂吹猛夸这一路漆黑闭塞铁柜蹲班房滋味“酷毙极了还原感炸裂！！”当中领队队长笑眯眯豪气拍出清响全额报酬<payment>，转头兴冲冲蹦跳着撒欢跑追同好哥们大侃监禁大历险趣事去了。"
+
+
+
+mission "Swiftsong Business Convention [1]"
+	job
+	repeat
+	name "<planet>商务菁英巅峰行业交流大峰会"
+	description "一帮正装革履急急忙忙赶去<planet>列席高端企业年会讲坛之<bunks>位资深海伊商场干练白领合资开价<payment>——央请你载带着满舱<tons>精印厚实商务宣传册样本连人带物齐发急递！"
+	passengers 4 2 .1
+	cargo "商贸办公事务用品箱" 1 2
+	to offer
+		random < 8
+	source
+		government "Hai"
+		not planet "Swiftsong"
+	destination "Swiftsong"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment 10000 100
+		"reputation: Hai" += 3
+		dialog "漫长越星太空孤途之中，客舱走廊隔三岔五总能飘来这批紧张得爪心冒汗的商界干将躲被窝里反复背诵演讲稿兼排练演示幻灯走位的急促喃喃自语——及至终于平稳着陆交付尾单拿过<payment>钞票的一刹，几张小胡须脸庞仍肉眼可见残留着临上战场的紧张余震急忙迈出舱去。"
+
+
+
+mission "Swiftsong Business Convention [2]"
+	job
+	repeat
+	name "<planet>商务菁英巅峰行业交流大峰会"
+	description "一帮正装革履急急忙忙赶去<planet>列席高端企业年会讲坛之<bunks>位资深海伊商场干练白领合资开价<payment>——央请你载带着满舱<tons>精印厚实商务宣传册样本连人带物齐发急递！"
+	passengers 4 4 .1
+	cargo "商贸办公事务用品箱" 1 3
+	to offer
+		random < 2
+	source
+		government "Hai"
+		not planet "Swiftsong"
+	destination "Swiftsong"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment 10000 100
+		"reputation: Hai" += 3
+		dialog "漫长越星太空孤途之中，客舱走廊隔三岔五总能飘来这批紧张得爪心冒汗的商界干将躲被窝里反复背诵演讲稿兼排练演示幻灯走位的急促喃喃自语——及至终于平稳着陆交付尾单拿过<payment>钞票的一刹，几张小胡须脸庞仍肉眼可见残留着临上战场的紧张余震急忙迈出舱去。"
+
+
+
+mission "Swiftsong Film Festival [1]"
+	job
+	repeat
+	name "<planet>星空光影独立国际银幕大影展"
+	description "一伙痴迷电影胶片艺术简直走火入魔的<bunks>人海伊死忠影迷团合凑<payment>厚资恳求速送全员降落正热火朝天揭幕开播佳片的艺术朝圣殿堂<planet>！！"
+	passengers 4 2 .1
+	to offer
+		random < 8
+	source
+		government "Hai"
+		not planet "Swiftsong"
+	destination "Swiftsong"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 100
+		"reputation: Hai" += 3
+		dialog "才一滑落地坪这批影迷大爷大妈已经抑制不住激动亢奋得连尾巴毛都在尖叫颤抖——顺手给你甩过整笔<payment>便拔腿撒欢狂跑直扑入场大厅！老实说这一路上隔着单薄铁门偷听见这伙影迷争得面红耳赤激情剧透讨论的那些猎奇荒诞外星电影诡秘剧情桥段……简直令人三观崩塌不知所云。"
+
+
+
+mission "Swiftsong Film Festival [2]"
+	job
+	repeat
+	name "<planet>星空光影独立国际银幕大影展"
+	description "一帮酷爱银幕光影魔力、痴迷狂热拉片讨论的<bunks>名骨灰级海伊专业电影狂粉情愿掏尽钱包筹满<payment>，务求第一时间安全着陆正举办空前绝后银河超级规模盛大国际电影节之热火城市<planet>！"
+	passengers 4 4 .1
+	to offer
+		random < 3
+	source
+		government "Hai"
+		not planet "Swiftsong"
+	destination "Swiftsong"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 100
+		"reputation: Hai" += 3
+		dialog "才一滑落地坪这批影迷大爷大妈已经抑制不住激动亢奋得连尾巴毛都在尖叫颤抖——顺手给你甩过整笔<payment>便拔腿撒欢狂跑直扑入场大厅！老实说这一路上隔着单薄铁门偷听见这伙影迷争得面红耳赤激情剧透讨论的那些猎奇荒诞外星电影诡秘剧情桥段……简直令人三观崩塌不知所云。"
+
+
+
+mission "Swiftsong Music Festival [1]"
+	job
+	repeat
+	name "<planet>轰鸣全星海盛大露天电子音乐大派对"
+	description "一群心向迷幻天籁音波痴醉不醒的<bunks>名海伊乐迷愿合凑重资<payment>火急赶往正在举办超级万人盛况露天音乐祭之繁华名城<planet>现场甩头狂嗨！"
+	passengers 4 2 .1
+	to offer
+		random < 8
+	source
+		government "Hai"
+		not planet "Swiftsong"
+	destination "Swiftsong"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 100
+		"reputation: Hai" += 3
+		dialog "才一踩开落地舱口开关，这伙狂野乐迷们已经疯了似的兴奋颤响连连狂挥大钞——草草塞给你整整<payment>以后头也不回扑下扶梯撒腿奔向舞台音浪中心！哪怕老远躲在自己封闭驾驶室玻璃窗内，你照旧清清楚楚听见来自城郊那片狂暴轰鸣地震般震撼人心超重低音浪！"
+
+
+
+mission "Swiftsong Music Festival [2]"
+	job
+	repeat
+	name "<planet>轰鸣全星海盛大露天电子音乐大派对"
+	description "一队彻头彻尾陷入迷魂音乐狂热躁动中的<bunks>名海伊重度乐痴集体凑妥<payment>包船专飞——唯愿早半刻杀进此刻正在喧嚣鼎沸举行特级万人震耳超大型太空音浪盛典的<planet>！"
+	passengers 4 4 .1
+	to offer
+		random < 3
+	source
+		government "Hai"
+		not planet "Swiftsong"
+	destination "Swiftsong"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 100
+		"reputation: Hai" += 3
+		dialog "才一踩开落地舱口开关，这伙狂野乐迷们已经疯了似的兴奋颤响连连狂挥大钞——草草塞给你整整<payment>以后头也不回扑下扶梯撒腿奔向舞台音浪中心！哪怕老远躲在自己封闭驾驶室玻璃窗内，你照旧清清楚楚听见来自城郊那片狂暴轰鸣地震般震撼人心超重低音浪！"
+
+
+
+mission "Swiftsong Computer Security Conference [1]"
+	job
+	repeat
+	name "<planet>高阶电子计算机安全黑客防御顶尖峰会"
+	description "一群神秘深邃眼神泛着幽蓝屏幕光之<bunks>位顶尖海伊极客防务黑客大师正筹备急赴参加一场干系网络生死的电脑攻防技术峰会——重金打赏<payment>恳托专送直飞<planet>出席大会！"
+	passengers 4 2 .1
+	to offer
+		random < 8
+	source
+		government "Hai"
+		not planet "Swiftsong"
+	destination "Swiftsong"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 100
+		"reputation: Hai" += 3
+		dialog "刚一打开甲板大门，那几名全副行头精明透顶的高级安全海伊工程师便激动地吱喳狂叫彼此兴奋打趣着塞过一笔满额<payment>，头也没顾上多回便钻出舱门扬长奔去会场！说真格这一路听着他们嘴里源源不断冒出的满坑满谷硬核加密代码底层漏洞黑话……除了感叹整趟旅途大伙斯文和气毫无麻烦以外，你压根半个字都没听懂到底在谈啥高科技。"
+
+
+
+mission "Swiftsong Computer Security Conference [2]"
+	job
+	repeat
+	name "<planet>高阶电子计算机安全黑客防御顶尖峰会"
+	description "一伙深藏不露、全员仿佛透出绝顶精明计算机天才光环的<bunks>位资深海伊网络攻防大师合包下专座——奉予<payment>重酬力求及时安全直达高规格超特大型星际网络安全技术大峰会举行中心<planet>！"
+	passengers 4 4 .1
+	to offer
+		random < 3
+	source
+		government "Hai"
+		not planet "Swiftsong"
+	destination "Swiftsong"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 100
+		"reputation: Hai" += 3
+		dialog "刚一打开甲板大门，那几名全副行头精明透顶的高级安全海伊工程师便激动地吱喳狂叫彼此兴奋打趣着塞过一笔满额<payment>，头也没顾上多回便钻出舱门扬长奔去会场！说真格这一路听着他们嘴里源源不断冒出的满坑满谷硬核加密代码底层漏洞黑话……除了感叹整趟旅途大伙斯文和气毫无麻烦以外，你压根半个字都没听懂到底在谈啥高科技。"
+
+
+mission "Swiftsong Science Fiction Convention [1]"
+	job
+	repeat
+	name "<planet>群星幻想狂热漫展超级幻想嘉年华大会"
+	description "一批沉湎星海远方璀璨狂想梦游不愿醒来的<bunks>名忠实海伊资深科幻迷掏出了<payment>厚金拜托直航专运送到正准备揭开奇思大幕之盛会中心<planet>现场过把科幻瘾！"
+	passengers 4 2 .1
+	to offer
+		random < 8
+	source
+		government "Hai"
+		not planet "Swiftsong"
+	destination "Swiftsong"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 50
+		"reputation: Hai" += 3
+		dialog "舱盖刚降落便已急不可耐欢欣尖叫跳脚——这群亢奋狂迷海伊飞速掏齐全数酬劳<payment>便嬉皮笑脸争先冲出太空港大门！偏偏最末临转身跨过舱门槛那一秒，里面一位高瘦古灵精怪的小兄弟还煞有介事冲着你伸掌极其精准比出了一记——你在某部祖父爷辈流传下来的古老人类经典太空神剧正传里头天天瞅见那个四指分裂“生生不息、繁荣昌盛”外星标准大问候神秘礼势！！"
+
+
+
+mission "Swiftsong Science Fiction Convention [2]"
+	job
+	repeat
+	name "<planet>群星幻想狂热漫展超级幻想嘉年华大会"
+	description "一批狂热挚爱星辰远景与硬核异世想象的<bunks>名骨灰级海伊忠实科幻信徒豪气甩出足额<payment>，但求赶去正紧锣密鼓铺场开张空前罕有特大规格全球星际科幻狂欢嘉年华盛典重镇<planet>凑上头波大热潮！"
+	passengers 4 4 .1
+	to offer
+		random < 3
+	source
+		government "Hai"
+		not planet "Swiftsong"
+	destination "Swiftsong"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 100
+		"reputation: Hai" += 3
+		dialog "舱盖刚降落便已急不可耐欢欣尖叫跳脚——这群亢奋狂迷海伊飞速掏齐全数酬劳<payment>便嬉皮笑脸争先冲出太空港大门！偏偏最末临转身跨过舱门槛那一秒，里面一位高瘦古灵精怪的小兄弟还煞有介事冲着你伸掌极其精准比出了一记——你在某部祖父爷辈流传下来的古老人类经典太空神剧正传里头天天瞅见那个四指分裂“生生不息、繁荣昌盛”外星标准大问候神秘礼势！！"
+
+
+mission "Superstitious Hai [1]"
+	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	job
+	repeat
+	description "这名威望赫赫极其敬重古法玄学传统的大族老祖母铁了心花大钱<payment>恳求选乘一艘真正正气禀然配备正版防晕保平安符石——量子秘钥石的体面星舰赶于<date>以前连同身后一大家子总共<bunks>名家眷平安送达彼方<destination>落脚。并且老太太板起胡须极其固执死硬追加苛刻条文：绝不允许拿山寨野鸡杂牌石敷衍，飞船里面务必真实供奉安装着出自血统纯正海伊古域老窑原汁正版制造之‘正品海伊量子秘钥石’！"
+	passengers 2 4 .8
+	deadline
+	to offer
+		random < 5
+	to accept
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+	destination
+		government "Hai"
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Superstitious Hai [2]"
+	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	job
+	repeat
+	description "这户一共<bunks>口诚实恳切牧场畜牧大家庭愿意重金出资<payment>寻觅一艘按规矩焊妥秘钥石保命之安稳客船务求赶及<date>前妥达草原之国<destination>安身——全家人更当面极其认真提出请求：飞船龙骨最好堂堂正正镶有血统地道正宗货真价实的海伊原生出厂正品量子秘钥石护佑一家老小！"
+	passengers 2 4 .8
+	deadline
+	to offer
+		random < 5
+	to accept
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+	destination
+		government "Hai"
+		attributes farming
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Superstitious Hai [3]"
+	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	job
+	repeat
+	description "这名历尽人间桑榆风霜、心念求个平安归田园居的银发年迈老海伊大方奉予整额<payment>诚托寻购安稳嵌装镇航防晕护身量子秘钥石的体面坐船赶在<date>末截止以前安稳护送到新安养老居所<destination>；且老人家临出发前尤其万分恳切叮嘱千万须确保座舱里稳稳嵌装着经过权威官方认准的货真价实血统海伊圣石‘正版量子秘钥石’！"
+	passengers 1
+	deadline
+	to offer
+		random < 5
+	to accept
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+		not attributes "retirement"
+	destination
+		government "Hai"
+		attributes "retirement"
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+
+mission "Superstitious Hai [4]"
+	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	job
+	repeat
+	description "眼前这群一共有<bunks>位朴实憨厚农村庄稼苦工集资拿出了总计<payment>聘金恳求雇借一条配有神圣量子秘钥石驱邪压晕的好船务必在<date>到来之前送抵大田农场<destination>抢赶农忙春耕！并且小伙们合掌千叮咛万嘱咐死恳大伙儿这船绝得嵌装货真价实纯海伊圣域认证正牌原装正品量子秘钥石方敢踏实上铺安寝。"
+	passengers 2 4 .8
+	deadline
+	to offer
+		random < 5
+	to accept
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+	destination
+		government "Hai"
+		attributes "farming"
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+
+mission "Superstitious Hai [5]"
+	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	job
+	repeat
+	description "这群携手凑伴出游看世界的<bunks>位鹤发童颜慈祥海伊老寿星团凑妥整笔<payment>旅费托付乘上一艘正儿八经装备神秘量子秘钥石助免时空昏晕的舒服渡船并于<date>到期以前安全抵临<destination>享福休闲度假；众位老人家亦反复强调务请务必搭载纯正原厂正宗海伊量子秘钥石镇船出行。"
+	passengers 2 4 .8
+	deadline
+	to offer
+		random < 5
+	to accept
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+	destination
+		government "Hai"
+		attributes "hai tourism"
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+
+mission "Superstitious Hai [6]"
+	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	job
+	repeat
+	description "这一大家总和有<bunks>位亲属成员的海伊家族豪掷<payment>包下头等高安全标船只只盼借托随航秘钥石玄妙灵力稳稳当当在<date>之前护送到彼端遥远福地<destination>定居团聚；主事大人更是再三诚惶诚恐明确要求船上一定要装着血脉无可挑剔货真价实之正统原厂原汁正版海伊圣山认证量子秘钥石！"
+	passengers 2 4 .8
+	deadline
+	to offer
+		random < 5
+	to accept
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+	destination
+		government "Hai"
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+
+mission "Superstitious Hai [7]"
+	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	job
+	repeat
+	description "这位坚守传统仪式感的大家族资深老族长愿斥资<payment>聘请一条合规镶挂镇船量子秘钥石之强稳战船，于死限<date>到来之前将她整个大家庭计<bunks>人风平浪静护驶进温暖安心新港<destination>。"
+	passengers 2 4 .8
+	deadline
+	to offer
+		random < 5
+	to accept
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+	destination
+		government "Hai"
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Superstitious Hai [8]"
+	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	job
+	repeat
+	description "这户合共<bunks>人的辛勤海伊游牧大家族凑出了诚意足额船费<payment>，诚求找上一艘顺理成章备配量子秘钥石减晕安途的舒服商船务求赶及<date>终限以前抵达风草清凉的<destination>。"
+	passengers 2 4 .8
+	deadline
+	to offer
+		random < 5
+	to accept
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+	destination
+		government "Hai"
+		attributes farming
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Superstitious Hai [9]"
+	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	job
+	repeat
+	description "这名年纪垂迈盼望归老返乡的慈祥老海伊慷慨出资<payment>寻买一张妥妥装设神奇量子秘钥石镇途平安船票，只望能安安稳稳于<date>以前按时停稳落地在颐养天年的<destination>退休小居门外。"
+	passengers 1
+	deadline
+	to offer
+		random < 5
+	to accept
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+		not attributes "retirement"
+	destination
+		government "Hai"
+		attributes "retirement"
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+
+mission "Superstitious Hai [10]"
+	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	job
+	repeat
+	description "这队辛劳质朴的<bunks>名四季农田帮工联手掏出诚恳路费<payment>，一心求乘一条老老实实装着驱魔辟邪量子秘钥石的安全航船赶赴<destination>农庄开工且务必不得误过最后限期<date>！"
+	passengers 2 4 .8
+	deadline
+	to offer
+		random < 5
+	to accept
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+	destination
+		government "Hai"
+		attributes "farming"
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+
+mission "Superstitious Hai [11]"
+	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	job
+	repeat
+	description "这一帮有老伴作陪共<bunks>名心态年轻海伊银发观光客集资掏出了<payment>包船团费，指望搭乘配装有神秘降晕量子秘钥石的豪华巡航舰于<date>以前稳稳停落到优美宜人胜地<destination>安度悠哉避暑长假。"
+	passengers 2 4 .8
+	deadline
+	to offer
+		random < 5
+	to accept
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+	destination
+		government "Hai"
+		attributes "hai tourism"
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"
+
+
+mission "Superstitious Hai [12]"
+	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	job
+	repeat
+	description "这户共有<bunks>口老少一堂亲切海伊家庭心甘情愿奉上全数<payment>厚金，只盼借坐稳妥携带着定心护航量子秘钥石的优质坐舰于<date>到期落闸之前平平安安抵临祥和彼岸<destination>重开启美好生计！"
+	passengers 2 4 .8
+	deadline
+	to offer
+		random < 5
+	to accept
+		has "ship attribute: quantum keystone"
+	source
+		government "Hai"
+	destination
+		government "Hai"
+		distance 4 8
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 300
+		"reputation: Hai" += 3
+		"reputation: Hai (Wormhole Access)" += 3
+		"reputation: Hai Merchant" += 3
+		"reputation: Hai Merchant (Human)" += 3
+		"reputation: Hai Merchant (Sympathizers)" += 3
+		dialog phrase "generic passenger dropoff payment"

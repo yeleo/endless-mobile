@@ -1,0 +1,826 @@
+# Copyright (c) 2014-2016 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# For Hai shipyards their "Advanced" ships are restricted to the planets where the ships are actually manufactured.
+# In the case of "Intermediate" shipyards being required, those should be restricted to planets with substantial industrial bases.
+# The basics are those which can (but might not) be exported and sold pretty much anywhere that could provide reasonable maintenance services.
+
+# Imo Loo Mer Corp shipyards:
+shipyard "Imo Loo Mer Basics"
+	"Scarab"
+	"Lightning Bug"
+
+shipyard "Imo Loo Mer Advanced"
+	"Centipede"
+	"Geocoris"
+
+
+# Mon Ki o'Uden Splinter (unfettered) shipyards:
+shipyard "Mon Ki o'Uden Advanced"
+	"Aphid (Unfettered)"
+	"Lightning Bug (Unfettered Shipyards)"	#Stolen
+	"Sea Scorpion"
+	"Shield Beetle (Unfettered Shipyards)"
+	# Has "Solifuge" and "Violin Spider" added by event.
+	# Technically has the specs for the "Ladybug" but not the resources to build it.
+
+
+# Mon Ki i'Hiya Consortium (loyalist) shipyards:
+shipyard "Mon Ki i'Hiya Basics"
+	"Aphid"
+	# Has "Ladybug" & "Flea" added by event.
+
+shipyard "Mon Ki i'Hiya Advanced"
+	"Shield Beetle"
+	# Has "Pond Strider" added by event.
+
+
+# Yeer e Ki Cooperative shipyards:
+shipyard "Yeer e Ki Basics"
+	"Aphid"
+	"Grasshopper"
+
+shipyard "Yeer e Ki Advanced"
+	"Water Bug"
+	"Cicada"
+
+
+outfitter "Hai Basics"
+	"Pulse Cannon"
+	"Hai Tracker"
+	"Bullfrog Anti-Missile"
+	"Geode Reactor"
+	"Hai Williwaw Cooling"
+	"Hyperdrive"
+	"Hai Chasm Batteries"
+	"Hai Fissure Batteries"
+	"Supercapacitor"
+	"Cargo Expansion"
+	"Small Bunk Room"
+	"Fuel Pod"
+	"Hai Corundum Regenerator"
+	`"Basrem" Reverse Thruster`
+	`"Basrem" Atomic Thruster`
+	`"Basrem" Atomic Steering`
+	"Local Map"
+	"Quantum Keystone"
+	"Pulse Rifle"
+
+outfitter "Hai Intermediate"
+	"Pulse Cannon"
+	"Pulse Turret"
+	"Hai Tracker"
+	"Hai Tracker Pod"
+	"Tracker Storage Pod"
+	"Bullfrog Anti-Missile"
+	"Chameleon Anti-Missile"
+	"Hai Cuttlefish Jammer"
+	"Pebble Core"
+	"Geode Reactor"
+	"Hai Williwaw Cooling"
+	"Hyperdrive"
+	"Hai Chasm Batteries"
+	"Hai Fissure Batteries"
+	"Hai Gorge Batteries"
+	"Supercapacitor"
+	"Outfits Expansion"
+	"Cargo Expansion"
+	"Small Bunk Room"
+	"Bunk Room"
+	"Fuel Pod"
+	"Hai Corundum Regenerator"
+	`"Basrem" Reverse Thruster`
+	`"Basrem" Atomic Thruster`
+	`"Basrem" Atomic Steering`
+	`"Benga" Reverse Thruster`
+	`"Benga" Atomic Thruster`
+	`"Benga" Atomic Steering`
+	`"Biroo" Reverse Thruster`
+	`"Biroo" Atomic Thruster`
+	`"Biroo" Atomic Steering`
+	"Local Map"
+	"Quantum Keystone"
+	"Pulse Rifle"
+	"Outfit Scanner"
+	"Cargo Scanner"
+	"Sand Cell"
+
+outfitter "Hai Advanced"
+	"Pulse Cannon"
+	"Ion Cannon"
+	"Pulse Turret"
+	"Hai Tracker"
+	"Hai Tracker Pod"
+	"Tracker Storage Pod"
+	"Bullfrog Anti-Missile"
+	"Chameleon Anti-Missile"
+	"Hai Cuttlefish Jammer"
+	"Pebble Core"
+	"Geode Reactor"
+	"Boulder Reactor"
+	"Hai Williwaw Cooling"
+	"Hyperdrive"
+	"Hai Chasm Batteries"
+	"Hai Fissure Batteries"
+	"Hai Gorge Batteries"
+	"Hai Ravine Batteries"
+	"Hai Valley Batteries"
+	"Supercapacitor"
+	"Outfits Expansion"
+	"Cargo Expansion"
+	"Small Bunk Room"
+	"Bunk Room"
+	"Fuel Pod"
+	"Hai Corundum Regenerator"
+	"Hai Diamond Regenerator"
+	`"Basrem" Reverse Thruster`
+	`"Basrem" Atomic Thruster`
+	`"Basrem" Atomic Steering`
+	`"Benga" Reverse Thruster`
+	`"Benga" Atomic Thruster`
+	`"Benga" Atomic Steering`
+	`"Biroo" Reverse Thruster`
+	`"Biroo" Atomic Thruster`
+	`"Biroo" Atomic Steering`
+	`"Bondir" Atomic Thruster`
+	`"Bondir" Atomic Steering`
+	`"Bufaer" Atomic Thruster`
+	`"Bufaer" Atomic Steering`
+	"Luxury Accommodations"
+	"Local Map"
+	"Quantum Keystone"
+	"Pulse Rifle"
+	"Outfit Scanner"
+	"Cargo Scanner"
+	"Sand Cell"
+
+outfitter "Hai-home Only"
+	"Holovid Zone"
+
+outfitter "Unfettered Basics"
+	"Pulse Cannon"
+	"Hai Tracker"
+	"Bullfrog Anti-Missile"
+	"Hai Octopus Jammer"
+	"Sand Cell"
+	"Geode Reactor"
+	"Hai Williwaw Cooling"
+	"Hyperdrive"
+	"Hai Chasm Batteries"
+	"Hai Fissure Batteries"
+	"Supercapacitor"
+	"Cargo Expansion"
+	"Small Bunk Room"
+	"Fuel Pod"
+	"Hai Corundum Regenerator"
+	`"Basrem" Atomic Thruster`
+	`"Basrem" Atomic Steering`
+	"Value Detector"
+	"Local Map"
+	"Quantum Keystone"
+	"Pulse Rifle"
+	"Asteroid Scanner"
+	"Outfit Scanner"
+	"Phantom Pallet"
+
+# For ships, stations, or corporations.
+phrase "hai"
+	word
+		"Yeer"
+		"Wah'"
+		"Du"
+		"Mon"
+		"Luf"
+		"Vai"
+		"Woh"
+		"Far"
+		"Yoot"
+		"Imo"
+	word
+		" " 2
+		" e " 2
+		" Cor "
+		" Yo "
+		" Sook "
+		" Woa "
+		" Ood "
+		" Loo "
+	word
+		"Loh"
+		"Eh"
+		"Ow"
+		"Hey"
+		"Lur"
+		"Sen"
+		"Bin"
+		"Bah"
+		"Ki" 2
+		"Blep"
+		"Tee"
+		"Say"
+		"Hiya"
+		"Choo"
+		"Gip"
+		"Oo"
+		"Mer"
+		"Tou"
+
+phrase "hai first names"
+	word
+		"Tee"
+		"Say"
+		"Hiya"
+		"Choo"
+		"Gip"
+		"Oo"
+		"Mer"
+		"Ki"
+		"Tou"
+		"Cor"
+		"Yo"
+		"Sook"
+		"Woa"
+		"Loh"
+		"Eh"
+		"Ow"
+		"Hey"
+		"Lur"
+		"Sen"
+		"Bin"
+		"Na"
+		"Ya"
+		"Os"
+		"Gem"
+		"Mis"
+		"Ey"
+		"Ra"
+		"Des"
+		"Ai"
+	word
+		"neep"
+		"ari"
+		"mah"
+		"t'k"
+		"eep"
+		"nem"
+		"oot"
+		"ru"
+		"har"
+		"na"
+		"shi"
+		"en"
+		"ana"
+		"ama"
+		"heep"
+		"kei"
+		"yo"
+		"met"
+	word
+		"" 9
+		"aru"
+		"ow"
+		"hey"
+		"lur"
+		"sen"
+		"bin"
+		"chi"
+		"li"
+		"ri"
+
+phrase "hai last names"
+	word
+		"Yeer"
+		"Wah'"
+		"Du'"
+		"Mon"
+		"Luf"
+		"Vai'"
+		"Woh'"
+		"Far"
+		"Yoot"
+		"Imo'"
+		"Anl'"
+		"Tae"
+	word
+		"tle"
+		"uden"
+		"aru"
+		"ow"
+		"hey"
+		"lur"
+		"sen"
+		"bin"
+		"chi"
+		"li"
+		"ri"
+		"ooh"
+		"pip"
+
+phrase "unfettered chosen names"
+	word
+		"He"
+		"Si"
+	word
+		"-"
+	word
+		"Yi"
+		"Ra"
+
+phrase "friendly hai"
+	word
+		"但凡任何一名"
+		"无论哪位"
+		"只要是"
+	word
+		"诚心追寻着"
+		"心怀着"
+		"播撒传播着"
+		"真正懂礼守道且满怀着"
+		"主动乐于施与馈赠"
+		"终生热切渴望"
+		"打骨子里珍重"
+		"亲身带入传扬"
+		"懂得慷慨奉上"
+		"矢志追觅"
+		"向来尊尚崇尚"
+		"源源播送带来"
+		"诞生践行着"
+		"传承守护着"
+		"始终笃信追随"
+		"毕生奉献予"
+		"秉性良善怀揣着"
+	word
+		"祥和清宁 "
+		"澄澈坦荡赤诚心怀 "
+		"静谧和平 "
+		"永不动武止戈 "
+		"互信体谅 "
+		"尽释前嫌和解 "
+		"融洽圆融和谐 "
+		"齐心和睦 "
+		"安然宁静 "
+	word
+		"暨无尽"
+	word
+		"至纯慈爱"
+		"温和仁厚怜悯心肠"
+		"悲天悯人恻隐情怀"
+		"诚挚深厚手足情谊"
+		"长久亲睦互敬"
+		"光明坦诚良善初衷"
+		"温和不具敌意之诚意善愿"
+		"感同身受温润同理心"
+		"体贴悉心照拂关怀"
+		"温良大度仁厚善良"
+	word
+		"的高尚同道者皆深蒙热忱诚迎驻留 "
+	word
+		"繁茂海伊平安美境。"
+		"吾辈平和大家庭领地之内。"
+		"我族肥沃和煦诸世界。"
+		"做客游玩散心小聚。"
+		"同咱们共住共荣同呼吸。"
+		"咱们宁静安全这片天宇之中。"
+		
+phrase "friendly hai"
+	word
+		"意欲坦坦荡荡自由受邀步入 "
+	word
+		"这片海伊净土宇宙"
+		"我方和煦守序星域边疆"
+		"咱们欣欣向荣大千家园星球"
+		"我平和纯善民众街市之中"
+		"这方神圣不受干扰天宇"
+	word
+		"，尊驾切需做到 "
+		"，你务必要恪守 "
+		"，你理应懂得遵循 "
+		"，每名行者皆须做到 "
+		"，理当铭记 "
+		"，便必然要学会 "
+	word
+		"切实宏扬维护 "
+		"真诚携带奉献出 "
+		"打自心底尊奉信守 "
+		"毫不吝惜施予 "
+		"执着寻觅追求 "
+		"真挚珍视爱护 "
+	word
+		"至纯慈爱"
+		"那温和润物细无声之 "
+		"悲天悯人恻隐情怀"
+		"诚挚深厚手足情谊"
+		"长久亲睦互敬"
+		"光明坦诚良善初衷"
+		"温和不具敌意之诚意善愿"
+		"感同身受温润同理心"
+		
+	word
+		"暨无尽"
+	word
+		"纯粹和谐太平。"
+		"向众生彻底敞开不设防心扉。"
+		"天下皆息兵戈安乐平和。"
+		"摒绝血腥暴力自省克制。"
+		"彼此设身处地包涵理解。"
+		"化干戈作玉帛诚心休兵。"
+		"千星同声共鸣和平圆融。"
+		"和和气气邻里友好相处。"
+		"不计私利携手合作共赢。"
+
+phrase "friendly hai"
+	word
+		"敢问外乡朋友船肚里可有捎带你们人族产降温散热好零件打算卖呀？咱海伊圈里好多追求新奇时尚酷哥觉着外星水冷散管比咱祖传老款狂风气冷装酷拽新鲜多啦！"
+		"虽讲咱祖传十诫铁门明令严禁成年人摸牌押真钱干赌博——奈何街角总免不了几个管不住爪子赌徒管不住手痒悄悄干两把过过瘾。"
+		"但凡抬手触挪咱那些圣山开出的量子秘钥石务请千万摆出一百二十分小心虔诚敬意——那玩意儿于海伊全民族而言实乃无可替代代代传承文化大宝脉呀。"
+		"咱打心眼里佩服人类朋友造起各式太空船来五花八门简直脑洞翻飞精彩极了……偏偏看到贵邦那堆喷火冒黑烟笨铁老土推进器，实在难免替各位日常熬煎耐心默默抹一把同情汗水呀！"
+		"虽明白宇宙千万族各自饮食嘴味偏好天然隔十万八千里……但一耳听清外面某些人族同胞居然拿树上活泼可爱萌萌小松鼠拔皮烧锅啃肉咽肚——还是教咱寒毛瞬间炸立起鸡皮疙瘩毛骨悚然不寒而栗呐！！"
+		"在太空船大走廊玩失重版‘零重力板球大战’真不愧为人类社会绝顶绝妙奇趣运动！！不过大伙儿练完私下笑叹：比起呆板板在观众席看人打球打盹……自己直接拎起球板漂在空里瞎挥砍抡大球当真刺激快乐百倍不止呀！！"
+
+phrase "friendly disabled hai"
+	word
+		"敬爱的守序和平护航同道"
+		"远道而来人类好贵客"
+		"心存义气的忠厚朋友"
+	word
+		", "
+	word
+		"行行好恳请迅速伸出手援助救济一下我们吧"
+		"敝舰核心机件瘫痪动力全无正急需热心救难抢修帮助"
+		"实在拜托稍微抽出宝贵几秒微暇停下来伸一把手抢救俺们离开死绝之境呀"
+	word
+		"."
+		"!"
+
+phrase "hostile hai"
+	word
+		"尔这可恶嚣张恶贼 "
+	word
+		"居然胆大包天敢于跑进 "
+		"肆无忌惮蛮横闯入 "
+	word
+		"我海伊 "
+		"咱们 "
+	word
+		"神圣洁净天疆"
+		"和煦守望疆界"
+		"平和家园星土"
+	word
+		"——且怀抱着如此令人作呕且 "
+	word
+		"污秽下流"
+		"龌龊肮脏"
+		"被贪念毒污了"
+		"不堪入目恶臭"
+		"羞耻下三滥"
+		"凶狠野蛮暴虐"
+		"贪得无厌掠夺"
+		"缺德沦丧无耻"
+		"嗜战挑衅狂躁"
+		"冷血嗜杀残酷"
+		"毫无人性残忍"
+		"冷石绝情冷酷"
+	word
+		" "
+	word
+		"恶劣歹念"
+		"歪理信仰"
+		"险恶信条"
+		"凶残贼意"
+		"毒辣死心眼图谋"
+	word
+		"；吾辈实在容忍尽头 "
+		"。于是我方亦绝无退步余地， "
+	word
+		"不得不彻底铁心 "
+		"被迫绝不手软必须 "
+		"别无选择唯有用硬拳狠狠 "
+	word
+		"动用武装将你轰飞彻底逐出"
+		"强行清除押驱逐踢出"
+		"立下禁令彻底划绝剔除出"
+		"干净抹除扫出清理干净离开"
+	word
+		"咱们这一方 "
+	word
+		"神圣大海伊之 "
+		"吾辈和平诸邦之 "
+	word
+		"纯洁太空界外！"
+		"神圣无尘疆土！"
+		"和乐美好大千世界！"
+
+phrase "hostile disabled hai"
+	word
+		"尔这可恶嚣张恶贼 "
+	word
+		"污秽下流"
+		"龌龊肮脏"
+		"被贪念毒污了"
+		"不堪入目恶臭"
+		"羞耻下三滥"
+		"凶狠野蛮暴虐"
+		"贪得无厌掠夺"
+		"缺德沦丧无耻"
+		"嗜战挑衅狂躁"
+		"冷血嗜杀残酷"
+		"毫无人性残忍"
+		"冷石绝情冷酷"
+	word
+		" "
+	word
+		"无信狡诈人形动物"
+		"凶狠不知礼低等孽畜"
+		"冷血不知知恩烂铁坨"
+		"丧尽心肠冷酷丑物"
+	word
+		". "
+		"! "
+	word
+		" 吾等倾尽纯洁慈悲赐予尔安身世外避风港……到头来你竟敢狼心狗肺回头反咬救命恩人恩将仇报？！"
+		" 打初见面始吾等始终怀着百分之百温柔忍让好意对待阁下……缘何换来你如斯凶神恶煞血洗屠刀回报？！"
+		" 咱向来安分守己只求偏安一隅平静喘气过活……你这魔鬼为何偏偏拿着满肚子惨烈杀机撞上门非拉着大伙血战陪葬？！"
+		" 你们这帮两脚物种胸膛里到底长着颗肉做的心肠……还是填满一团黑石头块啊？！"
+		
+
+phrase "friendly unfettered"
+	word
+		"咱铁血战士向来敞开胸襟 "
+	word
+		"热烈迎纳"
+		"大方接纳认可"
+		"勉强姑且容许共存"
+	word
+		" "
+	word
+		"纯血货真价实有骨气"
+		"硬派绝不屈服强悍"
+		"满怀狼虎霸业野心"
+	word
+		" "
+	word
+		"外来高阶强宗异星种族"
+		"堂堂铁血硬汉人物"
+		"独立挺拔血性英杰"
+	word
+		"——但凡你真正 "
+		" "
+	word
+		"早早整装磨亮刀剑"
+		"爽快铁心甘愿"
+		"早早整装磨亮刀剑"
+		"爽快铁心甘愿"
+		"切实拿得出实际诚意"
+	word
+		" "
+	word
+		"帮着一同大力助推"
+		"拔刀挺身力助"
+		"老实同咱并肩携手协同"
+		"真心死保全力鼎力护持"
+		"乖乖顺从紧跟跟着走"
+		"绝对敬服听令遵从"
+	word
+		"那支从不甘跪膝当奴才的 "
+	word
+		"纯血货真价实有骨气"
+		"硬派绝不屈服强悍"
+		"古老原汁初源未失傲骨真血"
+		"硬派绝不屈服强悍"
+		"从未遭到半点基因阉割妥协纯洁自由"
+	word
+		" 真正伟大雄鹰般的纯种海伊！！"
+
+phrase "ship bribe acceptance hai"
+	word
+		"俺个人实在"
+		"咱全船汉子实在"
+		"全舰上下大小弟兄一致都"
+	word
+		" "
+	word
+		"心里打底儿觉着"
+		"实在看极度不屑这桩买卖觉得简直"
+	word
+		" "
+	word
+		"羞耻下三滥"
+		"低贱无耻透顶呕心极了"
+	word
+		"——压根极不想跟阁下这路祸害沾染半分瓜葛，"
+	word
+		"偏偏看在你实在太识趣"
+		"可惜老实讲钱到这份上了"
+	word
+		" "
+	word
+		"咱就忍住满肚子厌恶暂时破这么一回清规照收这笔买卖买路钱吧。"
+		"咱这回勉强含怒把阁下这堆臭贿赂钞票抓收下消消火算了。"
+		"打心里祈望你拿完破例放行便宜以后懂点做人规矩乖乖赶紧麻溜滚动滚远远去。"
+		"衷心奉劝你识时务最好趁早挟尾巴滚出我等眼皮视野从此别再跑过来恶心大伙。"
+
+phrase "ship bribe acceptance hai"
+	word
+		"俺个人实在"
+		"咱全船汉子实在"
+	word
+		"这一次权当 "
+	word
+		"大方接纳认可"
+		"破格收拢接纳"
+		"忍气狠捞拿走"
+	word
+		" 尊驾孝敬过来的 "
+	word
+		"微末消灾慈善捐款"
+		"肮脏打发铜臭买命钱"
+		"这笔沉甸甸熄火过路大洋"
+	word
+		" 暂保你平平安安过去这遭罢了。"
+	word
+		"" 4
+		" 算你今天造化命大——下回可千万莫幻想咱们还会留着这副慈悲好说话脸色等你啊！"
+
+phrase "ship bribe rejection hai"
+	word
+		"堂堂守节海伊全族"
+		"俺个人实在"
+		"咱海伊骨气儿女"
+		"咱全船汉子实在"
+	word
+		" "
+	word
+		"绝无可能低眉折腰"
+		"打死也不愿意苟且"
+		"誓死决不忍辱"
+		"休想叫咱们卑劣屈膝"
+		"彻底干脆拒绝到底"
+	word
+		" "
+	word
+		"大方接纳认可"
+		"破格收拢接纳"
+		"忍气狠捞拿走"
+	word
+		" "
+	word
+		"收取半毫肮脏污浊贿赂"
+		"这笔沉甸甸熄火过路大洋"
+	word
+		"咱们这一方 "
+	word
+		"" 15
+		"去讨好狂妄侵略征服恶魔 "
+		"去媚从傲慢指手画脚霸主 "
+		"跟这路祸害生灵邪恶渣滓 "
+		"向无可救药蠢傲恶棍 "
+		"同没礼貌嚣张粗野恶徒 "
+		"跟毫无价值烂垃圾废柴 "
+	word
+		"这类专搞恶行败类走狗！！"
+		"这群冷酷践踏弱小压迫恶棍！！"
+		"这群杀人不眨眼卑鄙海盗强盗！！"
+		"这群蛮横傲慢自大专制暴君！！"
+		"这伙唯恐天下不乱好战嗜血战争狂魔！！"
+	word
+		"."
+		"!"
+	replace
+		"evil evildoers" "evildoers"
+
+phrase "friendly disabled unfettered"
+	word
+		"傲骨铮铮猛如霹雳"
+		"血性未泯纯血绝不屈服"
+		"怀揣吞星大志豪迈"
+		"极尽堂堂正正够资格"
+	word
+		" "
+	word
+		"血战同袍英雄勇士"
+		"无信狡诈人形动物"
+		"可靠结伴好铁血同盟"
+	word
+		"! "
+		". "
+	word
+		"这帮毫无胆色软脚臭蛆虫"
+		"前面那窝该千刀万剐死敌寇"
+		"那群狗贼畜牲"
+	word
+		" 竟趁咱大意一时 "
+	word
+		"强行轰瘫废掉了敝舰动力"
+		"阴险偷袭捡漏暂赢过俺一局"
+		"仗着数量优势卑鄙压制困住我船"
+	word
+		"! "
+		". "
+	word
+		"即刻扑上来助一臂之力一起痛扁死拼杀这窝死敌人！"
+		"快拉一把抢修好咱的破引擎装甲好让老子重新杀回去轰干血战辉煌战场！！"
+		"搭把手救修补全俺这破烂大舰——老子还浑身痒得紧急着去杀回来过瘾！"
+		"赶在恶狼咬破这层铁皮吃绝咱之前——替咱老兄先把前面那群恶鬼碎尸炸毁轰成灰吧！"
+	word
+		"!"
+		"."
+		
+phrase "hostile unfettered"
+	word
+		"天天嘴巴挂死‘和平安乐’"
+		"求个啥安稳过太平小日子"
+		"软趴趴永远放下钢枪绝不动武"
+		"见人先矮半截弯腰‘谦虚礼让’"
+		"一味只图你好我好一团乱和气"
+		"求个天天下太平什么圆融和顺"
+		"受欺负只会缩乌龟壳忍声吞气"
+		"呆蠢像绵羊般任人揉搓乖顺温良"
+		"挨打还要主动献脖给刀砍降伏"
+		"假装可怜低眉顺眼假斯文谦虚"
+		"前怕狼后怕虎缩头缩尾怯懦"
+		"傻忍痛苦死扛着不啃半声憋屈禁欲"
+		"打碎大牙往肚皮咽下去所谓‘忍耐’"
+		"未打先投降认命乖乖屈从挨欺辱"
+		"受够羞辱却还死死咬牙‘忍让宽容’"
+		"信奉那套狗屁不通认命算球‘宿命论’"
+		"彻头彻尾不敢反抗绝望非战姑息主义"
+		"任命运宰割死木头般麻木被动听天由命"
+		"对整片民族腐朽烂掉冷漠装聋瞎麻木"
+	word
+		" 根本通通仅仅是留给那群 "
+	word
+		"玻璃糊般碰一指头即碎软虫"
+		"瘦弱无力短命脆皮软蛋"
+		"窝囊可悲只配遭踢踏废材"
+		"无骨头软绵绵弱鸡奴才"
+		"污秽下流"
+		"傻傻吞了迷魂汤愚痴瞎子"
+		"彻底被老贼洗蠢了脑子蠢货"
+		"眼瞎心盲摸不清前途迷糊笨蛋"
+	word
+		"拿去哄自己安乐等死罢了；咱们才是真正未驯化绝不屈服 "
+		"才不配污染吾辈英雄铁蹄！！全员听号——咱们乃傲立于天海之间 "
+	word
+		"纯血货真价实有骨气"
+		"硬派绝不屈服强悍"
+		"古老原汁初源未失傲骨真血"
+		"硬派绝不屈服强悍"
+		"从未遭到半点基因阉割妥协纯洁自由"
+	word
+		"纯洁纯血天选真海伊！！"
+
+phrase "hostile disabled unfettered"
+	word
+		"你这没骨气的缩头胆小鬼"
+		"你这连毛都没长全的弱小脆皮软蛋"
+		"你这讨厌丑陋光皮矮猴子"
+		"你这颗又臭又硬的烂干瘪坚果壳"
+	word
+		"! "
+		". "
+	word
+		"有种别怂趁现在赶紧拉近接舷把刚砍到半截杀招给老子劈死爽快彻底干完！"
+		"我北境千万血战亲兄弟姐们天涯海角绝对必将踏碎星辰替老子讨还全数血债十倍奉还！！"
+		"等俺营里这批铁骨疯兄弟捉住你这浑账——三两下必把你们那堆铁皮碎船捏烂当废渣踩进泥地里头！"
+		"堂堂男子汉不敢拿命比划算个屁！！接下老子挑战书——给老子靠船硬登强冲进来单挑拼死一回！"
+		"谅你这怂包借一百个猴胆子也不敢拎着砍刀单枪匹马强行接舷扑进来面对老子真刀硬磕拼命！！"
+		"敢玩真的就给我停住缩头大炮放着甲板——拔出冷兵器滚进舱里面当面一刀捅死我或者躺这！！"
+	word
+		"!"
+		"."
+
+phrase "bribe rejection unfettered"
+	word
+		"至高骄傲纯血自由真海伊"
+		"咱全船汉子实在"
+		"咱海伊骨气儿女"
+	word
+		" "
+	word
+		"岂会中了糖衣毒饵蠢圈套沦落成贪婪奴隶收买"
+		"打死不曾对这般肮脏下流黑账动过半毫兴趣去收"
+		"老子宁死断绝也绝不接纳半分可耻羞辱"
+		"半分不稀罕这种下作施舍打发"
+	word
+		" "
+	word
+		"几枚烂臭卖身贿赂黑钱"
+		"区区臭气熏天铜臭信用点"
+	word
+		"咱们这一方 "
+	word
+		"少拿这套羞辱真正勇士，软脚虫！！"
+		"收起这手下三滥胆怯把戏，懦夫逃兵！！"
+		"莫污浊咱这清朗战天长空，作恶贼匪！！"
+		"休要来探老子底线，贼头贼脑探子走狗！！"
+		"拔炮决生死方为本色，不死敌寇！！"

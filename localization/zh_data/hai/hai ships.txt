@@ -1,0 +1,1861 @@
+# Copyright (c) 2014-2016 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+ship "Anomalocaris"
+	plural "Anomalocarises"
+	sprite "ship/hai anomalocaris"
+	thumbnail "thumbnail/hai anomalocaris"
+	"administrative cost" 5
+	attributes
+		category "Medium Warship"
+		"cost" 7400000
+		"shields" 14200
+		"hull" 6800
+		"required crew" 20
+		"bunks" 26
+		"mass" 970
+		"drag" 9.3
+		"heat dissipation" .49
+		"fuel capacity" 400
+		"cargo space" 121
+		"outfit space" 533
+		"weapon capacity" 192
+		"engine capacity" 98
+		weapon
+			"blast radius" 210
+			"shield damage" 2100
+			"hull damage" 1050
+			"hit force" 3150
+	outfits
+		"Ion Cannon"
+		"Pulse Cannon"
+		"Pulse Turret" 2
+		"Chameleon Anti-Missile" 2
+		"Boulder Reactor"
+		"Pebble Core"
+		"Hai Ravine Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 3
+		"Quantum Keystone"
+		"Pulse Rifle" 20
+		`"Biroo" Atomic Thruster`
+		`"Bondir" Atomic Steering`
+		Hyperdrive
+	gun -24 -89.5
+	gun 24 -89.5
+	turret 0 -32.5 "Pulse Turret"
+	turret -40 -28
+	turret 40 -28
+	turret 0 60 "Pulse Turret"
+	engine -50 15
+	engine 50 15
+	"steering engine" -50 15
+		zoom 0.5
+		right
+	"steering engine" 50.5 15
+		zoom 0.5
+		left
+	leak "leak" 40 50
+	leak "flame" 40 30
+	explode "tiny explosion" 24
+	explode "small explosion" 50
+	explode "medium explosion" 30
+	explode "large explosion" 14
+	"final explode" "final explosion medium"
+	description "早自海伊与传说古龙族‘谢拉吉’初次星海狭路碰撞起兵交锋时代便早已诞生的古董级传奇名舰——‘奇虾’重型战舰向来在民间传说里稳稳占据着昔日海伊最全能、几乎没有半分死角全能铁血神盾王船宝座。仔细审看那反常极度臃肿庞大肚内货仓空间配额跟显得颇为捉襟见肘狭窄引擎喷口布局便隐约可窥破端倪：最初打造此级巨物原初使命或许极单纯仅是一头任劳任怨奔波重矿采掘场或搬运粮食大吨位铁憨憨干活苦力拖拉船……偏巧当年连年激战里照样能顺手顺路大把强抢掠劫敌船战骸或者干脆直接塞爆塞满成吨庞大后勤导弹火药跟着冲锋大阵助威打下手！！尤显贵重乃是远古繁荣巅峰时代老一辈海伊大师铸造此舟压根毫不心疼成本代价——通体遍布用料极其考究奢华天价重稀土复合装甲材料打造而成，令这尊万岁老怪物相比近代抠抠搜搜偷工减料脆皮小年轻显出一种宛若山岭般不可撼动厚实超常抗揍生命韧度！！"
+
+ship "Anomalocaris" "Anomalocaris (Venerable)"
+	add attributes
+		"threshold percentage" 0.4
+	outfits
+		"Pulse Cannon" 2
+		"Pulse Turret"
+		"Thermal Repeater Turret" 2
+		"Chameleon Anti-Missile"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 4
+		"Value Detector"
+		"Hai Valley Batteries"
+		"Boulder Reactor"
+		"Pulse Rifle" 20
+		`"Biroo" Atomic Thruster`
+		`"Bondir" Atomic Steering`
+		"Afterburner (Asteroid Class)"
+		"Hyperdrive"
+	turret "Pulse Turret"
+	turret "Thermal Repeater Turret"
+	turret "Thermal Repeater Turret"
+	turret "Chameleon Anti-Missile"
+	description "早自海伊与传说古龙族‘谢拉吉’初次星海狭路碰撞起兵交锋时代便早已诞生的古董级传奇名舰——‘奇虾’重型战舰向来在民间传说里稳稳占据着昔日海伊最全能、几乎没有半分死角全能铁血神盾王船宝座。仔细审看那反常极度臃肿庞大肚内货仓空间配额跟显得颇为捉襟见肘狭窄引擎喷口布局便隐约可窥破端倪：最初打造此级巨物原初使命或许极单纯仅是一头任劳任怨奔波重矿采掘场或搬运粮食大吨位铁憨憨干活苦力拖拉船……偏巧当年连年激战里照样能顺手顺路大把强抢掠劫敌船战骸或者干脆直接塞爆塞满成吨庞大后勤导弹火药跟着冲锋大阵助威打下手！！尤显贵重乃是远古繁荣巅峰时代老一辈海伊大师铸造此舟压根毫不心疼成本代价——通体遍布用料极其考究奢华天价重稀土复合装甲材料打造而成，令这尊万岁老怪物抗揍到不可思议……遗憾手里打捞出来这仅存唯一残舰因为在漫长不知几万载沧桑岁月里面一直被迫深沉泡浸压在海底深渊高压淤泥海水里吃透腐蚀，龙骨铁皮早就留下了满身沉沉岁月侵蚀老化暗伤隐疾呐。"
+
+ship "Aphid"
+	sprite "ship/hai aphid"
+	thumbnail "thumbnail/hai aphid"
+	"administrative cost" 1
+	attributes
+		category "Light Freighter"
+		"cost" 570000
+		"shields" 1700
+		"hull" 1400
+		"required crew" 1
+		"bunks" 5
+		"mass" 130
+		"drag" 2.1
+		"heat dissipation" .82
+		"fuel capacity" 400
+		"cargo space" 51
+		"outfit space" 185
+		"weapon capacity" 37
+		"engine capacity" 48
+		weapon
+			"blast radius" 30
+			"shield damage" 300
+			"hull damage" 150
+			"hit force" 450
+	outfits
+		"Chameleon Anti-Missile"
+		"Sand Cell" 2
+		"Hai Fissure Batteries"
+		"Hai Corundum Regenerator"
+		`"Basrem" Atomic Thruster`
+		`"Basrem" Atomic Steering`
+		"Hyperdrive"
+	engine -8 40
+	engine 8 40
+	turret 0 24 "Chameleon Anti-Missile"
+	leak "leak" 60 50
+	explode "tiny explosion" 10
+	explode "small explosion" 20
+	explode "medium explosion" 15
+	description "精巧纤瘦如树梢绿小虫般‘蚜虫轻型货舰’乃是整个海伊民用商运体系当中体格最小巧、自耗最低最入门轻盈货舰代表——在茫茫上万年悠久长河里一直稳如磐石扛起了海伊大疆群星之间九成日常琐碎商品物资毛细血管流转大基石重任！！也正归功于海伊本土绝大多数和平时期简直太安稳平和到了宛如室外桃花源一般绝世安宁……小‘蚜虫’出厂时候仅仅象征性草草配上了极其寒酸凑合防身微末薄护甲，遇上稍微猛点疯狼永远只能仰赖旁边护航大型正规海伊武装保镖巨舰出头撑腰挡灾。"
+
+ship "Aphid" "Aphid (Phantom Pallet)"
+	outfits
+		"Pulse Turret"
+		"Pebble Core"
+		"Hai Fissure Batteries"
+		"Hai Corundum Regenerator"
+		"Hai Williwaw Cooling"
+		"Quantum Keystone"
+		"Pulse Rifle"
+		`"Benga" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		"Hyperdrive"
+		"Phantom Pallet" 4
+
+ship "Aphid" "Aphid (Armed)"
+	outfits
+		"Pulse Turret"
+		"Pebble Core"
+		"Hai Fissure Batteries"
+		"Hai Corundum Regenerator"
+		"Hai Williwaw Cooling"
+		"Quantum Keystone"
+		"Pulse Rifle"
+		`"Benga" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		"Hyperdrive"
+
+ship "Aphid" "Aphid (Unfettered)"
+	"variant map name" "Unfettered Shipyards"
+	outfits
+		"Chameleon Anti-Missile"
+		"Cargo Expansion" 2
+		"Hai Corundum Regenerator"
+		"Hai Fissure Batteries"
+		"Sand Cell"
+		"Small Bunk Room"
+		"Quantum Keystone"
+		"Pulse Rifle"
+		`"Basrem" Atomic Steering`
+		`"Basrem" Atomic Thruster`
+		"Hyperdrive"
+
+
+ship "Centipede"
+	sprite "ship/hai centipede"
+	thumbnail "thumbnail/hai centipede"
+	"administrative cost" 3
+	attributes
+		category "Space Liner"
+		"cost" 6300000
+		"shields" 6600
+		"hull" 2400
+		"required crew" 35
+		"bunks" 131
+		"mass" 440
+		"drag" 5.7
+		"heat dissipation" .52
+		"fuel capacity" 600
+		"cargo space" 38
+		"outfit space" 375
+		"weapon capacity" 78
+		"engine capacity" 88
+		weapon
+			"blast radius" 60
+			"shield damage" 600
+			"hull damage" 300
+			"hit force" 900
+	outfits
+		"Hai Tracker Pod" 2
+		"Hai Tracker" 112
+		"Bullfrog Anti-Missile" 3
+		"Geode Reactor"
+		"Hai Corundum Regenerator"
+		"Hai Ravine Batteries"
+		"Hai Williwaw Cooling" 3
+		"Hai Cuttlefish Jammer" 2
+		"Luxury Accommodations"
+		"Quantum Keystone"
+		`"Biroo" Atomic Thruster`
+		`"Biroo" Atomic Steering`
+		`"Basrem" Atomic Steering`
+		Hyperdrive
+		
+	engine -15 113
+	engine 15 113
+	gun -11 -113 "Hai Tracker Pod"
+	gun 11 -113 "Hai Tracker Pod"
+	turret 0 -19 "Bullfrog Anti-Missile"
+	turret -41 67 "Bullfrog Anti-Missile"
+	turret 41 67 "Bullfrog Anti-Missile"
+	leak "leak" 60 50
+	leak "flame" 40 40
+	leak "big leak" 10 10
+	explode "tiny explosion" 10
+	explode "small explosion" 25
+	explode "medium explosion" 25
+	explode "large explosion" 10
+	"final explode" "final explosion medium"
+	description "随着大批天真热忱人类旅居移民一头扎进神秘隔绝海伊大世界长期日夕共处、不知不觉间擦撞催生出海量意想不到奇妙跨文明文化火花碰撞！！虽说街头吃货大军多半一面倒拍桌坚持最伟大跨族结晶成果当属那坛坛罐罐甜死人酸辣脆嫩美味腌橡实小零食……可稍懂航天造船行道老江湖却无一不极其隆重肃穆伸指点向面前这尊气派流线超级奢华豪华大客船‘百足虫星际客轮’！！打从最初在白纸上敲定第一根线条图伊始，它便彻彻底底作为人类设计师协同海伊精工名匠手把手共同怀胎孵化亲生爱情硕果结晶问世！！直待跨越漫长时代来到遥远三十一世纪序幕初启之交方始震撼荣耀下水启航——短短数载便早已瞬间横扫全疆火速荣登各大奢华客运巨头最抢手金字王牌明星神车宝座啰！！"
+
+ship "Centipede" "Centipede (Holovid)"
+	outfits
+		"Hai Tracker Pod" 2
+		"Hai Tracker" 112
+		"Bullfrog Anti-Missile" 3
+		"Geode Reactor"
+		"Hai Corundum Regenerator"
+		"Hai Ravine Batteries"
+		"Hai Williwaw Cooling" 3
+		"Hai Cuttlefish Jammer" 2
+		"Luxury Accommodations"
+		"Holovid Zone"
+		"Quantum Keystone"
+		`"Biroo" Atomic Thruster`
+		`"Biroo" Atomic Steering`
+		`"Basrem" Atomic Steering`
+		Hyperdrive
+
+ship "Centipede" "Centipede (Pulse)"
+	outfits
+		"Pulse Cannon" 2
+		"Bullfrog Anti-Missile" 3
+		"Boulder Reactor"
+		"Hai Fissure Batteries"
+		"Hai Chasm Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 5
+		"Luxury Accommodations"
+		"Quantum Keystone"
+		"Pulse Rifle" 24
+		`"Biroo" Atomic Thruster`
+		`"Basrem" Atomic Steering`
+		`"Biroo" Atomic Steering`
+		Hyperdrive
+
+
+
+ship "Cicada"
+	sprite "ship/hai cicada"
+	thumbnail "thumbnail/hai cicada"
+	"administrative cost" 2
+	attributes
+		category "Transport"
+		"cost" 3850000
+		"shields" 5400
+		"hull" 2000
+		"required crew" 8
+		"bunks" 51
+		"mass" 487
+		"drag" 6.1
+		"heat dissipation" .58
+		"fuel capacity" 500
+		"cargo space" 143
+		"outfit space" 323
+		"weapon capacity" 89
+		"engine capacity" 64
+		weapon
+			"blast radius" 80
+			"shield damage" 960
+			"hull damage" 420
+			"hit force" 1280
+	outfits
+		"Hai Tracker Pod"
+		"Hai Tracker" 84
+		"Tracker Storage Pod"
+		"Bullfrog Anti-Missile" 2
+		"Chameleon Anti-Missile" 2
+		"Geode Reactor"
+		"Hai Gorge Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling"
+		"Quantum Keystone"
+		`"Benga" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		"Hyperdrive"
+	engine -6 75
+	engine 6 75
+	gun 0 -76 "Hai Tracker Pod"
+	turret 34.5 -16.5 "Chameleon Anti-Missile"
+	turret -34.5 -16.5 "Chameleon Anti-Missile"
+	turret -20 42 "Bullfrog Anti-Missile"
+	turret 20 42 "Bullfrog Anti-Missile"
+	leak "leak" 50 30
+	leak "flame" 40 50
+	leak "big leak" 20 40
+	explode "small explosion" 11
+	explode "medium explosion" 24
+	explode "large explosion" 16
+	explode "huge explosion" 4
+	"final explode" "final explosion medium"
+	description "几乎和古老‘蚜虫’同时代诞生、堪称为航运界真正活化石般传世老古董‘鸣蝉武装运输舰’多年来压根老久再未曾在造船台见到哪怕半条新鲜新出厂新造躯体下过水——缘由说来实在离奇又骄傲得叫同行叹为观止：原本这家伙打制造工艺起就皮实耐操可靠到了简直违背金属寿命科学定律绝境！！整个二手废品交易市场上迄今依然满满当当充斥着成批早已把不止一位、甚至生生熬死熬送走了整整好几代祖孙世袭海伊世家原船东之后却照样生龙活虎喷火飞奔丝毫不显半毫疲态不死传奇好‘鸣蝉’！！也正恰恰是因为有这么个传家老铁家伙像神兽般顽强顶死盘踞满天下怎么也砸不坏修不垮换不掉……才硬生生死压抑制住了其晚辈竞争小弟‘圣甲虫’原本应有大流行势头，更是活生生以自身不死传奇一举替出厂娘家“耶尔·伊·基大造船坞”立起铸就那句响彻全星区金字狂言招牌广告——“买定离手，终生服役保伴到老死”！！"
+
+
+
+ship "Flea"
+	sprite "ship/hai flea"
+	thumbnail "thumbnail/hai flea"
+	"administrative cost" 0
+	attributes
+		category "Drone"
+		"cost" 142400
+		"shields" 200
+		"hull" 700
+		"mass" 21
+		"drag" .55
+		"heat dissipation" .83
+		"outfit space" 63
+		"weapon capacity" 13
+		"engine capacity" 22
+		"automaton" 1
+		weapon
+			"blast radius" 6
+			"shield damage" 55
+			"hull damage" 30
+			"hit force" 80
+	outfits
+		"Railgun" 3
+		"Railgun Slug" 3000
+		"Sand Cell"
+		"Supercapacitor" 2
+		`"Baellie" Atomic Engines`
+
+	engine 0 27 1.4
+	gun 0 -27 "Railgun"
+	gun 0 -27 "Railgun"
+	gun 0 -27 "Railgun"
+	leak "leak" 60 50
+	explode "tiny explosion" 15
+	description "这一款精干灵动冷血无人杀戮作战侦察机自图纸诞生第一日起，便被死心眼算出每分银子极致性价比大大师狠狠卡死“用最少碎铜烂铁银子爆压翻倍主力防空军阵杀力”铁律雕筑成型！设计团队极其鬼才性地将其机骨构型严密精准同“弄潮儿”电磁轨炮猛烈反推后座劲巧妙咬合联动：令这只小虫每在远方猛轰出几发破坏电路麻痹电丸的瞬间即乘势倒飞拉开完美风筝射程绝不挨着近战半厘，活脱如一群无穷无尽嗡嗡嗡盘旋绕圈咬大象死放风筝狠绝远程绝佳辅战杀手群，源源替主舰群创造致命离子抽干战机！！"
+	description "	常规轻型自动无人侦察/攻击小机出厂向来完全无缘携带极其笨重占空间的超空间远距离跳跃引擎——若阁下自家编队里没能特意准备着足够塞进它们的专业“无人机专用收放起降舱位”，它们便寸步难行绝对带不出星门。"
+
+ship "Flea" "Flea (Pulse)"
+	outfits
+		"Pulse Cannon"
+		"Sand Cell"
+		"Supercapacitor" 2
+		`"Baellie" Atomic Engines`
+
+ship "Geocoris"
+	plural "Geocoris"
+	sprite "ship/hai geocoris"
+	thumbnail "thumbnail/hai geocoris"
+	"administrative cost" 5
+	attributes
+		category "Heavy Freighter"
+		"cost" 12540000
+		"shields" 13300
+		"hull" 6200
+		"required crew" 15
+		"bunks" 56
+		"mass" 1576
+		"drag" 26.5
+		"heat dissipation" 0.3
+		"fuel capacity" 800
+		"cargo space" 761
+		"outfit space" 582
+		"weapon capacity" 172
+		"engine capacity" 94
+		weapon
+			"blast radius" 300
+			"shield damage" 3000
+			"hull damage" 1500
+			"hit force" 4500
+	outfits
+		"Pulse Cannon" 2
+		"Pulse Turret" 2
+		"Bullfrog Anti-Missile" 3
+		"Hai Cuttlefish Jammer" 4
+		"Geode Reactor" 2
+		"Hai Valley Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 4
+		`"Biroo" Reverse Thruster`
+		`"Biroo" Atomic Thruster`
+		`"Bondir" Atomic Steering`
+		Hyperdrive
+
+	engine 100 39
+	engine -100 39
+	gun 24 -118 "Pulse Cannon"
+	gun -24 -118 "Pulse Cannon"
+	turret 0 -89 "Bullfrog Anti-Missile"
+	turret 110 -23 "Pulse Turret"
+	turret -110 -23 "Pulse Turret"
+	turret 35 94 "Bullfrog Anti-Missile"
+	turret -35 94 "Bullfrog Anti-Missile"
+	leak "leak" 40 50
+	leak "flame" 40 80
+	leak "big leak" 70 30
+	explode "tiny explosion" 50
+	explode "small explosion" 50
+	explode "medium explosion" 50
+	explode "large explosion" 50
+	explode "huge explosion" 20
+	"final explode" "final explosion large"
+	description "眼见从另一边大虫洞蜂拥冒出的人族体形巨无霸式超级重载散货轮船群凭借着恐怖吞吐运力压得原本习惯精致纤细体型、自产小船舱门窄逼海伊老航运在商用市场节节吃瘪喘不过气——向来不服输精巧海伊大师们旋即发愤图强咬牙硬造出这么一头令全疆震撼巨兽：‘大眼蝽’级重型超级运输护卫巨舰！！其庞大骇人肚子不仅足以装满惊天货海更在体格暨抗揍强度上一口把当年外面人类引以为傲全部常规老牌超级大货柜远远狠狠踩甩进泥灰之下！！"
+
+ship "Geocoris" "Geocoris (Tracker)"
+	outfits
+		"Hai Tracker Pod" 2
+		"Hai Tracker" 196
+		"Pulse Turret" 2
+		"Bullfrog Anti-Missile" 2
+		"Chameleon Anti-Missile"
+		"Boulder Reactor"
+		"Pebble Core"
+		"Hai Ravine Batteries"
+		"Hai Corundum Regenerator" 2
+		"Hai Williwaw Cooling" 7
+		"Tracker Storage Pod" 3
+		"Quantum Keystone"
+		"Pulse Rifle" 14
+		`"Biroo" Atomic Thruster`
+		`"Bondir" Atomic Steering`
+		Hyperdrive
+	turret "Chameleon Anti-Missile"
+	turret "Pulse Turret"
+	turret "Pulse Turret"
+	turret "Bullfrog Anti-Missile"
+	turret "Bullfrog Anti-Missile"
+
+
+
+ship "Grasshopper"
+	sprite "ship/hai grasshopper"
+	thumbnail "thumbnail/hai grasshopper"
+	"administrative cost" 1
+	attributes
+		category "Interceptor"
+		"cost" 684000
+		"shields" 3300
+		"hull" 600
+		"required crew" 1
+		"bunks" 5
+		"mass" 124
+		"drag" 1.65
+		"heat dissipation" .78
+		"fuel capacity" 300
+		"cargo space" 29
+		"outfit space" 198
+		"weapon capacity" 47
+		"engine capacity" 61
+		weapon
+			"blast radius" 36
+			"shield damage" 180
+			"hull damage" 360
+			"hit force" 540
+	outfits
+		"Pulse Cannon" 2
+		"Sand Cell" 2
+		"Hai Fissure Batteries"
+		"Hai Corundum Regenerator"
+		"Hai Williwaw Cooling"
+		"Quantum Keystone"
+		"Pulse Rifle"
+		`"Benga" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		Hyperdrive
+
+	engine 0 36
+	gun -6 -34 "Pulse Cannon"
+	gun 6 -34 "Pulse Cannon"
+	leak "leak" 60 50
+	explode "tiny explosion" 10
+	explode "small explosion" 20
+	explode "medium explosion" 5
+	"final explode" "final explosion small"
+	description "最初海伊军方满怀期待地设计造出敏捷极速‘蝗虫快速截击舰’，指望它全天候充当高敏感前沿侦察预警斥候飞手……怎料民间一帮追求刺激肾上腺素飙升极限竞速冒险疯子连带成群爱单干钻入冷清小行星云海独自掏矿石求财孤狼矿老板竟然一眼爱得死去活来争先抢买改造！同时因为造价相对克制亲民却又自带绝对够用稳健防身实力，大批手头不算太宽裕却怕死小买卖海伊货船主同样乐于长期买上几只充作居家过日子最实惠护航小保镖！"
+
+ship "Grasshopper" "Grasshopper (Tracker)"
+	outfits
+		"Hai Tracker Pod" 2
+		"Hai Tracker" 112
+		"Pebble Core"
+		"Hai Fissure Batteries"
+		"Hai Corundum Regenerator"
+		"Hai Williwaw Cooling" 2
+		"Quantum Keystone"
+		"Pulse Rifle"
+		`"Basrem" Atomic Thruster`
+		`"Basrem" Atomic Steering`
+		Hyperdrive
+
+ship "Grasshopper" "Grasshopper (Surveillance)"
+	outfits
+		"Pulse Cannon"
+		"Pebble Core"
+		"Hai Chasm Batteries"
+		"Supercapacitor"
+		"Outfit Scanner" 5
+		"Cargo Scanner" 5
+		"Hai Corundum Regenerator"
+		"Hai Williwaw Cooling" 2
+		"Quantum Keystone"
+		"Pulse Rifle"
+		`"Benga" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		Hyperdrive
+
+ship "Grasshopper" "Grasshopper (Ion)"
+	outfits
+		"Ion Cannon"
+		"Pebble Core"
+		"Hai Fissure Batteries"
+		"Hai Williwaw Cooling"
+		"Hai Corundum Regenerator"
+		"Quantum Keystone"
+		"Pulse Rifle"
+		`"Benga" Atomic Steering`
+		`"Benga" Atomic Thruster`
+		Hyperdrive
+
+
+ship "Lightning Bug"
+	sprite "ship/hai lightning bug"
+	thumbnail "thumbnail/hai lightning bug"
+	"administrative cost" 2
+	attributes
+		category "Light Warship"
+		"cost" 3200000
+		"shields" 6700
+		"hull" 1700
+		"required crew" 4
+		"bunks" 10
+		"mass" 345
+		"drag" 4.8
+		"heat dissipation" .68
+		"fuel capacity" 600
+		"cargo space" 73
+		"outfit space" 278
+		"weapon capacity" 87
+		"engine capacity" 93
+		weapon
+			"blast radius" 84
+			"shield damage" 840
+			"hull damage" 420
+			"hit force" 1260
+	outfits
+		"Ion Cannon"
+		"Bullfrog Anti-Missile" 2
+		"Hai Cuttlefish Jammer"
+		"Geode Reactor"
+		"Hai Gorge Batteries"
+		"Hai Corundum Regenerator"
+		"Hai Williwaw Cooling"
+		"Quantum Keystone"
+		"Pulse Rifle" 2
+		`"Benga" Atomic Thruster`
+		`"Biroo" Atomic Steering`
+		"Hyperdrive"
+
+	engine -40 22
+	engine 40 22
+	gun 0 -40 "Ion Cannon"
+	turret -47 18 "Bullfrog Anti-Missile"
+	turret 47 18 "Bullfrog Anti-Missile"
+	leak "leak" 40 50
+	leak "flame" 40 30
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion small"
+	description "体格矫健娇巧‘萤火虫炮击舰’长久以来专职替温和海伊商团担任紧贴商船群侧方之贴身护航轻防卫骑兵任务。一如自然界诸多小节肢虫群铁律——萤火虫单只出阵固然算不得遮天巨霸，偏偏一旦几架成群结队嗡嗡合围撒开标准阵列齐射启动舱首常备重装‘海伊离子冲击主炮’齐轰……纵使再嚣张狂妄的百米超级旗舰霸王龙也会瞬间被这一股铺天盖地高频抽电毒电波活活吸干电池卡壳哑火瘫死当场宛如任人揉搓死鱼般动弹不得任由群起分吃呐！！"
+
+ship "Lightning Bug" "Lightning Bug (Phantom Pallet)"
+	outfits
+		"Ion Cannon"
+		"Bullfrog Anti-Missile" 2
+		"Hai Cuttlefish Jammer"
+		"Geode Reactor"
+		"Hai Gorge Batteries"
+		"Hai Corundum Regenerator"
+		"Hai Williwaw Cooling"
+		"Quantum Keystone"
+		"Pulse Rifle" 2
+		`"Benga" Atomic Thruster`
+		`"Biroo" Atomic Steering`
+		"Phantom Pallet" 7
+		"Hyperdrive"
+
+ship "Lightning Bug" "Lightning Bug (Pulse)"
+	outfits
+		"Hai Tracker Pod"
+		"Hai Tracker" 56
+		"Pulse Turret" 2
+		"Geode Reactor"
+		"Hai Gorge Batteries"
+		"Hai Corundum Regenerator"
+		"Pulse Rifle" 2
+		`"Biroo" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		"Hyperdrive"
+
+ship "Lightning Bug" "Lightning Bug (Surveillance)"
+	outfits
+		"Hai Tracker Pod"
+		"Hai Tracker" 56
+		"Pulse Turret"
+		"Bullfrog Anti-Missile"
+		"Geode Reactor"
+		"Outfit Scanner" 5
+		"Cargo Scanner" 5
+		"Hai Williwaw Cooling"
+		"Hai Gorge Batteries"
+		"Hai Corundum Regenerator"
+		"Pulse Rifle" 2
+		`"Benga" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		"Hyperdrive"
+
+ship "Lightning Bug" "Lightning Bug (Unfettered Shipyards)"
+	"variant map name" "Unfettered Shipyards"
+	outfits
+		"Pulse Cannon"
+		"Pulse Turret" 2
+		"Hai Corundum Regenerator"
+		"Hai Williwaw Cooling"
+		"Quantum Keystone"
+		"Value Detector"
+		"Pebble Core"
+		"Sand Cell"
+		"Hai Gorge Batteries"
+		"Pulse Rifle" 6
+		`"Benga" Atomic Thruster`
+		`"Biroo" Atomic Steering`
+		"Hyperdrive"
+
+
+ship "Ladybug"
+	sprite "ship/hai ladybug"
+	thumbnail "thumbnail/hai ladybug"
+	"administrative cost" 3
+	attributes
+		category "Medium Warship"
+		"cost" 8950000
+		"shields" 12300
+		"hull" 3600
+		"required crew" 9
+		"bunks" 33
+		"mass" 584
+		"drag" 7.8
+		"heat dissipation" .59
+		"fuel capacity" 900
+		"cargo space" 91
+		"outfit space" 460
+		"weapon capacity" 170
+		"engine capacity" 120
+
+		# Expensive features mentioned in description:
+		"ramscoop" 0.25
+		"cargo scan power" 5
+		"cargo scan efficiency" 16
+		"outfit scan power" 17
+		"outfit scan efficiency" 15
+		"tactical scan power" 25
+		"atmosphere scan" 100
+		"asteroid scan power" 30
+		
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		"Ion Cannon" 2
+		"Hai Tracker Pod" 1
+		"Hai Tracker" 56
+		"Chameleon Anti-Missile"
+		"Pulse Turret"
+
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 2
+		"Hai Fissure Batteries"
+		"Hai Chasm Batteries"
+		"Supercapacitor"
+		"Boulder Reactor"
+		"Pulse Rifle" 7
+		
+		`"Bondir" Atomic Steering`
+		`"Biroo" Atomic Thruster`
+		"Hyperdrive"
+
+	gun 0 -69.5 "Hai Tracker Pod"
+	gun -12 -68.5 "Ion Cannon"
+	gun 12 -68.5 "Ion Cannon"
+	turret -36 3 "Chameleon Anti-Missile"
+	turret 36 3 "Pulse Turret"
+	engine -36 62 0.8
+	engine 36 62 0.8
+	explode "tiny explosion" 20
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 10
+	"final explode" "final explosion large"
+	description "全身缀满高感探针与精密测绘阵列、气质宛若优雅博物学者之老牌星海远征探索艇，源自早先海伊社会尚未遭受疯狂战争侵蚀之悠远黄金安宁年代。遗憾海伊工匠生平素来压根从未研发出人族常用的所谓专业大型“太空燃料自动冲压集气罩”黑科技——好在这艘专为千里不回头无人深空长考打造神船全身侧面密密巧布了一圈神奇仿生滤膜散热吸气“捕集鳃”结构，硬生生将每只太空舰龙骨原本自带那丁点极其微弱被动集氢天然效应疯狂放大强化数倍不止！！遗憾正是这身极其昂贵费工且极为脆嫩精密外置科学极品配件把出厂造价死命抬高到了令人却步天价，最终无奈惨遭实用高效廉价实惠得多的后辈小将‘萤火虫’全面取代退休啦。"
+	description "谁料命运流转沧海桑田——原本早已安安静静趴在博物馆与陈旧档案仓库吃灰的这批前代老人家近年来却突遭紧急拉响动员令重新披挂上阵、在极其惨烈围剿凶暴越境人类星盗实战当中立下了惊人奇功！！凭着舱体内部天生充裕得足以塞进强力高速护盾快速恢复组件富余空格、外加极其舒畅轻灵蛇形回避敏捷手腕跟超远距离跨越绝壁无人星系之极长航程持久神通……老兵终于彻底拂去漫长百年沉睡冰冷灰尘重绽绝世锋芒！"
+
+ship "Ladybug" "Ladybug (Three Ion)"
+	outfits
+		"Ion Cannon" 3
+		"Bullfrog Anti-Missile" 2
+
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 2
+		"Hai Fissure Batteries"
+		"Hai Chasm Batteries"
+		"Supercapacitor"
+		"Boulder Reactor"
+		"Pulse Rifle" 7
+		
+		`"Bondir" Atomic Steering`
+		`"Biroo" Atomic Thruster`
+		"Hyperdrive"
+	gun "Ion Cannon"
+	gun "Ion Cannon"
+	gun "Ion Cannon"
+	turret "Bullfrog Anti-Missile"
+	turret "Bullfrog Anti-Missile"
+
+ship "Ladybug" "Ladybug (Pulse)"
+	outfits
+		"Pulse Cannon" 3
+		"Pulse Turret" 2
+
+		"Hai Diamond Regenerator" 2
+		"Hai Williwaw Cooling" 3
+		"Hai Fissure Batteries"
+		"Hai Chasm Batteries" 2
+		"Supercapacitor"
+		"Boulder Reactor"
+		"Pulse Rifle" 7
+		
+		`"Bondir" Atomic Steering`
+		`"Biroo" Atomic Thruster`
+		"Hyperdrive"
+	gun "Pulse Cannon"
+	gun "Pulse Cannon"
+	gun "Pulse Cannon"
+	turret "Pulse Turret"
+	turret "Pulse Turret"
+
+ship "Ladybug" "Ladybug (Tracker)"
+	outfits
+		"Hai Tracker Pod" 3
+		"Tracker Storage Pod" 5
+		"Hai Tracker" 308
+		"Pulse Turret"
+		"Chameleon Anti-Missile"
+
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 2
+		"Hai Fissure Batteries"
+		"Boulder Reactor"
+		"Pulse Rifle" 7
+		
+		`"Basrem" Atomic Steering`
+		`"Biroo" Atomic Steering`
+		`"Bondir" Atomic Thruster`
+		"Hyperdrive"
+	gun "Hai Tracker Pod"
+	gun "Hai Tracker Pod"
+	gun "Hai Tracker Pod"
+	turret "Chameleon Anti-Missile"
+	turret "Pulse Turret"
+
+
+ship "Pond Strider"
+	sprite "ship/hai pond strider"
+	thumbnail "thumbnail/hai pond strider"
+	"administrative cost" 3
+	attributes
+		category "Medium Warship"
+		"cost" 5250000
+		"shields" 10000
+		"hull" 3000
+		"required crew" 9
+		"bunks" 18
+		"mass" 429
+		"drag" 5.33
+		"hull repair rate" 1
+		"heat dissipation" .34
+		"fuel capacity" 600
+		"cargo space" 71
+		"outfit space" 354
+		"weapon capacity" 144
+		"engine capacity" 76
+		weapon
+			"blast radius" 200
+			"shield damage" 1500
+			"hull damage" 750
+			"hit force" 1750
+	outfits
+		"Railgun"
+		"Ion Cannon" 2
+		"Railgun Slug" 1000
+		"Chameleon Anti-Missile"
+		"Bullfrog Anti-Missile" 2
+		"Hai Corundum Regenerator" 2
+		"Hai Cuttlefish Jammer"
+		"Hai Gorge Batteries"
+		"Geode Reactor"
+		"Hai Williwaw Cooling" 2
+		"Quantum Keystone"
+		"Pulse Rifle" 9
+		`"Basrem" Atomic Thruster`
+		`"Biroo" Atomic Steering`
+		"Hyperdrive"
+		
+	engine -23 80
+	engine 23 80
+	gun 0 -76 "Railgun"
+	gun -15 -72 "Ion Cannon"
+	gun 15 -72 "Ion Cannon"
+	turret -18 -53 "Bullfrog Anti-Missile"
+	turret 18 -53 "Bullfrog Anti-Missile"
+	turret 0 14 "Chameleon Anti-Missile"
+	bay "Drone" -70 -45 left under
+		"launch effect" "hai launch"
+	bay "Drone" 70 -45 right under
+		"launch effect" "hai launch"
+	bay "Drone" -70 28 left under
+		"launch effect" "hai launch"
+	bay "Drone" 70 28 right under
+		"launch effect" "hai launch"
+	bay "Drone" -70 -45 over
+		"launch effect" "hai launch"
+	bay "Drone" 70 -45 over
+		"launch effect" "hai launch"
+	bay "Drone" -70 28 over
+		"launch effect" "hai launch"
+	bay "Drone" 70 28 over
+		"launch effect" "hai launch"
+	leak "leak" 40 50
+	leak "flame" 40 70
+	leak "big leak" 70 30
+	explode "tiny explosion" 20
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 10
+	"final explode" "final explosion large"
+	description "经历了一场翻天覆地跨界外星外交艰难博弈、终于成功破局从遥远高等外族手中换回全套梦寐以求前沿战地自我装甲修复黑科技真传结晶后……海伊军方第一时间大刀阔斧将昔日原版略显薄弱娇嫩“水黾大型货舰”推进炉内彻底升级换骨重铸新生！！这波逆天全面改造神效简直立竿见影救回了无数原本惨烈血淋淋死伤惨账：要知道在惨烈交战空域每每迫降回收那些挨炮半死不活受伤小无人机那一瞬间正是轻甲‘水黾’最为狼狈脆弱生死死穴。而今不但能飞驰在漫天炮火之间随时顺道把受伤破烂小无人机拖进肚里光速焊妥复生重出作战——海伊疯子研发团甚至极其天才毒辣地联动发掘利用起随车搭档‘弄潮儿’电磁轨炮暴力后推原理，生生把原本不过充当后勤母车跟打酱油群小‘跳蚤’炼造成了一支令北疆自由狂海伊头皮发麻防不胜防绝佳高机动远程耗血特种作战杀器编队！！"
+
+ship "Pond Strider" "Pond Strider (Tracker)"
+	outfits
+		"Hai Tracker Pod"
+		"Hai Tracker" 112
+		"Railgun" 2
+		"Railgun Slug" 2000
+		"Tracker Storage Pod" 2
+		"Chameleon Anti-Missile" 3
+		"Hai Diamond Regenerator"
+		"Hai Chasm Batteries"
+		"Boulder Reactor"
+		"Hai Williwaw Cooling" 2
+		"Quantum Keystone"
+		"Pulse Rifle" 9
+		`"Basrem" Atomic Thruster`
+		`"Biroo" Atomic Steering`
+		"Hyperdrive"
+
+ship "Pond Strider" "Pond Strider (Ion)"
+	outfits
+		"Railgun"
+		"Ion Cannon" 2
+		"Railgun Slug" 1000
+		"Chameleon Anti-Missile"
+		"Bullfrog Anti-Missile" 2
+		"Hai Corundum Regenerator"
+		"Supercapacitor"
+		"Boulder Reactor"
+		"Hai Williwaw Cooling" 3
+		"Quantum Keystone"
+		"Pulse Rifle" 9
+		`"Benga" Atomic Thruster`
+		`"Biroo" Atomic Steering`
+		"Hyperdrive"
+
+ship "Pond Strider" "Pond Strider (Pulse)"
+	outfits
+		"Pulse Cannon" 2
+		"Railgun"
+		"Railgun Slug" 1000
+		"Pulse Turret"
+		"Chameleon Anti-Missile" 2
+		"Hai Diamond Regenerator"
+		"Hai Chasm Batteries" 2
+		"Hai Gorge Batteries"
+		"Geode Reactor"
+		"Hai Williwaw Cooling" 2
+		"Quantum Keystone"
+		"Pulse Rifle" 9
+		`"Benga" Atomic Thruster`
+		`"Biroo" Atomic Steering`
+		"Hyperdrive"
+
+ship "Pond Strider" "Pond Strider (Railgun)"
+	outfits
+		"Railgun" 3
+		"Railgun Slug" 3000
+		"Chameleon Anti-Missile" 3
+		"Hai Corundum Regenerator"
+		"Hai Diamond Regenerator"
+		"Hai Chasm Batteries"
+		"Boulder Reactor"
+		"Hai Williwaw Cooling" 3
+		"Quantum Keystone"
+		"Pulse Rifle" 9
+		`"Benga" Atomic Thruster`
+		`"Biroo" Atomic Steering`
+		"Hyperdrive"
+
+
+
+ship "Sea Scorpion"
+	sprite "ship/hai sea scorpion"
+	thumbnail "thumbnail/hai sea scorpion"
+	"administrative cost" 4
+	attributes
+		category "Medium Warship"
+		"cost" 5450000
+		"shields" 15500
+		"hull" 4900
+		"required crew" 14
+		"bunks" 36
+		"mass" 735
+		"drag" 7.8
+		"heat dissipation" .47
+		"fuel capacity" 500
+		"cargo space" 45
+		"outfit space" 510
+		"weapon capacity" 188
+		"engine capacity" 117
+		weapon
+			"blast radius" 84
+			"shield damage" 840
+			"hull damage" 420
+			"hit force" 1260
+	outfits
+		`"Bondir" Atomic Steering`
+		`"Bondir" Atomic Thruster`
+		"Cargo Expansion"
+		"Chameleon Anti-Missile"
+		"Fuel Pod"
+		"Geode Reactor"
+		"Hai Diamond Regenerator"
+		"Hai Ravine Batteries"
+		"Hai Tracker" 336
+		"Hai Tracker Pod" 4
+		"Hai Williwaw Cooling"
+		Hyperdrive
+		"Pulse Rifle" 15
+		"Pulse Turret"
+		"Quantum Keystone"
+		"Tracker Storage Pod" 4
+		"Value Detector" 2
+
+	engine -23.5 68.5
+	engine 23.5 68.5
+	gun -13 -77.5
+	gun 13 -77.5
+	gun -27 -56
+	gun 27 -56
+	turret -35.5 24.5
+	turret 35.5 24.5
+	leak "leak" 40 50
+	leak "flame" 40 30
+	explode "tiny explosion" 24
+	explode "small explosion" 50
+	explode "medium explosion" 30
+	explode "large explosion" 14
+	"final explode" "final explosion medium"
+	description "‘海蝎重型突击舰’打画下第一笔蓝图起距今早已经过去了整整好几十年岁月：最早纯粹仅仅是设计来充当全天候在空奔跑高机动‘海伊追踪飞弹’移动发射架重型载体之用；奈何受制于往昔物资困窘直熬到极晚近时期，走投无路且愈发好战北境自由海伊才终于憋足力气彻底打通了整套大规模流水线疯狂暴兵狂潮！！固然把单挑单艘海蝎拉出来丢进火力正阵里稍显脆薄些微……偏偏对比造价极其昂贵耗时漫长臃肿无比的传统老贵族大王‘圣盾甲虫’来说，暴降下来大半巨额成本正正让物质始终紧巴匮乏处于极度劣势的自由叛逆军团破天荒头一遭得以靠着疯狂下饺子以数量群狼狂海战术硬生生从死守不动的正统大军眼前咬下巨大战场人数优势胜势呐！！"
+
+ship "Sea Scorpion" "Sea Scorpion (Tracker)"
+	outfits
+		"Hai Tracker Pod" 4
+		"Chameleon Anti-Missile" 2
+		"Tracker Storage Pod" 4
+		"Hai Tracker" 336
+		"Hai Williwaw Cooling" 2
+		"Hai Octopus Jammer"
+		"Boulder Reactor"
+		"Hai Ravine Batteries"
+		"Hai Diamond Regenerator"
+		`"Bondir" Atomic Thruster`
+		`"Bondir" Atomic Steering`
+		"Value Detector"
+		"Hyperdrive"
+
+ship "Sea Scorpion" "Sea Scorpion (Pulse)"
+	outfits
+		"Pulse Cannon" 4
+		"Pulse Turret" 2
+		"Boulder Reactor"
+		"Hai Williwaw Cooling" 2
+		"Hai Ravine Batteries"
+		"Supercapacitor" 5
+		"Hai Diamond Regenerator" 2
+		`"Biroo" Atomic Thruster`
+		`"Bondir" Atomic Steering`
+		"Value Detector"
+		"Hyperdrive"
+		"Pulse Rifle" 15
+
+ship "Sea Scorpion" "Sea Scorpion (Ion)"
+	outfits
+		"Ion Cannon" 3
+		"Hai Tracker Pod"
+		"Tracker Storage Pod"
+		"Hai Tracker" 84
+		"Boulder Reactor"
+		"Hai Fissure Batteries"
+		"Hai Diamond Regenerator" 2
+		`"Bondir" Atomic Thruster`
+		`"Bondir" Atomic Steering`
+		"Value Detector"
+		"Hyperdrive"
+		"Pulse Rifle" 15
+
+# These variants don't spawn normally and have larger crew counts to represent experimentation with ionic weapons.
+ship "Sea Scorpion" "Sea Scorpion (Ionic Blasters)"
+	crew 30
+	outfits
+		`"Biroo" Atomic Steering`
+		`"Bondir" Atomic Thruster`
+		"Boulder Reactor"
+		"Hai Williwaw Cooling" 2
+		"Hai Corundum Regenerator"
+		"Hai Diamond Regenerator"
+		"Hai Valley Batteries"
+		"Hyperdrive"
+		"Ion Cannon"
+		"Ionic Blaster Prototype" 2
+		"Ionic Turret Prototype"
+		"Pulse Rifle" 36
+
+ship "Sea Scorpion" "Sea Scorpion (Shredder)"
+	outfits
+		`"Biroo" Atomic Steering`
+		`"Biroo" Atomic Thruster`
+		"Boulder Reactor"
+		"Bullfrog Anti-Missile"
+		"Hai Diamond Regenerator" 2
+		"Hai Gorge Batteries"
+		"Hai Williwaw Cooling" 4
+		"Hyperdrive"
+		"Pulse Cannon" 2
+		"Pulse Rifle" 36
+		"Pulse Turret"
+		"Quantum Keystone"
+		"Tripulse Shredder" 2
+
+
+
+ship "Scarab"
+	sprite "ship/hai scarab"
+	thumbnail "thumbnail/hai scarab"
+	"administrative cost" 1
+	attributes
+		category "Transport"
+		"cost" 1620000
+		"shields" 4600
+		"hull" 1500
+		"required crew" 4
+		"bunks" 27
+		"mass" 221
+		"drag" 4.6
+		"heat dissipation" .73
+		"fuel capacity" 400
+		"cargo space" 44
+		"outfit space" 231
+		"weapon capacity" 49
+		"engine capacity" 93
+		weapon
+			"blast radius" 52
+			"shield damage" 540
+			"hull damage" 230
+			"hit force" 780
+	outfits
+		"Bullfrog Anti-Missile"
+		"Chameleon Anti-Missile"
+		"Pebble Core"
+		"Hai Fissure Batteries"
+		"Hai Corundum Regenerator"
+		"Hai Williwaw Cooling"
+		"Quantum Keystone"
+		"Pulse Rifle"
+		`"Benga" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		"Hyperdrive"
+
+	engine -29 27
+	engine 29 27
+	turret 0 -30 "Bullfrog Anti-Missile"
+	turret 0 38 "Chameleon Anti-Missile"
+	leak "leak" 70 50
+	leak "flame" 50 40
+	explode "tiny explosion" 14
+	explode "small explosion" 28
+	explode "medium explosion" 12
+	explode "large explosion" 4
+	"final explode" "final explosion small"
+	description "作为勤恳敬业‘萤火虫炮击舰’在漫长民间商用商海当中出镜率最高的苦干老亲戚表哥——‘圣甲虫武装货舰’打诞生出厂下水那一天起整条受欢迎曲线居然简直如同吃了仙丹般稳步一路高歌飙升、漫长数千载岁月中从未见过哪怕一丝半毫萎缩下跌微滑之惊世奇迹！！虽然严格较真扣开数字细表去看……那每年稳定攀升微小幅度有时候仅仅寒碜到只靠小数点后头可怜兮兮千分之一个微小浮动勉强刷新续命撑面子……可这些琐碎会计学数字压根毫不影响他在千万海伊人民心里无比尊贵地位！放眼繁华街巷港口凡是哪个原先开着‘蝗虫’小艇自由闯江湖攒下几两黄金小商主总想既不彻底抛弃那股说走就走无拘浪漫飞手自由心性、又能踏踏实实装满一肚子好货大把狂赚金票甚至顺道能把拖家带口一大大家子亲眷舒适安稳揣进卧室一道浪迹星辰……千挑万选绕满全厂唯独‘圣甲虫’能够完完全全满分承接起这份几乎鱼与熊掌兼得的漫天所有奇思梦想！"
+
+
+
+ship "Shield Beetle"
+	sprite "ship/hai shield beetle"
+	thumbnail "thumbnail/hai shield beetle"
+	"administrative cost" 7
+	attributes
+		category "Heavy Warship"
+		"cost" 17900000
+		"shields" 32000
+		"hull" 9800
+		"required crew" 47
+		"bunks" 95
+		"mass" 1881
+		"drag" 16.3
+		"heat dissipation" .33
+		"fuel capacity" 500
+		"cargo space" 142
+		"outfit space" 798
+		"weapon capacity" 333
+		"engine capacity" 150
+		weapon
+			"blast radius" 400
+			"shield damage" 4000
+			"hull damage" 2000
+			"hit force" 3000
+	outfits
+		"Ion Cannon" 4
+		"Hai Tracker Pod" 4
+		"Hai Tracker" 280
+		"Tracker Storage Pod" 2
+		"Bullfrog Anti-Missile" 4
+		"Hai Cuttlefish Jammer" 3
+		"Boulder Reactor"
+		"Geode Reactor"
+		"Hai Valley Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 3
+		"Quantum Keystone"
+		"Pulse Rifle" 55
+		`"Bondir" Atomic Thruster`
+		`"Bufaer" Atomic Steering`
+		"Hyperdrive"
+	engine -44 133
+	engine 44 133
+	gun -22 -102 "Ion Cannon"
+	gun 22 -102 "Ion Cannon"
+	gun -34 -68 "Hai Tracker Pod"
+	gun 34 -68 "Hai Tracker Pod"
+	gun -49 -38 "Ion Cannon"
+	gun 49 -38 "Ion Cannon"
+	gun -61 -14 "Hai Tracker Pod"
+	gun 61 -14 "Hai Tracker Pod"
+	turret -39 48
+	turret 39 48
+	turret -57 75
+	turret 57 75
+	leak "leak" 40 50
+	leak "flame" 50 80
+	leak "big leak" 60 50
+	explode "tiny explosion" 50
+	explode "small explosion" 50
+	explode "medium explosion" 50
+	explode "large explosion" 50
+	explode "huge explosion" 20
+	"final explode" "final explosion large"
+	description "早在好几千载岁月前头那段全族血流成河、尚未走向祥和克制混战暴走末世尾声之际，这一头震撼世间的披甲猛兽便已经轰鸣着首次横空出世、滑下船台！！在随后几乎万籁俱寂极其漫长万代岁月里头……‘圣盾甲虫’始终作为整个海伊家族唯一拿得出手正经正统超级重武装大舰绝代霸王独占鳌头！！在今天温和讲究秩序南境官方手底，它乃是忠心护卫万千肥肉大货队死扛群盗抢掠铜墙铁壁重甲门神；偏偏一飞过界跨越那条看不见无形国境红线落到了极北饥寒狠绝狂热同族手头，那门狰狞冷酷巨舰眨眼调转炮口立刻蜕变成为专程狠撕抢掠同一批肥美大商队的绝世凶猛嗜血魔爪呀！！"
+
+ship "Shield Beetle" "Shield Beetle (Police)"
+	outfits
+		"Ion Cannon" 4
+		"Hai Tracker Pod" 4
+		"Hai Tracker" 224
+		"Chameleon Anti-Missile" 2
+		"Boulder Reactor" 2
+		"Hai Chasm Batteries" 2
+		"Hai Fissure Batteries"
+		"Hai Gorge Batteries"
+		"Outfits Expansion" 4
+		"Hai Diamond Regenerator" 2
+		"Outfit Scanner" 7
+		"Cargo Scanner" 7
+		"Brig"
+		"Hai Williwaw Cooling" 4
+		"Pulse Rifle" 55
+		`"Bondir" Atomic Thruster`
+		`"Bufaer" Atomic Steering`
+		"Hyperdrive"
+	gun "Ion Cannon"
+	gun "Ion Cannon"
+	gun "Hai Tracker Pod"
+	gun "Hai Tracker Pod"
+	gun "Ion Cannon"
+	gun "Ion Cannon"
+	gun "Hai Tracker Pod"
+	gun "Hai Tracker Pod"
+	turret
+	turret
+	turret "Chameleon Anti-Missile"
+	turret "Chameleon Anti-Missile"
+
+ship "Shield Beetle" "Shield Beetle (Unfettered)"
+	outfits
+		"Ion Cannon" 4
+		"Hai Tracker Pod" 4
+		"Hai Tracker" 252
+		"Tracker Storage Pod"
+		"Bullfrog Anti-Missile" 4
+		"Hai Octopus Jammer" 3
+		"Boulder Reactor"
+		"Geode Reactor"
+		"Hai Valley Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 3
+		"Value Detector" 2
+		"Quantum Keystone"
+		"Pulse Rifle" 65
+		`"Bondir" Atomic Thruster`
+		`"Bufaer" Atomic Steering`
+		"Hyperdrive"
+
+ship "Shield Beetle" "Shield Beetle (Unfettered Shipyards)"
+	"variant map name" "Unfettered Shipyards"
+	outfits
+		"Ion Cannon" 2
+		"Hai Tracker" 420
+		"Hai Tracker Pod" 6
+		"Tracker Storage Pod" 3
+		"Pulse Turret" 3
+		"Chameleon Anti-Missile"
+		"Hai Corundum Regenerator"
+		"Hai Diamond Regenerator"
+		"Hai Octopus Jammer" 3
+		"Hai Williwaw Cooling" 4
+		"Outfits Expansion" 2
+		"Value Detector" 2
+		"Geode Reactor" 2
+		"Pebble Core"
+		"Hai Gorge Batteries"
+		"Quantum Keystone"
+		"Pulse Rifle" 75
+		`"Bondir" Atomic Thruster`
+		`"Bufaer" Atomic Steering`
+		"Hyperdrive"
+
+ship "Shield Beetle" "Shield Beetle (Jump)"
+	outfits
+		"Ion Cannon" 4
+		"Hai Tracker Pod" 4
+		"Hai Tracker" 224
+		"Chameleon Anti-Missile" 2
+		"Boulder Reactor" 2
+		"Hai Chasm Batteries" 2
+		"Hai Fissure Batteries"
+		"Hai Gorge Batteries"
+		"Outfits Expansion" 4
+		"Hai Diamond Regenerator" 2
+		"Fuel Pod" 3
+		"Hai Williwaw Cooling" 4
+		"Pulse Rifle" 55
+		`"Bondir" Atomic Thruster`
+		`"Bufaer" Atomic Steering`
+		"Jump Drive"
+	gun "Ion Cannon"
+	gun "Ion Cannon"
+	gun "Hai Tracker Pod"
+	gun "Hai Tracker Pod"
+	gun "Ion Cannon"
+	gun "Ion Cannon"
+	gun "Hai Tracker Pod"
+	gun "Hai Tracker Pod"
+	turret
+	turret
+	turret "Chameleon Anti-Missile"
+	turret "Chameleon Anti-Missile"
+
+ship "Shield Beetle" "Shield Beetle (Jump, Tracker)"
+	outfits
+		"Hai Tracker Pod" 8
+		"Hai Tracker" 448
+		"Pulse Turret" 4
+		"Boulder Reactor" 2
+		"Hai Ravine Batteries"
+		"Outfits Expansion" 4
+		"Hai Diamond Regenerator" 2
+		"Fuel Pod" 3
+		"Hai Williwaw Cooling" 6
+		"Pulse Rifle" 47
+		`"Bondir" Atomic Thruster`
+		`"Bufaer" Atomic Steering`
+		"Jump Drive"
+
+ship "Shield Beetle" "Shield Beetle (Pulse)"
+	outfits
+		"Ion Cannon" 2
+		"Pulse Cannon" 6
+		"Pulse Turret" 4
+		"Boulder Reactor"
+		"Geode Reactor"
+		"Hai Ravine Batteries"
+		"Hai Diamond Regenerator" 2
+		"Hai Williwaw Cooling" 3
+		"Pulse Rifle" 27
+		`"Bondir" Atomic Thruster`
+		`"Bufaer" Atomic Steering`
+		"Hyperdrive"
+	gun "Ion Cannon"
+	gun "Ion Cannon"
+	gun "Pulse Cannon"
+	gun "Pulse Cannon"
+	gun "Pulse Cannon"
+	gun "Pulse Cannon"
+	gun "Pulse Cannon"
+	gun "Pulse Cannon"
+
+ship "Shield Beetle" "Shield Beetle (Tracker)"
+	outfits
+		"Hai Tracker Pod" 8
+		"Hai Tracker" 560
+		"Tracker Storage Pod" 4
+		"Pulse Turret" 4
+		"Boulder Reactor"
+		"Geode Reactor"
+		"Hai Valley Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 2
+		"Hai Cuttlefish Jammer" 3
+		"Quantum Keystone"
+		"Pulse Rifle" 32
+		`"Bondir" Atomic Thruster`
+		`"Bufaer" Atomic Steering`
+		"Hyperdrive"
+
+ship "Shield Beetle" "Shield Beetle (Tripulse Ionic Turret)"
+	crew 80
+	outfits
+		"Ion Cannon" 2
+		"Pulse Cannon" 2
+		"Pulse Turret"
+		"Tripulse Shredder" 2
+		"Hai Tracker" 112
+		"Hai Tracker Pod" 2
+		"Chameleon Anti-Missile" 2
+		"Bullfrog Anti-Missile"
+		"Hai Diamond Regenerator"
+		"Hai Octopus Jammer"
+		"Hai Williwaw Cooling" 2
+		Hyperdrive
+		"Quantum Keystone"
+		"Value Detector"
+		"Hai Gorge Batteries"
+		"Boulder Reactor" 2
+		`"Basrem" Atomic Steering`
+		`"Biroo" Atomic Steering`
+		`"Bufaer" Atomic Thruster`
+		"Pulse Rifle" 85
+
+
+
+# Flagship of the Unfettered Hai, filled with the spoils of wars against Korath and Wanderers:
+ship "Emperor Beetle"
+	sprite "ship/hai emperor beetle"
+	thumbnail "thumbnail/hai emperor beetle"
+	"administrative cost" 8
+	attributes
+		category "Heavy Warship"
+		"cost" 35100000
+		"shields" 26700
+		"hull" 19600
+		"required crew" 83
+		"bunks" 91
+		"mass" 2367
+		"drag" 18.1
+		"outfit space" 891
+		"cargo space" 27
+		"weapon capacity" 352
+		"engine capacity" 139
+		# Expensive features inherited from Ladybug-era technology, with some fuel (and improved heat dissipation):
+		"heat dissipation" 0.38
+		"tactical scan power" 30
+		"ramscoop" .5
+		"fuel capacity" 600
+		weapon
+			"shield damage" 5000
+			"hull damage" 2500
+			# High hit force and wide radius for a spectacle if the leader dies.
+			# This should be adjusted downward if the ship is reused more widely.
+			"blast radius" 800
+			"hit force" 8000
+	outfits
+		"Tripulse Shredder" 2
+		"Ionic Blaster Prototype" 4
+		"Pulse Turret" 4
+		"Warder Anti-Missile" 2
+		
+		"Large Heat Shunt"
+		"Fuel Processor"
+		"Jump Drive"
+		"Quantum Keystone"
+		"Systems Core (Large)"
+		"Systems Core (Medium)"
+		"Wanderer Ramscoop"
+		
+		"White Sun Reactor"
+		"Large Biochemical Cell"
+		
+		"Afterburner (Comet Class)"
+		"Steering (Planetary Class)"
+		"Thruster (Planetary Class)"
+		
+		"Pulse Rifle" 65
+		"Fragmentation Grenades" 65
+		"Thermal Repeater Rifle" 25
+	engine -43 131
+		zoom 0.85
+	engine 43 131
+		zoom 0.85
+	engine 0 126.5
+		zoom 0.5
+	"reverse engine" -61 -18.5
+		angle -35
+	"reverse engine" 62 -18.5
+		angle 35
+	"steering engine" -61 -18.5
+		zoom 0.6
+		angle 145
+		left
+	"steering engine" 62 -18.5
+		zoom 0.6
+		angle 215
+		right
+	"steering engine" -73 46
+		zoom 0.5
+		angle 80
+		left
+	"steering engine" 73 46
+		zoom 0.5
+		angle -80
+		right
+	"steering engine" -43 131
+		zoom 0.45
+		right
+	"steering engine" 43 131
+		zoom 0.45
+		left
+	gun 12.5 -128
+	gun -10 -128
+	gun -23 -102.5
+	gun 24.5 -102.5
+	gun -42.5 -53.5 "Tripulse Shredder"
+	gun 43.5 -54.5 "Tripulse Shredder"
+	turret 0.5 -25.5 "Warder Anti-Missile"
+	turret -47.5 11.5
+	turret 48.5 11.5
+	turret 62.5 76
+	turret -61.5 76.5
+	turret 0 107.5 "Warder Anti-Missile"
+	leak "leak" 35 45
+	leak "flame" 60 95
+	leak "big leak" 50 45
+	explode "tiny explosion" 60
+	explode "small explosion" 51
+	explode "medium explosion" 54
+	explode "large explosion" 53
+	explode "huge explosion" 22
+	"final explode" "final explosion large"
+	description "早在‘圣盾甲虫’尚在图纸摇篮打草稿那更久远太古征战前夜——威震四海海伊上古无敌海军曾经长期广泛仰仗着另一尊同样外观系出同源、略显原始朴拙却战功赫赫恐怖巨头‘泰坦甲虫’征伐八方！！如今这尊令人胆寒的‘皇甲虫重型母舰’正是好事疯魔自由军匠人硬把古老‘泰坦’战甲死神躯体拽出深藏仓库……从头到脚毫不含糊狠狠浇裹叠焊上一整套代表现代海伊最顶尖材料力学最高结晶厚重多层绝世复合强装重甲之后浴火重铸诞生之绝对超级毁灭霸王啊！！它全身展现出来霸绝全场撕裂火力加绝对不死防御厚度几乎彻彻底底将现世市面上一切常规正统海伊老炮艇远远甩出八千里死域！唯一遗憾是这身逆天魔改黑科技零件造价实在贵得令矿库发抖，以至于哪怕狂野阔绰豪霸如自由军阀头子们亦大多万般宝贝舍不得随便量产消耗，仅仅极其吝啬克制地把它当作最高战区统帅御驾旗舰或者全胜荣光勋章战利大王供奉指挥出征！"
+	description "	打根底便彻底摆明了压根不是造出去小家子气顺路搬运一两箱干粮的平庸杂货跑单船——而是专为冲进敌阵深腹浴血厮杀光耀全族之绝对杀神旗舰……于是暴躁改造大工匠大手一挥果断无情拆砍废弃掉了大肚子内部几乎大半本来充裕极好宽敞民用装货大货舱、反手毫不吝惜地将空出来全部空间疯狂填塞塞爆密密麻麻各式杀人巨炮座加上厚得发指强护盾强化防卫组件！！如此丧心病狂爆重塞入虽然硬生生拖累着整艘超级巨舰重量陡然暴跌飙沉、飞腾转向身段更是比老迈胖龙笨拙沉迟了许多……可在那帮信奉重拳炸裂即真理自由海伊眼里这点子灵活度算啥狗屁代价啊，照单全吞毫不眨眼！！"
+	description "	甚至早已经远远超脱了单纯一堆冷硬钢铁武器军舰俗套范畴——霸道凌厉‘皇甲虫’诞生之唯一至高天命便是要用那座山岳般铺天盖地压顶威势彻底吓碎碾破前方敌手心里最后一点顽抗念头！！令眼前阵上无论凡人海伊还是外星悍匪一扫过那尊极具恐怖标志性压迫剪影便瞬间如遭雷击双腿发软清醒绝望：今朝对面杀出来的根本不再是什么普通平庸小哨兵……而是彻彻底底由北境那帮最凶猛残暴铁血总帅大军阀御驾亲征、身先士卒直接猛踩着油门一马当先顶在万千枪林弹雨阵头带头狂冲而至的铁血大军团啊！！虽然一帮讲求谨慎苟命懦弱战略书呆子没少跳出来碎嘴嘲讽把尊贵三军总司令暴露在头阵靶眼极其愚蠢犯忌……偏生这等莽撞豪迈无敌霸气恰恰才是铁骨铮铮自由战士信仰深处至高图腾风骨！正因如此哪怕面对千百门火炮死死集火洗礼，它被赋予之钢铁身板依旧狂硬堪撑得住比任何寻常‘圣盾甲虫’还要猛暴千万倍致命摧残、反击照样随时能将胆敢阻挡者轰化为太空飞烟！"
+
+
+
+ship "Solifuge"
+	sprite "ship/hai solifuge"
+	thumbnail "thumbnail/hai solifuge"
+	"administrative cost" 8
+	attributes
+		category "Heavy Warship"
+		licenses
+			"Unfettered Militia"
+		"cost" 22800000
+		"shields" 37800
+		"hull" 11000
+		"required crew" 62
+		"bunks" 118
+		"mass" 2590
+		"drag" 30
+		"heat dissipation" .22
+		"fuel capacity" 600
+		"cargo space" 142
+		"outfit space" 828
+		"weapon capacity" 342
+		"engine capacity" 166
+		weapon
+			"blast radius" 450
+			"shield damage" 4500
+			"hull damage" 2250
+			"hit force" 3500
+	outfits
+		"Hai Tracker Pod"
+		"Hai Tracker" 56
+		"Ion Cannon" 4
+		"Pulse Turret" 2
+		"Chameleon Anti-Missile"
+		"Bullfrog Anti-Missile" 4
+		"Boulder Reactor" 2
+		"Hai Gorge Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 6
+		"Quantum Keystone"
+		"Pulse Rifle" 62
+		`"Benga" Atomic Steering`
+		`"Bufaer" Atomic Steering`
+		`"Bondir" Atomic Thruster`
+		"Hyperdrive"
+		
+	engine -28 135.5
+	engine 28 135.5
+	gun 0 -140 "Hai Tracker Pod"
+	gun -11.5 -138.5 "Ion Cannon"
+	gun 11.5 -138.5 "Ion Cannon"
+	gun -9.5 -101 "Ion Cannon"
+	gun 9.5 -101 "Ion Cannon"
+	turret 0 -109.5 "Chameleon Anti-Missile"
+	turret 54.5 -48.5 "Bullfrog Anti-Missile"
+	turret -54.5 -48.5 "Bullfrog Anti-Missile"
+	turret 55 1 "Pulse Turret"
+	turret -55 1 "Pulse Turret"
+	turret 54.5 50.5 "Bullfrog Anti-Missile"
+	turret -54.5 50.5 "Bullfrog Anti-Missile"
+	bay "Fighter" -51.5 -71 under
+		"launch effect" "hai launch"
+	bay "Fighter" 51.5 -71 under
+		"launch effect" "hai launch"
+	bay "Fighter" -58.5 2 under
+		"launch effect" "hai launch"
+	bay "Fighter" 58.5 2 under
+		"launch effect" "hai launch"
+	bay "Fighter" -51.5 76 under
+		"launch effect" "hai launch"
+	bay "Fighter" 51.5 76 under
+		"launch effect" "hai launch"
+	leak "leak" 40 50
+	leak "flame" 60 70
+	leak "big leak" 70 50
+	explode "tiny explosion" 50
+	explode "small explosion" 50
+	explode "medium explosion" 50
+	explode "large explosion" 50
+	explode "huge explosion" 20
+	"final explode" "final explosion large"
+	description "亲眼见识震撼过外头人类疯狂改造体组织阿尔法手里那艘令人闻风丧胆移动恶魔巢穴‘馈赠者号’载机巨航母威势之后……心向神往且求胜心切极北自由海伊大军工立马不甘示弱狠下心拍板立项建造出一款属自己种族全自制重型航空战机大母舰，以期更加淋漓尽致疯狂挥霍利用手底好不容易辛苦攒捞回来的每一颗珍奇宝贝‘空间跃迁引擎’绝密核心战略威力！！"
+
+ship "Solifuge" "Solifuge (Jump)"
+	outfits
+		"Hai Tracker Pod"
+		"Hai Tracker" 56
+		"Ion Cannon" 4
+		"Pulse Turret" 2
+		"Chameleon Anti-Missile"
+		"Bullfrog Anti-Missile" 4
+		"Boulder Reactor" 2
+		"Hai Gorge Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 6
+		"Pulse Rifle" 86
+		`"Benga" Atomic Steering`
+		`"Bufaer" Atomic Steering`
+		`"Bondir" Atomic Thruster`
+		"Jump Drive"
+
+ship "Solifuge" "Solifuge (Jump, Pulse)"
+	outfits
+		"Ion Cannon" 2
+		"Pulse Cannon" 3
+		"Pulse Turret" 5
+		"Bullfrog Anti-Missile" 2
+		"Boulder Reactor" 2
+		"Hai Fissure Batteries"
+		"Hai Corundum Regenerator"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 8
+		"Pulse Rifle" 71
+		`"Benga" Atomic Steering`
+		`"Bufaer" Atomic Steering`
+		`"Bondir" Atomic Thruster`
+		"Jump Drive"
+	gun "Pulse Cannon"
+	gun "Pulse Cannon"
+	gun "Pulse Cannon"
+	gun "Ion Cannon"
+	gun "Ion Cannon"
+
+ship "Solifuge" "Solifuge (Jump, Tracker)"
+	outfits
+		"Hai Tracker Pod" 5
+		"Hai Tracker" 280
+		"Pulse Turret" 4
+		"Chameleon Anti-Missile"
+		"Bullfrog Anti-Missile" 2
+		"Boulder Reactor" 2
+		"Hai Gorge Batteries"
+		"Hai Corundum Regenerator"
+		"Hai Diamond Regenerator" 2
+		"Hai Williwaw Cooling" 6
+		"Pulse Rifle" 68
+		`"Benga" Atomic Steering`
+		`"Bufaer" Atomic Steering`
+		`"Bondir" Atomic Thruster`
+		"Jump Drive"
+
+ship "Solifuge" "Solifuge (Pulse)"
+	outfits
+		"Ion Cannon" 2
+		"Pulse Cannon" 3
+		"Pulse Turret" 5
+		"Bullfrog Anti-Missile" 2
+		"Boulder Reactor" 2
+		"Hai Fissure Batteries"
+		"Hai Corundum Regenerator"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling" 8
+		"Pulse Rifle" 62
+		`"Benga" Atomic Steering`
+		`"Bufaer" Atomic Steering`
+		`"Bondir" Atomic Thruster`
+		"Hyperdrive"
+	gun "Pulse Cannon"
+	gun "Pulse Cannon"
+	gun "Pulse Cannon"
+	gun "Ion Cannon"
+	gun "Ion Cannon"
+
+ship "Solifuge" "Solifuge (Tracker)"
+	outfits
+		"Hai Tracker Pod" 5
+		"Hai Tracker" 280
+		"Pulse Turret" 4
+		"Chameleon Anti-Missile"
+		"Bullfrog Anti-Missile" 2
+		"Boulder Reactor" 2
+		"Hai Gorge Batteries"
+		"Hai Corundum Regenerator"
+		"Hai Diamond Regenerator" 2
+		"Hai Williwaw Cooling" 6
+		"Pulse Rifle" 59
+		`"Benga" Atomic Steering`
+		`"Bufaer" Atomic Steering`
+		`"Bondir" Atomic Thruster`
+		"Hyperdrive"
+
+
+
+ship "Violin Spider"
+	sprite "ship/hai violin spider"
+	thumbnail "thumbnail/hai violin spider"
+	"administrative cost" 0
+	attributes
+		category "Fighter"
+		"cost" 139000
+		"shields" 1400
+		"hull" 600
+		"required crew" 1
+		"bunks" 1
+		"mass" 31
+		"drag" 0.9
+		"heat dissipation" .7
+		"outfit space" 92
+		"weapon capacity" 23
+		"engine capacity" 30
+		weapon
+			"blast radius" 12
+			"shield damage" 120
+			"hull damage" 60
+			"hit force" 180
+	outfits
+		"Hai Tracker Pod"
+		"Hai Tracker" 56
+		"Pebble Core"
+		Supercapacitor
+		"Hai Williwaw Cooling"
+		"Pulse Rifle"
+		`"Basrem" Atomic Steering`
+		`"Basrem" Atomic Thruster`
+
+	engine -15 30
+	engine 15 30
+	gun 0 -31 "Hai Tracker Pod"
+	turret 0 5
+	leak "leak" 60 50
+	explode "tiny explosion" 15
+	explode "small explosion" 5
+	description "这架娇小精锐海伊纯血轻战机全身上下装满配齐的豪华奢靡顶级配置……放眼随便哪个普通凡俗人族飞行大师眼眶里都绝对堪称代表当下科技天花板最顶配梦幻天工杰作——理所当然的，这般神级极致极品享受背后永远稳稳挂着一张令人心脏抽搐直呼肉疼天文高昂采购天价账单呀。"
+	description "	凡常规轻型高速舰载战斗小艇出厂均未配塞臃肿笨重空间跨界远距离超空间跳跃机——除非阁下自家编队阵内备足并携带着专供搭载它们贴停停泊‘舰载战斗机专用弹射挂载大机库’，否则绝无任何办法能带它们一步跨越邻近恒星跃迁门！"
+
+ship "Violin Spider" "Violin Spider (Pulse)"
+	outfits
+		"Pulse Cannon"
+		"Pebble Core"
+		"Hai Chasm Batteries"
+		"Hai Williwaw Cooling"
+		"Quantum Keystone"
+		"Pulse Rifle"
+		`"Basrem" Atomic Steering`
+		`"Basrem" Atomic Thruster`
+
+
+
+ship "Water Bug"
+	sprite "ship/hai water bug"
+	thumbnail "thumbnail/hai water bug"
+	"administrative cost" 3
+	attributes
+		category "Light Freighter"
+		"cost" 6500000
+		"shields" 7900
+		"hull" 4500
+		"required crew" 5
+		"bunks" 29
+		"mass" 461
+		"drag" 7.7
+		"heat dissipation" .58
+		"fuel capacity" 600
+		"cargo space" 197
+		"outfit space" 368
+		"weapon capacity" 145
+		"engine capacity" 64
+		weapon
+			"blast radius" 124
+			"shield damage" 1240
+			"hull damage" 620
+			"hit force" 1860
+	outfits
+		"Hai Tracker Pod" 2
+		"Hai Tracker" 168
+		"Tracker Storage Pod" 2
+		"Pulse Turret"
+		"Chameleon Anti-Missile" 2
+		"Geode Reactor"
+		"Hai Gorge Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling"
+		"Quantum Keystone"
+		`"Basrem" Reverse Thruster`
+		`"Benga" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		"Hyperdrive"
+	engine -50 33
+	engine 50 33
+	gun -24 -53 "Hai Tracker Pod"
+	gun 24 -53 "Hai Tracker Pod"
+	turret 0 -10 "Pulse Turret"
+	turret -17 17 "Chameleon Anti-Missile"
+	turret 17 17 "Chameleon Anti-Missile"
+	leak "leak" 60 50
+	leak "flame" 40 50
+	leak "big leak" 40 30
+	explode "small explosion" 15
+	explode "medium explosion" 30
+	explode "large explosion" 20
+	explode "huge explosion" 5
+	"final explode" "final explosion medium"
+	description "回望那份沉甸甸海伊造舰史料卷宗，“负子蝽重型货舰”其实早早就同老大哥“蚜虫”差不多同时代降生画上图纸……偏偏在前头不知几千年祥和承平时代里几乎惨遭冷落在边角落里无人问津！！只因那会四境太平无贼，大伙嫌这铁汉肚量比“蚜虫”沉笨不少造着太亏本嘛。不曾想近百十来年突然杀红了眼北境自由叛民盗患愈发猖狂凶狠截杀抢劫频繁——于是具备着皮实抗打得多加厚钢壳加之毫不示弱强劲防身武力‘负子蝽’顿时一跃翻身炙手可热抢爆货市场彻底踩倒压过了脆弱易碎老小弟蚜虫！！直至今日它早已经是实打实占据海伊各地商帮货船数量绝对大半壁江山毫无疑问绝对主力核心骨干运力呀！"
+
+ship "Water Bug" "Water Bug (Phantom Pallet)"
+	outfits
+		"Hai Tracker Pod" 2
+		"Hai Tracker" 168
+		"Tracker Storage Pod" 2
+		"Pulse Turret"
+		"Chameleon Anti-Missile" 2
+		"Geode Reactor"
+		"Hai Gorge Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling"
+		"Quantum Keystone"
+		`"Basrem" Reverse Thruster`
+		`"Benga" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		"Hyperdrive"
+		"Phantom Pallet" 7
+
+ship "Water Bug" "Water Bug (Jump)"
+	outfits
+		"Hai Tracker Pod" 2
+		"Hai Tracker" 112
+		"Pulse Turret"
+		"Chameleon Anti-Missile" 2
+		"Geode Reactor"
+		"Hai Gorge Batteries"
+		"Hai Chasm Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling"
+		"Quantum Keystone"
+		"Pulse Rifle" 8
+		`"Benga" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		"Jump Drive"
+
+ship "Water Bug" "Water Bug (Pulse)"
+	outfits
+		"Hai Tracker Pod" 2
+		"Hai Tracker" 112
+		"Pulse Turret" 3
+		"Geode Reactor"
+		"Hai Gorge Batteries"
+		"Hai Chasm Batteries"
+		"Hai Diamond Regenerator"
+		"Hai Williwaw Cooling"
+		"Pulse Rifle" 3
+		`"Benga" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		"Hyperdrive"

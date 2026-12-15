@@ -1,0 +1,984 @@
+# Copyright (c) 2014-2016 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+outfit "Phantom Pallet"
+	category "Systems"
+	series "Special Systems"
+	index 02020
+	cost 12000
+	thumbnail "outfit/phantom pallet"
+	"mass" 0.2
+	"unplunderable" 1
+	"energy consumption" 0.015
+	"heat generation" 0.03
+	# Replacing 30% of your cargo bay with these triples your cargo scan time.
+	"cargo space" -1
+	"cargo scan opacity" 15
+	description "海伊精巧神秘的全息隐身幻像装备往往皆由整组微小的单独模块化‘全息投影矩阵微垫’精密联机协同拼接从而构成一幅庞大震撼立体伪装幻景——而此时眼前这组名为‘幻影伪装货盘’之奇特玩意儿正是好勇斗狠且常跑走私暗线的自由海伊大盗针对常规面板爆改硬造出的一代战地强化变种硬核版！它全身不仅皮实耐操抗揍到了足以扛过一场残酷激烈接舷白刃火拼依然毫不熄灯死机的凶残耐受级……而且体积轻薄隐秘得简直随手便能巧妙塞平隐匿埋进普通甲板地下夹缝里、隔墙钢板背后、乃至高悬头顶通风吊顶顶板上彻底躲逃肉眼搜检！若换作哪位精打细算鬼才私掠黑货船长偷着买进几套顺手铺衬满整间杂货底舱——只消暗暗激活这东西在满舱违禁走私违禁枪药表面上方实时拟真浮现投射出一整批纯洁无害、空空如也空旷虚假空气甲板或者普通货箱雷达回波幻象，瞬间即可彻头彻尾把海防巡警扫描探测仪耍得团团晕转向彻底误判扫出整屋空旷无物进而顺畅蒙混逃生！！多少老江湖正凭抢先拖过那寥寥致命几秒延迟逃避查封，保住满舱性命私货稳过哨卡狠赚一票绝处翻身。"
+
+outfit "Holovid Zone"
+	category "Systems"
+	series "Special Systems"
+	index 02030
+	cost 320000
+	thumbnail "outfit/holovid zone"
+	"mass" 20
+	"outfit space" -20
+	"unplunderable" 1
+	"holographic entertainment" 1
+	"energy consumption" 0.5
+	"heat generation" 1.0
+	"cargo scan opacity" 150
+	"outfit scan opacity" 150
+	description "论及对极端精巧全息动态虚像营造水准……海伊外星工匠手艺早将外头粗枝大叶人族老旧微投甩出整整几条银河街区——此等颠峰神工技艺之最高炫技集大成杰作，非这台“全息幻影娱乐舱”莫属！！内部密布极高密度全息微阵列激光投影器连同极其逼真可赋予空间虚影固体触觉回弹质感之超高精细力场发生器，得以变幻造就宛如百分之百实物活体真世界乱真虚幻妙象；与此同时深藏壁墙里的无数高精多相位超声聚焦定向声场扬声器阵竟能极其鬼魅地直接在封闭空间任意半寸空气悬空凭空迸发出立体逼真原生态音源波纹！"
+	description "	在富足悠闲普通海伊社会当中，安装此等看似奇异昂贵的超级全息装置简直早已平淡如同在地球家里装个大彩电般稀松寻常：寻常民用直接用来一秒搭建全景模拟真实 3D 远距视频议事厅、沉浸超大幕全感官电影院、发烧立体电玩疯狂厅等千奇百怪用途……回望遥远昔年冷酷实战岁月里头，那群老练威猛海伊铁血船长更习惯专门将这尊精密超级幻影大厅直接焊进宽阔总指挥旗舰指挥甲板正中间——依靠瞬间即时动态 3D 重构渲染战场每颗星尘敌舰相对三维战术走位从而极其清醒冷静把控瞬息万变大决战杀盘！"
+	description "	而一旦如此神通广大万花筒黑科技不小心落到某位心思极其活泛奸滑、整天盘算干点黑道小副业发横财盗贼老油条船长手心……那可真可谓开启了脑洞无穷尽、惊喜无边际作案造假狂欢新境界呀！！设若不幸倒霉碰上冷面海关辑私警察登门死查船肚里藏的大量绝密违禁走私违禁黑军火或是违例致命禁用危险改造零件——趁他踏步进门前一瞬间暗暗按下“全息幻影娱乐舱”伪造掩体欺骗开关，保准足够将自以为火眼金睛稽查老狗完美糊弄困住宝贵十几分钟给奸商抢出从容撕网窜逃生门！！天底下哪个精明警犬想得到这一大片看似堆满五十吨干燥发臭纯天然普通麦秸稻草垛底下——竟然藏得严严实实一大窝致命高危死神毒烟棒违禁黑货啊？！"
+
+outfit "Pulse Cannon"
+	category "Guns"
+	series "Guns"
+	index 02010
+	cost 130000
+	thumbnail "outfit/pulse cannon"
+	"mass" 13
+	"outfit space" -13
+	"weapon capacity" -13
+	"gun ports" -1
+	weapon
+		sprite "projectile/pulse"
+		sound "pulse"
+		"hit effect" "pulse impact"
+		"inaccuracy" 1
+		"velocity" 15
+		"lifetime" 30
+		"reload" 20
+		"firing energy" 24
+		"firing heat" 70
+		"shield damage" 45
+		"hull damage" 34
+	description "如同你迄今一路见识过的其他大部分海伊工业造物一致——这具平稳可靠‘海伊高频脉冲炮’单论物理设计原理虽算不得如何惊世骇俗炫酷华丽抑或极其精妙超前黑科技……偏偏在整个冷酷星空江湖中享有着无可挑剔顶级传奇美名：高效无比、结实抗造如死铁块绝少卡壳爆膛、兼顾着极其完美均衡无短板之全能均衡作战完美口碑。"
+
+outfit "Pulse Turret"
+	category "Turrets"
+	series "Turrets"
+	index 02010
+	cost 590000
+	thumbnail "outfit/pulse turret"
+	"mass" 34
+	"outfit space" -34
+	"weapon capacity" -34
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/pulse"
+		"hardpoint sprite" "hardpoint/pulse turret"
+		"hardpoint offset" 7.
+		sound "pulse"
+		"hit effect" "pulse impact"
+		"inaccuracy" 1
+		"turret turn" 2.6
+		"velocity" 15
+		"lifetime" 30
+		"reload" 10
+		"firing energy" 24
+		"firing heat" 70
+		"shield damage" 45
+		"hull damage" 34
+	description "高频脉冲炮长久以来一直稳居海伊护卫主战舰队常规攻击火力输出体系绝对中流砥柱正统当家王牌位置；眼前这座双管联装全向高速回转炮塔将整整两门高精度脉冲炮精密严密并联架立焊死同一基座——配以极灵敏强悍快速追瞄电机使得即便星空中以速度鬼魅刁钻著称最快微小蚊虫猎手高速突防也难逃这套恐怖防空双子火力交织死锁定撕咬追打。"
+
+outfit "Tripulse Shredder"
+	category "Guns"
+	series "Guns"
+	index 02020
+	cost 520000
+	thumbnail "outfit/tripulse shredder"
+	"mass" 42
+	"outfit space" -42
+	"weapon capacity" -42
+	"gun ports" -1
+	weapon
+		sprite "projectile/pulse"
+		sound "pulse"
+		"hit effect" "pulse impact"
+		"inaccuracy" 5
+		"velocity" 15
+		"lifetime" 30
+		"reload" 6
+		"burst count" 36
+		"burst reload" 4
+		"cluster"
+		"firing energy" 25
+		"firing heat" 60
+		"shield damage" 45
+		"hull damage" 34
+	description "作为那群憋红双目一心妄图抢造出在单发火力密度跟凶悍射速上均足以压死北边强邻漫游者神级重武器之狂热强军早期试验性阶段关键杰作——‘三联脉冲撕裂炮’简单粗暴地强行把足足三根脉冲炮管狠狠塞拧焊死在一只单一紧致超高压主炮壳框架内！！借重散热工艺大幅迭代跨越使每次激发射出的滚烫热量损耗大幅压降，代价则是相应抽吸多消耗那么点点舰体供电配额；更兼三口共抢一条总供能通道必然引发些许不稳波动，迫使其输出形态局限于瞬间连轰成串高爆连发短点射周期……而偏偏恰恰就是这种极适合近战甩一梭子猛烈极速倾泻爆破随即扭屁股拉加力开溜逃窜打法特征，令这套绝佳‘打带跑’暴走狂魔狂猛大杀器瞬间疯抢沦为那帮狡猾凶恶自由海伊袭击突击战狼们当仁不让最爱绝对头牌武器！"
+
+effect "pulse impact"
+	sprite "effect/pulse impact"
+		"no repeat"
+		"frame rate" 10
+	"lifetime" 20
+	"random angle" 360
+	"random spin" 4
+	"random velocity" .6
+	"velocity scale" -.1
+
+
+outfit "Ion Cannon"
+	category "Guns"
+	series "Guns"
+	index 02030
+	cost 490000
+	thumbnail "outfit/ion cannon"
+	"mass" 47
+	"outfit space" -47
+	"weapon capacity" -47
+	"gun ports" -1
+	weapon
+		sprite "projectile/ion bolt"
+			"frame rate" 5
+		sound "ion"
+		"hit effect" "ion impact" 2
+		"inaccuracy" 1
+		"velocity" 16
+		"lifetime" 50
+		"reload" 60
+		"firing energy" 120
+		"firing force" 15
+		"firing heat" 150
+		"hit force" 180
+		"shield damage" 168
+		"hull damage" 60
+		"ion damage" 6
+		"scrambling damage" 6
+	description "单纯对比单发直射穿透烧灼直接破坏外装甲绝对物理硬伤而言——‘海伊离子冲击主炮’甚至连不少寻常粗暴实弹武器或者常规大型人类激光大炮都算不得突出凶狠——偏生所有遇着它的倒霉舰长无一不吓破苦胆魂飞魄散！！关键便在于其命中敌人瞬间爆发的超高频电磁强离子电浆冲击浪能如恶魔毒蛇般瞬间钻穿破坏整舰电气脉络系统：疯狂虹吸狂抽空敌人珍贵动力储备电能同时强制引发各种武器开火线路高频瘫痪失灵窒息卡壳！！固然若正好硬杠上一艘肚子腹内塞满了海伊传统山一般庞大冗余大容量蓄电池后备大库硬坦克暂时勉强顶撑硬抗几下……但凡撞着任何一台仅仅凑合维持供发电平衡紧凑常规输出中轻战舰——只消精准挨中短短一两轮凶悍离子毒弹狠撞轰击……瞬间即可活生生让好端端凶神战船全身电灯瞬间熄灭死火彻底陷入哑巴停飞任人挨宰死境！！纵然侥幸咬牙死撑勉强没死断电也定叫全舰炮口抽搐瘫死连还嘴半发小激光都拉不开栓啊！！"
+
+effect "ion impact"
+	sprite "effect/ion impact"
+		"no repeat"
+		"frame rate" 30
+	sound "ion impact"
+	"lifetime" 9
+	"random angle" 360
+	"random spin" 30
+	"random velocity" 2
+	"velocity scale" -.05
+
+
+outfit "Ionic Blaster Prototype"
+	category "Guns"
+	series "Guns"
+	index 02040
+	cost 530000
+	thumbnail "outfit/hai ionic blaster"
+	"mass" 19
+	"outfit space" -19
+	"weapon capacity" -19
+	"gun ports" -1
+	weapon
+		sprite "projectile/ionic blast"
+			"frame rate" 5
+		sound "ionic blast"
+		"hit effect" "ion impact"
+		"inaccuracy" 4
+		"velocity" 18
+		"lifetime" 30
+		"reload" 30
+		"firing energy" 72
+		"firing force" 18
+		"firing heat" 108
+		"hit force" 108
+		"shield damage" 70
+		"hull damage" 30
+		"ion damage" .5
+		"scrambling damage" 1.45
+	description "同平和南疆老家那漫长拉锯对耗军备竞赛在北疆可怜穷苦缺矿极寒困境底下硬生生逼出了这帮骄傲自由海伊技术员咬牙绞尽脑汁压榨每微寸铁皮之极致极限创新狂热——这门别具一格“离子爆能炮”恰恰正是如此高压憋迫绝境催生而出极品杀着儿！！体型竟然大幅度成功瘦身收缩到了远远比老古董‘海伊离子冲击主炮’精干小巧多得多袖珍规格，同时单论单位占用微弱舱容折合爆发出来纯直接砸烂敌人硬甲之绝对物理伤害效率反而暴升逆天超越老大哥不少筹码！虽然依旧忠实保留了部分经典的抽电干扰破坏功效……偏生这帮精明自由武器大师刻意极其奸诈地强行把主要能量破坏配比极大偏向倾注在了暴力高概率卡死锁死敌人火炮扳机发射系统方面，一击毙命让人只挨打彻底丧失还手机会！"
+
+outfit "Ionic Turret Prototype"
+	category "Turrets"
+	series "Turrets"
+	index 02020
+	cost 1260000
+	thumbnail "outfit/hai ionic turret"
+	"mass" 58
+	"outfit space" -58
+	"weapon capacity" -58
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/ionic turret"
+			"frame rate" 20
+		"fade out" 10
+		"hardpoint sprite" "hardpoint/hai ionic turret"
+		"hardpoint offset" 16.
+		sound "ion"
+		"hit effect" "ionic impact" 5
+		"inaccuracy" 2
+		"turret turn" 1.4
+		"velocity" 12
+		"lifetime" 70
+		"reload" 70
+		"firing energy" 371
+		"firing force" 12
+		"firing heat" 259
+		"hit force" 90
+		"shield damage" 100
+		"hull damage" 50
+		"ion damage" 17.5
+		"scrambling damage" 10
+	description "这套震撼重型武器全面压倒性地极致强化放大了经典离子炮那令人闻风丧胆极其恐怖瞬间疯狂虹吸掠夺清空敌人系统电能毁灭干扰打击威力——虽然代价则是牺牲掉了些许正面爆破硬钢外壳直接伤及弱化掉微末常规炮塔卡栓概率……偏偏换回来的极大翻盘大赏赐乃是一座可全角度自由万向回转360度死角追敌炮台基座！！不仅正面挨敌狠啃电量……任凭最刁钻老滑头敌机绕背迂回偷袭照样全向随时无死角狠轰电光将之吸成呆滞太空漂流黑铁砖块！"
+	description "	可惜受限于核心微晶精炼工艺之极端严苛刁钻苛刻壁垒……至今为止这套神奇重宝尚未能跨过全面工业化流水线规模量产门槛——有幸流传于宇宙寥寥屈指可数有限成品，无一例外全皆遭各路有幸搞入手狂热顶尖王牌大枭视为比性命还贵重无价镇舰神宝藏重供奉在甲板！！"
+
+effect "ionic impact"
+	sprite "effect/ionic impact"
+		"no repeat"
+		"frame rate" 30
+	sound "ion impact"
+	"lifetime" 9
+	"random angle" 360
+	"random spin" 30
+	"random velocity" 2
+	"velocity scale" -.05
+
+outfit "Railgun Slug"
+	"display name" "Skipper Railgun Slug"
+	category "Ammunition"
+	series "Ammunition"
+	index 02020
+	cost 13
+	thumbnail "outfit/railslug"
+	"mass" 0.003
+	"railgun slug capacity" -1
+	description "专用的“弄潮儿”特制磁轨钨弹丸在紧致修长纯硬金属钨合金弹芯之中巧妙绝伦地强行压塞进了高密度特种微型强电释放电容器——弹丸狠撞目标瞬间释放出那一缕恰好完美契合干扰目标电路的微型高精度离子震荡电脉打击伤害！！虽说区区一两发纯伤数值简直只像挠痒痒般不起眼微不足道……恰恰全赖每一次扣动电磁滑轨猛推抛射弹体出膛之际必然同时伴随着极其骇人的巨大反冲后座猛踢反推猛力，硬生生顺水推舟把本来弱脆皮脆弱只配贴脸乱死小可怜“跳蚤无人战机”巧妙改造赋能成了一群懂得极速保持着遥远安全死角距离一路顺着炮声倒飞放风筝死耗敌人电库绝世远距狙击骚扰神仙帮手！！"
+
+outfit "Railgun Slug Rack"
+	"display name" "Skipper Slug Rack"
+	category "Ammunition"
+	series "Ammunition"
+	index 02021
+	cost 15000
+	thumbnail "outfit/railslug rack"
+	"mass" 1
+	"outfit space" -3
+	"railgun slug capacity" 500
+	ammo "Railgun Slug"
+	description "这座专为电磁轨炮打造之强金属供弹存储架稳妥储备装填并持续推送供应额外海量精钢钨弹弹药，保证“跳蚤”小蜂战群火舌连绵绝不断绝。"
+
+outfit "Railgun"
+	"display name" "Skipper Railgun"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 02020
+	cost 20000
+	thumbnail "outfit/railgun"
+	"mass" 1
+	"outfit space" -4
+	"weapon capacity" -4
+	"gun ports" -1
+	"railgun slug capacity" 1000
+	weapon
+		sprite "projectile/rail slug"
+			"frame rate" 30
+		ammo "Railgun Slug"
+		icon "icon/rail gun"
+		sound "ion impact"
+		"fire effect" "rail sparks"
+		"hit effect" "bullet impact"
+		"inaccuracy" 3
+		"velocity" 44
+		"lifetime" 1
+		"range override" 2100
+		"reload" 12
+		"firing energy" 3.5
+		"firing heat" 7.2
+		"firing force" 105
+		"stream"
+		"submunition" "rslug" 1
+	description "睿智灵巧海伊大工程师们当年简直像是带着点艺术恶作剧妙想专门围绕着旗下最新小蜂护航主力“跳蚤无人战机”量身打造配对出了如此一件堪称天作之合奇妙绝伦武器系统！每回电磁轨炮在轰鸣电弧闪烁中将一枚枚钨钢弹狠狠甩射飞向远方敌舰的一瞬间——那股依照物理动量守恒爆反冲出来的无比狂野巨额强力后坐回退踢劲儿正好毫不浪费地顺势把轻飘如羽的‘跳蚤’整个机身高高向后暴推滑飞开大段距离，从而死死强制它无比机智灵巧自动永远安然躲缩保持在一根令笨重慢吞敌舰望尘莫及绝望远程风筝安全射击绝佳区间之内！！"
+	description "	眼下海伊各军港茶余饭后极流行传唱一则把无数毛人逗得人仰马翻哈哈大笑经典军营段子：一帮调皮跳蚤无人战机地面遥测老飞行员总嬉皮笑脸瞎起哄吐槽说，自家机首那门小小“弄潮儿”磁轨发射炮倒冲喷出来的猛暴绝对推力比同等体积规格正规原厂引擎喷口还给劲猛得多了去——照此鬼才逻辑推论下去，缺发动机缺疯了北疆自由海伊军团索性干脆拆了屁股大推进器改成齐齐朝船尾巴倒绑满一排电磁炮狠开反冲轰炸倒飞飙速得了！！偏偏这句在外族外星人耳朵里听着仅算平平无奇普通冷笑话吐槽……不知藏着啥只有懂透海伊幽默文化精髓才吃得透的神秘魔幻爆笑梗——每回酒桌上但凡哪个憨哥再重新念叨出来这一段儿，全屋毛茸茸大老粗小娃娃通通立马毫无抵抗力集体捶胸笑哭滚成一团每次绝对冷场零失误！！"
+	description "	此类制式常用基础损耗消耗型备弹包但凡停进略微像样军械维修货栈随时即可掏出几个信用点爽快买足补齐空缺。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+outfit "rslug"
+	weapon
+		sprite "projectile/rail slug"
+			"frame rate" 30
+		"hit effect" "bullet impact"
+		"lifetime" 49
+		"acceleration" 2.2
+		"drag" .05
+		"turn" .6
+		"homing"
+			"blindspot"
+		"optical tracking" .4
+		"shield damage" 4.2
+		"hull damage" 8.4
+		"ion damage" .3
+		"scrambling damage" .3
+		"hit force" 22.5
+
+effect "rail sparks"
+	sprite "effect/railspark"
+		"random start frame"
+		"frame rate" 30
+		"rewind"
+	"lifetime" 6
+	"random angle" 360
+	"random spin" 30
+	"velocity scale" 1.2
+
+outfitter "Railgun Slug Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: Railgun"
+			has "outfit: Railgun Slug Rack"
+	location
+		attributes "outfitter"
+	stock
+		"Railgun Slug"
+
+
+outfit "Hai Tracker"
+	category "Ammunition"
+	series "Ammunition"
+	index 02010
+	cost 1000
+	thumbnail "outfit/hai tracker"
+	"mass" .2
+	"tracker capacity" -1
+	description "此乃专用于装填塞入海伊追踪飞弹发射巢高导追踪火箭弹头实体单元。"
+
+outfit "Tracker Storage Pod"
+	category "Ammunition"
+	series "Ammunition"
+	index 02011
+	cost 28000
+	thumbnail "outfit/hai tracker storage"
+	"mass" 2.4
+	"outfit space" -8
+	"tracker capacity" 28
+	ammo "Hai Tracker"
+	description "专供存储备放额外大批备用“海伊追踪飞弹”之专用高强安全加挂储存弹药库箱。"
+
+outfit "Hai Tracker Pod"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 02010
+	cost 150000
+	thumbnail "outfit/hai tracker pod"
+	"mass" 4.8
+	"outfit space" -16
+	"weapon capacity" -16
+	"gun ports" -1
+	"tracker capacity" 56
+	weapon
+		sprite "projectile/tracker"
+			"frame rate" 10
+			"random start frame"
+		sound "tracker"
+		ammo "Hai Tracker"
+		icon "icon/tracker"
+		"fire effect" "tracker fire"
+		"hit effect" "tracker impact"
+		"hit effect" "tracker cloud" 3
+		"die effect" "tracker impact"
+		"inaccuracy" 20
+		"velocity" 14
+		"lifetime" 475
+		"reload" 60
+		"firing energy" 45
+		"firing heat" 5
+		"acceleration" .7
+		"drag" .05
+		"turn" 1.2
+		"homing"
+			"leading"
+			"throttle control"
+		"optical tracking" .8
+		"infrared tracking" .2
+		"shield damage" 200
+		"hull damage" 160
+		"hit force" 525
+		"missile strength" 16
+	description "‘海伊追踪飞弹’堪称一种巡飞极其迅猛且寻的锁定极其刁钻精确的狠毒导引兵器。虽然单发爆破绝对杀伤破坏数值尚略微不及外头人类老家那些块头傻大黑粗笨重高爆常规大导弹那般狂躁爆表……偏偏追踪弹最叫星际跑路逃亡者绝望寒心乃是它那记堪比铁锤重砸门般极度暴烈夸张巨大正面动能冲击击退撞击推力！！只要在火网中被几轮追踪导弹连环死死正面迎头啃咬轰正……哪怕一艘打算拔腿开足加力全速飙逃的轻快狡猾快船亦往往被硬生生狠狠一发接一发撞倒推偏航向、活活拖停阻死在原地任由追兵上来撕成铁碎片！！要硬挑它全身上下唯一可称致命笨拙短板之处，恐怕只剩那副宛若拖拉机拐弯般大得可笑笨重回转极限半径——倘若你机灵狡猾在最后半秒恰好巧妙扭翼躲闪开了第一波直扑过来飞弹死扑……那枚飞过头的傻直弹头简直得耗上大半天苦苦在太空中迂回画出一个大到天边圆弧方才艰难勉强转得回脑袋再次朝你屁股咬来！"
+	description "	此类制式常用基础损耗消耗型备弹包但凡停进略微像样军械维修货栈随时即可掏出几个信用点爽快买足补齐空缺。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+effect "tracker fire"
+	sprite "effect/tracker fire"
+		"no repeat"
+		"frame rate" 8
+	"lifetime" 45
+	"random angle" 5
+	"random spin" 4
+	"random velocity" 10
+
+effect "tracker impact"
+	sprite "effect/tracker impact"
+		"no repeat"
+		"frame rate" 20
+	sound "explosion medium"
+	"lifetime" 16
+	"random angle" 360
+	"random spin" 10
+	"random velocity" .2
+	"velocity scale" -.05
+
+effect "tracker cloud"
+	sprite "effect/tracker cloud"
+		"no repeat"
+		"frame rate" 5
+	"lifetime" 72
+	"random angle" 360
+	"random spin" 8
+	"random velocity" 1
+	"random frame rate" 2
+	"velocity scale" -.1
+
+outfitter "Hai Tracker Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: Hai Tracker Pod"
+			has "outfit: Tracker Storage Pod"
+	location
+		attributes "outfitter"
+	stock
+		"Hai Tracker"
+
+
+outfit "Bullfrog Anti-Missile"
+	category "Turrets"
+	series "Anti-Missile"
+	index 02010
+	cost 55000
+	thumbnail "outfit/anti-missile hai"
+	"mass" 10
+	"outfit space" -10
+	"weapon capacity" -10
+	"turret mounts" -1
+	weapon
+		"hardpoint sprite" "hardpoint/anti-missile hai"
+		"hardpoint offset" 3.
+		"hit effect" "small anti-missile"
+		"anti-missile" 12
+		"velocity" 150
+		"lifetime" 1
+		"reload" 20
+		"firing energy" 12
+		"firing heat" 5
+		"stream"
+	description "早在好几个沧桑漫长百年之前的远古年代里，当彼此反目的早期海伊战士第一次在深空中拿最初代粗糙极其简陋原始追踪土飞弹互相狂甩血战之际……当时撑起天宇守护着无数大舰免于飞弹狂轰爆死之头号绝对王牌近程防空神盾正是这门‘牛蛙’老前辈！！虽说历尽沧桑今日早已迈入高龄古董老派设计梯队之林……但若用于面对规模寥寥可数、稀稀拉拉放出的常规少数飞弹突袭，这员老而弥坚钢铁守卫照旧能极其稳健尽忠职守一发不漏精准凌空点射尽数拦爆扫光！"
+
+
+outfit "Chameleon Anti-Missile"
+	category "Turrets"
+	series "Anti-Missile"
+	index 02020
+	cost 140000
+	thumbnail "outfit/heavy anti-missile hai"
+	"mass" 22
+	"outfit space" -22
+	"weapon capacity" -22
+	"turret mounts" -1
+	weapon
+		"hardpoint sprite" "hardpoint/heavy anti-missile hai"
+		"hardpoint offset" 4.
+		"hit effect" "large anti-missile"
+		"anti-missile" 16
+		"velocity" 200
+		"lifetime" 1
+		"reload" 15
+		"firing energy" 23
+		"firing heat" 6
+		"stream"
+	description "相较之于年迈古董前辈老“牛蛙”近防系统……全面迭代升级版新生“变色龙近防拦截系统”非但在有效拦击空域防御外圈覆盖射程范围远远延伸宽扩出极大一截，单发瞬时拦截射线功率强度更加倍凶残、连同重新装填蓄能准备迎战下波来袭反应间隔冷缩时间更是短得令人惊叹叹绝！！"
+
+
+
+outfit "Hai Cuttlefish Jammer"
+	category "Systems"
+	series "Jammers"
+	index 02010
+	cost 260000
+	thumbnail "outfit/hai jammer"
+	"mass" 10
+	"outfit space" -7
+	"optical jamming" 1.5
+	"energy consumption" .8
+	description "当漫长和平纪元彻底崩塌、最初一批同类相残的海伊战船第一次在冷寂星空彼此怒火对射之际……如何应对抵挡那批令飞船寸步难行的海伊追踪飞弹噩梦便陡然成了迫在眉睫生死头号大难关！！正是在这般绝境需求催生之下，能凭空乱舞扰乱视听之“海伊乌贼电子干扰器”横空出世：这台玄奥黑箱能够极为狡诈地在虚空中强行伪造制造出一个散发出比真船体还要炽烈十倍、仿佛一块极品极诱人热甜肉般虚假电子诱饵虚象！！绝大部分傻呆呆仅认热量信号追踪狂奔而来的来袭追踪弹立马被完美骗得迷糊转向一头撞死在冷冰冰虚空之中；尤为深得那些身体硕大庞大到浑身实在找不到足够炮台空格兼顾护全八方无死角的超级大型主力战舰欢迎至极！"
+
+outfit "Hai Octopus Jammer"
+	category "Systems"
+	series "Jammers"
+	index 02020
+	cost 350000
+	thumbnail "outfit/hai jammer overclocked"
+	"mass" 10
+	"outfit space" -7
+	"optical jamming" 2
+	"energy consumption" 1.2
+	description "如果说温和守规矩“乌贼”还只是件讲究安稳防御守本分的防身铁甲……那么眼前这尊专门针对自由军短平快极短途凶猛狼袭突击战术疯狂改造而成魔鬼变种机器“海伊章鱼电子干扰器”，便彻底化身为敢拿命玩火极端狂飙分子最疯狂爱物！！研发疯子极其大胆残暴地直接动手绕开焊死了整套原本防止过载烧毁电机之关键保护安全阻断继电器回路——以此换取了几乎丧心病狂欺骗屏蔽干扰效果从而极其高效率耍呆来袭一切追踪弹，然而极其沉重危险之反噬代价则是让整舰电路时刻如履薄冰狂抽巨额电负荷：一旦不幸遭遇任何哪怕最微弱一发外星离子破坏微弹波及擦中……随时极可能引发全身供电连锁惨烈崩溃彻底宕机死绝陷入被宰割绝地啊！！"
+
+
+outfit "Hai Corundum Regenerator"
+	category "Systems"
+	series "Shields"
+	index 02010
+	cost 300000
+	thumbnail "outfit/small regenerator hai"
+	"mass" 16
+	"outfit space" -16
+	"shield generation" .7
+	"shield energy" .7
+	"energy consumption" .3
+	"shield heat" 3
+	description "海伊制造之高端护盾再生强力发生器核心奥妙所在，在于运用微妙高超场调技术对整船原本僵硬固化的防护立场矩阵之几何微观拓扑形状暨震荡谐振频率实施极为精密精细的动态微雕调节重塑！！经过此般奇巧微调后的神奇护盾立马变得极富高延展柔和流体弹性——不仅受击回复极其流畅丝滑，重新补充注入盾层能量的充能转化效率亦骤然翻倍暴增如泉涌般迅猛！！唯一可惜鱼和熊掌难以尽得：维持这套高敏主动动态微调阵列必须全天候不停歇持续抽水般死命咬死吸用稳定电源，而且一旦开启全速狂充恢复状态……再生器本尊更会随之持续向外狂吐出滚滚相当可观滚烫废热！"
+
+outfit "Hai Diamond Regenerator"
+	category "Systems"
+	series "Shields"
+	index 02020
+	cost 1150000
+	thumbnail "outfit/large regenerator hai"
+	"mass" 49
+	"outfit space" -49
+	"shield generation" 2.5
+	"shield energy" 2.5
+	"shield heat" 9
+	"energy consumption" .9
+	description "‘海伊金刚石护盾再生器’乃是海伊军工倾全族高能物理智慧打造出的护盾瞬间满血复活神级顶尖超代神器！！遗憾之处仅仅在于此等违背常规能级之极致神效背后隐藏着极其恐怖吸血胃口——非但电力吞吐胃口贪得无厌大得惊人，且每次极其猛烈地强行扭转重编防护护盾立面晶格之际瞬间爆放出来恐怖海量过载废热更几乎要把散热机房烧成地狱炼钢炉！故而老练精明海伊船长每逢牙一咬下狠心往爱舰装起这枚超级金刚钻心头宝之际，十有八九必在紧挨旁边同时死死捆牢几套强力的海伊狂风液冷散热器死死压阵保驾才敢出门开火！"
+
+outfit "Hai Williwaw Cooling"
+	category "Systems"
+	series "Cooling"
+	index 02010
+	cost 15000
+	thumbnail "outfit/hai williwaw"
+	"mass" 8
+	"outfit space" -8
+	"cooling" 11
+	description "尽管整体来看温和精巧的绝大多数海伊传统科技一向堪称低热量高环保低散热美学典范模范……偏偏偶尔也免不了碰上几个不知天高地厚把全部武器位跟再生大盾硬生生塞满超出极限定额从而莫名其妙三天两头热瘫痪死机的倒霉狂徒船主！！每当遇上这种散热告急绝症窘境时，装上去这么一台小巧灵动却极其冷酷高效的超级主动强冷却核心立马就能完美起死回生稳压过热危机！"
+
+outfit "Quantum Keystone"
+	series "Drives"
+	index 50
+	category "Systems"
+	cost 12000
+	thumbnail "outfit/keystone"
+	"mass" 0.1
+	"outfit space" -1
+	"quantum keystone" 1
+	description "这块采挖自海伊祖先故土故乡深山老林之中看似普通寻常的天然原石岩块——在客观冷酷物质仪器眼中或许当真仅仅只是一件毫无丝毫科幻神秘功能普通吉祥饰品护身玩物罢了……偏偏自打古帝国称霸万千星海之鼎盛荣耀顶峰纪元迄今，一代接一代骄傲海伊航海儿女们依然满怀虔诚尊崇坚持拿它精工打磨供饰于每条远洋船室当眼之处！！更为笃信传统古老星海灵修玄学之辈甚至极其诚恳地咬定称这些沉睡自圣山石芯的神圣灵石具备某种玄奥神奇天然微场稳定安神奇效——只要船上有这块宝石镇宅压舱……即便接连不断穿钻入令人狂吐不止撕裂感极强的超空间大跃迁走廊也能莫名大幅削减船员头痛翻胃空间昏眩感使得越星穿行如履平川安详顺滑！！时至今日海伊高门社会之中仍有无数极其讲究体面身价的富豪名门老爷出门宁可砸多几倍包船金也硬摆明条款非得确定坐进肚里供有这方灵石大舟方肯迈登半步绝不妥协！"
+	description "	眼前这枚无比考究尊贵且货真价实的‘原生态正版海伊圣山认证量子秘钥石’，礼盒里头还极其庄重附全了极具权威防伪效能之原产圣山大长老会官方高清全息动感原产地直发真品认证防伪微证照、一座雕刻古雅且无比厚重抗震的奢华高定展示护框底座、外加一块极其清晰深刻印打着官方防伪徽记图标暨全球唯一防伪限量流水编号银牌！随箱附赠之安装贴士手册甚至极为贴心嘱咐客人定要切切将这套光荣正版认证连同精美框座安稳悬钉展示于靠近正大门气密闸门或者人人一眼仰望见之大客厅公共显著光耀黄金墙面之处，方最显尊贵大气！"
+
+outfit "Value Detector"
+	category "Systems"
+	series "Scanners"
+	index 02010
+	cost 260000
+	thumbnail "outfit/value detector"
+	"mass" 5
+	"outfit space" -5
+	"cargo scan power" 75
+	"cargo scan efficiency" 10
+	"tactical scan power" 35
+	"heat generation" 2
+	description "北疆狂热求胜心切自由海伊为一眼挑出哪些高价值肥肉肥猪货轮最值得出动狼群倾巢扑杀抢劫——抑或哪些缺电弱鸡倒霉靶船压根拿不出足够防御余电挺过离子武器狂吸毁灭风暴，特专门倾力研制出这样一件极其犀利毒辣双用神眼神器！！固然有少数爱钻牛角尖讲究美学极客海伊嗤之以鼻嫌弃它构造粗野简陋毫无工艺美感……可实打实它完全拥有着远在战火交火圈之外极远距离直接扫描穿透隔舱壁垒彻底摸清货箱内部全部货物底细、外加同步实时抓破解析敌舰每一分核心能源电力储备与武器热能态势等致命绝密军事战术细节之无双绝活！！当在黑海里把这颗邪恶毒眼搭配那几门实验型怪奇新武器并肩装死在战船上头时……它所能创造出来绝妙精准打击战绩简直完美得教敌人连怎么死的都一头雾水呀。"
+
+outfit "Hai Chasm Batteries"
+	plural "Hai Chasm Batteries"
+	category "Power"
+	series "Batteries"
+	index 02010
+	cost 7000
+	thumbnail "outfit/tiny battery hai"
+	"mass" 5
+	"outfit space" -5
+	"energy capacity" 2164
+	description "海伊引以为傲并广泛运用于整个文明动脉里的超高效静态蓄能电池核心工艺技术早在数以千载记的蒙昧上古时期便已经极其老道圆满定型完善了——不仅年代极其悠长而且结构奇异简单得极度皮实耐用抗衰毫无娇贵病害毛病！眼下摆在你面前的，正是这套古老辉煌家族谱系中体积最极致迷你小巧的一款超微型入门级小电池组包。"
+
+outfit "Hai Fissure Batteries"
+	plural "Hai Fissure Batteries"
+	category "Power"
+	series "Batteries"
+	index 02020
+	cost 11000
+	thumbnail "outfit/small battery hai"
+	"mass" 15
+	"outfit space" -15
+	"energy capacity" 6836
+	description "这套中等偏轻体格精致电池箱所安全贮存吞纳下恐怖海量纯净电功率总量足足轻轻松松狠甩前辈那只小不点‘海伊深渊蓄电池组’三倍不止有余——足够直接扛着一整船主力海伊护卫战舰在大强度混战炮火拉锯当中持续连射狂轰长久死耗而不至于眨眼熄灯哑火当场趴窝。"
+
+outfit "Hai Gorge Batteries"
+	plural "Hai Gorge Batteries"
+	category "Power"
+	series "Batteries"
+	index 02030
+	cost 25000
+	thumbnail "outfit/medium battery hai"
+	"mass" 30
+	"outfit space" -30
+	"energy capacity" 15044
+	description "尺寸恰巧匀称适中、能容耐操而丝毫不显臃肿累赘——这款中流砥柱级别优秀电池阵组极其完美契合绝大部分标准海伊战船全天候各种严苛能耗储电渴求：它非但游刃有余足以支撑起一场耗时费力拉锯中等激战不停手……更有精打细算狡猾鬼才机长专门利用它这极其庞大稳定吞吐蓄水大水库奇特属性配合一台功耗微末极省热冷冰冰袖珍微电机再外挂几副超大超暴力吞电如海猛引擎，硬生生拼造出了既能够猛烈瞬间爆发高机动大冲锋、自身全舰发热量却始终冰冷得几乎接近死陨石、躲透雷达追踪绝世隐形潜行小幽灵绝招神艇啊！！"
+
+outfit "Hai Ravine Batteries"
+	plural "Hai Ravine Batteries"
+	category "Power"
+	series "Batteries"
+	index 02040
+	cost 47000
+	thumbnail "outfit/large battery hai"
+	"mass" 50
+	"outfit space" -50
+	"energy capacity" 27350
+	description "这套雄伟宽大、体型明显沉稳威风了许多之大肚量高能大容量蓄能巨宝凭借着极其逆天骇人之极高超高单位密度疯狂吸存本事——足足能够在全舰挨上接二连三狂暴‘海伊离子冲击主炮’恐怖强电磁打击撕扯掏空时刻依然咬死底线硬挺不倒、死死锁保留出宝贵救命微电量支撑着全舰继续顽强发炮死扛反打！！"
+
+outfit "Hai Valley Batteries"
+	plural "Hai Valley Batteries"
+	category "Power"
+	series "Batteries"
+	index 02050
+	cost 74000
+	thumbnail "outfit/huge battery hai"
+	"mass" 70
+	"outfit space" -70
+	"energy capacity" 42222
+	description "哪怕在高手云集海伊自产全制式大型武装军舰集群当中也极其罕见舍得下死狠手塞进这么一位重量堪比铁墩巨无霸顶级超大规模庞然大电池怪物……偏偏往往只唯有寥寥极少数由顶尖王牌铁手王公贵族操刀驾驶之超级重武装大舰皇才乐意狠心腾让空间装上这一头绝对供电巨兽：一来凭借极其辽阔蓄电海极大降低了全船必须拼命持续狂转小发电机带来致命红外废热踪迹暴露隐忧，二来简直宛如在船腹挂上一层怎么吸也吸不干超级免受离子毒波吸瘫痪绝对保险铁防线，任尔千百门离子主炮狂扫照旧巍然泰山不动狂放火力还击！！"
+
+
+outfit "Boulder Reactor"
+	category "Power"
+	series "Generators"
+	index 02040
+	cost 5750000
+	thumbnail "outfit/hai boulder"
+	"mass" 90
+	"outfit space" -90
+	"energy generation" 17.3
+	"heat generation" 34
+	description "早在好几个沧桑漫长百年之前正逢那伙嗜血狂躁科拉斯嗜战恶龙跨星越境打得鸡犬不宁血流成河噩梦岁月期间……危在旦夕逼迫海伊武器设计大师团咬紧牙关含泪倾注心血紧赶慢赶强行缩压缩小研发造就出此款迷你微缩版高能核聚变高能发电器！及至后来总算熬到四海重新恢复和平安逸恬静日常……安稳惯了懒散海伊工匠也干脆再没动过任何兴致心气去耗力费时对这台皮实稳当老功臣核心架构动哪怕一根螺丝钉子的升级改进大手术啦。"
+
+outfit "Geode Reactor"
+	category "Power"
+	series "Generators"
+	index 02030
+	cost 1750000
+	thumbnail "outfit/hai geode"
+	"mass" 58
+	"outfit space" -58
+	"energy generation" 8.9
+	"heat generation" 21.2
+	description "放眼如今眼界挑剔已成常态各家星际高等文明高阶技术眼眶之下——原始繁琐“重核裂变反应堆”向来早就被归入略显笨拙原始、连入门学徒都能手搓的粗糙老式初阶能源垃圾梯队之流……奈何打磨了亿万遍的古老熟透技术胜在稳若磐石极其皮实极少爆缸泄露且极端安全可靠可控，即便向来心高气傲、科技大幅领先人族几代之海伊社会日常民用乃至不少低危标准工程船厂至今依然极度接地气常规频繁装用这般皮实老宝贝安心干活。"
+
+outfit "Pebble Core"
+	category "Power"
+	series "Generators"
+	index 02020
+	cost 1050000
+	thumbnail "outfit/hai pebble core"
+	"mass" 32
+	"outfit space" -32
+	"energy generation" 4.5
+	"heat generation" 11.9
+	description "名为‘卵石’微缩型核心正是海伊工程神巧手精雕细琢极致压榨出来极迷你便携微核反应大核心：其紧凑极致小巧体型精简得竟然能够丝毫不费吹灰之力轻松严实挤装进世间几乎任何一条只要稍微比微小不装跃迁仪舰载战斗机稍微宽大那么一毫丝的轻小航天飞行器肚皮内去！当年海伊大师们专程为喂饱那批敏捷微小轻舟特造出此型微型动力精钢小心脏。"
+
+outfit "Sand Cell"
+	category "Power"
+	series "Generators"
+	index 02010
+	cost 45000
+	thumbnail "outfit/fuel cell hai"
+	"mass" 24
+	"outfit space" -24
+	"energy generation" 1.65
+	"heat generation" 2.45
+	description "‘海伊砂砾微电池’在浩如烟海海量海伊能源产品族谱当中贵为当之无愧体积最小、输出亦最秀珍迷你的一款小巧可爱超级入门能源微部件！其设计初衷正是为了贴心照料满足那些压根儿没那许多大耗电需要抑或受限于狭促瘦小肚皮怎么塞也绝对容不下重装正规核聚变反应堆微型娇嫩飞艇……打眼细瞧内部构造原理其实竟惊人地与咱们地球人类老早用烂了那套化学能直接产电传统‘氢氧高效燃料电池’概念隐隐有着千丝万缕异曲同工之妙。"
+
+
+outfit `"Baellie" Atomic Engines`
+	plural `"Baellie" Atomic Engines`
+	category "Engines"
+	series "Engines"
+	index 02010
+	"cost" 230000
+	thumbnail "outfit/tiny atomic engines hai"
+	"mass" 22
+	"outfit space" -22
+	"engine capacity" -22
+	"thrust" 14.7
+	"thrusting energy" .87
+	"thrusting heat" 1.7
+	"turn" 366
+	"turning energy" .64
+	"turning heat" 1.28
+	"flare sprite" "effect/atomic flare/tiny"
+		"frame rate" 14
+		"scale" 0.8
+	"flare sound" "atomic tiny"
+	"steering flare sprite" "effect/atomic flare/tiny"
+		"frame rate" 14
+		"scale" 0.8
+	"steering flare sound" "atomic tiny"
+	description "当年绝代海伊大师团队夜以继日奋战攻关倾力研制设计极其精密极灵巧小蜂战机‘跳蚤无人战机’大工程伊始……才画了几笔结构比例草图立刻悲催发觉哪怕海伊军工原本手里攒下号称全银河系体积最迷你娇小入门系列传统分体引擎之‘巴斯雷姆’推进转向套组摆在跳蚤那如同火柴盒般极其可怜狭窄可笑肚子跟前，竟照旧显得太肥太重臃肿得塞不进去半条边儿！！逼于无奈之下，鬼才工程师们毅然决定彻彻底底打破常规分置老框架束缚——硬是将主干前进推进喷嘴跟横侧灵巧拐弯转向姿态微调机构干脆彻底熔铸融为单一超级紧致微小一体化奇特集成神块：由此光荣诞生了专喂娇小战机绝世神迹微型组合引擎——‘贝利’！！"
+
+outfit `"Basrem" Atomic Thruster`
+	category "Engines"
+	series "Engines"
+	index 02021
+	"cost" 150000
+	thumbnail "outfit/tiny atomic thruster hai"
+	"mass" 18
+	"outfit space" -18
+	"engine capacity" -18
+	"thrust" 22.83
+	"thrusting energy" 1.4
+	"thrusting heat" 2.8
+	"flare sprite" "effect/atomic flare/tiny"
+		"frame rate" 14
+		"scale" 0.8
+	"flare sound" "atomic tiny"
+	description "隐居山野那批在老家高呼人类科学至上高喊“极深科技”前沿先锋研究巨头科研院士们压根做梦都没想到：早在几万甚至几十万载之前咱们地球先祖甚至还在山洞里拿石斧追赶野狗乱喊乱叫原始蒙昧岁月里……隐藏在茫茫宇宙一角毛茸茸海伊老先贤居然早就已经在漫天遍野游刃有余大批量普遍使用成熟至极高阶“超能原子喷射发动机”开天辟地遨游星海啰！！固然单论纯比功耗电量而言海伊原子大推依然远比绝大多数低耗常见其他各类老式常规热离子或等离子老推进器胃口显得格外凶残猛喝电池……偏生若直接拉出来与外面极深科技大吹特吹那套稀罕昂贵人工山寨版人族原子推系列横排比对一番能耗转换比——人家外星千年老前辈明显表现得更加极其精准高效省电兼冷酷低温得甩出几条银河去！"
+
+outfit `"Benga" Atomic Thruster`
+	category "Engines"
+	series "Engines"
+	index 02031
+	"cost" 300000
+	thumbnail "outfit/small atomic thruster hai"
+	"mass" 28
+	"outfit space" -28
+	"engine capacity" -28
+	"thrust" 37.725
+	"thrusting energy" 2.5
+	"thrusting heat" 4.8
+	"flare sprite" "effect/atomic flare/tiny"
+		"frame rate" 14
+	"flare sound" "atomic tiny"
+	description "不同于对外太空繁华人类世界而言“极深高阶原子引擎”简直堪比街头稀缺天价奢侈豪车、寻常走私老百姓跑一辈子货轮也舍不得往自己破铁臀部焊进半只的贵重稀罕奢华玩意……世世代代遭隐形铁壁死死围困隔绝压在区区几十颗狭窄拥挤星系大院之内几千年之海伊族群反而倒凭极度集中内卷高度产业化硬生生将精密原子喷口摊平做成了家家标配全民普惠廉价白菜价国民基础设施！！放眼今天海伊域境之内上至万吨级大母舰下到菜场送果蔬小货车几乎百分之一百清一色皆装配着高大上纯血原子推进神机轰隆起降来去如风！"
+
+outfit `"Biroo" Atomic Thruster`
+	category "Engines"
+	series "Engines"
+	index 02041
+	"cost" 610000
+	thumbnail "outfit/medium atomic thruster hai"
+	"mass" 44
+	"outfit space" -44
+	"engine capacity" -44
+	"thrust" 62.475
+	"thrusting energy" 4
+	"thrusting heat" 8.2
+	"flare sprite" "effect/atomic flare/small"
+		"frame rate" 13
+	"flare sound" "atomic small"
+	description "这款大小尺码恰似精巧钢砖的原子喷射推进主心乃海伊正规轻装护航小战舰和巡防快速反应战船出厂默认绝大部分标配首选之经典心脏——爆发出来的瞬间起步加速狂飙推力足保它们在惨烈白刃激光狗斗圈里极其威猛猛烈冲杀翻飞闪躲游刃有余；唯一局限仅在于要想拖动比自己体重庞大如小山丘般硕大“海伊圣盾甲虫重型主力战舰”这种庞然怪兽嘛……这点子小心肝拉起老牛显然略微显得气喘吁吁心有余而力不足啰。"
+
+outfit `"Bondir" Atomic Thruster`
+	category "Engines"
+	series "Engines"
+	index 02051
+	"cost" 1100000
+	thumbnail "outfit/large atomic thruster hai"
+	"mass" 63
+	"outfit space" -63
+	"engine capacity" -63
+	"thrust" 94.2
+	"thrusting energy" 6.1
+	"thrusting heat" 12.7
+	"flare sprite" "effect/atomic flare/medium"
+		"frame rate" 12
+	"flare sound" "atomic medium"
+	description "就在那群傲娇‘极深空天工业’人族科学精英天天熬白头皮在无尘实验室里拼死拼活试图破解打磨出第一套能够拿得上战场实战扛火拼的人族实用级武装战斗核原子推进器那相同漫长时光里……远隔万里之外的海伊老祖宗工厂早已顺水推舟把人家祖先千年前打通的那套原本极其犀利成熟老原版继续精益求精狠狠魔改精细打磨到了出神入化登峰造极纯青境界！！理所当然一拿出来真刀真枪同人族同等级同类原子引擎硬拼硬数据表现——海伊产神机非但在同样加速推进神威下贪吃电量胃口狠削减省一大截宝贵电池电量，运行期间顺手产生出讨厌麻烦发热辐射量更仿佛被雪水冲过般冷静乖巧少之又少得让人嫉妒发疯呐！！"
+
+outfit `"Bufaer" Atomic Thruster`
+	category "Engines"
+	series "Engines"
+	index 02061
+	"cost" 2400000
+	thumbnail "outfit/huge atomic thruster hai"
+	"mass" 104
+	"outfit space" -104
+	"engine capacity" -104
+	"thrust" 163.275
+	"thrusting energy" 10.4
+	"thrusting heat" 22.6
+	"flare sprite" "effect/atomic flare/large"
+		"frame rate" 11
+	"flare sound" "atomic large"
+	description "这排宛若两门巨型高炉般喷吐着幽蓝幻光极冷核能射流超级主推系统，乃是海伊整个原子引擎伟大家族系列当中体量规模最硕大无朋极巅绝代巨兽——甚至放眼迄今一切有记述已知全人类暨周边星海群落诸邦出产全部常规动力推进巨怪之中亦当仁不让坐稳绝对顶流神级王座前甲！！唯独极其勉强仅有地球人倾尽国力掏空最厚大厂锻造出来头号顶级超巨型人类核原子极兽尚能跟它硬扛打个略胜一微毫的惨胜平局……但凡任何一只连名字都重如泰山极其笨重大战舰只要舍得掏空后甲板狠塞进这么几尊超级恐怖喷气巨怪……那猛按油门一霎爆破出来的狂暴巨推简直能让庞然大山般大巨舰眨眼灵活得像一架灵活纤瘦轻型护航小战机般疯狂掉头甩尾大兜圈戏耍愚弄万物啊！！"
+
+outfit `"Basrem" Reverse Thruster`
+	category "Engines"
+	series "Engines"
+	index 02022
+	"cost" 150000
+	thumbnail "outfit/tiny atomic reverse hai"
+	"mass" 18
+	"outfit space" -18
+	"weapon capacity" -18
+	"reverse thrust" 22.83
+	"reverse thrusting energy" 1.4
+	"reverse thrusting heat" 2.8
+	"reverse flare sprite" "effect/atomic flare/tiny"
+		"frame rate" 14
+		"scale" 0.8
+	"reverse flare sound" "atomic tiny"
+	description "哪怕体格秀珍迷你得甚至足以轻松藏进人族大汉巴掌缝隙当中……这一套可爱又精致的‘巴斯雷姆’微缩版逆向倒车刹车喷口依然得以赐予了海伊最小最细嫩袖珍穿梭小快艇近乎颠覆物理常识的超越常规舵机瞬间反向停煞兼横向飘移超级灵活性！大批刚拿满驾照满腔激动准备脱离家里独自出去打拼闯世界海伊年轻人头一件事就是狠咬牙省钱给自家破小艇屁股挂前先添牢一套这等保命神器作为初入江湖护身第一号明智神投资！"
+
+outfit `"Benga" Reverse Thruster`
+	category "Engines"
+	series "Engines"
+	index 02032
+	"cost" 300000
+	thumbnail "outfit/small atomic reverse hai"
+	"mass" 28
+	"outfit space" -28
+	"weapon capacity" -28
+	"reverse thrust" 37.725
+	"reverse thrusting energy" 2.5
+	"reverse thrusting heat" 4.8
+	"reverse flare sprite" "effect/atomic flare/tiny"
+		"frame rate" 14
+	"reverse flare sound" "atomic tiny"
+	description "纵使柜台冷冰冰标出来的这笔天文数字买价足以让好多节俭扣门穷商船主看一眼便心肉疼直哆嗦半天……依旧抵挡不住一大帮老老实实驾驶着那批出了名屁股笨重转向如老牛般懒惰拖拉超巨型海伊臃肿大货轮资深苦逼老司们个个牙一咬直喊‘实在太值这票大洋了！！’，欢天喜地倾家荡产争先恐后排队往笨重舰首硬敲焊上一对这等强悍大型反推急煞神器以狠狠救济那缓慢发指可怜掉头转向蜗牛效率啊！！"
+
+outfit `"Biroo" Reverse Thruster`
+	category "Engines"
+	series "Engines"
+	index 02042
+	"cost" 610000
+	thumbnail "outfit/medium atomic reverse hai"
+	"mass" 44
+	"outfit space" -44
+	"weapon capacity" -44
+	"reverse thrust" 62.475
+	"reverse thrusting energy" 4
+	"reverse thrusting heat" 8.2
+	"reverse flare sprite" "effect/atomic flare/small"
+		"frame rate" 13
+	"reverse flare sound" "atomic small"
+	description "尽管绝大部分讲究极致缠斗花活灵活度王牌飞手习惯把宝贵载荷槽一股脑全砸堆上最凶最高级侧翼横向拐弯姿态神舵以追击敏捷敏捷猎物……眼下这尊威武霸道大家伙依然稳稳盘踞占据着海伊武器库史上迄今出厂最大吨位级别终极强力逆反刹车推进王座绝顶第一！！别看块头算不上庞大夸张过分臃肿——凭这一身压缩凝聚到极其恐怖极致强悍反向飙推大巨力矩爆发出来，哪怕几万吨开着全速猛扑死撞泰山巨舰只消一记按火狠刹……都能硬生生几乎原地死停定住悬空中毫厘不摇令对手吓呆啊！！"
+
+outfit `"Basrem" Atomic Steering`
+	category "Engines"
+	series "Engines"
+	index 02020
+	"cost" 120000
+	thumbnail "outfit/tiny atomic steering hai"
+	"mass" 12
+	"outfit space" -12
+	"engine capacity" -12
+	"turn" 451.5
+	"turning energy" .7
+	"turning heat" 1.5
+	"steering flare sprite" "effect/atomic flare/tiny"
+		"frame rate" 14
+		"scale" 0.8
+	"steering flare sound" "atomic tiny"
+	description "谈起这些傲视群雄极其强悍绝伦的海伊核能大引擎……对于九成九囊中羞涩每日精打细算拼微薄毛利润度日平民地球游子航商而言简直就像看着豪华超跑展览柜里头梦幻天价神车般只可流尽满地口水远观而绝无可能够胆咬牙拍买回家！！实打实算账便知其中残酷鸿沟——除了那屈指可数最迷你娇小入门级迷你玩具小推外，随便挑拣其中任何一套中等身材常规原厂推进单件甩进旧货黑市直接挂牌变现折现卖出来的恐怖现金总价……几乎直接碾压买断外头人类星海日常遍地乱飞普通制式全船整车连带着壳加全副武装总身价好几倍有余啊！"
+
+outfit `"Benga" Atomic Steering`
+	category "Engines"
+	series "Engines"
+	index 02030
+	"cost" 250000
+	thumbnail "outfit/small atomic steering hai"
+	"mass" 20
+	"outfit space" -20
+	"engine capacity" -20
+	"turn" 844.5
+	"turning energy" 1.1
+	"turning heat" 2.85
+	"steering flare sprite" "effect/atomic flare/tiny"
+		"frame rate" 14
+	"steering flare sound" "atomic tiny"
+	description "凭靠极度压缩集约化体态架构兼夹逆天傲绝能量使用转化神奇能效……海伊高阶原子推进引擎家族绝对堪称替已知群星世界无数热爱折腾发烧友船长敞开了无限天马行空极致魔改改装之最高艺术神门！！偶尔极其罕有出现极少数忍辱负重跑单攒苦血汗死咬牙啃下漫长岁月熬干积蓄终于硬从黑市套配全套正规原产海伊原子动力大心脏回家替换装配那几位奇迹幸运人类船长……当他再次开动着焕然一新、灵巧得匪夷所思、几乎全向鬼魅飘逸如神明之改头换面爱船昂首重新驶出人族太空港坪刹那——往往当场把四周围满一圈下巴掉地呆若木鸡人类同行同胞震呆得连酒杯掉砸地上都浑然忘了捡呐！！"
+
+outfit `"Biroo" Atomic Steering`
+	category "Engines"
+	series "Engines"
+	index 02040
+	"cost" 530000
+	thumbnail "outfit/medium atomic steering hai"
+	"mass" 32
+	"outfit space" -32
+	"engine capacity" -32
+	"turn" 1542
+	"turning energy" 2.0
+	"turning heat" 5.1
+	"steering flare sprite" "effect/atomic flare/small"
+		"frame rate" 13
+	"steering flare sound" "atomic small"
+	description "固然手里牢牢握着如此这般凌驾时代颠覆力学奇迹神力大发动机足保海伊舰队在战火横飞星海威风凛凛尽占上风……奈何世事从来皆是一把冷血极其危险双刃锋快刀——天杀的那帮远居北方极寒凶境嗜血叛离‘自由海伊’恶狼舰阵手里头同样一分不少全套握着一模一样逆天魔改惊世原子动力怪引擎呀！！靠着这套恐怖心脏疯狂灌注，哪怕重甲厚实巨无霸主力海伊军舰依然具备惊世骇俗闪电般高转盘旋甩尾神速，使得任何轻敌靠近步入射程猎物瞬间化为活生生粉碎废铁惨骸！！"
+
+outfit `"Bondir" Atomic Steering`
+	category "Engines"
+	series "Engines"
+	index 02050
+	"cost" 950000
+	thumbnail "outfit/large atomic steering hai"
+	"mass" 49
+	"outfit space" -49
+	"engine capacity" -49
+	"turn" 2571
+	"turning energy" 3.2
+	"turning heat" 8.2
+	"steering flare sprite" "effect/atomic flare/medium"
+		"frame rate" 12
+	"steering flare sound" "atomic medium"
+	description "一向仅仅极度吝啬保留专供寥寥极少数极其尊贵罕见高端定制王牌秘密特勤原型战舰或王室专乘独占采用——眼前这组深不可测极度凶残重型核能姿态转向大喷口绝对毫无悬念荣登整个自由或正统海伊公开及黑市大军械售卖总目录里面单件身价最为贵重高昂得令平民心脏剧痛最顶级天价镇店奢侈稀世重宝列头名！！论相同占地空间下能瞬间拧甩出来极致狂野高效率表现……它堪称把同尺度市面上所有别的文明造物远远狠抛在身后连吃尾气资格都沾不上半毫——但凡追求极限零延迟神风般闪电扭腰掉头速度神级猎人眼中，这玩意儿永远是不二死选！！"
+
+outfit `"Bufaer" Atomic Steering`
+	category "Engines"
+	series "Engines"
+	index 02060
+	"cost" 2100000
+	thumbnail "outfit/huge atomic steering hai"
+	"mass" 76
+	"outfit space" -76
+	"engine capacity" -76
+	"turn" 4450.5
+	"turning energy" 5.2
+	"turning heat" 13.8
+	"steering flare sprite" "effect/atomic flare/large"
+		"frame rate" 11
+	"steering flare sound" "atomic large"
+	description "但凡在温暖安静海伊境内星港啤酒桌边随便拉来十位见多识广人类老船长当面对饮采访——十个里面保准足足九个半双眼直放狂热绿光拍案吼誓：只消口袋银两宽绰哪怕有丁点可能……老子这辈子死活也要舍弃掉极深集团那些笨砖破玩意儿、全部清一色咬紧大牙硬改换装满整套威风凌厉极品海伊原产原子神力大动力呀！！……当然了前提永远只剩最后那句略显微弱尴尬大实话：得老老实实先掏得出买单那吓死鬼天价大银砖才买得到手呀！！"
+
+
+outfit "Pulse Rifle"
+	category "Hand to Hand"
+	series "H2H"
+	index 02010
+	cost 11000
+	thumbnail "outfit/hai rifle"
+	"capture attack" .7
+	"capture defense" 1.0
+	"unplunderable" 1
+	"can jettison" 1
+	description "最早诞起研制“海伊脉冲步枪”这具轻巧强悍单兵防身冷武器，正为应对漫长前辈时代惨遭那群凶暴野蛮强壮科拉斯掠夺悍匪频繁强行凿穿船壳拿刀登舰洗劫之血泪危机！！尽管历经漫长岁月后为了迎合海伊温和仁慈社会法治准则该步枪早已刻意调改得更擅长仅靠瞬间高压脉冲强麻痹电流稳稳放倒击晕目标而非直接一枪爆头血肉横飞……切忌千万不可大意认为它仅仅算玩具麻醉水枪！假使紧扣扳机在极短短几秒之内对着活物连续狠轰命中了好几发高能电浆脉冲弹……其瞬间疯狂层层剧增累计叠加压爆生物脑中枢神网络高压暴流照样能够以百分百极其惨烈残忍雷霆之威一瞬间活活电碎绝大多数普通碳基生灵全盘中枢神经系统一击毙命！！"
+
+
+outfit "Shield Beetle Pendant"
+	category "Unique"
+	series "Functional Unique"
+	index 30
+	thumbnail "outfit/crystal pendant"
+	"quantum keystone" 1
+	"unique" 1
+	description "一枚精雕细琢自纯净神秘圣山晶体原矿石打磨塑造而成，外貌惟妙惟肖微缩复刻出海伊王牌霸主‘圣盾甲虫’威武英姿晶莹玲珑吊坠护符——乃忠心耿耿活泼小学妹娜娜奇饱含无尽暖意亲自一刀刀手磨奉献给大恩人珍贵临别信物珍礼。"
+	description "	随件更十分考究精巧地配妥了一只特制内含微光恒温防震透明微光亚克力珍宝高级微缩展示陈列小龛匣——底缘牢牢装装着极精微巧妙之三叉迷你精密固定微支架（看那极其熟眼微缩设计造型简直与硕大无朋原装全尺寸‘量子秘钥石’上采用同门标准防抖托爪一模一样复刻缩小而成！），安稳托护保着这枚深情绝版小岩石艺术品永世安全炫耀闪亮永不刮摔跌碎。"
