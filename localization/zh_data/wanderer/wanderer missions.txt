@@ -1,0 +1,183 @@
+# Copyright (c) 2024 by Quantumshark
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Wanderers: Mereti: The Plant 1"
+	landing
+	name "送珍稀幼苗赴 <planet>"
+	description "眼前这株奇花在梅雷蒂无人机械意识心中竟有着非同寻常的神圣分位。火速载着此花与两位漫游者‘园丁导师’急飞 <destination>，好让博学的漫游者设法救活并催生生机。"
+	source "Korbatri Eska"
+	destination "Vara Kehi'ki"
+	passengers 2
+	cargo "奇异盆栽" 1
+	to offer
+		has "event: wanderers: sestor planets unrestricted"
+	on offer
+		conversation
+			"比起上回登门之时，梅雷蒂一族显然在荒原上大兴土木扩建了数倍玻璃温室群。见你飞船缓缓降下，几台袖珍无人侦察机立刻凌空迎护，待你踩下舷梯时一齐发出清脆和谐的致意嗡鸣。"
+			"	不待你开口寒暄半句，众无人机便热情又不失急切地将你一路引入正中那座略显巍峨宏阔的大温室正殿。阳光透过高穹玻璃天窗笔直垂落，宛如舞台聚光灯般打在殿中一只尊贵华丽的金属花盆之上——盆里孤零零栽种着一株瘦小却通体绽放深邃湛蓝花瓣、青碧叶片的纤弱灵植。虽不识此等异星花草究竟何名，却一眼便看出它生机萎靡、垂垂待毙。"
+			"	身侧一台无人机破例压低了宏大机械合成音线，用极其柔和近乎耳语的腔调向你倾诉：“您乃吾辈真友。昔日外敌侵袭之际，承蒙您慷慨出手守护微躯；又是您亲手将吾等敬重的先辈引荐归来。恳请今日再度垂怜相助。”"
+			choice
+				"	“但说无妨，需要我怎样效力？”"
+				"	“究竟要请我办妥何事？”"
+			"	那台无人机机身微小光环闪烁明灭，艰难吐露心声：“这株花……对我等举足轻重。它象征着吾辈……的……”光影停滞沉默了好几秒，浑身指示灯骤然慌乱齐闪一通，“……它对我们至关重要。前辈导师叹息说此花本非此方死星本土原产，纵使再怎么费心呵护亦绝难在此长期存活。”话音未落，两名漫游者恰好伴着另一台梅雷蒂无人机轻步踏入温室、边走边低声讨论；闻听此处话头，三人立刻抬头齐步围上前来。"
+			choice
+				"	“二位专精园艺的高明使者，可能帮它们挽救这株圣花？”"
+				"	“事到如今，究竟该作何筹谋妥当？”"
+			"	一名漫游者细细端详叶片微蹙双眉：“此株枯荣脉络……与我族正在 <planet> 大规模培植的几种本土原生灵植颇具同源神韵——且先火速将它迁徙赴该星暂避锋芒。异地水土或有细微不服，然眼前权宜救命唯此上策！只是……你我早立下约定欲将那几颗前哨星球逐步归让与海伊放逐派接手，绝难长久将这娇贵奇珍寄养在动荡边疆。”"
+			"	方才始终屏息静听的几台冰冷梅雷蒂机械仿佛浑身过电般同时一震，轻手轻脚托起那只大金属花钵，护着珍品随两位漫游者鱼贯飘回你的船舱。你不敢怠慢，立刻合闭舱门设定航线直扑 <planet>。"
+				accept
+	on complete
+		conversation
+			"身旁这帮紧贴机翼狂飙伴飞的梅雷蒂无人机差点没把当地星港空管塔台活活吓疯——只见这帮不通世故的铁疙瘩在降落航道上横冲直撞，愣是以极限亚音速贴着漫游者运输机翅膀不足一米的鬼门关擦身掠过！"
+			"	仓门才一开启，随行乘客便一溜烟护着娇花跳出舰外，地勤人员小心翼翼将珍稀盆栽捧下货舱。“且请先去星港正厅小憩片刻，我等稍后即至共商下步救花良策。”"
+		
+	on enter Chimitarp
+		dialog "自 <origin> 腾空再度启航时，你扭头望见几架体型娇小的梅雷蒂无人机竟亦执着地离港升空，紧随在你舷翼侧后方寸步不离护航同行。"
+	npc
+		government "Kor Mereti"
+		personality timid launching
+		system Chimitarp
+		fleet
+			names "kor mereti"
+			variant
+				"Model 16" 3
+
+mission "Wanderers: Mereti: The Plant 2"
+	name "为奇花觅得归宿新乡"
+	description "护送植物奇才凯蒂·瓦伊卡逐一飞赴她亲手标出的几颗漫游者圈定科拉斯古星勘验土质风土，彻查哪座世界才最适宜让这株梅雷蒂珍花重新扎根繁茂。"
+	source "Vara Kehi'ki"
+	destination "Solima Skarati"
+	passengers 1
+	to offer
+		has "Wanderers: Mereti: The Plant 1: done"
+	on offer
+		conversation
+			"先前那两位园丁早已在星港候驾，身旁却多出了一位羽色优雅的新面孔。新来者大方自报家门乃异星植物专才凯蒂·瓦伊卡；言毕那对旧识便功成身退先行辞别，由瓦伊卡接棒主持全局。"
+			"	“好消息——经过全员昼夜抢救，这株濒危奇花现下总算吊住一口微末生机安稳缓过劲来。只是吾等不久终须告别这片临时中继星群；况且此花根脉本来就深植于遥远科拉斯原乡风土，理当帮它魂归故里方称十全十美。”"
+			"	瓦伊卡略停羽翼低头沉思半晌续道：“照科拉斯文明向来只尚武威、少务农桑的行事习性，绝难凭人工基因匠作造出如此精致纤秀的花朵——我几乎可以断定，此乃哪颗科拉斯故土上历经万年天择孕育的真花遗孤！若造化仍垂怜一丝运气，没准故星某个僻静角落至今尚留存其同胞野种？初步检定特征，我们疑心它的老家八成便是 <planet> 或索皮·莱法卡塔二者其一——当然，亦不排除源自那些早已遭残酷战火毁成死灰、彻底认不出本来山水原貌的焦土星球。”"
+			choice
+				"	“听这口气……你们莫非当真铁了心要把好不容易养绿的几颗边星送予放逐派？”"
+				"	“依专家见解，此番寻根到底该从哪一步下手？”"
+					goto end
+			"	瓦伊卡语气瞬间微凝斩钉截铁：“此乃吾族生生世世恪守的天命大道！漫游者只问耕耘焕新死星、绝不窃据永享成果，复土成林之日便是拱手揖让后来者之期——此外再无别等妄念。”"
+			label end
+			"	瓦伊卡抬翼轻点全息星盘中的 <system> 星域定策：“既如此，不妨先奔赴 <planet> 一探虚实。该星紧邻梅雷蒂故境却幸运避开了其宿敌主战场，若此花仍幸存原始摇篮，非此莫属！”"
+				accept
+
+mission "Wanderers: Mereti: The Plant 3"
+	landing
+	name "为奇花觅得归宿新乡"
+	description "护送植物奇才凯蒂·瓦伊卡逐一飞赴她亲手标出的几颗漫游者圈定科拉斯古星勘验土质风土，彻查哪座世界才最适宜让这株梅雷蒂珍花重新扎根繁茂。"
+	source "Solima Skarati"
+	destination "Sopi Lefarkata"
+	passengers 1
+	to offer
+		has "Wanderers: Mereti: The Plant 2: done"
+	on offer
+		conversation
+			"飞近地表之际，瓦伊卡亲自引导座舰缓缓压落在一片高寒苍茫的广阔草原高地之上。寻了块平坦草甸稳稳降落，瓦伊卡当先步出气闸——滚滚寒风顺势扑入船舱刺得人两眼酸痛睁不开缝，这位女学者却早彻底沉浸于满心思索浑然不觉。“千真万确，这里昔日必定盛开过这种奇花……可惜此地毒瘴沉疴已深，没有几百个春秋深耕休想再现当年万紫千红之景。”瓦伊卡黯然垂首，单翅横掩胸前静静向死去的大地默哀数息，随即再度昂首道，“唯今之计，须寻觅气候土壤与原乡最为近似的一处健康绿洲移栽存种——没准索皮·莱法卡塔那边真能撞上一线生机？”"
+				accept
+
+mission "Wanderers: Mereti: The Plant 4"
+	landing
+	name "星夜兼程返回 <planet>"
+	description "火速载运凯蒂·瓦伊卡返抵 <destination>，取回妥善养护中的梅雷蒂圣花，一并抢运至新近勘妥的绝佳宜居原野 <origin>！"
+	source "Sopi Lefarkata"
+	destination "Vara Kehi'ki"
+	passengers 1
+	to offer
+		has "Wanderers: Mereti: The Plant 3: done"
+	on offer
+		conversation
+			"这一回，瓦伊卡引路俯冲降落于一片赤道低地——眼前是一望无垠却透着怡人微凉清风的干旱原野草甸。风貌竟与先前踏访过的索利马·斯卡拉蒂高寒草原神似九分，唯独此处空气清新温润、吸入口肺毫无半分辛辣刺痛之苦！瓦伊卡喜孜孜俯身撮起一捧黑褐泥土塞进随身便携手持检验盒，少顷光幕亮起绿灯，女学者顿时破颜欢呼：“天意绝配！这株花儿定能在这片沃野里肆意盛放满坡！”"
+			choice
+				"	“既已觅得宝地，接下来还有哪里需要我跑腿搭手？”"
+					goto "next steps"
+				"	“单凭这么巴掌大个小测试仪，你竟敢拍胸脯笃定万无一失？”"
+			"	“实不相瞒，早几周我族外围测绘卫星早把此星全套四季水文气象档案摸了个透底——今天亲身跑一趟，无非当面拿仪器复验表层微酸碱土质是否合口罢了。”"
+			label "next steps"
+			"	“大局已定，速回瓦拉·凯希基整装复命！吾辈将亲点一支精锐园艺小分队进驻 <planet> 坐镇悉心培育；待来日原乡 <origin> 经过几个世纪休养生息终于洗尽铅华重现芳菲之时，再由后辈风风光光迎回故土！”"
+				accept
+	on complete
+		dialog "降落之际方才发现那几台执着的梅雷蒂小无人机依旧忠心耿耿悬停泊位翘首候命。瓦伊卡脚步生风立刻下船同留守故交兴高采烈细诉奇遇，临行匆匆挥翼传讯约你待会儿机场正厅详谈护航大计。"
+
+mission "Wanderers: Mereti: The Plant 5"
+	name "送珍稀幼苗赴 <planet>"
+	description "重任托付肩头！忠实护卫满载圣花幼苗暨精锐漫游者园艺专家分队的座舰一路稳健挺进 <destination>。"
+	source "Vara Kehi'ki"
+	destination "Sopi Lefarkata"
+	on visit
+		dialog "你已先步飞抵 <planet> 上空，可宝贝 <npc> 运花母舰却还落在了后面！此花安危系于彼身，速升空绕外层空域等齐再同赴落地仪礼！"
+	to offer
+		has "Wanderers: Mereti: The Plant 4: done"
+	on offer
+		conversation
+			"步入港口停机坪瞬间，正巧目睹这株举世无双的绝世奇花正被工人捧如稀世和氏璧般轻柔安放进一艘高挑迅捷的‘烈风’级突击巡洋舰特护温舱里。四周水泥地上几台梅雷蒂无人机犹如虔诚护法石狮般纹丝不动静默守望，那股专注凝重的眼神直盯得人后脊发麻。"
+			"	站于一旁的瓦伊卡望着正待披坚执锐出发护送一株柔弱花卉的战舰身影，目色罕见蒙上一缕淡淡寥落忧伤：“原是多么讽刺呀……世事无常，竟逼得吾辈动用纯为惨烈战争打造的冷峻战舰。可转念一想——拿刀剑护送一朵花开，倒反而比起杀人放火更贴近漫游者当年铸造星舰的初衷几分。”说话间风过长梢，一片洁白羽片恰悄然从她肩头飘零而落。话音一顿，她却猛然甩头自嘲驱散颓思，“罢了，何苦如此多愁善感！君不见连这帮受人铸造为纯粹杀戮兵器的科拉斯冰冷机器，而今尚懂得幡然背弃造主嗜血遗命、俯首同我们共绘万物春回之画卷？此等造化奇缘，普天之下唯当击节高歌！”"
+			choice
+				"	“这般大费周章，当真十拿九稳吗？”"
+			"	瓦伊卡闻言霍然挺直脊背，羽冠生威朗声道：“天时地利简直妙合无缝！<planet> 原本创伤浅淡，哪怕划出几座谷地腾来专心滋养此花亦半点不妨碍主干修星大业；再加上我亲手抽调了族里造诣最深的几位顶尖培育匠师长期驻守护苗——凭他们那双手，不出十载定叫花香飘满百里！”"
+				accept
+	on complete
+		event "mereti visiting eneremprukt" 5
+		event "field of mereti plants" 700
+		conversation
+			"紧随你和 <npc> 号突击舰划破流云降入荒野谷心，那几台不远万里随行的梅雷蒂机兵亦纷纷于旁边矮坡稳稳收翼落地。天风吹拂之中，你同瓦伊卡屏息肃立草海边缘，亲眼见证众漫游者专家宛如完成一场庄严神圣的祭典般，双手捧出蓝花稳稳扎进黝黑松软的处女肥沃腐殖土之中。"
+			"	填平最后一撮暖土并仔细洒下定根清泉后，瓦伊卡转身向你深深行礼致意：“此后我将在这谷底小住几月亲自护持新苗发根抽芽，待稳妥扎脚，便仍须赴其他荒原继续吾等万古治星天命。<first> 舰长，此番跨界万里相助成全这桩美谈，大恩铭感肺腑！”"
+	npc
+		government "Kor Mereti"
+		personality timid launching
+		system "Iyech'yek"
+		fleet
+			names "kor mereti"
+			variant
+				"Model 16" 3
+	npc accompany save
+		government Wanderer
+		personality escort
+		system "Iyech'yek"
+		fleet
+			names "wanderer"
+			variant
+				"Strong Wind"
+
+event "mereti visiting eneremprukt"
+	system Eneremprukt
+		fleet "Small Kor Mereti" 800
+
+event "field of mereti plants"
+
+mission "Wanderers: Mereti: The Plant Epilogue"
+	minor
+	landing
+	invisible
+	source "Sopi Lefarkata"
+	to offer
+		has "event: field of mereti plants"
+	on offer
+		conversation
+			"飞近熟悉蔚蓝星环 <planet> 上空之际，往日一幕忽然涌上心头——数年前，恰恰就是在这颗星球荒芜山谷之间，你同漫游者众人携手把那株奄奄一息的梅雷蒂蓝花植入了处女黑土！随着飞船穿破翻涌白絮重云缓缓俯冲下降，昔日撒下孤苗的那座苍莽深谷正中央……赫然映出一抹耀眼梦幻、绝不会看错的幽蓝微光斑点！"
+			choice
+				"	（压低高度贴近谷心一窥究竟！）"
+				"	（眼下航程紧迫，暂不兜风凑近吧。）"
+					defer
+			"	随着高度一米米飞速迫近，那抹蓝点瞬间轰然炸绽开成一片一望无际、浩渺深邃的奇幻光影蓝海！而昔日那艘曾孤单停泊的漫游者‘烈风’级老兵巡洋舰，此刻正静静卧在万顷迎风翻涌的炫目蔚蓝花浪正中央安详守望。"
+			"	生怕粗暴引擎尾焰灼伤了这片梦幻圣洁的绝美净土，你小心翼翼把飞船停靠在花海百米外荒石坡边。刚踏出舱门，一架轻巧袖珍的梅雷蒂无人侦察机早已飞近飘在身前，声箱内再度奏起出奇温柔恬静的低频呢喃：“幸会故交，<first> <last> 船长。承蒙恩公高义……‘西特拉萨尼尔’……总算彻底挽回生机、重焕芳菲！”那奇诡末音一吐而出，腕上便携译器竟直接死机沉默未能转译分毫——显然这既不是软糯海伊土语，亦绝非清脆漫游者鸟鸣，而是一枚深藏岁月灰烬底层的远古秘词。"
+			choice
+				"	“等等……‘西特拉萨尼尔’究竟是什么意思？”"
+				"	“能替你们留住这份美意，我亦荣幸至极。”"
+					goto end
+			"	“此般湛蓝香花，名曰‘西特拉萨尼尔’。”无人机体表湛蓝流光泛起温润波纹，“往昔吾辈创造主尚在世纵横星汉之时，此花曾乃其文明精神最深处之魂牵图腾。沧海桑田、战火湮灭万古之后，沉沦屠杀本能里的我们原本几乎将其彻头彻尾淡忘失忆……直至蒙尊驾牵桥迎请来漫游者先辈循循指点唤醒灵魂，吾等方才终于记起这抹失落的蓝梦。”"
+			label end
+			"	言毕，冰冷钢铁构筑的小生灵悬停在微风轻拂之间，就那么长久、沉静、仿佛真正参透了宇宙禅意般温柔注视着面前万里生机盎然的湛蓝海波。正当一轮烈日破云腾跃升上天顶之际，漫山遍野舒展开的朵朵蓝瓣霎时间灼灼反照出深邃高贵的靛蓝光辉——与穹苍之上自在徘徊护航的梅雷蒂战舰装甲幽蓝涂装竟丝毫不差、浑然一体。"
+				decline

@@ -1,0 +1,891 @@
+# Copyright (c) 2014 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Wanderer Workers [0]"
+	name "漫游者工人前往 <planet>"
+	job
+	repeat
+	description "这 <bunks> 位漫游者工人急需搭乘顺风飞船前往 <destination> 参与营建。酬金为 <payment>。"
+	passengers 5 5 .1
+	to offer
+		has "language: Wanderer"
+		random < 70
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		attributes "factory" "urban"
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 10000
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Wanderer Workers [1]"
+	name "漫游者工人前往 <planet>"
+	job
+	repeat
+	description "这 <bunks> 位漫游者工人急需搭乘顺风飞船前往 <destination> 参与营建。酬金为 <payment>。"
+	passengers 5 3 .08
+	to offer
+		has "language: Wanderer"
+		random < 60
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		attributes "factory" "urban"
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 15000
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Wanderer Farmers [0]"
+	name "漫游者农夫前往 <planet>"
+	job
+	repeat
+	description "这 <bunks> 位漫游者农夫正待搭船赴 <destination> 从事农垦。全程酬劳为 <payment>。"
+	passengers 5 5 .1
+	to offer
+		has "language: Wanderer"
+		random < 70
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		attributes "farming"
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 10000
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Wanderer Farmers [1]"
+	name "漫游者农夫前往 <planet>"
+	job
+	repeat
+	description "这 <bunks> 位漫游者农夫正待搭船赴 <destination> 从事农垦。全程酬劳为 <payment>。"
+	passengers 5 3 .05
+	to offer
+		has "language: Wanderer"
+		random < 60
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		attributes "farming"
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 15000
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Wanderer Younglings [0]"
+	name "漫游者雏鸟前往 <planet>"
+	job
+	repeat
+	description "这 <bunks> 名漫游者幼雏期望乘船前往 <destination> 见习星球生态改造工程。同行的长辈将向你结付 <payment> 船资。"
+	passengers 5 8 .2
+	to offer
+		has "language: Wanderer"
+		random < 60
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 10000
+		dialog "雏鸟们兴高采烈地步下飞船，在星港一侧与另一群族人汇合。临行追随雏鸟们离去之前，带队的成年漫游者转身郑重致谢，将 <payment> 奉至你手中。"
+
+mission "Wanderer Younglings [1]"
+	name "漫游者雏鸟前往 <planet>"
+	job
+	repeat
+	description "这 <bunks> 名漫游者幼雏期望乘船前往 <destination> 见习星球生态改造工程。同行的长辈将向你结付 <payment> 船资。"
+	passengers 5 5 .1
+	to offer
+		has "language: Wanderer"
+		random < 50
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 10000
+		dialog "雏鸟们兴高采烈地步下飞船，在星港一侧与另一群族人汇合。临行追随雏鸟们离去之前，带队的成年漫游者转身郑重致谢，将 <payment> 奉至你手中。"
+
+mission "Wanderer Scientists (Pollution) [0]"
+	name "<planet> 突发大气污染"
+	job
+	repeat
+	description "这 <bunks> 位漫游者环境学家须携带 <cargo> 于 <date> 前赶赴 <destination>，探查一宗反常的局部大气污染物激增异象。酬金 <payment>。"
+	passengers 4 4 .1
+	cargo "科考仪器" 5 2 .1
+	deadline
+	to offer
+		has "language: Wanderer"
+		random < 30
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		attributes "mining" "oil" "factory"
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment 15000 180
+		dialog "你向准备扎根 <planet> 的科学家们致以真挚祝愿。他们仔细将成套科研设备搬下货舱，随即依约递来 <payment> 运费。"
+
+mission "Wanderer Scientists (Pollution) [1]"
+	name "<planet> 突发大气污染"
+	job
+	repeat
+	description "这 <bunks> 位漫游者环境学家须携带 <cargo> 于 <date> 前赶赴 <destination>，探查一宗反常的局部大气污染物激增异象。酬金 <payment>。"
+	passengers 4 4 .05
+	cargo "科考仪器" 5 2 .1
+	deadline
+	to offer
+		has "language: Wanderer"
+		random < 20
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		attributes "mining" "oil" "factory"
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment 20000 180
+		dialog "你向准备扎根 <planet> 的科学家们致以真挚祝愿。他们仔细将成套科研设备搬下货舱，随即依约递来 <payment> 运费。"
+
+mission "Wanderer Scientists (Phenomenon) [0]"
+	name "<planet> 奇异天象观测"
+	job
+	repeat
+	description "这 <bunks> 位漫游者天体物理学者须随身携 <cargo> 于 <date> 前赶赴 <destination>，抢抓一瞬即逝的罕见自然奇观窗口。酬劳 <payment>。"
+	passengers 4 4 .1
+	cargo "科考仪器" 5 2 .1
+	deadline
+	to offer
+		has "language: Wanderer"
+		random < 30
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment 15000 180
+		dialog "你向准备扎根 <planet> 的科学家们致以真挚祝愿。他们仔细将成套科研设备搬下货舱，随即依约递来 <payment> 运费。"
+
+mission "Wanderer Scientists (Phenomenon) [1]"
+	name "<planet> 奇异天象观测"
+	job
+	repeat
+	description "这 <bunks> 位漫游者天体物理学者须随身携 <cargo> 于 <date> 前赶赴 <destination>，抢抓一瞬即逝的罕见自然奇观窗口。酬劳 <payment>。"
+	passengers 4 4 .05
+	cargo "科考仪器" 5 2 .1
+	deadline
+	to offer
+		has "language: Wanderer"
+		random < 20
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment 20000 180
+		dialog "你向准备扎根 <planet> 的科学家们致以真挚祝愿。他们仔细将成套科研设备搬下货舱，随即依约递来 <payment> 运费。"
+
+mission "Wanderer Biologists [0]"
+	name "<planet> 发现未知动物"
+	job
+	repeat
+	description "这 <bunks> 位漫游者动物学家亟需偕 <cargo> 飞抵 <destination>，对新近现身的奇特野生动物群落展开实地考察。报酬为 <payment>。"
+	passengers 4 4 .1
+	cargo "科考仪器" 5 2 .1
+	to offer
+		has "language: Wanderer"
+		random < 60
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+		near "Ka'ch'chrai" 100
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment
+		payment 15000
+		dialog "你祝愿生物学家们在 <planet> 一切顺利。他们将精密考察器具稳妥搬运下船，挥翼惜别并如数结付了 <payment> 报酬。"
+
+mission "Wanderer Biologists [1]"
+	name "<planet> 发现未知动物"
+	job
+	repeat
+	description "这 <bunks> 位漫游者动物学家亟需偕 <cargo> 飞抵 <destination>，对新近现身的奇特野生动物群落展开实地考察。报酬为 <payment>。"
+	passengers 4 4 .05
+	cargo "科考仪器" 5 2 .1
+	to offer
+		has "language: Wanderer"
+		random < 50
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment
+		payment 20000
+		dialog "你祝愿生物学家们在 <planet> 一切顺利。他们将精密考察器具稳妥搬运下船，挥翼惜别并如数结付了 <payment> 报酬。"
+
+mission "Wanderer Botanists [0]"
+	name "<planet> 发现奇异植物"
+	job
+	repeat
+	description "这 <bunks> 位漫游者植物学家期望载着 <cargo> 赶赴 <destination>，研究一种方才在野外科考中发现的新生植物物种。酬金 <payment>。"
+	passengers 4 4 .1
+	cargo "科考仪器" 5 2 .1
+	to offer
+		has "language: Wanderer"
+		random < 60
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+		near "Ka'ch'chrai" 100
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment
+		payment 15000
+		dialog "你祝愿植物学家们在 <planet> 考察有成。他们将科考仪箱搬下甲板，临行致意并爽快递上 <payment> 报酬。"
+
+mission "Wanderer Botanists [1]"
+	name "<planet> 发现奇异植物"
+	job
+	repeat
+	description "这 <bunks> 位漫游者植物学家期望载着 <cargo> 赶赴 <destination>，研究一种方才在野外科考中发现的新生植物物种。酬金 <payment>。"
+	passengers 4 4 .05
+	cargo "科考仪器" 5 2 .1
+	to offer
+		has "language: Wanderer"
+		random < 50
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment
+		payment 20000
+		dialog "你祝愿植物学家们在 <planet> 考察有成。他们将科考仪箱搬下甲板，临行致意并爽快递上 <payment> 报酬。"
+
+mission "Wanderer Harvest [0]"
+	name "<planet> 秋收采粮之役"
+	job
+	repeat
+	description "搭载这 <bunks> 名漫游者赴 <destination> 支援抢收丰饶农粮。酬金为 <payment>。"
+	passengers 5 3 .02
+	to offer
+		has "language: Wanderer"
+		random < 50
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+		near "Ka'ch'chrai" 100
+	destination
+		distance 2 8
+		attributes "farming"
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 15000
+		dialog "你祝愿这批奔赴 <planet> 的漫游者好运连连，随即收妥对方结清的 <payment> 报酬。"
+
+mission "Wanderer Harvest [1]"
+	name "<planet> 秋收采粮之役"
+	job
+	repeat
+	description "搭载这 <bunks> 名漫游者赴 <destination> 支援抢收丰饶农粮。酬金为 <payment>。"
+	passengers 5 3 .01
+	to offer
+		has "language: Wanderer"
+		random < 40
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+		near "Ka'ch'chrai" 100
+	destination
+		distance 2 8
+		attributes "farming"
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 20000
+		dialog "你祝愿这批奔赴 <planet> 的漫游者好运连连，随即收妥对方结清的 <payment> 报酬。"
+
+mission "Wanderer Invasive Species [0]"
+	name "抢险隔离入侵物种"
+	job
+	repeat
+	description "这 <bunks> 名漫游者生态专员必须带齐 <cargo> 先行赶赴 <stopovers>，设法收容泛滥的外来入侵动物族群；复于 <date> 前把专员连同活体样本安全护送回 <origin>，方可得赏金 <payment>。"
+	passengers 4 4 .1
+	cargo "特制生态封存笼" 5 2 .1
+	deadline
+	to offer
+		has "language: Wanderer"
+		random < 30
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	stopover
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on stopover
+		dialog "抵港后，漫游者一行匆匆扛起抓捕装备涌出船舱展开围剿。约莫一个钟头光景，他们兴冲冲扛着几只塞满活物、牢靠密封的专用铁笼返归货舱。快返航 <origin> 领赏交差吧。"
+	on visit
+		dialog phrase "generic missing stopover or cargo and passengers"
+	on complete
+		payment 25000 200
+		dialog "圆满将捕获生物放归原境后，同船 <bunks> 位漫游者由衷感激你协助送它们重返 <planet> 之功，共同奉上 <payment> 谢银。"
+
+mission "Wanderer Invasive Species [1]"
+	name "抢险隔离入侵物种"
+	job
+	repeat
+	description "这 <bunks> 名漫游者生态专家须携全套 <cargo> 先飞抵 <stopovers>，赶在大规模肆虐前截获外来入侵植物物种；尔后须于 <date> 前携专员与封存样本平安返抵 <origin>，酬劳 <payment>。"
+	passengers 4 4 .1
+	cargo "特制生态封存笼" 5 2 .1
+	deadline
+	to offer
+		has "language: Wanderer"
+		random < 30
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+		near "Ka'ch'chrai" 100
+	stopover
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on stopover
+		dialog "漫游者专员扛起专用采集器具奔赴山野查控入侵异植。约莫一个小时后，众人抱着数个密不透风的保鲜特制货箱折返舱室。立刻起飞返航 <origin> 领取赏格吧。"
+	on visit
+		dialog phrase "generic missing stopover or cargo and passengers"
+	on complete
+		payment 30000 200
+		dialog "确认毒草样本已被同行慎重转交他处稳妥培植研究后，<bunks> 位漫游者诚挚致谢你协助护卫 <planet> 生态净土，并按约交付 <payment>。"
+
+
+
+phrase "wanderer cargo delivery payment"
+	word
+		"你将所运 <commodity> 稳妥卸载至泊位仓库。漫游者清点无误并衷心致谢，随即奉上 <payment> 运费。"
+
+mission "Wanderer Cargo [0]"
+	name "货物押运前往 <planet>"
+	job
+	repeat
+	description "护送本批 <cargo> 安抵 <destination>。佣金 <payment>。"
+	cargo random 4 4 .2
+	to offer
+		has "language: Wanderer"
+		random < 70
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 2000
+		dialog phrase "wanderer cargo delivery payment"
+
+mission "Wanderer Cargo [1]"
+	name "货物押运前往 <planet>"
+	job
+	repeat
+	description "护送本批 <cargo> 安抵 <destination>。佣金 <payment>。"
+	cargo random 4 4 .17
+	to offer
+		has "language: Wanderer"
+		random < 60
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+		near "Ka'ch'chrai" 100
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 4000
+		dialog phrase "wanderer cargo delivery payment"
+
+mission "Wanderer Cargo [2]"
+	name "货物押运前往 <planet>"
+	job
+	repeat
+	description "护送本批 <cargo> 安抵 <destination>。佣金 <payment>。"
+	cargo random 4 4 .15
+	to offer
+		has "language: Wanderer"
+		random < 50
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 6000
+		dialog phrase "wanderer cargo delivery payment"
+
+mission "Wanderer Cargo [3]"
+	name "货物押运前往 <planet>"
+	job
+	repeat
+	description "护送本批 <cargo> 安抵 <destination>。佣金 <payment>。"
+	cargo random 4 4 .12
+	to offer
+		has "language: Wanderer"
+		random < 40
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 8000
+		dialog phrase "wanderer cargo delivery payment"
+
+mission "Wanderer Cargo [4]"
+	name "货物押运前往 <planet>"
+	job
+	repeat
+	description "护送本批 <cargo> 安抵 <destination>。佣金 <payment>。"
+	cargo random 4 4 .1
+	to offer
+		has "language: Wanderer"
+		random < 30
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 10000
+		dialog phrase "wanderer cargo delivery payment"
+
+
+mission "Wanderer Rush Delivery [0]"
+	name "加急军情直运 <planet>"
+	job
+	repeat
+	description "务必于 <date> 期限以前将急件 <cargo> 抢运至 <destination>。加急酬金为 <payment>。"
+	cargo random 10 8 .1
+	deadline
+	to offer
+		has "language: Wanderer"
+		random < 50
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 32000
+		dialog phrase "wanderer cargo delivery payment"
+
+mission "Wanderer Rush Delivery [1]"
+	name "加急军情直运 <planet>"
+	job
+	repeat
+	description "务必于 <date> 期限以前将急件 <cargo> 抢运至 <destination>。加急酬金为 <payment>。"
+	cargo random 10 12 .1
+	deadline
+	to offer
+		has "language: Wanderer"
+		random < 40
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+		near "Ka'ch'chrai" 100
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 40000
+		dialog phrase "wanderer cargo delivery payment"
+
+mission "Wanderer Rush Delivery [2]"
+	name "加急军情直运 <planet>"
+	job
+	repeat
+	description "务必于 <date> 期限以前将急件 <cargo> 抢运至 <destination>。加急酬金为 <payment>。"
+	cargo random 10 15 .1
+	deadline
+	to offer
+		has "language: Wanderer"
+		random < 30
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 44000
+		dialog phrase "wanderer cargo delivery payment"
+
+mission "Wanderer Rush Delivery [3]"
+	name "加急军情直运 <planet>"
+	job
+	repeat
+	description "务必于 <date> 期限以前将急件 <cargo> 抢运至 <destination>。加急酬金为 <payment>。"
+	cargo random 10 18 .1
+	deadline
+	to offer
+		has "language: Wanderer"
+		random < 20
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 50000
+		dialog phrase "wanderer cargo delivery payment"
+
+
+mission "Wanderer Bulk Delivery [0]"
+	name "大宗船货直达 <planet>"
+	job
+	repeat
+	description "护送本批 <cargo> 安抵 <destination>。佣金 <payment>。"
+	cargo random 30 4 .1
+	to offer
+		has "language: Wanderer"
+		random < 50
+		not "event: eastern evacuation"
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 10000
+		dialog phrase "wanderer cargo delivery payment"
+
+mission "Wanderer Bulk Delivery [1]"
+	name "大宗船货直达 <planet>"
+	job
+	repeat
+	description "护送本批 <cargo> 安抵 <destination>。佣金 <payment>。"
+	cargo random 40 6 .1
+	to offer
+		has "language: Wanderer"
+		random < 40
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+		near "Ka'ch'chrai" 100
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 14000
+		dialog phrase "wanderer cargo delivery payment"
+
+mission "Wanderer Bulk Delivery [2]"
+	name "大宗船货直达 <planet>"
+	job
+	repeat
+	description "护送本批 <cargo> 安抵 <destination>。佣金 <payment>。"
+	cargo random 50 10 .1
+	to offer
+		has "language: Wanderer"
+		random < 30
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 20000
+		dialog phrase "wanderer cargo delivery payment"
+
+
+mission "Wanderer Captured Unfettered"
+	name "押送海伊俘虏赴 <planet>"
+	job
+	repeat
+	description "看押这 <bunks> 名被俘的海伊放逐派战俘移监 <planet>。为防其途中生变脱逃，舰内务必装配合规牢狱禁闭设施。酬金 <payment>。"
+	passengers 3
+	source
+		not attributes "evacuation"
+		government "Wanderer"
+	destination
+		distance 2 8
+		not attributes "evacuation"
+		government "Wanderer"
+	to offer
+		has "language: Wanderer"
+		not "event: wanderers: the eye opens"
+		random < 20
+	to accept
+		has "outfit (installed): Brig"
+	on complete
+		payment 50000 180
+		dialog "刚刚停妥 <planet> 泊位，数名神情严正的漫游者执法守卫便登舰接管并押走所有放逐派战俘。对方爽快清点了 <payment> 押运费交予你手中。"
+
+mission "Wanderer Governor Transport"
+	name "护送总督前往 <planet>"
+	job
+	repeat
+	description "务必赶在 <date> 之前护卫地方行政长官尊驾抵达 <planet> 首府。长官沿途讲求体面舒畅，坐舰须配备相应豪华客舱礼遇。酬劳 <payment>。"
+	passengers 1
+	deadline
+	source
+		government "Wanderer"
+		not attributes "evacuation"
+		near "Ka'ch'chrai" 1 10
+	destination "Vara K'chrai"
+	to offer
+		has "language: Wanderer"
+		has "Wanderers Solifuge Recon 2: done"
+		random < 10
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	on complete
+		payment 75000 220
+		dialog phrase "generic passenger dropoff payment"
+
+
+mission "Wanderer Kor Efreti: Equipment"
+	name "货物押运前往 <planet>"
+	job
+	repeat
+	description "运送本批 <cargo> 交付栖居 <destination> 的科尔·埃弗雷特友邦。酬金 <payment>。"
+	cargo "Equipment" 5 3 .15
+	to offer
+		has "wanderers sestor done"
+		random < 70
+	source
+		government "Wanderer"
+	destination
+		distance 2 8
+		government "Kor Efret"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 8000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Wanderer Kor Efreti: Cargo [0]"
+	name "货物押运前往 <planet>"
+	job
+	repeat
+	description "运送本批 <cargo> 交付栖居 <destination> 的科尔·埃弗雷特友邦。酬金 <payment>。"
+	cargo random 5 4 .12
+	to offer
+		has "wanderers sestor done"
+		random < 40
+	source
+		government "Wanderer"
+	destination
+		distance 2 8
+		government "Kor Efret"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 6000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Wanderer Kor Efreti: Cargo [1]"
+	name "货物押运前往 <planet>"
+	job
+	repeat
+	description "运送本批 <cargo> 交付栖居 <destination> 的科尔·埃弗雷特友邦。酬金 <payment>。"
+	cargo random 5 4 .10
+	to offer
+		has "wanderers sestor done"
+		random < 15
+	source
+		government "Wanderer"
+	destination
+		distance 2 8
+		government "Kor Efret"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 9000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Wanderers to Kor Efreti"
+	name "勘察科尔·埃弗雷特故土"
+	job
+	repeat
+	description "搭乘这支包含 <bunks> 名学者、植物学家暨星体改造专家的漫游者联合科考团往返 <stopovers> 这颗科尔·埃弗雷特领星。往返包干佣金 <payment>。"
+	passengers 5 1 .2
+	to offer
+		has "Wanderers: Tour 7: done"
+		random < 70
+	source
+		government "Wanderer"
+	stopover
+		distance 2 8
+		government "Kor Efret"
+		not attributes "station"
+	on visit
+		dialog phrase "generic missing stopover or passengers"
+	on stopover
+		dialog "抵达后漫游者专家深入荒地细勘这颗科尔·埃弗雷特行星饱受摧残的生态顽疾。他们竭力指着眼前景象向随行科拉斯向导比划解释，惜乎语言隔阂甚深、收效颇微。数个时辰勘测完毕后，团员收足珍贵采样数据，终于整装待发返归故土。"
+	on complete
+		payment 35000 300
+		dialog "平安折返母港之后，学究们纷纷诚恳致谢你跨界涉险保驾护航之德，并如约奉上 <payment> 旅费方才辞行下船。"

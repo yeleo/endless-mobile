@@ -1,0 +1,3092 @@
+# Copyright (c) 2015 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "First Contact: Wanderer (Before Hai)"
+	landing
+	source
+		attributes "wanderer"
+	to offer
+		not "First Contact: Hai: offered"
+		not "First Contact: Unfettered: offered"
+	on offer
+		conversation
+			"这个智慧物种的其他星球皆对你闭门拒客，唯独此处释放出一丝谨慎的善意。甫一接近星港空域，一群小巧而极其灵巧的巡逻舰便升空迎候，将你稳稳护送进一座指定停机坪；几分钟后，数名外星生命体朝你的飞船缓步走来。"
+			"	这是一种形似巨禽的智慧生命，躯干几乎与人类等高，收拢的双翼却高耸在头顶之上。它们从高空俯冲盘旋，绕着飞船仔细打量一圈后轻盈落于舱门旁，静候你开启气闸。它们身上未见任何武装，但趾间那八九厘米长的锐利钩爪依然透着冷冽的锋芒。"
+			"	你怀着忐忑打开舱门向它们致意。为首的外星巨禽喉间发出清脆的鸣啭与咔哒声，你完全无法理解其中的含义。"
+			choice
+				"	“你好，我怀着和平的意愿而来。”"
+				"	“我叫 <first>，很高兴见到你们。”"
+			"	你开口时，那名外星领队微微前倾身躯，仿佛全神贯注地在破译你的音节。“Iyik'ka'ak kareek elik, ek karu karai kavet。”它如是说道。你摇头示意听不懂，再次尝试用母语缓缓表述。它依然屏息倾听，神情专注。"
+			"	身旁几名同伴同样带着浓厚的好奇审视着你。终于，其中一名转头对领队说了一句：“Ek kalek kiro suk i'hai, sek speru siyek ka'hai esek'ru fer'ek。”领队张开宽大的翅膀掌面朝上示意，第二名外星人随即上前一步，用一种截然不同的语言对你开口——那声调完全没有半点鸟鸣的影子。事实上，听它发音时那股生涩费力的劲头，你怀疑它正勉强讲着另一种外星智慧物种的语言。可惜的是，这种语言于你而言同样宛如天书。"
+			"	它们又尝试了几轮比划交流，始终无法跨过语言鸿沟。最终其余同伴陆续散去，唯独领队留了下来，朝着星港另一侧做出一个舒展的大手势，似乎在盛情邀请你随意参观。"
+				decline
+
+
+
+mission "First Contact: Wanderer"
+	landing
+	name "寻找海伊族译员？"
+	description "海伊星域北方的那个神秘物种似乎通晓海伊语。倘若能寻得一位愿做翻译的海伊人，或许便能与他们展开对话。"
+	source
+		attributes "wanderer"
+	to offer
+		or
+			has "First Contact: Hai: offered"
+			has "First Contact: Unfettered: offered"
+	to complete
+		has "Wanderers: Diplomacy: offered"
+	on offer
+		log "在人类星域北方邂逅了一支形似巨禽的外星文明。他们除母语之外似乎还通晓海伊语，若请海伊译员从中斡旋，或可打通沟通之途。"
+		conversation
+			branch revisit
+				has "First Contact: Wanderer (Before Hai): offered"
+			"这个智慧物种的其他星球皆对你闭门拒客，唯独此处释放出一丝谨慎的善意。甫一接近星港空域，一群小巧而极其灵巧的巡逻舰便升空迎候，将你稳稳护送进一座指定停机坪；几分钟后，数名外星生命体朝你的飞船缓步走来。"
+			"	这是一种形似巨禽的智慧生命，躯干几乎与人类等高，收拢的双翼却高耸在头顶之上。它们从高空俯冲盘旋，绕着飞船仔细打量一圈后轻盈落于舱门旁，静候你开启气闸。它们身上未见任何武装，但趾间那八九厘米长的锐利钩爪依然透着冷冽的锋芒。"
+			"	你怀着忐忑打开舱门向它们致意。为首的外星巨禽喉间发出清脆的鸣啭与咔哒声，你完全无法理解其中的含义。"
+			choice
+				"	“你好，我怀着和平的意愿而来。”"
+				"	“我叫 <first>，很高兴见到你们。”"
+			"	你开口时，那名外星领队微微前倾身躯，仿佛全神贯注地在破译你的音节。“Iyik'ka'ak kareek elik, ek karu karai kavet。”它如是说道。你摇头示意听不懂，再次尝试用母语缓缓表述。它依然屏息倾听，神情专注。"
+				goto hai
+			
+			label revisit
+			"一如上次，一小队灵巧的外星巡逻机将你护送降落，几名外星使者随后走近舱门等待你的问候。你们依旧言语不通，不过那位领队神情凝注，显然仍在竭力捕捉你字句间的规律。"
+			
+			label hai
+			"	身旁几名同伴带着好奇端详着你。片刻后，其中一位对领队道：“Ek kalek kiro suk i'hai, sek speru siyek ka'hai esek'ru fer'ek。”领队舒展翼掌应允，第二名外星人迈步上前，改用另一种语言试探着发声。刹那间，你猛然警醒——那竟是海伊族的语言！尽管对方发声极为艰难，带着浓重粗粝的口音，但那绝不会错，正是海伊语。"
+			"	“海伊语？你会说海伊语吗？”你脱口问道，同时双手举到耳畔比出海伊族那对啮齿类大耳朵的轮廓。"
+			"	“Iy, ka'hai！”那外星使者闻言振翅沙沙作响，似乎难掩惊喜，“Speru ek ka'hai？”然而就在同一时刻，另一名同族使者却警觉地后退半步，朝你亮出并屈伸起锋锐的脚爪。你心头一凛——看来“海伊”这两个字在此地未必全然象征着友善。"
+			choice
+				"	“抱歉，我不会说海伊语。”"
+				"	“这里有海伊人吗？”"
+			"	方才说话那位再次发声，连比带划地模拟出你的飞船升空离去又复返降落的轨迹，接着指向气闸，学着你刚才的动作比出海伊族长耳朵的手势。你领悟过来——它是在叫你回去寻一位通晓语言的海伊译员同行至此。"
+				accept
+	on visit
+		dialog "你的飞船被那群巨禽般的外星人团团围住。当你踏上地面时，其中一位一眼认出了你，随即用覆羽的上肢再度比出类似海伊大耳的手势，仿佛在急切追问：“Ka'hai？”你只得无奈摇头——你空手而归，身边并无海伊译员同行。看来在重返此地之前，你必须先去拜访海伊族，恳请一位愿意同行的使者。"
+
+
+
+mission "Discovered Wanderer Space"
+	landing
+	invisible
+	non-blocking
+	source
+		government "Wanderer"
+	on offer
+		event "label wanderer space"
+		fail
+
+event "label wanderer space"
+	galaxy "label wanderers"
+		sprite "label/wanderers"
+
+
+mission "Wanderers: Unfettered Diplomat"
+	landing
+	source
+		attributes "unfettered"
+	to offer
+		has "First Contact: Wanderer: offered"
+		has "First Contact: Unfettered: offered"
+		not "unfettered know of wanderers"
+		not "Wanderers: Hai Diplomat: offered"
+		not "Wanderers: Diplomacy: offered"
+	on offer
+		conversation
+			"海伊星域以北的异星来客似乎懂得海伊语。是否要就在这附近物色一位通译人选？"
+			branch hai
+				has "First Contact: Hai"
+			choice
+				"	（好。）"
+					goto try
+				"	（眼下航程紧迫，暂不兜风凑近吧。）"
+					defer
+			label hai
+			choice
+				"	（好。）"
+				"	（不必了，南边其他海伊星球的人选或许更为妥当。）"
+					decline
+			label try
+			"	你在星港四处寻访当地政府机构的踪迹。兜转良久，一名海伊人主动走上前搭话：“你迷路了，无毛猿猴。你在找什么？”"
+			choice
+				"	“请问我该去哪里拜会本地官员？”"
+				"	“请问我在哪里能聘请一位译员？”"
+					goto interpreter
+				"	“我还好，谢谢关心。”"
+					goto decline
+			"	那名海伊人挑眉道：“若你求见执政官的理由足够分量，我便带你过去。”"
+			"	“我正在找一位海伊语译员。”你答道。"
+			label interpreter
+			"	她疑惑地歪头打量着你：“找译员作甚？你分明能听懂我的话，不是么？”"
+			choice
+				"	“我需要一位译员，去和更北方疆域里的那些外星种族沟通。”"
+				"	“仔细想想，我还是自己直接去找一位地方长官谈谈吧。”"
+					goto decline
+			"	海伊女官皱起鼻尖轻哼一声：“愚蠢的小猴子，我们早就接触过北边那些异族了，根本无需再派什么多余的使节。”"
+			choice
+				"	“即便如此，能否还是请你们拨派一位译员相助？”"
+				"	“我明白了。”"
+					goto end
+			"	“你根本不需要译员。你唯一需要知道的，就是北方那帮异族毫无打交道的价值。”"
+			label end
+			"	那名海伊人头也不回地大步离去，把你独自晾在喧嚣的星港中。"
+				decline
+			label decline
+			"	那名海伊人嗤笑一声：“若既非求助于我族，亦非前来效力，那海伊疆域便不欢迎你的逗留。”她拂袖而去，你又在星港徒劳找了一个小时，只得悻悻返回飞船。"
+				decline
+
+
+
+mission "Wanderers: Hai Diplomat"
+	landing
+	name "海伊外交使节"
+	description "前往海伊母星接上一位资深外交官，协助你与漫游者建立沟通桥梁。"
+	source
+		not planet "Hai-home"
+		attributes "hai"
+	destination "Hai-home"
+	clearance
+	to offer
+		has "First Contact: Wanderer: offered"
+		has "First Contact: Hai: offered"
+		not "Wanderers: Diplomacy: offered"
+	on offer
+		conversation
+			"海伊星域以北的异星来客似乎懂得海伊语。是否要就在这附近物色一位通译人选？"
+			choice
+				"	（好。）"
+				"	（眼下航程紧迫，暂不兜风凑近吧。）"
+					defer
+			"	你设法联络上了地方总督府，然而对方听罢原委后只正色道：“首次正式建交？人类，这等大事岂是随便哪位海伊公民能担纲的？你必须亲赴我族母星，请一位正式外交使节随行。我会提前发讯通报，让他们准备迎候。”"
+				accept
+	on accept
+		"reputation: Hai" >?= 20
+		"reputation: Hai (Wormhole Access)" >?= 20
+		"reputation: Hai Merchant" >?= 20
+		"reputation: Hai Merchant (Human)" >?= 20
+		"reputation: Hai Merchant (Sympathizers)" >?= 20
+		"reputation: Hai" += 30
+		"reputation: Hai (Wormhole Access)" += 30
+		"reputation: Hai Merchant" += 30
+		"reputation: Hai Merchant (Human)" += 30
+		"reputation: Hai Merchant (Sympathizers)" += 30
+
+
+
+mission "Wanderers: Diplomacy"
+	landing
+	name "漫游者建交之旅"
+	description "搭载熟悉双方历史的海伊使节前往漫游者母星，迈出正式沟通的第一步。"
+	source "Hai-home"
+	destination "Vara K'chrai"
+	clearance
+	passengers 1
+	to offer
+		has "First Contact: Wanderer: offered"
+	on offer
+		log "People" "Sayari" "一位名为萨亚里的海伊女外交官曾于一个世纪前出使人类政府（只是人类社会对此毫无公开记载）。如今，海伊政权正式委任她兼任驻漫游者使节与随行译员。"
+		conversation
+			"接近海伊母星之际，你向海伊政府递交照会，请求派遣一位大使协助联系北方懂得海伊语的异星文明。对方反应极快，立刻引导你的飞船降落在一座政府专属机库。一名海伊外交官早已立于舱梯旁，探出一只毛茸茸的前爪向你致意：“我叫萨亚里。百年前，我曾是海伊派驻人类政府的特使。”"
+			"	据你所知，人类共和国从始至终都未曾公开提及过海伊族，更别提承认曾接待过来自深空的外交特使。"
+				to display
+					not "hai space start"
+			choice
+				"	“等一下，人类共和国高层早就知道海伊族的存在？我在发现那座虫洞之前，甚至连半点确凿风声都没听过！”"
+					to display
+						not "hai space start"
+				"	“等一下……人类共和国竟然早已知晓海伊人的存在？”"
+					to display
+						has "hai space start"
+				"	“很荣幸见到您，不知您是否愿意随我动身启程？”"
+					goto travel
+			
+			"	她发出一阵海伊族特有的轻快叽喳笑声：“正是如此。当年人类高层与我族同样忧虑——倘若世人得知此间还有一片和平富饶的星域，排山倒海的移民浪潮定将瞬间决堤。于是双方秘密缔约，让海伊星域始终隐于幕后：只留给少数勇敢的探索者去发现，却绝难被普罗大众轻易寻得，好让我族能有充裕时间消化缓慢渗入的人类移民。”"
+			"	“原来随我同行的译员便是阁下？”你问道。"
+			label travel
+			"	“不错。”她颔首道，“若那支北方异族肯容我栖身，我便打算在他们那里长期驻节，架起两族之间的桥梁。我已经垂垂老矣，正亟需一桩如此恢宏的新奇事业，好为残年再添几分光彩。”话音未落，你留意到她鼻吻与面颊上的绒毛已由棕色褪成银灰——一如地球生灵的霜鬓，岁月也在海伊长者身上刻下了痕迹。"
+			choice
+				"	“能与如此德高望重的使节同行，实乃莫大荣幸！我们这就启程拜访那支文明吧！”"
+					accept
+				"	“若人类社会将来也想派遣属于自己的特使去联络他们呢？”"
+			"	她宽厚地答道：“若证明他们性情友善，我定会设法替你觅得直接沟通的渠道，免得你们永远受制于我这中间人。不过，眼下最紧要的还是先见上一面再说。”你礼貌地扶她登舰，旋即设定航线返回那片巨禽环伺的异星母星。"
+				accept
+	
+	on accept
+		fail "First Contact: Wanderer"
+	on visit
+		dialog "成群巨禽般的异星使者再次围拢在你的座驾旁。当你踏出舱门，其中一位认出了你，当即举起覆羽的臂膀比出海伊大耳的手势，似在询问“Ka'hai？”。你正想把萨亚里让到身前，却尴尬地发现你把她留在了尚未跃迁进星系的护卫舰上！还是赶紧起飞接应僚舰汇合吧。"
+
+
+
+mission "Wanderers: Translation Machine"
+	landing
+	name "声译机"
+	description "海伊使节萨亚里建议你前往 <destination>，当地的海伊技术学者正在研发跨物种声译装置。"
+	source "Vara K'chrai"
+	destination "Greenwater"
+	to offer
+		has "Wanderers: Diplomacy: done"
+	on offer
+		log "在海伊使节协助下，终于与这支宛若巨禽的“漫游者”建立起对话。原来他们长期遭受海伊放逐派劫掠，正是通过扣押俘虏才学会了海伊语。"
+		log "Factions" "Wanderers" "漫游者是一支栖息于海伊疆域北侧的鸟类智慧文明。长久以来，他们始终饱受“放逐派”海伊武装劫掠。该文明宣称秉持和平主义，绝大多数舰船均非为战事而造。"
+		conversation
+			"漫游者再次准许你降落，不过空中依旧环伺着一大群轻型战舰，将你稳妥地引导进一处专属着陆区。一小支漫游者代表团走上前，略显生涩地用海伊语向你和萨亚里寒暄。萨亚里随即高声应答，双方继而陷入一番激烈而冗长的辩驳，句句化作你听不懂的音流。"
+			choice
+				"	（询问她双方正在争论何事。）"
+				"	（静待对话暂歇再行发问。）"
+			"	她先朝你抬爪示意稍安，快速对漫游者又说了几句，方才转身解释道：“他们在质问海伊人为何屡屡侵袭他们的家园。袭击者定然是那群放逐派；我正在费尽口舌解释，那帮暴徒绝不代表海伊族的整体意志。”"
+			"	双方又交谈了片刻，漫游者代表团忽然转向你抛出一个问题。萨亚里为你译出：“他们想知道人类究竟所求为何，你又缘何孤身深入他们的疆土。”"
+			choice
+				"	“我只是一介独行探索者，既不代表整个人类文明，亦不隶属任何官方政府。”"
+					goto explorer
+				"	“我只盼我们两个物种之间能够通商互惠，在器物与技术交流中各自蒙益。”"
+					goto trade
+				"	“我相信不同文明理应敞开对话，而非永远被孤立与猜忌的高墙隔绝。”"
+					goto communication
+			
+			label explorer
+			"	对方鸣声作答，萨亚里旋即转译：“他们说，他们与你一样皆是星海间的过客；这片星域并非他们真正的原乡，故而乐于款待每一位过路旅人。不过他们亦郑重告诫：倘若辜负了这份信任，裂痕便极难再弥合。”她稍作停顿，侧耳倾听后继续译道，“他们坦言，在漫长迁徙途中真正懂得和平共处的物种寥寥无几，他们衷心祈愿人类正是其中之一……因为，”她再度顿住聆听，“因为他们不愿在艰难缔结情谊之后，又不得不眼睁睁看着朋友再度凋零。”"
+				goto end
+			
+			label trade
+			"	对方鸣声应答，萨亚里随即翻译：“他们表示或许愿意与你个人展开物物交易，至于同整个人类文明缔结全面通商协定，事关重大，绝非一朝一夕所能拍板。”她细心听完后续言语，继续道，“至于是否向你开放漫游者的独有技术，他们还需在内部从长计议，一时亦难决断。”她略一驻足倾听，转述道，“他们说，在历代远行所遇之中，真能恪守和平的文明凤毛麟角，他们切盼人类莫负此望……因为，”她又静听数息后轻声说，“因为他们再也不堪承受结交挚友后却又痛失所友之恸。”"
+				goto end
+			
+			label communication
+			"	对方沉吟鸣叫，萨亚里随声翻译：“他们说，过往遇见的每一支智慧文明于他们而言皆是珍贵邂逅，然而……”她神情微肃，继续传译，“然而在无尽星海的漂泊里，相较于生机勃勃的活体文明，他们更多时候只能在战火或自毁留下的文明废墟间拾荒。他们深盼人类莫要步此后尘……因为，”她略作顿挫，缓缓道出尾音，“因为他们最畏惧刚刚缔交新友，转瞬便要面对永诀。”"
+			
+			label end
+			"	借由萨亚里转述，你竭力向漫游者表明自己并无半点恶意。对方又与她切切私语了良久，最终萨亚里向你说道：“他们已准我在此常驻担任使节，亦允许你在大部分漫游者星球起降。只是其他海伊人一概不准入境。放逐派的行径已让他们对整个海伊族深怀戒心——倘若你始终由我做中间人，反倒可能拖累你在他们心中的信任度。为你计，我们必须尽快找到一套令你能独立交流的法子。”"
+			choice
+				"	“那具体该如何实现？”"
+			"	她沉吟道：“在 <planet> 那颗海伊星球上，有一批学者正潜心研制一种机器，好令不懂人类语的海伊人也能与你们无碍对话。我这就修书一封，请他们赠予你一台那样的机器，从此你便无需再经我转口。”"
+				accept
+	on accept
+		"reputation: Wanderer" >?= 10
+
+
+
+conversation "eruk cultural data"
+	branch return
+		has "Human Cultural Archives: done"
+	"你在 <origin> 着陆后，循着萨亚里手书的指引找上了名为埃鲁克的海伊技师。得知你的来意与缘由后，那双小巧的黑眸瞬间神采熠熠：“与全新异星智慧文明建交！实在太令人振奋了！”他由衷欢呼，“真替萨亚里高兴，竟能遇上这等千载难逢的盛事。不过，我手里这套声译设备价值连城——在把它交给你之前，你可愿帮我办妥一桩小事？”"
+	choice
+		"	“当然可以，请问需要什么？”"
+			goto need
+		"	“我能不能直接花钱买下一台？”"
+			goto money
+	
+	label need
+	"	他解释道：“据移居至此的人类同胞说，在你们所谓‘深空区’的那片星域里，矗立着一座太空图书馆，馆中珍藏着完整的人类文学典籍与历史数据库。替我带回一份数据库副本，这台声译机便归你所有。”"
+		goto end
+	
+	label money
+	"	“信用点？”他满不在乎地挥了挥爪子，“金钱有何用处？不，我所求之物远比金银珍贵。据人类移民说，你们‘深空区’内有座图书馆空间站，保存着全套人类文化遗产与文史典籍档案。若能携回一份副本，这台声译机我当双手奉上。”"
+		goto end
+	
+	label end
+	branch data
+		has "human cultural data"
+	choice
+		"	“一言为定，我这就动身去取一份数据副本回来。”"
+			accept
+		"	“可我怎么说服那群图书管理员把全套馆藏拱手复印给我？”"
+	"	你的反问令他露出极为困惑的神色：“信息这种东西，在你们人类经济学里不正是所谓‘非竞争性物品’么？我将知识赋予你，自己并不会因此减损半分。分享信息本身零成本——那群馆员理应深谙此理，莫要多虑。”"
+		accept
+	
+	label data
+	choice
+		"	“其实……我手头上刚好就存有一份档案副本。”"
+	"	“当真？快取来给我过目！”他喜形于色地高呼。"
+	"	你赶回飞船取出文化档案数据卡交到他手中。埃鲁克双目放光，迅速将数据完整拷贝进自家终端，随即依言把原卡郑重归还给你。"
+		goto give
+	
+	label return
+	"你回到埃鲁克的工坊，呈上那张人类文化数据卡。埃鲁克双目闪烁着按捺不住的激动，仔细将其镜像备份后，微笑着将原卡还到你手中。"
+	
+	label give
+	"	“我穷尽半生心血都在研习人类文明史，此物于我而言无异无价之宝！”他抚卡感叹，继而转身捧出一件器物，“拿去吧，这就是你的声译机。”那是颗小巧的黑曜球体，周身密布微型扬声器、拾音孔以及几枚类似光学镜头的透镜。“内建了人族与海伊语双向字库，”他嘱咐道，“两种语言本就无法做到字字严丝合缝，但它会尽量列出相近义项，助你体会词锋弦外之音。”"
+	choice
+		"	“多谢！我已经迫不及待想试一试它的威力了。”"
+			accept
+		"	“使用上还有什么需要注意的诀窍吗？”"
+	"	他欣然奉陪，当场示范起运作方式：只见他开口说出一串海伊语，球体立刻以低沉清晰的语音向你播报译文；待你作答，它又实时将你的言辞转回海伊语。显然那几枚光学镜头正精准锁定发声者与倾听者的方位。这套设备巧夺天工而又极易上手，你谢过埃鲁克的慷慨襄助，带着它昂然返回飞船。"
+		accept
+
+
+
+mission "Human Cultural Archives"
+	landing
+	description "位于 <origin> 的海伊技术学者埃鲁克已慨然应允：只要你能想办法从 <destination> 取得一份人类文化档案馆数据副本，便愿奉上声译装置。"
+	source "Greenwater"
+	destination "Alexandria"
+	to offer
+		has "Wanderers: Translation Machine: done"
+		not "human cultural data"
+	on offer
+		conversation "eruk cultural data"
+	on visit
+		dialog
+			"这座空间站设有一间小巧的博物馆礼品部，柜台上竟然正售卖刻有全套档案的数据卡。标价虽仅区区 40 信用点，奈何你近来疏于理财，口袋空空，竟连这笔微末盘缠都掏不出来。"
+			"	先去攒足盘缠，再折返此处吧。"
+	on complete
+		set "human cultural data"
+		payment -40
+
+
+
+mission "Cultural Data to Greenwater"
+	landing
+	description "携带着人类历史文化档案副本赶赴 <destination>，换取承诺中的跨语声译机。"
+	source "Alexandria"
+	destination "Greenwater"
+	to offer
+		has "Human Cultural Archives: done"
+	on offer
+		conversation
+			"原本还发愁该如何设法弄到整座图书馆的馆藏副本，不料过程竟易如反掌——空间站角落的博物馆纪念品商店里便公然售卖全套馆藏档案光卡！（“送给家中未来史学家的绝佳贺礼！方寸掌间尽揽人类万年史诗，今日特惠仅售 39.99 信用点！”）虽说一张空白存储卡成本不过几分钱，实乃漫天要价，但为了能回交埃鲁克，你还是痛快付账买下了一张。"
+				accept
+
+
+
+mission "Visit Wanderers Again"
+	landing
+	description "带着那枚令双方得以畅所欲言的跨语译器，再度飞赴漫游者母星 <destination>。"
+	source "Greenwater"
+	destination "Vara K'chrai"
+	to offer
+		has "Wanderers: Translation Machine: done"
+		has "human cultural data"
+	on offer
+		set "language: Wanderer"
+		set "language: Hai"
+		event "wanderer technology available"
+		log "从海伊科学家处获赠一台能在人类语与海伊语之间实时互译的声译器。既因漫游者已习得海伊语，日后双方应能绕开中间人展开直接对话。"
+		conversation "eruk cultural data"
+
+event "wanderer technology available" # Name unchanged for compatibility
+	government "Wanderer"
+		"friendly hail" "friendly wanderer"
+		"friendly disabled hail" "friendly disabled wanderer"
+		"hostile hail" "hostile wanderer"
+		"hostile disabled hail" "hostile disabled wanderer"
+
+
+
+# Compatibility patch for saves before "language: Hai" variable was added.
+mission "Hai Language Patch"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "Visit Wanderers Again: offered"
+		not "language: Hai"
+	on offer
+		set "language: Hai"
+		fail
+
+
+
+# Compatibility patch for users pre-0.9.7 who don't have hostile Wanderer hails.
+mission "Wanderer Hail Patch"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "event: wanderer technology available"
+	on offer
+		event "wanderer technology available"
+		fail
+
+
+
+mission "Wanderers Conversation"
+	landing
+	source "Vara K'chrai"
+	to offer
+		has "Visit Wanderers Again: done"
+	on offer
+		set "license: Wanderer Outfits"
+		log "借由新获赠的声译装置，终于同漫游者外交特使伊克塔特·雷克直接对谈。虽仍暂不许购置战舰，不过对方已准许开放部分基础技术装备的采购权。"
+		log "Factions" "Wanderers" "漫游者深信，自身在宇宙中的使命便是“疗愈”那些因其他智慧生命滥采或战争而沦为荒漠的生态毁灭星球。他们穿越一座名为“风暴之眼”的虫洞降临此地，并深信待此间修复功德圆满之时，风暴之眼自会再度敞开，指引他们奔赴下一片等待救赎的残星。"
+			`It is possible that the worlds they currently inhabit were formerly part of Hai territory. That might explain why the Unfettered believe they have a right to take that territory back.`
+		log "People" "Iktat Rek" "雷克是一名专职驻外使节——在这个直至晚近才刚因放逐派侵扰而接触地外智慧生命的和平物种之中，这个行当可谓闻所未闻。他的职司便是引导漫游者逐步深化与人类文明的互信。"
+		event "wanderers: vara k'chrai facilities"
+		conversation
+			"倚仗随身新添的声译机，你顺利叩响漫游者政府的联络频段。对方热忱欢迎你归来，并告知已正式任命一位名为“伊克塔特·雷克”的使节专责接待人类访客，此刻正动身前往你的停机坪。"
+			"	雷克体型略胜常人几分，一身灰褐相间、沉稳素雅的羽衣衬托出泰然自若的大家风范。“吾族史册之中，与异星文明周旋本就罕见已极，”他缓缓开口，“不料时至今日，居然接连周旋于两个族群之间。”他说的是海伊语，你掌中声译机正尽心竭力将每个音节化作你熟悉的语词。"
+			choice
+				"	“你们当年究竟是怎么学会海伊语的？”"
+					goto language
+				"	“你们同海伊放逐派之间这场漫长的攻防战，究竟打多久了？”"
+			
+			"	“算起来已近二十个岁月周期了。”他轻声回溯，“最初只有一艘孤零零的海伊飞船潜入边境，而彼时的漫游者甚至连最基本的防务体系都未建置。起初数年，那艘船只在边缘垦殖星盗割些许口粮，见我族舰影便望风远遁。依吾族古训，向求食者分赠余粮本是应尽之义，故而我们始终未曾阻拦。可好景不长，大批海伊战舰紧随而至，悍然夺占了我族一颗行星并大开杀戒。我们只得仓促造舰自卫、重夺失土，但至今海伊突袭仍频仍不止。”"
+				goto food
+			
+			label language
+			"	“只是直至最近，我们才侥幸俘获几名活口。”他徐徐道来，“那些放逐派已侵扰了我族整整二十年。初时他们仅掠夺无人看守的粮仓，见我们露面便远遁千里。我等本着与饥者分食之古礼任其采撷，谁知近些年他们胃口骤胀、性情大变，竟攻占了一颗漫游者行星，血洗生灵。我们被迫拼装战舰将其击退，部分溃兵企图匿踪藏身，这才成为我等阶下之囚，亦令我们得以一字一句习得海伊语。”"
+			label food
+			"	“你可明白放逐派真正觊觎的到底是什么？”你追问道。"
+			"	“他们渴求食粮，亦渴求生存的疆土。”雷克平静颔首，“早年他们初犯边境时，吾等便已猜出几分；后来名为萨亚里的海伊使节亲口证实了此事——放逐派早把自家星球啃噬殆尽，如今才不得不以战火掠夺新天。”"
+			choice
+				"	“关于贵族的起源与过往，能谈谈么？”"
+					goto history
+				"	“漫游者进驻这片星域，至今究竟过了多少年？”"
+			"	“自穿过风暴之眼降临此方宇域，距今已将近一万年。”他望向远空。"
+				goto eye
+			label history
+			"	“我们是一支行旅万代的古族，”他淡然道，“此间并非吾等祖居故土。近万载之前，我们便是穿过那座名为风暴之眼的门户迁徙至此。”"
+			label eye
+			"	“风暴之眼？”你捕捉到这个奇特的名词。"
+			"	“一座虫洞。”他答道，“每隔漫长纪元，风暴之眼便会应时开启，引渡漫游者举族奔赴新生之地。自太古传说流传以来，代代莫不如此——百次、乃至千次，我们诀别既成沃土的旧乡，孤注一掷踏入未知星路。每当风暴之眼引渡我等跨过幽暗深空，迎面而来的尽是满目疮痍的死寂荒星，往往耗费数十代人心血方才换来草木再荣；尔后幽瞳再启，我等便再度束装启程。更妙的是，每穿越风暴之眼一次，吾族生命便会迎来一次前所未有的升华与新生。”"
+			choice
+				"	“既然已经倾尽千辛万苦把旧星球治理成流金沃土，何苦又要舍弃现成家园，跑去虫洞另一端拥抱荒凉废星？”"
+					goto reason
+				"	“所谓迎来全新生命、升华新生……究竟指什么？”"
+			"	“首批奋勇穿过虫洞的漫游者，躯体皆会经历神圣的‘蜕变’。”伊克塔特·雷克低声道出这个字眼，“生命本质将在激荡中重塑，终成伟岸高贵的先驱巨灵；而那些贪恋旧土安逸、固守故乡的同胞却只能停步原地，代代渐渐萎缩凋零。正因如此，但凡胸怀胆魄与志向的漫游者，无不日夜切盼风暴之眼再启，令整个文明再度跃迁升华。”"
+				goto molt
+			label reason
+			"	“之所以甘愿再赴苦旅，只因留在稳固旧土、安享清福的同胞会随着安逸岁月逐渐颓丧萎缩；唯独敢于跨越风暴之眼、直面荒芜挑战的先驱者方能步入‘蜕变’。其生命本质将在重塑中跃迁升华，成为引领文明的巨擘。故此，凡尚存勇气与宏愿的漫游者，皆渴盼门扉再启，令吾族再获进化契机。”"
+			label molt
+			choice
+				"	“究竟是什么力量在驱动那座虫洞的开合？幕后又有谁在操纵一切？”"
+				"	“所谓的‘蜕变’为何会发生？它遵循怎样的机理？”"
+			"	“此等天机非我辈敢于妄问。”他肃然摇头，“在我们眼里，这乃无上禁忌，亦是深邃信仰与宇宙秘辛。”"
+			"	你随后又打听了几桩闲事，终究未探得更多核心隐秘。不过临别之际他透露了一个好消息：各漫游者星球议会已表决通过，允许向你开放部分先进配件销售，同时特许你“瞻仰观赏”他们的舰队，唯独整舰依旧严禁出售。你谢过他的坦诚与跨种族信任，转身回舰。"
+				decline
+
+
+
+event "wanderers: vara k'chrai facilities"
+	planet "Vara K'chrai"
+		add port
+			recharges all
+			services all
+		add shipyard "Wanderer Advanced"
+		add outfitter "Wanderer Advanced"
+
+
+
+# Compatibility patch for pilots that did the above missions before 0.10.13.
+mission "Wanderers: Vara K'Chrai Facilities Patch"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "Wanderers Conversation: offered"
+	on offer
+		event "wanderers: vara k'chrai facilities"
+		fail
+
+
+
+# Compatibility patch for pilots that did the above missions before 0.9.7.
+mission "Wanderers: Outfit License Patch"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "Wanderers Conversation: offered"
+		not "license: Wanderer Outfits"
+	on offer
+		set "license: Wanderer Outfits"
+		fail
+
+
+
+mission "Tell Wanderers about the Pug"
+	landing
+	source "Vara K'chrai"
+	to offer
+		has "Wanderers Conversation: offered"
+		has "Pug in Wanderer Space: offered"
+	on offer
+		log "漫游者疆域毗邻处隐匿着一颗帕格族掌控的行星。鉴于帕格人素来拥有随心所欲操控虫洞开合的骇人伟力，极可能正是他们在暗中支配着漫游者的迁徙时间与落点。然而令你讶异的是，漫游者对此竟并不显得惊慌反感。"
+		conversation
+			"你侦察得知，漫游者星域北侧竟隐藏着一座帕格前哨站。以帕格人操纵时空虫洞的惯例来看，极可能是他们在背后精确编排着漫游者何时何地启程迁徙。要把这个残酷真相告诉伊克塔特·雷克么？"
+			choice
+				"	（好。）"
+				"	（暂不揭露。）"
+					decline
+			"	你寻到雷克，坦陈帕格人是一支向来习惯暗中摆弄他族命运的超级文明，并指出他们极可能正是操纵那座虫洞、驱使漫游者周而复始充当“星系清道夫”的幕后推手。出乎意料的是，雷克听罢非但毫不震怒，反而神色自若：“既如此，唯盼你切莫做出任何激怒或冒犯帕格上神的举动。”"
+			choice
+				"	“我自当谨慎。可你们难道丝毫不介意自己的命运正被异族捏在掌心玩弄么？”"
+				"	“他们分明把你们当成任劳任怨的行星环卫工使唤！你们难道不想彻底挣脱这层操纵、重获自由么？”"
+			"	听到这番尖锐言辞，他颈间羽毛微不可察地炸开了一瞬，随后缓缓抚平，温声作答：“每当吾族在安逸中渐趋麻木时，风暴之眼便赐下新世界与新磨砺，此乃降予漫游者的莫大恩典。倘若恰有另一支文明亦可从中获益，非但不是屈辱，反而更添吾辈竭尽心力修复世界的动力——难道不该欣喜么？”"
+			choice
+				"	“难道你们就不向往真正的主权独立，安心守在亲手唤醒绿意的锦绣星球上颐养天年吗？”"
+				"	“整支种族的兴衰去留竟受制于他族秘手，你心底真无半点寒意么？”"
+				"	“好吧，我尊重你的理念。只是若换作人类处境如此，我绝难安枕。”"
+			"	“此乃单方面摆布，抑或彼此成就的契约？”他静静反问，“吾族天生擅长令焦土死星再吐翠绿，而他们恰能不断赠予可供施展天赋的残破天地；我们需要严苛逆境逼出生命的又一次跃迁，而他们则慷慨铺开跨越星海的通途。”"
+			"	他顿了顿，羽眸低垂复又仰望苍穹，“我们岂会不知风暴之眼运转得过分精准巧合，绝非天体随机造化？正因如此，更视之为天地恩赐。人类朋友，无论如何切莫惊扰驱散那些暗中开启门扉者——否则吾族被困守在这弹丸数星之间，终将如一潭死水般渐腐渐亡。”"
+				decline
+
+
+mission "Wanderers: Defend Vara Ke'sok Hint"
+	name "漫游者补给运往 <planet>"
+	description "护送 <cargo> 抵达 <destination>，修复此前放逐派劫掠留下的伤痕。"
+	passengers 1
+	cargo "建筑资材" 10
+	source
+		near "Sich'ka'ara" 1 100
+	destination "Vara Ke'sok"
+	to offer
+		random < 60
+		has "Wanderers Conversation: offered"
+		not "Wanderers: Defend Vara Ke'sok: done"
+	on offer
+		conversation
+			"漫步于星港广场时，两名漫游者迎步走来，其中一人唤起你腕间声译装置，发出低沉的海伊语问候：“你好，远方的旅者。听说你极擅助人排忧解难，不知此言当真否？”"
+			choice
+				"	“确有此事，你们遇到什么棘手事了？”"
+					goto proposal
+				"	“那得看你们能开出多少报酬。”"
+					goto jerk
+				"	“何出此言？”"
+			branch hai
+				"reputation: Hai" > 100
+			branch war
+				has "main plot completed"
+			"	“萨亚里大使提及，人类在其故土热衷承接各式差遣以作消遣。莫非是我听岔了？”"
+			choice
+				"	“的确如此。”"
+					goto proposal
+				"	“我们接这类奔波差事，说白了全为谋生糊口。”"
+					goto jerk
+			label war
+			"	“萨亚里大使曾称赞你是人类疆域赫赫有名的英雄，曾力挽诸多危局。莫非此言非虚？”"
+				goto choice2
+			label hai
+			"	“萨亚里大使曾赞誉你声名远播，甚至在海伊星域亦曾挺身化解无数祸乱。莫非所言非虚？”"
+				goto choice2
+			label choice2
+			choice
+				"	“若非要算作英雄，或许勉强算得上吧。”"
+					goto proposal
+				"	“何止‘大英雄’三字，简直有口皆碑。”"
+					goto proposal
+				"	“正是在下。不过英雄归英雄，该给的劳务酬金一分可不能少。”"
+					goto jerk
+			label jerk
+			"	那名发话的漫游者木然注视着你，脸上全无表情波动，直截了当道：“此行工钱可按 <payment> 结算。”"
+			label proposal
+			"	“名为瓦拉·凯索克的行星近来屡遭放逐派袭扰，多处设施损毁严重。我们恳请你载运 <tons> 建筑材料前往，协力修缮残垣。”"
+			choice
+				"	“义不容辞，我这就装载起航。”"
+				"	“抱歉，我眼下另有十万火急的要务脱不开身。”"
+					defer
+			"	声译机刚报完你的应允，那名漫游者便扭头用清脆母语朝同伴叽咕几声；同伴点点头，振步朝邻近货栈奔去。“物资稍后便装入你的货舱。我将与你同行前往 <planet>，亲督灾后修葺大计。”"
+				accept
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment 10000 20
+
+
+mission "Wanderers: Defend Vara Ke'sok"
+	landing
+	name "血战保卫 <planet>"
+	description "抗击犯境之放逐派舰队，力保 <planet> 无虞。"
+	source "Vara Ke'sok"
+	to offer
+		has "Wanderers Conversation: offered"
+		not "Wanderers: Defend Vara Ke'sok Hint: active"
+		or
+			random < 50
+			has "Wanderers: Defend Vara Ke'sok Hint: done"
+	on offer
+		conversation
+			branch hint
+				has "Wanderers: Defend Vara Ke'sok Hint: done"
+			"飞船刚降落星港不久，整座泊区忽然人影鼎沸——大批漫游者正飞奔向各自座驾并匆匆升空。远方铅云密布的天穹之上，接连闪现刺目刺眼的高能交火闪光。"
+			"	狂风扑面而来，一名漫游者急匆匆降落于你舷梯旁，压着喘息用海伊语喊道：“放逐派劫掠舰队来袭！我等已装满一艘货船食粮作礼献上，祈求退兵。万一贼众不知满足强行进犯，务必请阁下助我们驱离强敌！”"
+				goto choice
+			label hint
+			"刚一着陆，几位漫游者便迅速围拢舱门准备卸货。随你同行的向导尚未在 <planet> 来得及开口寒暄，一阵凄厉尖锐的禽鸣便猛然划破长空。"
+			"	你举目环望，整座星港瞬间沸反盈天，大批漫游者慌忙飞扑入战舰并迅速腾空而起；天际高空之间，已有刺目的激光与等离子闪光炸裂开来。"
+			"	那名雇你运送建材的漫游者神色焦急地开口：“放逐派掠袭舰队杀到了！我们已准备一艘满载食粮的货舰作为礼赠，只望平息战端。若贼军仍不肯罢休，便须仰仗先生仗义相助、将之逼退。可能体会此刻之危殆？”"
+			choice
+				"	“算我一份，我这就升空助你们击退强盗。”"
+					goto yes
+				"	“我当初只接了一趟运货单子，凭什么连打仗也得硬拉上我？”"
+			"	对方闻言明显怔了一瞬，急切催道：“战火已燃眉睫！放逐派所过之处惟留焦土劫灰，若阁下坐视不理，此处心血将毁于一旦！阁下真愿袖手旁观，抑或拔刀相助？”"
+			label choice
+			choice
+				"	“好吧，我去替你们赶走那群海伊侵略者。”"
+					goto yes
+				"	“抱歉，我无意替你们卖命。”"
+			"	话音甫落，那名漫游者便纵身跃入空中汇入防空编队。几个小时之后，天际的闪光渐渐沉寂；不知放逐派究竟已被彻底歼灭，还是抢足物资呼啸退去。"
+				defer
+			label yes
+			"	那名漫游者匆匆转身扑向即将升空的同伴战舰，你亦不敢怠慢，立刻返回驾驶舱准备起航迎敌……"
+				launch
+	on accept
+		"reputation: Hai (Unfettered)" <?= -1
+		event "Sich'ka'ara empty"
+	on visit
+		dialog "头顶高空仍有放逐派战舰盘旋挑衅！请立即升空投入保卫战。"
+	on complete
+		event "Sich'ka'ara restored"
+	
+	npc
+		government "Wanderer"
+		personality derelict fleeing uninterested waiting pacifist
+		fleet
+			names "wanderer"
+			variant
+				"Deep River"
+				"Deep River 4"
+				"Strong Wind" 2
+	npc evade
+		government "Hai (Unfettered)"
+		personality coward waiting disables plunders
+		fleet
+			names "hai"
+			variant
+				"Shield Beetle (Jump)" 4
+	npc
+		government "Wanderer"
+		personality waiting heroic uninterested
+		fleet
+			names "wanderer"
+			variant
+				"Strong Wind"
+				"Summer Leaf" 2
+	npc
+		government "Wanderer"
+		personality heroic uninterested
+		fleet
+			names "wanderer"
+			variant
+				"Summer Leaf" 4
+
+event "Sich'ka'ara empty"
+	system "Sich'ka'ara"
+		fleet "Wanderer Drones" 3000
+
+event "Sich'ka'ara restored"
+	system "Sich'ka'ara"
+		add fleet "Wanderer Freight" 600
+		add fleet "Wanderer Defense" 2000
+
+
+
+mission "Wanderers: Defended Vara Ke'sok"
+	name "赴 <planet> 呈报军情"
+	description "前往漫游者长老所在的 <destination>，禀报放逐派袭扰已愈发猖獗、战线正不断向纵深推进。"
+	landing
+	source "Vara Ke'sok"
+	destination "Vara K'chrai"
+	to offer
+		has "Wanderers: Defend Vara Ke'sok: done"
+	on offer
+		log "曾拔刀相助，从放逐派海伊劫掠舰队手中守住了一颗漫游者行星。"
+		conversation
+			"一名幸存的漫游者向你深深致意：“强敌愈发穷凶极恶了。请火速前往 <planet> 晋见长老团，唯有他们能裁断下一步进退方略。”"
+				accept
+
+
+
+mission "Wanderers: Unfettered Diplomacy 1"
+	name "放逐派外交破冰之行"
+	description "赴漫游者行星 <destination> 提取满载食粮的货舰，作为和平献礼护送往放逐派大本营。"
+	landing
+	source "Vara K'chrai"
+	destination "Var' Kar'i'i"
+	passengers 1
+	to offer
+		has "Wanderers: Defended Vara Ke'sok: done"
+	on offer
+		conversation
+			"降落 <origin> 后，你向伊克塔特·雷克和萨亚里大使详述了瓦拉·凯索克水世界苦战退敌的经过。“局面已再难维持下去。”雷克喃喃叹息，“兴许这群放逐派本就是天命钦定、来承接吾族劳作成果的继承者；然而在风暴之眼引渡我等奔赴新天之前，漫游者再无别处退路可退。”"
+			choice
+				"	“你们呕心沥血才救活了这一座座碧海蓝天，难道当真打算拱手送给只会暴殄天物的放逐派？”"
+				"	“这绝不合常理！他们连自己的母星都作践成了死星，若交出这里，岂非眼睁睁看着生机再遭摧残？”"
+			"	“这正是漫游者的宿命与道统，”雷克平淡回应，“我们修复星辰、复又离去，纵然早知后来主宰或将坐吃山空，亦在所不惜。”"
+			"	“为何要这般作践自己心血？”你追问不解，“明知继承者往往贪婪挥霍，何苦费尽移山之功替他人做嫁衣？”"
+			"	“只因我们亲手收拾过百余支短视文明的残骸，”雷克缓缓道来，“它们皆在学会节制与智慧之前，便先行榨干了母星最后一口元气。将任何生灵死锁在一口逼仄囚笼里，它迟早污毁巢穴而死；唯有为其掀开更广袤的天地，方有一线学会珍重与繁衍的生机。”说着他望向萨亚里，“大使阁下，怀抱这般冀望，莫非显得吾族过于天真愚钝？”"
+			"	萨亚里接声道：“在近十年三颗母星彻底濒死之前，放逐派并未同时与你我全面开战。只要能替他们重新圈出一片边疆活路，或许和平仍有一线重燃的可能。”"
+			choice
+				"	“那眼下这群肆虐的劫掠舰队究竟作何处置？”"
+					goto attacks
+				"	“与其没完没了替囚犯扩建清扫牢笼，何不直接去跟当初筑笼的人算算账？”"
+			"	萨亚里正色摇头：“放任万千文明毫无约束地互相吞并征战？那才是彻头彻尾的愚行——全面战争向来只偏袒强梁暴戾之徒，从不垂青贤明。”"
+			"	伊克塔特·雷克深深颔首附和：“生命原就过于丰饶炽盛。星系中新生智慧物种日夜萌发，而宜居净土却万年难遇；倘若任由每个强横文明随欲霸占掠夺，宇宙早成修罗炼狱。故而冥冥之中，必有制衡与边际。”"
+			"	“既如此，眼下拿放逐派到底怎么办？难道喂饱他们一次，他们不会更贪得无厌么？”"
+			label attacks
+			"	萨亚里深谋远虑地提出折中之策：“权宜之计，不如先献出充沛粮饷换取休战喘息。切记，对外务必称之为‘贡礼’，绝不可露半分施舍怜悯之态，以免刺伤这帮战士的自尊。”"
+			"	雷克目露赞许：“这确是目前最务实稳妥的方案。<last>，不知可否请你再载我飞赴 <planet>，筹办这批特供食粮？”"
+			choice
+				"	“好吧，跑这一趟无妨。”"
+					accept
+				"	“抱歉，我不想再掺和漫游者这些难缠纠葛了。”"
+					decline
+	on accept
+		log "志愿协助漫游者将一批以“贡品”为名义的食粮运往海伊放逐派，企图借此缓和双方战火、赢取宝贵喘息。"
+	on visit
+		dialog "刚抵 <planet>，你便向地勤漫游者打探粮船筹备所在，不料对方只是歪头用纯正鸟鸣叽喳应答。你扭头四下张望寻觅伊克塔特·雷克充当译员，却尴尬地发觉他又落在了迟迟未进星系的某艘护卫舰上。还是先起飞等候僚舰跟上再着陆吧。"
+
+ship "Deep River" "Deep River (Jump, Unarmed)"
+	outfits
+		"White Sun Reactor"
+		"Dark Storm Shielding" 3
+		"Fuel Pod"
+		"Type 2 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Jump Drive"
+
+
+
+mission "Wanderers: Unfettered Diplomacy 1A"
+	name "放逐派外交破冰之行"
+	description "护送这艘满载“和平贡品”的漫游者货舰驶往放逐派殖民星 <destination>。途中若遭拦截，或许免不了破财行贿以消弭杀气。"
+	landing
+	source "Var' Kar'i'i"
+	destination "Firelode"
+	clearance
+	passengers 1
+	to offer
+		has "Wanderers: Unfettered Diplomacy 1: done"
+	on offer
+		conversation
+			"进驻 <origin> 后，伊克塔特·雷克向你说明：“我等已从先前击落的放逐派战舰上拆下几具跃迁引擎，并悉数加装在这艘货舰上。为免无故激怒好战的放逐派，该舰刻意卸除了全部武装——和平使节岂能一见面便扛着漫游者火炮登门？”"
+			choice
+				"	“那是不是意味着，我全程也绝不能向放逐派开火？”"
+				"	“万一航行途中放逐派真打过来，我们该如何应付？”"
+			"	“在万不得已之外，我仍盼你能尽量克制、莫轻启战端。”他嘱咐道，“放逐派向来嗜财如命，关键时刻不妨撒些信用点买路求和；再不济只管挨着炮火埋头强闯便是，此舰护盾之厚实，足以经受这般颠簸。”"
+			"	巨型货舰装船耗去了整整几个钟头。雷克介绍说，此前他们早已摸清放逐派专挑哪些漫游者作物劫掠，因此精心调配出最合这群海盗胃口的食谱。“终点名为 <planet>。”他补充，“萨亚里曾告知我，全体海伊人皆严守待客古训，只要飞船稳妥降落停机坪，便能安然坐上谈判桌。”"
+				accept
+	on visit
+		dialog "你降落在 <planet>，却察觉大事不妙——要么护送目标 <npc> 尚未跃迁抵近，要么伊克塔特·雷克本人还滞留在晚一步赶到的护卫舰舱内。且先升空绕行等候全员汇合。"
+	npc accompany save
+		government "Wanderer"
+		personality timid escort
+		"cargo settings"
+			cargo 4
+			commodities "Food"
+		ship "Deep River (Jump, Unarmed)" "Ayi'i Ki'ak'var"
+
+
+
+mission "Wanderers: Unfettered Diplomacy 1B"
+	name "放逐派外交破冰之行"
+	description "确保这艘漫游者货运巨舰平安返航 <destination>。"
+	landing
+	source "Firelode"
+	destination "Var' Kar'i'i"
+	passengers 1
+	to offer
+		has "Wanderers: Unfettered Diplomacy 1A: done"
+	on offer
+		conversation
+			"一旦你们平稳触及星港停机坪，外围紧盯的放逐派炮艇果然瞬间垂下炮口，再无丝毫挑衅之举。漫游者船员忙着将一箱箱给养卸下泊位，不久，一支全副武装的放逐派头领代表团踏步走来。雷克迎上前，开门见山表明此乃诚意和谈所献薄礼。"
+			"	“未免太寒酸了吧！”放逐派首领冷笑叱喝，“这点微薄口粮，岂能抵偿你们击毁的战舰与霸占我族的故土？一日不把我们看中的星球让出来，便一日休想言和！”"
+			choice
+				"	（保持缄默，交给伊克塔特·雷克全权斡旋。）"
+					goto rek
+				"	“你们这帮强盗！那几艘船分明是在四处烧杀抢掠时被击沉的，还有脸讨要赔款？”"
+			"	“冷静些，人类朋友。”伊克塔特·雷克横臂拦住你，“此番并非来争论过往是非。”他偏头示意你退后半步，好由他独自与对方周旋。"
+			label rek
+			"	“这确实仅是一点诚意小礼。”雷克不卑不亢，“漫游者仓库仍充盈无比，何必白白流血互相折损？”"
+			"	双方唇枪舌剑扯皮了许久，放逐派头目终究权衡出一条权宜价码：“我族会按期派货船登门提货——每逢货船进港，尔等必须悉数装满食粮！敢少一粒米，立时开战；敢伤我运粮船分毫，亦是开战！除此之外，还要割让一颗殖民星由我等进驻！”"
+			"	伊克塔特·雷克平静回应：“粮食绝无问题，然割土一事非我一介使臣能擅专，须归朝同长老议会共议定夺。”对方亦未死缠烂打，随即放行。你遂准备护卫空载货舰启程返航 <planet>。"
+				accept
+	on accept
+		event "wanderer / unfettered peace"
+	on visit
+		dialog "你降落在 <planet>，却察觉大事不妙——要么护送目标 <npc> 尚未跃迁抵近，要么伊克塔特·雷克本人还滞留在晚一步赶到的护卫舰舱内。且先升空绕行等候全员汇合。"
+	npc accompany save
+		government "Wanderer"
+		personality timid escort
+		ship "Deep River (Jump, Unarmed)" "Ayi'i Ki'ak'var"
+
+fleet "Unfettered Tribute"
+	government "Hai (Unfettered Wanderer Tribute)"
+	names "hai"
+	personality coward timid
+	cargo 3
+	variant
+		"Water Bug (Jump)"
+
+event "wanderer / unfettered peace"
+	"reputation: Hai (Unfettered)" >?= 1
+	system "Ehma Ti"
+		remove fleet "Unfettered Raid"
+		add fleet "Unfettered Tribute" 1000
+	system "Chy'chra"
+		remove fleet "Unfettered Raid"
+		add fleet "Unfettered Tribute" 2000
+	system "Prakacha'a"
+		remove fleet "Unfettered Raid"
+		add fleet "Unfettered Tribute" 2000
+
+
+
+mission "Wanderers: Unfettered Diplomacy 1C"
+	name "放逐派外交破冰之行"
+	description "安全护送伊克塔特·雷克返回 <destination>。"
+	landing
+	source "Var' Kar'i'i"
+	destination "Vara K'chrai"
+	passengers 1
+	to offer
+		has "Wanderers: Unfettered Diplomacy 1B: done"
+	on offer
+		conversation
+			"货舰平安返抵 <origin>。雷克临别说道：“眼下我必须火速赶返母星，与众位长老计议破局之法。纵使我们注定终将离去，也绝不可眼睁睁放任放逐派在我疆域腹地立足建军、养虎为患。但愿这纸权宜供粮之约，真能为全族争得足够寻觅长治久安的宝贵光阴。”"
+				accept
+	on visit
+		dialog "刚一返抵 <planet>，萨亚里与几位长老便迎至舱门焦急探问：“伊克塔特·雷克何在？”你四下环顾方才窘然醒悟——自己把那位正主忘在了落后在后的护卫舰上。只得再次起飞等待汇合。"
+	on complete
+		"reputation: Wanderer" >?= 20
+		set "license: Wanderer"
+		log "艰难在海伊放逐派与漫游者之间斡旋出一段脆弱的停火协议。作为酬谢，对方准许你购买漫游者民用序列星舰。"
+		conversation
+			"此番携同伊克塔特·雷克一齐凯旋 <planet>，早已候于场畔的萨亚里与众漫游者长老群情振奋。长老团向你致以真挚谢忱，雷克更是当众宣告：“为酬谢阁下定止兵戈之功，自即日起，漫游者各大造船坞将向你开放全部现役民用暨维和级舰只购置特权。同时请切记：只要放逐派前赴吾境收粮之货舰谨守和平本分，阁下亦切莫擅加拦袭。”"
+			"	然而长老议会心底比谁都雪亮：这不过是权宜缓兵之计。漫游者绝不能在尚且栖身的星域内退让出一颗哪怕再荒僻的基地——一旦任其喘定脚跟，敌人便能靠手里屈指可数的几具跃迁引擎像蚁群搬家般源源不断偷渡主力战舰，直至兵临城下彻底碾碎漫游者防御。或早或晚，索地不遂的放逐派终归会撕毁协定、再度大举兴兵。"
+			"	唯今之计，若想真正拆解悬顶之剑，便只有断绝敌手拥有跨星系投送的根基——即彻底查明究竟是谁在源源不断把跃迁引擎偷卖给这帮暴徒，并斩断那条罪恶补给线。"
+
+
+
+mission "Wanderers: Truce Timer"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "Wanderers: Unfettered Diplomacy 1C: done"
+	on offer
+		event "wanderers: truce timer" 40
+		fail
+
+event "wanderers: truce timer"
+
+mission "Wanderers: Truce Check"
+	landing
+	name "不妨再去探访一回伊克塔特·雷克？"
+	description "前往 <planet> 拜会伊克塔特·雷克，商讨停火协议虽暂稳局势、下一步该如何彻底根除放逐派大患。"
+	to offer
+		has "main plot completed"
+		has "event: wanderers: truce timer"
+		not "Wanderers: Jump Drive Source: offered"
+	source
+		government "Wanderer"
+		near "Ka'ch'chrai" 1 100
+	destination "Vara K'chrai"
+	on offer
+		conversation
+			"在漫游者与放逐派之间斡旋出的脆弱休战总算暂时按住了全面战火。既然燃眉之急暂缓，也是时候重返漫游者母星找伊克塔特·雷克商议斩草除根的治本之策了。"
+				accept
+
+
+
+mission "Wanderers: Jump Drive Source"
+	landing
+	name "跃迁引擎失窃之谜？"
+	description "伊克塔特·雷克嘱托你设法搜罗一台备用跃迁引擎，转卖予放逐派以套取其背后庞大跨星系走私网的供货上线，完成后速归 <destination> 复命。"
+	autosave
+	source "Vara K'chrai"
+	to offer
+		has "main plot completed"
+		has "event: wanderers: truce timer"
+	on offer
+		conversation
+			"降落 <origin> 时，雷克亲自出迎致意：“人类朋友，疆土暂息狼烟诚然令人松一口气，然放逐派野心绝非三言两语供奉所能永远填平。我已与萨亚里使节密商再三，二人皆深信唯有查明其背后暗藏哪些盟友、现握有几分底牌，尤其追查清他们手里的跨星域跃迁引擎究竟源自何方，方能定夺下一步大计。”"
+			branch naughty
+				has "Unfettered Jump Drive 3: offered"
+			choice
+				"	“所见略同，请问需要我如何配合刺探？”"
+					goto help
+			label naughty
+			choice
+				"	“所见略同，请问需要我如何配合刺探？”"
+					goto help
+				"	“这个……实不相瞒，他们手里有一部分引擎，搞不好正是早先由我自己倒手卖过去的。”"
+			"	雷克神色微滞，沉吟片刻终于释然道：“原来如此。当年局势混乱，阁下图谋换取一时稳妥亦在情理之中，吾辈绝不深究。恰恰相反，这层旧日交情说不定正能派上大用！眼前还须请你再卖给他们一套引擎——唯借此拉近筹码、套问清除此之外究竟还有谁在持续向他们供货。既有前缘垫底，他们或许更易对你吐露实言。”"
+				goto end
+			label help
+			"	“好吧，如今只须请你另觅一台跃迁引擎倒手售予敌首，再借机深交套问供货上线——正因为你曾亲手促成双边停战，这群狡猾之辈大概率对你戒心全无，极易松口吐真。”"
+			label end
+			choice
+				"	“好吧，跑这一趟无妨。”"
+					accept
+				"	“可真再卖给他们一套跃迁引擎，长远来看难道不会养虎遗患、助长他们侵吞漫游者的兵力么？”"
+			"	雷克惨笑摇头：“过去几年之间，逾百艘敌舰横越断星裂谷杀入我境；可见早有深厚莫测的黑手正持续向他们成批供应高阶引擎，再多这一具不过沧海一粟。当务之急，乃是顺藤摸瓜彻底斩断其源头。”"
+			"	你答应使尽浑身解数从这帮狡兔三窟的放逐派口中撬出幕后黑手，雷克诚挚祝你旗开得胜。"
+				accept
+	on accept
+		log "应承协助施展苦肉暗线，借向海伊放逐派倒卖一台跃迁引擎作敲门砖，顺藤摸瓜追查其余跨星域非法军火供货方。"
+	
+	to complete
+		has "Unfettered: Jump Drive Source: offered"
+	on visit
+		dialog "你至今尚未尝试向海伊放逐派兜售跃迁引擎！办妥试探之后再来回报吧。"
+	on complete
+		conversation
+			"你把打探得来的骇人线索和盘托出。雷克闻言神色骤变：“事态远比想象凶险！倘若你所描述的那支‘阿尔法’异化人类所言不虚，其阴毒险恶简直胜过千军万马！更可怕的是，放逐派既从他们手里换走如此海量的跃迁引擎，投桃报李之下，定然早已反赠出无数致命武器。”他蹙眉苦思片刻，决然抬头道，“绝不可放任他们坐大！我族存有一套专门追踪隐秘行踪的特制器物——只是动用此等秘宝必须征得长老团核准。你暂且回港稍候，我即刻禀明诸老后便来寻你。”"
+
+
+
+mission "Unfettered: Jump Drive Source"
+	landing
+	invisible
+	source
+		attributes "unfettered"
+	to offer
+		has "Wanderers: Jump Drive Source: active"
+	on offer
+		conversation
+			"照伊克塔特·雷克所谋，可要即刻试着去向放逐派抛售那具跃迁引擎、趁机打探供货内幕？"
+			choice
+				"	（好。）"
+				"	（暂不动手。）"
+					defer
+			"	你在乌烟瘴气的星港转悠半天，总算寻着一位通晓人类通用语的放逐派地勤。经她牵线引荐，你被带进了执掌此港的放逐派“总督”——确切地说更像一尊割据军阀——的指挥所。那老头上下打量你一番，粗声抛出和昔日一般无二的价码：“规矩照旧，跟别的地球佬一样！百万信用点现金，外加一台顶替拆位用的标准超空间驱动器。做不做这笔买卖？”"
+			choice
+				"	“成交！”"
+				"	“抱歉，我船上眼下没有富余的跃迁引擎，容我改日备齐再议。”"
+					defer
+			"	一群放逐派技工随即小心翼翼甚至近乎膜拜般围上你的船舱，轻手轻脚拆走那具高阶跃迁引擎；那名首领利落数出巨款，仍站在甲板旁目不转睛盯着手下拆装宝贝。好戏正该开场——趁热打铁套套话吧！"
+			choice
+				"	“倘若我以后还想四处多搜罗几台跃迁引擎倒手卖给你们，你老哥可晓得去哪儿进货最快？”"
+				"	“刚才听你说‘别的地球佬’也一直在往你们这儿成批出货？”"
+					goto others
+			"	那名总督眯眼嗤道：“那帮同样不受羁绊的人类口风紧得很，死活不肯透底，不过我们猜准是从我们宿敌科拉斯侵略者尸体上生生抢来的。说起来好笑，他们大头领还跟我吹过一通我压根没听懂的神话典故——说什么普罗米修斯因为从众神手里偷火种遭了惩罚，可后头凡是从普罗米修斯这窃贼手里偷转赃物的，谁也不曾受罚。小子，这普罗米修斯莫非是你们人类的哪路传奇大英雄？”"
+				goto prometheus
+			label others
+			"	“哼，是那帮‘放逐人类’呀！那帮绿家伙倒真慷慨，连着送了好多跃迁引擎过来，还张嘴闭嘴宣称扶助我们这种抗争者乃他们肩头神圣天职。对了，他们大头目还对我扯过一通莫名其妙的典故——说什么普罗米修斯盗神火惹怒天神受罪，可从普罗米修斯身上顺手偷火的人却统统太平无事。小子，那位普罗米修斯莫非是你们人族大名鼎鼎的孤胆豪杰？”"
+			label prometheus
+			"	你含糊其辞把盗火神话敷衍了两句，旋即敏锐抓住关键追问道：“慢着……你口中这帮‘放逐人类’，究竟指的是哪路人马？”"
+			"	他挑眉露出一脸惊诧，似乎怪你连这都孤陋寡闻：“还能有谁？不就是你们人里头生得一身翠绿皮肤的那拨狠角色！”"
+			choice
+				"	“阿尔法分子？！疯了吗，你们居然敢跟那帮丧失人性、毫无底线的极端罪犯做买卖！”"
+				"	“哦——原来是绿色皮肤的人族翘楚！那确实如普罗米修斯般令我等万众景仰！敢问这等高人如今落脚在哪片星域？好教我也登门顶礼膜拜一番！”"
+					goto honor
+			"	他冷笑连连地盯着你：“‘疯狂’‘祸害’……那些只会摇尾乞怜的变异海伊娘炮也是这么污蔑我们放逐派的！我看你们这群软骨头一模一样，胆小如鼠还满口仁义，真悔不该拿你们当同行做这单买卖。”"
+				goto end
+			label honor
+			"	他的嘴角刹那紧绷，一双狼眼冷飕飕打量起你的虚实：“他们行踪鬼魅，根本不曾透半点根脚，临走前更早断言必有像你这样摇尾巴钻营的走狗四处嗅着味道妄图诱捕他们。哼，看来我当真瞎了眼，错信了你这个伪君子！”"
+			label end
+			"	尽管话不投机被逐出大门，但从他不经意间漏出的只言片语已足值千金！务必火速赶回向伊克塔特·雷克回报这一惊天内幕。"
+				accept
+	on accept
+		log "经由放逐派军阀亲口泄底：向其源源不断兜售跃迁引擎的幕后供货人，竟正是被其称为“放逐人类”的阿尔法改造暴徒！"
+		outfit "Jump Drive" -1
+		outfit "Hyperdrive" 1
+		payment 1000000
+		"reputation: Hai (Unfettered)" >?= 10
+		fail
+
+
+
+mission "Wanderers: Alpha Surveillance A"
+	name "潜踪窃听阿尔法动向"
+	description "将隐形微型监控立方投放至三大放逐派星系核心航道，随后前往海伊政务中枢 <destination>，探查海伊高层是否曾察觉邻近星域暗藏的阿尔法秘巢。"
+	autosave
+	source "Vara K'chrai"
+	destination "Hai-home"
+	clearance
+	to offer
+		has "Wanderers: Jump Drive Source: done"
+	
+	waypoint "Ehma Ti"
+	on enter "Ehma Ti"
+		dialog "你开启气闸将这一把墨黑小巧的漫游者窥探骰块抛入虚空。不过飘出数米之外，就连你自家舰载高敏扫描仪也彻底捕捉不到半分回波。"
+	waypoint "Wah Yoot"
+	on enter "Wah Yoot"
+		dialog "你开启气闸将这一把墨黑小巧的漫游者窥探骰块抛入虚空。不过飘出数米之外，就连你自家舰载高敏扫描仪也彻底捕捉不到半分回波。"
+	waypoint "Hi Yahr"
+	on enter "Hi Yahr"
+		dialog "你开启气闸将这一把墨黑小巧的漫游者窥探骰块抛入虚空。不过飘出数米之外，就连你自家舰载高敏扫描仪也彻底捕捉不到半分回波。"
+	
+	on offer
+		conversation
+			"与伊克塔特·雷克碰面时，他递过一只小黑匣，匣中静静躺着十几枚边长仅两厘米的乌炭黑方块。“此乃吾族隐秘监视网的‘鹰眸’。”他轻声解释，“只要尚未收到主控频段下达的唤醒指令，它们既不散逸任何电磁信号，亦近乎毫无热辐射余温，却能冷冷注视并暗录下周围百代过舰铁影。请将其秘密撒播于放逐派鼎足而立的三大星系之间；完工之后，烦请顺路拜访一回海伊联邦中枢，打听他们可曾听闻阿尔法匪帮在周边蛰伏的蛛丝马迹。”"
+			"	提着这匣精巧绝伦的隐形监视器返回舱室，你随手清点了数量——显然雷克刻意多塞了富余份额，原本大概是怕个别投放失败留作备份。照此裕度计算，即便自己私下扣留一枚藏着研究，多半也绝不会妨碍三大星系布防。思及方才雷克描述这等逆天零热隐身特技，你心头不由升起一丝难以抑制的蠢蠢欲动……"
+			choice
+				"	（恪守信托，悉数投放入三大目标星系。）"
+				"	（悄悄摸下一枚私藏在船舱夹缝里！）"
+					goto steal
+			"	你将黑匣内每枚侦察立方均分成三拨，挨个抛撒进三大放逐派腹地星系的幽暗虚空，暗祷莫要惊动四下巡游的敌哨。"
+				accept
+			label steal
+			action
+				set "stole a wanderer micro-sat"
+			"	你将这批精密监视方块按三份仔细均分投放完毕，唯独暗中抠留了一枚奇货，严严实实塞进了座舱隐蔽夹层里。"
+				accept
+	
+	on visit
+		dialog phrase "generic waypoint on visit"
+	on complete
+		log "顺利在海伊放逐派疆域布下漫游者提供的零辐射隐形侦察矩阵。只需静候一个月，这批潜伏在暗处的电子耳目便可采足星域过境舰船数据，指明这群向海伊叛军供货的阿尔法秘密巢穴究竟身在何方。"
+		event "wanderers: alpha surveillance done" 30
+		conversation
+			"全部侦察信标悄无声息落定。趁着这漫长一个月静默收集情报的空档，你索性调转航向飞抵海伊中枢行星求见驻海伊人类使节团。得知来者竟是那位替漫游者打通外交的功臣，政府当即破格火速安排了晋见。"
+			"	端坐对面迎候你的是一名白发苍苍的年迈海伊男性大使——日山春。“久仰大名的人类友邦，幸会至极，”他神色安详地欠身致礼，“不知阁下此番莅临，有何可为之劳？”"
+			choice
+				"	“承蒙热情款待，我是为此事而来……”（将阿尔法匪帮隐踪行迹和盘托出。）"
+			"	听完来意，老大使面上顿时蒙上一抹肃色：“这帮恶徒，我族岂会不认得？岂止认得——早在两个世纪之前，海伊文明首次邂逅人类，恰恰就是撞上了这帮绿肤魔头！这伙人妄图用尽诈骗与霸权吞并压榨我们。他们远非只为生存挣扎的放逐派同胞可比；这群阿尔法暴徒从骨子里透着冰冷的残忍与极致利己。当初他们见海伊性好和平便以为愚笨可欺，岂料终究踢到我族机警与铁腕硬板，终于被连根拔除并永远驱逐出境。直后来那批温和善良的普通人类远道而来，我等方才明白并非所有人类都如阿尔法那般蛇蝎心肠。”"
+			choice
+				"	“那么有没有可能，他们其实已在某颗偏远海伊星球深处偷偷建立过秘密老巢？”"
+				"	“当年把他们彻底驱逐出境之后，你们可掌握他们遁往哪片星海逃亡的线索？”"
+					goto where
+			"	“绝无可能。”日山春斩钉截铁否定，“两个世纪过去，我族各处殖民星人烟稠密、稽查严密。除非真和那帮丧失理智的放逐派沆瀣一气，否则海伊星域之内绝不容有半点阿尔法藏身立锥之地。”"
+			"	“那这帮魑魅魍魉到底能逃窜到何处躲藏？”你忍不住蹙眉思索。"
+			label where
+			"	“非我所知。”他摇头长叹，“追踪其他种族在境外的流向行止，从来不属海伊政权分内之责。况且当年前代被科拉斯掠袭舰队打得焦头烂额之际，我族亦根本腾不出余力再去严密盯梢这群阴谋家。”"
+			"	你辞别德高望重的大使，接下来只能耐心捱过这静默潜伏的一个月，祈愿那些飘荡深空的黑方块能攫取足够关键的踪迹回传。"
+
+event "wanderers: alpha surveillance done"
+
+
+
+mission "Wanderers: Alpha Surveillance B"
+	landing
+	name "潜踪窃听阿尔法动向"
+	description "巡游三大放逐派母星系，远程回收侦察矩阵捕获的数据记录，随即返回 <destination> 向伊克塔特·雷克提交汇总。"
+	destination "Vara K'chrai"
+	to offer
+		has "event: wanderers: alpha surveillance done"
+	
+	waypoint "Ehma Ti"
+	on enter "Ehma Ti"
+		dialog "你取出漫游者配套加密发射器向深空发出唤醒窄波，刹那间，海量压缩加密的舰船往来动态日志便悄无声息回传进主机中枢。"
+		"reputation: Hai (Unfettered)" <?= -1
+	waypoint "Wah Yoot"
+	on enter "Wah Yoot"
+		dialog "你取出漫游者配套加密发射器向深空发出唤醒窄波，刹那间，海量压缩加密的舰船往来动态日志便悄无声息回传进主机中枢。"
+		"reputation: Hai (Unfettered)" <?= -1
+	waypoint "Hi Yahr"
+	on enter "Hi Yahr"
+		dialog "你取出漫游者配套加密发射器向深空发出唤醒窄波，刹那间，海量压缩加密的舰船往来动态日志便悄无声息回传进主机中枢。"
+		"reputation: Hai (Unfettered)" <?= -1
+	
+	on offer
+		conversation
+			"距离在放逐派老巢播撒隐秘侦察矩阵已整整过去一个月。此刻正该启程巡游回收暗流深空的数据果实，再携带秘录返回 <planet> 与伊克塔特·雷克共破谜局。"
+			"	祈愿此番悄无声息回收数据的行动莫要被放逐派通信哨截获，否则免不了打草惊蛇、遭来狂怒围剿。"
+				accept
+	
+	on visit
+		dialog phrase "generic waypoint on visit"
+	on complete
+		conversation
+			"着陆星港之后，你第一时间将加密录像转传予伊克塔特·雷克，并顺口提起回收信号刚发出去便遭放逐派巡逻舰盯上痛殴的险情。“真是造化弄人，”雷克叹慰道，“唯盼时间能消磨他们的怒火。实在不行，大不了再凑一台跃迁引擎打发这群贪婪之徒，再不然此刻干脆避而不理也罢。”"
+			"	你询问下一步该如何行动，雷克道：“全息日志数据浩繁，我需要少许时间筛查解读。一个小时后再于老地方会合吧。”"
+
+
+
+mission "Wanderers: Alpha Surveillance C"
+	name "潜踪窃听阿尔法动向"
+	description "漫游者本族并未掌握能反向追踪跃迁引擎轨迹的科技，不过伊克塔特·雷克推测夸格人或许精擅此道，建言你先赴 <destination> 登门问计。"
+	source "Vara K'chrai"
+	destination "Alta Hai"
+	to offer
+		has "Wanderers: Alpha Surveillance B: done"
+		not "stole a wanderer micro-sat"
+		not "Wanderers: Alpha Surveillance C (Naughty): offered"
+	on offer
+		conversation
+			"重新聚首之际，伊克塔特·雷克调出了一帧高敏侦察抓拍全息图——映入眼帘的竟是一艘威武森严的人类海军航空母舰！“侦察网清晰捕捉到这艘巨舰借由跃迁引擎直接降临希亚尔星系。”他凝视着你，“这正是贵邦军部座驾。你觉得……有没有可能是地球军方在暗中勾结放逐派？”"
+			choice
+				"	“虽不能完全排除暗箱勾结，但更可能是遭匪徒劫掠盗用的失窃战舰。以我所知，共和国海军高层断无理由倒戈资助放逐派。”"
+					goto no
+				"	“若说这是军方绝密黑幕工程，我倒毫不意外——八成有人想借外星叛军当手套暗中套取尖端科技。”"
+			"	伊克塔特·雷克神色愈发严峻：“无论是人类政府高层知情默许，还是军中某些势力私下弄鬼，于漫游者而言皆是心腹巨患。”"
+			"	“这趟浑水，我们眼下该如何破局？”你问道。"
+				goto end
+			label no
+			"	“真心盼你是对的。”雷克叹息，“与放逐派摩擦已够疲于奔命，我绝不愿令漫游者再同全人类迎头相撞。此事非查个水落石出不可。”"
+			"	“可跃迁过后的虚空踪迹茫茫无际，叫我从何追查？”"
+			label end
+			"	“唯有一法——顺着它的空间尾迹咬上去！”雷克定神剖析，“每次发动跃迁引擎，都会在起点与终点宇宙空间之间撕扯出一道短暂的时空联通通道；而唯有真正创造出此类引擎的高等物种，方有手段侦测到通道弥合后残留在虚空中的能量余烬。萨亚里曾告诉我，海伊邻境便栖息着这样一支通天圣族——快去拜求他们相助罢。”"
+			"	你点头承命，定下航向直扑海伊星域内的夸格环世界。"
+				accept
+	
+	on complete
+		conversation
+			"一如既往，这群超然傲立宇宙峰巅的夸格族之间根本看不出谁尊谁卑、谁有权限做主。最初搭讪的几位夸格人对人类打探跃迁追踪技术皆神情冷淡、爱理不理；直到某一位耐着性子听完你全盘原委，方才缓缓沉吟道：“我听说过那群阿尔法叛种，也知晓那群放逐派的勾当。同族之中确有一位或许肯插手这桩俗事。”一番高频密语通过私人通联装置往返之后，那名夸格人冷冷交代：“一个小时之后再回这片星港，自会有人前来听你陈情。”"
+
+
+
+mission "Wanderers: Alpha Surveillance C (Naughty)"
+	name "潜踪窃听阿尔法动向"
+	description "漫游者本族并未掌握能反向追踪跃迁引擎轨迹的科技，不过伊克塔特·雷克推测夸格人或许精擅此道，建言你先赴 <destination> 登门问计。"
+	source "Vara K'chrai"
+	destination "Alta Hai"
+	to offer
+		has "Wanderers: Alpha Surveillance B: done"
+		has "stole a wanderer micro-sat"
+		not "Wanderers: Alpha Surveillance C: offered"
+	on offer
+		conversation
+			"伊克塔特·雷克如约步入停机坪，可掌中却提着一具长出两根敏锐探针天线的奇巧扫描仪。“还望海涵，”他开口却先微微欠身，“方才发觉阁下似乎遗漏了一枚监视方块。恰巧我有专法能感应它在贵舰中潜藏的精确方位——不知需不需要老友我亲自带路替你寻回？”"
+			choice
+				"	“哎呀……没准儿真是装运时候没盖好箱盖，滑落到货舱角旮旯了！容我自己回舱好好找一找！”"
+				"	“惭愧，是我起了私心——我偷偷藏了一枚，原本只想带回去研究它是怎么凭空消除电磁辐射的。我这就去取来完璧归赵。”"
+					goto apologized
+				"	（二话不说转身冲回舱门，紧急点火逃离这颗星球！）"
+					goto fail
+			"	“原来如此。”雷克低沉回应。你实在苦于读不懂这位巨禽外交官的面颊肌肉波澜，压根猜不透他究竟信了几分鬼话。你磨磨蹭蹭钻进飞船故意装模作样翻腾半晌，这才捧着那块方块走出舱外奉还。"
+				goto carrier
+			label apologized
+			action
+				clear "stole a wanderer micro-sat"
+			"	“谢谢你肯迷途知返、以诚相告。”雷克微颔首道，“往后还望莫再心存欺瞒试探。”你老老实实取出夹层中藏匿的方块物归原主。"
+			label carrier
+			"	“甚好。”雷克将方块收入盒中，神情复归公事公办，“下面来看我们解译出的正事。”全息投影应声亮起，一艘人类海军航母清晰悬停在画面中央。“隐形信标捕捉到该舰通过跃迁引擎凭空切入希亚尔星系。”他正色道，“莫非你们人类军部在暗地资助这帮海伊侵略者？”"
+			choice
+				"	“虽不能完全排除暗箱勾结，但更可能是遭匪徒劫掠盗用的失窃战舰。以我所知，共和国海军高层断无理由倒戈资助放逐派。”"
+					goto no
+				"	“若说这是军方绝密黑幕工程，我倒毫不意外——八成有人想借外星叛军当手套暗中套取尖端科技。”"
+			"	伊克塔特·雷克神色愈发严峻：“无论是人类政府高层知情默许，还是军中某些势力私下弄鬼，于漫游者而言皆是心腹巨患。”"
+			"	“这趟浑水，我们眼下该如何破局？”你问道。"
+				goto end
+			label no
+			"	“真心盼你是对的。”雷克叹息，“与放逐派摩擦已够疲于奔命，我绝不愿令漫游者再同全人类迎头相撞。此事非查个水落石出不可。”"
+			"	“可跃迁过后的虚空踪迹茫茫无际，叫我从何追查？”"
+			label end
+			"	“唯有一法——顺着它的空间尾迹咬上去！”雷克定神剖析，“每次发动跃迁引擎，都会在起点与终点宇宙空间之间撕扯出一道短暂的时空联通通道；而唯有真正创造出此类引擎的高等物种，方有手段侦测到通道弥合后残留在虚空中的能量余烬。萨亚里曾告诉我，海伊邻境便栖息着这样一支通天圣族——快去拜求他们相助罢。”"
+			"	你点头承命，定下航向直扑海伊星域内的夸格环世界。"
+				accept
+			label fail
+			"	你的座驾才刚拉起航迹刺破大气层，那枚被暗自私扣的微型方块便骤然在暗舱里爆发出炽红高热，转瞬间剧烈内爆、自毁融成一团毫无价值的死灰焦渣！此举不仅辜负了漫游者的一片赤诚信任，到头来更让你两手空空、赔了夫人又折兵。"
+				flee
+	on decline
+		event "robbed the wanderers"
+	
+	on complete
+		conversation
+			"正如所料，夸格族群依旧威严高深，一眼难辨究竟谁握实权。起初几位听闻人类妄求高阶跃迁追踪技术皆断然推拒，直待其中一位静静听罢原委，方才神色微妙地低语道：“阿尔法暴徒之事吾亦耳闻，海伊那支放逐蛮部更不陌生。巧的是，恰好有位道友或许肯出面搭把手。”对着随身终端低语了几句夸格秘音后，那人淡淡道：“动身前往星港正厅吧，自会有人迎候听取你的诉请。”"
+
+event "robbed the wanderers"
+	"reputation: Wanderer" = 1
+	planet "Vara K'chrai"
+		"required reputation" 5
+
+
+
+mission "Wanderers: Alpha Surveillance C (Pug)"
+	landing
+	source "Vara Pug"
+	to offer
+		or
+			has "Wanderers: Alpha Surveillance C: active"
+			has "Wanderers: Alpha Surveillance C (Naughty): active"
+	on offer
+		log "盘踞于漫游者疆域外缘的帕格族断然回绝了介入阿尔法阴谋之请，宣称干涉人类与海伊内耗已越出其“管辖权”界限。"
+		conversation
+			"记忆深处忽而掠过几缕往日风闻：当年深空区人类血战阿尔法叛军时，帕格人曾暗中出手力挽狂澜——莫非这次他们也能顺水推舟成为我们的强援？要去向本地帕格使馆求援么？"
+			choice
+				"	（好。）"
+				"	（暂不揭露。）"
+					decline
+			"	你在星港围着几名帕格人磨了半天嘴皮，绝大多数只是目不斜视、当你是团虚空幻影。或许是见你锲而不舍死缠烂打到底，终于有位帕格人怀抱一只黑乎乎的小匣子朝你慢吞吞踱步过来。它凑到匣子边咕哝了几声异星语，那只黑铁盒便以平板单调、全无丝毫断句停顿的机械合成声向你吐字：“你好你是一个人类你来自行星地球难道不是吗。”显然这不过是个极简陋的声译黑匣，听得人太阳穴突突跳痛，好在意思总算全数传达无误。"
+			"	“没错，我是人类。”你尽量放慢语速字斟句酌。"
+			"	黑盒将你的应答忠实折返，帕格人又低头哼了几声，机械声再次连珠炮般砸来：“人类不是我们的责任你为什么要来到我们的行星。”"
+			choice
+				"	“那帮危险的阿尔法叛军又在兴风作浪了！听说当年的战争中，你们也曾站在人类这边共同剿敌？”"
+				"	“阿尔法匪帮已经同侵入漫游者疆域的贼寇狼狈为奸！请你们助我们顺线追剿这些幕后凶手吧！”"
+			"	帕格人略一挑眉，盒子里再次倾泻出平直电音：“什么是阿尔法那个名字不为我们所知。”"
+			"	你搜肠刮肚试图比划解释清楚那场发生在遥远星域的浩劫——难道深空区人口相传的历史其实只是后世夸大穿凿的谣言？帕格人似乎失了耐性，黑盒最后一次丢下一句毫无波澜的宣判：“我们可以保卫漫游者但海伊和人类超出我们的管辖范围我们不会踏足他们的星域。”"
+			choice
+				"	（既如此，只得怅然掉头离去。）"
+					decline
+				"	（死缠烂打再多试几句，看能否打动这尊铁石心肠的异族！）"
+			"	任凭你费尽唇舌晓之以理，这里的帕格人仿佛早已把宇宙万物生杀划定在了死板刻度线内，纹丝不动。耗尽心力之后，你只得黯然掉头登舰。"
+				decline
+
+
+
+ship "Carrier" "Carrier (Alpha)"
+	"display name" "Modified Carrier"
+	sprite "ship/modified carrier"
+	thumbnail "thumbnail/modified carrier"
+	add attributes
+		"weapon capacity" 120
+	outfits
+		"Ion Cannon" 2
+		"Hai Tracker Pod" 4
+		"Hai Tracker" 224
+		"Shield Disruptor Turret" 2
+		"Husk-Slice Turret" 2
+		
+		"Triple Plasma Core"
+		"Systems Core (Large)"
+		"Large Heat Shunt" 3
+		"Small Heat Shunt"
+		"Wanderer Ramscoop"
+		"Outfits Expansion" 4
+		"Laser Rifle" 120
+		
+		`"Bondir" Atomic Thruster`
+		"Steering (Stellar Class)"
+		"Jump Drive"
+	
+	gun -17 -179 "Ion Cannon"
+	gun 17 -179 "Ion Cannon"
+	gun -25 -168 "Hai Tracker Pod"
+	gun 25 -168 "Hai Tracker Pod"
+	gun -32.5 -163.5 "Hai Tracker Pod"
+	gun 32.5 -163.5 "Hai Tracker Pod"
+	turret 0 -49 "Shield Disruptor Turret"
+	turret 0 14 "Husk-Slice Turret"
+	turret -22 22 "Shield Disruptor Turret"
+	turret 22 22 "Husk-Slice Turret"
+	bay "Fighter" -38.5 -64.5
+		"launch effect" "human internal"
+	bay "Fighter" 38.5 -64.5
+		"launch effect" "human internal"
+	bay "Fighter" -50 40.5
+		"launch effect" "human internal"
+	bay "Fighter" 50 40.5
+		"launch effect" "human internal"
+	bay "Drone" -71.5 -49.5
+		"launch effect" "human internal"
+	bay "Drone" 71.5 -49.5
+		"launch effect" "human internal"
+	bay "Drone" -115 55
+		"launch effect" "human internal"
+	bay "Drone" 115 55
+		"launch effect" "human internal"
+	bay "Drone" -85 55
+		"launch effect" "human internal"
+	bay "Drone" 85 55
+		"launch effect" "human internal"
+
+mission "Wanderers: Alpha Surveillance D"
+	name "追缉阿尔法秘踪"
+	description "携手伊莱亚斯·汉诺威及其手中的夸格追踪器，顺藤摸瓜搜出阿尔法隐秘巢穴后返回夸格环世界 <planet>。"
+	autosave
+	source "Alta Hai"
+	to offer
+		or
+			has "Wanderers: Alpha Surveillance C: done"
+			has "Wanderers: Alpha Surveillance C (Naughty): done"
+	passengers 1
+	blocked "你的座驾空余铺位不足，暂且无法承载该项任务登舰同行者。"
+	
+	on offer
+		log "结识了长居夸格环世界并深受夸格长者信赖的人类隐士——伊莱亚斯·汉诺威。他奉准携带一套绝密追踪器随你踏上征途，猎捕那艘频频向放逐派供货的阿尔法幽灵母舰。"
+		log "People" "Elias Hanover" "伊莱亚斯在海伊疆域内的夸格环世界隐居已近无数个寒暑，深厚情谊甚至令严谨克制的夸格人也肯放权将尖端受控秘宝交托与他。"
+		"reputation: Alpha" <?= -1
+		conversation
+			"抵达约定港湾时，一名满面虬髯的中年人类正同一位皮肤褶皱深刻如老树根的夸格长老并肩迎候。那名夸格人开口便道：“我已听闻你需要援助以清剿阿尔法凶徒。老友伊莱亚斯在我族盘桓多时，早先曾对我们细说无数回阿尔法所酿之兵燹与残虐暴行。”"
+			"	中年男子热情伸出宽厚掌心与你一握，自报家门名为伊莱亚斯·汉诺威：“夸格一族历来极其忌惮插手别族内争，更断难轻易把秘传技术交付素昧平生的外来旅人。但阿尔法匪类一旦开始疯狂囤积跨代异星武器、图谋再造乱局，便必须不惜一切代价尽早掐灭！”"
+			"	夸格老者接声叮嘱：“伊莱亚斯乃吾等生死之交。今日破例赐予他这具专门循迹猎捕跃迁航迹的追踪仪，内中早已精确录妥那艘人类航空母舰的特征频率。切莫妄图从他手中强夺私吞——待他引导你揪出此獠巢穴、水落石出之后，这台宝物必须立刻完璧奉还。”"
+			"	伊莱亚斯收好仪器转眼审视着你：“若果真狭路相逢，凭你座下这艘战舰，可有独力击溃一艘正规航空母舰的把握？”"
+			choice
+				"	“放心，我这条船的火力，放眼整个人类星海皆无敌手。”"
+					goto end
+				"	“嗯……真没把握单挑航母。莫非当真非打不可么？”"
+			"	“你还指望那群冷血无情的阿尔法见到咱们便乖乖举手投降？”他苦笑道，“若觉火力勉强，出发猎杀之前不妨先去弄几艘皮糙肉厚的海伊重战舰撑撑场子。”"
+			label end
+			"	你再次拜谢夸格长者的破例相助，随后便伴着伊莱亚斯一齐昂首登舰启航。"
+				accept
+	
+	mark "Hi Yahr"
+	on enter "Hi Yahr"
+		dialog "才刚飞入该星系引力边沿，伊莱亚斯低头瞄了眼腕上扫描仪便急呼道：“抓住了！确实测到搭载跃迁引擎的航母残余空间波纹——航线笔直向东，越过海伊边陲直指无人绝域！”"
+		unmark "Hi Yahr"
+		mark "Celeborim"
+	on enter "Celeborim"
+		dialog "伊莱亚斯再度核对仪器屏幕：“踪迹由此向东南折转！”话音犹在耳畔，你的主控台忽而警笛大作——远方空域正猛扑来几道不怀好意的外星舰影！"
+		unmark "Celeborim"
+		mark "Asikafarnut"
+	on enter "Asikafarnut"
+		dialog "伊莱亚斯紧盯着跳动的信号线喝道：“依然朝正东南一路疾驰！眼下只盼那群该死的科拉斯强盗可千万别是和阿尔法穿一条裤子的帮凶！”"
+		unmark "Asikafarnut"
+		mark "Sobarati"
+		mark "Ferukistek"
+	on enter "Sobarati"
+		dialog "伊莱亚斯反复敲打调试手里的夸格追踪器良久，终于垂下手臂：“怪事，这一带星域竟探不到半分余波回响。难不成那帮狡猾家伙压根儿没在此中转，直接一跃跨过了这整片星系？”"
+		unmark "Sobarati"
+	on enter "Ferukistek"
+		dialog "伊莱亚斯精神一振：“又衔上尾巴了！对方在这里拐了弯，再度东进，航迹略微偏北几度。”"
+		unmark "Ferukistek"
+		unmark "Sobarati"
+		mark "Host"
+	on enter "Makferuti"
+		dialog "伊莱亚斯盯着毫无反应的光屏眉头紧锁：“八成是咱们半途走岔了路——此方空域毫无半点跃迁引擎撕裂时空的余痕。”"
+	on enter "Host"
+		dialog "刚一撞入这个恒星系，主力舰载雷达猛然传回震撼回波——一艘庞大阴森的人类海军航母正静静悬停在一颗蔚蓝宜居的类地行星高轨道上！你终于堵住了阿尔法死穴！“没错，就是这帮贼骨头！”汉诺威双目喷火，“但愿你这条船真足以撕碎这头巨兽！”敌方母舰舱腹应声大张，漫天扑出的并非地球常规舰载战机，而竟是成群密密麻麻的科拉斯死士战机群！一场惨烈恶战一触即发……"
+	
+	npc
+		government "Kor Sestor"
+		system "Celeborim"
+		personality heroic nemesis staying vindictive
+		fleet
+			names "kor sestor"
+			variant
+				"Kar Ik Vot 349 (Trapper)"
+				"Met Par Tek 53"
+				"Met Par Tek 53 (Sniper)"
+	npc kill
+		government "Alpha"
+		system "Host"
+		personality heroic nemesis staying vindictive target
+		ship "Carrier (Alpha)" "Giftbringer"
+		on kill
+			unmark "Host"
+			dialog "那艘为虎作伥的阿尔法航空母舰已被彻底炸成绚烂烈焰！快飞回夸格环世界筹备彻底清扫残党吧。"
+	npc
+		government "Alpha"
+		system "Host"
+		personality heroic nemesis staying vindictive
+			confusion "kor sestor"
+		ship "Far Osk 27" "Dasher"
+		ship "Far Osk 27" "Dancer"
+		ship "Far Osk 27" "Prancer"
+		ship "Far Osk 27" "Vixen"
+		ship "Far Lek 14" "Cupid"
+		ship "Far Lek 14" "Comet"
+		ship "Far Lek 14" "Donner"
+		ship "Far Lek 14" "Blitzen"
+		ship "Far Lek 14" "Rudolph"
+		ship "Far Lek 14" "Ralph"
+	
+	on visit
+		dialog "你兴冲冲返回 <planet>，心里却始终觉得事儿远远没完——既然早已挑翻老巢门神，岂有放任地面贼窝苟延残喘之理？还是赶紧查探清楚或再赴老巢做个彻底了断！"
+	on complete
+		log "在遥远偏僻星域重创并击毁一艘疑似由阿尔法暴徒驾驭、却诡异配备了科拉斯舰载战机及无人机群的海军航空母舰。其卫护的那颗富饶类地行星地下，极可能潜藏着这帮恶魔的绝密要塞。"
+		conversation
+			"返抵 <planet> 后，伊莱亚斯当即动身赶去将高阶追踪仪归还给那位夸格老友。“事不宜迟，”他临走回首叮嘱，“我们得立刻合计谁有本事端掉那座地底老窝——等你整顿停当，咱们星港大厅碰头！”"
+
+
+
+mission "Wanderers: Alpha Surveillance D (Avalon)"
+	landing
+	source "Avalon"
+	to offer
+		has "Wanderers: Alpha Surveillance D: active"
+	on offer
+		conversation
+			"你驾船降落在一座巍峨高山之巅，居高临下警戒随时可能游弋逼近的巨型恐龙类凶兽。种种迹象均已铁板钉钉，阿尔法潜逃老巢就埋在脚下，无奈民用扫描仪根本穿透不了厚重地层，更别提你手头压根没带着哪怕一个班的武装陆战队。若想永绝后患，唯今之计唯有搬来一支援军正规登陆舰队！"
+				decline
+
+
+
+mission "Wanderers: Alpha Surveillance E"
+	name "面见丹佛斯"
+	description "赴 <planet> 拜访威望素著的丹佛斯海军上将，试探他能否调拨劲旅协助端除阿尔法绝密巢穴。"
+	source "Alta Hai"
+	destination "Farpoint"
+	passengers 1
+	to offer
+		has "Wanderers: Alpha Surveillance D: done"
+	
+	on offer
+		conversation
+			"在喧嚣的星港与伊莱亚斯·汉诺威并肩落座之后，他直言不讳：“反复思量，此局怕是绕不开地球联邦海军亲自下场——普天之下，再没有别家拥有这等强袭异星行星、发动地底清剿战的陆战底气。”"
+			choice
+				"	“眼下连海军亲造的航母都在为贼人效命，军部里头水深莫测，咱们还敢去自投罗网么？”"
+				"	“若是拜会丹佛斯上将，那倒大可放心。那是一位我拿命也敢押他站在正义一边的老将军。”"
+					goto danforth
+			"	“你还能想得出第二家有这等破壁攻坚实力的兵力么？”他反问。"
+			"	“海军里头有一支独立特遣支队人称‘守誓派’，统帅正是丹佛斯上将。”你压低声线说明原委，“倘若整个海军系统里还有哪怕一支铁血清流可堪托付性命，非他们莫属。”"
+			label danforth
+			"	“丹佛斯？！”伊莱亚斯眸中霎时射出奇异精光，“你是说……当年力挽狂澜的希望星英雄威廉·丹佛斯？那老硬汉至今居然还在披挂镇守海疆？”见你笃定颔首，汉诺威霍然击掌，“那还有什么好犹豫的！快去找他！”"
+			"	汉诺威欣然登上你的飞船，双雄整装启程，直指丹佛斯稳坐镇守的 <destination> 要塞。"
+				accept
+	
+	on visit
+		dialog "抵达 <planet> 后方才发现伊莱亚斯又迟了一步，正滞留在还未跳入星系的护卫舰上。只得先升空接应队友汇合，再去敲开老将军的指挥室门环。"
+	on complete
+		conversation
+			"白发苍苍却气宇如渊的丹佛斯上将起初欣然迎客，可刚听完你的来意便骤然神色如铁！提及“阿尔法”三个字眼瞬间，老将军更疾步挥手示意噤声：“切莫在大庭广众之下妄吐此名！”他低声解释，“倒非不信任袍泽弟兄，只是此等祸水越少人知晓越是万全。容我即刻密调几名久经沙场的绝对死忠精兵整装备战——诸事既定，且至我星港密室碰头！”"
+
+
+
+mission "Wanderers: Alpha Surveillance F"
+	name "奇袭阿瓦隆"
+	description "护送丹佛斯上将的座驾海军 <npc model> 潜入深空直扑 <destination> 并掩护陆战强攻，务必将阿尔法巢穴连根铲除！"
+	autosave
+	source "Farpoint"
+	destination "Avalon"
+	passengers 1
+	to offer
+		has "Wanderers: Alpha Surveillance E: done"
+	
+	on offer
+		log "丹佛斯上将慨然应允亲率旗舰远征科拉斯残破疆域，携精兵重械强行清剿暗匿于阿瓦隆星地下的阿尔法隐蔽据点。"
+		log "Factions" "Oathkeepers" "原来驻守北方边境的雄浑“守誓派”舰队真正背负的重任，远不止震慑几个海盗流寇——这支铁军更是紧锁在海伊通往人类星门前方的最后一道钢铁闸门。显然联邦海军早已深知海伊族乃至那座密秘虫洞的存在，只为避免震动世间而始终严守天机。"
+		conversation
+			"丹佛斯引领你们踏入防线严密的重重密室，先掏出高频反窃听探测仪扫过每一处边角。“老迈多疑，见笑见笑了。”扫毕方才正容坐下，“好了，把那颗行星的星图坐标展开我看。”"
+			"	你在全息沙盘上标出那个险僻坐标。丹佛斯审视良久，颔首呢喃：“好家伙，竟窜出了这么远——绕过整片海伊肚腹还在更东边！顺带问一句，那帮占地盘的海伊造反派如今还窝在这三个星系闹腾么？”指尖赫然点中了放逐派所据三颗恒星。"
+			choice
+				"	“成交！”"
+					goto jump
+				"	“上将……连您也对海伊族的底细了如指掌？”"
+			"	老将军发出一声沉浑笑声：“我就守在人家大门槛口，岂能装聋作哑？不然你当军部凭什么不惜工本在荒凉的极远前哨驻扎下整座超巨型要塞？北边那帮成不了气候的人类无政府主义乌合之众，可还不配让老夫整日枕戈待旦。”"
+			label jump
+			"	“难的不仅是航程万里，”一旁的伊莱亚斯切入正题，“非得动用那罕世稀缺的跃迁引擎方可飞跃断星裂谷——所幸 <last> 舰长手握重器。”"
+			"	“巧了，老夫恰好也有一件！”丹佛斯狡黠地眨了眨眼，见你们二人瞬间瞪圆双眼顿时失笑，“早年打扫战场从帕格残骸里拣回来的。怪哉怪哉，当年不知怎地忙忘了填表上报入库……人老了总是容易健忘嘛。”他朗声一笑，“此时此刻，我军部工匠正抓紧往老夫旗舰舱腹里焊死这台宝贝呢！”"
+			choice
+				"	“您真决定亲身犯险同我们走一遭？”"
+				"	“那可是踏入异族虎穴，您老亲冒矢石未免太冒险了吧？”"
+			"	“普天之下还有这等壮举，少了我老丹佛斯岂不可惜！”老将豪气勃发，“此等斩妖除魔的大事，老夫若不亲眼盯着它尘埃落定，这把老骨头绝不痛快！速速动身吧，免得三个编队悄悄大动干戈传出风声去——毕竟要瞒过满营耳目潜行出征可不是件省心活儿！”"
+				accept
+	
+	on visit
+		dialog "你已率先杀抵 <planet> 上空，却孤立无援！丹佛斯旗舰尚未跃迁入阵——且速退回邻近坐标接应甚至帮他补充跃迁燃料再同入死地！"
+	
+	npc accompany save
+		government "Navy (Oathkeeper)"
+		personality escort timid
+			confusion "elite"
+		ship "Cruiser (Jump)" "N.S. Peacemaker"
+
+
+
+mission "Wanderers: Alpha Surveillance G"
+	landing
+	name "星夜兼程返回 <planet>"
+	description "忠实护佑丹佛斯上将旗舰冲破凶险万里归程，安返 <destination>。"
+	source "Avalon"
+	destination "Farpoint"
+	passengers 1
+	to offer
+		has "Wanderers: Alpha Surveillance F: done"
+	
+	on offer
+		log "阿尔法邪徒闻风已连夜撤空阿瓦隆秘密要塞；守誓派铁军毫不留情将整座地下洞库彻底爆破埋葬，纵未能全歼首恶，料亦令其元气大伤。"
+		conversation
+			"没费多少周折，丹佛斯所部精锐陆战队便凭借声波探测在绵延钟乳石洞网深处挖出了阿尔法绝密据点。你与上将的战舰一齐悬停洞口正上方警戒空域，严防漏网之鱼夺船潜逃。通讯频道内陆续传来将军沉稳的地面战报：“外围铁丝网已炸开……碰上几波毒气拌雷，好狠毒的手笔，幸好全数拔除。洞底空无一人，可炊烟残迹未散，显然才刚匆匆逃遁！好大一座鼠穴，战机库、基因暗室、战备库一应俱全，没个百年经营休想挖得出来。”"
+			"	守誓派老兵又顺藤摸瓜深挖细搜几个小时，终究断定阿尔法余孽多半在你那天击沉母舰时便早已风声鹤唳连夜打包逃亡。待技术官确认地下室再无半片剩余情报遗漏后，丹佛斯果断下令：“全数起爆装药！别替这帮畜生留下日后卷土重来的窝棚。”"
+			choice
+				"	“忙活这么一场，结果居然扑了个空？”"
+				"	“唉，太可惜了，差点就能亲手将这群杂碎一网打尽！”"
+			"	“小友莫太懊恼，”丹佛斯拍拍通讯器宽慰你，“总算实打实敲掉了他们一艘航母嘛。即便当时你忍住不先开炮径直奔来搬兵，这帮鬼精怪物十有八九也早察觉风头不对、抢先溜之大吉了。现今窝也被捣了，船也被砸了，只剩一帮过街老鼠满宇宙流窜，短期内够他们喝上一壶了。”"
+			"	旗舰腹舱收回全部陆战官兵随即拔锚升空。可才升进近地轨道不过几秒钟，无线电里猛然传出丹佛斯急切的警呼：“舰长，星球背面忽然绕出大群不明敌舰高速合围！我舰火力绝非对手，三十六计走为上策，突围！”看来这颗苍茫星球上，远非全无常住主人……"
+				launch
+	
+	npc accompany save
+		government "Navy (Oathkeeper)"
+		personality escort timid
+			confusion "elite"
+		ship "Cruiser (Jump)" "N.S. Peacemaker"
+	npc
+		government "Alpha"
+		personality heroic staying vindictive
+			confusion "kor sestor"
+		fleet
+			names "kor sestor"
+			variant
+				"Kar Ik Vot 349 (Offense)"
+				"Met Par Tek 53 (Sniper)" 2
+	
+	on visit
+		dialog "你已率先杀抵 <planet> 上空，却孤立无援！丹佛斯旗舰尚未跃迁入阵——且速退回邻近坐标接应甚至帮他补充跃迁燃料再同入死地！"
+	
+	on complete
+		conversation
+			"脱险回到丹佛斯隐秘办公室正待总结战果，室外突然响起沉重刻板的敲门声。老上将警觉拉出走廊监控瞥了一眼，低咒了半句脏字，匆匆扫过桌面确认未遗漏半分涉密文书，方才沉着开门——步入室内的竟是一名身着无任何徽记制服的神秘军官，身后紧随着一队荷枪实弹的铁甲卫兵。“丹佛斯上将，”来者面无表情阴森寒暄，“但愿您这趟绝密远征，收获尚称顺意？”"
+			"	老上将鼻孔哼出一声含混应答。那神秘军官旋即转过锐利视线钉死在你身上：“还有你，大名鼎鼎的 <last> 舰长——还真是哪儿有腥风血雨哪儿都少不了阁下英姿啊，嗯？”"
+			choice
+				"	“大概算我生来命犯劳碌吧。”"
+				"	“唯有每逢全银河危急存亡之际，我才当仁不让挺身而出。”"
+				"	“只是在力所能及之内尽力行正道罢了。”"
+			"	来人并未理会你的敷衍，忽地一转身锁住一旁的伊莱亚斯：“至于这位神秘的汉诺威先生——容我亲自代联邦向您再道一声谢忱：感谢您再次替人间披坚执锐、抗击阿尔法魔头！”"
+			"	“岂敢当谢。”汉诺威眼眸微敛，浑身肌肉已暗自紧绷。"
+			"	“您老还真是向来低调忌讳抛头露面啊，”神秘军官皮笑肉不笑，“公元 2894 年协助收复尘土带数星之时，您连庆功勋章都未等戴稳便飘然远去——没记错的话，彼时阁下自称的名字叫作‘杰里米·汉诺威’？”说着手腕一抖，甩出一张略显泛黄的老式军方合影照片——画中一众年轻海兵簇拥着一位微笑男子，那眉眼轮廓竟与眼前的伊莱亚斯一般无二！"
+			"	“那是我祖父。”汉诺威滴水不漏冷硬答道。"
+			"	“好一个‘祖父’。”军官冷笑道，“那您更为居功至伟的一笔可还得追溯到第二次阿尔法大战——来，瞧瞧公元 2461 年前线战壕留影！”话音刚落，第二幅全息影像凭空投射——斑驳黑白画面里站在几名穿着早古前共和国旧式军服战士正中的，依旧是这张苍凉坚毅、半点未老的熟面孔！瞬间，守在你们身后的卫兵“哗啦”齐齐举起制式步枪，森寒枪口死死抵上你们二人眉心！"
+			choice
+				"	（静观其变，稳坐不动。）"
+					goto stay
+				"	（岂能坐以待毙——拼死夺枪暴起反抗！）"
+				"	（抓准破绽转身夺门狂奔！）"
+			"	你猛地纵身跃起反扑，可半空中数道灼亮的高能麻痹枪火齐齐倾泻而来——意识瞬间堕入伸手不见五指的黑渊。"
+				accept
+			label stay
+			"	你只得高举双手示弱投降。可铁甲兵却毫不手软扣下扳机——数道高压电弧迎面贯入，世界刹那坠入冰冷死寂的黑暗。"
+				accept
+
+
+
+mission "Wanderers: Alpha Surveillance H"
+	name "重会丹佛斯"
+	description "前往 <origin> 太空港与丹佛斯上将会面，商议面对死灰复燃且更加难缠的阿尔法该如何展开下步动作。"
+	landing
+	source "Farpoint"
+	"offer precedence" 100
+	to offer
+		has "Wanderers: Alpha Surveillance G: done"
+	
+	on offer
+		log "同伊莱亚斯·汉诺威一齐被一群未挂番号的共和国神秘特工秘密绑架，缘由竟是怀疑伊莱亚斯本尊也是潜伏人间的阿尔法怪物。一番铁血刑讯测验之后，特工终于证实他绝非残虐阿尔法，然其躯体内部所携有的种种非人改造潜能却同样远超常人。"
+		log "People" "Elias Hanover" "部分掌握内幕的海军极密情报官揣测，伊莱亚斯极可能已在这深空独活五百余载——甚至怀疑他正是早年官方禁区实验室倾注禁术打造、专司猎杀狂暴阿尔法的秘密对等物种。"
+		conversation
+			"你在阵阵裂颅般的剧痛中缓缓恢复神智，浑身沉重乏力得仿佛灌满铅水——显然先前方才挨过军用大威力震撼电击枪的洗礼。睁眼望去，你早被数条特制金属缚带死死锁死在一把冰冷铁椅之上，从额头到胸腹接满密如蛛网的脑电与生体感应探针；对面一模一样的铁椅上赫然捆着同样垂首的伊莱亚斯。角落里一名神色专注的技术员紧盯着一排闪耀的监测光幕，那名毫无番号标记的冷酷军官则抱臂立于阴影里冷眼旁观。"
+			choice
+				"	“你们这帮混蛋到底想干什么！”"
+					goto what
+				"	“我要求立刻给我们松绑！”"
+					goto demand
+				"	（冷目静默，一言不发。）"
+			"	眼见两名俘虏皆已苏醒，那名神秘军官缓步踱至你的椅前，冷冷打量片刻——下一秒毫无征兆，一记铁拳轰然砸在你颧骨之上！"
+				goto punched
+			label what
+			"	“例行标准排查程序。”军官语气平静得令人毛骨悚然，举步踱来——毫无任何先兆，迎面重拳狠狠轰中你的下颌！"
+				goto punched
+			label demand
+			"	神秘军官冷漠走到你面前：“实在抱歉，这会儿还不能放您自由。”语调未散，拳风裹挟着剧痛迎面骤然炸响！"
+			label punched
+			"	正当你在眩晕与剧痛里眼冒金星之时，那家伙竟毫不怜惜转身对着动弹不得的伊莱亚斯同样飞起老拳猛砸！甚至随后冷血伸手替你正了正被刚才那一拳打歪的脑电极贴片，复又抡起拳头照你面门猛击而来！角落里的技术员死死凝视着奔腾跳动的心电与脑波峰谷曲线，眼睁睁看着施暴者往复鞭笞伊莱亚斯与你……"
+			choice
+				"	“你他妈到底发什么疯！”"
+					goto question
+				"	“求求你……直说吧，你们究竟想拷问什么！”"
+					goto question
+				"	（铆足一口血沫狠狠啐他满脸！）"
+					goto spit
+				"	（咬碎牙齿硬生生忍住半声不吭。）"
+			"	那施暴军官缓缓转头望向屏幕角，技术官沉声汇报道：“目标 <last> 所有生理与共情指标均牢牢落在正常人类均值之内，长官。”"
+				goto human
+			label question
+			"	他仿佛根本没听见你的嘶喊，冷眸直接扫向光幕——技术官凝声回报：“目标 <last> 痛觉反馈与脑区参数完全契合常规人类阈值，长官。”"
+				goto human
+			label spit
+			"	“有骨气。”军官竟毫不恼怒，只淡淡掏出衣袖慢条斯理拭去面颊血沫，随即偏头问道，“刚才那一下的即时读数抓取到了没有？”"
+			"	“目标 <last> 各项脑波峰值完全落在普通人类阈值标准以内，长官。”技术官严谨读出结案。"
+			label human
+			"	神秘军官微不可察地颔首致意，随即弯腰亲手弹开锁死你双臂的合金卡扣：“如此看来，实在欠了船长大人一句真诚赔罪。若想发泄这口恶气，随时可以照我脸颊打回来——绝不还手。”话罢竟当真将下巴坦然迎进你的拳锋寸步之内。"
+			choice
+				"	“免了，没那个必要。”"
+				"	（老子才不跟你客气——卯足全劲狠狠轰一拳回他面门！）"
+					goto retaliate
+			"	“大人果真海量。”他轻描淡写揉了揉肩胛，转头望向仪器屏，“那汉诺威究竟是什么底细？”"
+			"	角落里的技术员仿佛见了鬼一般紧盯满屏异样波动曲线，失声惊呼：“汉诺威既非寻常人类……更绝对不是阿尔法！这等奇异图谱我毕生只在极少见的高级共情师身上见识过微弱端倪！”"
+				goto hanover
+			label retaliate
+			"	你这一记包含屈辱与怒火的重拳结结实实砸透对方下颌，将他轰得踉跄跌出数步！然而令人骇然的是，对方捂腮起身之际并未瞧你一眼，反倒疾步扑回仪器前追问技术员——只听技术官声音发颤喊道：“报告长官——刚刚您挨拳那一瞬，汉诺威的痛苦共情神经峰值竟然飙得比方才他自己挨揍时还要剧烈十倍！这是极致的共情镜像！”"
+			label hanover
+			"	“什么鬼东西？！”冷面军官难得显出动容，一个箭步跨至光屏前紧盯波谱良久，终究骇然转身死盯伊莱亚斯：“汉诺威先生，你披着凡人的皮肤，裹着远胜阿尔法的钢筋铁骨；偏偏眼见旁人挨拳之痛居然远远压倒你自身所受苦楚——这颗大脑构造分明彻彻底底就是阿尔法那群冷血怪物反过来的极致倒影！你到底是什么人？谁在何年何月亲手捏造出你这样一件逆天存在？又是所为何故？！”"
+			"	伊莱亚斯默然垂眸，如一尊万载石雕般一字不吐。"
+			"	“长官……”技术官忽然喉头剧颤、音调发抖，“难道……那些民间流传了几百年的幽灵密档传说竟都是真的？！”那双一向麻木的眼眸里此刻正燃起近乎虔敬仰望的震撼火光。"
+			"	“不错……太古军部密室里确曾流传着一份绝密秘闻。”军官深吸一口气，低声娓娓道，“为了对抗彻底失控暴走的阿尔法狂魔，昔日联邦最高科研秘府曾动用严禁禁术强行催生过一种终极平衡武器——它拥有不下阿尔法半毫的无敌体魄与悠久寿命，天性却被死死铭刻上甘愿奉献守护、绝不图谋奴役万灵的炽热良知。果真如此么？阁下莫非正是传说里神龙见首不见尾的……‘贝塔’？”面对直指真身的尖锐叩问，伊莱亚斯依旧铁唇紧闭，唯余静默。"
+			choice
+				"	“既然证实他并非穷凶极恶的阿尔法，你们凭什么无端非法拘禁公民！”"
+				"	“既然验明正身我等皆无异议，能否即刻放我们离去！”"
+			"	“理当放行。”军官终于下令彻底解除全部束缚。临当踏出囚室之前，他沉沉凝望住伊莱亚斯，低声寄语：“汉诺威先生，倘若你真如我所料便是‘那类存在’，当今军情局随时愿做阁下后盾，倾尽全力协助你们了结宿业！趁风烛尚存、去唤醒散落星海的其他同袍弟兄吧——联手将那些企图倾覆人间的大恶魔连根铲除！”面对这近乎诚恳的呼召，伊莱亚斯始终没有吐出哪怕半个音节。"
+			"	全副武装的看守护送你们沿幽长过道走出去，直到踏出接驳口你才惊觉：刚刚那场绝密审讯竟然就在一艘停泊港内的大型海军巡洋舰腹舱秘密禁室里进行的。临出舱门之际，那名身份成谜的特勤官员再次郑重告诫伊莱亚斯：“莫忘我刚才说过的话，深思熟虑吧。”"
+			"	直至步出几百米确保再无任何监听窃听威胁，伊莱亚斯方才恢复冷沉沙哑的声线：“走吧，先回停机坪找丹佛斯老将军，合计这步险棋究竟该如何收拾残局。”"
+				accept
+
+
+
+mission "Wanderers: Alpha Surveillance I"
+	name "护送伊莱亚斯返回 <planet>"
+	description "护卫伊莱亚斯·汉诺威安全飞抵 <destination>——唯愿这座夸格圣环能庇护他躲过阿尔法死士因阿瓦隆老巢被端而发起的疯狂血仇追杀。"
+	autosave
+	source "Farpoint"
+	destination "Alta Hai"
+	to offer
+		has "Wanderers: Alpha Surveillance G: done"
+	passengers 1
+	blocked "您的战舰此刻已无空闲乘客舱室！至少清理出一座空床位后再来领命吧。"
+	
+	on offer
+		fail "Wanderers: Alpha Surveillance H"
+		conversation
+			"重回办公密室见到二人平安归来，丹佛斯老将军紧绷的面庞上重重松出一口长气：“该死的情报司特务！仗着手里几张秘密授权黑令便目无国法！幸好经过这番无所不用其极的毒手逼测，他们总算彻底放信你俩清白无瑕了吧？”老将说着，锐利双眸意味深长锁在伊莱亚斯身上。"
+			choice
+				"	“可不是嘛——这不刚刚反手递上橄榄枝，非要邀我们合作围剿阿尔法呢。”"
+				"	“确已证实清白——准确地说，情报司那群家伙似已深信伊莱亚斯背负着协助政府平息阿尔法的大业。”"
+			"	“原是如此。”丹佛斯轻轻叹息，“老夫真希望拍胸脯担保他们绝无暗算之心；更希望能告诉你，在这座铜墙铁壁守誓要塞里头绝对无虞……”"
+			branch know
+				has "event: death of nguyen"
+			"	老将话音戛然而止，转身从桌屉取出加密平板指尖点开一宗沉甸甸的绝密档案。“不久之前，”老将军定定凝望伊莱亚斯的双眸说，“老夫麾下一名赤胆军官曾助人连端了阿尔法一处偏远外围贼窝——你懂这其中的凶险份量吧。”见汉诺威微微屏息，老将军痛心摇头，“然而仅仅不到一月之后，他便在老夫铜墙铁壁般的中枢军港内部惨遭暗杀身亡！你看他的生前遗照……”丹佛斯把屏幕缓缓推向对面；你茫然盯住画面中完全陌生的英俊年轻军官面庞，身侧向来泰山崩于前而面不改色的伊莱亚斯却倏然浑身一震、喉头抑止不住发出一声悲恸压抑的低号！丹佛斯收回平板冷硬拍板：“即便是这等孤悬塞外的大营也早已沦陷渗透、绝非安全之所！要保住两条性命，眼下唯一活路便是尽快动身远远离开人类统治星域避风头！”"
+				goto leave
+			label know
+			"	老将军话至此处突止，转腕从暗屉抽出暗号平板点出一桩血案。“就在前月，”老将犀利眼神牢牢锁在伊莱亚斯脸上，“我帐下一名年轻悍将刚随义士清剿了一伙阿尔法匪窝——而不过区区一月功夫，人就在我军港心腹之地惨死暗算！这就是那位烈士遗容。”画面滑入眼帘，赫然映出那张无比熟悉的阮指挥官正气凛然之姿——出乎意料的是，身旁向来八风不动的伊莱亚斯看罢遗像竟然霎时面无人色、胸间发出一声几不可闻的剧痛哽咽！丹佛斯长叹着收回光屏：“这天涯海角之内，哪里还有真正安枕之乡？乘暗算尚未来临，你们二人务必立刻远避人类星域以外！”"
+				goto leave
+			label leave
+			"	纵有满腹疑问与万千凶险，当务之急唯有一计——抢先携伊莱亚斯安返阿尔塔海伊。无论他是跨越六百年岁月沧桑的远古神兵抑或天涯孤魂，唯愿那座由夸格大能坐镇的环世界果能撑起万无一失的庇佑天穹。"
+				accept
+	on visit
+		dialog "座驾刚触及 <planet> 星港，你却陡然发觉不对——伊莱亚斯竟然留在了远方慢半拍滞后的僚舰之上！还是立刻升空汇合后再稳稳同降圣城吧。"
+
+
+
+mission "Wanderers: Alpha Surveillance J"
+	name "赴 <planet> 拜复伊克塔特·雷克"
+	description "鉴于阿瓦隆阿尔法密巢已成瓦砾灰烬，速赴 <system> 星系的 <planet> 同伊克塔特·雷克通气禀报最新战况。"
+	landing
+	source "Alta Hai"
+	destination "Vara K'chrai"
+	to offer
+		has "Wanderers: Alpha Surveillance I: done"
+	
+	on offer
+		event "wanderers: first tech increase"
+		conversation
+			"你亲手护送着心事重重的伊莱亚斯重返 <origin> 环港。“无需牵挂我的安危。”老隐士平复情绪向你露出一缕罕见的温和微笑，“无数春秋里，夸格老朋友们始终固若金汤护着这把老骨头。谢谢你肯随我一齐走入阿瓦隆那趟鬼门关、不惜赔命血战阿尔法疯狗。”"
+			choice
+				"	“慢着……先别忙着送客！那帮联邦情报司家伙胡说八道的那堆话里头，到底有没有半句是真的？”"
+				"	（既各有难言隐衷，不如体面辞行、免再追根究底。）"
+					goto end
+			"	伊莱亚斯回眸注视你良久，终于缓声吐出一句沉甸甸的真言：“我的确活过整整六个世纪之久；我也确实并非生而纯正的凡俗常人；与那帮丧失人性的阿尔法势不两立更是千真万确——至于究竟源出何方、尚有何等兄弟姊妹散落世间，无论为你自身周全抑或为大局安危计，恕我实在再不能吐露分毫。”"
+			label end
+			"	你诚挚向这位身世深不可测的古老战友道了珍重，暗祷终有重逢叙旧一日；随后转身调整星图，准备立刻返回漫游者疆域向伊克塔特·雷克交差复命。"
+				accept
+	
+	on complete
+		"reputation: Wanderer" >?= 30
+		event "wanderers: heavy gust mass production" 30
+		event "wanderers: unfettered invasion starts" 64
+		log "已如实向漫游者高层禀明：勾结海伊放逐派并私下供应跨星域跃迁引擎的阿尔法团伙惨遭痛击，窝点被毁、元凶逃窜遁隐。眼下漫游者造船坞正日夜开足马力突击赶造新型军用战舰，全力备战应对海伊叛军愈发狂暴的攻势。"
+		conversation
+			"倒说不清是确切征兆还是心理作用，眼下整座星港的运转节奏分明比昔日急促喧闹得多，远处船台上更矗立着几型你从未目睹过的崭新锐利船体。见你困惑打量，伊克塔特·雷克苦笑坦言：“当初放逐派初犯边境之际，吾族甚至拿不出几样正经防身杀器。如今大敌压境，我等只得发掘翻出太古封存旧式军工图纸赶造武装——虽非吾族素愿，然世道如此，徒叹奈何？”"
+			"	听罢你详述清剿阿尔法巢穴虽捣毁窝点却仍令主谋逃逸的全盘经过，雷克烦躁地抖动宽大双翼，脖颈间的绒羽蓬乱竖起，流露出罕见的忐忑忧惧：“这等名为阿尔法的人造怪物，较诸莽撞饥饿的放逐派恐还要阴险冷酷百倍！”他沉吟忧道，“但凡在岁月自然演化中艰难站稳脚跟的群居物种，骨子里多少会磨砺出一套忌惮反噬与节制欲望的本能枷锁；反观纯粹靠人工强行裁剪拼接出的高智生灵，天性里根本缺少这层敬畏底线……面对这等无羁无束的造物，普天之下究竟该如何自处应对？”"
+			choice
+				"	“多半唯有惹不起便远避三舍、尽早离他们越远越好吧。”"
+				"	“说到底，唯有用压倒性的硬拳头震慑宵小，强到令他们自忖动武得不偿失，自然保得住半世太平。”"
+				"	“终有一天，我们早晚不得不联手天涯海角猎杀尽绝，不留半点余孽。”"
+			"	“你说得在理……”他迟疑地点了点头，神情显得并不踏实。话音渐息，他下意识抬眼望向苍穹深处，伸出一只尖利钩爪心神不宁地挠着肩羽，零星脱落的绒羽缓缓飘零。“但愿风暴之眼早日重开呀！”他忽然近乎喃喃呢语，“我浑身每寸肌理都感到星海之间气氛正紧绷得窒息，恰似暴风雨降临前闷雷压境的死寂——仿佛全族正焦灼候着某个早已该如期而至、却偏偏迟迟杳无音讯的大变局。哪怕开门引路将掀翻多少苦难、倾覆多少秩序，唯愿这折磨漫游者的煎熬等待尽早了断吧！”"
+			"	此后双方又寒暄了几句无关痛痒的家常，显然当前局势中漫游者暂已无需烦劳你奔波效力。伊克塔特·雷克临别顺口提议：“启程前不妨去一趟装备铺子，瞧瞧吾族最新倒腾出来的那几样无奈造物吧。”道完珍重，他微显佝偻地步入人群背影。"
+
+# Patching a mistake in 0.9.1:
+mission "Wanderers: Unfettered Invasion Patch"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "event: wanderers: unfettered invasion"
+	on offer
+		event "wanderers: unfettered invasion starts"
+		fail
+
+# Giving Heavy Gust to old saves:
+mission "Wanderers: Heavy Gust Patch"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "event: wanderers: unfettered invasion starts"
+		not "event: wanderers: heavy gust mass production"
+	on offer
+		event "wanderers: heavy gust mass production"
+		fail
+
+mission "Wanderers Invaded 0"
+	landing
+	name "放逐派大举入侵"
+	description "火速驰赴 <destination> 会晤伊克塔特·雷克，询问此刻漫游者迎战强敌之际可尚有用武之地。"
+	source
+		government "Wanderer"
+		near "Ka'ch'chrai" 1 100
+	destination "Vara K'chrai"
+	to offer
+		has "event: wanderers: unfettered invasion starts"
+		not "Wanderers Invaded 1: offered"
+	on offer
+		conversation
+			"抵临 <origin> 之际，昔日宁静恬淡的漫游者世界早已被恐慌阴影彻底淹没。原来蓄谋已久的放逐派终于强攻拿下了一颗漫游者边疆宜居星，并正以此作跳板日夜不停囤积大军！你心头一沉，急匆匆寻向伊克塔特·雷克打探战局能否尽一份绵力。"
+				accept
+
+
+
+mission "Wanderers Invaded 1"
+	landing
+	name "掩护撤离 <planet>"
+	description "护送经过仓促改装用于装载星际难民的庞大货舰队安全撤往 <destination>。"
+	autosave
+	source "Vara K'chrai"
+	destination "Varu Mer'ek"
+	to offer
+		has "event: wanderers: unfettered invasion starts"
+	on offer
+		log "海伊放逐派已成功在漫游者边疆夺取稳固滩头堡，正全力调度有限的跃迁引擎像摆渡车般往复不停向沦陷星域偷运战舰精锐——这场决定两个物种命运的生死全面战争正式全面引爆！"
+		conversation
+			"再见伊克塔特·雷克，这位昔日风度翩翩的外交官已是形销骨立、焦躁难安——素来梳理得一丝不苟的华美羽衣此刻东翘西散地乱作一团，面庞与双肩更零落斑驳地显出秃斑，脚下不停来回踱着碎步。“我军虽已加紧造舰应战，然兵力犹远逊强敌！”他语速仓促焦虑，“眼下万不可硬拼消耗，只能步步回缩防线、退守易守难攻之重镇！你可愿援手护送同胞安全撤离险地？”"
+			choice
+				"	“义不容辞，我这就护送难民队启程！”"
+					goto end
+				"	“怎么一味被动后退？何不趁放逐派刚刚登陆立足未稳、全军杀过去把他们一鼓作气赶出老巢！”"
+			"	“这绝非吾等行事本色。”他断然拒绝，“你并非漫游者，自然参不透这层心境。于吾族而言，倘若费尽心力修补复原的星球不曾亲手交付给后来生灵享用，这场大功便永远不算完满！无人赏玩吟咏的艺术作品形同槁木死灰；倘若冥冥天意果真判定了放逐派便是继承这片青山绿水的有缘新主，吾等岂止不会强留，简直乐于亲手把整片天地安稳托付给他们。”"
+			choice
+				"	“好吧，既然如此，我随你们全力掩护大撤离。”"
+			label end
+			"	“多谢援手！”他重重喘息致意，“我们已紧急把几艘大型散货船粗改作运载民众之用。虽嫌简陋逼仄，眼下也顾不得等专用运兵客船造竣出坞了。务请全力伴飞护卫舰队直抵 <planet>，落地自会有同僚交接下步行动。”"
+				accept
+	npc accompany save
+		government "Wanderer"
+		personality timid escort
+		ship "Deep River Transport" "Espret Si'yakar"
+		ship "Deep River Transport" "Fel'tar Kor'meti'i"
+		ship "Deep River Transport" "Tok'tobar'tek La'a"
+		ship "Deep River Transport" "Eka'ta Turuk'ta"
+	on visit
+		dialog
+			"座驾已经降落 <planet>，只是身后浩浩荡荡的漫游者撤离舰群却还没全部跃迁到齐！还是抓紧升空在外围护航接应完最后一只掉队货舰吧。"
+
+
+
+mission "Wanderers Invaded 1B"
+	landing
+	name "紧急疏散 <origin>"
+	description "护送经过仓促改装用于装载星际难民的庞大货舰队安全撤往 <destination>。"
+	autosave
+	source "Varu Mer'ek"
+	destination "Var' Kar'i'i"
+	to offer
+		has "Wanderers Invaded 1: done"
+	on offer
+		conversation
+			"走下舷梯迎面走来一位名为埃梅卡阿·伊赛的女性漫游者。眼见四周官兵同胞皆对其言听计从，这显然是一位干练果决的地方行政总督。“雷克早就密信通知我在此恭候了。”她语态简洁有条不紊，“按既定次序，首轮专撤妇孺平民，次批护送垫后军士，余力许可方转运物资装备。第一梯队民船早已登舱整备完毕，烦请阁下即刻启航护送前往 <planet>。”未及寒暄两句，她便急匆匆转头指挥另一名下属调度事务，显然千头万绪无暇旁顾。"
+			choice
+				"	（不再多言耽搁，立刻登舰率队启程！）"
+					accept
+				"	“总督阁下，与其忙着运人撤退，我这条船倒不如留下帮你们直接御敌鏖战！”"
+			"	她闻声略感诧异，止住手边军务折回审视着你：“此时此地绝非死拼决战良机。强敌宛若狂潮般气势正盛，我等唯有顺势退守稳固高地，待其战线拉长、冲劲耗尽强弩之末之时，方有可乘之机。”"
+			"	你明白人家胸有丘壑，遂不再啰嗦争辩，诚恳致歉后立刻转回驾驶舱率领难民队列全速突围。"
+				accept
+	
+	npc evade
+		government "Hai (Unfettered)"
+		personality staying
+		system "Prakacha'a"
+		fleet
+			names "hai"
+			variant
+				"Shield Beetle"
+				"Shield Beetle (Tracker)"
+				"Shield Beetle (Pulse)"
+				"Water Bug" 3
+				"Water Bug (Pulse)" 4
+	
+	npc accompany save
+		government "Wanderer"
+		personality timid escort
+		ship "Deep River Transport" "Espret Si'yakar"
+		ship "Deep River Transport" "Fel'tar Kor'meti'i"
+		ship "Deep River Transport" "Tok'tobar'tek La'a"
+		ship "Deep River Transport" "Eka'ta Turuk'ta"
+	on visit
+		dialog
+			"座驾已经降落 <planet>，只是身后浩浩荡荡的漫游者撤离舰群却还没全部跃迁到齐！还是抓紧升空在外围护航接应完最后一只掉队货舰吧。"
+	on complete
+		log "成功将首批居于濒临火线星域的漫游者无辜难民护送抵后方安全绿洲。"
+		conversation
+			"大批仓皇奔逃的漫游者百姓鱼贯走下舱门。前来接洽的一位基地政务官向你深施一礼：“此番生灵免遭涂炭全赖阁下高义！倘若余力尚存、仍愿为我族尽一份力，烦请至那头拜会指挥官索巴里·特勒埃克！”说着抬翼遥指停机坪东侧一隅——只见那里一排排前所未见的奇异健硕战舰正加紧填装军械给养！"
+
+
+
+event "battle for ik'kara'ka"
+	system "Ik'kara'ka"
+		fleet "Wanderer Flycatchers" 400
+
+mission "Wanderers Invaded 2"
+	name "血战保卫 <planet>"
+	description "死守阻截进犯 <system> 星系的放逐派前锋舰队，为大后方争取生死撤离时间，凯旋后再落回 <planet> 领赏。"
+	autosave
+	source "Var' Kar'i'i"
+	destination "Varu Mer'ek"
+	to offer
+		has "Wanderers Invaded 1B: done"
+	on offer
+		log "People" "Sobari Tele'ek" "索巴里·特勒埃克是一位久经风霜的漫游者实权武将。外界迄今也弄不清漫游者军制究竟有无固定军阶爵位，但此时毫无疑问全由他独挑大梁，死死咬牙带领寥寥战舰顶在最险峻的火线上，替后方千万平民铺就生路。"
+		conversation
+			scene "scene/tempest"
+			"泊位那侧停靠着一字排开的崭新军舰——线条显然远不如漫游者往日优雅流线型的民船来得秀美，却个个骨骼粗壮厚重、暗藏凶狠杀气！统帅索巴里·特勒埃克大步迎上前，与你并肩仰望冷峻新舰：“漫游者和平漂流近一万年……这是整整十个千年以来，吾族初次专门为了屠杀戮战而铸造出纯粹军用舰只。依你这个行家里手眼力来看……造得如何？”"
+			choice
+				"	“线条凌厉极具美感，当属不世出的精工艺术杰作！”"
+				"	“通体炮管厚甲，一望便知是股翻江倒海的铁血凶威！”"
+			"	他幽深双眸瞳孔骤缩复又骤张，翻涌着外族完全无从揣摩的复杂悲怆：“真丑恶呀……透着一股令生灵作呕的残暴凶戾，正如宇宙间万般专为杀伐诞生的铁石一样……实乃生逢劫世不得不饮的毒鸩！”"
+			"	话语犹在嘴边，他胸前挂着的密传话机猛然急鸣报警——尖厉漫游者鸟语如连珠炮般炸响！特勒埃克面色剧变，回头斩钉截铁道：“<planet> 告急！大股海伊强盗已叩关狂攻！我必须率部硬抗掩护后撤通道，恳请助我拦截迎敌！”"
+			choice
+				"	“奉陪到底！”"
+				"	“恕我实在抽不出空再淌贵部这潭战争泥淖了。”"
+					decline
+			"	“生死危难之际得此铁胆壮士助阵，足慰平生！”他咬牙颔首，挥爪召起身边卫队，“我部将紧随贵舰跃迁杀进 <system> 空域——务必死死钉住强敌锋芒，直至最后一艘老弱运输船安全集结起飞！”"
+				accept
+	on accept
+		event "battle for ik'kara'ka"
+	on visit
+		dialog "头顶高空仍有放逐派战舰盘旋挑衅！请立即升空投入保卫战。"
+	npc evade
+		personality staying
+		system "Ik'kara'ka"
+		government "Hai (Unfettered)"
+		fleet
+			names "hai"
+			variant
+				"Shield Beetle" 2
+				"Shield Beetle (Tracker)" 2
+				"Shield Beetle (Pulse)" 3
+				"Water Bug" 4
+				"Water Bug (Pulse)" 7
+	npc
+		personality heroic escort
+		government "Wanderer"
+		fleet
+			names "wanderer"
+			variant
+				"Tempest (Heavy)"
+				"Tempest"
+				"Tempest (Missile)"
+	npc
+		personality heroic staying
+		system "Ik'kara'ka"
+		government "Wanderer"
+		fleet
+			names "wanderer"
+			variant
+				"Heavy Gust" 1
+				"Autumn Leaf" 2
+				"Summer Leaf" 3
+	npc
+		personality staying derelict
+		system "Ik'kara'ka"
+		government "Wanderer"
+		fleet
+			names "wanderer"
+			variant
+				"Strong Wind" 1
+				"Autumn Leaf" 3
+				"Summer Leaf" 5
+
+
+
+event "capture of ik'kara'ka"
+	system "Ik'kara'ka"
+		government "Hai (Unfettered)"
+		fleet "Wanderer Defense" 1000
+		fleet "Small Unfettered" 600
+		fleet "Large Unfettered" 400
+	planet "Varu Mer'ek"
+		attributes "unfettered" "factory"
+		description "这颗曾专门作为高精机械铸造核心的漫游者工业星球如今已沦入敌手。狂喜的放逐派海伊工匠正忙着拆改四处遗留下的漫游者尖端产线设备，企图借此源源不断复制暴兵战舰！仓促撤军之际，性善天真的漫游者竟既未爆破哪怕半台重型母机、也未拆走哪怕一套珍稀零件——这一退，无异于凭空为本来就如狼似虎的侵略者插上一对恐怖科技翅膀。"
+		spaceport "原本专属于大树精舍的优雅树冠吊脚居所如今挤满欢呼雀跃的放逐派男女老幼！终生蜗居拥挤焦枯星球的放逐派少年们简直发了疯似地爬高窜矮、纵横跃腾于高大原始树林枝桠之间，尽情享受这座刚靠蛮力抢到手的碧绿乐园，甚至互相比赛高空险跳玩得不亦乐乎。"
+		shipyard clear
+		outfitter clear
+
+mission "Wanderers Invaded 3"
+	landing
+	name "紧急疏散 <origin>"
+	description "继续铁血伴飞掩护第二批漫游者流亡船队撤赴后方安全岛 <destination>。"
+	autosave
+	source "Varu Mer'ek"
+	destination "Var' Kar'i'i"
+	passengers 1
+	blocked "埃梅卡阿·伊赛发来焦急讯息盼望顺路搭船随行统筹护航，无奈阁下座舱此刻满员逼仄——待清出一间空余客舱再来接驾罢！"
+	to offer
+		has "Wanderers Invaded 2: done"
+	on offer
+		log "曾奋不顾身协助漫游者迎痛击退来犯放逐派大军——然而可叹的是，赢下惨胜后漫游者转手仍按计划全员放弃这颗战火星球继续后撤，其绝不肯固守死拼之执念令人费解亦心寒。"
+		event "wanderers: varu mer'ek evacuated"
+		conversation
+			"整座空旷冷清的停机坪上已彻底人去楼空，仅剩末尾一批老弱妇孺正准备登上撤离 <planet> 的尾班船。然而放眼望去反常得令人发呆：十几个本该抓紧逃命的漫游者竟仍慢条斯理拿着笤帚清扫地砖灰尘、拎着水壶细心浇灌窗台绿植——一板一眼把行将陷落的荒城打理得干干净净，宛如满心体面迎候远客降临般荒诞虔诚。"
+			"	总督伊赛迎上前来请求搭伴同行：“这些已是满星最后一个平民。战士们将孤守断后直至尾舰腾空，再全速突围赴 <planet> 聚首。最要紧莫让这群无辜黎民再葬身火海！可愿护送我们平安抵达 <planet>？”"
+			choice
+				"	“定保诸位平安抵达！实在惋惜你们连这等心血家园也不得不割弃……”"
+					goto end
+				"	“这般拱手相让太憋屈！若你需要铁血猛将断后死战，我留下来垫后便是！”"
+			"	“人类真令人百思不得其解。”她定定看住你冷然提问，“此间遭夺丧土之恨分明是吾族心痛，你本局外旅人，按理全无半分死拼报复的私仇——莫非人类天生把互相屠杀拼命视作远高于救人一命的狂热消遣么？”"
+			choice
+				"	“失言了，还是按原计划专心保人撤退吧。”"
+					goto end
+				"	“见谅，我只是盘算自己炮火或许留在断后牵制敌军才能发挥十倍作用！”"
+			"	“别急着抢着赴死——据我冷眼推算，日后大把需请你拎刀上阵血拼的时候在后头候着呢！”她笃定一叹，“眼下还请极力克制开火之念，优先设法把所有同胞全须全尾迁避安置妥当。”"
+			"	“好，既如此，我全程唯以守护民船脱险为重。”"
+			label end
+			"	“有劳高义！重申一句，路上切忌贪功恋战、亦莫中途停脚厮杀！死命把一船船百姓带回 <planet> 才是头上头等功勋。”"
+				launch
+	on accept
+		event "capture of ik'kara'ka" 2
+	
+	npc accompany save
+		government "Wanderer"
+		personality timid escort
+		ship "Deep River Transport" "Espret Si'yakar"
+		ship "Deep River Transport" "Fel'tar Kor'meti'i"
+		ship "Deep River Transport" "Tok'tobar'tek La'a"
+		ship "Deep River Transport" "Eka'ta Turuk'ta"
+	on visit
+		dialog
+			"你降落 <planet>，却发现背后护航撤离船群及坐镇指挥船的总督伊赛至今竟尚未跃迁到齐！还是急快拔锚起飞护在入口等完所有同胞安全落定吧。"
+
+
+
+event "wanderers: varu mer'ek evacuated"
+	planet "Varu Mer'ek"
+		remove spaceport
+		remove shipyard
+		remove outfitter
+		remove "required reputation"
+		remove tribute
+
+
+
+mission "Wanderers Invaded 3B"
+	landing
+	name "漫游者战略秘密议会"
+	description "飞赴漫游者最高核心枢纽 <planet> 参加军政峰会，共议抗衡放逐派漫长蚕食之计。"
+	autosave
+	source "Var' Kar'i'i"
+	destination "Vara K'chrai"
+	passengers 1
+	to offer
+		has "Wanderers Invaded 3: done"
+	on offer
+		conversation
+			"大部队刚稳稳接触跑道地面，伊赛立刻调出一则加急加密简报转向你道：“母星高层议会已紧急召集御前战时决断会议，特邀阁下这位深涉全局的贵客莅临列席。请问可愿方便载我一程飞抵 <planet> 共襄大议？”"
+			choice
+				"	“自然顺路，上船吧。”"
+				"	“不好意思，这趟无休无止的奔逃保卫战我怕是折腾不起了。”"
+					decline
+			"	“谢过慨然相助！我们一刻也拖延不得，必须在强敌重整下一轮狂潮扑来前迅速拿定全局进退方略。”"
+				accept
+	on visit
+		dialog "落地 <planet> 之时方才惊觉总督伊赛竟还留在后续掉队的护卫僚舰内，且即刻升空引路接齐再同往议事大厅罢。"
+
+
+
+mission "Wanderers Invaded 3C"
+	landing
+	name "切盼风暴之眼再启"
+	description "追索深藏天际幕后究竟何人操弄那座名为“风暴之眼”的跨世虫洞，试图探明它下一回果真何时何地敞开生门。"
+	autosave
+	source "Vara K'chrai"
+	to offer
+		has "Wanderers Invaded 3B: done"
+	to complete
+		has "Wanderers Invaded 3C (Pug): offered"
+	on offer
+		conversation
+			"刚一降落 <origin> 王城，伊赛总督便风风火火引你直奔高阁巍峨的战时议会大厅。大厅里早已齐聚萨亚里外交使节、满脸疲惫沧桑的伊克塔特·雷克以及诸位掌权元老——再仔细瞧一眼雷克，这位昔日高雅的鸿儒竟益发憔悴狼狈不堪：原本饱满高展的双翅软弱垂落，全身羽片参差零散凋落大半。"
+			"	置身这座异族权力巅峰殿堂之中，你依旧彻底摸不透眼前诸君孰尊孰卑、各自掌管何等职能权限。更为别扭的是，你腕间那枚宝贵声译器偏偏只收录了海伊语！于是奇特的一幕全程上演：凡遇雷克与伊赛刻意照顾你和萨亚里时便字斟句酌改说海伊语，一旦争至面红耳赤紧要关头，众鸟人全员立刻不由自主脱口爆发出惊天动地、完全如天书般的高频清啼咔哒鸟鸣对轰！"
+			"	众人正围定一幅巨大的漫游者疆域全息星图激辩不休，光从手舞足蹈间便猜出他们正痛下决心争论还能咬牙放弃多少领地、退缩至哪条绝壁构筑最后防线。雷克察觉你神情困惑，抽身小声译解要旨：“纵使天下太平，待到风暴之眼再度启封那一刻，吾族终究必须举族舍弃此方旧居远航。眼下顺势节节退让，倒也恰好方便全族聚拢一处、届时好齐整登门迁徙。”"
+			choice
+				"	“可要是那该死的虫洞偏偏千呼万唤打死不开呢？难道真打算被生生堵死在这儿任人宰割？”"
+					goto trapped
+				"	“你们到底知不知道那门户究竟哪年哪月才会赏脸再开一回？”"
+			"	“毫不知情。”伊赛冷峻插言，“甚至兴许再憋上整整一个世纪都不屑开启半毫！风暴之眼乃亘古天道玄机，从不因一族急迫祈祷而苟延私改。正因如此，老娘方才拍案力主——既选定了哪道绝崖站定脚跟，从今往后便哪怕死也必须一寸不退死扛到底！”"
+				goto end
+			label trapped
+			"	“这恰恰正是本座日夜痛虑之死穴！”伊赛沉声接过话茬，“那高高在上的天门深不可测，谁敢担保它今年定开、乃至下个百年肯不肯赏光启封？我们绝不可把万千黎民性命拿来赌那莫须有奇迹！唯有心痛割爱弃守实在顾及不到之边远星群，然后把所有剩余血肉尽数压在最后死守核心阵地上！”"
+			label end
+			"	历经一番血泪挣扎与唇枪舌剑，漫游者决策中枢终究咬牙签发悲壮国策：立即全速疏散最靠近放逐派火线的四座边区世界，只盼能在敌人大规模扑杀到来之前抢完火种；若真局势无可挽回，全军将死守毗邻王都以东那颗名为阿帕拉克的喉舌星系决一死战！"
+			"	而整盘护国死守大计的生死枢纽，全系于那座莫测高深的“风暴之眼”究竟何时愿为苍生再度引路。放眼满场盟友之中，唯有你这位手执跨星域跃迁神器的异邦人能潜渡迷津去撬开一点真相的缝隙……"
+				accept
+	on accept
+		"reputation: Pug (Wanderer)" >?= 1
+	on visit
+		dialog "你空着手沮丧返抵 <planet>，半点涉及虫洞底细的蛛丝马迹也不曾挖出。或许真正握住开合之锁的秘密主谋，其栖身之所其实远比你以为的还要近在咫尺……"
+	on complete
+		dialog
+			"终于撬出几缕涉及“风暴之眼”幕后真凶的关键密报！快去机场大厅寻伊克塔特·雷克商议吧。"
+
+
+
+mission "Wanderers Invaded 3C (Pug)"
+	landing
+	source "Vara Pug"
+	to offer
+		has "Wanderers Invaded 3C: active"
+	on offer
+		log "不远万里登门造访毗邻漫游者疆土却宛如隐世高人的帕格圣域，恳请神通广大的帕格大能施以援手化解灭顶之灾。谁料帕格使者态度极其硬朗傲慢，竟一口咬定漫游者绝非温室娇花，必须亲历战火自强独立。"
+		conversation
+			branch revisiting
+				has "Pug in Wanderer Space: offered"
+			"眼下盘踞这颗静谧星球的主宰，正是此前曾悍然出兵人类星域又飘然留白撤军的超级谜团族群——帕格族。你早已目睹过这群不可理喻者举手投足便能随便掰弯时空、揉捏虫洞的骇人伟力，那座操控漫游者命运万载的“风暴之眼”，八成同样牢牢攥在他们手掌心！"
+				goto opening
+			label revisiting
+			"为了苍生安危，你硬着头皮再度踏上这片令人生畏的异族净土，盼望今日好歹能讨出两句诚恳指点。一如前次，满街帕格生灵性情看似祥和从容，却对闯入者毫无例外视若空气、自顾自穿行而过。"
+			label opening
+			"	直到你在光天化日下如木桩般傻站熬过整整二十分钟，终于走来一名气定神闲的帕格人冷冷开口：“在吾等看来，眼前这位人类似乎压根没打算识趣体面地溜回自己小破船上夹尾逃窜。莫非需要本人亲自帮忙把你打发上路？”"
+			choice
+				"	“少废话，我只问一句：漫游者口中那座决定全族生死的‘风暴之眼’虫洞，是不是由你们在暗地攥着阀门开关？”"
+				"	“漫游者天天都在死战流血！你们高高在上养了他们万年……难道当真铁石心肠看他们绝种都不肯怜惜半分？！”"
+					goto care
+			"	“确系吾等所控。”对方坦承得理直气壮、风轻云淡。"
+				goto second
+			label care
+			"	“吾等岂止在乎——恰恰相反，极其珍视爱重！”它泰然宣称，“这支极擅整饬重塑残破星辰的巧匠族群于吾等规划可谓举世无双、绝难替代！”"
+			label second
+			choice
+				"	“既然视若瑰宝，还不立刻把门打开让漫游者趁早躲开暴徒屠刀、去安全星域续命！”"
+				"	“求给个准信儿吧——到底什么时候才肯替他们拉开那道生门？”"
+					goto when
+			"	“非开不可么，小人类？当真非得此时此刻放水护犊么？”"
+			label when
+			"	这番争执引得街头过往几名高冠帕格人纷纷侧目围拢过来。两名身材高大的执事缓步逼近，其中一人手中赫然稳稳横握着一根剔透奇异的长权杖。身侧另一名冷声下令：“去转告那帮造界匠师，门扉重开之辰犹未降临——他们必须直面血海淬火、学会凭自己铁爪披挂迎战。现在，滚吧！”"
+			choice
+				"	（识时务者为俊杰，还是老老实实退回座舰罢。）"
+					decline
+				"	“凭他们那几块豆腐捏的民用飞船！放下去跟凶残的海伊人死磕简直全军覆没白白送死！”"
+			"	“既然连战死都不肯一搏，何谈真正强壮起来？”握杖帕格人声音寒冷如万年绝冰，“那群温柔匠师安逸太久……必须痛定思痛、重拾早已遗忘在故纸堆里的猎杀血性！”"
+			choice
+				"	（识时务者为俊杰，还是老老实实退回座舰罢。）"
+					decline
+				"	“荒谬！和平本是他们毕生信仰的最高荣耀！岂容你们如同训狗般强按着高洁生灵学会互相残杀、沾满鲜血！”"
+			"	两位威严执事连半个字都懒得再与蝼蚁多费唇舌，一齐高傲拂袖转身离去。"
+			choice
+				"	（识时务者为俊杰，还是老老实实退回座舰罢。）"
+					decline
+				"	“给我站住！我要求你们必须给句公道交代！”"
+			"	眼看你死皮赖脸追跟在两位帕格长老屁股后头连声嚷嚷，最初那位打发你的帕格人在旁冷笑补刀：“看来这只狂妄自大的人类不尝一记咱们‘开心快活棍’的滋味是不肯死心啦。”前方手持晶杖的帕格执法者遂停步旋身，意味深长朝你轻佻晃了晃手里的奇异晶杖……"
+			choice
+				"	（识时务者为俊杰，还是老老实实退回座舰罢。）"
+					decline
+				"	（偏不低头——昂首紧追上去继续据理力争到底！）"
+			"	帕格使者露出近乎戏谑的轻蔑浅笑，手腕轻轻一抖，那柄晶体魔杖尖端刹那斜斜点向你的面庞——瞬间，一道绚丽无匹的七彩虹光潮汐铺天盖地把你彻底卷没！整颗星球宛如化作五彩缤纷、满溢糖果与青草幽香的迷离梦境，成千上万片晶莹肥皂泡从每只毛茸茸小生物胡须尖跳跃绽放，宛如千万尾快活游弋的金鱼亲昵钻入你昏沉迷醉的心魂！你只觉飘飘欲仙，忍不住载歌载舞追着那漫天撞破时发出悦耳风铃与小号齐鸣声的漫天彩色水泡满大街欢快蹦跳打滚，空气里永远充盈着熟透甜桃醉人芳香……直至不知哪根神经尚余微末理智牵着你东倒西歪扑过自家的减压气闸，接着趴在角落扶着隔板撕心裂肺连苦水都吐了个干干净净。"
+			"	是时候趁没完全疯傻前赶紧驾船离开这颗邪门星球了。"
+				decline
+
+
+
+mission "Wanderers Hai Assistance 1"
+	name "恳求海伊高层调兵掣肘"
+	description "携海伊大使萨亚里一齐急飞母星 <planet>，盼望她能借故土威望劝动长老会出面遏制放逐派无休止入侵。"
+	autosave
+	source "Vara K'chrai"
+	destination "Hai-home"
+	clearance
+	passengers 1
+	blocked "要想继续扛起漫游者危局，须预留起码一席宽敞乘客舱室待客乘驾——清理好座舱再来报到！"
+	to offer
+		has "Wanderers Invaded 3C: done"
+	on offer
+		conversation
+			"回到指挥部向萨亚里及雷克详述了此番探访帕格神明受挫的原委。“掌门使者吐字玄奥深邃，”伊克塔特·雷克低声咀嚼其中真意，“往往把天机藏在寥寥辞令微澜之间——他临别究意原封不动抛下哪句话？”"
+			choice
+				"	“他们原话说：‘门扉开启尚非其时，漫游者必须做好直面决战准备。’”"
+			"	“吾等必须‘做好决战之准备’……”伊克塔特·雷克逐字细细咀嚼喃喃复诵，随即抬起前爪焦躁挠起早已斑驳荒疏的冠顶羽毛，抓得零星茸毛扑簌落满桌案。“我懂了……”他失神呢喃，庞大双翼颓然耷拉垂至膝旁，再添几分绝望落寞，“我这就传令前军司令催促工坊……造出更多、更重、更猛的杀戮巨舰……”"
+			choice
+				"	“眼下乱局危急，我手里还能再替你们抢做哪些接应？”"
+			"	身旁萨亚里适时出声：“我已向上呈奏请愿，拟亲返母星劝动最高议会，望能促成正统海伊动用威望压制放逐派再行深入妄动。阁下若不嫌绕路，能否护送老身飞返 <planet> 面陈利弊？”"
+			"	“分内之事，随时恭候！”老大使闻言起身收拾行装准备随之出征。"
+				accept
+	on visit
+		dialog "落地 <planet> 之时方觉不妙——载有萨亚里老大使的护卫分舰竟然还未跳进该星系空域。抓紧起飞迎护同返吧。"
+
+
+
+mission "Wanderers Hai Assistance 2"
+	landing
+	name "直面放逐派和谈斡旋"
+	description "孤身犯险前往放逐派前线军港 <destination>，试探顽抗强硬派可肯让出些微转圜余地令漫游者从容迁移边民。"
+	autosave
+	source "Hai-home"
+	destination "Darkcloak"
+	clearance "After a long and tense conversation, Ambassador Sayari convinces the Unfettered war chiefs to let you land and meet with them."
+	passengers 1
+	to offer
+		has "Wanderers Hai Assistance 1: done"
+	on offer
+		log "随同萨亚里大使直抵海伊中枢行星，试图请动海伊正统政府发兵压制放逐派肆虐。无奈议会反复扯皮权衡后仅允诺遣出一支重兵舰群于云火边境亮剑布防——迫使放逐派不得不分兵回防后院老巢，聊胜于无稍缓漫游者正面临之灭顶压力。"
+		conversation
+			"海伊正统政权由全民票选的“最高长老会”共同裁定国策。闻听外患实情后，在座一名老者痛心疾首道：“早有零星风声传入议会——那帮不肖反贼竟敢厚颜到处兜售‘替海伊开疆拓土、痛打软弱无能鸟怪’的荒诞神话，鼓惑成千上万年轻热血傻小子投奔军营！”"
+			"	萨亚里拍案沉痛陈辞：“吾等断不可坐视那帮狂徒打着海伊名号在星海犯下灭绝全族的千古惨案！”"
+			"	另一名长老却投鼠忌器连连摆爪：“万万使不得！当年《霜痕协定》墨迹未干，我族发誓永不越界介入放逐派境域半步呀！”"
+			"	“贼子哪一天把那纸协定放在眼里过！”另一名激愤老将拍案而起，“阻止种族屠杀如此惊天之恶，早已足够踏碎千万张早就名存实亡的废纸！”"
+			choice
+				"	“贵邦大可趁机放言威胁——倘若贼子胆敢不收兵，立时全面断绝所有日用经贸与技术援供！”"
+				"	“干脆发兵从背后包抄总攻算了！两面夹击逼他们不得不回师救火，一战解决所有麻烦！”"
+					goto attack
+			"	“逼入绝境之虎只会化作嗜血狂魔，恐反而令前线遭屠惨烈百倍！”萨亚里严词反对。"
+				goto threaten
+			label attack
+			"	“老朽至死亦不准许对同文同种的血脉同胞悍然主动燃起同室操戈第一枪！”一名前排保守长老神色凛然否决，“海伊之剑永远唯为捍卫自保出鞘，绝不做冷血先行背刺的屠夫。”"
+			label threaten
+			"	“倒不必真刀真枪大打出手，不妨摆个足够骇人的虚张声势吓吓那帮泥腿子！”一位机敏元老抚须妙计，“吾等可即刻从各地抽调大军集结于云火星轨之上，浩浩荡荡摆出大兵压境死阵——放逐派生性狐疑多端，为防后院暗氅星遭袭，必然吓得急匆匆把驻扎鸟人前线的大批主力舰火速召回自保，如此亦可解前敌燃眉之急。”"
+			"	唇枪舌剑整整吵了一小时有余，高堂诸公终于全票敲定这招“陈兵慑敌”折中之计。步出议政堂时，萨亚里满心忧思吐露：“既然母星只肯点到为止，下一步老身便索性亲自闯一趟放逐派老窝，当面点醒这群迷途子弟！”"
+				accept
+	on visit
+		dialog "落地 <planet> 之时方觉不妙——载有萨亚里老大使的护卫分舰竟然还未跳进该星系空域。抓紧起飞迎护同返吧。"
+
+mission "Wanderers Hai Assistance Fleet"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "Wanderers Hai Assistance 1: done"
+	on offer
+		event "hai blockade"
+	npc kill
+		government "Hai"
+		personality heroic staying uninterested frugal
+		system "Wah Ki"
+		fleet "Large Hai" 6
+
+# Unfettered raids no longer happen beyond Wah Ki.
+event "hai blockade"
+	system "Bore Fah"
+		remove raid
+	system "Bote Asu"
+		remove raid
+	system "Imo Dep"
+		remove raid
+	system "Zuba Zub"
+		remove raid
+
+# Compatibility mission for players who finished "Wanderers Hai Assistance Fleet" prior to 0.10.13.
+mission "Wanderers Hai Assistance Fleet patch"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "Wanderers Hai Assistance Fleet: offered"
+		not "event: hai blockade"
+	on offer
+		event "hai blockade"
+		fail
+
+
+mission "Wanderers Hai Assistance 3"
+	landing
+	name "星夜兼程返回 <planet>"
+	description "陪护萨亚里大使直返 <destination> 复命，禀告伊克塔特·雷克此番借海伊重兵牵制分流总算聊建微功。"
+	autosave
+	source "Darkcloak"
+	destination "Vara K'chrai"
+	passengers 1
+	to offer
+		has "Wanderers Hai Assistance 2: done"
+	on offer
+		log "放逐派拒绝停火乃至任何一丝妥协空间——在这些自负暴徒眼中，击败软弱的漫游者简直囊中取物、易如反掌。"
+		event "wanderers: tempest mass production"
+		conversation
+			"面对白发苍苍德高望重的萨亚里苦口婆心直陈大义，这群横肉横生的放逐派头目个个只挂着傲慢轻蔑的冷笑旁听；待大使话音落地，为首军阀挥爪哂笑：“外交辞令还是带回深闺茶会再念吧！战场不是讲礼貌请客吃饭——我们流血拼下的疆土，想什么时候抢便什么时候抢！这辈子再不指望靠别人施舍剩饭苟活了！”"
+			"	“可血肉横飞之际，你们难道不会死伤枕藉么？”萨亚里悲悯强压怒气追问，“只需区区几个月、顶多一年光阴，漫游者本就要整族移师他乡、双手奉上整片河山！何必拿无数年轻儿郎白白填进原本唾手可得的虚无火海？”"
+			"	“与其如丧家之犬般摇尾乞怜求一口残羹剩饭，老子宁可拿着刀拼到马革裹尸，死个顶天立地痛快！”旁边另一名独眼枭雄狂笑怒喝。"
+			"	道不同不相为谋，交涉不欢而散，谈判方刚合上文件夹，武装卫兵便直截了当下了逐客令。“等出了大气层可千万坐稳了，”那军阀临门大笑挥爪相送，“我头顶巡航的小伙子们早就手痒难耐，巴不得亲自讨教一回人类大英雄的成色呢！”"
+				launch
+	on visit
+		dialog "落地 <planet> 之时方觉不妙——载有萨亚里老大使的护卫分舰竟然还未跳进该星系空域。抓紧起飞迎护同返吧。"
+
+
+
+mission "Wanderers Solifuge Recon 1"
+	landing
+	name "赴 <planet> 呈报军情"
+	description "火速飞赴漫游者核心前敌军事总站 <destination>，探问此刻危机四伏前线究尚有何需全力支援之急。"
+	autosave
+	source "Vara K'chrai"
+	destination "Vara Ke'sok"
+	passengers 1
+	to offer
+		has "Wanderers Hai Assistance 3: done"
+		not "Wanderers Pond Strider Recon 1: offered"
+	on offer
+		log "重返漫游者母星方惊觉噩耗：伊克塔特·雷克身躯悄然已现可怕的“蜕变”先兆！偏偏此时风暴之眼犹未洞开，这位深明大义的挚友极可能熬不过这一关、活活惨死在非时异化之下。"
+		conversation
+			"仅阔别寥寥数周时光，再见伊克塔特·雷克，你简直险些不敢认出眼前生灵：整颗头颅大半光秃如剥壳卵石，彻底褪尽昔日丰厚棕白雅羽，惨白细鳞枯皮外仅仅零乱点缀着几根惨白稀毛，浑身多处亦斑秃溃烂。若换作地球世俗禽兽，十有八九要惊呼罹患致命顽癣……抑或正在经历脱胎换骨。"
+			choice
+				"	“天哪……你这是得了什么怪病？怎么成这副模样了！”"
+				"	“你……莫非已然开始进入传说中的蜕变期了么？”"
+			"	雷克疲惫得仿佛连抬眼皮都嫌吃力，虚弱自嘲笑道：“御医集体会诊都说，这怕就是你们人类嘴里的恶性绝症——若按吾族古话来讲，便叫作‘无果早折伪蜕’——既无天时加持，多半活活耗死这把残躯罢了。但哪怕自欺欺人，我心里头其实还存着一丝奢望：倘若这就是打破禁忌提前降临的正果真蜕呢——纵使那座风暴之眼此刻依然紧闭……”"
+			choice
+				"	“莫非你们先进医疗体系竟分不清可怕绝症与圣神蜕变究竟谁是谁么？”"
+			"	“二者……本就是同源一体之物呀，”他苦笑着叹吐惊世秘辛，“唯看终局造化不同而已。所谓蜕变，实乃一场强横到极点、竟将肉身每一颗旧细胞统统吞噬重写重塑的完美绝症！然自十年之前放逐派初次举兵兴犯以来，数百名抑郁积劳的同胞曾强行触发此类凶险‘假蜕’，最后无一例外惨死收场。如今看来，我怕也是异想天开、奢求不可能降临之奢望罢了。”"
+			choice
+				"	“吉人自有天相，兴许太医们这回大惊小怪看走眼了呢！”"
+					goto end
+				"	“难道当真全无半分医治挽回之药石良方么？”"
+			"	“法子自然是有——无非猛下烈药杀绝体内那批暴走癌化细胞便是，”他凄然而决然地摇了摇头，“可假使万分之一真是神圣正果真蜕，赶尽杀绝岂非亲手扼死我重获真我涅槃的天命？更何况化疗酷刑足令我卧床不起彻底垮掉，此刻全族生死存亡关头，哪有闲暇苟躺病榻？是以思前想后，老夫干脆既不促其加快、亦不求阻其蔓延，听天由命且看造化。”"
+			"	“好吧，既然如此，”你强忍涩意郑重握手，“无论如何祝你老友果真迎来真身破茧！”"
+			label end
+			"	“承君吉言，”雷克欣慰微微颔首，“先莫替我这个残烛多费心思——族内正电召你速赶往 <planet> 协防要塞，前线亟待倚重良才，放心去吧，我自会沉着迎接前方该临之宿命。”"
+			"	辞别出来登船之际，恰好撞上显然已在旁久听全局的萨亚里悄然踱近：“我也才接获通报须一同奔赴 <planet> 参赞军机。”向来健谈的海伊使节罕见沉默良久，方才轻轻补上一句祝福：“虽不识这般奇妙险恶的‘蜕变’究竟何理，唯盼你这位好朋辈最终果能平安吉人天佑。”你肃然颔首谢过大使温情美意，旋即拉起舱门直扑 <planet>。"
+				accept
+	on visit
+		dialog "落地 <planet> 之时方觉不妙——载有萨亚里老大使的护卫分舰竟然还未跳进该星系空域。抓紧起飞迎护同返吧。"
+
+
+
+mission "Wanderers Solifuge Recon 2"
+	landing
+	name "放逐派新型主力舰"
+	description "急赴普拉卡查阿星系侦察并痛剿新现身之诡异造型放逐派重舰，完事即返 <destination> 呈报敌情底细。"
+	autosave
+	source "Vara Ke'sok"
+	mark "Prakacha'a"
+	to offer
+		not "Wanderers Pond Strider Recon 2: offered"
+		or
+			has "Wanderers Solifuge Recon 1: done"
+			has "Wanderers Pond Strider Recon 1: done"
+	on offer
+		log "获得漫游者全系主力军用重型星舰购买准证，其中更赫然包含线条冷酷暴烈的最新型攻坚利器——“风暴”级重型护航舰。"
+		set "license: Wanderer Military"
+		conversation
+			"甫一降落军事基地，迎候而来的老将军索巴里·特勒埃克满脸欣喜大步上前：“最嗜逢强即战的人类好汉！还有德高望重的萨亚里大使！来得正好！我刚有两桩上好捷报等着向老弟揭晓——头一件：上峰总算拍板点头，全数解锁军用重型战舰向你畅通发售！包括那型粗野凶悍的新玩意儿‘风暴重型护航舰’也一齐给你放行啦！”"
+			"	“那敢情再妙不过，多谢将军照拂！”"
+			"	“第二件才是真叫老夫心花怒放的妙礼！”他挤眉弄眼笑道，“刚替你特意截留了一顿美差——前哨探马惊报，普拉卡查阿空域骤然冒出几艘闻所未闻的怪样子海伊新式重舰！烦劳你走一遭全数轰成宇宙渣滓，回来仔细报予老夫这批怪物究竟暗藏何等鬼把戏——趁你出海猎鲜这会儿工夫，我刚好同萨亚里大人细盘后续对付放逐派的长策。”"
+			"	你痛快应承定不负重托。如今座下既有资格换乘甚至扩充全套顶尖漫游者锐利战舰编队，料想无论对岸那帮叛徒搬出何等妖孽奇兵，亦必足以迎头硬捍破敌！"
+				accept
+	npc kill
+		personality staying heroic target
+		government "Hai (Unfettered)"
+		system "Prakacha'a"
+		fleet
+			names "hai"
+			variant
+				"Solifuge"
+				"Solifuge (Tracker)"
+				"Violin Spider" 6
+				"Violin Spider (Pulse)" 6
+		on kill
+			unmark "Prakacha'a"
+			dialog "盘踞普拉卡查阿的最后一艘诡异新型海伊战舰终于轰然炸散星尘！火速返回 <planet> 寻特勒埃克将军复命交差吧。"
+	on visit
+		dialog "刚一触及泊位地面，特勒埃克大将便风尘仆仆走上前来皱眉问道：“前线截听回报说，普拉卡查阿空域里那批诡异海伊新型舰似乎还留有余孽喘息未绝？且劳再跑一趟务必要扫清尽绝方休！”"
+
+
+
+mission "Wanderers Solifuge Recon 3"
+	landing
+	name "放逐派新型主力舰"
+	description "萨亚里大使对这型骤然问世的放逐派重型“避日蛛”航母神色凝重忧虑，恳请你代为传递一封加急密报予 <destination> 最高海伊长老议会。"
+	source "Vara Ke'sok"
+	destination "Hai-home"
+	clearance
+	to offer
+		not "Wanderers Evacuation 1: offered"
+		or
+			has "Wanderers Solifuge Recon 2: done"
+			has "Wanderers Pond Strider Recon 2: done"
+	on offer
+		conversation
+			"特勒埃克将军与萨亚里专心听罢你详尽汇报这种新型航母各项火力参数与装甲弱点。“那些如蚊蚋般成群嗡嗡扑来的袖珍小战机倒还不足令老夫骇惧，”老将军稳健摇头，“真正一直让我军吃尽苦头伤筋动骨的，终究还是只有大船才挂得动的那门恐怖高频离子重炮……无论如何，感念大将孤身拔刺侦察！”"
+			"	旁边的萨亚里却完全笑不出来，锁紧蛾眉沉声分析：“或许在漫游者防区里成群轻机尚翻不起大浪，可此等庞大舰载机投送母舰若哪天回师调转枪口，于我正统海伊舰队恐是心腹剧毒！我已连夜撰毕详细分析图鉴。”说着递过一枚高密存储芯，“万请火速飞一趟，当面送呈 <planet> 最高长老议会裁度防患！”"
+			"	“既接如此火急公干，便快去快回莫误辰光！”特勒埃克嘱咐，“眼下倒正好没凑着现成大仗请你拼杀，待你平安交差转回此地，正巧好替我们护航下轮整装待发的紧急疏散难民船群！”"
+				accept
+
+
+
+mission "Wanderers Solifuge Recon 4"
+	landing
+	name "星夜兼程返回 <planet>"
+	description "尽快返抵急需护航接应大迁徙的漫游者前线重镇 <destination>。"
+	source "Hai-home"
+	destination "Vara Ke'sok"
+	to offer
+		has "Wanderers Solifuge Recon 3: done"
+	on offer
+		conversation "solifuge conversation"
+
+conversation "solifuge conversation"
+	branch "alt start"
+		has "Strider Alt Start: done"
+	"抵港停妥之后，你循例把萨亚里写就的绝密情报交予海伊港务当局恳请即刻递交长老团。不料信件方才送入深宫，内院竟立时破格急传照会——最高议会要立即召见阁下亲自问询！"
+		goto start
+	label "alt start"
+	"	飞赴 <planet> 降落未久，早已守候在停机坪的礼仪官便引你一路穿过严阵守卫的长廊，直趋穹顶巍峨的海伊最高元老议政大厅。"
+	label start
+	"	“尊驾远道又来，<first> <last> 先生！”当先一位华发苍苍的长老起身寒暄，随即开门见山直入正题，“刚刚拜读过萨亚里手书，深悉那帮叛逆竟已悄然筑出了前所未见的大型载机母舰……亲身与这等凶神交手之际，依你实感，它究竟有多难缠？”"
+	choice
+		"	“那条笨船纸面虽厚，真交上手倒也不外如是，趁机猛攻便足以轻松拆碎。”"
+		"	“于我麾下战舰而言拆之诚然不算苦战，然而凭贵军制式轻型战船硬撞……实恐难以力敌！”"
+		"	“老实说当真打得极为艰难吃力，那艘重型母舰火力压迫感太恐怖了。”"
+	"	听罢这番亲历者肺腑之言，高台之上诸位长老顿时俯首交头接耳低声热议不断，期间频频抬眼核对桌上那份标注着“避日蛛航母”详尽三视图与战术剖面的绝密密函。"
+	"	“果然祸福相倚……”其中一位长老抚掌懊恼道，“前脚咱们刚刚摆出大兵压境云火之阵去吓唬人家，后脚这帮反贼居然便冷笑着亮出此等遮天蔽日的新造超级航母！既已挑开底牌，正统海伊岂能继续示弱，定当亦研发出一型针锋相对的震慑利器以还颜色！”"
+	"	“我犬子正是一名军工总设计师！”另一名长老陡然眼前一亮拍桌开口，“当初借鉴贵族移民创意捣鼓出来的‘百足虫’与‘大眼蝽’两型奇舰，便有他一份主力心血！兴许此番应对新式危机，也正该请他出面担纲筹建大计！”话音未落已猛按下通话钮吩咐道：“速召奥森即刻入殿听议！”"
+	"	少顷，议事厚门轻响，长老的爱子精神矍铄跨步踏入大厅向在座前辈欠身施礼。长老团简洁道明放逐派已悍然造出制空航母、海伊务必尽快亮出王牌反制之急务，奥森听罢一双亮眼顿时睁得浑圆！"
+	"	激动之下奥森当即兴高采烈用纯正高速海伊语竹筒倒豆子般倾泻出长串技术报告——快得令你手腕上那颗可怜的小声译球都几乎卡壳过热才堪堪追得上音流！"
+	"	“太巧了！我手里正攥着完美匹敌、甚至碾压它的绝世舰体方案！”奥森手舞足蹈振奋宣称，“过去好些个年份里，整个团队早一直在秘研一艘能一口气放出成群无人侦察蜂群的母舰！几艘样舰甚至早已试飞落成、能正常出勤作战——唯独全套工程还留有一处卡脖子的心病尚未彻底突破：至今没造出在激战当中随时于半空自动替受损无人机抢修外甲伤痕的神奇技术！一旦补齐这门神功，整条战母连带子蜂群才算真正化腐朽为神奇、威震全宇！”"
+	"	直到奥森连口沫都说干闭嘴落坐好半天，你手掌上的小黑球才磕磕绊绊喘着气断断续续把最后半段技术术语播完——大殿瞬间落针可闻，满殿长老与科学家齐刷刷盯着那只还在嗡嗡喘气的小黑盒面面相觑，场面一度令人脚趾抠地。察觉窘境的奥森窘迫耸肩笑道：“哦呀，恕罪恕罪！一时兴起忘了阁下还靠译机听话——来，改说人类普通话！”"
+	choice
+		"	“哪里哪里，毫无妨碍。”"
+			goto next
+		"	“先生一谈及研发实在语速太快，我都听蒙了。”"
+	"	奥森略显尴尬地挠耳笑答：“一聊起倾注半生心血的新舰方案，整个人就实在收不住闸啦。”"
+	label next
+	"	“且先别急着炫技，快交底——倘若军部即刻批条立项，最快何时能批量交付第一批战斗舰？”他那当长老的老父亲直截了当发问。"
+	"	“纯论凑足几艘常规作战试产版，几个礼拜赶工期就能交付现车！”奥森郑重权衡利弊，“然而依我专业主见，千万切勿匆忙裸奔上架——定要死熬着补齐这套战时隔空修甲系统方许出鞘！试想彼岸强盗那艘避日蛛定无此等玄妙续航之术；倘我军战损小蜂只需收回母腹瞬时补焊妥当再杀回去车轮战，方能生生把强敌耗死在无尽损耗战里！可惜照眼下咱们自己从零啃硬骨头的蜗牛进度推算，没个十年八载硬磨，真怕磨不出个实用成色……”"
+	"	台面上下众位元老再次陷入低沉嗡嗡的细语密议之中。随后轮番连珠炮般抛去一连串刁钻硬核发问：单舰制造成本几许？产线良品率高否？无人集群续航几多？哪怕暂且割舍这层隔空自愈甲神通，单靠裸舰群殴威力又可算几何？"
+	"	熬过这轮严谨拷问，长老议会终于点头认准了奥森这套战力倍增设想。“既如此重要，那这门受损抢修神技定须不惜倾囊相助攻克难关！”主席台果断一锤定音，“国会特批加急科研专项拨款，务求将其推至最速研制序列！”"
+	"	接着奥森之父转回庄重面庞向你郑重作揖：“<first> <last> 船长，你足迹踏遍星辰无数角落、识遍千姿百态远邦异族——敢问若在浩瀚银河的哪一偏僻隅角果真藏有精通此类飞船自愈神技之奇才异邦，能否不辞劳苦引荐我们牵上线一晤？”"
+	branch "alt end"
+		has "Strider Alt Start: done"
+	choice
+		"	“盛情难却，可惜漫游者战火正急，眼下我必须火速赶回边疆协防，实在分身乏术！”"
+			goto busy
+		"	“此事倒可包在我身上！兴许星海广袤，真能替你们寻访到擅此奇技的隐藏高手前来助一臂之力！”"
+	
+	"	“萨亚里来函亦一再提及前线战友焦灼仰望阁下返航助阵，”奥森之父体谅颔首，“快先赶回最危急之疆域效命吧——来日倘得闲暇再肯援手，海伊大门永远为您大敞。”众长老齐刷刷起身谢过你的万里传书之劳，诚挚祈愿你一路顺风平安归返 <planet>。"
+		accept
+	
+	label busy
+	"	“理当先救眼前燃眉战火！”奥森父亲点头认可，“快动身回防吧，他日若真有空闲再施援手，正统海伊永铭心肺。”众人起身道贺顺风归返 <planet>。"
+		accept
+	
+	label "alt end"
+	choice
+		"	“此事倒可包在我身上！兴许星海广袤，真能替你们寻访到擅此奇技的隐藏高手前来助一臂之力！”"
+			goto glad
+		"	“实在抱歉，眼前手头几桩生死急件缠身，恐怕抽不出多余人手到处探听。”"
+	"	“各人皆有急难大事，绝不相强，”奥森父亲宽容微笑，“吾等颇有耐心静候——日后倘或果真在游历途中凑巧撞上此等神医匠宗，随时飞返 <origin> 告于港务总署，我等定倾城扫榻以待！”众公再次恭谢驰传秘讯高谊，目送你辞行。"
+		accept
+	
+	label glad
+	"	“妙极妙极！”奥森父亲抚须开怀大笑，“待你日后寻妥高人下落，请即回 <planet> 知会港区官署一声，合议诸老必立马设席款待再详！”诸位元老起身深鞠一礼相谢递讯之功，恭送你启程。"
+		accept
+
+
+
+event "eastern evacuation"
+	planet "Vara Ke'stai"
+		add attributes "evacuation"
+	planet "Var' Kar'i'i"
+		add attributes "evacuation"
+	planet "Vara Ke'sok"
+		add attributes "evacuation"
+	planet "Kort Vek'kri"
+		add attributes "evacuation"
+
+# Patch mission for v0.9.13 to make sure that some Wanderer jobs don't offer
+# after the number of Wanderer systems has decreased.
+mission "eastern evacuation"
+	landing
+	invisible
+	non-blocking
+	to offer
+		or
+			has "Wanderers Solifuge Recon 2: done"
+			has "Wanderers Pond Strider Recon 2: done"
+	on offer
+		event "eastern evacuation"
+		fail
+
+mission "Wanderers Evacuation 1"
+	landing
+	name "掩护撤离 <planet>"
+	description "继续铁血伴飞掩护第二批漫游者流亡船队撤赴后方安全岛 <destination>。"
+	autosave
+	source "Vara Ke'sok"
+	destination "Vara Ke'stai"
+	to offer
+		has "Wanderers Solifuge Recon 4: done"
+	on offer
+		conversation
+			"再返漫游者前方港湾，放眼望去已整齐列停着四艘从未得见的新颖宏伟飞船！想必正是伊克塔特·雷克前番提及、专程赶造用于星际大迁徙的专用客船群！其中一名沉着稳重的领航舰长迎上前来道：“此间前方数星即将彻底陷入合围孤绝绝境，我部已全员备妥接运余众——可劳烦阁下再次率队突围掩护，伴我们杀回 <planet> 并一齐汇总护送返国都？”"
+			choice
+				"	“义不容辞，我这就护送难民队启程！”"
+					accept
+				"	“稍候些时日，待我整备好即刻过来！”"
+					defer
+	npc accompany save
+		government "Wanderer"
+		personality timid escort
+		ship "Riptide" "Vek'sek Kach'ik"
+		ship "Riptide" "Fel'tar Kri'esei"
+		ship "Riptide" "Vori'yek'tek La'a"
+		ship "Riptide" "Iyik'ta Rei'ta"
+	npc
+		government "Hai (Unfettered)"
+		personality heroic staying
+		fleet "Large Unfettered" 2
+	on visit
+		dialog "稳稳降落 <planet>，却惊觉护卫队列中的几艘‘激流’大型运人客舰至今未曾全数进港！还是迅速拉升入轨等候所有掉队民船凑足全编吧。"
+
+
+
+# The Riptide was added after these missions, so it is triggered separately for backward compatibility.
+mission "Wanderers Riptide Patch"
+	invisible
+	non-blocking
+	landing
+	to offer
+		has "Wanderers Evacuation 1: offered"
+	on offer
+		event "wanderers: riptide mass production" 30
+		fail
+
+
+
+mission "Wanderers Evacuation 1B"
+	landing
+	name "护送难民抵 <planet>"
+	description "保驾护航这批满载漫游者流离平民的专用转运舰队全速逃往尚算坚稳的大后方母星 <destination>。"
+	autosave
+	source "Vara Ke'stai"
+	destination "Vara K'chrai"
+	to offer
+		has "Wanderers Evacuation 1: done"
+	on offer
+		event "wanderers: vara ke'stai evacuated"
+		conversation
+			"宏阔的漫游者运人舰一一稳稳座地开启巨门、接纳源源不断涌来的最后一批沧桑旅人。身旁整座往日繁华水乡大镇早已门窗半掩、悄然化作空城一座。令人啼笑皆非的是，恰似早年在瓦鲁·梅雷克沦陷之前曾见过的那般——这群固执可爱的失乡民众在逃难前夕依旧费尽工夫把满大街清扫刷洗得一尘不染，宛如生怕惹恼即将进城的强盗。换作人类社会面临国破家亡？十有八九早就一把大火连根烧成白地焦土，哪肯留半分完整桌椅便宜敌寇！"
+				launch
+	npc accompany save
+		government "Wanderer"
+		personality timid escort
+		ship "Riptide" "Vek'sek Kach'ik"
+		ship "Riptide" "Fel'tar Kri'esei"
+		ship "Riptide" "Vori'yek'tek La'a"
+		ship "Riptide" "Iyik'ta Rei'ta"
+	npc
+		government "Hai (Unfettered)"
+		personality heroic staying
+		system "Sich'ka'ara"
+		fleet "Large Unfettered" 3
+	on visit
+		dialog "稳稳降落 <planet>，却惊觉护卫队列中的几艘‘激流’大型运人客舰至今未曾全数进港！还是迅速拉升入轨等候所有掉队民船凑足全编吧。"
+
+event "wanderers: vara ke'stai evacuated"
+	planet "Vara Ke'stai"
+		remove spaceport
+		remove outfitter
+		remove "required reputation"
+		remove tribute
+
+
+mission "Wanderers Evacuation 1C"
+	landing
+	name "一路拼死护送返归 <planet>"
+	description "护佑这批空载大型客运舰安全调头逆航赶回前线重镇 <destination> 再载余民。"
+	autosave
+	source "Vara K'chrai"
+	destination "Vara Ke'sok"
+	to offer
+		has "Wanderers Evacuation 1B: done"
+	on offer
+		conversation
+			"人潮汹涌走下舷梯脱离险海，一位忙碌指挥接应的运输队队长喘着粗气提醒你：“后方前线还在翘首等待我们回防 <planet> 继续第二轮抢运呢！”然而你心底倏然一沉——此刻既已落地大本营附近，那个日夜备受伪蜕折磨生死一线的伊克塔特·雷克……去看看故人近况吧？"
+			choice
+				"	（理当顺路绕去看一眼伊克塔特·雷克。）"
+				"	（军情十万火急！还是等回头闲下来再另找工夫探病罢。）"
+					goto end
+			"	拨通密线后，伊克塔特·雷克在电话里虚弱而欢喜地邀你直赴他清修养疴之居所——那座栖息在城郊高耸巨树之梢的典型漫游者树屋。跨入室内，你心口顿时凉了半截：雷克愈发瘦削疲倦到宛如一缕风前游丝，全身裸露斑秃疮皮又扩大数倍；稀稀落落冒出皮肤的哪是什么健康美羽——竟是几簇油腻发黑、宛如病态硬刺毛发般的扭曲怪丝，连自家身躯也护蔽不住，更妄谈展翅翱翔蓝天半寸！"
+			"	你紧挨榻边静静坐下相伴倾谈。虽然举手投足和吐字已如风烛老人般无比缓慢滞重，令你稍稍宽心的是他神思竟依然清明澄澈如洗——借着最后清醒时光消磨寂寞，他如同海绵般反复追问着无数人间历史风俗趣事，你亦搜肠刮肚一一柔声细答。天色渐沉，终于不得不起身含泪辞行，重步走向喧嚣空港。"
+			label end
+			"	最后一轮难民总算妥善卸舱安顿妥当，空船队列再次调头列阵，准备紧跟着你杀返 <planet> 重征险途。"
+				accept
+	npc accompany save
+		government "Wanderer"
+		personality timid escort
+		ship "Riptide" "Vek'sek Kach'ik"
+		ship "Riptide" "Fel'tar Kri'esei"
+		ship "Riptide" "Vori'yek'tek La'a"
+		ship "Riptide" "Iyik'ta Rei'ta"
+	npc
+		government "Hai (Unfettered)"
+		personality heroic staying
+		system "Sich'ka'ara"
+		fleet "Large Unfettered" 4
+	on visit
+		dialog "稳稳降落 <planet>，却惊觉护卫队列中的几艘‘激流’大型运人客舰至今未曾全数进港！还是迅速拉升入轨等候所有掉队民船凑足全编吧。"
+
+
+
+event "battle for sich'ka'ara begins"
+	system "Sich'ka'ara"
+		fleet "Wanderer Flycatchers" 300
+
+mission "Wanderers Defend Sich'ka'ara"
+	landing
+	name "血战保卫 <planet>"
+	description "火速扑灭犯境 <system> 空域的海伊放逐派狂攻大军，守稳阵线后立即降落 <planet> 领受军令。"
+	autosave
+	source "Vara Ke'sok"
+	to offer
+		has "Wanderers Evacuation 1C: done"
+	on offer
+		event "battle for sich'ka'ara begins"
+		conversation
+			"运输队列才刚刚滑跑驻定停机坪，惨烈刺耳的防空警报便骤然扯碎宁静蓝天！广场上无数漫游者特别是全副披挂的军士瞬间四下狂奔扑往机库。只见一道急坠黑影呼啸降落，索巴里·特勒埃克刚从天降落你舷侧便急切呼喊：“雷达捕捉到大股放逐派重兵正在扑来！可愿再度并肩迎敌死战一场？”"
+			"	你毫不犹豫颔首亮剑，即刻扭身蹬腿冲入驾舱唤醒聚变主堆……"
+				launch
+	on visit
+		dialog "头顶高空仍有放逐派战舰盘旋挑衅！请立即升空投入保卫战。"
+	npc evade
+		personality staying coward
+		government "Hai (Unfettered)"
+		fleet
+			names "hai"
+			variant
+				"Shield Beetle" 2
+				"Shield Beetle (Tracker)" 1
+				"Shield Beetle (Pulse)" 2
+				"Water Bug" 3
+				"Water Bug (Pulse)" 4
+	npc evade
+		personality entering coward
+		government "Hai (Unfettered)"
+		fleet
+			names "hai"
+			variant
+				"Shield Beetle" 1
+				"Shield Beetle (Tracker)" 3
+				"Shield Beetle (Pulse)" 2
+				"Water Bug" 7
+				"Water Bug (Pulse)" 2
+	npc
+		personality heroic
+		government "Wanderer"
+		fleet
+			names "wanderer"
+			variant
+				"Tempest (Missile)" 2
+				"Autumn Leaf" 3
+				"Summer Leaf" 1
+	npc
+		personality heroic staying
+		government "Wanderer"
+		fleet
+			names "wanderer"
+			variant
+				"Tempest (Heavy)"
+				"Heavy Gust" 2
+				"Autumn Leaf" 2
+				"Summer Leaf" 3
+	on complete
+		log "曾再次并肩血战击溃大股狂潮般的放逐派攻势。与此同时漫游者倾尽全副运力疯狂把幸存黎民一车车撤回纵深安全母星，然而观其全国防守方略却令局外人不免暗自捏把冷汗——漫游者似乎全把身家性命孤注一掷押在“祈求不久便有一道神秘虫洞降世开闸渡劫”，宁愿把辛勤治好的万顷沃野整座整座拱手扔给强盗亦在所不惜！"
+		event "battle for sich'ka'ara ends"
+		event "solifuge deployment"
+		conversation
+			"漫长酣战终于以放逐派铩羽溃逃惨淡收场。特勒埃克步出机舱重重拍了拍你肩头：“万分感念高风亮节并肩杀敌！只是……”老将面色陡然转灰如死铁，“刚刚接到急电，刚刚那批看似庞大的敌人竟仅仅是东线佯攻半支编队而已！同样庞大可怕的另一路奇袭舰队刚刚狠狠撞入奇雷阿凯星系，防军猝不及防瞬间溃败，部分留在原地断后清场的同胞来不及撤退，被迫全数散入密林藏身避祸！阁下若尚余战心义胆、肯赴虎口捞人，待我训罢残军安顿稳妥，咱们星港再详议险棋！”"
+
+# Compatibility patch for users who completed "Wanderers Defend Sich'ka'ara"
+# before 0.10.3 when the "solifuge deployment" event was added.
+mission "Solifuge Shipyards Patch"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "event: battle for sich'ka'ara ends"
+		not "event: solifuge deployment"
+	on offer
+		event "solifuge deployment"
+		fail
+
+event "battle for sich'ka'ara ends"
+	system "Sich'ka'ara"
+		add fleet "Wanderer Freight" 900
+		add fleet "Wanderer Defense" 400
+		add fleet "Large Unfettered" 400
+	system "Chirr'ay'akai"
+		government "Hai (Unfettered)"
+		fleet "Wanderer Defense" 800
+		fleet "Large Unfettered" 400
+		fleet "Small Unfettered" 400
+	system "Prakacha'a"
+		government "Hai (Unfettered)"
+		fleet "Wanderer Defense" 2000
+		fleet "Large Unfettered" 600
+		fleet "Small Unfettered" 600
+	planet "Kort Vek'kri"
+		attributes "unfettered"
+		spaceport "原本专属于漫游者研精探微的科研哨所如今彻底沦为强盗杂院，被彻底整懵圈的放逐派士兵根本看不明白那些繁复实验笼舍究竟作何营生——以往精心圈养用以推演星际生态的诸多稀奇异兽早无人照管全数撒欢乱窜！狂躁的饥兽时不时一头撞进海盗堆在停机坪遮阳棚下的一大摞单兵军用干粮箱里，扯碎纸箱埋头大嚼引发阵阵骚乱哭笑不得。"
+		remove tribute
+
+# Patch mission for players who got these missions before 0.10.11 and didn't get tribute from Kort Vek'kri cleared.
+mission "Wanderers: Kort Vek'kri Tribute Patch"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "event: battle for sich'ka'ara ends"
+	on offer
+		event "kort vek'kri tribute clear"
+		fail
+
+event "kort vek'kri tribute clear"
+	planet "Kort Vek'kri"
+		remove tribute
+	
+event "solifuge deployment"
+	shipyard "Mon Ki o'Uden Advanced"
+		add "Solifuge"
+		add "Violin Spider"
+	fleet "Large Unfettered"
+		add variant 3
+			"Solifuge"
+			"Violin Spider" 3
+			"Violin Spider (Pulse)" 3
+		add variant 1
+			"Solifuge (Pulse)"
+			"Solifuge (Tracker)"
+			"Violin Spider" 6
+			"Violin Spider (Pulse)" 6
+		add variant 2
+			"Shield Beetle (Pulse)"
+			"Solifuge"
+			"Violin Spider" 3
+			"Violin Spider (Pulse)" 3
+		add variant 1
+			"Shield Beetle"
+			"Solifuge (Tracker)"
+			"Violin Spider" 2
+			"Violin Spider (Pulse)" 4
+		add variant 2
+			"Solifuge (Pulse)"
+			"Violin Spider" 4
+			"Violin Spider (Pulse)" 2
+			"Lightning Bug" 2
+
+
+
+mission "Wanderers Rescue 1"
+	name "深入险窟抢救友军"
+	description "大队漫游者将士正困死于敌占星 <planet> 密林深处！务必携同两艘轻快接应战舰潜越封锁直扑沦陷港，把弟兄们抢回来！"
+	autosave
+	source "Vara Ke'sok"
+	destination "Kort Vek'kri"
+	clearance
+	infiltrating
+	to offer
+		has "Wanderers Defend Sich'ka'ara: done"
+	on offer
+		conversation
+			"索巴里·特勒埃克铺开三维战略地图紧急布置行动细则：“事发时地面仍有近百名精干兵士未及上船便已沦陷 <planet>！幸亏那群小伙子胆大机敏、四散逃入原始林海重新聚拢藏身。我准备派遣两条突击快艇潜越敌防杀进大林子接应，唯愿阁下领衔护航押阵——一切尽明了否？”"
+			choice
+				"	“再清楚不过，随时可以拉弓出鞘！”"
+					accept
+				"	“你们两条护航大舰自己去捞人不就齐活了吗，何苦非扯上我这条客船跟着走钢丝？”"
+			"	特勒埃克诚恳道出难言隐衷：“让全军亲眼见得一名毫无私利的异族挚友始终不离不弃与漫游者并肩冲锋，对当前低落军心之鼓舞千金难换——甚至并非仅仅图个士气鼓噪或对外宣传，更仿佛只要有阁下站在身侧撑腰，吾等这场迫不得已的自卫杀戮便多了几分‘天经地义与公理之证’……”说到这几处深奥哲学观念时，掌上声译机磕磕绊绊连续卡顿了数息，显然实在难以在干瘪海伊语汇里精雕细琢其神髓精意。"
+			"	你被这份深沉的信任莫名叩动心弦，欣然领命，随即与特勒埃克逐一拜会共赴险境的两位护航舰长。"
+				accept
+	npc accompany save
+		personality escort heroic
+		government "Wanderer"
+		ship "Tempest (Heavy)" "Ka'asildi"
+		ship "Tempest" "Eska'ata'ka"
+	npc
+		personality staying
+		government "Hai (Unfettered)"
+		system "Chirr'ay'akai"
+		fleet
+			names "hai"
+			variant
+				"Shield Beetle (Tracker)" 5
+	on visit
+		dialog
+			"已顺利飞入 <planet> 险境空域，可那两艘受托捞人的接应友舰却还未完全进场汇合！立即脱离地面警戒防区绕圈等候队友聚首！"
+
+
+
+mission "Wanderers Rescue 1B"
+	landing
+	name "深入险窟抢救友军"
+	description "死命掩护这两艘载满九死一生从 <origin> 敌后虎口脱险的精锐漫游者将士的接应战舰突围飞回安全港 <destination>！"
+	source "Kort Vek'kri"
+	destination "Vara Ke'sok"
+	to offer
+		has "Wanderers Rescue 1: done"
+	on offer
+		log "火线上潜入敌后密林，在虎狼环伺下硬生生把一批困守孤林的漫游者健儿成功抢出危巢！"
+		conversation
+			"两艘接应军舰压低掠海飞行高度，险险悬停在一片望不到边际的苍翠原始林涛之巅。顷刻间林海剧震，漫天五彩斑斓的振翅身影宛如飞虹冲天破林直扑而来，两舰腹舱应声齐刷刷大张迎纳！不过短短不足五分钟疾风抢运，两位舰长频段立刻迸出清脆捷报——全员尽数抢登稳妥，速带我们杀出重围撤回 <planet>！"
+				launch
+	npc accompany save
+		personality escort heroic
+		government "Wanderer"
+		ship "Tempest (Heavy)" "Ka'asildi"
+		ship "Tempest" "Eska'ata'ka"
+	npc
+		personality staying
+		government "Hai (Unfettered)"
+		fleet
+			names "hai"
+			variant
+				"Lightning Bug" 12
+	on visit
+		dialog
+			"已顺利飞入 <planet> 险境空域，可那两艘受托捞人的接应友舰却还未完全进场汇合！立即脱离地面警戒防区绕圈等候队友聚首！"
+
+
+
+mission "Wanderers Rescue 1C"
+	landing
+	name "最后探望病榻故友"
+	description "速赴 <destination> 见伊克塔特·雷克最后一面——那位曾竭力周旋外交的挚友病情已呈急转直下大危之象。"
+	autosave
+	source "Vara Ke'sok"
+	destination "Vara K'chrai"
+	to offer
+		has "Wanderers Rescue 1B: done"
+	on offer
+		"reputation: Wanderer" >?= 40
+		conversation
+			"凯旋归抵 <origin> 之际全城欢声雷动！无数欢呼雀跃的漫游者市民自发围涌上来握爪道谢——反倒让你这个其实没开几炮的旁观伴护心里一阵阵发热愧领。就在欢庆高潮当中，身侧特勒埃克却蓦地收敛全部笑容，默默拉了你一把臂膀沉声私语：“借一步说话……找个清净无人之处吧。”"
+			"	老将一言不发把你引入一间冷清幽僻的高阶军官休息室，掩上门方才黯然开口：“曾号‘伊克塔特’那位雷克大人……向来是你在这片星海的‘专属使臣、知音引路人暨同行盟友’，不差吧？”见你心头一沉木然颔首（纵然耳麦依旧搞不清对方原本用的到底是哪个精准敬称），特勒埃克哑声交代：“雷克病入膏肓、已是油尽灯枯危境！须即刻转入蒂克·克莱高阶隔离特护总院才有一线抢救余地。临行昏沉之际，唯独反复呼唤坚持一定要由你亲身驾舟送他最后一程——火速回转 <planet> 去接应故人吧。”"
+			choice
+				"	“别说了！我一秒钟也不耽误，立刻起飞接他！”"
+					accept
+				"	“慢着……可大家不是说他不过正常经历‘蜕变’吗？既顺天命应该熬得过来吧？”"
+			"	“让垂死之人怀着这点光明指望撑着一口气，兴许本算好事……”铁汉特勒埃克痛心闭目摇头，“然浩如烟海的古族史诗之中，但凡在风暴之眼尚未洞开之际便提前发难之蜕变……亘古至今从无哪怕一人能活命出舱！”"
+			"	你只觉鼻根发酸，重重承诺必将火速如期赶赴接运挚友赶赴最好救治圣所。"
+				accept
+
+
+
+mission "Wanderers Rek 0"
+	landing
+	name "引荐新雷克前往 <planet>"
+	description "火速转运病危垂死的伊克塔特·雷克前往设施尖端完备的高阶救护圣地 <destination>，竭尽全力拼下最后一线生机。"
+	autosave
+	source "Vara K'chrai"
+	destination "Tik Klai"
+	passengers 1
+	blocked "您的船舱铺位已然告罄，至少腾出一张空床位方能妥善安顿卧床不起的伊克塔特·雷克！"
+	to offer
+		has "Wanderers Rescue 1C: done"
+	on offer
+		conversation
+			"待你在停机坪再见故人，昔日神采英拔的外交大使已蜷缩在一台外形犹如电动轮椅的辅助代步车里！原本那一身令全军瞩目的银褐相间浓密雅羽彻底凋零殆尽，取而代之扎满皮肤的是无数如病鼠毛发般凄惨发黑、枯干干打结的暗黑针刺——你甚至一时分不清他究竟瘦骨如柴至此、亦或是褪光毛层方才陡然现出底里如此单薄的瘦削真身。“好高兴终于再瞧见你，老朋友 <first> <last>……”一声游丝般微弱轻语。"
+			choice
+				"	“老雷克！挺住劲头，这点小磨难算不了什么，咱们定能闯过这道生死关！”"
+			"	听见这个昔日荣耀尊号，病弱老人面颊肌肉微微痛苦痉挛了一瞬。“再莫这样呼唤我了……”他缓缓惨然一笑，“‘伊克塔特’乃是大总督暨特使冠于公职之敬名——废人一个，早配不上也再担不起那份重任啦。此刻只唤吾原心本名‘雷克’便好……或者唤昔日乳名‘雷克·德·埃斯塔阿·伊·维鲁克’亦成。苟或侥幸熬过这关化茧再生，彼时新生命自将别具全新天命与尊号……”"
+			choice
+				"	“你意志向来如钢似铁，这次绝计也能大步趟过去！”"
+				"	“老友心里可略知哪怕一星半点……倘若果真破茧重塑，你这具新身将来究竟要蜕化成何等非凡存在？”"
+					goto become
+			"	“兴许尚存一二期许吧……”他吃力吸了口气，苦涩轻语，“可周围医官们背过身去的窃窃低语哪里瞒得过我双耳？太医早私下透底：我体内的五脏六腑正全面崩解重排、纷纷停转罢工。事到如今，我临闭眼前唯一残存痴念……唯盼苟延多喘半口气，亲眼听得全族总算谋得光辉退路那一声好消息。”"
+				goto end
+			label become
+			"	“天机岂是凡躯所能窥测？”他浑浊瞳眸倏尔闪现一丝奇亮灵光，“传说这圣洁蜕变不仅令个体脱胎换骨、直追神明——简直至令整个生命序列跨步跃升，凭空衍生昔日漫游者万年未梦之崭新奇迹天赋！老实讲，这副正在剧变抽痛的骨血里似乎确实冒出过一丝微妙奇感……只是生怕惊了造化吉运，至今半字不敢漏出嘴角。”"
+			label end
+			"	推着轮椅缓缓步上减压斜坡进了大半段舱路，你的步履才倏地猛然定在原地——头皮一麻：打从刚才接面寒暄首句开始，病床上的老鸟竟从始至终全都在一板一眼、吐字流利如珠地直讲你们人类母语，连半秒都没用上你手边挂着的小黑球！这究竟是什么惊天秘能——漫游者的鸣管声带什么时候起竟能将人类音节模拟复刻得比播音员还惟妙惟肖？！"
+			choice
+				"	“雷克……等等！你这会儿是从什么时候悄悄学会讲我们人类母语的？！”"
+			"	那苍老消瘦的身影喉间爆发出一阵分不清是笑意还是剧烈咳喘的悲壮杂音，气若游丝却神采迥异答道：“怪事一桩……随着这具臭皮囊逐日枯朽溃散，我这副残脑竟如经天雷淬洗般愈发明澈锐敏——这些月来听着你那只黑盒子絮絮叨叨喋喋不休，日复一日……它口中那些原本宛如鬼画符的奇古词汇竟忽然豁然贯通、字字如刻骨般直钻我灵府之内……”"
+			"	言尽至此，他似乎彻底耗尽气力再无精力答问。你急忙小心将故人安顿妥帖在整洁舒适的高阶客卧舱室内，随后满怀沉重心事重返驾驶座直扑圣城 <planet>。"
+				accept
+	on visit
+		dialog "座驾刚一落定 <planet>，方才警觉载着雷克的某艘专属护航舰竟还在航程后头未能跃迁进港！快立即重新拉升等待并迎护故人平安落地就医！"
+
+
+
+mission "Wanderers Rek 1"
+	landing
+	name "远探斯科卡拉克"
+	description "奉重病卧榻的雷克神秘嘱托专程飞赴斯科卡拉克星域侦察动静，随后速返 <planet> 如实复命。"
+	source "Tik Klai"
+	waypoint "Sko'karak"
+	to offer
+		has "Wanderers Rek 0: done"
+	on offer
+		log "千辛万苦将陷入重度“伪蜕”危症的伊克塔特·雷克护送安置于尖端漫游者救护总院。纵使身形日益枯槁凋零、气息濒临断绝，老友神智却反而清晰得令人惊叹——短短月余甚至仅靠耳听声译机自发顿悟透彻了全套人类语。"
+		conversation
+			"漫游者的尖端临床医院内里竟与人间三甲大院出奇神似！你默默肃立门角生怕挡住急救动线，眼睁睁注视几名神情严峻的医师稳稳抬起弱不禁风、脱光羽毛简直只剩一副细瘦柴架般轻飘脆弱的老友移入恒温病榻，随即浑身插满细细密密高精生命维生导管。"
+			"	直到探视人潮渐渐散去，独剩你与故人在寂静白色单间里相对无言。有那么好久一会，雷克一直呆滞凝望苍白屋顶仿佛魂魄游离千里之外；直到不知哪一刻才微微恢复焦距，那双黯淡失彩的眸子瞥见你一刻陡然炸开一抹幽深警醒的奇芒，竟再度张口直吐清澈标准的人话恳声道：“动身……帮我去探看一眼斯科卡拉克恒星系……看清那里眼下正冒出什么风声……立刻赶回告我。”话音刚落便精疲力竭阖闭目帘堕入沉沉昏睡。"
+				accept
+	on enter "Sko'karak"
+		dialog
+			"抱持着一丝近乎痴迷的期盼冲入这片空寂边疆——万一神思日渐清奇敏锐至超然境地的老雷克果真灵犀相通捕捉到了天门将启的先兆？然而舰载高敏扫描阵列反复扫过整片荒凉星海数遍，仪表盘依旧纹丝不动、毫无丝毫反常波动！"
+	on visit
+		dialog "你急忙转回 <planet> 就想去看望故人，才临入港却想起自己根本尚未去探测斯科卡拉克全貌！岂能带个半吊子谎言欺哄垂死知交？即刻重新起飞奔赴目的地实勘一遍再回返！"
+
+
+
+mission "Wanderers Rek 2"
+	landing
+	name "重侦斯科卡拉克星域"
+	description "雷克执意托付你再度重返斯科卡拉克星系复查可有风吹草动变化。务必要仔仔细细核实停当后再飞往 <destination> 复命。"
+	source "Tik Klai"
+	waypoint "Sko'karak"
+	to offer
+		has "Wanderers Rek 1: done"
+	on offer
+		event "wanderers: more systems lost"
+		conversation
+			"才一落地，便发觉满城漫游者百姓个个面如土色神色惶惶如大祸临头。挑了个胆大的路人逼问原委，对方切换出磕绊海伊语低声呜咽哀报：“刚刚传回前线天崩地裂的急电……又连丢了三颗苦心经营的祖产星球入贼寇之手……万莫声张，千万别教病床上的雷克大人知晓这把催命刀子！”"
+			"	你强抑满心凄苦推门走入白色特护病室，实话实说禀报斯科卡拉克一无所获。躺在病床上已近弥留之际的故友连睁开沉重眼皮的力气似乎都耗尽了，只是嘴唇极其微弱地翕动挤出一句固执低嘱：“别犯糊涂偷懒……再回去仔细给我盯上一遍！”"
+			choice
+				"	“放心老友，我这就立刻调头再去探看一回！”"
+					accept
+				"	“老伙计，有一桩揪心事我想我不该再瞒着你……刚刚东线又连着陷落三座世界，尽被强敌抢走了……”"
+			"	他沉沉吐出一口带着血丝虚火的凄长叹息：“只要那座风暴之眼肯赏脸敞开一寸，丢失多少家园又算得上什么浮云……可实在想不通呀，执掌开关的诸神到底发什么冷血脾气，偏偏眼睁睁卡住生门生生将我等全族关在火盆里活烤煎熬……别再啰嗦闲话，快再去斯科卡拉克帮老夫盯仔细点！”"
+				accept
+	on enter "Sko'karak"
+		dialog
+			"再次不死心冲入这方偏僻星域，你把舰上所有热能、重力波甚至量子扰动雷达悉数推向极高红线超负荷精扫两周——虚空冷寂得如同一块凝固万年墨玉，半根多余的宇宙尘埃都没多长出来！"
+	on visit
+		dialog "你急忙转回 <planet> 就想去看望故人，才临入港却想起自己根本尚未去探测斯科卡拉克全貌！岂能带个半吊子谎言欺哄垂死知交？即刻重新起飞奔赴目的地实勘一遍再回返！"
+
+
+
+mission "Wanderers Rek 3"
+	landing
+	name "远探斯科卡拉克"
+	description "苦命第三次重扫斯科卡拉克星海全境核查可有新变动，随后即速回航 <planet> 面向雷克复陈详情。"
+	source "Tik Klai"
+	waypoint "Sko'karak"
+	to offer
+		has "Wanderers Rek 2: done"
+	on offer
+		event "wanderers: the eye begins to open" 2
+		conversation
+			"刚步出降落区廊道，迎面竟从住院部步出一位通身雪白雅羽、面容神韵与昔日雷克如出一辙的高贵漫游者！你甚至在刹那产生梦幻错觉——莫非老友居然奇迹挺过生死关头、彻底脱胎换骨迎着光芒走出来接风了？！直到对方温柔上前躬身自报家门，方才醒悟她乃雷克的亲生母亲梅拉卡·埃斯塔阿。“孩子刚刚睡沉过去了，”老母亲双眸流露出深沉克制的无尽哀恸，“贵客可曾带回哪怕一丝吉兆喜信？”"
+			choice
+				"	“惭愧至极，白跑两回仍空空如也。”"
+			"	白发老母亲低头拭了拭眼角湿润羽痕，轻声诉说令肝胆俱裂的险着：“他那具天性倔强的旧身子眼下正在疯狂绞杀新萌异化胞体……连内脏都被双方硬碰硬活拆崩碎！大夫拍板——迟不过日落之前，必须立刻强行推入大剂免疫压制毒针彻底摧毁全身旧有防线，放任那些贪婪新细胞长驱直入蚕食改写全部血肉。既行如此极端凶险换血绝招，一星半点尘埃菌苗皆足索他命脉，从此须严密锁死进入地底百米无菌深窖完全隔绝外界！偏偏……孩子口口声声撑着一口最后心气死活不肯进舱，只为痴候着阁下带去那个天门消息……”"
+			choice
+				"	“莫说了老太太，我这就再奔一趟看看可有半点微末风动！”"
+					accept
+				"	“老人家……要不……干脆我进去编个善意谎言哄他安安心心进舱抢救吧？”"
+			"	“万不可欺瞒他！”老母亲神色骤冷断然摇头，“再辛苦飞去最后一回求个天明——倘若果真毫无奇象，老身再行权衡另觅对策！”"
+				accept
+	on enter "Sko'karak"
+		dialog
+			"抱着最后一线几乎破灭的微弱希望第三次撞入斯科卡拉克冷寂时空——就在常规扫描正待悲哀关闭一刻，长程引力波阵蓦然在远达最外围行星轨道尽头之外捕捉到一抹诡秘扭曲的天文奇变：虚空中宛若正凝聚起一缕散不尽的铅灰雨云般诡异微亮微尘烟岚！绝非成型虫洞，然这寂灭千万年的荒原确切地……正悄然破开了一丝微澜生机！唯愿这抹朦胧霞光能替故人续上一线活路。"
+	on visit
+		dialog "你急忙转回 <planet> 就想去看望故人，才临入港却想起自己根本尚未去探测斯科卡拉克全貌！岂能带个半吊子谎言欺哄垂死知交？即刻重新起飞奔赴目的地实勘一遍再回返！"
+
+
+
+mission "Wanderers Ap'arak 1"
+	landing
+	name "驰援死守重镇 <planet>"
+	description "火速全速狂飙回援漫游者最后退路要塞 <destination>，伴众将士同筑血肉长城力阻侵略暴徒。"
+	autosave
+	source "Tik Klai"
+	destination "Varu Tev'kei"
+	to offer
+		has "Wanderers Rek 3: done"
+	on offer
+		log "伊克塔特·雷克已被送入万分森严的无菌恒温隔离地堡——在那里，重磅药物将彻夜抹杀全部旧体抵抗系统、纵容那场不可逆转的异端基因狂潮全面夺管重写肉身。哪怕天佑奇人终熬过九死一生爬出舱门，来日现世者恐亦彻底变成一个谁也认不出本来面目的高贵异类。"
+		conversation
+			"你一路飞奔踹开白色病房门——榻上身影几近惨不忍睹：全身最后一层绒羽亦几乎全部剥尽，周身赤裸唯剩数撮荒草般枯死打结的硬黑丝勉力护体。然而就在门响刹那，原本双眸紧阖奄奄一息的老雷克竟仿佛感应天机般霍然猛睁清亮巨眼！“你有急信！”他喉间颤抖挤出尖厉惊喜，“打你踏入房门的微末神色我便全看穿了——快！快说在里头瞅见了什么？！”（老实说，就凭生物生理大相径庭，哪怕鬼才信真能从异族毫无可比性的微表情读出这等心思——但当此殊死时刻谁还会不识趣地去泼冷水戳破呢！）"
+			choice
+				"	“千真万确有惊变！在斯科卡拉克外围尽头出现了一团连高精船载谱仪也无法定性之神秘宇宙尘岚——恐怕正是传说中‘风暴之眼’启合在即之初兆！”"
+				"	“虽确实在遥远轨道尽头探测到一股莫名其妙的天象轻雾微扰……但平心而论绝非成熟稳定虫洞，我不忍捏造半点虚假空欢喜欺瞒故交！”"
+			"	“绝错不了！正是‘风暴之眼’在回应召唤！”雷克浑浊苍白干瘪双颊骤然涌出一抹回光返照般的灿烂红潮，高亢低喝直震床架，“纵使门户开得太迟太慢、已然救不回失去的山河与死难的袍泽——终究不曾嫌晚彻底葬送整个文明！好啦……老夫那颗悬了一万天的死心，今日总算能放落地啦！”"
+			"	雷克振臂轻叩床沿招来候诊医官。滚轮病床应声拆开墙壁管束顺畅滑离；母亲梅拉卡缓缓步入病房，强镇悲喜为你细述善后定局：“绝密静养窖室埋在地下百米花岗岩心之内——医师先行全面消杀洗刷雷克皮表残余杂质，复冷眼严密观察满七天确定绝无半粒漏网外邪菌丝，而后正式注入猛药彻断全身旧免疫防线，迎纳大化全盘塑体。纵令吉星高照大功告成，从今以后长达数载悠悠岁月再难睹故人面容——纵来日重逢，站于阁下眼前者也早绝不再是今日这具残骨之身了。”"
+			choice
+				"	“大难不死必有大福，我坚信雷克天生傲骨必能克成天蜕！”"
+					goto hallway
+				"	“老夫人……来日无论生死成败吉凶如何，您可肯记得着人托个信儿报我一声定局？”"
+			"	“老身铭记肺腑，定当如实相告，”白羽老太太悲欣交集颌首，“唯恐倘若国族遭逢惊天大变、战乱兵燹缠身抽不开空之际……唯祈苍天勿生此等凄凉变故吧！”"
+			label hallway
+			"	三名肃穆冷峻的漫游者护工合力推起雪白推车步入升降井，应雷克最后临别轻呼你亦紧步随梯下沉百尺。铁门阔开之时，眼前呈现一幅终生刻入记忆画卷的震撼盛景——漫长巍峨、直插地底玄穹的哥特般高耸巨廊两侧，整整齐齐密排肃立着无数清一色身披纯黑丧袍状严肃祭服的漫游者政府元老与重臣，齐刷刷垂首目送最后一位赴死化蝶的先驱远行！幽暗深邃、影影绰绰的黑翼如林，恰巧强烈衬托得廊心那推孤舟般刺目亮白的洁净病床，以及紧随在旁那一抹如霜圣洁、不染凡尘的白羽慈母背影……直到一路护送至厚重防辐射气密铸钢闸门前缘停步。"
+			"	那扇隔绝阴阳凡尘的沉重气密门在一声漫长嘶哑的气压放气声中轰然合死彻底落锁。众人随即默默散开顺着升梯折返星港大厅。人群转角，曾经干练铁腕的瓦鲁·梅雷克前总督伊赛悄悄拉住了你的臂腕沉声相劝：“快走吧，莫再在圣都多作逗留了，人类朋友！此时前方决死战线分秒皆需阁下这等悍将镇场；况且实话直说……雷克家门世交乃至不少吊唁痛哭者，此时并不甚愿眼睁睁面对你这张生面孔……”"
+			choice
+				"	“正该奔赴疆场！我这就直奔 <planet> 助战抵挡贼军。”"
+					accept
+				"	“等等！我这趟千里救命劳苦功高，大伙儿就算不捧场欢呼，哪来理由莫名其妙反目怨恨我？”"
+			"	“非怨恨阁下高义私恩，”她痛切低声揭开民俗暗忌，“坊间早已悄然流传一桩古老忌言——相传天命之前所有强行早产异化暴毙的伪蜕，正是遭了近距离接触前所未见‘异域外星怪力’惊吓诱发而起的灾厄……大伙私下揣摩，兴许正是你这位来自未知天外奇人的高频莅临，硬生生提前勾爆了雷克体内那头还没等至良辰吉时的猛兽！话已至此，请你莫太介怀伤怀——兴许雷克当真天佑神助大难破茧，将来以一代真蜕天骄之姿震烁星史亦未可知？不管昔日孰非，总归已成过眼烟云——快！快动身去替还在浴血死守的漫游者抢回一个活命的明朝罢！”"
+				accept
+
+
+
+event "battle for ap'arak"
+	system "Ap'arak"
+		fleet "Wanderer Flycatchers" 400
+
+event "battle for ap'arak ends"
+	government "Wanderer"
+		"attitude toward"
+			"Pug (Wanderer)" .01
+	system "Ap'arak"
+		add fleet "Wanderer Freight" 2000
+		add fleet "Wanderer Drones" 4000
+		add fleet "Wanderer Defense" 600
+		add fleet "Large Unfettered" 700
+
+mission "pug defend wanderers"
+	invisible
+	non-blocking
+	landing
+	to offer
+		has "Wanderers Ap'arak 2: done"
+	on offer
+		event "pug defend wanderers"
+		fail
+
+event "pug defend wanderers"
+	government "Pug (Wanderer)"
+		"attitude toward"
+			"Wanderer" .01
+	government "Pug"
+		"attitude toward"
+			"Wanderer" .01
+
+mission "Wanderers Ap'arak 2"
+	landing
+	name "驰援死守重镇 <planet>"
+	description "全力扑杀强闯最后血线堡垒 <planet> 之外的海伊放逐派狂狼倾巢大军，全歼获胜方许降落整备！"
+	source "Varu Tev'kei"
+	to offer
+		has "Wanderers Ap'arak 1: done"
+	on offer
+		conversation
+			"操纵座驾刚压低高度掠过停机坪上空，你猛然眼角一亮瞥见港湾停泊着好几条从未见过涂装的新式宏伟战斗星舰——身材远比那已属庞然大物的“风暴”级还要雄壮威猛一圈！打打停停才区区几月工夫，这支爱好和平的古族兵工科技居然像按了百倍快进键般疯魔狂飙突进——纵然说到底不过把压在箱底的太古造舰遗产全套搬出来急急复兴复刻罢了，可这份底蕴还是令人脊背发凉。"
+			"	再锋利之神兵亦难凭空弥补全族现存将官没几个打过半场真刀真枪星战的惨痛短板——一众如坐针毡的前线统帅抓着你如获至宝，拉进帐里一口气虚心讨教了几个小时你在人类大内战火海里趟出来的鲜血战术心得！席间恰巧便坐着神情刚毅的索巴里·特勒埃克老将。正聊到紧要关头，四周防御警报器骤然大作尖鸣！“该死的海伊杂碎又扑上门来了！”将军抄起作战帽拔脚狂奔，“快！跟我再并肩杀出去拼上一场生死！”"
+				launch
+	on accept
+		event "battle for ap'arak"
+	on complete
+		event "battle for ap'arak ends"
+	on visit
+		dialog "头顶高空仍有放逐派战舰盘旋挑衅！请立即升空投入保卫战。"
+	npc evade
+		personality staying heroic
+		government "Hai (Unfettered)"
+		fleet
+			names "hai"
+			variant
+				"Shield Beetle" 2
+				"Shield Beetle (Tracker)" 1
+				"Shield Beetle (Pulse)" 2
+				"Water Bug" 3
+				"Water Bug (Pulse)" 2
+	npc evade
+		personality heroic
+		system "Sich'ka'ara"
+		government "Hai (Unfettered)"
+		fleet
+			names "hai"
+			variant
+				"Solifuge" 2
+				"Solifuge (Pulse)" 2
+				"Solifuge (Tracker)" 1
+				"Violin Spider" 12
+				"Violin Spider (Pulse)" 18
+	npc evade
+		personality heroic
+		system "Chy'chra"
+		government "Hai (Unfettered)"
+		fleet
+			names "hai"
+			variant
+				"Shield Beetle" 1
+				"Shield Beetle (Tracker)" 1
+				"Shield Beetle (Pulse)" 2
+				"Water Bug" 4
+				"Water Bug (Pulse)" 2
+				"Solifuge" 1
+				"Solifuge (Pulse)" 1
+				"Solifuge (Tracker)" 1
+				"Violin Spider" 8
+				"Violin Spider (Pulse)" 10
+	npc
+		personality heroic
+		government "Wanderer"
+		fleet
+			names "wanderer"
+			variant
+				"Derecho (Tough)"
+				"Tempest"
+				"Tempest (Heavy)"
+				"Strong Wind" 1
+				"Autumn Leaf" 3
+				"Summer Leaf" 4
+	npc
+		personality heroic staying
+		government "Wanderer"
+		fleet
+			names "wanderer"
+			variant
+				"Derecho (Turret)"
+				"Derecho"
+				"Heavy Gust" 2
+				"Autumn Leaf" 4
+				"Summer Leaf" 3
+	npc
+		personality staying derelict
+		government "Wanderer"
+		fleet
+			names "wanderer"
+			variant
+				"Strong Wind" 1
+				"Autumn Leaf" 2
+
+
+
+# TODO: When "complete anywhere" functionality is available,
+# condense the following three missions into a single mission
+mission "Wanderers Ap'arak 3: Pug 1"
+	landing
+	invisible
+	non-blocking
+	source "Varu Tev'kei"
+	to offer
+		has "Wanderers Ap'arak 2: done"
+		not "Wanderers Ap'arak 3: Pug: offered"
+	npc save
+		personality staying unconstrained uninterested
+		government "Pug (Wanderer)"
+		ship "Pug Arfecta" "Hork Ekekek Ptui"
+	to complete
+		never
+
+mission "Wanderers Ap'arak 3: Pug 2"
+	landing
+	invisible
+	non-blocking
+	source "Varu Tev'kei"
+	to offer
+		has "Wanderers Ap'arak 2: done"
+		not "Wanderers Ap'arak 3: Pug: offered"
+	npc save
+		personality staying unconstrained uninterested
+		government "Pug (Wanderer)"
+		ship "Pug Arfecta" "Graak Sput Kchoo"
+	to complete
+		never
+
+mission "Wanderers Pug Hostile"
+	landing
+	source
+		government "Wanderer"
+	to offer
+		has "Wanderers Ap'arak 3: Pug 1: failed"
+		has "Wanderers Ap'arak 3: Pug 2: failed"
+	on offer
+		set "Wanderers Ap'arak 3: Pug: done"
+		"reputation: Wanderer" <?= -1
+		conversation
+			"紧要频道里猛然跳入一通措辞冰冷绝情、来自索巴里·特勒埃克的最后通牒——“我部已核实确切战报：尔等竟胆大包天在阿帕拉克星域残忍屠灭吾族敬若神明的‘守门大能’舰队！此等逆天暴行决无可恕！自此刻起，人类贼子与漫游者恩断义绝、永不许再踏入我境半步！”"
+				flee
+
+mission "Wanderers Ap'arak 3"
+	landing
+	name "赴 <planet> 呈报军情"
+	description "火速飞返漫游者最后中枢国都 <destination> 听宣复命！"
+	autosave
+	source "Varu Tev'kei"
+	destination "Vara K'chrai"
+	to offer
+		has "Wanderers Ap'arak 2: done"
+	on offer
+		log "在漫游者加速下饺子般拼命爆造更多宏伟巨舰血拼之下，竟然硬生生扛住并反推击溃又一波势若破竹的海伊放逐派主力重拳。战后紧要关头，那被尊为“守门神”的帕格神秘势力总算迟迟降下大驾——可惜仅只派来两条外形冷僻怪异战舰前来撑腰，偏偏还大言不惭声称单靠区区此二舟即足以挡死千军万马！"
+		log "Factions" "Unfettered Hai" "依靠成百具走私弄来的跨星系跃迁神器狂轰滥炸般投送兵力，放逐派一口气狂吞漫游者六颗绿水青山边疆世界——直待不可一世的帕格神族终于冷着脸下场出面干预，这场血腥单向收割狂潮方被勉强拦腰截停。"
+		conversation
+			"城头上下简直仿佛置身仲夏白昼梦境般全军沸腾欢庆：区区残兵居然硬刚击溃了数倍于己的放逐派重型主力！当你缓步穿过熙攘泊区时，沿路无数满心感激与崇敬的漫游者百姓与水兵纷纷停脚振羽致敬谢忱。"
+			"	正当阁下刚刚踏进那座由战舰高官围坐决议的高亭边缘，头顶忽有一片浓重黑影投落下来——抬头一望，两艘造型绝不会看错、带着标志性奇诡双角轮廓的帕格顶级战舰正徐徐压低姿态降落而来！刹那间整座太空港响彻漫游者欢呼振奋鸣叫，成百上千大鸟振翅冲天伴飞护驾迎接圣使稳落停机坪。索巴里·特勒埃克满面虔诚肃然转向你低喝：“是‘守门圣主’亲临赐福！！于吾族命悬一线危亡之秋，上神终肯显圣垂青啦！”一支精干帕格使团随即便踏出舱门稳步朝议事高亭迈步而来。"
+			choice
+				"	“唯盼他们此番真肯敞开天仓，比起上回我登门恳求时那副铁公鸡模样多少多出几分切实真援助罢。”"
+				"	“帕格这帮怪物深不可测且反复无常，诸位千万不可轻易把身家性命托付其掌中！”"
+				"	“若那帮神仙果真打心底怜惜你们半毫，早在无数漫游者悲壮血战放逐派捐躯之前，人家早该出手定鼎干坤啦。”"
+				"	（且按下质疑静立一旁，细听那帮高不可攀之帕格使者到底吐出什么金玉秘旨。）"
+					goto pug
+			"	“‘守门圣主’心思妙入幽微、岂是凡胎所能臆断？”特勒埃克虔敬压低嗓音喝止，“然亘古以来圣族每一番举动无一不系着吾辈深远福祉。眼下切莫造次妄言，屏息恭听圣谕。”"
+			label pug
+			"	帕格外交团大摇大摆行至正厅前方，当中一人随即便操着地道漫游者土腔鸟鸣娓娓开腔宣讲——偏偏在场压根连一个神仙都懒得斜眼瞧你半寸。几位漫游者长老随即殷勤作答；刹那间四周上演起一场目不暇接炫技奇观：满厅大羽猛地齐刷刷鼓风扇动、尾羽花哨频摆乃至拼命拿大喙梳理绒毛……天晓得这是漫游者尊卑行大礼之古式鞠躬、抑或单纯因为大惊大喜过头而克制不住神经性紧张发抖哩。"
+			"	帕格圣使淡定说完神谕便自顾自转身迈回神船登舱关门，直到那两头巨兽稳妥消失于视界之中，索巴里·特勒埃克方才难掩狂喜飞扑过来紧握你肩高呼：“天大喜讯！！上神宣诏亲许，此双天舟将长期镇驻巡弋此方恒星之巅、万世稳稳替吾等挡死来犯海伊侵略狼群！不仅如此——”老将欢喜得恨不能原地梳理两遍全身雅羽，“圣使更对咱们近期爆兵强军勇破逆境的矫健蜕变赞赏倍至……并明确明示此后漫游者无需再自己跑去同那帮粗野海伊莽汉磕磕碰碰拼命啦！”"
+			choice
+				"	“好家伙，我好歹真跟帕格主战舰真刀真枪干过一架！光靠区区两艘船便想硬刚整支豁出命的放逐派倾巢大军……简直痴人说梦！”"
+				"	“既如此大发慈悲……可意味着人家终于肯顺便动动小指把那道通往彼方的救世虫洞重新拧开闸门？”"
+					goto eye
+			"	“兴许暗底连帕格神族本身这阵子亦精进了更深不可测绝世神功哩！”特勒埃克毫不动摇自信笃定，“无论如何，此间前哨既已是金城汤池万世安枕无忧，那倒也不敢继续奢劳大英雄苦苦陪老朽在此干坐枯守——阁下莫若这就返程走一遭王都，没准那里正亟待老弟分忧。”"
+				goto end
+			label eye
+			"	闻听此问，特勒埃克头顶冠羽微不可察向下垮垂了微末一寸：“细细算来……关于重开虫洞日期，圣主似乎确实只字未许具体诺言……”不过刹那间他便振作抖擞起来，“总而言之，前方既稳若泰山无须多忧，这头再留不下阁下大材小用。烦请这就移驾飞往母星看看尚有何急缺之差遣。”"
+			label end
+			choice
+				"	“妥当，既然前线安稳无虞，我这就飞返 <planet> 探看大后方可有紧急需求。”"
+					accept
+				"	“等等——你们当真就这么盲信单凭两个高高在上神棍冷冰冰几句话……前线从此就铁板钉钉绝无半分意外闪失啦？”"
+			"	你搜干词汇再三苦劝特勒埃克切莫尽信这帮高冷又偏执外星上神空口支票，无奈话到嘴边立刻便察觉不过对牛弹琴白费唾沫——在满怀信仰虔敬之心漫游者心底，帕格早已等同全知全能救世神灵化身；敢在圣庙里大呼神仙信不过？只会教人家看成不知所谓粗野疯子罢了！万般无奈只得闭口妥协答应顺路去一趟 <planet> 拜望留守长老。"
+				accept
+	
+	on complete
+		event "wanderers: the eye opens"
+		event "wanderers: derecho mass production" 16
+		event "wanderers: spera anatrusk colony" 40
+		conversation
+			"才刚降落 <planet> 太空港区不过寥寥几分钟功夫，原本井然有序忙碌运转港湾竟犹如遭到一颗隐形惊雷正中劈爆般骤然炸起排山倒海滔天惊哗！！仔细屏息辨音……那铺天盖地沸反盈天高昂啁啾竟全然半点不见绝望哀鸣，反而尽是按捺不住狂喜热泪之亢奋沸腾！紧随其后停机坪上各型飞船一艘接着一艘疯狂亮火冲霄而起、不过片刻整个硕大星港竟然逃奔得十室九空寂寥无人——而留驻清扫的极少数老少压根连眼皮都懒得抬起来敷衍你半句。看来待在这地上干瞪眼问不出半片羽毛了，唯有立刻蹿回座舰点火升空亲自飞到天穹上面瞅个天翻地覆明白真相！"

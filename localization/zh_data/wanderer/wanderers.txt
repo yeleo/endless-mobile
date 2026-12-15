@@ -1,0 +1,1094 @@
+# Copyright (c) 2015 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Ship names:
+phrase "wanderer"
+	word
+		"Iyik'"
+		"Ai'"
+		"Yek'"
+		"K'ch'"
+		"Rei'"
+		"Vek'"
+		"Sa'"
+		"Ik'k'"
+		"Kach'"
+		"Vori'"
+		"Vek'"
+		"Sach'"
+		"Kri'"
+	word
+		"cach"
+		"sek"
+		"esei"
+		"ai"
+		"key"
+		"ik"
+		"kur"
+		"ar"
+		"cha"
+		"rek"
+		"rai"
+		"sek"
+
+
+fleet "Wanderer Freight"
+	government "Wanderer"
+	names "wanderer"
+	cargo 3
+	personality
+		appeasing timid
+	variant
+		"Deep River 0"
+	variant
+		"Deep River 1"
+	variant
+		"Deep River 2"
+	variant
+		"Deep River 3"
+	variant
+		"Deep River 4"
+	variant
+		"Deep River"
+	variant
+		"Deep River 0"
+		"Summer Leaf" 2
+	variant
+		"Deep River 1"
+		"Summer Leaf" 1
+	variant
+		"Deep River 2"
+		"Summer Leaf" 2
+	variant
+		"Deep River 3"
+		"Summer Leaf" 1
+	variant
+		"Deep River 4"
+		"Summer Leaf" 2
+	variant
+		"Deep River"
+		"Summer Leaf" 3
+
+fleet "Wanderer Drones"
+	government "Wanderer"
+	names "wanderer"
+	personality
+		surveillance
+	variant 4
+		"Earth Shaper"
+	variant 2
+		"Earth Shaper" 2
+	variant
+		"Earth Shaper" 3
+
+fleet "Wanderer Defense"
+	government "Wanderer"
+	names "wanderer"
+	personality
+		heroic opportunistic
+	variant 3
+		"Strong Wind"
+		"Summer Leaf" 2
+	variant
+		"Summer Leaf" 5
+	variant 2
+		"Strong Wind" 2
+	variant 2
+		"Strong Wind"
+		"Summer Leaf"
+	variant
+		"Strong Wind"
+		"Summer Leaf" 3
+	variant
+		"Strong Wind" 3
+
+fleet "Wanderer Flycatchers"
+	government "Wanderer"
+	names "wanderer"
+	personality
+		swarming
+		heroic
+	variant
+		"Flycatcher" 5
+	variant
+		"Flycatcher" 4
+	variant
+		"Flycatcher" 3
+	variant
+		"Flycatcher" 2
+
+fleet "Wanderer Kor Efret Traders"
+	government "Wanderer"
+	names "wanderer"
+	cargo 3
+	personality
+		timid
+	variant
+		"Deep River"
+	variant 6
+		"Summer Leaf" 2
+		"Strong Wind"
+	variant 2
+		"Summer Leaf"
+	variant 4
+		"Strong Wind"
+	variant 2
+		"Tempest"
+	variant
+		"Tempest (Moonbeam)"
+	variant 3
+		"Autumn Leaf"
+	variant
+		"Autumn Leaf (Heavy)"
+		"Autumn Leaf"
+
+shipyard "Wanderer Basics"
+	"Earth Shaper"
+	"Summer Leaf"
+
+shipyard "Wanderer Advanced"
+	"Earth Shaper"
+	"Summer Leaf"
+	"Strong Wind"
+	"Deep River"
+
+outfitter "Wanderer Basics"
+	"Thunderhead Missile"
+	"Small Biochemical Cell"
+	"Large Biochemical Cell"
+	"Yellow Sun Reactor"
+	"Type 1 Radiant Thruster"
+	"Type 2 Radiant Thruster"
+	"Type 3 Radiant Thruster"
+	"Type 1 Radiant Steering"
+	"Type 2 Radiant Steering"
+	"Type 3 Radiant Steering"
+	"Bright Cloud Shielding"
+	"Fuel Pod"
+	"Wanderer Ramscoop"
+	"Cargo Expansion"
+	"Outfits Expansion"
+	"Small Bunk Room"
+	"Local Map"
+	"Hyperdrive"
+
+outfitter "Wanderer Advanced"
+	"Sunbeam"
+	"Thunderhead Missile"
+	"Thunderhead Launcher"
+	"Thunderhead Storage Array"
+	"Small Biochemical Cell"
+	"Large Biochemical Cell"
+	"Yellow Sun Reactor"
+	"White Sun Reactor"
+	"Type 1 Radiant Thruster"
+	"Type 2 Radiant Thruster"
+	"Type 3 Radiant Thruster"
+	"Type 4 Radiant Thruster"
+	"Type 1 Radiant Steering"
+	"Type 2 Radiant Steering"
+	"Type 3 Radiant Steering"
+	"Type 4 Radiant Steering"
+	"Bright Cloud Shielding"
+	"Dark Storm Shielding"
+	"Fuel Pod"
+	"Wanderer Ramscoop"
+	"Cargo Expansion"
+	"Outfits Expansion"
+	"Small Bunk Room"
+	"Bunk Room"
+	"Local Map"
+	"Hyperdrive"
+
+
+# Hails:
+phrase "wanderer untranslated"
+	word
+		"Ayek"
+		"V'"
+		"Ik"
+		"I'"
+		"Ai'"
+		"Kek"
+		"Tek"
+		"Rei'"
+		"Vorek"
+		"Isk"
+		"Scha'"
+		"Kera'"
+		"Tai'"
+	word
+		"evar"
+		"eska"
+		"eteka"
+		"i'atai"
+		"ik'lek"
+		"ivar"
+		"erei"
+		"ai"
+		"ek"
+		"ik"
+		"eyek"
+		"u"
+		"uk"
+		"urek"
+	word
+		"'i "
+		"'i'ai "
+		"'ak iy "
+		"'urek esek "
+		" iy "
+		" esek "
+		" ek "
+		" v'"
+		" va'"
+		"'a iy cha'"
+		" " 3
+	word
+		"akai'"
+		"ar"
+		"ek"
+		"skak"
+		"isk"
+		"tesk"
+		"chik"
+		"chu'"
+		"lak"
+		"tel"
+		"te'"
+		"ke'"
+		"le'"
+		"yech"
+	word
+		"ar"
+		"eru"
+		"eska"
+		"i'i"
+		"i'ai"
+		"eru"
+		"eleka"
+		"eka"
+		"achi"
+		"a'a"
+		"u'ei"
+		"u'ai"
+	word
+		"'ei ek "
+		"'elek iy "
+		"'rei "
+		"'ket "
+		"'ret "
+		"'sai "
+		" sek "
+		" iy "
+		" salek "
+		" " 2
+	word
+		"reku'"
+		"sarka'"
+		"cha'"
+		"erek"
+		"krech"
+		"rek"
+		"kik"
+		"tik"
+		"vek"
+		"k'"
+		"ch'"
+		"s'"
+	word
+		"er"
+		"elek"
+		"kar"
+		"kurei"
+		"ai"
+		"i"
+		"i'ai"
+		"i'lek"
+		"a'uk"
+		"echa"
+	word
+		"." 3
+		"'i."
+		"'ai."
+		" eku."
+		" sat."
+		"'i sek."
+		"'ar."
+		" kar."
+		" esek'cha."
+
+phrase "friendly wanderer"
+	word
+		"我等正是"
+		"这片星域归属于"
+		"阁下此刻正造访"
+	word
+		"漫游者——吾辈毕生"
+		"漫游者——吾族旨在"
+	word
+		"修补"
+		"复原"
+		"疗愈"
+		"重塑"
+		"焕新"
+		"复苏"
+		"照料"
+		"重焕新生"
+		"拓殖并守望"
+		"友爱守护"
+	word
+		"那些"
+	word
+		"饱受蹂躏的"
+		"支离破碎的"
+		"备受摧折的"
+		"挥霍殆尽的"
+		"死气沉沉的"
+		"毫无人烟的"
+		"化作废墟的"
+		"被榨取一空的"
+		"遭贪婪竭泽的"
+		"剧毒弥漫的"
+		"千疮百孔的"
+		"被遗弃荒芜的"
+	word
+		"世界"
+		"星球"
+		"疆土"
+		"大地"
+		"生态系"
+		"生物圈"
+	word
+		"."
+
+phrase "friendly wanderer"
+	word
+		"阁下乃"
+	word
+		"受欢迎的"
+		"受敬重的"
+	word
+		"远方旅人，"
+		"贵宾，"
+	word
+		"置身于"
+		"相伴于"
+	word
+		"我等"
+		"吾族同胞"
+		"漫游者"
+	word
+		", "
+		" - "
+	word
+		"只要"
+		"但凡"
+		"若能"
+	word
+		"敬重我等道统"
+		"敬重我等诸界"
+		"敬重此处生态"
+		"恪守对吾族风习之敬意"
+		"珍视吾辈星辰之完整"
+		"爱护脆弱生态之均衡"
+		"谨守永续共生之道"
+		"索取绝不逾越所需"
+		"不造丝毫杀伤破坏"
+		"怀抱诚挚善意而来"
+	word
+		"."
+
+phrase "friendly wanderer"
+	word
+		"我等此来"
+		"我等本心"
+		"我等宿愿"
+		"吾辈涉足此间"
+	word
+		"置身于"
+		"唯欲"
+		"只为"
+		"无非想"
+	word
+		"修补"
+		"复原"
+		"疗愈"
+		"重塑"
+		"焕新"
+		"复苏"
+		"照料"
+		"重新唤醒生机于"
+		"救治挽回"
+	word
+		"那些早已被"
+		"那些被他人"
+		"那些遭前代文明"
+	word
+		"肆意蹂躏之土"
+		"摧残破碎之境"
+		"暴虐作践之星"
+		"竭泽耗竭之地"
+		"扼杀断绝生机之域"
+		"沦为荒漠死星之处"
+		"化作断壁残垣之乡"
+		"贪婪吞噬之界"
+		"掠夺榨干之世界"
+		"染毒沉沦之故土"
+		"毁于战火之焦土"
+	word
+		"."
+		
+phrase "friendly wanderer"
+	word
+		"漫游者的"
+		"吾族所属的"
+		"此间各处的"
+	word
+		"世界"
+		"星球"
+		"疆土"
+		"大地"
+		"生态系"
+		"生物圈"
+	word
+		"永远向"
+		"均诚挚面向"
+		"衷心迎候"
+	word
+		"任何旅人"
+		"四方来客"
+		"一切生灵"
+		"万族生命"
+		"所有智慧意识"
+	word
+		" "
+		"，只要对方"
+		"，只消对方"
+		"，但凡彼辈"
+		"，若肯"
+	word
+		"甘愿"
+		"有志"
+		"诚盼"
+		"立意"
+		"求索"
+		"真心欲"
+		"着手"
+	word
+		"协力相助"
+	word
+		"共助吾辈"
+		"扶助我等去"
+		""
+	word
+		"修复"
+		"复原"
+		"疗愈"
+		"重塑"
+		"焕新"
+		"复苏"
+		"照拂"
+		"重新赋予生机于"
+		"拯救挽回"
+	word
+		"此方焦土。"
+
+phrase "friendly disabled wanderer"
+	word
+		"远来旅人"
+		"远道贵客"
+	word
+		", "
+	word
+		"吾等救世大业正面临危殆"
+		"我舰突遭狂暴劫掠猛袭"
+		"本舰核心已重创瘫痪失能"
+	word
+		". "
+		"! "
+	word
+		"请速援手协力抢修座舰"
+		"请高义拔刀出手助我脱险"
+		"请护佑我等抵御凶徒进逼"
+	word
+		"，万望施以援手"
+		"，恳请慈悲相救"
+		"" 3
+	word
+		"."
+		"!"
+
+phrase "hostile wanderer"
+	word
+		"我等原无意"
+		"吾辈绝不愿"
+		"实在绝非乐于"
+		"亲手行伐令吾心沉痛，断无心"
+	word
+		"加害于你"
+		"毁灭你的性命"
+		"致你死地"
+		"彻底终结你的存在"
+		"动用如此狂暴凶器"
+	word
+		", "
+	word
+		"然大义所系，吾辈不得不"
+		"然为了万千生灵，吾辈必将誓死"
+	word
+		"护佑"
+		"保卫"
+		"守望"
+		"保全"
+	word
+		"属于吾族的"
+	word
+		"疆域"
+		"所托护之天地"
+		"世界"
+		"星球"
+		"大地"
+		"生态系"
+		"生物圈"
+		"无辜族人"
+		"救星大业"
+		"千秋道统"
+	word
+		"."
+		
+phrase "hostile wanderer"
+	word
+		"尔等今日所行"
+	word
+		"之行径"
+		"之举止"
+		"之恶罪"
+	word
+		"简直"
+	word
+		"如同贪得无厌的饕餮掠食者"
+		"彻头彻尾乃疯魔毁灭者之恶行"
+		"冷血嗜血屠夫与压榨者之劣迹"
+		"恬不知耻"
+		"罪无可恕"
+		"彻底违逆宇宙生生不息天理"
+	word
+		". "
+	word
+		"吾辈断不容你"
+		"天理亦断不容你"
+		"休想狂妄图谋于此间"
+	word
+		"称霸得逞"
+		"得逞"
+		"胜出"
+		"肆虐下去"
+		"盘踞滞留"
+	word
+		"."
+		
+phrase "hostile wanderer"
+	word
+		"尔等"
+		"冷血虐杀窃贼"
+	word
+		"断无半分立足之处"
+		"丝毫不配厕身"
+		"永不受半分欢迎"
+	word
+		"于此间"
+		"于吾族洁净疆海之内"
+		"于和平生灵当中"
+	word
+		". "
+	word
+		"速速退去"
+		"立刻滚出此地"
+		"马上撤离星域"
+	word
+		", "
+	word
+		"好让吾等得以继续修世天职"
+		"吾等尚可网开一面不加追杀"
+		"大可保住尔等一条性命"
+		"否则必令尔彻底粉身碎骨"
+		"否则莫怪我等被迫痛下死手格杀勿论"
+		"否则今日定当亲手将尔终结于虚空"
+		"自此永生莫复踏返一步"
+		"且去好自修省节制欲念之道"
+	word
+		"."
+		
+phrase "hostile disabled wanderer"
+	word
+		"回头犹尚未迟——尚有一瞬生机容你"
+		"眼下尚有余地——莫错失最后自新契机前去"
+		"万劫沉沦之前仍留有一线宽恕门户可供"
+	word
+		"置身于"
+	word
+		"撤兵退场"
+		"和平收兵退散"
+		"缴械投降"
+		"悬崖勒马收手"
+		"痛改前非赔偿血债"
+		"赔礼补偿此番累累暴行"
+		"同吾族化干戈重归于好"
+		"痛彻省悟自制节度之智"
+		"彻底刹住这般无端狂暴血祸"
+		"立马断绝这通肆虐毁灭恶果"
+		"即刻终止一切疯癫恶行"
+	word
+		"."
+		
+phrase "hostile disabled wanderer"
+	word
+		"吾等"
+		"诸位元老"
+	word
+		"当真大失明察看走了眼错信你，"
+		"诚乃一时糊涂竟错把信任交予你，"
+		"从最初一刻便万不该开门迎入你，"
+	word
+		"冷血异乡狂徒"
+		"无信人类恶魔"
+		"残暴嗜杀窃贼"
+	word
+		"."
+		"!"
+		
+phrase "hostile disabled wanderer"
+	word
+		"我族赤诚子民"
+		"年幼无辜稚雏"
+		"吾等"
+	word
+		"不该白白蒙受这般"
+		"岂配无端遭此"
+	word
+		"凶暴血戮"
+		"背信弃义欺骗"
+		"肆意无端践踏伤害"
+	word
+		". "
+	word
+		"尔等务必"
+		"恳求高抬贵手"
+	word
+		"悬崖勒马收手"
+		"速住手"
+		"停下这通暴行"
+		"撤兵退场"
+		"立即退散"
+		"滚离此方净土"
+		"大发慈悲留条生路"
+	word
+		"."
+
+event "wanderers: first tech increase"
+	system "Ik'kara'ka"
+		add fleet "Wanderer Flycatchers" 400
+	system "Chy'chra"
+		add fleet "Wanderer Flycatchers" 300
+	system "Prakacha'a"
+		remove fleet "Unfettered Tribute"
+	system "Sich'ka'ara"
+		add fleet "Wanderer Flycatchers" 600
+	system "Chirr'ay'akai"
+		add fleet "Wanderer Flycatchers" 800
+	system "Kiro'ku"
+		add fleet "Wanderer Flycatchers" 1000
+	system "Ap'arak"
+		add fleet "Wanderer Flycatchers" 1200
+	fleet "Wanderer Defense"
+		add variant 2
+			"Autumn Leaf" 2
+		add variant 2
+			"Strong Wind"
+			"Autumn Leaf" 2
+		add variant
+			"Strong Wind"
+			"Autumn Leaf"
+			"Summer Leaf"
+		add variant
+			"Autumn Leaf"
+			"Summer Leaf" 2
+		add variant 2
+			"Autumn Leaf"
+			"Summer Leaf"
+	shipyard "Wanderer Basics"
+		"Flycatcher"
+	shipyard "Wanderer Advanced"
+		"Flycatcher"
+		"Autumn Leaf"
+	outfitter "Wanderer Basics"
+		"Wanderer Anti-Missile"
+	outfitter "Wanderer Advanced"
+		"Wanderer Anti-Missile"
+		"Sunbeam Turret"
+		"Dual Sunbeam Turret"
+
+event "wanderers: unfettered invasion starts"
+	system "Ik'kara'ka"
+		fleet "Wanderer Freight" 1200
+		fleet "Wanderer Drones" 900
+		fleet "Wanderer Defense" 200
+		fleet "Wanderer Flycatchers" 200
+		fleet "Small Unfettered" 1200
+		fleet "Large Unfettered" 500
+	system "Chy'chra"
+		government "Hai (Unfettered)"
+		fleet "Wanderer Defense" 3000
+		fleet "Unfettered Raid" 1000
+		fleet "Small Unfettered" 400
+		fleet "Large Unfettered" 400
+	system "Prakacha'a"
+		fleet "Wanderer Freight" 900
+		fleet "Wanderer Drones" 800
+		fleet "Wanderer Defense" 200
+		fleet "Small Unfettered" 1800
+		fleet "Large Unfettered" 800
+	system "Ehma Ti"
+		remove fleet "Unfettered Tribute"
+	system "Sich'ka'ara"
+		add fleet "Wanderer Defense" 500
+		add fleet "Wanderer Flycatchers" 600
+		add fleet "Large Unfettered" 1200
+	system "Chirr'ay'akai"
+		add fleet "Wanderer Defense" 500
+		add fleet "Wanderer Flycatchers" 480
+		add fleet "Large Unfettered" 1200
+	"reputation: Hai (Unfettered)" <?= -100
+	government "Hai (Unfettered)"
+		"attitude toward"
+			"Wanderer" -.01
+	planet "Varu K'est"
+		attributes "unfettered"
+		description "瓦鲁·凯斯特乃是一颗苍茫古老、由风蚀高原与蜿蜒幽谷构成的贫瘠世界——常年降水稀少，唯独最耐旱的几丛枯灌木方能勉强扎根。放逐派铁蹄未至之前，漫游者也仅在此筑有一处扼守国门的边境军屯。如今此地却日渐沦为大批放逐派定居点，其中不乏只为躲避过度拥挤、毒瘴弥漫旧星而拖家带口前来寻口洁净空气的寻常百姓。"
+		spaceport "放逐派正靠着手里那区区几台宝贵跃迁引擎宛如摆渡蚁群般昼夜不息向漫游者星域偷渡大批人口与铁舰。每逢新船队穿过幽暗落入此港停稳，大批技工便一拥而上小心翼翼拆光绝大部分来船肚子里的核心跃迁引擎，仅留少数几艘重兵严密拱卫的跨跳专舟扛着这堆宝贝疙瘩匆匆回跑接下一拨海盗乡亲。"
+		shipyard clear
+		outfitter clear
+		tribute clear
+	planet "Varu Mer'ek"
+		add attributes "evacuation"
+
+event "wanderers: heavy gust mass production"
+	shipyard "Wanderer Advanced"
+		"Heavy Gust"
+	fleet "Wanderer Defense"
+		add variant 2
+			"Heavy Gust"
+			"Autumn Leaf"
+		add variant 3
+			"Heavy Gust"
+			"Autumn Leaf" 2
+		add variant 2
+			"Heavy Gust" 2
+		add variant 1
+			"Heavy Gust" 3
+		add variant 1
+			"Strong Wind"
+			"Heavy Gust"
+		remove variant
+			"Strong Wind"
+			"Summer Leaf"
+		remove variant
+			"Strong Wind"
+			"Summer Leaf" 3
+
+event "wanderers: riptide mass production"
+	fleet "Wanderer Freight"
+		add variant 3
+			"Riptide"
+		add variant
+			"Riptide"
+			"Tempest"
+		add variant
+			"Riptide"
+			"Strong Wind"
+			"Autumn Leaf"
+		add variant
+			"Riptide"
+			"Summer Leaf" 2
+	shipyard "Wanderer Advanced"
+		"Riptide"
+
+event "wanderers: tempest mass production"
+	fleet "Wanderer Defense"
+		add variant 6
+			"Tempest"
+			"Summer Leaf"
+			"Autumn Leaf"
+		add variant 3
+			"Tempest (Heavy)"
+			"Heavy Gust"
+		add variant 1
+			"Tempest (Heavy)"
+			"Strong Wind"
+		add variant 1
+			"Tempest (Heavy)"
+			"Tempest"
+			"Tempest (Missile)"
+		add variant 2
+			"Tempest (Heavy)"
+			"Tempest"
+		add variant 1
+			"Tempest (Missile)" 2
+		add variant 2
+			"Autumn Leaf" 3
+		add variant 1
+			"Summer Leaf" 4
+		remove variant
+			"Summer Leaf" 5
+		remove variant
+			"Autumn Leaf" 2
+		remove variant
+			"Strong Wind"
+			"Autumn Leaf" 2
+		remove variant
+			"Autumn Leaf"
+			"Summer Leaf"
+	shipyard "Wanderer Advanced"
+		"Tempest"
+	outfitter "Wanderer Advanced"
+		"Red Sun Reactor"
+
+event "wanderers: more systems lost"
+	system "Ka'pru"
+		government "Hai (Unfettered)"
+		fleet "Large Unfettered" 2000
+		fleet "Small Unfettered" 1000
+	system "Kiro'ku"
+		government "Hai (Unfettered)"
+		fleet "Large Unfettered" 1200
+		fleet "Small Unfettered" 800
+	system "Sich'ka'ara"
+		government "Hai (Unfettered)"
+		fleet "Large Unfettered" 400
+		fleet "Small Unfettered" 400
+		fleet "Wanderer Defense" 600
+	planet "Vara Ke'stai"
+		attributes "unfettered" "farming"
+		description "漫游者耗费漫长光阴方才逼退漠海、令这颗苍凉大漠行星重现盎然生机：亲手播撒下极耐寒暑的固沙灌木及仙人掌一步步将滚滚流沙化作保水沃土。靠近两极高纬一带黄沙早已化作翠绿莽林，唯独赤道腰带上尚存漫漫金黄沙海，间或穿过几弯宛若翠带般滋润两岸 沙丘的蜿蜒内陆长河。"
+		description "	既已彻底落入狂暴粗放的放逐派控制，想来用不了多少个春秋轮转，黄沙必将卷土重来重新吞噬整颗星球。"
+		spaceport "星港稳筑于贴近行星北极的参天森林小镇之内。平坦宽阔的降落场是由整块花岗巨石开凿拼接而成的天然祭坛般巨石块；至于周边错落居民屋宇，除开寥寥几座贴地搭建硕大仓库，几乎家家户户统统妙手悬建在高耸古树树冠枝杈之间！哪怕建筑奇风异俗与海伊本土老家大相径庭，放逐派那群树鼠出身好动家伙却似乎对这种高树巢居爱不释手，压根懒得耗费砖瓦另修常规石头房子。"
+		outfitter clear
+		tribute clear
+	planet "Var' Kar'i'i"
+		attributes "unfettered" "urban" "farming"
+		description "盘点被放逐派强行夺走的诸多世界里，此地定然最令漫游者夜夜痛彻心扉追悔——放眼尽是大片繁茂苍翠原始巨林，其间曾散落数不清的恬静林间聚落甚至好几座秀丽城镇。海伊放逐派显然已尽了最大笨力试图接盘照管这些绿野农田，奈何漫游者农耕体系高度依赖于一套丝毫不沾大型化机农药、极尽考究水火自然循环微妙共生绝技，岂是粗手粗脚硬汉三日能学通透的？"
+		spaceport "铺天盖地的放逐派新晋定居移民早就争先恐后扎堆落地、迅速在这座高大林间兴起乱哄哄集市、噪杂酒馆与冷峻军营。在终生只见过母星寸草不生毒瘴红雾惨景之放逐派贫民眼里，能大口呼吸着森林花香的这方领地无异传说中之九天蓬莱仙境。"
+		outfitter clear
+		shipyard clear
+		tribute clear
+	planet "Vara Ke'sok"
+		attributes "unfettered" "fishing"
+		description "放眼全星地表，几乎百分之九十九均是一望无际深邃苍蓝浩瀚大洋！漫游者将整座城市修筑于一张张巨无霸天然漂浮藻垫之上——有些超巨型藻床阔若大型陆地市镇！人们甚至机巧地在部分飘浮海岛四周焊装推动螺旋桨，使其如缓缓游弋之绿色方舟随意往返迁移全洋海区；除开打鱼与精耕海洋藻圃之外，此星再无第二项多余凡俗俗业。"
+		spaceport "拖举整个太空港的超级藻垫厚度少说足有十几米开外，然而质地却依旧柔和富有韧性——每当大洋深处翻涌来巨大长涌波涛滑过垫底，地面上一幢幢独立精巧小屋便齐刷刷如摇篮般微倾微俯上下颠簸起伏！可惜在被放逐派夺占以后整座美轮美奂水城早已沦作凄凉空城一座——显然这群生在干石山窝毛皮小家伙天生绝不待见终日飘荡汪洋之上过日子，仅仅拿这里当作一处冷清寂寞前线加油军营凑合使唤。"
+		remove tribute
+
+planet "The Eye"
+	spaceport ""
+	wormhole "The Eye"
+
+wormhole "The Eye"
+	mappable
+	link Sabriset Sko'karak
+	link Sko'karak Sabriset
+
+event "wanderers: the eye begins to open"
+	system Sko'karak
+		fleet "Wanderer Defense" 500
+		add object
+			sprite planet/wisp
+			distance 2331.95
+
+event "wanderers: the eye opens"
+	unvisit Sabriset
+	system Sabriset
+		add fleet "Wanderer Defense" 1200
+		add fleet "Wanderer Drones" 600
+		add fleet "Wanderer Freight" 4000
+		add object "The Eye"
+			sprite planet/wormhole
+			distance 2022.87
+	system Sepriaptu
+		add fleet "Wanderer Defense" 1600
+		add fleet "Wanderer Drones" 800
+	system Kaliptari
+		fleet "Large Quarg (Kor Efret)" 2000
+		fleet "Small Kor Mereti" 8000
+		fleet "Large Kor Mereti" 3600
+		fleet "Wanderer Defense" 1000
+		fleet "Wanderer Drones" 500
+	system Solifar
+		fleet "Large Quarg (Kor Efret)" 3000
+		fleet "Wanderer Defense" 1800
+		fleet "Wanderer Drones" 700
+	system Fornarep
+		fleet "Large Quarg (Kor Efret)" 1000
+		fleet "Small Kor Mereti" 7000
+		fleet "Large Kor Mereti" 4000
+	system Skeruto
+		fleet "Large Quarg (Kor Efret)" 1000
+	system Mekislepti
+		add fleet "Small Kor Mereti" 4000
+		add fleet "Large Kor Mereti" 12000
+		add fleet "Wanderer Drones" 2000
+	unvisit Sko'karak
+	system Sko'karak
+		add fleet "Wanderer Drones" 400
+		add fleet "Wanderer Freight" 2000
+		remove object
+			sprite planet/wisp
+			distance 2331.95
+		add object "The Eye"
+			sprite planet/wormhole
+			distance 2331.95
+	system Kaliptari
+		government "Wanderer"
+
+event "wanderers: derecho mass production"
+	fleet "Wanderer Defense"
+		add variant 4
+			"Derecho"
+			"Tempest"
+		add variant 3
+			"Derecho (Turret)"
+			"Tempest (Missile)"
+		add variant 2
+			"Derecho (Tough)"
+			"Tempest (Heavy)"
+		add variant 4
+			"Derecho"
+			"Heavy Gust"
+			"Strong Wind"
+		add variant 3
+			"Derecho (Tough)"
+			"Autumn Leaf"
+			"Summer Leaf" 2
+		add variant 2
+			"Derecho (Turret)"
+			"Tempest (Heavy)"
+			"Tempest"
+	shipyard "Wanderer Advanced"
+		"Derecho"
+	outfitter "Wanderer Advanced"
+		"Blue Sun Reactor"
+		"Wanderer Heat Sink"
+
+event "wanderers: spera anatrusk colony"
+	system Ap'arak
+		remove fleet "Large Unfettered"
+		add fleet "Large Unfettered" 8000
+	system Kaliptari
+		government "Wanderer"
+	planet "Spera Anatrusk"
+		attributes "wanderer"
+		add description `	Hidden deep in a canyon, the Wanderers have begun establishing a military base here.`
+		spaceport "漫游者巧匠直接在软质红砂岩高大峡谷崖壁上硬生生挖凿出密密麻麻隐蔽大型机库与地下兵站洞库，开始紧锣密鼓兴建前沿军工大本营——囤积给养、抢修伤船之余，日夜咬牙盘算怎么应对这片充满致命变数之科拉斯新战局。"
+		spaceport "	饶是战云压顶、分秒焦灼，偏执狂爱大自然的漫游者硬是愣抽空在峡谷背阴阶梯平台顺手辟出一大块生机盎然百草实验田——兴致勃勃日夜拿测水仪测定到底哪几味荒漠奇花最适应如此严酷旱土。如此这般无论走到天涯海角兵荒马乱皆不忘给光秃石头盖上青被窝之恐怖执念，真真深植漫游者每一寸骨髓天魂呀。"
+		outfitter "Wanderer Basics"
+		tribute 600
+			threshold 1200
+			fleet "Wanderer Defense" 2
+
+event "wanderers: hurricane mass production"
+	fleet "Wanderer Defense"
+		add variant 5
+			"Hurricane"
+		add variant 2
+			"Hurricane (Turret)"
+		add variant 2
+			"Hurricane (Tough)"
+		add variant 3
+			"Hurricane"
+			"Derecho"
+			"Tempest"
+		add variant 2
+			"Hurricane"
+			"Tempest" 2
+		add variant 3
+			"Hurricane (Turret)"
+			"Derecho (Turret)"
+			"Tempest (Heavy)"
+		add variant 2
+			"Hurricane (Tough)"
+			"Tempest (Missile)" 2
+		add variant 2
+			"Hurricane"
+			"Heavy Gust" 2
+	shipyard "Wanderer Advanced"
+		"Hurricane"
+
+event "wanderers: desi seledrak"
+	system "Solifar"
+		government "Wanderer"
+	planet "Desi Seledrak"
+		attributes "wanderer"
+		description "几十座聚集于主陆地中央的活火山群昼夜喷出冲天滚滚火山灰云与炽黑狼烟，彻底化作厚重死幕遮天蔽日绞杀了一切珍贵日光！山脚田野间几片惨遭厚灰埋没的规整科拉斯方格耕田矩阵暨断壁残垣遗迹寂静诉说着昔日这方田园农业星球盛景；现而今却几近万物绝响死绝，高达数千米的蓝白冰川正咆哮着从极地缓缓滑下推进吞灭余下万物。"
+		description "	幸好在手脚麻利且毫不疲倦梅雷蒂机器人无私全力配合之下，漫游者已然火速筑起整排日夜吐出海量温室气体二氧化碳与甲烷大烟囱厂房全功率替死星大气加温蓄热——料想不过数十年光景，横行霸道万年寒冰便将逐步软化退散矣。"
+		spaceport "这座风格简直透着精神分裂般怪诞小城镇乃漫游者携手梅雷蒂大铁块各造半边硬凑拼成——全城大街小巷走线犹如醉汉乱涂，压根寻不到半条横平竖直规律；唯独房前屋后见缝插针密密麻麻全栽满高大绿树暨低矮鲜果灌木丛：娇贵温顺者悉心罩入锃亮小玻璃花棚悉心供奉，泼辣皮实耐寒耐旱硬角色则干脆挺立冷冽空气中迎风傲放！纵然紧贴星体最温暖赤道线旁筑城，此地扑面狂风依旧透着股钻心彻骨凛冽寒意。"
+		tribute 500
+			threshold 1100
+			fleet "Wanderer Defense" 2
+
+event "wanderers: moonbeam mass production"
+	fleet "Wanderer Defense"
+		add variant 3
+			"Hurricane (Moonbeam)"
+		add variant
+			"Hurricane (Moonbeam)"
+			"Derecho (Moonbeam)"
+		add variant 3
+			"Derecho (Moonbeam)"
+			"Tempest (Moonbeam)" 2
+		add variant 5
+			"Tempest"
+			"Autumn Leaf (Heavy)"
+			"Autumn Leaf"
+		add variant
+			"Derecho"
+			"Autumn Leaf (Heavy)" 2
+		add variant 2
+			"Heavy Gust"
+			"Heavy Gust (Moonbeam)" 2
+	outfitter "Wanderer Advanced"
+		"Moonbeam"
+		"Moonbeam Turret"
+
+event "wanderer tribute patch"
+	planet "Varu K'est"
+		tribute clear
+	planet "Vara Ke'stai"
+		tribute clear
+	planet "Var' Kar'i'i"
+		tribute clear
+	planet "Spera Anatrusk"
+		tribute 600
+			threshold 1200
+			fleet "Wanderer Defense" 2
+	planet "Desi Seledrak"
+		tribute 500
+			threshold 1100
+			fleet "Wanderer Defense" 2
+
+mission "Wanderer Tribute Patch"
+	invisible
+	landing
+	to offer
+		has "event: wanderers: desi seledrak"
+	on offer
+		event "wanderer tribute patch"
+		fail

@@ -1,0 +1,659 @@
+# Copyright (c) 2015-2016 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+outfit "Sunbeam"
+	category "Guns"
+	series "Guns"
+	index 09020
+	licenses
+		"Wanderer Outfits"
+	cost 1390000
+	thumbnail "outfit/sunbeam"
+	"mass" 34
+	"outfit space" -34
+	"weapon capacity" -34
+	"gun ports" -1
+	weapon
+		sprite "projectile/sunbeam/sunbeam"
+			"frame rate" 30
+		sound "sunbeam"
+		"hit effect" "sunbeam impact"
+		"inaccuracy" .2
+		"velocity" 540
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 5.2
+		"firing heat" 6.2
+		"shield damage" 7.2
+		"hull damage" 3.0
+		"heat damage" 12.1
+	description "喜好恬静和平的漫游者素来罕于深究兵器之道，甘愿将全副心血倾注在育林造物之上；然而一旦被迫亮出少数几型传世利器，其出奇制胜的精巧效能与冷酷威力却往往令轻敌者亡魂丧胆。"
+
+effect "sunbeam impact"
+	sprite "effect/sunbeam impact"
+		"frame rate" 30
+		"random start frame"
+	"lifetime" 3
+	"random angle" 360
+	"random spin" 360
+	"random velocity" 4
+	"velocity scale" -.0001
+
+outfit "Sunbeam Turret"
+	category "Turrets"
+	series "Turrets"
+	index 09020
+	licenses
+		"Wanderer Outfits"
+	cost 1970000
+	thumbnail "outfit/sunbeam turret"
+	"mass" 46
+	"outfit space" -46
+	"weapon capacity" -46
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/sunbeam/sunbeam"
+			"frame rate" 30
+		"hardpoint sprite" "hardpoint/sunbeam turret"
+		"hardpoint offset" -2.0 12.0
+		sound "sunbeam"
+		"hit effect" "sunbeam impact"
+		"inaccuracy" .2
+		"turret turn" 1.8
+		"velocity" 540
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 5.2
+		"firing heat" 6.2
+		"shield damage" 7.2
+		"hull damage" 3.0
+		"heat damage" 12.1
+	description "自打被迫从悠然田园岁月紧急切入抵御海伊放逐派漫长拉锯苦战，漫游者终于着手起造足以挂载重型全向炮塔的大型军舰。受限于‘阳炎’光束主炮体量庞硕惊人，此款轻型转塔内中仅堪堪安置单门主炮。"
+
+outfit "Dual Sunbeam Turret"
+	category "Turrets"
+	series "Turrets"
+	index 09030
+	licenses
+		"Wanderer Outfits"
+	cost 3720000
+	thumbnail "outfit/dual sunbeam turret"
+	"mass" 83
+	"outfit space" -83
+	"weapon capacity" -83
+	"turret mounts" -1
+	"required crew" 2
+	weapon
+		sprite "projectile/sunbeam/2x sunbeam"
+			"frame rate" 30
+		"hardpoint sprite" "hardpoint/dual sunbeam turret"
+		"hardpoint offset" 12.
+		sound "sunbeam"
+		"hit effect" "sunbeam impact" 2
+		"inaccuracy" .2
+		"turret turn" 1
+		"velocity" 540
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 10.4
+		"firing heat" 12.4
+		"shield damage" 14.4
+		"hull damage" 6.0
+		"heat damage" 24.2
+	description "这套厚重威武的双联全向炮塔座上并排架设了两门威名赫赫的漫游者‘阳炎’高能聚变光束炮——但凡座舰反应堆供电充沛足敷暴虐吸能所需，便是堪称神挡杀神之绝世主炮。"
+
+outfit "Moonbeam"
+	category "Guns"
+	series "Guns"
+	index 09010
+	licenses
+		"Wanderer Outfits"
+	cost 760000
+	thumbnail "outfit/moonbeam"
+	"mass" 19
+	"outfit space" -19
+	"weapon capacity" -19
+	"gun ports" -1
+	weapon
+		sprite "projectile/moonbeam"
+			"random start frame"
+		sound "moonbeam"
+		"fire effect" "moonbeam fleck"
+		"hit effect" "moonbeam impact"
+		"inaccuracy" 2.0
+		"velocity" 490
+		"lifetime" 1
+		# A full cycle is 45 frames. Beam is active 56% of the time.
+		"reload" 1.8
+		"burst count" 25
+		"burst reload" 1
+		"firing energy" 5.4
+		"firing heat" 1.8
+		"shield damage" 4.8
+		"hull damage" 8.4
+	description "有感于‘阳炎’聚变射线面对披覆厚重装甲板甲之科拉斯冰冷杀人机器往往显得略微力不从心，漫游者匠师连夜针对性赶制出这款专克厚实硬甲表皮的穿甲切割新锐光线。"
+
+effect "moonbeam fleck"
+	sprite "effect/moonbeam fleck"
+		"frame rate" 10
+	"lifetime" 7
+	"random velocity" 30
+	"velocity scale" 1
+
+effect "moonbeam impact"
+	sprite "effect/moonbeam impact"
+		"frame rate" 30
+	"lifetime" 7
+	"random angle" 360
+	"random velocity" 2
+	"velocity scale" -.002
+
+outfit "Moonbeam Turret"
+	category "Turrets"
+	series "Turrets"
+	index 09010
+	licenses
+		"Wanderer Outfits"
+	cost 1730000
+	thumbnail "outfit/moonbeam turret"
+	"mass" 35
+	"outfit space" -35
+	"weapon capacity" -35
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/moonbeam"
+			"random start frame"
+		"hardpoint sprite" "hardpoint/moonbeam turret"
+		"hardpoint offset" 9.
+		sound "moonbeam"
+		"fire effect" "moonbeam fleck"
+		"hit effect" "moonbeam impact"
+		"inaccuracy" 2.0
+		"turret turn" 2.2
+		"velocity" 490
+		"lifetime" 1
+		# A full cycle is 36 frames. Beam is active 83% of the time.
+		"reload" 1.2
+		"burst count" 30
+		"burst reload" 1
+		"firing energy" 5.4
+		"firing heat" 1.8
+		"shield damage" 4.8
+		"hull damage" 8.4
+	description "本炮塔虽然单座内里仅只吊装区区一门月华聚焦光束炮本体，不过借由彻底改良的冷却脉冲稳压回路大幅拔高了占空出束时长，足令持续烧灼伤害暴增百分之五十以上！"
+
+outfit "Wanderer Anti-Missile"
+	category "Turrets"
+	series "Anti-Missile"
+	index 09010
+	licenses
+		"Wanderer Outfits"
+	cost 850000
+	thumbnail "outfit/wanderer anti-missile"
+	"mass" 24
+	"outfit space" -24
+	"weapon capacity" -24
+	"turret mounts" -1
+	weapon
+		"hardpoint sprite" "hardpoint/wanderer anti-missile"
+		"hardpoint offset" 6.
+		"hit effect" "wanderer anti-missile"
+		"anti-missile" 40
+		"velocity" 360
+		"lifetime" 1
+		"reload" 20
+		"firing energy" 50
+		"firing heat" 12
+	description "为死死盯防粉碎海伊放逐派屡试不爽的追踪毒蜂飞弹蜂群攻势，漫游者专门研制了这型指哪打哪、打击势若重锤之尖端近防光束防空阵——哪怕再剽悍重甲导弹往往亦是一枪点落、片甲不留。"
+
+effect "wanderer anti-missile"
+	sprite "effect/wanderer anti-missile"
+		"no repeat"
+		"frame rate" 6
+	sound "heavy anti-missile"
+	"sound category" "anti-missile"
+	"lifetime" 31
+	"velocity scale" 1
+
+outfit "Thunderhead Launcher"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 09010
+	licenses
+		"Wanderer Outfits"
+	cost 450000
+	thumbnail "outfit/thunderhead launcher"
+	"mass" 11
+	"outfit space" -26
+	"weapon capacity" -26
+	"gun ports" -1
+	"thunderhead capacity" 56
+	weapon
+		sprite "projectile/thunderhead"
+			"no repeat"
+			"frame rate" .1
+		sound "thunderhead"
+		ammo "Thunderhead Missile"
+		icon "icon/thunderhead"
+		"submunition" "Thunderhead" 5
+		"split range" 600
+		"fire effect" "meteor fire"
+		"die effect" "missile death"
+		"hit effect" "medium explosion"
+		"inaccuracy" 10
+		"velocity" 4
+		"lifetime" 400
+		"reload" 75
+		"firing energy" 18
+		"firing heat" 36
+		"acceleration" 1.1
+		"drag" .1
+		"turn" 2
+		"homing"
+			"leading"
+			"throttle control"
+		"infrared tracking" 1.
+		"radar tracking" .3
+		"missile strength" 12
+	description "堪称漫游者巧夺天工工程智慧之集中结晶：每一枚呼啸而去的‘雷暴云’母弹均内在五具各自拥有独立热追索敌头脑的微型高爆分导子导弹——就算狡猾目标施放诱饵甩脱或击毁其中一两枚，余下漏网饿狼照旧会死咬不放扑灭其心肺。"
+	description "	此款武备所需备用消耗弹药均可随时于各色常规星港军械整备铺补全。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+outfit "Thunderhead Missile"
+	category "Ammunition"
+	series "Ammunition"
+	index 09010
+	cost 1800
+	thumbnail "outfit/thunderhead"
+	mass .27
+	"thunderhead capacity" -1
+	description "漫游者专研远距狙杀之重型高敏多头集群空雷——一旦迫近预定猎物杀伤圈即刻凌空裂开、释放出五颗迅捷刁钻各自扑噬的分导小毒蜂。每台常规发射架内可装填高达四十发母弹储备。"
+
+outfit "Thunderhead"
+	weapon
+		sprite "projectile/thunderhead fragment"
+			"no repeat"
+			"frame rate" .1
+		"die effect" "missile death"
+		"hit effect" "small explosion"
+		"inaccuracy" 90
+		"velocity" 2
+		"lifetime" 400
+		"acceleration" 1.4
+		"drag" .1
+		"turn" 3
+		"homing"
+			"leading"
+			"throttle control"
+		"infrared tracking" 1.
+		"radar tracking" .3
+		"shield damage" 110
+		"hull damage" 80
+		"hit force" 225
+		"missile strength" 3
+
+outfit "Thunderhead Storage Array"
+	category "Ammunition"
+	series "Ammunition"
+	index 09011
+	licenses
+		"Wanderer Outfits"
+	cost 36000
+	thumbnail "outfit/thunderhead storage"
+	"mass" .4
+	"outfit space" -8
+	"thunderhead capacity" 28
+	ammo "Thunderhead Missile"
+	description "专用于给舰载多联‘雷暴云’导弹发射器大幅扩充额外备用巡航装弹库容的高密储能储弹仓。"
+
+outfitter "Thunderhead Missile Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: Thunderhead Launcher"
+			has "outfit: Thunderhead Storage Array"
+	location
+		attributes "outfitter"
+	stock
+		"Thunderhead Missile"
+
+outfit "Small Biochemical Cell"
+	category "Power"
+	series "Generators"
+	index 09010
+	licenses
+		"Wanderer Outfits"
+	cost 230000
+	thumbnail "outfit/small biochemical"
+	"mass" 17
+	"outfit space" -17
+	"energy generation" 1.28
+	"heat generation" 1.12
+	"energy capacity" 7500
+	description "这台娇小袖珍却巧妙绝伦的微型供电装置并不焚烧冰冷裂变燃料棒，而是纯粹汲取舱内漫游者工程师精心驯化培育之特殊合成菌群新陈代谢副产物，源源不断吐出澄净电能。"
+
+outfit "Large Biochemical Cell"
+	category "Power"
+	series "Generators"
+	index 09020
+	licenses
+		"Wanderer Outfits"
+	cost 940000
+	thumbnail "outfit/large biochemical"
+	"mass" 63
+	"outfit space" -63
+	"energy generation" 4.96
+	"heat generation" 3.92
+	"energy capacity" 30000
+	description "漫游者乃玩转非寻常尖端环保黑科技的无双行家——眼前这座静默运转的生物反应堆芯内里养满万亿特殊工程微生物阵群，只要维持给养便能昼夜不停悄无声息吐露稳定电流。"
+
+outfit "Red Sun Reactor"
+	category "Power"
+	series "Generators"
+	index 09030
+	licenses
+		"Wanderer Outfits"
+	cost 3800000
+	thumbnail "outfit/red sun"
+	"mass" 47
+	"outfit space" -47
+	"energy generation" 8.3
+	"heat generation" 13
+	"energy capacity" 1100
+	description "自全面卫国战事骤紧，漫游者设计局被迫加班加点掏出这套小巧精悍的新款超密反应堆心，专为了从捉襟见肘的舰腹缝隙间榨取出几分额外救命电功率。"
+
+outfit "Yellow Sun Reactor"
+	category "Power"
+	series "Generators"
+	index 09040
+	licenses
+		"Wanderer Outfits"
+	cost 7500000
+	thumbnail "outfit/yellow sun"
+	"mass" 82
+	"outfit space" -82
+	"energy generation" 15.2
+	"heat generation" 21
+	"energy capacity" 2600
+	description "一具精雕细琢出自漫游者巧匠手笔的紧致高效核能炉。除了平稳澎湃输出强悍电力之外，外壳顺带还集成了可观应急储能缓冲电容区。"
+
+outfit "White Sun Reactor"
+	category "Power"
+	series "Generators"
+	index 09050
+	licenses
+		"Wanderer Outfits"
+	cost 13900000
+	thumbnail "outfit/white sun"
+	"mass" 127
+	"outfit space" -127
+	"energy generation" 24.85
+	"heat generation" 32
+	"energy capacity" 6700
+	description "‘白矮星’乃漫游者专为中流砥柱巡洋主力舰‘烈风’级量身锻造的大当量稳健聚变核心反应堆。"
+
+outfit "Blue Sun Reactor"
+	category "Power"
+	series "Generators"
+	index 09060
+	licenses
+		"Wanderer Outfits"
+	cost 21500000
+	thumbnail "outfit/blue sun"
+	"mass" 152
+	"outfit space" -152
+	"energy generation" 31.3
+	"heat generation" 39
+	"energy capacity" 8900
+	description "随着一艘艘遮天蔽日重型攻坚主战舰纷纷排上造船龙骨架，迫在眉睫的舰队动力饥渴终于催生了这等功率恐怖如微缩太阳般不断放大的宏伟动力心脏。"
+
+
+outfit "Bright Cloud Shielding"
+	category "Systems"
+	series "Shields"
+	index 09010
+	licenses
+		"Wanderer Outfits"
+	cost 220000
+	thumbnail "outfit/bright cloud"
+	"mass" 19
+	"outfit space" -19
+	"shield generation" 1.5
+	"shield energy" 3.0
+	description "这款体格轻盈的漫游者高频护盾发生器擅长以惊人骇俗的高速狂暴填充修复受损护盾层——代价自然则是瞬间耗能功率远较庸俗平庸的友商同类略嫌豪奢几许。"
+
+outfit "Dark Storm Shielding"
+	category "Systems"
+	series "Shields"
+	index 09020
+	licenses
+		"Wanderer Outfits"
+	cost 800000
+	thumbnail "outfit/dark storm"
+	"mass" 41
+	"outfit space" -41
+	"shield generation" 3.5
+	"shield energy" 7.0
+	description "其恢复与撑满舰载防御力场的恐怖飙升速率堪称全面超越当代人类一切常规军工水准——只是满载开火灌充之际，这只贪婪电老虎吮吸能源的恐怖胃口同样令人倒抽凉气。"
+
+outfit "Wanderer Ramscoop"
+	category "Systems"
+	series "Ramscoops"
+	index 09010
+	licenses
+		"Wanderer Outfits"
+	cost 460000
+	thumbnail "outfit/wanderer ramscoop"
+	"mass" 7
+	"outfit space" -7
+	"ramscoop" 4
+	description "哪怕孤独漂泊于荒无人烟的绝域死星之间，漫游者星舰亦讲究绝对自给自足永动续航——眼前这套体格微缩却效率爆表的高敏星际氢能采集器正是维系此等潇洒底气的关键基石。"
+
+
+outfit "Wanderer Heat Sink"
+	category "Systems"
+	series "Cooling"
+	index 09010
+	licenses
+		"Wanderer Outfits"
+	cost 94000
+	thumbnail "outfit/wanderer heat sink"
+	"mass" 12
+	"outfit space" -12
+	"cooling" 19
+	description "绝大多数日常漫游者机械设计本就完美契合热力学守恒神髓，往往冷清克制到根本不需多加散热片——是以待被迫仓促往粗蠢笨重军用巨舰肚子上补打外挂排热大铁块时，这套临时拼凑的拙劣装置未免显得透着几分生涩土气。"
+
+
+outfit "Type 1 Radiant Thruster"
+	category "Engines"
+	series "Engines"
+	index 09011
+	licenses
+		"Wanderer Outfits"
+	"cost" 135000
+	thumbnail "outfit/tiny radiant thruster"
+	"mass" 12
+	"outfit space" -12
+	"engine capacity" -12
+	"thrust" 13.2
+	"thrusting energy" 0.55
+	"thrusting heat" 0.85
+	"cooling" 1.5
+	"flare sprite" "effect/wanderer flare/tiny"
+		"frame rate" 12
+	"flare sound" "plasma tiny"
+	description "漫游者军工目录上身材最为迷你娇小的姿态引擎。一如该民族全部神妙推力机构祖传看家本领，该机能一边靠喷射光压推动躯体、一边顺势把浑身多余废热辐射抛泄进无垠深空，兼当绝佳散热冷机！"
+
+outfit "Type 2 Radiant Thruster"
+	category "Engines"
+	series "Engines"
+	index 09021
+	licenses
+		"Wanderer Outfits"
+	"cost" 390000
+	thumbnail "outfit/small radiant thruster"
+	"mass" 27
+	"outfit space" -27
+	"engine capacity" -27
+	"thrust" 31.95
+	"thrusting energy" 1.3
+	"thrusting heat" 2.4
+	"cooling" 3.6
+	"flare sprite" "effect/wanderer flare/small"
+		"frame rate" 14
+	"flare sound" "plasma small"
+	description "漫游者引擎向来奉行一套独门奇技：巧借加速通道内高能粒子流顺手将整条飞船积攒的火燥废热悉数吞吐扫出尾喷浆流之中——即便此刻压根停机漂浮不动，那通体流转结构照旧化作一座勤勤恳恳降温风冷大塔！"
+
+outfit "Type 3 Radiant Thruster"
+	category "Engines"
+	series "Engines"
+	index 09031
+	licenses
+		"Wanderer Outfits"
+	"cost" 750000
+	thumbnail "outfit/medium radiant thruster"
+	"mass" 42
+	"outfit space" -42
+	"engine capacity" -42
+	"thrust" 52.92
+	"thrusting energy" 2.2
+	"thrusting heat" 4.3
+	"cooling" 6.5
+	"flare sprite" "effect/wanderer flare/medium"
+		"frame rate" 16
+	"flare sound" "plasma medium"
+	description "寻常同等体量的大功率庞然引擎运转起来无不滚烫灼手宛若大火炉，偏生冰雪聪明的漫游者愣是反转法则——索性将船体冗余热浪全部导入做工介质、白白转化为额外推力抛离舰尾，一石二鸟完美双赢！"
+
+outfit "Type 4 Radiant Thruster"
+	category "Engines"
+	series "Engines"
+	index 09041
+	licenses
+		"Wanderer Outfits"
+	"cost" 1370000
+	thumbnail "outfit/large radiant thruster"
+	"mass" 65
+	"outfit space" -65
+	"engine capacity" -65
+	"thrust" 87
+	"thrusting energy" 3.7
+	"thrusting heat" 7.6
+	"cooling" 11.7
+	"flare sprite" "effect/wanderer flare/large"
+		"frame rate" 18
+	"flare sound" "plasma large"
+	description "漫游者现有造船工艺所能锻造而出的最强澎湃庞大辐射主推巨擎！凭仗堪称鬼斧神工之极致热能转换效率，即使全程全速满负荷喷火狂飙，反倒还能顺手帮全船狂降内温！"
+
+outfit "Type 1 Radiant Steering"
+	category "Engines"
+	series "Engines"
+	index 09010
+	licenses
+		"Wanderer Outfits"
+	"cost" 115000
+	thumbnail "outfit/tiny radiant steering"
+	"mass" 9
+	"outfit space" -9
+	"engine capacity" -9
+	"turn" 271.5
+	"turning energy" .3
+	"turning heat" 0.6
+	"cooling" 1.0
+	"steering flare sprite" "effect/wanderer flare/tiny"
+		"frame rate" 12
+	"steering flare sound" "plasma tiny"
+	description "此型迷你小巧灵动精悍的高敏姿态引擎，专用于驱动漫游者旗下一众不带人类或鸟儿驾驶的自动无人挖矿巡检小蜂。"
+
+outfit "Type 2 Radiant Steering"
+	category "Engines"
+	series "Engines"
+	index 09020
+	licenses
+		"Wanderer Outfits"
+	"cost" 325000
+	thumbnail "outfit/small radiant steering"
+	"mass" 20
+	"outfit space" -20
+	"engine capacity" -20
+	"turn" 714
+	"turning energy" .7
+	"turning heat" 1.5
+	"cooling" 2.1
+	"steering flare sprite" "effect/wanderer flare/small"
+		"frame rate" 14
+	"steering flare sound" "plasma small"
+	description "即便闲置不用之时亦可悄然往外渗泄散发舰内冗余废热的小巧灵活姿态推引擎，于方寸之间稳稳兼顾了宝贵的附加散热之功。"
+
+outfit "Type 3 Radiant Steering"
+	category "Engines"
+	series "Engines"
+	index 09030
+	licenses
+		"Wanderer Outfits"
+	"cost" 590000
+	thumbnail "outfit/medium radiant steering"
+	"mass" 30
+	"outfit space" -30
+	"engine capacity" -30
+	"turn" 1237.5
+	"turning energy" 1.2
+	"turning heat" 2.6
+	"cooling" 3.9
+	"steering flare sprite" "effect/wanderer flare/medium"
+		"frame rate" 16
+	"steering flare sound" "plasma medium"
+	description "泛用安装于漫游者广布全境各类中型主力舰之上的精致敏捷转向引擎——偏转腾挪身姿之余，亦绝不忘尽忠职守帮大船吞吐倾泄大股多余热能。"
+
+outfit "Type 4 Radiant Steering"
+	category "Engines"
+	series "Engines"
+	index 09040
+	licenses
+		"Wanderer Outfits"
+	"cost" 1100000
+	thumbnail "outfit/large radiant steering"
+	"mass" 47
+	"outfit space" -47
+	"engine capacity" -47
+	"turn" 2199
+	"turning energy" 2.0
+	"turning heat" 4.5
+	"cooling" 6.7
+	"steering flare sprite" "effect/wanderer flare/large"
+		"frame rate" 18
+	"steering flare sound" "plasma large"
+	description "漫游者军工大铺公开面向外部盟友敞开供货列表里体积最为硕大豪迈之极品姿态转向巨擎。"
+
+outfit "Wanderer Outfits License"
+	category "Licenses"
+	series "Licenses"
+	index 09010
+	thumbnail "outfit/wanderer outfits license"
+	description "这只造型奇特幽雅的瓷碟内小心密封盛放着几粒完好如初的‘哨兵裙草’种子——正是漫游者初次涉足荒芜行星唤醒大地时必先播撒测试生态呼应的娇弱却又无比顽强之先锋拓荒灵草。每粒草籽基因链深处皆死死预先写好传代死限，历经寥寥数个生长季后自会准时枯绝消逝、绝不妄图霸占挤兑后续繁衍之原生态土著芳草。这份既是治世开端亦象征莫逆善意之沉甸甸信物，准许持证者畅通购入漫游者各式顶尖制式装备。"
+
+outfit "Wanderer License"
+	category "Licenses"
+	series "Licenses"
+	index 09020
+	thumbnail "outfit/wanderer license"
+	description "稳稳封存于剔透千年黄金琥珀硬壳正中的是一截苍翠欲滴、传闻原产自漫游者万古发祥祖星的‘高贵守望木’嫩枝——在漫游者眼里，唯有重度凋零星辰被彻底扶植恢复至百花盛开之绝对完美圆满态，方值得以此至高圣树折枝志庆。虽体态巍峨巨阔宛如摩天穹塔，此圣树偏生对哪怕微乎其微之气温剧变亦挑剔骄弱万分，故凡某地居然能见其安稳长成参天巨冠，本身便是整颗生态圈大病痊愈的最佳铁证。此枝正仿佛地球古代传说中象征世界太平之橄榄枝般庄严圣洁，特许阁下购买漫游者民用序列各式佳舟。"
+
+outfit "Wanderer Military License"
+	category "Licenses"
+	series "Licenses"
+	index 09030
+	thumbnail "outfit/wanderer military license"
+	description "纵是温柔仁慈的漫游者亦曾步过无数淌满血泪悲辛之历史绝壁。封铸在冰冷青铜模具中这枚已然干瘪萎枯的僵死古枝，时刻拷问警醒全族莫忘那一回永远痛彻心扉之惨败——面对执意要凭无上强权横加毁灭的暴戾凶徒，纵然造林技术神乎其技亦根本保不住半寸青青故园。昔日高贵和平圣木的黯然枝折枯萎，如今早已淬炼成漫游者最高立国血誓：若温言止不了屠刀，吾等纵毁千年声名亦必奋起提戈迎战！唯愿立身共赴国难之绝对铁血挚友，凭此崇高血勋方有殊荣驶出其最强灭国重型主力舰队。"

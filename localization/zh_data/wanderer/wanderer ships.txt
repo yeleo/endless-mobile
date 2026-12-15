@@ -1,0 +1,1087 @@
+# Copyright (c) 2015-2016 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+ship "Earth Shaper"
+	sprite "ship/earth shaper"
+	thumbnail "thumbnail/earth shaper"
+	"administrative cost" 1
+	attributes
+		category "Light Freighter"
+		licenses
+			Wanderer
+		"cost" 500000
+		"hull" 3300
+		"automaton" 1
+		"mass" 35
+		"drag" .95
+		"heat dissipation" .86
+		"fuel capacity" 300
+		"cargo space" 27
+		"outfit space" 59
+		"engine capacity" 26
+		"atmosphere scan" 100
+		weapon
+			"blast radius" 10
+			"shield damage" 100
+			"hull damage" 150
+			"hit force" 250
+	outfits
+		"Small Biochemical Cell"
+		
+		"Type 1 Radiant Thruster"
+		"Type 1 Radiant Steering"
+		"Hyperdrive"
+		
+	engine -9 30
+	engine 9 30
+	explode "tiny explosion" 20
+	explode "small explosion" 10
+	description "‘塑地者’乃是漫游者专门批量投放用于探矿测绘、荒野先遣及行星全域生态改造大业的巧思自动化勤劳无人机。"
+
+
+
+ship "Flycatcher"
+	sprite "ship/flycatcher"
+	thumbnail "thumbnail/flycatcher"
+	"administrative cost" 0
+	attributes
+		category "Drone"
+		licenses
+			Wanderer
+		"cost" 830000
+		"hull" 4700
+		"automaton" 1
+		"mass" 40
+		"drag" .6
+		"heat dissipation" .9
+		"outfit space" 86
+		"weapon capacity" 28
+		"engine capacity" 26
+		weapon
+			"blast radius" 10
+			"shield damage" 100
+			"hull damage" 150
+			"hit force" 250
+	outfits
+		"Wanderer Anti-Missile"
+		
+		"Small Biochemical Cell" 2
+		
+		"Type 1 Radiant Thruster"
+		"Type 1 Radiant Steering"
+		
+	engine -9 28
+	engine 9 28
+	turret 0 4
+	explode "tiny explosion" 30
+	explode "small explosion" 20
+	description "‘捕蝇鸟’防空小蜂日常专门巡弋于漫游者天穹外轨维护星门太平。标准出厂配置下它压根不装半分主动害人之炮口，唯有背脊孤零零架着一门专打偷袭导弹的冷峻近防拦射激光炮台替队友掩护遮挡风雨。"
+	description "	此类袖珍无人机出厂即无独立跨星际跃迁跳跃引擎——倘若你的船队里没有任何具备专属无人母舱空间的主力战船，便绝无法将其随行纳入编队远航。"
+
+
+
+ship "Summer Leaf"
+	plural "Summer Leaves"
+	sprite "ship/summer leaf"
+	thumbnail "thumbnail/summer leaf"
+	"administrative cost" 3
+	attributes
+		category "Light Warship"
+		licenses
+			Wanderer
+		"cost" 9500000
+		"shields" 14400
+		"hull" 6700
+		"required crew" 6
+		"bunks" 15
+		"mass" 174
+		"drag" 3.0
+		"heat dissipation" .7
+		"fuel capacity" 800
+		"cargo space" 41
+		"outfit space" 320
+		"weapon capacity" 84
+		"engine capacity" 103
+		weapon
+			"blast radius" 70
+			"shield damage" 700
+			"hull damage" 350
+			"hit force" 1050
+	outfits
+		"Sunbeam" 2
+		
+		"Yellow Sun Reactor"
+		"Small Biochemical Cell"
+		"Bright Cloud Shielding"
+		"Wanderer Ramscoop"
+		
+		"Type 3 Radiant Thruster"
+		"Type 3 Radiant Steering"
+		"Hyperdrive"
+		
+	engine -18 64
+	engine 18 64
+	gun -29 -9
+	gun 29 -9
+	explode "tiny explosion" 40
+	explode "small explosion" 20
+	explode "medium explosion" 10
+	"final explode" "final explosion small"
+	description "灵巧如轻羽的‘夏叶’平时多半在漫游者星际航道间充当轻快邮政急递舟，然而真被逼急了拉上前线厮杀，这灵活泼辣小身板爆出来的缠斗战力亦绝对不容半点低估。"
+
+
+
+ship "Autumn Leaf"
+	plural "Autumn Leaves"
+	sprite "ship/autumn leaf"
+	thumbnail "thumbnail/autumn leaf"
+	"administrative cost" 4
+	attributes
+		category "Light Warship"
+		licenses
+			Wanderer
+		"cost" 12500000
+		"shields" 18700
+		"hull" 7400
+		"required crew" 8
+		"bunks" 13
+		"mass" 228
+		"drag" 3.5
+		"heat dissipation" .67
+		"fuel capacity" 800
+		"cargo space" 35
+		"outfit space" 361
+		"weapon capacity" 103
+		"engine capacity" 117
+		weapon
+			"blast radius" 80
+			"shield damage" 800
+			"hull damage" 400
+			"hit force" 1200
+	outfits
+		"Sunbeam" 2
+		"Wanderer Anti-Missile"
+		
+		"White Sun Reactor"
+		"Bright Cloud Shielding"
+		"Wanderer Ramscoop"
+		
+		"Type 3 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Hyperdrive"
+		
+	engine -18 64
+	engine 18 64
+	gun -25 -22
+	gun 25 -22
+	turret 0 28
+	explode "tiny explosion" 50
+	explode "small explosion" 30
+	explode "medium explosion" 20
+	"final explode" "final explosion small"
+	description "脱胎于‘夏叶’轻型护卫舰底盘略作拓宽厚甲升级之变体——‘秋叶’不再如纯粹和平时期民船般寒酸寡淡，不仅保住周身固定主射炮口，竟还在脊梁上方实实在在加装了一座全向回旋炮塔。"
+
+ship "Autumn Leaf" "Autumn Leaf (Heavy)"
+	outfits
+		"Sunbeam" 2
+		"Moonbeam Turret"
+		
+		"White Sun Reactor"
+		"Bright Cloud Shielding"
+		
+		"Type 3 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Hyperdrive"
+
+
+
+ship "Strong Wind"
+	sprite "ship/strong wind"
+	thumbnail "thumbnail/strong wind"
+	"administrative cost" 5
+	attributes
+		category "Medium Warship"
+		licenses
+			"Wanderer"
+		"cost" 16100000
+		"shields" 28500
+		"hull" 19600
+		"required crew" 17
+		"bunks" 39
+		"mass" 561
+		"drag" 6.6
+		"heat dissipation" .5
+		"fuel capacity" 600
+		"cargo space" 68
+		"outfit space" 493
+		"weapon capacity" 198
+		"engine capacity" 114
+		"asteroid scan power" 100
+		"atmosphere scan" 100
+		"tactical scan power" 25
+		weapon
+			"blast radius" 200
+			"shield damage" 2000
+			"hull damage" 1000
+			"hit force" 3000
+	outfits
+		"Sunbeam" 4
+		"Thunderhead Launcher" 2
+		"Thunderhead Missile" 140
+		"Thunderhead Storage Array"
+		
+		"White Sun Reactor"
+		"Dark Storm Shielding"
+		"Wanderer Ramscoop" 2
+		
+		"Type 3 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Hyperdrive"
+		
+	engine -30 127
+	engine 30 127
+	gun -64 13 "Sunbeam"
+	gun 64 13 "Sunbeam"
+	gun -57 21 "Sunbeam"
+	gun 57 21 "Sunbeam"
+	gun -32 57 "Thunderhead Launcher"
+	gun 32 57 "Thunderhead Launcher"
+	explode "small explosion" 60
+	explode "medium explosion" 40
+	explode "large explosion" 20
+	"final explode" "final explosion medium"
+	description "‘烈风’级原本诞生之初纯粹立项为远海深空科考探险巨轮——唯因近期狼烟四起，逼得手忙脚乱的漫游者仓促往原本装着仪器的位置焊死重型武装、就地强行改成主力巡洋舰顶缺。"
+
+
+
+ship "Heavy Gust"
+	sprite "ship/heavy gust"
+	thumbnail "thumbnail/heavy gust"
+	"administrative cost" 6
+	attributes
+		category "Medium Warship"
+		licenses
+			"Wanderer Military"
+		"cost" 17600000
+		"shields" 35200
+		"hull" 21200
+		"required crew" 22
+		"bunks" 34
+		"mass" 598
+		"drag" 7.4
+		"heat dissipation" .45
+		"fuel capacity" 600
+		"cargo space" 52
+		"outfit space" 534
+		"weapon capacity" 224
+		"engine capacity" 132
+		"tactical scan power" 75
+		weapon
+			"blast radius" 220
+			"shield damage" 2200
+			"hull damage" 1100
+			"hit force" 3300
+	outfits
+		"Sunbeam" 4
+		"Thunderhead Launcher" 2
+		"Thunderhead Missile" 140
+		"Thunderhead Storage Array"
+		"Wanderer Anti-Missile"
+		
+		"White Sun Reactor"
+		"Dark Storm Shielding"
+		"Wanderer Ramscoop"
+		
+		"Type 4 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Hyperdrive"
+		
+	engine -35 130
+	engine 35 130
+	gun -66 17 "Sunbeam"
+	gun 66 17 "Sunbeam"
+	gun -59 23 "Sunbeam"
+	gun 59 23 "Sunbeam"
+	gun -38 54 "Thunderhead Launcher"
+	gun 38 54 "Thunderhead Launcher"
+	turret 0 27 "Wanderer Anti-Missile"
+	explode "small explosion" 70
+	explode "medium explosion" 45
+	explode "large explosion" 22
+	"final explode" "final explosion medium"
+	description "在‘烈风’基础构型上再度大刀阔斧砍掉多余民用科研隔间、全方位偏向血腥杀戮极限压榨改筑而成的狂野衍生型——经历这般脱胎换骨般的军用化猛改，‘强风’硬是将最初那具温和民用身骨架压榨至极限潜能边缘，变得愈发风驰电掣且致命嗜血。"
+
+ship "Heavy Gust" "Heavy Gust (Moonbeam)"
+	outfits
+		"Sunbeam" 4
+		"Moonbeam" 2
+		"Moonbeam Turret"
+		
+		"Blue Sun Reactor"
+		"Dark Storm Shielding"
+		
+		"Type 4 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Hyperdrive"
+		
+
+ship "Tempest"
+	sprite "ship/tempest"
+	thumbnail "thumbnail/tempest"
+	"administrative cost" 7
+	attributes
+		category "Medium Warship"
+		licenses
+			"Wanderer Military"
+		"cost" 19700000
+		"shields" 42100
+		"hull" 25900
+		"required crew" 38
+		"bunks" 53
+		"mass" 830
+		"drag" 9.6
+		"heat dissipation" 0.42
+		"fuel capacity" 600
+		"cargo space" 47
+		"outfit space" 607
+		"weapon capacity" 271
+		"engine capacity" 122
+		weapon
+			"blast radius" 280
+			"shield damage" 2800
+			"hull damage" 1400
+			"hit force" 4200
+	outfits
+		"Sunbeam" 2
+		"Thunderhead Launcher" 2
+		"Thunderhead Missile" 112
+		"Dual Sunbeam Turret"
+		"Wanderer Anti-Missile" 2
+		
+		"Yellow Sun Reactor" 2
+		"Dark Storm Shielding"
+		"Wanderer Ramscoop"
+		
+		"Type 4 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Hyperdrive"
+	
+	engine -22 129
+	engine 22 129
+	gun -16 -100 "Sunbeam"
+	gun 16 -100 "Sunbeam"
+	gun -21 -83 "Thunderhead Launcher"
+	gun 21 -83 "Thunderhead Launcher"
+	turret 0 -37 "Dual Sunbeam Turret"
+	turret -32 87 "Wanderer Anti-Missile"
+	turret 32 87 "Wanderer Anti-Missile"
+	explode "small explosion" 80
+	explode "medium explosion" 50
+	explode "large explosion" 25
+	"final explode" "final explosion medium" 1
+	description "为应对海伊放逐派毫无底线的血腥蚕食，被迫翻遍祖宗尘封军事卷宗绝密档案馆重铸唤醒的复古杀器——‘风暴’级便是漫游者历尽数万年安逸太平岁月后，破天荒第一次纯粹为了杀人灭口而专门设计下线的专业制式战舰。"
+
+ship "Tempest" "Tempest (Heavy)"
+	outfits
+		"Sunbeam" 4
+		"Dual Sunbeam Turret"
+		"Wanderer Anti-Missile" 2
+		
+		"White Sun Reactor"
+		"Red Sun Reactor"
+		"Dark Storm Shielding"
+		"Outfits Expansion"
+		"Wanderer Ramscoop"
+		
+		"Type 3 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Type 2 Radiant Steering"
+		"Hyperdrive"
+	
+	turret "Dual Sunbeam Turret"
+	turret "Wanderer Anti-Missile"
+	turret "Wanderer Anti-Missile"
+
+ship "Tempest" "Tempest (Missile)"
+	outfits
+		"Thunderhead Launcher" 4
+		"Thunderhead Missile" 308
+		"Thunderhead Storage Array" 3
+		"Dual Sunbeam Turret" 2
+		
+		"White Sun Reactor"
+		"Small Biochemical Cell"
+		"Dark Storm Shielding"
+		"Wanderer Ramscoop"
+		"Outfits Expansion"
+		
+		"Type 4 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Hyperdrive"
+	
+	turret
+	turret "Dual Sunbeam Turret"
+	turret "Dual Sunbeam Turret"
+
+ship "Tempest" "Tempest (Moonbeam)"
+	outfits
+		"Sunbeam" 2
+		"Moonbeam" 2
+		"Dual Sunbeam Turret"
+		"Moonbeam Turret" 2
+		
+		"Blue Sun Reactor"
+		"Dark Storm Shielding"
+		"Wanderer Heat Sink"
+		"Wanderer Ramscoop"
+		
+		"Type 4 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Hyperdrive"
+	
+	gun "Moonbeam"
+	gun "Moonbeam"
+	gun "Sunbeam"
+	gun "Sunbeam"
+	turret "Dual Sunbeam Turret"
+	turret "Moonbeam Turret"
+	turret "Moonbeam Turret"
+
+
+
+ship "Derecho"
+	sprite "ship/derecho"
+	thumbnail "thumbnail/derecho"
+	"administrative cost" 8
+	attributes
+		category "Heavy Warship"
+		licenses
+			"Wanderer Military"
+		"cost" 30500000
+		"shields" 53200
+		"hull" 32700
+		"required crew" 53
+		"bunks" 82
+		"mass" 1475
+		"drag" 14.8
+		"heat dissipation" 0.36
+		"fuel capacity" 500
+		"cargo space" 56
+		"outfit space" 796
+		"weapon capacity" 342
+		"engine capacity" 164
+		weapon
+			"blast radius" 340
+			"shield damage" 3400
+			"hull damage" 1700
+			"hit force" 5100
+	outfits
+		"Sunbeam" 2
+		"Thunderhead Launcher" 2
+		"Thunderhead Missile" 112
+		"Dual Sunbeam Turret" 2
+		"Wanderer Anti-Missile" 2
+		
+		"Blue Sun Reactor"
+		"Red Sun Reactor"
+		"Dark Storm Shielding"
+		"Bright Cloud Shielding"
+		"Wanderer Heat Sink"
+		"Wanderer Ramscoop"
+		
+		"Type 4 Radiant Thruster"
+		"Type 1 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Type 3 Radiant Steering"
+		"Hyperdrive"
+		
+	engine -16 177
+	engine 16 177
+	gun -12 -156 "Sunbeam"
+	gun 12 -156 "Sunbeam"
+	gun -17 -134 "Thunderhead Launcher"
+	gun 17 -134 "Thunderhead Launcher"
+	turret -28 -45 "Dual Sunbeam Turret"
+	turret 28 -45 "Dual Sunbeam Turret"
+	turret -38 95 "Wanderer Anti-Missile"
+	turret 38 95 "Wanderer Anti-Missile"
+	explode "small explosion" 40
+	explode "medium explosion" 70
+	explode "large explosion" 50
+	explode "huge explosion" 20
+	"final explode" "final explosion large" 1
+	description "宛若一道隐匿于基因链条最深处、等待劫难雷鸣重新激活唤醒的沉睡本能——如何于无尽冰冷深空挥刀屠戮之古老战法竟跨越数百代漫游者绵延至今！脱胎于远古绝学设计的‘暴风’级精巧揉合了飘逸灵动身法与雷霆狂暴主炮轰杀威势，恰恰好完美适配如今风云诡谲之决死危局。"
+
+ship "Derecho" "Derecho (Turret)"
+	outfits
+		"Dual Sunbeam Turret" 4
+		
+		"Blue Sun Reactor"
+		"Red Sun Reactor"
+		"Dark Storm Shielding"
+		"Bright Cloud Shielding"
+		"Wanderer Heat Sink"
+		"Wanderer Ramscoop"
+		
+		"Type 4 Radiant Thruster"
+		"Type 2 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Type 2 Radiant Steering"
+		"Hyperdrive"
+
+ship "Derecho" "Derecho (Tough)"
+	outfits
+		"Sunbeam" 4
+		"Dual Sunbeam Turret" 2
+		
+		"Blue Sun Reactor"
+		"Yellow Sun Reactor"
+		"Dark Storm Shielding" 2
+		"Wanderer Ramscoop"
+		"Outfits Expansion"
+		
+		"Type 4 Radiant Thruster"
+		"Type 4 Radiant Steering" 2
+		"Hyperdrive"
+	
+	turret "Dual Sunbeam Turret"
+	turret "Dual Sunbeam Turret"
+	turret
+	turret
+
+ship "Derecho" "Derecho (Moonbeam)"
+	outfits
+		"Sunbeam" 2
+		"Moonbeam" 2
+		"Dual Sunbeam Turret" 2
+		"Moonbeam Turret" 2
+		
+		"Blue Sun Reactor"
+		"Red Sun Reactor"
+		"Dark Storm Shielding"
+		"Bright Cloud Shielding"
+		"Wanderer Heat Sink"
+		"Wanderer Ramscoop"
+		
+		"Type 4 Radiant Thruster"
+		"Type 1 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Type 3 Radiant Steering"
+		"Hyperdrive"
+	
+	gun "Moonbeam"
+	gun "Moonbeam"
+	gun "Sunbeam"
+	gun "Sunbeam"
+	turret "Moonbeam Turret"
+	turret "Moonbeam Turret"
+	turret "Dual Sunbeam Turret"
+	turret "Dual Sunbeam Turret"
+
+
+
+ship "Hurricane"
+	sprite "ship/hurricane"
+	thumbnail "thumbnail/hurricane"
+	"administrative cost" 10
+	attributes
+		category "Heavy Warship"
+		licenses
+			"Wanderer Military"
+		"cost" 39100000
+		"shields" 72400
+		"hull" 46500
+		"required crew" 76
+		"bunks" 117
+		"mass" 2414
+		"drag" 23.2
+		"heat dissipation" 0.29
+		"fuel capacity" 500
+		"cargo space" 98
+		"outfit space" 960
+		"weapon capacity" 428
+		"engine capacity" 140
+		weapon
+			"blast radius" 400
+			"shield damage" 4000
+			"hull damage" 2000
+			"hit force" 6000
+	outfits
+		"Sunbeam" 6
+		"Dual Sunbeam Turret" 2
+		"Wanderer Anti-Missile" 2
+		
+		"Blue Sun Reactor"
+		"White Sun Reactor"
+		"Dark Storm Shielding" 2
+		"Wanderer Heat Sink"
+		"Wanderer Ramscoop"
+		
+		"Type 4 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Type 2 Radiant Steering"
+		"Hyperdrive"
+		
+	engine -23 181
+	engine 23 181
+	gun -68 5
+	gun 68 5
+	gun -85 21
+	gun 85 21
+	gun -62 32
+	gun 62 32
+	turret -27 -80 "Dual Sunbeam Turret"
+	turret 27 -80 "Dual Sunbeam Turret"
+	turret 0 -33
+	turret -39 140 "Wanderer Anti-Missile"
+	turret 39 140 "Wanderer Anti-Missile"
+	explode "small explosion" 20
+	explode "medium explosion" 80
+	explode "large explosion" 70
+	explode "huge explosion" 30
+	"final explode" "final explosion large" 1
+	description "‘飓风’造物之时压根没有半分贪图风驰电掣的狂飙妄念、亦全不介意笨重呆板少欠优雅多功能性——满腔绝决唯一只为达成一个铁石使命：靠着宛如移动山岳般死砸不烂的恐怖厚盾龟壳，死死顶在战线最前锋替身后惨败溃撤的全族船队活生生扛住漫天炮火洗礼。"
+
+ship "Hurricane" "Hurricane (Turret)"
+	outfits
+		"Dual Sunbeam Turret" 5
+		
+		"Blue Sun Reactor" 2
+		"Dark Storm Shielding" 2
+		"Wanderer Heat Sink"
+		"Outfits Expansion" 2
+		"Wanderer Ramscoop"
+		
+		"Type 4 Radiant Thruster"
+		"Type 2 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Hyperdrive"
+
+ship "Hurricane" "Hurricane (Tough)"
+	outfits
+		"Sunbeam" 2
+		"Thunderhead Launcher" 4
+		"Thunderhead Missile" 224
+		"Dual Sunbeam Turret" 2
+		"Wanderer Anti-Missile" 2
+		
+		"Blue Sun Reactor"
+		"White Sun Reactor"
+		"Dark Storm Shielding" 4
+		"Wanderer Ramscoop"
+		"Outfits Expansion" 2
+		
+		"Type 4 Radiant Thruster"
+		"Type 1 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Type 1 Radiant Steering"
+		"Hyperdrive"
+
+	gun "Sunbeam"
+	gun "Sunbeam"
+	gun "Thunderhead Launcher"
+	gun "Thunderhead Launcher"
+	gun "Thunderhead Launcher"
+	gun "Thunderhead Launcher"
+	turret "Dual Sunbeam Turret"
+	turret "Dual Sunbeam Turret"
+	turret
+	turret "Wanderer Anti-Missile"
+	turret "Wanderer Anti-Missile"
+
+ship "Hurricane" "Hurricane (Moonbeam)"
+	outfits
+		"Sunbeam" 2
+		"Moonbeam" 4
+		"Dual Sunbeam Turret" 2
+		"Moonbeam Turret" 3
+		
+		"Blue Sun Reactor"
+		"White Sun Reactor"
+		"Dark Storm Shielding" 2
+		"Wanderer Heat Sink" 2
+		"Wanderer Ramscoop"
+		
+		"Type 4 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Type 2 Radiant Steering"
+		"Hyperdrive"
+	
+	gun "Moonbeam"
+	gun "Moonbeam"
+	gun "Sunbeam"
+	gun "Sunbeam"
+	gun "Moonbeam"
+	gun "Moonbeam"
+	turret "Moonbeam Turret"
+	turret "Moonbeam Turret"
+	turret "Moonbeam Turret"
+	turret "Dual Sunbeam Turret"
+	turret "Dual Sunbeam Turret"
+
+
+
+ship "Cool Breeze"
+	sprite "ship/cool breeze"
+	thumbnail "thumbnail/cool breeze"
+	"administrative cost" 1
+	attributes
+		category "Interceptor"
+		licenses
+			"Wanderer Military"
+		"cost" 4530000
+		"shields" 7700
+		"hull" 3100
+		"required crew" 1
+		"bunks" 3
+		"mass" 86
+		"drag" 2.1
+		"heat dissipation" .79
+		"fuel capacity" 400
+		"cargo space" 14
+		"outfit space" 192
+		"weapon capacity" 41
+		"engine capacity" 62
+		weapon
+			"blast radius" 36
+			"shield damage" 360
+			"hull damage" 180
+			"hit force" 540
+	outfits
+		"Moonbeam" 2
+		
+		"Red Sun Reactor"
+		"Bright Cloud Shielding"
+		
+		"Type 2 Radiant Thruster"
+		"Type 3 Radiant Steering"
+		"Hyperdrive"
+	
+	engine -10 47
+	engine 10 47
+	gun -15 -10
+	gun 15 -10
+	explode "tiny explosion" 30
+	explode "small explosion" 10
+	"final explode" "final explosion small"
+	description "这是漫游者历经千万年团战群居传统后破格建造的头一款单人独驾孤胆锐机——通常全交由血气方刚、一心渴望凭孤胆豪勇在万军丛中斩将夺旗一鸣惊人的年轻猛禽战神驾驶出击！"
+
+ship "Cool Breeze" "Cool Breeze (Sunbeam)"
+	outfits
+		"Sunbeam"
+		
+		"Red Sun Reactor"
+		"Bright Cloud Shielding"
+		
+		"Type 3 Radiant Thruster"
+		"Type 2 Radiant Steering"
+		"Hyperdrive"
+
+
+
+ship "Winter Gale"
+	sprite "ship/winter gale"
+	thumbnail "thumbnail/winter gale"
+	"administrative cost" 5
+	attributes
+		category "Light Warship"
+		licenses
+			"Wanderer Military"
+		"cost" 14100000
+		"shields" 22400
+		"hull" 14800
+		"required crew" 14
+		"bunks" 23
+		"mass" 455
+		"drag" 7.3
+		"heat dissipation" .54
+		"fuel capacity" 600
+		"cargo space" 28
+		"outfit space" 478
+		"weapon capacity" 171
+		"engine capacity" 120
+		weapon
+			"blast radius" 120
+			"shield damage" 1200
+			"hull damage" 600
+			"hit force" 1800
+	outfits
+		"Moonbeam" 4
+		"Sunbeam" 2
+		"Wanderer Anti-Missile"
+		
+		"White Sun Reactor"
+		"Dark Storm Shielding"
+		
+		"Type 3 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Type 3 Radiant Steering"
+		"Hyperdrive"
+		
+	engine -13 94
+	engine 13 94
+	gun -15 -55 "Moonbeam"
+	gun 15 -55 "Moonbeam"
+	gun -20 -48 "Moonbeam"
+	gun 20 -48 "Moonbeam"
+	gun -41 -10 "Sunbeam"
+	gun 41 -10 "Sunbeam"
+	turret 0 -28 "Wanderer Anti-Missile"
+	explode "tiny explosion" 20
+	explode "small explosion" 40
+	explode "medium explosion" 30
+	"final explode" "final explosion medium"
+	description "为填补既有薄皮防空小舟一戳就散的惨痛缺陷，漫游者军工设计所咬牙推出了更为皮实能打、挂弹猛烈的新锐‘冬凛’重型护航舰——满身密密麻麻预留出惊人多门武器外挂硬点，只需稍作换装即可从容调教出专克天下各路怪胎敌手的完美配置。"
+
+ship "Winter Gale" "Winter Gale (Heavy)"
+	outfits
+		"Sunbeam" 4
+		"Moonbeam Turret"
+		
+		"White Sun Reactor"
+		"Dark Storm Shielding"
+		
+		"Type 3 Radiant Thruster"
+		"Type 1 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Type 1 Radiant Steering"
+		"Hyperdrive"
+		
+	engine -13 94
+	engine 13 94
+	gun "Sunbeam"
+	gun "Sunbeam"
+	gun "Sunbeam"
+	gun "Sunbeam"
+	gun
+	gun
+	turret "Moonbeam Turret"
+
+ship "Winter Gale" "Winter Gale (Missile)"
+	outfits
+		"Thunderhead Launcher" 4
+		"Thunderhead Missile" 224
+		"Moonbeam" 2
+		"Wanderer Anti-Missile"
+		
+		"White Sun Reactor"
+		"Dark Storm Shielding"
+		
+		"Type 4 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Hyperdrive"
+		
+	engine -13 94
+	engine 13 94
+	gun "Thunderhead Launcher"
+	gun "Thunderhead Launcher"
+	gun "Thunderhead Launcher"
+	gun "Thunderhead Launcher"
+	gun "Moonbeam"
+	gun "Moonbeam"
+	turret "Wanderer Anti-Missile"
+
+
+
+ship "Deep River"
+	sprite "ship/deep river"
+	thumbnail "thumbnail/deep river"
+	"administrative cost" 7
+	attributes
+		category "Heavy Freighter"
+		licenses
+			Wanderer
+		"cost" 18300000
+		"shields" 17600
+		"hull" 47500
+		"required crew" 13
+		"bunks" 22
+		"mass" 1362
+		"drag" 14.6
+		"heat dissipation" .4
+		"fuel capacity" 500
+		"cargo space" 1140
+		"outfit space" 363
+		"weapon capacity" 177
+		"engine capacity" 83
+		weapon
+			"blast radius" 280
+			"shield damage" 2800
+			"hull damage" 1400
+			"hit force" 4200
+	outfits
+		"Thunderhead Launcher" 6
+		"Thunderhead Missile" 568
+		"Thunderhead Storage Array" 4
+		
+		"Large Biochemical Cell"
+		"Bright Cloud Shielding"
+		"Wanderer Ramscoop"
+		
+		"Type 2 Radiant Thruster"
+		"Type 3 Radiant Steering"
+		"Hyperdrive"
+		
+	engine 53 345 .7
+	engine 0 345
+	engine -53 345 .7
+	gun -56 -217
+	gun 56 -217
+	gun -40 -217
+	gun 40 -217
+	gun -18 -217
+	gun 18 -217
+	explode "small explosion" 80
+	explode "medium explosion" 60
+	explode "large explosion" 30
+	explode "huge explosion" 20
+	"final explode" "final explosion large"
+	description "‘深流’乃专为星际大宗流水运输打造之精巧模块化标准干货大舰，通过体外挂脱式巨型集装箱吊舱从容吞吐海量化工原料与粮产。"
+
+ship "Deep River" "Deep River 0"
+	sprite "ship/deep river 0"
+	add attributes
+		"mass" -620
+		"drag" -3.1
+		"cargo space" -1140
+
+ship "Deep River" "Deep River 1"
+	sprite "ship/deep river 1"
+	add attributes
+		"mass" -496
+		"drag" -2.48
+		"cargo space" -912
+
+ship "Deep River" "Deep River 2"
+	sprite "ship/deep river 2"
+	add attributes
+		"mass" -372
+		"drag" -1.86
+		"cargo space" -684
+
+ship "Deep River" "Deep River 3"
+	sprite "ship/deep river 3"
+	add attributes
+		"mass" -248
+		"drag" -1.24
+		"cargo space" -456
+
+ship "Deep River" "Deep River 4"
+	sprite "ship/deep river 4"
+	add attributes
+		"mass" -124
+		"drag" -.62
+		"cargo space" -228
+
+ship "Deep River Transport"
+	sprite "ship/deep river"
+	thumbnail "thumbnail/deep river"
+	"administrative cost" 7
+	attributes
+		category "Space Liner"
+		licenses
+			Wanderer
+		"cost" 18300000
+		"shields" 17600
+		"hull" 47500
+		"required crew" 13
+		"bunks" 166
+		"mass" 1339
+		"drag" 14.6
+		"heat dissipation" .39
+		"fuel capacity" 500
+		"cargo space" 74
+		"outfit space" 321
+		"weapon capacity" 114
+		"engine capacity" 83
+		weapon
+			"blast radius" 280
+			"shield damage" 2800
+			"hull damage" 1400
+			"hit force" 4200
+	outfits
+		"Wanderer Anti-Missile" 4
+		
+		"Yellow Sun Reactor"
+		"Dark Storm Shielding"
+		"Wanderer Ramscoop"
+		
+		"Type 2 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Hyperdrive"
+		
+	engine 53 345 .7
+	engine 0 345
+	engine -53 345 .7
+	turret -36 -205 "Wanderer Anti-Missile"
+	turret 36 -205 "Wanderer Anti-Missile"
+	turret -36 330 "Wanderer Anti-Missile"
+	turret 36 330 "Wanderer Anti-Missile"
+	explode "small explosion" 80
+	explode "medium explosion" 60
+	explode "large explosion" 30
+	explode "huge explosion" 20
+	"final explode" "final explosion large"
+	description "这正是把常规‘深流’散货巨舟拆除大铁箱子、塞满密密麻麻简易双层救生折叠床仓促改造而成的逃生难民转运船。"
+
+
+
+ship "Riptide"
+	sprite "ship/riptide"
+	thumbnail "thumbnail/riptide"
+	"administrative cost" 7
+	attributes
+		category "Space Liner"
+		licenses
+			Wanderer
+		"cost" 21120000
+		"shields" 38600
+		"hull" 22350
+		"required crew" 47
+		"bunks" 233
+		"mass" 994
+		"drag" 11
+		"heat dissipation" .47
+		"fuel capacity" 800
+		"cargo space" 164
+		"outfit space" 488
+		"weapon capacity" 98
+		"engine capacity" 186
+		weapon
+			"blast radius" 260
+			"shield damage" 2600
+			"hull damage" 1300
+			"hit force" 3900
+	outfits
+		"Sunbeam Turret"
+		"Wanderer Anti-Missile" 2
+		
+		"White Sun Reactor"
+		"Bright Cloud Shielding"
+		"Wanderer Ramscoop"
+		
+		"Type 4 Radiant Thruster"
+		"Type 2 Radiant Thruster"
+		"Type 4 Radiant Steering"
+		"Type 3 Radiant Steering"
+		"Hyperdrive"
+	engine 30 165
+	engine -30 165
+	turret 0 -28 "Sunbeam Turret"
+	turret 40 110 "Wanderer Anti-Missile"
+	turret -40 110 "Wanderer Anti-Missile"
+	explode "small explosion" 60
+	explode "medium explosion" 40
+	explode "large explosion" 20
+	"final explode" "final explosion medium"
+	description "为全面淘汰先前回炉粗改‘深流’凑数充当拉人船之尴尬窘境而斥资立项的正宗专业高速星际大客轮——诚然‘激流’在纯护甲硬抗挨揍方面稍逊粗皮货船一筹，可人家胜在闪转腾挪敏捷百倍、一口气肚子能多塞几百号乡亲逃命呀！"
