@@ -1,0 +1,278 @@
+# Copyright (c) 2017 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Southbound Shipment [0]"
+	name `运往<planet>的货运委托`
+	job
+	repeat
+	description `将<cargo>运往银河边陲规模最大的造舰基地“南方航道造船厂”所在地<destination>。酬金为<payment>。`
+	cargo "武器装备" 5 2 .1
+	to offer
+		random < 10
+		has "landing access: Zug"
+	source
+		not government "Pirate"
+		near "Zubeneschamali" 2 10
+		attributes "rim" "south"
+	destination "Zug"
+	npc
+		government "Pirate"
+		personality heroic harvests plunders
+		fleet "Small Southern Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Southbound Shipment [1]"
+	name `运往<planet>的货运委托`
+	job
+	repeat
+	description `将<cargo>运往银河边陲规模最大的造舰基地“南方航道造船厂”所在地<destination>。酬金为<payment>。`
+	cargo "Ship Alloys" 5 2 .1
+	to offer
+		random < 10
+		has "landing access: Zug"
+	source
+		not government "Pirate"
+		near "Zubeneschamali" 2 10
+		attributes "rim" "south"
+	destination "Zug"
+	npc
+		government "Pirate"
+		personality heroic harvests plunders
+		fleet "Small Southern Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+
+mission "Kraz Shipment [0]"
+	name `运往<planet>的货运委托`
+	job
+	repeat
+	description `将<cargo>运往边陲重镇“克拉兹控制论”军工企业所在地<destination>。酬金为<payment>。`
+	cargo "武器零部件" 5 2 .1
+	to offer
+		random < 10
+		has "landing access: Rust"
+	source
+		not government "Pirate"
+		near "Kraz" 2 10
+		attributes "rim" "south"
+	destination "Rust"
+	npc
+		government "Pirate"
+		personality heroic harvests plunders
+		fleet "Small Southern Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Kraz Shipment [1]"
+	name `运往<planet>的货运委托`
+	job
+	repeat
+	description `将<cargo>运往边陲重镇“克拉兹控制论”军工企业所在地<destination>。酬金为<payment>。`
+	cargo Electronics 5 2 .1
+	to offer
+		random < 10
+		has "landing access: Rust"
+	source
+		not government "Pirate"
+		near "Kraz" 2 10
+		attributes "rim" "south"
+	destination "Rust"
+	npc
+		government "Pirate"
+		personality heroic harvests plunders
+		fleet "Small Southern Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+
+mission "Han Sizer Month [0]"
+	name `韩·赛泽纪念庆典`
+	job
+	repeat
+	description `值此“韩·赛泽纪念月”盛会，搭载<fare>巡游所有标定星系，随后返航<destination>，酬金为<payment>。`
+	passengers 2 10 .9
+	substitutions
+		"<on Longjump>" "就在附近不远处"
+			has "flagship planet: Longjump"
+		"<on Longjump>" "就在远跃前哨上"
+			not "flagship planet: Longjump"
+	to offer
+		random < 30
+		month == 8
+	source
+		attributes "rim"
+	stopover
+		distance 2 4
+		attributes "rim"
+		not attributes "station"
+	stopover
+		distance 5 10
+		attributes "rim"
+		not attributes "station"
+	on complete
+		payment 10000 170
+		dialog `乘客们纷纷向你致谢，赞叹这趟纵览银河边陲的壮阔航程，并付清了<payment>船费。目送他们离舱时，你听见大伙儿正兴高采烈地商量着去<on Longjump>开场派对好好庆祝一番。`
+
+
+mission "Han Sizer Month [1]"
+	name `韩·赛泽纪念庆典`
+	job
+	repeat
+	description `值此“韩·赛泽纪念月”盛会，搭载<fare>巡游所有标定星系，随后返航<destination>，酬金为<payment>。`
+	passengers 2 10 .8
+	substitutions
+		"<on Longjump>" "在这片近旁"
+			has "flagship planet: Longjump"
+		"<on Longjump>" "就在远跃前哨上"
+			not "flagship planet: Longjump"
+	to offer
+		random < 20
+		month == 8
+	source
+		attributes "rim"
+	stopover
+		distance 2 3
+		attributes "rim"
+		not attributes "station"
+	stopover
+		distance 3 4
+		attributes "rim"
+		not attributes "station"
+	stopover
+		distance 5 10
+		attributes "rim"
+		not attributes "station"
+	on complete
+		payment 15000 170
+		dialog `乘客们为圆满走完这趟边陲巡礼兴奋不已，爽快结清了<payment>旅费。其中一人刚步下舷梯，便迫不及待往终端上给<on Longjump>的熟人发送星际游记。`
+
+
+mission "Han Sizer Month [2]"
+	name `韩·赛泽纪念庆典`
+	job
+	repeat
+	description `值此“韩·赛泽纪念月”盛会，搭载<fare>巡游所有标定星系，随后返航<destination>，酬金为<payment>。`
+	passengers 2 10 .7
+	to offer
+		random < 10
+		month == 8
+	source
+		attributes "rim"
+	stopover
+		distance 2 3
+		attributes "rim"
+		not attributes "station"
+	stopover
+		distance 3 4
+		attributes "rim"
+		not attributes "station"
+	stopover
+		distance 4 5
+		attributes "rim"
+		not attributes "station"
+	stopover
+		distance 5 10
+		attributes "rim"
+		not attributes "station"
+	on complete
+		payment 20000 170
+		dialog `宾客们感谢你领他们重温当年韩·赛泽的传奇航线，愉快地付清<payment>报酬。临别时你瞥见有位乘客的星图面板上，正停留在“宋星”星系的详录页面。`
+
+
+mission "Han Sizer Month [3]"
+	name `韩·赛泽纪念庆典`
+	job
+	repeat
+	description `值此“韩·赛泽纪念月”盛会，搭载<fare>巡游所有标定星系，随后返航<destination>，酬金为<payment>。`
+	passengers 25 4 .1
+	substitutions
+		"<on Longjump>" "在这片近旁"
+			has "flagship planet: Longjump"
+		"<on Longjump>" "就在远跃前哨上"
+			not "flagship planet: Longjump"
+	to offer
+		random < "passenger space" - 30
+		month == 8
+	source
+		attributes "rim"
+	stopover
+		distance 2 3
+		attributes "rim"
+		not attributes "station"
+	stopover
+		distance 3 4
+		attributes "rim"
+		not attributes "station"
+	stopover
+		distance 5 10
+		attributes "rim"
+		not attributes "station"
+	on complete
+		payment 150000 110
+		dialog `乘客们为圆满走完这趟边陲巡礼兴奋不已，爽快结清了<payment>旅费。其中一人刚步下舷梯，便迫不及待往终端上给<on Longjump>的熟人发送星际游记。`
+
+mission "Delta V Hovercraft Racer Transport"
+	name `护送竞速手前往<planet>`
+	description `请于<date>前将一名竞速飞手及其心爱的悬浮赛艇准时送抵<destination>参加大奖赛。`
+	passengers 1
+	cargo "Δ-V竞速悬浮艇" 1
+	job
+	repeat
+	deadline
+	deadline 8
+	to offer
+		random < 40
+		has "landing access: Sunracer"
+	source Solace
+	destination Sunracer
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment
+		payment 11000
+		dialog `你将竞速飞手与悬浮赛艇稳妥卸进泊位，如数收下了<payment>运费。`
+
+mission "Delta V Hovercraft Large Racer Transport"
+	name `运送竞速车队前往<planet>`
+	description `请于<date>前将这支搭载着<cargo>的专业竞速车队安全送抵<destination>赴赛，同船需随行<passengers>。`
+	passengers 50 100 .9
+	cargo "Δ-V竞速悬浮艇" 50
+	job
+	repeat
+	deadline
+	deadline 8
+	to offer
+		random < 7
+		has "landing access: Sunracer"
+	source Solace
+	destination Sunracer
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment
+		payment 23000
+		dialog `你将整支竞速车队连同悬浮赛艇顺利卸达港坪，结清了<payment>酬金。`

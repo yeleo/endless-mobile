@@ -1,0 +1,950 @@
+# Copyright (c) 2018 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+phrase "free worlds scanner payment"
+	word
+		`你刚刚触地停稳，一名早已守候在泊位的自由世界舰长便走上前拷走了你的全套扫描日志副本，当场支付给你<payment>佣金。`
+
+trade
+	commodity "Free Worlds Outfits"
+		"离子推进引擎"
+		"等离子推进引擎"
+		"高效冷却系统"
+		"裂变反应堆"
+		"热离子反应堆"
+		"高容蓄电池组"
+		"氢氧燃料电池"
+		"重型火箭发射器"
+		"流星导弹发射器"
+		"标枪火箭发射器"
+		"能量疾射炮"
+		"能量疾射炮塔"
+		"鱼雷发射器"
+		"光束激光炮"
+		"光束激光炮塔"
+		"重型激光炮"
+		"重型激光炮塔"
+		"等离子加农炮"
+		"等离子炮塔"
+		"主动雷达干扰器"
+		"战术火控扫描仪"
+		"近防反导炮塔"
+		"质子炮"
+		"质子炮塔"
+		"舰用护盾发生器"
+
+mission "FW Scout Run [0]"
+	job
+	repeat
+	name `敌情侦察巡航`
+	description `单舰突入<waypoints>星系侦察共和国海军动向。随后务必于<date>前返回<destination>上交全套航迹扫描日志供情报室研判，报酬为<payment>。`
+	deadline
+	to offer
+		random < 30
+		has "salary: Free Worlds"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	waypoint
+		distance 1 2
+		government "Republic"
+		not system "Graffias"
+	on visit
+		dialog `你虽已降落<planet>，却尚未飞遍所有标定侦察星系！请务必依次掠过星图所标全部目标后再行返港交令。`
+	on complete
+		payment 10000 180
+		dialog phrase "free worlds scanner payment"
+
+mission "FW Scout Run [1]"
+	job
+	repeat
+	name `敌情侦察巡航`
+	description `巡航穿行<waypoints>诸星系侦察共和国海军主力调动迹象。随后于<date>前返抵<destination>交付舰载扫描日志进行战情解析，报酬为<payment>。`
+	deadline
+	to offer
+		random < 25
+		has "salary: Free Worlds"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	waypoint
+		distance 2 3
+		government "Republic"
+		not system "Graffias"
+	waypoint
+		distance 2 3
+		government "Republic"
+		not system "Graffias"
+	on visit
+		dialog `你虽已降落<planet>，却尚未飞遍所有标定侦察星系！请务必依次掠过星图所标全部目标后再行返港交令。`
+	on complete
+		payment 20000 180
+		dialog phrase "free worlds scanner payment"
+
+mission "FW Scout Run [2]"
+	job
+	repeat
+	name `敌情侦察巡航`
+	description `巡航穿行<waypoints>诸星系侦察共和国海军主力调动迹象。随后于<date>前返抵<destination>交付舰载扫描日志进行战情解析，报酬为<payment>。`
+	deadline
+	to offer
+		random < 20
+		has "salary: Free Worlds"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	waypoint
+		distance 2 3
+		government "Republic"
+		not system "Graffias"
+	waypoint
+		distance 3 4
+		government "Republic"
+		not system "Graffias"
+	on visit
+		dialog `你虽已降落<planet>，却尚未飞遍所有标定侦察星系！请务必依次掠过星图所标全部目标后再行返港交令。`
+	on complete
+		payment 30000 180
+		dialog phrase "free worlds scanner payment"
+
+
+
+phrase "free worlds convoy supplies payment"
+	word
+		`“<npc>”号领航舰长真诚感谢你一路保驾护航，船坞方随即结清了这笔护运军资的<payment>报酬。`
+
+mission "FW Convoy Defense [0]"
+	job
+	repeat
+	name `护航<planet>物资船队`
+	description `<planet>战舰船坞急缺后续龙骨建材以维持战舰赶工。请立即护送运输编队于<date>前火速抵港<destination>，酬金为<payment>。`
+	deadline 1 1
+	to offer
+		random < 30
+		has "salary: Free Worlds"
+		not "main plot completed"
+	source
+		government "Free Worlds"
+		attributes "mining" "factory"
+		not attributes shipyard
+	destination
+		government "Free Worlds"
+		attributes shipyard
+		distance 2 6
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Large Southern Pirates"
+		fleet "Small Southern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Large Southern Pirates"
+		fleet "Small Southern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Large Southern Pirates"
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		"cargo settings"
+			commodities "Ship Alloys" "Ship Systems" "Free Worlds Outfits"
+		fleet
+			names "civilian"
+			variant
+				"Freighter" 2
+				"Bastion"
+			variant
+				"Behemoth"
+				"Clipper" 2
+			variant
+				"Behemoth" 2
+			variant
+				"Hauler III"
+				"Bastion" 2
+			variant
+				"Hauler II" 2
+				"Osprey"
+			variant
+				"Argosy" 2
+				"Osprey"
+	on complete
+		payment 270000
+		dialog phrase "free worlds convoy supplies payment"
+	on visit
+		dialog `你虽先行抵达<planet>，可受护航的运输编队却还有半数甚至整队落在了后头！还是尽快重新起航迎候全部友舰汇合进星系吧。`
+
+mission "FW Convoy Defense [1]"
+	job
+	repeat
+	name `护航<planet>物资船队`
+	description `<planet>战舰船坞急缺后续龙骨建材以维持战舰赶工。请立即护送运输编队于<date>前火速抵港<destination>，酬金为<payment>。`
+	deadline 1 1
+	to offer
+		random < 20
+		has "salary: Free Worlds"
+		not "main plot completed"
+	source
+		government "Free Worlds"
+		attributes "mining" "factory"
+		not attributes shipyard
+	destination
+		government "Free Worlds"
+		attributes shipyard
+		distance 2 6
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Large Southern Pirates"
+		fleet "Small Southern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Large Southern Pirates"
+		fleet "Small Southern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Large Southern Pirates"
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		"cargo settings"
+			commodities "Ship Alloys" "Ship Systems" "Free Worlds Outfits"
+		fleet
+			names "civilian"
+			variant
+				"Freighter" 2
+				"Bastion"
+			variant
+				"Behemoth"
+				"Clipper" 2
+			variant
+				"Behemoth" 2
+			variant
+				"Hauler III"
+				"Bastion" 2
+			variant
+				"Hauler II" 2
+				"Osprey"
+			variant
+				"Argosy" 2
+				"Osprey"
+	on complete
+		payment 270000
+		dialog phrase "free worlds convoy supplies payment"
+	on visit
+		dialog `你虽先行抵达<planet>，可受护航的运输编队却还有半数甚至整队落在了后头！还是尽快重新起航迎候全部友舰汇合进星系吧。`
+
+mission "FW Convoy Defense [2]"
+	job
+	repeat
+	name `护航<planet>物资船队`
+	description `<planet>战舰船坞急缺后续龙骨建材以维持战舰赶工。请立即护送运输编队于<date>前火速抵港<destination>，酬金为<payment>。`
+	deadline 1 1
+	to offer
+		random < 10
+		has "salary: Free Worlds"
+		not "main plot completed"
+	source
+		government "Free Worlds"
+		attributes "mining" "factory"
+		not attributes shipyard
+	destination
+		government "Free Worlds"
+		attributes shipyard
+		distance 2 6
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Large Southern Pirates"
+		fleet "Small Southern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Large Southern Pirates"
+		fleet "Small Southern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Large Southern Pirates"
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		"cargo settings"
+			commodities "Ship Alloys" "Ship Systems" "Free Worlds Outfits"
+		fleet
+			names "civilian"
+			variant
+				"Freighter" 2
+				"Bastion"
+			variant
+				"Behemoth"
+				"Clipper" 2
+			variant
+				"Behemoth" 2
+			variant
+				"Hauler III"
+				"Bastion" 2
+			variant
+				"Hauler II" 2
+				"Osprey"
+			variant
+				"Argosy" 2
+				"Osprey"
+	on complete
+		payment 270000
+		dialog phrase "free worlds convoy supplies payment"
+	on visit
+		dialog `你虽先行抵达<planet>，可受护航的运输编队却还有半数甚至整队落在了后头！还是尽快重新起航迎候全部友舰汇合进星系吧。`
+
+
+
+mission "FW Reinforcements [0]"
+	job
+	repeat
+	name `增援兵力运抵<planet>`
+	description `这 <bunks> 名自由世界战士军情十万火急，须在<date>前赶赴<destination>增援吃紧前沿阵线。报酬为<payment>。`
+	deadline 2 1
+	passengers 5 5 .2
+	to offer
+		random < 20
+		has "salary: Free Worlds"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	destination
+		distance 2 10
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 180
+		dialog `你将这批全副武装的自由世界士兵送入戒备喧嚣的<planet>军港，如数收下了<payment>军饷运补费。`
+
+mission "FW Reinforcements [1]"
+	job
+	repeat
+	name `增援兵力运抵<planet>`
+	description `这 <bunks> 名自由世界战士军情十万火急，须在<date>前赶赴<destination>增援吃紧前沿阵线。报酬为<payment>。`
+	deadline 2 1
+	passengers 5 5 .2
+	to offer
+		random < 10
+		has "salary: Free Worlds"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	destination
+		distance 2 10
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 180
+		dialog `你将这批全副武装的自由世界士兵送入戒备喧嚣的<planet>军港，如数收下了<payment>军饷运补费。`
+
+
+phrase "free worlds thanked resupply payment"
+	phrase
+		"generic cargo delivery payment"
+	word
+		` `
+	word
+		`驻扎<planet>的一名自由世界舰长赶来，向你及时抢运雪中送炭的战备器材表示感谢。`
+		`驻扎<planet>的多位自由世界舰长列队向你及时抢运救命军械深致谢忱。`
+
+mission "FW Outfitter Resupply [0]"
+	job
+	repeat
+	name `补给<planet>`
+	description `<planet>装备整备库库存告罄急待补货。请务必于<date>前将这批重达 <tons> 的已拆解<commodity>送抵<destination>，报酬为<payment>。`
+	deadline 2 1
+	cargo "Free Worlds Outfits" 5 2 .1
+	to offer
+		random < 50
+		has "salary: Free Worlds"
+		not "main plot completed"
+	source
+		government "Free Worlds"
+	destination
+		distance 4 8
+		government "Free Worlds"
+		attributes outfitter
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 2000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+mission "FW Outfitter Resupply [1]"
+	job
+	repeat
+	name `补给<planet>`
+	description `<planet>装备整备库库容耗尽急盼救急。请立即将这批重达 <tons> 的拆解封装<commodity>于<date>前运送入港，报酬为<payment>。`
+	deadline 2 1
+	cargo "Free Worlds Outfits" 5 2 .1
+	to offer
+		random < 40
+		has "salary: Free Worlds"
+		not "main plot completed"
+	source
+		government "Free Worlds"
+	destination
+		distance 5 10
+		government "Free Worlds"
+		attributes outfitter
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 2000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+mission "FW Outfitter Resupply [2]"
+	job
+	repeat
+	name `补给<planet>`
+	description `<planet>装备整备库库存告罄急待补货。请务必于<date>前将这批重达 <tons> 的已拆解<commodity>送抵<destination>，报酬为<payment>。`
+	deadline 2 1
+	cargo "Free Worlds Outfits" 5 2 .1
+	to offer
+		random < 30
+		has "salary: Free Worlds"
+		not "main plot completed"
+	source
+		government "Free Worlds"
+	destination
+		distance 6 12
+		government "Free Worlds"
+		attributes outfitter
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 2000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+mission "FW Bulk Outfitter Resupply [0]"
+	job
+	repeat
+	name `补给<planet>`
+	description `<planet>装备整备库库存告罄急待补货。请务必于<date>前将这批重达 <tons> 的已拆解<commodity>送抵<destination>，报酬为<payment>。`
+	deadline 2 1
+	cargo "Free Worlds Outfits" 25 2 .05
+	to offer
+		random < 30
+		has "salary: Free Worlds"
+		not "main plot completed"
+	source
+		government "Free Worlds"
+	destination
+		distance 4 8
+		government "Free Worlds"
+		attributes outfitter
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 5000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+mission "FW Bulk Outfitter Resupply [1]"
+	job
+	repeat
+	name `补给<planet>`
+	description `<planet>装备整备库库存告罄急待补货。请务必于<date>前将这批重达 <tons> 的已拆解<commodity>送抵<destination>，报酬为<payment>。`
+	deadline 2 1
+	cargo "Free Worlds Outfits" 25 2 .05
+	to offer
+		random < 25
+		has "salary: Free Worlds"
+		not "main plot completed"
+	source
+		government "Free Worlds"
+	destination
+		distance 5 10
+		government "Free Worlds"
+		attributes outfitter
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 5000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+mission "FW Bulk Outfitter Resupply [2]"
+	job
+	repeat
+	name `补给<planet>`
+	description `<planet>装备整备库库存告罄急待补货。请务必于<date>前将这批重达 <tons> 的已拆解<commodity>送抵<destination>，报酬为<payment>。`
+	deadline 2 1
+	cargo "Free Worlds Outfits" 25 2 .05
+	to offer
+		random < 20
+		has "salary: Free Worlds"
+		not "main plot completed"
+	source
+		government "Free Worlds"
+	destination
+		distance 6 12
+		government "Free Worlds"
+		attributes outfitter
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 5000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+mission "FW Frontline Resupply [0]"
+	job
+	repeat
+	name `补给<planet>`
+	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	deadline 2 1
+	cargo "Food" 5 2 .1
+	to offer
+		random < 40
+		has "salary: Free Worlds"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	destination
+		distance 2 10
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 2000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+mission "FW Frontline Resupply [1]"
+	job
+	repeat
+	name `补给<planet>`
+	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	deadline 2 1
+	cargo "Medical" 5 2 .1
+	to offer
+		random < 30
+		has "salary: Free Worlds"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	destination
+		distance 2 10
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 2000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+mission "FW Frontline Resupply [2]"
+	job
+	repeat
+	name `补给<planet>`
+	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	deadline 2 1
+	cargo "Heavy Metals" 5 2 .1
+	to offer
+		random < 20
+		has "salary: Free Worlds"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	destination
+		distance 2 10
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 2000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+mission "FW Frontline Resupply [3]"
+	job
+	repeat
+	name `补给<planet>`
+	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	deadline 2 1
+	cargo "Military" 5 2 .1
+	to offer
+		random < 20
+		has "salary: Free Worlds"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	destination
+		distance 2 10
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 2000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+
+mission "FW Bulk Frontline Resupply [0]"
+	job
+	repeat
+	name `补给<planet>`
+	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	deadline 2 1
+	cargo "Food" 25 2 .95
+	to offer
+		random < 30
+		has "salary: Free Worlds"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	destination
+		distance 3 12
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 5000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+mission "FW Bulk Frontline Resupply [1]"
+	job
+	repeat
+	name `补给<planet>`
+	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	deadline 2 1
+	cargo "Medical" 25 2 .95
+	to offer
+		random < 15
+		has "salary: Free Worlds"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	destination
+		distance 3 12
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 5000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+mission "FW Bulk Frontline Resupply [2]"
+	job
+	repeat
+	name `补给<planet>`
+	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	deadline 2 1
+	cargo "Military" 25 2 .95
+	to offer
+		random < 15
+		has "salary: Free Worlds"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	destination
+		distance 3 12
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 5000 180
+		dialog phrase "free worlds thanked resupply payment"
+
+
+
+phrase "free worlds thanked care package"
+	word
+		`你按密址将装满<commodity>的亲情慰问包裹亲自送上门并道明千里寄托来源；收件家人们泪光闪烁连声道谢，随即结付了你<payment>路费。`
+
+mission "FW Care Package to Republic [0]"
+	job
+	repeat
+	name `家书慰问包裹：送往<planet>`
+	description `一名自由世界普通市民日夜悬念滞留共和国境内的亲眷安危，请务必于<date>前代为将这箱满载挂念的<cargo>送抵<destination>，报酬为<payment>。`
+	deadline 1 1
+	cargo random 1 3
+	to offer
+		random < 30
+		has "chosen sides"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+	destination
+		government "Republic"
+		distance 2 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 1000 180
+		dialog phrase "free worlds thanked care package"
+
+mission "FW Care Package to Republic [1]"
+	job
+	repeat
+	name `家书慰问包裹：送往<planet>`
+	description `一名自由世界普通市民日夜悬念滞留共和国境内的亲眷安危，请务必于<date>前代为将这箱满载挂念的<cargo>送抵<destination>，报酬为<payment>。`
+	deadline 1 1
+	cargo random 1 3
+	to offer
+		random < 30
+		has "chosen sides"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+	destination
+		government "Republic"
+		distance 2 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 1000 180
+		dialog phrase "free worlds thanked care package"
+
+mission "FW Care Package from Republic [0]"
+	job
+	repeat
+	name `家书慰问包裹：送往<planet>`
+	description `一名共和国境内普通市民心忧身陷自由世界交战区的亲人冷暖，恳请于<date>前将这箱<cargo>慰问包裹平安送达<destination>，报酬为<payment>。`
+	deadline 1 1
+	cargo random 1 3
+	to offer
+		random < 30
+		has "chosen sides"
+		not "event: fw armistice"
+	source
+		government "Republic"
+	destination
+		government "Free Worlds"
+		distance 2 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 1000 180
+		dialog phrase "free worlds thanked care package"
+
+mission "FW Care Package from Republic [1]"
+	job
+	repeat
+	name `家书慰问包裹：送往<planet>`
+	description `一名共和国境内普通市民心忧身陷自由世界交战区的亲人冷暖，恳请于<date>前将这箱<cargo>慰问包裹平安送达<destination>，报酬为<payment>。`
+	deadline 1 1
+	cargo random 1 3
+	to offer
+		random < 30
+		has "chosen sides"
+		not "event: fw armistice"
+	source
+		government "Republic"
+	destination
+		government "Free Worlds"
+		distance 2 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 1000 180
+		dialog phrase "free worlds thanked care package"
+
+
+
+phrase "free worlds thanked refugee transport"
+	word
+		`经历战火惊魂的旅客们连声向你致以肺腑感激，谢过你救他们逃离炼狱前线。你祝愿他们于<planet>平安开启新生，并收妥了<payment>船费。`
+
+mission "FW Refugees [0]"
+	job
+	repeat
+	name `战火难民撤离至<planet>`
+	description `这 <bunks> 名平头百姓恳求躲开兵燹肆虐的交战前沿，希望在<date>前乘船一路西行前往<destination>另立安身之家。酬金为<payment>。`
+	deadline 2 1
+	passengers 2 10 .9
+	to offer
+		random < 60
+		has "chosen sides"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	destination
+		distance 2 10
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 2000 180
+		dialog phrase "free worlds thanked refugee transport"
+
+mission "FW Refugees [1]"
+	job
+	repeat
+	name `战火难民撤离至<planet>`
+	description `这 <bunks> 名平头百姓恳求躲开兵燹肆虐的交战前沿，希望在<date>前乘船一路西行前往<destination>另立安身之家。酬金为<payment>。`
+	deadline 2 1
+	passengers 2 10 .9
+	to offer
+		random < 40
+		has "chosen sides"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	destination
+		distance 2 10
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 2000 180
+		dialog phrase "free worlds thanked refugee transport"
+
+mission "FW Refugees [2]"
+	job
+	repeat
+	name `战火难民撤离至<planet>`
+	description `这 <bunks> 名平头百姓恳求躲开兵燹肆虐的交战前沿，希望在<date>前乘船一路西行前往<destination>另立安身之家。酬金为<payment>。`
+	deadline 2 1
+	passengers 2 10 .9
+	to offer
+		random < 20
+		has "chosen sides"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	destination
+		distance 2 10
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 2000 180
+		dialog phrase "free worlds thanked refugee transport"
+
+mission "FW Bulk Refugees [0]"
+	job
+	repeat
+	name `战火难民撤离至<planet>`
+	description `这 <bunks> 名平头百姓恳求躲开兵燹肆虐的交战前沿，希望在<date>前乘船一路西行前往<destination>另立安身之家。酬金为<payment>。`
+	deadline 2 1
+	passengers 5 5 .5
+	to offer
+		random < 20
+		has "chosen sides"
+		not "event: fw armistice"
+	source
+		government "Free Worlds"
+		neighbor
+			neighbor government "Republic"
+	destination
+		distance 2 10
+		government "Free Worlds"
+		not
+			neighbor government "Republic"
+		not
+			neighbor
+				neighbor government "Republic"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 5000 180
+		dialog phrase "free worlds thanked refugee transport"

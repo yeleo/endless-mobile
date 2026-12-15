@@ -1,0 +1,386 @@
+# Copyright (c) 2025 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Entering Republic space
+mission "Message Buoy: Entering Republic space from Pirates"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		government "Republic"
+	destination "Earth"
+	to offer
+		not "entered system by: takeoff"
+		not "flagship system: Mintaka"
+		or
+			has "previous system government: Pirate"
+			and
+				has "flagship system: Alnitak"
+				has "previous system: Mintaka"
+	on offer
+		message
+			phrase "entering republic space from pirates"
+		fail
+
+phrase "entering republic space from pirates"
+	word
+		`致全体过往舰船信标广播：你已进入共和国实控星域`
+	word
+		`。凡未悬挂蓝色民航涂装徽记的私人舰船，必须即刻停船受检并服从海军人员指令，否则将被视作合法打击目标。`
+		`（此前航路源自非共和国管辖星系）。依据《外域星系关系法案》，你在共和国港站降落后或须接受进一步例行盘查，谨此预告。`
+
+mission "Message Buoy: Entering Republic space from Free Worlds (hostile)"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		government "Republic"
+		neighbor government "Free Worlds"
+		not system "Graffias"
+	destination "Earth"
+	to offer
+		has "chosen sides"
+		not "main plot completed"
+		"reputation: Republic" < 0
+		not "entered system by: takeoff"
+		has "previous system government: Free Worlds"
+	on offer
+		message
+			phrase "entering republic space from free worlds (hostile)"
+		fail
+
+phrase "entering republic space from free worlds (hostile)"
+	word
+		`致自由世界所属舰船信标广播：你已闯入共和国实控星域`
+	word
+		`。一切悬挂未经授权徽记之舰船必须无条件配合共和国海军临检，否则一律视作合法军事目标击毁。`
+		`。根据《3014年行星民兵重组法案》，翠绿涂装仅限持牌正规民兵舰艇使用；一切非法涂装民兵绿徽的舰船务必即刻向海军投诚受检，否则视同敌对合法打击目标。`
+		`。凡附属于所谓“自由世界”割据势力的一切舰只，务必停航归降并接受海军盘查，抗命者格杀勿论。`
+
+mission "Message Buoy: Entering Republic space from Free Worlds"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		government "Republic"
+		neighbor government "Free Worlds"
+		not system "Graffias"
+	destination "Earth"
+	to offer
+		has "main plot completed"
+		not "entered system by: takeoff"
+		has "previous system government: Free Worlds"
+	on offer
+		message
+			phrase "entering republic space from free worlds"
+		fail
+
+phrase "entering republic space from free worlds"
+	word
+		`致全体过往舰船信标广播：你已进入共和国实控星域`
+	word
+		`。请做好接受货舱扫描准备。`
+		`。愿星海长存和平。`
+		`。于共和国各大太空港着陆后，请主动配合检疫部门排查外来入侵生物及星际病原体。`
+		`。您持有银河通关卡认证公民籍吗？降落时只需出示行星身份芯片即可免排队快速通关！`
+		`（此前航路源自非共和国管辖星系）。依据《外域星系关系法案》，你在共和国港站降落后或须接受进一步例行盘查，谨此预告。`
+
+
+
+# Entering Syndicate space
+mission "Message Buoy: Entering Syndicate space"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		government "Syndicate"
+		neighbor government "Republic" "Neutral" "Independent"
+	destination "Earth"
+	to offer
+		not "entered system by: takeoff"
+		or
+			has "previous system government: Republic"
+			has "previous system government: Neutral"
+			has "previous system government: Independent"
+	on offer
+		message
+			phrase "entering syndicate space"
+		fail
+
+phrase "entering syndicate space"
+	word
+		`致全体过往舰船信标广播：欢迎光临辛迪加星域`
+	word
+		`——全银河疆域规模最宏大的自由贸易圈。`
+		`——全银河商业机制最自由开放之财富热土。`
+		`——擎起共和国钢铁工业脊梁的核心动力引擎。`
+		`——你开创星海霸业与辉煌前程的筑梦所在。`
+		`——万千商机随处奔涌的黄金空域。`
+		`。`
+
+
+
+# Entering Free Worlds space
+mission "Message Buoy: Entering Free Worlds space from Republic"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		government "Free Worlds"
+		neighbor government "Republic" "Neutral" "Independent"
+	destination "Earth"
+	to offer
+		not "entered system by: takeoff"
+		or
+			has "previous system government: Republic"
+			has "previous system government: Neutral"
+			has "previous system government: Independent"
+	on offer
+		message
+			phrase "entering free worlds space from republic"
+		fail
+
+phrase "entering free worlds space from republic"
+	word
+		`致全体过往舰船信标广播：你已驶入自由星海空域`
+	word
+		`。祝您航路顺风，舰长。`
+		`。银河南缘永享自由！`
+		`。万众一心，团结不屈。`
+
+mission "Message Buoy: Entering Free Worlds space from Pirate"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		government "Free Worlds"
+		neighbor government "Pirate" "Independent"
+	destination "Earth"
+	to offer
+		not "entered system by: takeoff"
+		has "previous system government: Pirate"
+	on offer
+		message
+			phrase "entering free worlds space from pirate"
+		fail
+
+phrase "entering free worlds space from pirate"
+	word
+		`信标广播：你已驶入自由星海空域`
+	word
+		`。依据自由世界现行海商律法，民用商船必须按规启用蓝色识别涂装；任何擅悬不明涂装者一经发现即可就地开火击毁。`
+
+
+
+# Entering Deep space
+mission "Message Buoy: Entering Deep space"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		system "Zosma"
+	destination "Earth"
+	to offer
+		not "entered system by: takeoff"
+		or
+			has "previous system: Alphard"
+			has "previous system: Algieba"
+	on offer
+		message
+			text `致全体过往舰船信标广播：欢迎抵达深空星区。愿和平、昌盛与文明进步常伴君侧。`
+		fail
+
+
+
+# Other message buoys
+mission "Message Buoy: Martini Restricted"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		system "Pollux"
+	destination "Earth"
+	to offer
+		"reputation: Republic" < 80
+		has "event: war begins"
+		not "martini recovers"
+	on offer
+		message
+			text `致全体过往舰船信标广播：鉴于3014年7月4日恐怖袭击事变，共和国马提尼星现已实施严格进港管制。`
+		fail
+
+mission "Message Buoy: Geminus Restricted"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		system "Castor"
+	destination "Earth"
+	to offer
+		"reputation: Republic" < 80
+		has "event: war begins"
+		not "geminus rebuilt"
+	on offer
+		message
+			text `致全体过往舰船信标广播：鉴于3014年7月4日恐怖袭击事变，共和国双子星现已全面限制外船着陆权限。`
+		fail
+
+mission "Message Buoy: Graffias"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		system "Graffias"
+		government "Republic"
+	destination "Earth"
+	to offer
+		not "entered system by: takeoff"
+		has "event: war begins"
+		not "main plot completed"
+	on offer
+		message
+			text `致全体过往舰船信标广播：你已进入共和国房宿四星系。毒木林星现仅限注册民商船队及共和国公职舰艇降落。`
+		fail
+
+mission "Message Buoy: Capella"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		system "Capella"
+	destination "Earth"
+	to offer
+		"reputation: Republic" < 10
+	on offer
+		message
+			text `致全体过往舰船信标广播：未经港务监管署特许授权，严禁擅自降落共和国赫尔墨斯星。`
+		fail
+
+mission "Message Buoy: Elnath"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		system "Elnath"
+	destination "Earth"
+	to offer
+		"reputation: Republic" < 100
+	on offer
+		message
+			text `致全体过往舰船信标广播：五车五星系内所有有人设施悉数专供“洛夫莱斯实验室”在编雇员进出。过路客船请移步邻近星系补给整修。`
+		fail
+
+mission "Message Buoy: Occupied Greenrock"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		system "Shaula"
+	destination "Earth"
+	to offer
+		not "entered system by: takeoff"
+		has "event: fw suppressed Greenrock"
+		not "event: fw abandoned Greenrock"
+	on offer
+		message
+			phrase "occupied greenrock message buoy"
+		fail
+
+phrase "occupied greenrock message buoy"
+	word
+		`致全体过往舰船信标广播：尾宿八星系现正处于自由世界战时接管之下。`
+	word
+		` 凡悬挂非法或未经认证涂装的舰船必须立即向民兵巡逻艇报到受检，否则视同敌方合法目标击毁。`
+		` 我方正对一切进出港舰船强制执行违禁军械与通缉要犯扫描筛查。`
+		` 直至绿岩海盗港彻底肃清匪患前，我方封锁驻军将长驻不撤。`
+
+mission "Message Buoy: beyond Farpoint"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		system "Mintaka"
+	destination "Earth"
+	to offer
+		has "previous system: Alnitak"
+	on offer
+		message
+			text `致全体过往舰船信标广播：你已驶出共和国实控疆域之外。参宿一星系以远空域几乎无法获得海军护航援救，强烈建议立即折返极远前哨安全线内。`
+		fail
+
+mission "Message Buoy: Megaparsec"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		system "Mirfak"
+	destination "Earth"
+	to offer
+		not "entered system by: takeoff"
+	on offer
+		message
+			phrase "message buoy: megaparsec"
+		fail
+
+phrase "message buoy: megaparsec"
+	word
+		`致全体过往舰船信标广播：`
+	word
+		`欢迎抵达“百万秒差距公司”母港所在地天船三。`
+		` 渴求重火炮与巨腹舱的黄金均衡？首选百万秒差距“裂片中战舰”！`
+		` 百万秒差距“跃界侦察舰”——重新定义深空高速宇航标杆。`
+
+mission "Message Buoy: Tarazed Corporation"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		system "Tarazed"
+	destination "Earth"
+	to offer
+		not "entered system by: takeoff"
+	on offer
+		message
+			text `致全体过往舰船信标广播：欢迎造访塔拉泽德公司母星——雄踞全银河现代流线美学星舰铸造巅峰的领航巨擘。`
+		fail
+
+mission "Message Buoy: Betelgeuse Shipyards"
+	invisible
+	entering
+	non-blocking
+	repeat
+	source
+		system "Betelgeuse"
+	destination "Earth"
+	to offer
+		not "entered system by: takeoff"
+	on offer
+		message
+			text `致全体过往舰船信标广播：参宿四造船厂——百年铸舰，信誉如铁。`
+		fail

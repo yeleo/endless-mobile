@@ -1,0 +1,335 @@
+# Copyright (c) 2017 by Michael Zahniser
+# Copyright (c) 2018 by Nate Graham
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Frontier delivery [0]"
+	name `边疆货运：前往<planet>`
+	job
+	repeat
+	description `将<cargo>运往边疆世界<destination>。边疆诸星系海盗出没极为猖獗，启航前务必做好接战自卫准备。酬金为<payment>。`
+	cargo random 5 2 .1
+	to offer
+		random < 30
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "frontier"
+	destination
+		not government "Pirate"
+		distance 2 10
+		attributes "frontier"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Northern Pirates" 2
+	on complete
+		payment 4000 180
+		dialog phrase "generic cargo delivery payment"
+
+
+mission "Frontier delivery [1]"
+	name `边疆货运：前往<planet>`
+	job
+	repeat
+	description `将<cargo>运往边疆世界<destination>。边疆诸星系海盗出没极为猖獗，启航前务必做好接战自卫准备。酬金为<payment>。`
+	cargo random 25 2 .05
+	to offer
+		random < 25
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "frontier"
+	destination
+		not government "Pirate"
+		distance 2 10
+		attributes "frontier"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Small Northern Pirates" 2
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Northern Pirates" 3
+	on complete
+		payment 4000 180
+		dialog phrase "generic cargo delivery payment"
+
+
+mission "Frontier delivery [2]"
+	name `边疆货运：前往<planet>`
+	job
+	repeat
+	description `将<cargo>运往边疆世界<destination>。边疆诸星系海盗出没极为猖獗，启航前务必做好接战自卫准备。酬金为<payment>。`
+	cargo random 40 2 .02
+	to offer
+		random < 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "frontier"
+	destination
+		not government "Pirate"
+		distance 2 10
+		attributes "frontier"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Large Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+		fleet "Large Northern Pirates"
+	on complete
+		payment 4000 180
+		dialog phrase "generic cargo delivery payment"
+
+
+mission "Frontier Emigration [0]"
+	name `迁居<planet>`
+	job
+	repeat
+	description `这 <bunks> 名乘客省吃俭用积攒多年，终于凑够前往<destination>重开新生的盘缠，他们愿支付<payment>恳请你载一程。`
+	passengers 2 10 .9
+	to offer
+		random < 30
+	source
+		not government "Pirate"
+		attributes "frontier"
+		not planet "Shangri-La"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "frontier"
+	on complete
+		payment 3000 140
+		dialog phrase "generic passenger dropoff payment"
+
+
+mission "Frontier Emigration [1]"
+	name `迁居<planet>`
+	job
+	repeat
+	description `这 <bunks> 名乘客省吃俭用积攒多年，终于凑够前往<destination>重开新生的盘缠，他们愿支付<payment>恳请你载一程。`
+	passengers 4 10 .8
+	to offer
+		random < 25
+	source
+		not government "Pirate"
+		attributes "frontier"
+		not planet "Shangri-La"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "frontier"
+	on complete
+		payment 3000 140
+		dialog phrase "generic passenger dropoff payment"
+
+
+mission "Frontier Emigration [2]"
+	name `迁居<planet>`
+	job
+	repeat
+	description `这 <bunks> 名乘客省吃俭用积攒多年，终于凑够前往<destination>重开新生的盘缠，他们愿支付<payment>恳请你载一程。`
+	passengers 6 10 .7
+	to offer
+		random < 20
+	source
+		not government "Pirate"
+		attributes "frontier"
+		not planet "Shangri-La"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "frontier"
+	on complete
+		payment 3000 140
+		dialog phrase "generic passenger dropoff payment"
+
+
+mission "Disaster Relief"
+	name `驰援<planet>灾区`
+	job
+	repeat
+	description `边疆行星<destination>某座殖民地突遭重创灾变。请务必在<date>前将<cargo>急救物资抢运入港，酬金为<payment>。`
+	cargo "应急救灾物资" 25 2 .05
+	deadline
+	to offer
+		random < 10
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "frontier"
+	destination
+		not government "Pirate"
+		distance 2 10
+		attributes "frontier"
+		not planet "Shangri-La"
+	on complete
+		payment 10000 160
+		dialog `你卸完满舱<commodity>救灾物资，收下<payment>运费。一群<planet>当地居民赶来码头向你致以诚挚谢意并挥手送别。`
+
+
+mission "Instruct Novice Pilot"
+	job
+	repeat
+	description `一名初出茅庐的新手飞行员渴求向经验丰富的星舰船长讨教实战门道，特请你护航同行至<stopovers>，随后伴飞返回<origin>，酬金为<payment>。`
+	to offer
+		random < 5
+		"combat rating" > 100
+	source
+		government "Republic" "Free Worlds" "Neutral" "Independent"
+		attributes "frontier" "dirt belt" "rim" "north" "south" "mining" "farming"
+	stopover
+		not government "Pirate"
+		attributes "frontier"
+		attributes "outfitter"
+		attributes "spaceport"
+		distance 3 7
+	on stopover
+		dialog `平稳触地入港后，你领着徒弟一头扎进太空港最鱼龙混杂的背阴街区——满地废料碎屑、流落街头的流浪汉与幽暗发臭的深巷随处可见。你手把手点拨他如何防范暗窃扒手、怎样绕开酒馆血斗，又如何在装备贩子柜台前一眼识破以次充好的黑心陷阱。在全银河最乌烟瘴气的泥潭里泡了几个小时后，师徒二人都恨不得立刻驾船返归<origin>。`
+	on visit
+		dialog `你虽已降落<planet>，却忘了先护送“<npc>”号前往<stopovers>！还是掉头先跑一趟正事吧。`
+	on complete
+		payment 75000
+		dialog `这名新手学生衷心谢过你的倾囊相授，尤其感激你带他见识过银河边缘最残酷真实的一面。你如数收下了<payment>酬金。`
+	npc
+		government "Pirate"
+		personality nemesis waiting
+		fleet "Small Northern Pirates"
+		system
+			distance 3 7
+	npc accompany save
+		government "Merchant"
+		personality escort heroic vindictive
+		fleet
+			names "civilian"
+			variant
+				"Sparrow"
+			variant
+				"Star Barge"
+			variant
+				"Shuttle"
+			variant
+				"Heavy Shuttle"
+
+
+mission "Small Pirate gambling"
+	invisible
+	minor
+	to offer
+		random < 3
+		"reputation: Pirate" < 0
+		"combat rating" < 200
+		credits > 14357
+	source
+		attributes "dirt belt" "south" "rim" "pirate" "frontier"
+	deadline 1
+	on offer
+		conversation
+			`你正在灯光晦暗的太空港酒馆独酌，瞥见阴暗角落里聚着一伙身穿暗红皮甲的年轻人正押注赌牌，吧台酒保正紧绷着脸暗自提防。其中一人忽然冲你高举酒杯招手，盛情邀你入局凑一脚。`
+			choice
+				`	（坐上去陪他们赌两把。）`
+					goto gamble
+				`	（假装没看见，转身迅速离开。）`
+					defer
+
+			label gamble
+			`	你缓步走近赌桌，近距离打量才确定十有八九撞上了海盗雏鹰——桌边没一个满十九岁，却人人刺着狰狞纹身、腰挎狠辣手枪。才过几手牌，你就一眼看穿这帮小子在明目张胆地换牌出老千，甚至懒得在你面前装模作样掩饰半点破绽。`
+			branch "good luck" "bad luck"
+				random < 30
+
+			label "good luck"
+			action
+				payment 23974
+			`	万幸姜还是老的辣，你不动声色反将一军，硬生生从他们手心赢走一大堆沉甸甸的信用点筹码！那伙小贼脸色难看至极，却也没敢动手阻拦，只眼睁睁看着你麻利起身溜出大门。走上街角你暗呼侥幸：与海盗面对面过招居然还能全须全尾脱身，怀里还多揣了将近两万五千信用点横财。`
+				accept
+
+			label "bad luck"
+			`	桌上的局势迅速对你不利，筹码流水般外流，转眼已亏掉一万多信用点。`
+			choice
+				`	（拍桌揭穿他们出老千！）`
+					goto call
+				`	（咬牙忍下，默不作声继续赌。）`
+					goto lose
+
+			label lose
+			action
+				payment -14357
+			`	你打落牙齿和血吞，忍着一把接一把输光筹码才熬到散局。在你黯然离场时，那群小海盗正得意洋洋地数着从你身上刮走的那近一万五千信用点“赌赢横财”。`
+				decline
+
+			label call
+			`	你冷脸戳破他们拙劣的老千把戏，满脸横肉最凶狠的那个当场低声咆哮起来：“大家不过玩玩牌而已，看懂了没有？识相的趁早闭上你那张破嘴！真撕破脸大家可都没好果子吃。”`
+			`	几个恶徒眼神骤寒，恶狠狠盯死你，手腕同时悄悄摸向腰畔枪套。`
+			choice
+				`	（先发制人拔枪射击！）`
+					goto shoot
+				`	（一把抓起桌心彩池撒腿就跑！）`
+					goto run
+				`	（破财消灾，认栽由他们宰。）`
+					goto lose
+
+			label shoot
+			branch "shoot and die" "shoot and run"
+				random < 30
+
+			label "shoot and die"
+			`	可惜对方抢先一步快了半拍。密集弹头撕裂了你的身躯，残破尸体沉闷地砸在酒馆地板上。`
+				die
+
+			label "shoot and run"
+			action
+				payment 23974
+			`	多亏了从不赤手空拳下船的好习惯，你右手闪电般扑向大腿枪套，拔枪、击发一气呵成！高速弹丸瞬间贯透那名出口威胁你的海盗胸膛，他一声不吭仰面倒地。其余同伙惊骇乱成一团手忙脚乱拔枪，趁着猝不及防的混乱你迅速补枪撂倒第二人，随手卷起桌面大批信用点筹码夺路脱身！`
+			`	你一路狂奔杀入机库泊位火速升空。抽空清点战利品，竟发觉平白净赚了近两万五千信用点！刚冲到半空大气层外缘，剩余两名海盗已在公共频道破口大骂着狂吠追来，两艘敌舰紧咬尾迹杀气腾腾扑上！`
+				launch
+
+			label run
+			branch "grab and die" "grab and run"
+				random < 30
+
+			label "grab and die"
+			`	你猛地一把捞光桌面筹码转身狂奔！这群狂徒怒吼着拔枪扫射。你俯身左冲右突躲闪弹雨，刚跑到门边半程便被一发流弹狠狠咬中。剧痛令你轰然扑倒在地，看着殷红温热的血泊在身下漫开；你挣扎着企图爬起，为首那名狠戾海盗大步冲上来一脚将你踹翻，抬手补上一枪彻底结果了你的性命。`
+				die
+
+			label "grab and run"
+			action
+				payment 23974
+			`	你抓起赌桌上的厚实彩池拔腿夺路！狂徒们暴怒嘶吼拔枪射击，你沿着之字形蛇步狂奔夺门而出，身后流弹呼啸着将墙皮撕成漫天碎屑。临出大门前你仓促回头瞥见一眼：满脸警觉的酒保端起吧台下的重型霰弹枪轰然开火，当场将一名悍匪轰成血肉碎片；剩下的三名同伙疯了般紧咬你尾追出港。`
+			`	你一路狂奔跃入机库火速点燃引擎挣脱重力井。略一清点收获，竟然净赚将近两万五千信用点！飞船尚在冲出稀薄外层大气时，港务警备处忽然发来急电示警：巡警虽半路截获其中两名匪徒，另两人却已成功登舰升空，正沿你后方全速猛追不舍！`
+				launch
+
+	to complete
+		never
+
+	npc
+		personality launching heroic plunders vindictive nemesis
+		government "Pirate"
+		fleet
+			names "pirate"
+			variant
+				"Sparrow" 2
+			variant
+				"Wasp" 2
+			variant
+				"Wasp"
+				"Sparrow"

@@ -1,0 +1,265 @@
+# Copyright (c) 2022-2023 by an anonymous author
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Main Plot Completed Date"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "main plot completed"
+	on offer
+		"main plot completed date" = "days since start"
+		fail
+
+
+
+mission "War Reactions: Asteroid Miners"
+	minor
+	landing
+	source
+		government "Republic"
+		attributes "deep" "paradise" "north"
+		attributes "spaceport"
+	to offer
+		has "main plot completed date"
+		"days since start" - "main plot completed date" > 30
+		random < 30
+	on offer
+		"war reactions" ++
+		conversation
+			`你刚走出舱门，便见停机坪不远处围了一群人正盯着一面大屏幕观看新闻转播。画面在演播室嘉宾激辩与丹佛斯上将出席议会质询的录像间频繁切换。等你踱步走近时节目正好播完，围观人群大半各自散去干活；唯独剩下两位同行船长依旧站在原地，看架势正为那段广播吵得面红耳赤。`
+			choice
+				`	“二位，刚刚那段视频里都在吵些什么？”`
+				`	（别去掺和，转身走开。）`
+					decline
+			`	两人齐刷刷扭头望过来那一瞬着实把你吓了一跳——他俩竟是一对一模一样的双胞胎汉子，脸颊旁蓄着夸张到荒诞的连鬓大胡子与鼠须般撮起的八字胡，活像刚从“恐怖谷理论”教材里蹦出来的标本，叫人根本分不清他俩此刻究竟是在笑还是在怒。`
+			`	左手边那位率先开腔：“你敢信这事吗？仗都打完好几个礼拜了，全星海还在没完没了纠缠那场帕格入侵。起初新闻台里请的还算专家高官，这两天倒好，全换成满嘴跑火车的评论员和阴谋论狂徒了。”`
+			`	右边那位满脸不屑地接话：“分明是辛迪加为了刺激军工销路搞的舆论大戏！就算那些神龙见首不见尾的‘帕格’真存在，只要这桩神话还能替辛迪加兜售风评、推高股价，他们就绝不肯闭嘴！”`
+			choice
+				`	“那堪称本世纪以来最震撼星海的大事了，大家议论不停再正常不过。”`
+				`	“噢，帕格人可真真切切存在过。我就亲眼遇见过，还同他们正面对轰过。”`
+					goto nobody
+				`	“我看你俩眼下最紧要的事，是先去找把刮胡刀。”`
+					goto scowl
+			`	其中一个翻了个白眼，另一个尴尬地抖了抖嘴唇上那撮胡须。他抬手将屏幕进度条倒回议会质询片段——画面里丹佛斯正神色冷峻地向一众议员担保共和国海军完全有能力巡弋防卫人类疆域外缘。`
+			`	左边的兄弟指着屏幕：“瞧这蠢货！丰饶星议员马杜埃纳·卡比鲁整天揪着那个海军大佬不放，呃，那位上将叫……叫啥来着？”他啪啪打着响指使劲回想。`
+			`	“丹佛斯上将。”右边的兄弟冷静补白。`
+			`	“对，丹佛斯！这位老爷子非逼着丹佛斯派舰队去防御什么‘潜伏在人类星海边缘的未知威胁’！咱们眼皮子底下的破事还不够多吗，偏要臆想些新怪物吓唬自己？”`
+			`	“比方说恐怖分子拿核弹炸咱们头顶。”右边的兄弟幽幽接茬。`
+			choice
+				`	“共和国海军训练有素、恪尽职守，我相信他们护得住全人类的周全。”`
+					goto eyes
+				`	“别，那桩核弹威胁用不着再提心吊胆——我已经亲手把它终结了。”`
+					to display
+						has "free worlds reconciliation"
+				`	“或许你们说得在理。”`
+					goto shrug
+				`	“眼下咱们能做的，不也只能继续过好自己的日子吗？”`
+					goto shrug
+				`	“你们再不刮掉这把胡子，别人真要以为你们脸上戴着半截毛绒面具了。”`
+					goto scowl
+			label nobody
+			`	兄弟俩顿时爆出浑厚的放声大笑，呼出的喘息直接吹得两撮胡须波浪般起伏震颤。`
+			`	左边那个打趣道：“您又是哪尊大佛呀，丹佛茨上将？”`
+			`	另一个立刻纠正：“是丹佛斯。丹佛斯上将！敢情您是被海军扫地出门了，还是跑来这荒郊野岭休年假的？”`
+			choice
+				`	“打完整场大战你们俩莫非一直窝在陨石坑里？我是<first> <last>舰长！”`
+				`	“算了，当我没说。”`
+					goto shrug
+				`	“至少我上嘴唇底下可没黏着一只蓬头垢面的仓鼠。”`
+					goto scowl
+			`	双胞胎同时一脸茫然地瞪着你，左边那位实诚回道：“整个战时我们哥俩一直埋在小行星带里刨矿呢。大战固然惊天动地，普通人还不得照旧讨生活？你觉得我们哪有闲工夫把前线参战的每位舰长名号全背下来？”`
+			`	右边那位连忙带着歉意欠身致敬：“无论如何，感谢您浴血捍卫和平，<last>舰长。”`
+			`	哥俩双双行了一个笨拙却发自肺腑的军礼，随即便转身登回各自采矿船。`
+				decline
+			label eyes
+			`	左边那个哈哈笑道：“那便恕我们哥俩还是长点心眼、只信自己船上的炮火了。”双胞胎相视点头，挥手返回泊位登舰。`
+				decline
+			label shrug
+			`	双胞胎一齐耸了耸肩，转身朝各自的飞船走去。`
+				decline
+			label scowl
+			`	兄弟俩脸部肌肉诡异地抽动了一阵——大约是窘迫又或是恼火，可惜浓密到遮天蔽日的须毛生生切断了面部表情传达功能。两人沉默转头，沿着停机坪朝船尾方向溜走了。`
+				decline
+
+
+
+mission "War Reactions: Navy and Free Worlds Captains"
+	minor
+	source
+		government "Republic" "Syndicate" "Free Worlds"
+		attributes "spaceport"
+		near "Sirius" 5 100
+	to offer
+		has "main plot completed date"
+		"days since start" - "main plot completed date" > 30
+		random < 30
+	on offer
+		"war reactions" ++
+		conversation
+			`飞船加注燃料的间隙，你正在港区咖啡馆惬意小憩，忽然走来一双相貌酷似彼此的中年女舰长——一位身着笔挺的共和国海军制服，另一位肩披自由世界星徽戎装。`
+			`	“共和国‘卡穆伊’号巡航舰，雷恩舰长。”穿海军蓝袍的那位率先伸手，“您的「<ship>」号近来可还稳当，<last>舰长？”`
+			`	“自由世界‘猴面包树’号舰长，菲奥娜。”另一位干脆落座，“当年对帕格那几场硬仗我们姐妹俩可都亲眼在战场上见识过您的风采——整场大战最功勋卓著的王牌舰长非您莫属！`
+			`	“这阵子我们俩搭伴联合巡航，港外雷达一扫认出您的座舰便特意过来打声招呼。”`
+			label questions
+			action
+				"WR: Captains: question" ++
+			choice
+				`	“海军和自由世界的舰长怎么会结伴同行？”`
+					goto navy
+					to display
+						not "WR: Captains: navy"
+				`	“二位外巡路上可曾遭遇过什么新的外星智慧文明？”`
+					goto aliens
+					to display
+						not "WR: Captains: aliens"
+						has "WR: Captains: navy"
+				`	“那场内战里，你们姐妹俩莫非真曾在战线两边互相炮轰过？”`
+					goto sister
+					to display
+						not "WR: Captains: sister"
+				`	“亲姐妹竟然曾披着敌对军装拔炮相向？！”`
+					goto opposite
+					to display
+						has "WR: Captains: sister"
+						not "WR: Captains: opposite"
+				`	“很高兴结识二位，只是眼下我尚有公务急事在身，得先告辞一步。”`
+					decline
+					to display
+						"WR: Captains: question" > 1
+				`	“二位好，实在抱歉手头赶船期抽不出空多聊。”`
+					to display
+						"WR: Captains: question" <= 1
+			`	“哎呀，早该料到您这位大忙人哪闲得下来喝茶聊天。”雷恩笑着站起身。`
+			`	“战事固然落幕，像您这等名将要扛的千斤重担想必一点儿没少。”菲奥娜也跟着颔首，“能打个照面已是大幸，一路多保重。”`
+				decline
+			
+			label navy
+			action
+				set "WR: Captains: navy"
+			`	“联合星海治安巡逻。”雷恩摊了摊手，“这在和平时期其实比外人猜想的寻常得多。”`
+			`	菲奥娜跟着点头：“我们在联合清剿一条横跨数星区的‘蛛魔幻菇’特大走私网。那玩意儿虽不成瘾，却是一种极具危险性的违禁致幻剧毒。幕后操盘的犯罪财团体量极大，资金雄厚而且重兵护航。”`
+			`	“不过硬碰上我们的无畏战列舰加海军大型补给舰联手，那些贼船还是只有挨揍的份。”雷恩语气透着毫不掩饰的自豪。`
+			`	“缉私航迹遍布共和国与自由世界双边防区，双方干脆各派主力舰编成混合执勤分队省去边界扯皮。”`
+			`	“当然了，还有一层秘密兼职使命。”菲奥娜压低几分声音，“所到每一座边缘恒星系，我们都兼带搜查任何崭新异星生命活动的蛛丝马迹。”`
+				goto questions
+			
+			label aliens
+			action
+				set "WR: Captains: aliens"
+			`	“迄今截获的倒全是一如既往的愚人节假消息与商贩炒作闹剧。”雷恩说到这儿忍不住和妹妹齐声发笑。`
+			`	“不过正经说起来，现在无论自由世界参议院还是共和国国会都为‘未知外星人威胁’吓得草木皆兵、拍桌叫嚣着准备备战呢。”菲奥娜正色叹气；雷恩苦笑接上一句：“万幸这回至少只是在嘴上挥刀动剑。”`
+			`	“一旦真撞见未知外星文明，我们会第一时间密报最高军政当局。您出门跑船也千万记牢：保持低调谨慎、切勿轻易擦枪走火，遭遇凶险火速发讯求援。”`
+				goto questions
+			
+			label sister
+			action
+				set "WR: Captains: sister"
+			`	“可不是嘛！”菲奥娜爽朗一笑，“顶着亲姐姐名头也照样挡不住我齐射鱼雷轰爆她那艘海军巡洋舰！好歹我第一时间捞回了她那堆险些直接一头栽进恒星火海的救生逃生舱。”`
+			`	雷恩摊手接茬：“您可想象得到我从昏迷休眠中睁眼时，一抬眼发现自己正躺在亲妹妹那艘崭新无畏战列舰医务室里是什么滋味吗？”`
+			`	“少得便宜卖乖啦！事后海军部还不是立刻提拔你去指挥新锐大型补给舰了嘛，”菲奥娜边笑着轻轻肘击姐姐肩膀边接话，“况且你的整编船员全都捡回了命。如今倒好，咱们姐妹轮流替彼此的座舰充当近身护航！”`
+				goto questions
+			
+			label opposite
+			action
+				set "WR: Captains: opposite"
+			`	“其实根源早年就埋下了，当年雷恩一路北上前往地球考入共和国海军学院。”菲奥娜望着杯口轻声回忆。`
+			`	“而菲奥娜留在老家远跃前哨，早在自由世界立国前便投身地方星系民兵，”雷恩眼神复杂却平静，“没人真想把炮口对准自己亲人，只是那场风暴来袭时，我们各自身后都站着自己深信不疑的信念。”`
+				goto questions
+
+
+
+mission "War Reactions: Syndicate Orphan"
+	minor
+	landing
+	source
+		government "Syndicate"
+		attributes "spaceport"
+		not attributes "station"
+	to offer
+		has "main plot completed date"
+		"days since start" - "main plot completed date" > 20
+		random < 30
+	on offer
+		"war reactions" ++
+		conversation
+			`刚一跨出降落区气密廊道，拐角便隐隐传出拳脚砸在肉体上的闷响，夹杂着少年凄厉呼救。探头望去，只见三个衣着邋遢的半大男孩正将第四名瘦小男孩踹翻在地拳打脚踢——那架势眼看半点也没有收手罢休的意思。`
+			choice
+				`	“都给我住手，小鬼们！”`
+				`	（莫管闲事，径直走开。）`
+					decline
+			`	三名施暴少年凶神恶煞地回头瞪来，可眼神刚一扫到你大腿枪套里冰冷的金属手枪握把，气焰瞬间熄火，一溜烟作鸟兽散狂奔逃命。`
+			`	躺在地上的男孩咬牙撑着地面慢慢站起——顶多十二岁年纪，喘匀了好几口气才缓过神：“谢谢您！这一带平常可没多少过路大人肯伸手拉一把。我叫格斯。”他慌忙拍着身上尘土焦急恳求，“您……您能顺道送我去维修厂吗？我都快迟到了，实在怕他们躲在前面巷口再堵我一顿。”`
+			label questions
+			choice
+				`	“那帮半大小子干吗揪着你不放？”`
+					goto attacking
+					to display
+						not "WR: Orphan: attacking"
+				`	“你这小个头才多大啊，就进星舰维修厂打工学手艺了？”`
+					goto young
+				`	“我还有急事脱不开身，剩下那段你自己留神吧。”`
+					decline
+					to display
+						not "WR: Orphan: attacking"
+				`	“听着挺惨的，小兄弟，可惜我真赶时间——自求多福吧。”`
+					decline
+					to display
+						has "WR: Orphan: attacking"
+			label attacking
+			action
+				set "WR: Orphan: attacking"
+			`	“我哥是辛迪加辅警安全勤务队三等二兵！”他挺起单薄胸脯自豪地呲牙一笑，显然平时没少把这套头衔念熟，“他负责稽查厂区纪律，上礼拜抓到那三个混混躲在车间抽烟上报扣了薪水。今儿多半是他们趁着厂修歇班溜出来寻仇——不敢动我哥，就专门捡我出气！”`
+				goto questions
+			label young
+			`	趁着并肩赶路的工夫他脆生生答道：“没这回事，因为我是孤儿！”见你脸上泛起诧异，他立刻解释起来，“辛迪加允许表现优秀的孤儿进厂参加见习劳动——作为回报，公司包管我们念更高质量的学校、住宽敞宿舍还有定期免费体检。”说着他小下巴翘上了天，“可不是谁都有资格进厂的，全孤儿院最机灵的那批才选得上！况且派给孤儿干的活全安全得很，绝对不碰危险大型机器，无非抡抡小铁锤、点点电烙铁，或者踩踩缝纫机之类再寻常不过的活路。`
+			`	“哎等会儿！”他猛地停步圆睁双眼仰望着您，“您肩上的徽章……您是正牌星舰舰长吧？！前些年那场天翻地覆的大会战您上过前线吗？那阵子我人在造物厂星，亲眼透过学校巨型电教大屏幕看见咱们战舰在天外和帕格黑船对轰！”`
+			choice
+				`	“没错，我就是<first> <last>舰长。”`
+					goto me
+				`	“亲手送进火海的帕格战舰倒也算不上少。”`
+					goto blew
+				`	“老实说，那场决定性总攻正是我带队打下来的。”`
+			`	“噢稍等一下！”他手忙脚乱从工装口袋摸出一块厚实防摔、外壳赫然印着“辛迪加抚幼专用终端”的旧平板，手指急促滑动检索了几秒顿时惊呼出声：“真是您——大名鼎鼎的<first> <last>舰长！天呐，太荣幸了！能同您握个手吗？”少年满脸涨红小心翼翼伸出沾满机油的小手，你含笑伸手同他握实。`
+				goto next
+			label me
+			`	“噢您等等！”他赶紧从兜里掏出那台印着“辛迪加抚幼专用终端”的耐摔旧平板猛点几下屏幕核对新闻档案，旋即仰头发出震撼尖叫：“天呐，全人类总攻真是您亲手率领冲阵的！能遇到活生生的大英雄简直三生有幸！我……我能同您握个手吗？”他期待地伸出满是油渍擦伤的小手，你郑重俯身握紧。`
+				goto next
+			label blew
+			`	“那是自然！真恨不得当年我也配属在一艘战舰甲板上，英姿飒爽迎炮保卫全人类——轰碎帕格铁壳还能拿大把军饷奖金，光想想就燃到不行！”`
+			label next
+			`	“和那帮阴险邪恶的帕格黑心鬼在星海里贴脸拼命，到底是什么滋味呀？”`
+			choice
+				`	“孩子，战争就是炼狱。我绝不会为了哄你开心替它镀上一层玫瑰色金边。”`
+					goto hell
+				`	“其实他们根本算不上邪恶。那场所谓的‘外敌侵略战争’打从一开始便是演给全人类看的一出苦肉计，为了逼着我们放下彼此间的内战屠刀——不知有多少帕格水手主动慷慨赴死，只为把人类从自取灭亡的悬崖边拉回来。”`
+				`	“指挥千舰万炮大战就像把大炮、聚变引擎和成千上万条性命化作一场太空立体棋局——那种心跳狂飙掌控星辰生死的战栗快感，这辈子再没有第二桩事能比肩。”`
+					goto chess
+				`	“能够驾驶战舰挡在人类文明与外敌炮口之间守土尽忠，是我此生无上殊荣。”`
+					goto honor
+			`	“哇……您听着简直比新闻片里最博学的战略学者还深沉！不过话说回来，若没有您这样敢于拔刀亮剑的领航舰长，帕格人的什么苦肉大计怕也收不了场吧。在我心里您依然是最棒的大英雄，舰长！”`
+				goto salute
+			label hell
+			`	“原来您也是硬熬着地狱闯过来才换来咱们今天安稳的啊……听上去倒真没英雄电影里吹得那么好玩……也许我还是老老实实咬牙读书考机械工程师算了，不开战斗艇了。唉，谁说得准呢。”`
+				goto salute
+			label chess
+			`	“辛迪加技校现在正教我们维保检修手艺，老师说再长大几岁还要挑苗子训练驾驭公司战斗艇呢！总有一天，我也要像您一样杀上星空迎击外星猛敌！”`
+				goto salute
+			label honor
+			`	“荣誉……与效忠守土吗。辛迪加虽然供我这种孤儿上学培训，可我夜里总忍不住盘算长大后去报考共和国海军学院——挣得固然不如在巨头公司卖命多，听上去却莫名高尚崇高许多。”`
+			label salute
+			`说话间已抵近机修铺大门，迎面走来一个约莫十七岁的高大少年。小格斯当即啪地立正站定，工工整整向你敬了一个明显对镜练习过千百遍的标准军礼；你嘴角微扬，郑重还礼相送。`
+			`	小格斯刚一礼毕撤手，那大男孩立刻悄没声息从后猛扑上来，一记看似凶狠、实则极尽克制生怕掐疼的锁喉揽住他脖子：“好小子又偷偷溜出抚幼生活区乱跑了吧？这次是不是又摸到太空港停机坪禁区去了？瞧你满脸青一块紫一块的刮伤！”格斯缩着脖子连声讨饶：“我错啦卡尔文哥！我就是好奇想看看大船嘛。”`
+			`	卡尔文松开手臂，转过身郑重向你道谢：“实在感谢您护了我弟弟一命。父母双亡后他就成了我世上唯一的血亲……真指望这小混蛋哪天能学乖，”他顺手掐了一把格斯脸颊，“别总凭着那股要命的好奇心到处拿小命涉险。”随后眼神骤然化作兄长的温柔怜惜，“走吧，哥先领你去医务室涂药。”`
+			`	卡尔文揽着一瘸一拐的小格斯转身步入车间廊道，临进门前还不忘回首冲你挥手道别。`
+				decline

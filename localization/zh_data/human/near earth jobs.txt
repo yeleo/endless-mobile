@@ -1,0 +1,339 @@
+# Copyright (c) 2017 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Historical field trip to <planet>"
+	job
+	repeat
+	description `这批共计 <bunks> 名的学生需在<date>前赶赴<destination>进行星际历史实地研学。校方将向你支付<payment>。`
+	passengers 15 5 .1
+	deadline
+	to offer
+		random < 10
+	source
+		attributes "deep" "paradise"
+	destination
+		distance 4 12
+		attributes "near earth"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 10000
+		dialog `学生们雀跃地一拥下船，端起终端对舷外一切奇景猛拍不停。校方财务随后向你的账户汇入了<payment>。`
+
+
+mission "To Earth Day celebration [0]"
+	name `地球日庆典`
+	job
+	repeat
+	description `请于<date>前护送<fare>前往<destination>，参加四月二十二日“地球日”庆典。报酬为<payment>。`
+	passengers 4 4 .5
+	deadline 0 2
+	to offer
+		or
+			and
+				random < 60
+				month == 2
+				day >= 6
+			and
+				random < 80
+				month == 3
+			and
+				random < 20
+				month == 4
+				day < 22
+		"days until year end" - 2 * "hyperjumps to system: Sol" > 253
+		has "landing access: Earth"
+	to fail
+		month * 100 + day >= 422
+	source
+		near "Sol" 1 15
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+	destination "Earth"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 1000 180
+		dialog `你祝福<passengers>在<planet>一切顺遂。待<payment>船费结清后，一众<passengers>各自戴好地球日纪念礼帽，拎起行囊走入空港人流。`
+
+
+mission "To Earth Day celebration [1]"
+	name `地球日庆典`
+	job
+	repeat
+	description `为筹备四月二十二日“地球日”大典，请于<date>前将<cargo>准时运抵<destination>。报酬为<payment>。`
+	cargo random 5 2 .1
+	deadline 0 2
+	to offer
+		or
+			and
+				random < 60
+				month == 2
+				day >= 6
+			and
+				random < 80
+				month == 3
+			and
+				random < 20
+				month == 4
+				day < 22
+		"days until year end" - 2 * "hyperjumps to system: Sol" > 253
+		has "landing access: Earth"
+	to fail
+		month * 100 + day >= 422
+	source
+		near "Sol" 1 15
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+	destination "Earth"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 1000 180
+		dialog `早已佩戴地球日徽饰的港务工人麻利地从船舱卸出<commodity>，并将<payment>酬劳交付于你。`
+
+
+mission "To Earth Day celebration [2]"
+	name `地球日庆典`
+	job
+	repeat
+	description `请于<date>前护送<fare>前往<destination>，参加四月二十二日“地球日”庆典。报酬为<payment>。`
+	passengers 15 5 .1
+	deadline 0 2
+	to offer
+		random < ( "passenger space" - 30 ) * 2
+		or
+			and
+				random < 60
+				month == 2
+				day >= 6
+			and
+				random < 80
+				month == 3
+			and
+				random < 20
+				month == 4
+				day < 22
+		"days until year end" - 2 * "hyperjumps to system: Sol" > 253
+		has "landing access: Earth"
+	to fail
+		month * 100 + day >= 422
+	source
+		near "Sol" 1 15
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+	destination "Earth"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 1000 120
+		dialog `你祝福<passengers>在<planet>一切顺遂。待<payment>船费结清后，一众<passengers>各自戴好地球日纪念礼帽，拎起行囊走入空港人流。`
+
+
+mission "From Earth Day celebration [0]"
+	name `地球日返程客运`
+	job
+	repeat
+	description `地球日庆典圆满落幕，请将<fare>平安送返<destination>。报酬为<payment>。`
+	passengers 4 4 .5
+	to offer
+		or
+			and
+				random < 70
+				month == 4
+				day > 22
+			and
+				random < 50
+				month == 5
+			and
+				random < 30
+				month == 6
+				day <= 22
+	source "Earth"
+	destination
+		distance 1 15
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 1000
+		dialog `乘客们纷纷感谢你将他们平安送回<planet>，你收下了<payment>船费。`
+
+
+mission "From Earth Day celebration [1]"
+	name `地球日返程客运`
+	job
+	repeat
+	description `地球日庆典圆满落幕，请将<fare>平安送返<destination>。报酬为<payment>。`
+	passengers 4 4 .3
+	to offer
+		or
+			and
+				random < 50
+				month == 4
+				day > 22
+			and
+				random < 30
+				month == 5
+			and
+				random < 10
+				month == 6
+				day <= 22
+	source "Earth"
+	destination
+		distance 1 15
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 1000
+		dialog `乘客们纷纷感谢你将他们平安送回<planet>，你收下了<payment>船费。`
+
+
+mission "From Earth Day celebration [2]"
+	name `地球日返程客运`
+	job
+	repeat
+	description `地球日庆典圆满落幕，请将<fare>平安送返<destination>。报酬为<payment>。`
+	passengers 15 5 .1
+	to offer
+		random < ( "passenger space" - 30 ) * 2
+		or
+			and
+				random < 50
+				month == 4
+				day > 22
+			and
+				random < 30
+				month == 5
+			and
+				random < 10
+				month == 6
+				day <= 22
+	source "Earth"
+	destination
+		distance 1 15
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 1000 100
+		dialog `乘客们纷纷感谢你将他们平安送回<planet>，你收下了<payment>船费。`
+
+
+mission "Transport farmers to Mars"
+	job
+	repeat
+	description `这群共计 <bunks> 名的工厂工人渴望辞去流水线营生，前往<planet>垦荒务农重启人生。他们凑出了<payment>路费雇你摆渡一程。`
+	passengers 2 2 .8
+	to offer
+		random < 50
+		has "landing access: Mars"
+	source "Earth"
+	destination "Mars"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		dialog `你祝福这批新晋农人在<planet>落地生根、风调雨顺，随后收下了<payment>船费。`
+
+
+mission "Transport tourists to Luna"
+	job
+	repeat
+	description `这家人共 <bunks> 口人慕名想去月球瞻仰人类航天史上的古老圣地遗迹，愿支付<payment>作为往返星旅酬金。`
+	passengers 2 2 .8
+	to offer
+		random < 50
+		has "landing access: Luna"
+	source "Earth"
+	destination "Luna"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		dialog `你祝这家人于<planet>游览愉快，随即收下了<payment>旅费。`
+
+mission "Transport seasonal workers to Earth"
+	job
+	repeat
+	description `这批共计 <bunks> 名的季节性农工忙完星外农季，正寻船买票返归故乡地球，他们愿付给你<payment>船费。`
+	passengers 2 2 .8
+	to offer
+		random < 50
+		has "landing access: Earth"
+	source "Mars"
+	destination "Earth"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		dialog `你祝愿这群风尘仆仆的工友于<planet>前程无忧，随手收妥了<payment>船费。`
+
+
+mission "Tycho Crater Shipyards Shipment [0]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往共和国海军船坞核心下属“第谷环形山造船厂”所在地<destination>。酬金为<payment>。`
+	cargo "武器装备" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+	source
+		near Sol 2 10
+		attributes factory
+	destination Luna
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Tycho Crater Shipyards Shipment [1]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往共和国海军船坞核心下属“第谷环形山造船厂”所在地<destination>。酬金为<payment>。`
+	cargo "Ship Alloys" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+	source
+		near Sol 2 10
+		attributes factory mining
+	destination Luna
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Tycho Crater Shipyards Shipment [2]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往共和国海军船坞核心下属“第谷环形山造船厂”所在地<destination>。酬金为<payment>。`
+	cargo "Ship Systems" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+	source
+		near Sol 2 10
+		attributes factory
+	destination Luna
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"

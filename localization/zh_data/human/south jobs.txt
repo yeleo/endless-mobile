@@ -1,0 +1,362 @@
+# Copyright (c) 2017 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Pirate Occupation [0]"
+	name `清剿盘踞<system>星系的海盗`
+	minor
+	repeat
+	description `一小股海盗近来公然盘踞<system>星系劫道，当地政府紧急悬赏求援。请于<date>前彻底肃清该星系内的这股海盗并着陆<planet>，即可领取<payment>悬赏。`
+	deadline
+	to offer
+		random < 5
+		"combat rating" > 100
+	source
+		not government "Pirate"
+		attributes "south" "rim"
+	destination
+		not government "Pirate" "Quarg"
+		distance 2 3
+		attributes "south"
+	npc
+		government "Militia"
+		personality heroic
+		fleet "Small Militia"
+	npc
+		government "Militia"
+		personality heroic staying
+		system destination
+		fleet "Small Militia"
+	npc evade
+		government "Pirate"
+		personality heroic staying target harvests plunders
+		system destination
+		fleet "Small Southern Pirates" 3
+	on offer
+		conversation "pirate occupation"
+	on visit
+		dialog phrase "generic pirate fleet battle on visit"
+	on complete
+		payment 100000
+		dialog phrase "generic pirate attack payment dialog"
+
+mission "Pirate Occupation [1]"
+	name `清剿盘踞<system>星系的海盗`
+	minor
+	repeat
+	description `一伙嚣张海盗盘踞<system>星系横行霸道，当地政府发布联合清剿悬赏。请于<date>前将这伙匪舰击溃并降落<planet>，酬金为<payment>。`
+	deadline
+	to offer
+		random < 5
+		"combat rating" > 200
+	source
+		not government "Pirate"
+		attributes "south" "rim"
+	destination
+		not government "Pirate" "Quarg"
+		distance 2 3
+		attributes "south"
+	npc
+		government "Militia"
+		personality heroic
+		fleet "Small Militia" 2
+	npc
+		government "Militia"
+		personality heroic staying
+		system destination
+		fleet "Small Militia"
+	npc evade
+		government "Pirate"
+		personality heroic staying target harvests plunders
+		system destination
+		fleet "Small Southern Pirates" 2
+		fleet "Large Southern Pirates"
+	on offer
+		conversation "pirate occupation"
+	on visit
+		dialog phrase "generic pirate fleet battle on visit"
+	on complete
+		payment 150000
+		dialog phrase "generic pirate attack payment dialog"
+
+mission "Pirate Occupation [2]"
+	name `清剿盘踞<system>星系的海盗`
+	minor
+	repeat
+	description `一支庞大的凶悍海盗帮派竟霸占了整座<system>星系，当地政局迫于战火急发高额悬赏。请于<date>前清剿匪帮全军并降落<planet>交差，报酬为<payment>。`
+	deadline
+	to offer
+		random < 5
+		"combat rating" > 300
+	source
+		not government "Pirate"
+		attributes "south" "rim"
+	destination
+		not government "Pirate" "Quarg"
+		distance 2 3
+		attributes "south"
+	npc
+		government "Militia"
+		personality heroic
+		fleet "Large Militia"
+		fleet "Small Militia"
+	npc
+		government "Militia"
+		personality heroic staying
+		system destination
+		fleet "Small Militia"
+	npc evade
+		government "Pirate"
+		personality heroic staying target harvests plunders
+		system destination
+		fleet "Large Southern Pirates" 3
+	on offer
+		conversation "pirate occupation"
+	on visit
+		dialog phrase "generic pirate fleet battle on visit"
+	on complete
+		payment 200000
+		dialog phrase "generic pirate attack payment dialog"
+
+conversation "pirate occupation"
+	`忽然舱外传来一阵急促喧哗与呼喊，大群飞行员正狂奔赶向各自战舰：“<destination>遭到成编海盗舰队强占围困！当地请求一切在<date>前能赶赴火线的武装舰船火速参战协防！”出手相助多半能从<planet>当局那儿捞上一笔厚赏，但也绝不失为送命的一条捷径。`
+	choice
+		`	（明哲保身，不去淌这趟浑水。）`
+			decline
+		`	（加足马力，投入协防编队！）`
+	`几名志愿民兵飞行员早已集结就位迎击匪帮，你并入阵型之中，默默将主炮与护盾推至临战状态……`
+		accept
+
+
+
+mission "Sketchy Cargo [0]"
+	name `送达<planet>的货件`
+	job
+	repeat
+	description `将这批重达 <tons> 的神秘货物运抵<destination>。报酬为<payment>。`
+	cargo "无标识货箱" 5 2 .1
+	to offer
+		random < 15
+	source
+		attributes "south"
+	destination
+		distance 2 10
+		attributes "south"
+	on accept
+		dialog `你循着任务密电坐标摸到一幢宛如早已废弃的老仓库，几排全无任何物流铭牌的白板货箱静静码在角落。搬箱入舱时，你总隐约感觉暗处有几双眼睛正在死死盯梢。`
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog `你把那批毫无标识的箱货卸入一间与出发地如出一辙的冷僻仓库。当最后一只板箱离舱落地，一名严实裹在黑斗篷里的接应者默默递来一笔<payment>现款。`
+
+mission "Sketchy Cargo [1]"
+	name `送达<planet>的货件`
+	job
+	repeat
+	description `将这批重达 <tons> 的神秘货物运抵<destination>。报酬为<payment>。`
+	cargo "无标识货箱" 25 2 .05
+	to offer
+		random < 10
+	source
+		attributes "south"
+	destination
+		distance 2 10
+		attributes "south"
+	on accept
+		dialog `你循着任务密电坐标摸到一幢宛如早已废弃的老仓库，几排全无任何物流铭牌的白板货箱静静码在角落。搬箱入舱时，你总隐约感觉暗处有几双眼睛正在死死盯梢。`
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog `你把那批毫无标识的箱货卸入一间与出发地如出一辙的冷僻仓库。当最后一只板箱离舱落地，一名严实裹在黑斗篷里的接应者默默递来一笔<payment>现款。`
+
+
+
+mission "Sketchy Passenger [0]"
+	name `前往<planet>的客运`
+	job
+	repeat
+	description `护送这批<fare>神秘来客前往<destination>。报酬为<payment>。`
+	passengers 2 10 .9
+	to offer
+		random < 15
+	source
+		attributes "south"
+	destination
+		distance 2 10
+		attributes "south"
+		not attributes "station"
+	on accept
+		dialog `你照着联络暗语费了近一个钟头周折，才在僻静处撞见这批乘客。他们紧跟在你身后登船时，一路上都在压低嗓门互相耳语交谈，可惜细碎得完全辨不清只言片语。`
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 2000 160
+		dialog `乘客们执意要求避开喧闹的主太空港区，改在偏僻边缘降落。刚一开舱，他们便将<payment>塞入你手心，旋即以惊人的敏捷身法闪出港区消失得无影无踪。`
+
+mission "Sketchy Passenger [1]"
+	name `前往<planet>的客运`
+	job
+	repeat
+	description `护送这批<fare>神秘来客前往<destination>。报酬为<payment>。`
+	passengers 2 10 .7
+	to offer
+		random < 10
+	source
+		attributes "south"
+	destination
+		distance 2 10
+		attributes "south"
+		not attributes "station"
+	on accept
+		dialog `你照着联络暗语费了近一个钟头周折，才在僻静处撞见这批乘客。他们紧跟在你身后登船时，一路上都在压低嗓门互相耳语交谈，可惜细碎得完全辨不清只言片语。`
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 2000 160
+		dialog `乘客们执意要求避开喧闹的主太空港区，改在偏僻边缘降落。刚一开舱，他们便将<payment>塞入你手心，旋即以惊人的敏捷身法闪出港区消失得无影无踪。`
+
+mission "Delta V Shipment [0]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往银河南缘重磅导弹与推进器巨头“三角洲动力（Delta V）公司”总部所在地<destination>。报酬为<payment>。`
+	cargo "舰用特种合金" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Solace"
+	source
+		near Pherkad 2 15
+		attributes factory
+		not government "Pirate"
+	destination Solace
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Delta V Shipment [1]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往银河南缘重磅导弹与推进器巨头“三角洲动力（Delta V）公司”总部所在地<destination>。报酬为<payment>。`
+	cargo Electronics 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Solace"
+	source
+		near Pherkad 2 15
+		attributes factory
+		not government "Pirate"
+	destination Solace
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Tarazed Shipyards Shipment [0]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往南疆首屈一指造船巨头“塔拉泽德造船厂”所在地<planet>。报酬为<payment>。`
+	cargo "武器装备" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Wayfarer"
+	source
+		near Tarazed 2 10
+		attributes factory
+	destination Wayfarer
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Tarazed Shipyards Shipment [1]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往南疆首屈一指造船巨头“塔拉泽德造船厂”所在地<planet>。报酬为<payment>。`
+	cargo "Ship Alloys" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Wayfarer"
+	source
+		near Tarazed 2 10
+		attributes factory mining
+	destination Wayfarer
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Tarazed Shipyards Shipment [2]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往南疆首屈一指造船巨头“塔拉泽德造船厂”所在地<planet>。报酬为<payment>。`
+	cargo "Ship Systems" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Wayfarer"
+	source
+		near Tarazed 2 10
+		attributes factory mining
+	destination Wayfarer
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Tarazed Systems Shipment [0]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往南方人类疆域久负盛名的设备设计大厂“塔拉泽德系统”所在地<planet>。报酬为<payment>。`
+	cargo "舰用特种合金" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Wayfarer"
+	source
+		near Tarazed 2 10
+		attributes factory mining
+	destination Wayfarer
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Tarazed Systems Shipment [1]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往南方人类疆域久负盛名的设备设计大厂“塔拉泽德系统”所在地<planet>。报酬为<payment>。`
+	cargo Electronics 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Wayfarer"
+	source
+		near Tarazed 2 10
+		attributes factory
+	destination Wayfarer
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"

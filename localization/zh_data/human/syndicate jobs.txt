@@ -1,0 +1,814 @@
+# Copyright (c) 2014 by Michael Zahniser and Nate Graham
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+mission "Transport executive to <planet>"
+	job
+	repeat
+	deadline
+	description `一名辛迪加高层主管急需一艘宽敞舒适的座驾，确保他能在<date>前赶抵<destination>出席紧要会议。报酬为<payment>。`
+	passengers 1
+	to offer
+		random < 20
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		government "Syndicate"
+	destination
+		distance 3 15
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent" "Quarg"
+		attributes "paradise" "wealthy" "core" "near earth"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 5000 250
+		dialog `那名辛迪加高管拎着考究的公文箱连一句再见都懒得客套，一阵风般急匆匆甩开舱门走下舷梯。你事后收取了<payment>旅费。`
+
+
+mission "Corporate retreat to <planet stopovers>"
+	job
+	repeat
+	deadline
+	description `一支共计 <bunks> 人的企业高工团队需赴<stopovers>参加团建静修，随后再于<date>前接回<origin>。他们对旅途起居挑剔备至，飞船必须备有高规格奢华客舱。报酬为<payment>。`
+	passengers 3 10 .56
+	to offer
+		random < 20
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		government "Syndicate"
+	stopover
+		attributes "quarg" "volcanic" "frontier" "north" "south"
+		not attributes "station" "military"
+		distance 3 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent" "Quarg"
+	on stopover
+		dialog `这几天你的船舱简直沦为工业力学学术论坛，终日萦绕着载荷验算、抗拉极限与热力学边界的激烈争辩。眼看工程团呼啦啦迈出舱口赶往异域风景度假山庄，你顿时如释重负贪享片刻清静，并着手准备返航<origin>。`
+	on complete
+		payment 3000 160
+		dialog `工程团队主管致谢这趟舒适平稳的星旅，随即批复签发了<payment>酬金。`
+
+
+mission "Large Corporate retreat"
+	name `企业团建：前往<planet stopovers>`
+	job
+	repeat
+	deadline
+	description `一支共计 <bunks> 人的企业高工团队需赴<stopovers>参加团建静修，随后再于<date>前接回<origin>。他们对旅途起居挑剔备至，飞船必须备有高规格奢华客舱。报酬为<payment>。`
+	passengers 20 6 .15
+	to offer
+		random < 20
+		random < ( "passenger space" - 25 ) * 2
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		government "Syndicate"
+	stopover
+		attributes "quarg" "volcanic" "frontier" "north" "south"
+		not attributes "station" "military"
+		distance 3 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent" "Quarg"
+	on stopover
+		dialog `这几天你的船舱简直沦为工业力学学术论坛，终日萦绕着载荷验算、抗拉极限与热力学边界的激烈争辩。眼看工程团呼啦啦迈出舱口赶往异域风景度假山庄，你顿时如释重负贪享片刻清静，并着手准备返航<origin>。`
+	on complete
+		payment 130000 110
+		dialog `工程团队主管致谢这趟舒适平稳的星旅，随即批复签发了<payment>酬金。`
+
+
+mission "Corporate espionage"
+	description `目标舰船“<npc>”不日即将跃迁进入本星系。请将其拦截并对其货舱执行精细扫描，取证数据后请于<date>前亲自送交<destination>的辛迪加研究员手中，报酬为<payment>。`
+	job
+	deadline 1 3
+	repeat
+	to offer
+		random < 10
+	source
+		government Republic Syndicate Neutral
+	destination
+		government Syndicate
+		attributes research
+		distance 3 12
+	npc "scan cargo"
+		government Merchant
+		personality fleeing uninterested entering target
+		fleet
+			names "civilian"
+			variant
+				"Scout"
+			variant
+				"Bounder"
+		dialog `你成功捕获了“<npc>”号货舱的全部详尽扫描波形！动身赶往<planet>交差吧。`
+	on complete
+		dialog `你刚传出扫描数据包便收获对方一阵欣喜若狂的赞叹，同时到账<payment>报酬。正要切断通信频道时，话筒背景隐约传来一句雀跃欢呼：“太值了！这下至少省掉咱们几个月的研发试错工期！”`
+		payment 50000
+
+
+mission "Document delivery to <planet>"
+	job
+	repeat
+	description `请将重达 <tons> 的寻常纸质档案文书运抵<destination>。报酬为<payment>。`
+	cargo "普通档案文件" 1 16 .69
+	to offer
+		random < 10
+	source
+		government Syndicate
+	destination
+		distance 3 20
+		government Republic "Free Worlds" Syndicate Neutral
+		attributes factory mining "dirt belt"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 5000 170
+		dialog `货舱闸门才刚滑开，几名衣冠楚楚、却沉默如铁的神秘专员便直接将整排文件箱送上了一条早已架设在你停机位侧畔的传送带——令你愕然的是，纸箱沿着履带一路滚进深处，竟当场化作工业焚化炉里的滚滚赤焰！你按约拿走了<payment>酬金。`
+
+
+mission "Waste recycling on <planet>"
+	job
+	repeat
+	description `“辛迪加系统”诚募勇于担当的先锋船长加盟本公司“新绿行动计划”！请将重达 <tons> 的可再生<commodity>送往我方设于<destination>的专用生态处理基地。酬金为<payment>。`
+	cargo "Garbage" 5 2 .1
+	to offer
+		random < 20
+	source
+		government Syndicate
+	destination
+		distance 3 10
+		government Syndicate
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 2000
+		dialog `你依指令着陆<planet>，将那整舱散发着毁灭性恶臭的<commodity>精准卸在一栋平平无奇的办公楼门前。飞船刚刚升空离地，尾摄镜头就清晰拍到一个膀大腰圆的辛迪加职员冲出大门、朝着你的尾焰疯狂挥拳咆哮。更耐人寻味的是，账上入账的<payment>居然划拨自<origin>上的联络人，而非<planet>本地任何部门。`
+
+
+mission "Rush fuel Delivery"
+	name `加急核燃料运抵<planet>`
+	job
+	repeat
+	deadline
+	description `<destination>一座民用发电反应堆燃料即将告罄，务必于<date>前急送<cargo>入港救场。酬金为<payment>。`
+	cargo "Heavy Metals" 10 2 .1
+	to offer
+		random < 20
+		"cargo space" > 15
+	source
+		government Syndicate
+	destination
+		distance 3 10
+		government Syndicate
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 20000
+		dialog `你在拔地百丈、宛如钢铁山岳的核能枢纽装卸坞门内妥善交割了这批<commodity>，并结清<payment>运费。`
+
+
+mission "Rush equipment Delivery"
+	name `加急设备运抵<planet>`
+	job
+	repeat
+	deadline
+	description `<destination>的辛迪加工程班组十万火急，须在<date>前收到这批重达 <tons> 的特制<commodity>。报酬为<payment>。`
+	cargo "Equipment" 5 2 .15
+	to offer
+		random < 20
+	source
+		government Syndicate
+	destination
+		distance 3 10
+		government Syndicate
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 9000
+		dialog `你在拔地百丈、宛如钢铁山岳的核能枢纽装卸坞门内妥善交割了这批<commodity>，并结清<payment>运费。`
+
+
+mission "Syndicate target practice [0]"
+	name `辛迪加实战靶舰演练`
+	job
+	repeat
+	description `前往<system>星系击瘫测试用无人靶舰并扫描其货舱以采集战损试验数据，随后降落<planet>交卷。警告：为还原贴近实战的对抗强度，靶舰已预设全套自卫还击逻辑。报酬为<payment>。`
+	source
+		government Syndicate
+	destination
+		distance 1 3
+		government Syndicate
+	to offer
+		random < 20
+		"combat rating" > 5
+		"combat rating" < 50
+		"destroyed Syndicate target ship" < 3
+	npc save disable "scan cargo"
+		government "Test Dummy"
+		personality disables staying heroic target
+		system destination
+		ship "Berserker Test Dummy" "Syndicate Test Vessel"
+		dialog `你对失去动力的靶舰逐寸扫测并详尽记录下所有装甲毁伤读数。是时候降落<planet>交付试验报告了。`
+	on visit
+		dialog `你还没在<system>星系击瘫靶舰并完成货舱扫描呢！请务必折返补齐这两道实测步骤，再来此处结算酬金。`
+	on abort
+		# No penalty
+	on fail
+		dialog `靶舰已被彻底击毁！愤怒的辛迪加督办官员当即通电向你开出<payment>违约罚单，并严厉警告：若再有毁坏贵重实验平台的疏失，将永久取消你的合作资格。`
+		"destroyed Syndicate target ship" ++
+		"reputation: Syndicate" --
+		fine 160000
+	on complete
+		payment 80000
+		dialog `你将实测战损数据发回翘首以盼的工程师团队手中，顺理成章领走<payment>佣金。`
+
+
+mission "Syndicate target practice [1]"
+	name `辛迪加实战靶舰演练`
+	job
+	repeat
+	description `前往<system>星系击瘫测试用无人靶舰并扫描其货舱以采集战损试验数据，随后降落<planet>交卷。警告：为还原贴近实战的对抗强度，靶舰已预设全套自卫还击逻辑。报酬为<payment>。`
+	source
+		government Syndicate
+	destination
+		distance 1 3
+		government Syndicate
+	to offer
+		random < 20
+		"combat rating" > 50
+		"combat rating" < 250
+		"destroyed Syndicate target ship" < 3
+	npc save disable "scan cargo"
+		government "Test Dummy"
+		personality disables staying heroic target
+		system destination
+		ship "Quicksilver Test Dummy" "Syndicate Test Vessel"
+		dialog `你对失去动力的靶舰逐寸扫测并详尽记录下所有装甲毁伤读数。是时候降落<planet>交付试验报告了。`
+	on visit
+		dialog `你还没在<system>星系击瘫靶舰并完成货舱扫描呢！请务必折返补齐这两道实测步骤，再来此处结算酬金。`
+	on abort
+		# No penalty
+	on fail
+		dialog `靶舰已被彻底击毁！愤怒的辛迪加督办官员当即通电向你开出<payment>违约罚单，并严厉警告：若再有毁坏贵重实验平台的疏失，将永久取消你的合作资格。`
+		"destroyed Syndicate target ship" ++
+		"reputation: Syndicate" --
+		fine 300000
+	on complete
+		payment 150000
+		dialog `你将实测战损数据发回翘首以盼的工程师团队手中，顺理成章领走<payment>佣金。`
+
+
+mission "Syndicate target practice [2]"
+	name `辛迪加实战靶舰演练`
+	job
+	repeat
+	description `前往<system>星系击瘫测试用无人靶舰并扫描其货舱以采集战损试验数据，随后降落<planet>交卷。警告：为还原贴近实战的对抗强度，靶舰已预设全套自卫还击逻辑。报酬为<payment>。`
+	source
+		government Syndicate
+	destination
+		distance 1 3
+		government Syndicate
+	to offer
+		random < 20
+		"combat rating" > 200
+		"combat rating" < 1000
+		"destroyed Syndicate target ship" < 3
+	npc save disable "scan cargo"
+		government "Test Dummy"
+		personality disables staying heroic target
+		system destination
+		ship "Splinter Test Dummy" "Syndicate Test Vessel"
+		dialog `你对失去动力的靶舰逐寸扫测并详尽记录下所有装甲毁伤读数。是时候降落<planet>交付试验报告了。`
+	on visit
+		dialog `你还没在<system>星系击瘫靶舰并完成货舱扫描呢！请务必折返补齐这两道实测步骤，再来此处结算酬金。`
+	on abort
+		# No penalty
+	on fail
+		dialog `靶舰已被彻底击毁！愤怒的辛迪加督办官员当即通电向你开出<payment>违约罚单，并严厉警告：若再有毁坏贵重实验平台的疏失，将永久取消你的合作资格。`
+		"destroyed Syndicate target ship" ++
+		"reputation: Syndicate" --
+		fine 520000
+	on complete
+		payment 260000
+		dialog `你将实测战损数据发回翘首以盼的工程师团队手中，顺理成章领走<payment>佣金。`
+
+
+mission "Syndicate target practice [3]"
+	name `辛迪加实战靶舰演练`
+	job
+	repeat
+	description `前往<system>星系击瘫测试用无人靶舰并扫描其货舱以采集战损试验数据，随后降落<planet>交卷。警告：为还原贴近实战的对抗强度，靶舰已预设全套自卫还击逻辑。报酬为<payment>。`
+	source
+		government Syndicate
+	destination
+		distance 1 3
+		government Syndicate
+	to offer
+		random < 20
+		"combat rating" > 1000
+		"destroyed Syndicate target ship" < 3
+	npc save disable "scan cargo"
+		government "Test Dummy"
+		personality disables staying heroic target
+		system destination
+		ship "Vanguard Test Dummy" "Syndicate Test Vessel"
+		dialog `你对失去动力的靶舰逐寸扫测并详尽记录下所有装甲毁伤读数。是时候降落<planet>交付试验报告了。`
+	on visit
+		dialog `你还没在<system>星系击瘫靶舰并完成货舱扫描呢！请务必折返补齐这两道实测步骤，再来此处结算酬金。`
+	on abort
+		# No penalty
+	on fail
+		dialog `靶舰已被彻底击毁！愤怒的辛迪加督办官员当即通电向你开出<payment>违约罚单，并严厉警告：若再有毁坏贵重实验平台的疏失，将永久取消你的合作资格。`
+		"destroyed Syndicate target ship" ++
+		"reputation: Syndicate" --
+		fine 800000
+	on complete
+		payment 400000
+		dialog `你将实测战损数据发回翘首以盼的工程师团队手中，顺理成章领走<payment>佣金。`
+
+ship "Berserker" "Berserker Test Dummy"
+	add attributes
+		"automaton" 1
+		"self destruct" 1
+
+ship "Quicksilver" "Quicksilver Test Dummy"
+	add attributes
+		"automaton" 1
+		"self destruct" 1
+
+ship "Splinter" "Splinter Test Dummy"
+	add attributes
+		"automaton" 1
+		"self destruct" 1
+
+ship "Vanguard" "Vanguard Test Dummy"
+	add attributes
+		"automaton" 1
+		"self destruct" 1
+
+
+mission "Syndicate Prisoner Transport [0]"
+	name `押送受软禁高管`
+	job
+	repeat
+	description `将一名已遭起诉的企业白领嫌犯连同他的随身助手、豪华律师团及<cargo>私产行装一道送往<planet>接受“居家软禁”静候庭审。此公对星旅座舱规格颇为考究，报酬为<payment>。`
+	cargo "Luxury Goods" 1 10
+	passengers 5 12
+	source
+		government "Syndicate"
+		attributes "urban"
+	destination
+		distance 2 10
+		government "Syndicate"
+		attributes "wealthy"
+		attributes "frontier"
+	to offer
+		random < 5
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment 10000 200
+		dialog `那位高管满面春风仿佛刚度完假般悠然踱下舷梯；临走前一位西装笔挺的律师掏出<payment>交给你，嘴里还不忘压着嗓子警告——但凡在船上听见哪怕半点风吹草动敢吐出去半个字，诽谤讼棍立刻招呼上门。`
+
+
+mission "Syndicate Prisoner Transport [1]"
+	name `押送定罪破坏分子`
+	job
+	repeat
+	description `将一名已判有罪的工业破坏案重犯押送往<planet>服刑。途中必须关押在合格的押解囚舱之内。酬金为<payment>。`
+	passengers 1
+	source
+		government "Syndicate"
+		not attributes "military"
+	destination
+		distance 2 10
+		government "Syndicate"
+		attributes "military"
+	to offer
+		random < 15
+	to accept
+		has "outfit (installed): Brig"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 200
+		dialog `一队全副武装的警卫粗暴地架起犯人拖拽出舱——那份狠劲显然远超必要限度。你默默签收了<payment>佣金。`
+
+
+mission "Syndicate Prisoner Transport [2]"
+	name `押送定罪商业间谍`
+	job
+	repeat
+	description `将这一批共 <bunks> 名已定罪的商业间谍押运往<planet>交付执行刑期。行船期间需使用制式合规押囚拘禁舱。报酬为<payment>。`
+	passengers 3 5
+	source
+		government "Syndicate"
+		not attributes "military"
+	destination
+		distance 2 10
+		government "Syndicate"
+		attributes "military"
+	to offer
+		random < 15
+	to accept
+		has "outfit (installed): Brig"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 15000 175
+		dialog `一队警卫押解着这批脚踝串起长串沉重电子镣铐的囚犯挨个走下舷梯。你随后收到<payment>押运费。`
+
+
+mission "Syndicate Prisoner Transport [3]"
+	name `押送遭拘押抗议者`
+	job
+	repeat
+	description `将这批共 <bunks> 名被捕抗议者送往<planet>关押候审（控以煽动暴乱罪）。船只须配备合标囚犯转运羁押设施。报酬为<payment>。`
+	passengers 10 40 .9
+	source
+		government "Syndicate"
+		attributes "urban"
+		not attributes "military"
+	destination
+		distance 2 10
+		government "Syndicate"
+		attributes "military"
+	to offer
+		random < 15
+	to accept
+		has "outfit (installed): Brig"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 150
+		dialog `被押下船时他们身上仍穿着普通市民衣衫，裸露的皮肤上清晰可见拘捕留下的青紫瘀伤。你冷冷清点收下了<payment>费用。`
+
+
+mission "Syndicate Prisoner Transport [4]"
+	name `押送遭拘押劳工组织者`
+	job
+	repeat
+	description `将这批共计 <bunks> 名被捕劳工组织骨干押往<planet>，作为疑似恐怖分子接受“甄别审查”。途中须配足合标羁押监舱。酬金为<payment>。`
+	passengers 3 10 .56
+	source
+		government "Syndicate"
+		attributes "factory" "farming" "mining"
+		not attributes "military"
+	destination
+		distance 2 10
+		government "Syndicate"
+		attributes "military"
+	to offer
+		random < 10
+	to accept
+		has "outfit (installed): Brig"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 15000 200
+		dialog `哪怕被武装守卫强行拖拽入闸，这群工会组织者依旧昂首不屈，其中一名汉子扭头朝着你怒声大骂“工贼走狗”。你沉默接过<payment>汇款回执。`
+
+
+mission "Return Syndicate Prisoners [0]"
+	name `接回解除软禁的高管`
+	job
+	repeat
+	description `将那位获判无罪释放的高管连同秘书、律师团队及随身携带的<cargo>送回故乡<planet>。行程对座舱舒适水准有明确要求。酬金为<payment>。`
+	cargo "Luxury Goods" 1 10
+	passengers 3 10 .56
+	source
+		government "Syndicate"
+		attributes "wealthy"
+		attributes "frontier"
+	destination
+		distance 2 10
+		government "Syndicate"
+		attributes "urban"
+	to offer
+		random < 5
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment 20000 200
+		dialog `那名高管脸上挂着志得意满的冷笑，大摇大摆穿过VIP快速通关通道扬长而去。怀抱一摞厚厚公文的律师停步向你交付了<payment>酬劳。`
+
+
+mission "Return Syndicate Prisoners [1]"
+	name `送回获释抗议者`
+	job
+	repeat
+	description `将这 <bunks> 名终于获释的抗议者从<origin>羁押地护送返回故土<planet>。报酬为<payment>。`
+	passengers 10 40 .9
+	source
+		government "Syndicate"
+		attributes "military"
+	destination
+		distance 2 10
+		government "Syndicate"
+		attributes "urban"
+		not attributes "military"
+	to offer
+		random < 15
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 5000 100
+		dialog `下船前这批重获自由的抗议者紧张不安地四下张望太空港口，生怕背后仍有暗哨盯防。你领取了<payment>费用。`
+
+
+mission "Return Syndicate Prisoners [2]"
+	name `送回获释劳工组织者`
+	job
+	repeat
+	description `将这 <bunks> 名经受过<origin>漫长牢狱之灾的劳工组织者送返家乡<planet>。报酬为<payment>。`
+	passengers 3 15 .9
+	source
+		government "Syndicate"
+		attributes "military"
+	destination
+		distance 2 10
+		government "Syndicate"
+		attributes "factory" "farming" "mining"
+		not attributes "military"
+	to offer
+		random < 10
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 5000 100
+		dialog `重见天日的工会骨干们在漫长囚禁中个个消瘦得脱了形。走下舷梯那刻，其中一人缓缓仰面面向长空，仿佛渴望把每一缕星光沐浴进久闭的心房。你收下了<payment>费用。`
+
+
+mission "Syndicated Shipyards Shipment [0]"
+	name `运往<planet>的货运委托`
+	description `位列人类疆域顶级巨头的“辛迪加造船厂”委托独立船长向<destination>紧急补仓运送<cargo>，以保障生产线物料充裕。酬金为<payment>。`
+	cargo "武器装备" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Foundry"
+	source
+		near Achernar 2 10
+		attributes core factory
+		not government "Pirate"
+	destination Foundry
+	npc
+		government Pirate
+		personality heroic harvests plunders
+		fleet "Small Core Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Syndicated Shipyards Shipment [1]"
+	name `运往<planet>的货运委托`
+	description `位列人类疆域顶级巨头的“辛迪加造船厂”委托独立船长向<destination>紧急补仓运送<cargo>，以保障生产线物料充裕。酬金为<payment>。`
+	cargo "Ship Alloys" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Foundry"
+	source
+		near Achernar 2 10
+		attributes core mining
+		not government "Pirate"
+	destination Foundry
+	npc
+		government Pirate
+		personality heroic harvests plunders
+		fleet "Small Core Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Syndicated Shipyards Shipment [2]"
+	name `运往<planet>的货运委托`
+	description `位列人类疆域顶级巨头的“辛迪加造船厂”委托独立船长向<destination>紧急补仓运送<cargo>，以保障生产线物料充裕。酬金为<payment>。`
+	cargo "Ship Systems" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Foundry"
+	source
+		near Achernar 2 10
+		attributes core factory
+		not government "Pirate"
+	destination Foundry
+	npc
+		government Pirate
+		personality heroic harvests plunders
+		fleet "Small Core Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Syndicated Shipyards Shipment [3]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往人类世界最大规模造舰基地之一“辛迪加造船厂”所在地<destination>。酬金为<payment>。`
+	cargo "Ship Alloys" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Foundry"
+	source
+		near Achernar 2 10
+		attributes core factory
+		not government "Pirate"
+	destination Foundry
+	npc
+		government Pirate
+		personality heroic harvests plunders
+		fleet "Small Core Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Syndicated Systems Shipment [0]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往全人类疆域第一大舰载设备制造巨人“辛迪加系统”总部所在地<destination>。酬金为<payment>。`
+	cargo Electronics 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Hephaestus"
+	source
+		near Markab 2 10
+		attributes core factory
+		not government "Pirate"
+	destination Hephaestus
+	npc
+		government Pirate
+		personality heroic harvests plunders
+		fleet "Small Core Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Syndicated Systems Shipment [1]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往全人类疆域第一大舰载设备制造巨人“辛迪加系统”总部所在地<destination>。酬金为<payment>。`
+	cargo Metal 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Hephaestus"
+	source
+		near Markab 2 10
+		attributes core mining factory
+		not government "Pirate"
+	destination Hephaestus
+	npc
+		government Pirate
+		personality heroic harvests plunders
+		fleet "Small Core Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Megaparsec Shipment [0]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往以灵动轻巧构型著称的船企“百万秒差距公司”所在地<destination>。酬金为<payment>。`
+	cargo "武器装备" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Sunracer"
+	source
+		near Mirfak 2 10
+		attributes core factory
+		not government "Pirate"
+	destination Sunracer
+	npc
+		government Pirate
+		personality heroic harvests plunders
+		fleet "Small Core Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Megaparsec Shipment [1]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往以灵动轻巧构型著称的船企“百万秒差距公司”所在地<destination>。酬金为<payment>。`
+	cargo "Ship Alloys" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Sunracer"
+	source
+		near Mirfak 2 10
+		attributes core mining factory
+		not government "Pirate"
+	destination Sunracer
+	npc
+		government Pirate
+		personality heroic harvests plunders
+		fleet "Small Core Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Megaparsec Shipment [2]"
+	name `运往<planet>的货运委托`
+	description `将<cargo>运往以灵动轻巧构型著称的船企“百万秒差距公司”所在地<destination>。酬金为<payment>。`
+	cargo "Ship Systems" 5 2 .1
+	job
+	repeat
+	to offer
+		random < 10
+		has "landing access: Sunracer"
+	source
+		near Mirfak 2 10
+		attributes core mining factory
+		not government "Pirate"
+	destination Sunracer
+	npc
+		government Pirate
+		personality heroic harvests plunders
+		fleet "Small Core Pirates"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 0 160
+		dialog phrase "generic cargo delivery payment"
+
+mission "Syndicate Hovercraft Racer Transport"
+	name `护送竞速手前往<planet>`
+	description `请于<date>前将一名竞速飞手及其悬浮赛艇送抵<destination>参赛，酬金为<payment>。`
+	passengers 1
+	cargo "辛迪加竞速悬浮艇" 1
+	job
+	repeat
+	deadline
+	to offer
+		random < 6
+		has "landing access: Sunracer"
+	source
+		government "Syndicate"
+		not near "Mirfak" 4
+	destination Sunracer
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment
+		dialog `你将竞速飞手与悬浮赛艇稳妥卸进泊位，如数收下了<payment>运费。`
+
+mission "Syndicate Hovercraft Large Racer Transport"
+	name `运送竞速车队前往<planet>`
+	description `请于<date>前将这支携带<cargo>的专业竞速车队送往<destination>出战大奖赛，同船附载<passengers>。酬金为<payment>。`
+	passengers 50 100 .9
+	cargo "辛迪加竞速悬浮艇" 50
+	job
+	repeat
+	deadline
+	deadline 8
+	to offer
+		random < 1
+		has "landing access: Sunracer"
+	source
+		government "Syndicate"
+		not near "Mirfak" 4
+	destination Sunracer
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment
+		payment 23000
+		dialog `你将整支竞速车队连同悬浮赛艇顺利卸达港坪，结清了<payment>酬金。`

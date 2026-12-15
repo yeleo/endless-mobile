@@ -27,7 +27,7 @@ IMMUTABLE_ROOT_KEYS = {
 TRANSLATABLE_KEYS = {
     "description", "spaceport", "dialog", "word", "sentence",
     "fail", "blocked", "name", "display name", "plural",
-    "plural", "action", "confirm", "label",
+    "action", "confirm", "label", "text",
 }
 
 PLACEHOLDER_RE = re.compile(r"<[a-z0-9 _'-]+>")
@@ -165,14 +165,16 @@ def strip_non_translatable(records: list[tuple[int, int, str, list[str]]], path:
                 translatable_indent = indent
                 continue
             if head == "log":
-                sig.append(("LOG", indent, toks[: min(3, len(toks) - (1 if len(toks) > 2 else 0))]))
+                sig.append(("LOG", indent, toks[:3] if len(toks) >= 4 else [head], len(toks)))
+                in_translatable_block = True
+                translatable_indent = indent
                 continue
             if in_translatable_block or len(toks) == 1:
                 sig.append(("TEXT_LINE", indent))
                 continue
 
         # Standard prose keys under missions/ships/outfits/planets/starts/persons
-        if head in ("description", "spaceport", "dialog", "fail", "blocked", "plural", "display name"):
+        if head in ("description", "spaceport", "dialog", "fail", "blocked", "plural", "display name", "text"):
             sig.append(("TEXT_KEY", indent, head))
             continue
         if head == "name" and root_key in ("mission", "start"):
@@ -190,12 +192,16 @@ def strip_non_translatable(records: list[tuple[int, int, str, list[str]]], path:
             sig.append(("ILLEGAL", indent, toks[:2], len(toks) >= 3))
             continue
         if head == "log":
-            # Keep `log` structure (2-arg string vs 3-arg Category Topic Text)
             prefix = toks[:3] if len(toks) >= 4 else (toks[:1] if len(toks) == 2 else toks[:2])
             if len(toks) == 4:
-                # 3-arg log: allow Category/Topic or wait for CjkDisplay? Wait: keep Category/Topic or check separately
-                prefix = [head]
+                prefix = [head, toks[1], toks[2]]
             sig.append(("LOG", indent, prefix, len(toks)))
+            in_translatable_block = True
+            translatable_indent = indent
+            continue
+        if head.startswith("<") and head.endswith(">") and len(toks) >= 2:
+            # Localized substitution value (e.g., <campaign> "Free Worlds")
+            sig.append(("SUB", indent, head))
             continue
         if head == "word" or head == "sentence":
             sig.append(("WORD_HDR", indent, head))
@@ -291,7 +297,14 @@ def main() -> int:
         if en_err or zh_err:
             continue
 
-        allow_comm = rel.as_posix() in ("commodities.txt", "remnant/remnant commodities.txt")
+        allow_comm = rel.as_posix() in (
+            "commodities.txt",
+            "remnant/remnant commodities.txt",
+            "human/free worlds war jobs.txt",
+            "avgi/avgi.txt",
+            "coalition/coalition.txt",
+            "successors/successors.txt",
+        )
         en_sig, en_ph, _ = strip_non_translatable(en_rec, en_path, allow_comm, [])
         zh_sig, zh_ph, ban_err = strip_non_translatable(zh_rec, zh_path, allow_comm, banned)
         all_errors.extend(ban_err)
