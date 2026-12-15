@@ -259,3 +259,40 @@ tip "display name: commodity: Metal"
 
 tip "display name: commodity: Plastic"
 	"合成塑料"
+
+# Special mission & aid commodities
+tip "display name: commodity: Garbage"
+	"工业废料"
+
+tip "display name: commodity: Construction"
+	"工程建材"
+
+tip "display name: commodity: Illegal Substances"
+	"违禁品与管制药剂"
+
+tip "display name: commodity: Highly Illegal Substances"
+	"高度违禁品"
+
+tip "display name: commodity: Illegal Cargo"
+	"非法货物"
+
+tip "display name: commodity: Highly Illegal Cargo"
+	"极度高危违禁货物"
+
+tip "display name: commodity: void sprite parts"
+	"虚空精灵生物部件"
+
+tip "display name: commodity: Military"
+	"军用物资"
+
+tip "display name: commodity: Ship Systems"
+	"舰船机电系统"
+
+tip "display name: commodity: Ship Alloys"
+	"舰用特种合金"
+
+tip "display name: commodity: frozen aid"
+	"极寒赈灾物资"
+
+tip "display name: commodity: flames aid"
+	"火险救灾物资"
