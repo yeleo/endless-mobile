@@ -76,7 +76,7 @@ jobs:
         cd android/app && sh ./download_build_dependencies.sh
         cd ../..
         python3 android/app/prepare_assets.py --skip-deps
-        trap 'python3 scripts/inject_hardcoded.py --restore || true' EXIT
+        trap 'python3 "${GITHUB_WORKSPACE}/scripts/inject_hardcoded.py" --restore || true' EXIT
         python3 scripts/inject_hardcoded.py
         cd android && ./gradlew --no-daemon assemble
     - name: Upload apks
