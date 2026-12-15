@@ -1,0 +1,34 @@
+# Copyright (c) 2025 by Azure
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+mission "Disabled Aberrant"
+	boarding
+	invisible
+	source
+		government "Aberrant"
+	destination "Earth"
+	on offer
+		conversation
+			branch "boarded ka'het"
+				has "Disabled Ka'het: offered"
+			action
+				log "成功登上一艘畸变体舰船。勘察过程中始终有一种诡异的注视感萦绕不去，令人不寒而栗。它似乎是一个体型堪比星舰的单体生物，依托奇特的外骨骼在宇宙空间中航行。"
+			"你驾驶<flagship>靠近这具奇异的实体。尽管它已然静止，却依然散发着某种沉重而凶险的气息。船体薄弱处的破口内部仿佛一层外壳，包裹着某种类似巨型蛞蝓的生物；这船处处透着难以言喻的反常。在炮火轰击下，那生物看似已经死去，可你总觉得黑暗中仍有一双眼睛在默默注视着你。"
+			"	你毫不费力地与这具所谓的“外骨骼”完成对接，思考着下一步的举措。虽然这艘畸变体的构造与常规星舰截然不同，无法由你直接驾驶，但好在还可以拆卸掠夺部分可用装备。其余装置则深嵌在某种坚硬如玻璃般的组织之中；或许将它彻底击毁，反而能让那些部件脱离出来。"
+				decline
+			label "boarded ka'het"
+			action
+				log "成功登上一艘畸变体舰船。它从外观看极像卡赫特战体，却又被扭曲成了某种全新而违和的畸形模样，透出彻骨的反常。"
+			"你驾驶<flagship>贴近这个既陌生又隐约熟稔的诡异实体。纵然它纹丝不动，周身仍弥漫着山雨欲来的压迫感。这艘船表面上酷似一艘卡赫特战体，但显然并非同类——兴许是遥远的近亲，又或是被某种未知外力彻底异化的卡赫特。你凑近船体薄弱处一处被武器撕开的创口，里头那条“赫特”巨蛞蝓看似已然毙命，可脊背上却依然挥之不去那道冰冷的窥伺感。"
+			"	你顺畅地完成了与这具“外骨骼”的对接，思忖着如何处置眼前的战利品。畸变体的生理与机械构造与寻常星舰相去甚远，绝无可能被你接管操控，但拆走几件尚可使用的装备总归稳妥。剩下的部件则牢牢长死在一种硬如琉璃的生物组织内，恐怕唯有轰碎整具躯壳，才有望令其震落。"

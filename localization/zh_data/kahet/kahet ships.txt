@@ -1,0 +1,589 @@
+# Copyright (c) 2019 by Tommaso Becca
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+ship "Maeri'het"
+	plural "Maeri'heta"
+	sprite "ship/maeri'het"
+	thumbnail "thumbnail/maeri'het"
+	"never disabled"
+	attributes
+		category "Light Warship"
+		"cost" 13800000
+		"shields" 17600
+		"hull" 23100
+		"required crew" 1
+		"bunks" 1
+		"mass" 620
+		"drag" 5.0
+		"heat dissipation" .31
+		"overheat damage threshold" 0.2
+		"overheat damage rate" 1.3
+		"fuel capacity" 800
+		"ramscoop" 0.58
+		"cargo space" 43
+		"outfit space" 383
+		"weapon capacity" 184
+		"engine capacity" 86
+		"energy capacity" 10000
+		"energy generation" 28.3
+		"heat generation" 32
+		"hull repair rate" 0.3
+		"shield heat" 4.9
+		"cloak" .023
+		"cloaking energy" 11.8
+		"cloaking fuel" .08
+		weapon
+			"blast radius" 180
+			"shield damage" 720
+			"hull damage" 360
+			"hit force" 1080
+	outfits
+		"Ka'het Annihilator Turret" 2
+		"Ka'het Ravager Turret" 2
+		"Ka'het Ravager Beam" 2
+
+		"Ka'het Support Cooling"
+		"Ka'het Primary Cooling"
+		"Ka'het Shield Restorer" 2
+		"Ka'het MHD Generator" 2
+		"Ka'het Reserve Accumulator"
+
+		"Maeri Engine Nacelles"
+		"Ka'het Sustainer Nacelles"
+		"Hyperdrive"
+
+	engine -22 61.5
+	engine 22 61.5
+	gun -17.5 -68.5 "Ka'het Ravager Beam"
+	gun 17.5 -68.5 "Ka'het Ravager Beam"
+	turret -13.5 -31 "Ka'het Annihilator Turret"
+	turret 13.5 -31 "Ka'het Annihilator Turret"
+	turret -15 -14.5 "Ka'het Ravager Turret"
+	turret 15 -14.5 "Ka'het Ravager Turret"
+	explode "tiny explosion" 5
+	explode "small explosion" 20
+	explode "medium explosion" 25
+	explode "large explosion" 15
+	"final explode" "final explosion medium"
+	description "‘玛埃里’乃是庞大筑造者造舰站目前仍源源不断捏出世间体积最袖珍迷你一等赫特战士，充分炫耀着当年主人手中紧握着之巅峰级基因魔改剪辑生物黑科技神功！固然可怜微小体格扛不住重炮一轮轰击……偏偏天赋异禀自带隐匿身形遮罩，能够轻巧抹平外貌特性令宇宙绝大多数常规雷达彻彻底底变作睁眼瞎。"
+
+ship "Maeri'het" "Maeri'het (Disable-able)"
+	"uncapturable"
+
+ship "Maeri'het" "Maeri'het (EMP)"
+	"never disabled"
+	outfits
+		"EMP Torpedo" 32
+		"Ka'het Ravager Turret"
+		"Ka'het EMP Deployer" 2
+		"Ka'het Annihilator Turret" 3
+
+		"Ka'het Support Cooling"
+		"Ka'het Primary Cooling"
+		"Ka'het Shield Restorer" 2
+		"Ka'het MHD Generator"
+
+		"Maeri Engine Nacelles"
+		"Ka'het Sustainer Nacelles"
+		"Hyperdrive"
+
+ship "Maeri'het" "Maeri'het (EMP, Disable-able)"
+	"uncapturable"
+	outfits
+		"EMP Torpedo" 32
+		"Ka'het Ravager Turret"
+		"Ka'het EMP Deployer" 2
+		"Ka'het Annihilator Turret" 3
+
+		"Ka'het Support Cooling"
+		"Ka'het Primary Cooling"
+		"Ka'het Shield Restorer" 2
+		"Ka'het MHD Generator"
+
+		"Maeri Engine Nacelles"
+		"Ka'het Sustainer Nacelles"
+		"Hyperdrive"
+
+ship "Telis'het"
+	plural "Telis'heta"
+	sprite "ship/telis'het"
+	thumbnail "thumbnail/telis'het"
+	"never disabled"
+	attributes
+		category "Medium Warship"
+		"cost" 32600000
+		"shields" 36000
+		"hull" 21300
+		"required crew" 1
+		"bunks" 1
+		"mass" 1570
+		"drag" 10.3
+		"heat dissipation" .24
+		"overheat damage threshold" 0.2
+		"overheat damage rate" 1.2
+		"fuel capacity" 800
+		"ramscoop" 0.82
+		"cargo space" 71
+		"outfit space" 673
+		"weapon capacity" 254
+		"engine capacity" 138
+		"energy capacity" 28000
+		"energy generation" 37.4
+		"heat generation" 40
+		"hull repair rate" 0.5
+		"shield energy" 0.3
+		"shield heat" 9.2
+		weapon
+			"blast radius" 300
+			"shield damage" 1200
+			"hull damage" 600
+			"hit force" 1800
+	outfits
+		"Ka'het Annihilator Turret" 2
+		"Ka'het EMP Deployer" 2
+		"Ka'het Ravager Turret" 3
+		"EMP Torpedo" 32
+		"Ka'het Annihilator" 2
+
+		"Ka'het Shield Restorer" 7
+		"Ka'het Primary Cooling" 2
+		"Ka'het MHD Generator" 4
+		"Ka'het Reserve Accumulator"
+
+		"Telis Engine Nacelles"
+		"Ka'het Sustainer Nacelles" 2
+		"Hyperdrive"
+
+	engine -39.5 80
+	engine 39.5 80
+	gun -31 -83 "Ka'het Annihilator"
+	gun 31 -83 "Ka'het Annihilator"
+	gun -20.5 -90.5 "Ka'het EMP Deployer"
+	gun 20.5 -90.5 "Ka'het EMP Deployer"
+	turret -43 -51 "Ka'het Ravager Turret"
+	turret 43 -51 "Ka'het Ravager Turret"
+	turret -17.5 -51.5 "Ka'het Annihilator Turret"
+	turret 17.5 -51.5 "Ka'het Annihilator Turret"
+	turret 0 -19 "Ka'het Ravager Turret"
+	explode "small explosion" 25
+	explode "medium explosion" 30
+	explode "large explosion" 20
+	explode "huge explosion" 5
+	"final explode" "final explosion large"
+	description "当当年那批构思打造“特里斯”外骨骼大工程匠人狠啃完图纸之后，痛切得出了一个无情死结论：根本不可能仅靠单调加厚外壳将其堆成抗打肉盾——真敢这么傻搞的话，整只巨兽立马变重跌掉全盘致命灵活敏捷乃至自重压碎骨架！！于是设计团队极其干脆掉头将全数资源死砸进能量防御技术，硬生生往特里斯脆弱躯壳四面八方狂塞满无数高能护盾自愈发生器来保命。"
+
+ship "Telis'het" "Telis'het (Disable-able)"
+	"uncapturable"
+
+ship "Telis'het" "Telis'het (EMP)"
+	"never disabled"
+	outfits
+		"Ka'het EMP Deployer" 4
+		"Ka'het Annihilator Turret"
+		"Ka'het Ravager Turret" 4
+		"EMP Torpedo" 64
+
+		"Ka'het Shield Restorer" 11
+		"Ka'het Primary Cooling"
+		"Ka'het Support Cooling"
+		"Ka'het MHD Generator" 2
+		"Ka'het Reserve Accumulator" 3
+
+		"Telis Engine Nacelles"
+		"Ka'het Sustainer Nacelles"
+		"Hyperdrive"
+
+ship "Telis'het" "Telis'het (EMP, Disable-able)"
+	"uncapturable"
+	outfits
+		"Ka'het EMP Deployer" 4
+		"Ka'het Annihilator Turret"
+		"Ka'het Ravager Turret" 4
+		"EMP Torpedo" 64
+
+		"Ka'het Shield Restorer" 11
+		"Ka'het Primary Cooling"
+		"Ka'het Support Cooling"
+		"Ka'het MHD Generator" 2
+		"Ka'het Reserve Accumulator" 3
+
+		"Telis Engine Nacelles"
+		"Ka'het Sustainer Nacelles"
+		"Hyperdrive"
+
+ship "Telis'het" "Telis'het (Guns)"
+	"never disabled"
+	outfits
+		"Ka'het Ravager Beam" 4
+		"Ka'het Annihilator Turret" 5
+
+		"Ka'het Shield Restorer" 10
+		"Ka'het Primary Cooling"
+		"Ka'het Support Cooling"
+		"Ka'het MHD Generator" 2
+		"Ka'het Reserve Accumulator" 6
+
+		"Telis Engine Nacelles"
+		"Ka'het Sustainer Nacelles"
+		"Hyperdrive"
+
+ship "Telis'het" "Telis'het (Guns, Disable-able)"
+	"uncapturable"
+	outfits
+		"Ka'het Ravager Beam" 4
+		"Ka'het Annihilator Turret" 5
+
+		"Ka'het Shield Restorer" 10
+		"Ka'het Primary Cooling"
+		"Ka'het Support Cooling"
+		"Ka'het MHD Generator" 2
+		"Ka'het Reserve Accumulator" 6
+
+		"Telis Engine Nacelles"
+		"Ka'het Sustainer Nacelles"
+		"Hyperdrive"
+
+ship "Vareti'het"
+	plural "Vareti'heta"
+	sprite ship/vareti'het
+	thumbnail "thumbnail/vareti'het"
+	"never disabled"
+	attributes
+		category "Heavy Warship"
+		cost 53800000
+		"shields" 42300
+		"hull" 25800
+		"required crew" 1
+		"bunks" 1
+		"mass" 3220
+		"drag" 20.2
+		"heat dissipation" 0.18
+		"overheat damage threshold" 0.2
+		"overheat damage rate" 1.4
+		"fuel capacity" 700
+		"ramscoop" 0.97
+		"cargo space" 108
+		"outfit space" 914
+		"weapon capacity" 372
+		"engine capacity" 150
+		"energy capacity" 41000
+		"energy generation" 61.2
+		"heat generation" 46
+		"hull repair rate" 0.55
+		"shield heat" 11.3
+		weapon
+			"blast radius" 400
+			"shield damage" 1600
+			"hull damage" 800
+			"hit force" 2100
+	outfits
+		"Ka'het Nullifier"
+		"Ka'het Annihilator" 4
+		"Ka'het Ravager Beam" 2
+		"Ka'het Annihilator Turret" 2
+		"Ka'het Ravager Turret" 4
+		
+		"Ka'het Grand Restorer" 2
+		"Ka'het MHD Generator" 6
+		"Ka'het Reserve Accumulator" 11
+		"Ka'het Primary Cooling"
+		"Ka'het Support Cooling"
+		
+		"Vareti Engine Block"
+		"Hyperdrive"
+
+	engine -50 128
+	engine 50 128
+	engine -23.5 132 0.8
+	engine 23.5 132 0.8
+	gun 0 -141 "Ka'het Nullifier"
+	gun -52.5 -122 "Ka'het Ravager Beam"
+	gun 52.5 -122 "Ka'het Ravager Beam"
+	gun -72.5 -61.5 "Ka'het Annihilator"
+	gun 72.5 -61.5 "Ka'het Annihilator"
+	gun -72.5 -61.5 "Ka'het Annihilator"
+	gun 72.5 -61.5 "Ka'het Annihilator"
+	turret -14 -24.5 "Ka'het Annihilator Turret"
+	turret 14 -24.5 "Ka'het Annihilator Turret"
+	turret -14 -4 "Ka'het Ravager Turret"
+	turret 14 -4 "Ka'het Ravager Turret"
+	turret -13.5 16.5 "Ka'het Ravager Turret"
+	turret 13.5 16.5 "Ka'het Ravager Turret"
+	explode "small explosion" 40
+	explode "medium explosion" 36
+	explode "large explosion" 28
+	explode "huge explosion" 7
+	"final explode" "final explosion large"
+	description "“瓦雷蒂”堪称亡族筑造者当年有幸亲手成功捏成型之最终极究极重火力王牌巨无霸大杀器——可笑命运捉弄的是：正当流水线彻底跑顺开足马力大批量放水下饺子的刚刚仅仅一年头后……天杀惨烈外星灭族狂潮早一步踩塌国门了！！较诸昔日众小兄弟们，这头恐怖霸王更加死心塌地把性命全部押死在了庞厚能源保护屏身上——全身密布极度特化搭配开发成型之特大巨型强效能修复盾中枢。"
+
+ship "Vareti'het" "Vareti'het (Disable-able)"
+	"uncapturable"
+
+ship "Vareti'het" "Vareti'het (EMP)"
+	"never disabled"
+	outfits
+		"Ka'het Nullifier"
+		"Ka'het Ravager Beam" 4
+		"Ka'het Annihilator Turret" 4
+		"Ka'het Ravager Turret"
+		"Ka'het EMP Deployer" 2
+		"EMP Torpedo" 32
+		
+		"Ka'het Grand Restorer" 2
+		"Ka'het MHD Generator" 6
+		"Ka'het Reserve Accumulator" 8
+		"Ka'het Primary Cooling"
+		"Ka'het Support Cooling"
+		
+		"Vareti Engine Block"
+		"Hyperdrive"
+
+	gun "Ka'het Nullifier"
+	gun "Ka'het Ravager Beam"
+	gun "Ka'het Ravager Beam"
+	gun "Ka'het EMP Deployer"
+	gun "Ka'het EMP Deployer"
+	gun "Ka'het Ravager Beam"
+	gun "Ka'het Ravager Beam"
+	turret "Ka'het Annihilator Turret"
+	turret "Ka'het Annihilator Turret"
+	turret "Ka'het Annihilator Turret"
+	turret "Ka'het Annihilator Turret"
+	turret "Ka'het Ravager Turret"
+	turret
+
+ship "Vareti'het" "Vareti'het (EMP, Disable-able)"
+	"uncapturable"
+	outfits
+		"Ka'het Nullifier"
+		"Ka'het Ravager Beam" 4
+		"Ka'het Annihilator Turret" 4
+		"Ka'het Ravager Turret"
+		"Ka'het EMP Deployer" 2
+		"EMP Torpedo" 32
+		
+		"Ka'het Grand Restorer" 2
+		"Ka'het MHD Generator" 6
+		"Ka'het Reserve Accumulator" 8
+		"Ka'het Primary Cooling"
+		"Ka'het Support Cooling"
+		
+		"Vareti Engine Block"
+		"Hyperdrive"
+
+	gun "Ka'het Nullifier"
+	gun "Ka'het Ravager Beam"
+	gun "Ka'het Ravager Beam"
+	gun "Ka'het EMP Deployer"
+	gun "Ka'het EMP Deployer"
+	gun "Ka'het Ravager Beam"
+	gun "Ka'het Ravager Beam"
+	turret "Ka'het Annihilator Turret"
+	turret "Ka'het Annihilator Turret"
+	turret "Ka'het Annihilator Turret"
+	turret "Ka'het Annihilator Turret"
+	turret "Ka'het Ravager Turret"
+	turret
+
+ship "Vareti'het" "Vareti'het (Strong)"
+	"never disabled"
+	outfits
+		"Ka'het Nullifier"
+		"Ka'het Annihilator" 6
+		"Ka'het Annihilator Turret" 2
+		"Ka'het Ravager Turret" 2
+		
+		"Ka'het Grand Restorer" 3
+		"Ka'het MHD Generator" 7
+		"Ka'het Primary Cooling"
+		"Ka'het Support Cooling"
+		
+		"Vareti Engine Block"
+		"Hyperdrive"
+
+	gun "Ka'het Nullifier"
+	gun "Ka'het Annihilator"
+	gun "Ka'het Annihilator"
+	gun "Ka'het Annihilator"
+	gun "Ka'het Annihilator"
+	gun "Ka'het Annihilator"
+	gun "Ka'het Annihilator"
+	turret "Ka'het Annihilator Turret"
+	turret "Ka'het Annihilator Turret"
+	turret
+	turret
+	turret "Ka'het Ravager Turret"
+	turret "Ka'het Ravager Turret"
+
+ship "Vareti'het" "Vareti'het (Strong, Disable-able)"
+	"uncapturable"
+	outfits
+		"Ka'het Nullifier"
+		"Ka'het Annihilator" 6
+		"Ka'het Annihilator Turret" 2
+		"Ka'het Ravager Turret" 2
+		
+		"Ka'het Grand Restorer" 3
+		"Ka'het MHD Generator" 7
+		"Ka'het Primary Cooling"
+		"Ka'het Support Cooling"
+		
+		"Vareti Engine Block"
+		"Hyperdrive"
+
+	gun "Ka'het Nullifier"
+	gun "Ka'het Annihilator"
+	gun "Ka'het Annihilator"
+	gun "Ka'het Annihilator"
+	gun "Ka'het Annihilator"
+	gun "Ka'het Annihilator"
+	gun "Ka'het Annihilator"
+	turret "Ka'het Annihilator Turret"
+	turret "Ka'het Annihilator Turret"
+	turret
+	turret
+	turret "Ka'het Ravager Turret"
+	turret "Ka'het Ravager Turret"
+
+ship "Selii'mar"
+	sprite "ship/selii'mar"
+	thumbnail "thumbnail/selii'mar"
+	"administrative cost" 0
+	attributes
+		category "Drone"
+		"cost" 965000
+		"hull" 2800
+		"mass" 65
+		"drag" .8
+		"heat dissipation" 1.1
+		"cargo space" 14
+		"outfit space" 77
+		"weapon capacity" 18
+		"engine capacity" 21
+		weapon
+			"blast radius" 48
+			"shield damage" 320
+			"hull damage" 160
+			"hit force" 480
+	outfits
+		"Ka'het Ravager Beam"
+		"Ka'het MHD Generator"
+		"Ka'het Reserve Accumulator" 3
+		"Ka'het Compact Engine"
+	
+	gun 0 -32.5
+	engine 0 28 1.5
+	explode "tiny explosion" 16
+	description "昔日风靡极盛筑造者工业体系极其普通日常大路货采矿工蚁无人船‘塞利马尔核心舰’——亦属那批亡主毕生寥寥有数几款摆脱血肉束缚真正彻彻底底纯自动化冰冷无人神船之一！直至今日万载之后，荒凉无人废海深处依然机械运转不止的旧母巢仍在日夜照单猛吐此型忠诚矿虫，好为沉睡巨厂捞足源源不断金属碎石喂饱生产线延续万古空转死循环。"
+	description "	普通无自持跳跃能力的无人飞船或微型战机并不配备常规超空间引擎模块；除非您的编队旗舰或伴飞护卫之中恰好配置搭载了专门停靠此类小家伙的专用标准无人机库舱架，否则根本无从带着它们一同穿跃远征群星之间。"
+
+ship "Faes'mar"
+	sprite "ship/faes'mar"
+	thumbnail "thumbnail/faes'mar"
+	"administrative cost" 0
+	attributes
+		category "Drone"
+		"cost" 1180000
+		"shields" 200
+		"hull" 1900
+		"mass" 54
+		"drag" .73
+		"heat dissipation" 1
+		"cargo space" 102
+		"outfit space" 113
+		"engine capacity" 21
+		weapon
+			"blast radius" 52
+			"shield damage" 410
+			"hull damage" 180
+			"hit force" 520
+	outfits
+		"Ka'het Shield Restorer"
+		"Ka'het Support Cooling"
+		"Ka'het MHD Generator"
+		"Ka'het Emergency Deployer"
+		"Ka'het Reserve Accumulator" 7
+		"Ka'het Compact Engine"
+	
+	gun 0 -37.5
+	engine -7 34.5
+	engine 7 34.5
+	explode "tiny explosion" 19
+	description "被称为‘马尔’这一系作品堪称失落宗师筑造者当年倾力冲击彻底纯自动无人智能机械时代最辉煌、亦是最末终局登峰杰作！！沧海桑田百千世纪之后，世间唯余冷僻赫特大厂深处那些冰冷数据库尚死记牢这套惊世蓝图——持续不断生产放出大批‘法伊斯马尔哨戒体’，日复一日勤勤恳恳把开采回来的海量矿石平稳运送塞回巨站庞大腹囊之中。"
+	description "	普通无自持跳跃能力的无人飞船或微型战机并不配备常规超空间引擎模块；除非您的编队旗舰或伴飞护卫之中恰好配置搭载了专门停靠此类小家伙的专用标准无人机库舱架，否则根本无从带着它们一同穿跃远征群星之间。"
+
+ship "Faes'mar" "Faes'mar (Strong)"
+	outfits
+		"Ka'het Emergency Deployer"
+		"Ka'het Shield Restorer" 2
+		"Ka'het MHD Generator"
+		"Ka'het Reserve Accumulator" 4
+		"Ka'het Compact Engine"
+
+ship "Fetri'sei"
+	plural "Fetri'seia"
+	sprite "ship/fetri'sei"
+	thumbnail "thumbnail/fetri'sei"
+	"never disabled"
+	attributes
+		category "Interceptor"
+		"cost" 5700000
+		"shields" 2400
+		"hull" 7200
+		"required crew" 1
+		"bunks" 1
+		"mass" 330
+		"drag" 3.5
+		"heat dissipation" .42
+		"fuel capacity" 100
+		"ramscoop" 0.13
+		"cargo space" 62
+		"outfit space" 173
+		"weapon capacity" 54
+		"engine capacity" 46
+		"energy capacity" 6000
+		"energy generation" 16.6
+		"heat generation" 24
+		"shield heat" 3.4
+		"hull repair rate" 0.3
+		"ka'sei" 1
+		"overheat damage threshold" 0.2
+		"overheat damage rate" 1
+		weapon
+			"blast radius" 120
+			"shield damage" 540
+			"hull damage" 280
+			"hit force" 780
+	outfits
+		"Ka'het Ravager Beam" 2
+
+		"Ka'het Primary Cooling"
+		"Ka'het Shield Restorer"
+		"Ka'het MHD Generator"
+		"Ka'het Reserve Accumulator"
+
+		"Ka'het Compact Engine" 2
+
+	gun -13 -36
+	gun 13 -36
+	engine -20 46.5
+	engine 20 46.5
+	explode "tiny explosion" 6
+	explode "small explosion" 10
+	explode "medium explosion" 18
+	explode "large explosion" 10
+	"final explode" "final explosion small"
+	description "费特里号实质是一具专司自主增殖复制的机械造物：它自远处碎石荒原大量攫取炼纯金属铱，再长途跋涉押回原乡奉献给当年的主宰筑造者。"
+
+ship "Fetri'sei" "Fetri'sei (Disable-able)"
+	"uncapturable"

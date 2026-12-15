@@ -1,0 +1,815 @@
+# Copyright (c) 2019 by Tommaso Becca
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Ship names:
+phrase "ka'het"
+	phrase
+		"builder beginning"
+	word
+		"'het"
+
+phrase "ka'het"
+	word
+		"Osaeli"
+		"Alix"
+		"Retilie"
+		"Veliante"
+		"Eavine"
+		"Celeatis"
+		"Nona"
+		"Palarei"
+		"Ceilia"
+		"Aerite"
+		"Letis"
+		"Maiar"
+		"Lateria"
+		"Gertima"
+		"Santari"
+		"Antamesa"
+		"Delia"
+	word
+		"-"
+	phrase
+		"ka'het syllable"
+	word
+		"rii"
+		"ri"
+		"tal"
+		"lar"
+		"ha"
+		"rae"
+		"fir"
+		"oss"
+		"bea"
+		"ca"
+		"ori"
+		"ora"
+		"bare"
+		"caci"
+		"tasii"
+		"taeri"
+		"maere"
+		"rexi"
+		"xaes"
+		"ite"
+		"osia"
+		"tisi"
+		"rasi"
+		"pae"
+		"tiim"
+		"cixi"
+		"tae"
+		"sea"
+		"tansii"
+		"panse"
+		"faxii"
+		"reati"
+		"teris"
+		"pess"
+		"exis"
+		"taete"
+	word
+		"'het"
+
+phrase "builder beginning"
+	word
+		"Pae"
+		"Par"
+		"Ani"
+		"Kai"
+		"Rea"
+		"So"
+		"Axi"
+		"Rela"
+		"Mar"
+		"Ci"
+		"Tia"
+		"Gat"
+		"Geto"
+		"Roa"
+		"Aar"
+		"Faii"
+		"Gas"
+		"Tie"
+		"Esi"
+		"Ora"
+		"Tana"
+		"Fae"
+		"Gar"
+		"Fasi"
+	word
+		"-"
+	phrase
+		"ka'het syllable"
+
+phrase "ka'het syllable"
+	word
+		"rii"
+		"ri"
+		"tal"
+		"lar"
+		"ha"
+		"rae"
+		"fir"
+		"oss"
+		"bea"
+		"ca"
+		"ori"
+		"ora"
+		"bare"
+		"caci"
+		"tasii"
+		"taeri"
+		"maere"
+		"rexi"
+		"xaes"
+		"ite"
+		"osia"
+		"tisi"
+		"rasi"
+		"pae"
+		"tiim"
+		"cixi"
+		"tae"
+		"sea"
+		"tansii"
+		"panse"
+		"faxii"
+		"reati"
+		"teris"
+		"pess"
+		"exis"
+		"taete"
+		""
+
+phrase "ka'mar"
+	phrase
+		"builder beginning"
+	word
+		"'mar"
+
+phrase "ka'sei"
+	phrase
+		"builder beginning"
+	word
+		"'sei"
+
+
+
+# Hails:
+phrase "friendly ka'het"
+	word
+		"当前目标："
+	word
+		"铝"
+		"铜"
+		"金"
+		"铁"
+		"铅"
+		"钕"
+		"铂"
+		"硅"
+		"银"
+		"钛"
+		"钨"
+		"铀"
+	word
+		" "
+	phrase
+		"ka'het mining"
+		"ka'het hauling"
+
+phrase "ka'het mining"
+	word
+		"搜集"
+		"采掘"
+		"获取"
+		"汲取"
+		"采集"
+		"回收"
+	word
+		". "
+	word
+		"研究状态：正在搜寻适宜小行星目标。"
+
+phrase "ka'het hauling"
+	word
+		"拖运"
+		"货运"
+		"转运"
+		"移送"
+		"调拨"
+	word
+		"。资源运抵目标站点："
+	word
+		"塞利站"
+		"帕里站"
+	word
+		"，分区 "
+	phrase
+		"digit"
+	phrase
+		"digit"
+	word
+		"."
+
+phrase "friendly ka'het"
+	word
+		"主系统自检："
+	word
+		"护盾矩阵"
+		"超空间引擎"
+		"维生系统"
+		"能源发生器"
+		"武器系统"
+		"主推进引擎"
+		"主转向系统"
+		"主冷却系统"
+		"掠夺热融光束发射器"
+		"湮灭炮装填机构"
+		"追踪锁定阵列"
+	word
+		"：在线。辅助系统自检："
+	word
+		"太阳风能量捕集器：在线并活跃运行"
+		"备用蓄能单元：可调用"
+		"辅助冷却管网：在线并活跃运行"
+		"护盾修复器官：在线并活跃运行"
+		"长距遥感天线：可调用"
+	word
+		"."
+
+phrase "friendly ka'het"
+	word
+		"当前指令：执行星系"
+	word
+		"巡逻"
+		"驻防"
+		"警戒"
+	word
+		"。威胁排查结果：无异常。任务完成进度估值：百分之"
+	phrase
+		"digit"
+	phrase
+		"digit"
+	word
+		"。"
+
+phrase "friendly ka'het"
+	word
+		"赫特个体生理状态："
+	word
+		"运转良好"
+		"机能活跃"
+		"生命体征正常"
+		"运作稳定"
+		"保持清醒"
+	word
+		"。预期剩余有效寿元："
+	word
+		""
+		"1"
+		"2"
+		"3" 3
+		"4" 2
+	phrase
+		"digit"
+	phrase
+		"digit"
+	word
+		" 年。"
+
+phrase "friendly ka'het"
+	word
+		"当前"
+		"选定"
+		"锁定"
+		"核心"
+		"首要"
+	word
+		"监测目标：<ship>。所属政权："
+	word
+		"未知势力"
+		"未收录建档"
+		"数据库空白"
+		"身份不明"
+	word
+		"。敌我识别姿态："
+	word
+		"友好"
+		"中立"
+		"平和"
+		"积极善意"
+		"可容忍范围"
+		"安全无害"
+		"尚可容忍"
+		"姑且达标"
+	word
+		"。无需采取反制行动。"
+
+phrase "friendly ka'het"
+	word
+		"与舰船 <ship> 通信数据链路："
+	word
+		"已建立"
+		"保持稳定"
+		"高度可靠"
+		"信号充沛强劲"
+	word
+		"。链路线性强度估值：百分之"
+	word
+		"8"
+		"9" 3
+	phrase
+		"digit"
+	word
+		"。"
+
+phrase "friendly ka'het"
+	word
+		"与目标失联未能建立通信："
+	word
+		"奥萨埃利行星"
+		"阿利克斯卫星"
+		"雷蒂列行星"
+		"韦利安特行星"
+		"伊文卫星"
+		"塞勒阿蒂斯行星"
+		"诺纳行星"
+		"帕拉雷行星"
+
+		# Most of the stations mentioned here don't exist anymore at the time of the player, they were destroyed by the Ka'het during the last 200,000 years
+		"塞利亚站点"
+		"艾里特站点"
+		"莱蒂斯站点"
+		"迈亚尔站点"
+		"拉特里亚站点"
+		"格尔蒂玛站点"
+		"桑塔里站点"
+		"安塔梅萨站点"
+		"德利亚建造基地"
+	word
+		"。异常归因："
+	word
+		"无任何应答"
+		"未知势力"
+		"回传信号丢失"
+	word
+		"。正在汇总报备至主站点："
+	word
+		"帕里站"
+		"塞利站"
+	word
+		"."
+
+phrase "friendly ka'het"
+	word
+		"已成功连通母巢主站点："
+	word
+		"帕里站"
+		"塞利站"
+	word
+		"。通信链路强度：百分之"
+	word
+		"3"
+		"4"
+		"5"
+		"6"
+		"7"
+		"8"
+		"9"
+	phrase
+		"digit"
+	word
+		"。未收到新增指令回波。末次收包记录距今："
+	word
+		""
+		"1"
+		"2"
+	phrase
+		"digit"
+	phrase
+		"digit"
+	word
+		" 年 "
+	word
+		""
+		"1 个季度"
+		"2 个季度"
+		"3 个季度"
+		"4 个季度"
+		"5 个季度"
+		"6 个季度"
+	word
+		", "
+	word
+		"1"
+		"2"
+	phrase
+		"digit"
+	word
+		" 日以前。"
+	word
+		"继续执行"
+		"回归既定"
+	word
+		"首席指派核心任务。"
+
+phrase "friendly ka'het"
+	word
+		"当前指令：执行星系"
+	word
+		"巡逻"
+		"驻防"
+		"警戒"
+	word
+		"。正全面测绘扫描 <system> 星域。"
+	word
+		"全力搜索"
+		"巡查寻觅"
+		"剖析研判"
+		"强制肃清"
+		"甄别锁定"
+	word
+		" 潜藏可疑威胁源。"
+
+phrase "friendly disabled ka'het"
+	word
+		"主系统自检："
+	word
+		"护盾矩阵：彻底失效"
+		"超空间引擎：彻底失效"
+		"维生循环体系：彻底失效"
+		"主能源发生器：局部低载运行中"
+		"武装火控阵列：离线停摆"
+		"主推进尾喷组：离线停摆"
+		"主矢量转向舵：离线停摆"
+		"主制冷回路：彻底失效"
+		"掠夺热融光束阵：离线停摆"
+		"湮灭弹装填机：离线停摆"
+		"追踪制导模块：局部低载运行中"
+	word
+		"。辅助模块自检报告："
+	word
+		"太阳风能量捕集器：离线停摆"
+		"应急蓄能储备池：彻底失效"
+		"辅级导热管网：彻底失效"
+		"护盾自愈器官：离线停摆"
+		"远距通讯主天线：彻底失效"
+	word
+		"。紧急发出维修与救援呼求。"
+
+phrase "hostile ka'het"
+	word
+		"当前首要任务：敌对威胁"
+	word
+		"强制辨识"
+		"精准甄别"
+		"火力剪除"
+		"彻底根绝"
+		"完全摧毁"
+	word
+		"。兼带次要指令："
+	word
+		"铝"
+		"铜"
+		"金"
+		"铁"
+		"铅"
+		"钕"
+		"铂"
+		"硅"
+		"银"
+		"钛"
+		"钨"
+		"铀"
+	word
+		" "
+	word
+		"趁火拆解打捞"
+		"回收"
+		"残骸掠夺搜刮"
+	word
+		"."
+
+phrase "hostile ka'het"
+	word
+		"警报发现威胁："
+	word
+		"已明确识别"
+		"已成功侦破"
+		"确认敌我归属"
+		"详尽战力研判"
+		"判定高度危险"
+		"实景目视捕捉"
+	word
+		"。判定威胁评级："
+	word
+		"微不足道"
+		"偏低"
+		"寻常中等"
+		"高度危殆"
+		"极度致命高危"
+	word
+		"。即刻展开战术反制措施。"
+
+phrase "hostile ka'het"
+	word
+		"当前"
+		"选定"
+		"锁定"
+		"核心"
+		"首要"
+	word
+		"监测目标：<ship>。所属政权："
+	word
+		"未知势力"
+		"未收录建档"
+		"数据库空白"
+		"身份不明"
+	word
+		"。敌我识别姿态："
+	word
+		"竞争对手"
+		"明显敌对"
+		"强烈不友善"
+		"负面敌视"
+		"绝不容忍"
+		"高度致命威胁"
+	word
+		". "
+	word
+		"正在极速研算反击步骤"
+		"即刻全线激发实战击杀流程"
+	word
+		"."
+
+phrase "hostile ka'het"
+	word
+		"已成功连通母巢主站点："
+	word
+		"帕里站"
+		"塞利站"
+	word
+		"。通信链路强度：百分之"
+	word
+		"3"
+		"4"
+		"5"
+		"6"
+		"7"
+		"8"
+		"9"
+	phrase
+		"digit"
+	word
+		"。正在紧急上报 <system> 空域突发敌对侵犯事件！"
+
+phrase "hostile disabled ka'het"
+	word
+		"警报发现威胁："
+	word
+		"已明确识别"
+		"已成功侦破"
+		"确认敌我归属"
+		"详尽战力研判"
+		"判定高度危险"
+		"实景目视捕捉"
+	word
+		"。战场反制手段状态："
+	word
+		"全面失效崩溃"
+		"彻底离线下线"
+	word
+		"。紧急求援回执状态："
+	word
+		"惨遭断然驳回"
+		"拒不受理请求"
+		"信号惨被拒接"
+		"四野毫无应答"
+	word
+		"。强行向母巢主站发送高优紧急增援调令："
+	word
+		"帕里站"
+		"塞利站"
+	word
+		"."
+
+
+
+fleet "Ka'het"
+	government "Ka'het"
+	names "ka'het"
+	cargo 1
+	personality
+		plunders mining harvests timid
+	variant 8
+		"Maeri'het"
+	variant 6
+		"Maeri'het (EMP)"
+	variant 2
+		"Maeri'het (Disable-able)"
+	variant
+		"Maeri'het (EMP, Disable-able)"
+	variant 4
+		"Telis'het"
+	variant 4
+		"Telis'het (Guns)"
+	variant 3
+		"Telis'het (EMP)"
+	variant
+		"Telis'het (Disable-able)"
+	variant
+		"Telis'het (Guns, Disable-able)"
+	variant
+		"Telis'het (EMP, Disable-able)"
+	variant 3
+		"Vareti'het"
+	variant 2
+		"Vareti'het (EMP)"
+	variant 2
+		"Vareti'het (Strong)"
+	variant 2
+		"Vareti'het (Disable-able)"
+	variant
+		"Vareti'het (EMP, Disable-able)"
+	variant
+		"Vareti'het (Strong, Disable-able)"
+
+fleet "Ka'het Aggressive"
+	government "Ka'het (Infighting)"
+	names "ka'het"
+	cargo 1
+	personality
+		heroic plunders mining harvests
+	variant 8
+		"Maeri'het"
+	variant 6
+		"Maeri'het (EMP)"
+	variant 2
+		"Maeri'het (Disable-able)"
+	variant
+		"Maeri'het (EMP, Disable-able)"
+	variant 4
+		"Telis'het"
+	variant 4
+		"Telis'het (Guns)"
+	variant 3
+		"Telis'het (EMP)"
+	variant
+		"Telis'het (Disable-able)"
+	variant
+		"Telis'het (Guns, Disable-able)"
+	variant
+		"Telis'het (EMP, Disable-able)"
+	variant 3
+		"Vareti'het"
+	variant 2
+		"Vareti'het (EMP)"
+	variant 2
+		"Vareti'het (Strong)"
+	variant 2
+		"Vareti'het (Disable-able)"
+	variant
+		"Vareti'het (EMP, Disable-able)"
+	variant
+		"Vareti'het (Strong, Disable-able)"
+
+fleet "Ka'het Core"
+	government "Ka'het"
+	names "ka'het"
+	cargo 2
+	personality
+		plunders mining harvests coward
+	variant 8
+		"Maeri'het"
+	variant 6
+		"Maeri'het (EMP)"
+	variant 2
+		"Maeri'het (Disable-able)"
+	variant
+		"Maeri'het (EMP, Disable-able)"
+	variant 4
+		"Telis'het"
+	variant 4
+		"Telis'het (Guns)"
+	variant 3
+		"Telis'het (EMP)"
+	variant
+		"Telis'het (Disable-able)"
+	variant
+		"Telis'het (Guns, Disable-able)"
+	variant
+		"Telis'het (EMP, Disable-able)"
+	variant 3
+		"Telis'het"
+		"Maeri'het" 2
+	variant 2
+		"Telis'het (Guns)"
+		"Maeri'het (EMP)" 2
+	variant 2
+		"Telis'het (Disable-able)"
+		"Maeri'het (EMP)"
+		"Maeri'het"
+	variant
+		"Telis'het (EMP)"
+		"Maeri'het (EMP)"
+		"Maeri'het (EMP, Disable-able)"
+	variant 5
+		"Telis'het"
+		"Maeri'het"
+	variant 4
+		"Telis'het (Guns, Disable-able)"
+		"Maeri'het (EMP)"
+	variant 2
+		"Telis'het (EMP)"
+		"Maeri'het (EMP, Disable-able)"
+	variant 3
+		"Vareti'het"
+	variant 2
+		"Vareti'het (EMP)"
+	variant 2
+		"Vareti'het (Strong)"
+	variant 2
+		"Vareti'het (Disable-able)"
+	variant
+		"Vareti'het (EMP, Disable-able)"
+	variant
+		"Vareti'het (Strong, Disable-able)"
+	variant 2
+		"Vareti'het"
+		"Telis'het (Guns, Disable-able)"
+		"Telis'het (EMP)"
+		"Maeri'het (Disable-able)"
+		"Maeri'het (EMP, Disable-able)"
+		"Maeri'het"
+
+fleet "Builders Drone"
+	government "Builder"
+	names "ka'mar"
+	cargo 0
+	personality
+		plunders mining harvests
+	variant 6
+		"Selii'mar"
+		"Faes'mar"
+	variant 4
+		"Selii'mar"
+		"Faes'mar (Strong)"
+	variant 3
+		"Selii'mar" 2
+		"Faes'mar" 2
+	variant 2
+		"Selii'mar" 2
+		"Faes'mar"
+		"Faes'mar (Strong)"
+	variant 2
+		"Selii'mar" 3
+		"Faes'mar" 3
+	variant 2
+		"Selii'mar" 3
+		"Faes'mar" 2
+		"Faes'mar (Strong)"
+
+fleet "Ka'sei"
+	government "Ka'sei"
+	names "ka'sei"
+	cargo 1
+	personality
+		plunders mining harvests
+	variant
+		"Fetri'sei"
+	variant
+		"Fetri'sei (Disable-able)"
+
+
+
+outfitter "Ka'het"
+	"Ka'het Nullifier"
+	"Ka'het Ravager Beam"
+	"Ka'het Ravager Turret"
+	"Ka'het Annihilator"
+	"Ka'het Annihilator Turret"
+	"Ka'het EMP Deployer"
+	"EMP Torpedo"
+	"Ka'het Support Cooling"
+	"Ka'het Primary Cooling"
+	"Ka'het Shield Restorer"
+	"Ka'het Grand Restorer"
+	"Ka'het MHD Generator"
+	"Ka'het Reserve Accumulator"
+	"Maeri Engine Nacelles"
+	"Ka'het Sustainer Nacelles"
+	"Telis Engine Nacelles"
+	"Vareti Engine Block"
+	"Ka'het Compact Engine"

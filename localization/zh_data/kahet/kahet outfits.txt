@@ -1,0 +1,573 @@
+# Copyright (c) 2019 by Tommaso Becca
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Weapons:
+
+outfit "Ka'het Nullifier"
+	category "Guns"
+	series "Guns"
+	index 05030
+	cost 3062000
+	thumbnail "outfit/ka'het nullifier"
+	"mass" 68
+	"outfit space" -97
+	"weapon capacity" -97
+	"gun ports" -1
+	weapon
+		sprite "projectile/ionball"
+			"frame rate" 15
+			"rewind"
+		sound "ionball"
+		"fire effect" "finisher sparks" 20
+		"hit effect" "ionball ring" 15
+		"hit effect" "ionball impact"
+		"hit effect" "ionball fragment" 24
+		"live effect" "ionball spark" 140
+		"live effect" "ionball trail" 140
+		"live effect" "ionball twinkle" 560
+		"inaccuracy" 0.2
+		"velocity" 9
+		"lifetime" 200
+		"reload" 350
+		"cluster"
+		"firing energy" 710
+		"firing force" 135
+		"firing heat" 160
+		"turn" 73
+		"shield damage" 120
+		"hull damage" 40
+		"energy damage" 3200
+		"ion damage" 220
+		"scrambling damage" 10
+		"hit force" 75
+		"blast radius" 20
+	description "‘能量湮灭射线’乃筑造者军火库史上曾锻造出体型最为庞大恐怖、专司装配于巨人级霸主战体“瓦雷蒂”前线冲锋之终极毁灭重兵。虽则其直击削磨护盾表皮或撕裂实体装甲之硬伤微不足道到近乎可忽略不计……偏生只要被这束死光哪怕微擦中毫厘，目标船只内嵌之几乎任何常规能源反应堆心都会在短短数秒之内瞬间瘫痪断绝熄火、活活沦为呆任宰割废铁。"
+
+effect "ionball spark"
+	sprite "effect/ion impact"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 11
+	"random angle" 360
+	"random spin" 10
+	"random velocity" 3
+	"velocity scale" 1.1
+
+effect "ionball trail"
+	sprite "effect/spark"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 9
+	"random angle" 360
+	"random frame rate" 6
+	"random velocity" 5
+	"random spin" 10
+	"velocity scale" 0.3
+
+effect "ionball twinkle"
+	sprite "effect/finisher sparks"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 8
+	"random angle" 360
+	"random velocity" 3
+	"random spin" 10
+	"velocity scale" 0.1
+
+effect "ionball impact"
+	sprite "effect/ion explosion"
+		"no repeat"
+		"frame rate" 20
+	"lifetime" 13
+	sound "explosion huge"
+	"random spin" 20
+	"velocity scale" 0
+
+effect "ionball fragment"
+	sprite "effect/emp torpedo fire"
+		"no repeat"
+		"frame rate" 15
+	"lifetime" 21
+	"random angle" 360
+	"random velocity" 6
+	"velocity scale" 0
+
+effect "ionball ring"
+	sprite "effect/ionball ring"
+		"no repeat"
+		"frame rate" 24
+	"lifetime" 30
+	"random angle" 360
+	"random frame rate" 12
+	"random velocity" 4
+	"velocity scale" 0
+
+outfit "Ka'het Ravager Beam"
+	category "Guns"
+	series "Guns"
+	index 05020
+	cost 322000
+	thumbnail "outfit/ka'het ravager beam"
+	"mass" 13
+	"outfit space" -18
+	"weapon capacity" -18
+	"gun ports" -1
+	weapon
+		sprite "projectile/ravager beam"
+			"frame rate" 15
+		sound "disruptor"
+		"hit effect" "ravager impact"
+		"inaccuracy" .2
+		"velocity" 480
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 3.7
+		"firing heat" 1.5
+		"shield damage" 1.8
+		"hull damage" 4.3
+	description "此束高温掠夺热融光束当年原本纯粹乃是筑造者工程师们专用于轰碎小行星岩核开矿采金的工业钻具。可悲在于这帮傲慢宗师一直迟熬到自家兵器反叛调转枪口猛撕自家人皮甲那一夜，方才痛切领悟它在真实星战血场之上究能砍出何等骇人杀伤效率！"
+
+outfit "Ka'het Ravager Turret"
+	category "Turrets"
+	series "Turrets"
+	index 05020
+	cost 417000
+	thumbnail "outfit/ka'het ravager turret"
+	"mass" 16
+	"outfit space" -22
+	"weapon capacity" -22
+	"turret mounts" -1
+	weapon
+		sprite "projectile/ravager beam"
+			"frame rate" 15
+		"hardpoint sprite" "hardpoint/ravager turret"
+		"hardpoint offset" 3.
+		sound "disruptor"
+		"hit effect" "ravager impact"
+		"inaccuracy" .2
+		"turret turn" 4.2
+		"velocity" 480
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 3.7
+		"firing heat" 1.5
+		"shield damage" 1.8
+		"hull damage" 4.3
+	description "加装于全向敏捷旋转机械炮塔基座之‘掠夺热融光束’升级变种——毫无疑问傲居当前凶残卡赫特全军最强悍猛烈主力武器之一宝座。"
+
+effect "ravager impact"
+	sprite "effect/ravager impact"
+		"no repeat"
+		"frame rate" 1
+	"lifetime" 1
+	"velocity scale" 0
+
+outfit "Ka'het Annihilator"
+	category "Guns"
+	series "Guns"
+	index 05010
+	cost 351000
+	thumbnail "outfit/ka'het annihilator"
+	"mass" 10
+	"outfit space" -14
+	"weapon capacity" -14
+	"gun ports" -1
+	weapon
+		sprite "projectile/annihilator"
+			"frame rate" 7
+		sound "inhibitor"
+		"hit effect" "bullet impact"
+		"inaccuracy" 2.5
+		"velocity" 18
+		"lifetime" 35
+		"reload" 10
+		"firing energy" 31
+		"firing heat" 8
+		"shield damage" 43
+		"hull damage" 12
+	description "远在极为漫长之太古纪元，筑造者先驱首度为了暴力轰穿刚研发出世之新型敌军强护盾矩阵矩阵而特意立项铸成了‘卡赫特湮灭主炮’；继而历经数百寒暑不计成本持续迭代推演完善，终于凝固成型为眼前这尊极致巅峰最终成熟杀神定型版本。"
+
+outfit "Ka'het Annihilator Turret"
+	category "Turrets"
+	series "Turrets"
+	index 05010
+	cost 529000
+	thumbnail "outfit/ka'het annihilator turret"
+	"mass" 25
+	"outfit space" -32
+	"weapon capacity" -32
+	"turret mounts" -1
+	weapon
+		sprite "projectile/annihilator"
+			"frame rate" 7
+		sound "inhibitor"
+		"hardpoint sprite" "hardpoint/annihilator turret"
+		"hardpoint offset" 15.
+		"hit effect" "bullet impact"
+		"inaccuracy" 1
+		"turret turn" 3.2
+		"range override" 630
+		"velocity override" 18
+		"reload" 10
+		"firing energy" 62
+		"firing heat" 16
+		"submunition" "Annihilator Projectile" 2
+	description "筑造者匠人干脆在一座重型万向回转基座上齐齐并架装设起双门全威力主炮——令这座‘卡赫特湮灭炮塔’拥有极高效率撕穿崩溃一切敌对保护力场护盾屏障惊人效能。"
+
+outfit "Annihilator Projectile"
+	weapon
+		sprite "projectile/annihilator"
+			"frame rate" 7
+		sound "inhibitor"
+		"hit effect" "bullet impact"
+		"inaccuracy" 2
+		"velocity" 18
+		"lifetime" 35
+		"shield damage" 43
+		"hull damage" 12
+
+outfit "Ka'het EMP Deployer"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 05010
+	cost 715000
+	thumbnail "outfit/ka'het emp deployer"
+	"mass" 10
+	"outfit space" -26
+	"weapon capacity" -26
+	"gun ports" -1
+	"emp torpedo capacity" 27
+	weapon
+		sprite "projectile/emp torpedo"
+			"frame rate" 2
+			"no repeat"
+		sound "torpedo"
+		ammo "EMP Torpedo"
+		stream
+		icon "icon/emp"
+		"fire effect" "emp torpedo fire" 5
+		"hit effect" "nuke explosion"
+		"hit effect" "emp ring" 30
+		"hit effect" "emp spark" 20
+		"die effect" "tiny explosion"
+		"inaccuracy" 4
+		"velocity" 7
+		"lifetime" 300
+		"reload" 180
+		"firing energy" 540
+		"firing heat" 11
+		"acceleration" .7
+		"drag" .1
+		"turn" 2
+		"homing"
+			"throttle control"
+		"infrared tracking" .2
+		"radar tracking" .8
+		"trigger radius" 50
+		"blast radius" 200
+		"shield damage" 700
+		"hull damage" 100
+		"ion damage" 48
+		"scrambling damage" 48
+		"hit force" 135
+		"missile strength" 80
+	description "隔着遥远岁月无法考证究竟几百万年前……筑造者帝国曾冷不防遭到一支不知来路外星异族凶残突袭：那些天外来客竟诡异操控着一批能彻底无视坚厚外甲护盾直接穿透隔空灼毁船内供能核心堆之鬼魅神秘妖兵！！纵使英勇拼杀最终连半片敌人真武器残渣都未能打捞缴获半根……这群固执骄傲天才依旧闷头死熬经年攻关逆向强推——竟然生生仅凭实战惨烈受伤弹坑记录硬生生自行复刻研发出了具有如出一辙诡谲透甲灼芯异效神兵！"
+	description "	此类特制消耗性实弹武器所需配套弹药筒，皆可于各地常规开放装备港站轻易随时出资采购补满库存。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+outfit "Ka'het Emergency Deployer"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 05020
+	cost 645000
+	thumbnail "outfit/ka'het mhd deployer"
+	"mass" 13
+	"outfit space" -17
+	"gun ports" -1
+	weapon
+		sprite "projectile/mhd"
+			"frame rate" 2
+		sound "rocket"
+		ammo "Ka'het MHD Generator"
+		icon "icon/mhd"
+		"hit effect" "mhd explosion"
+		"hit effect" "mhd spark" 860
+		"die effect" "small explosion"
+		"inaccuracy" 3
+		"velocity" 12
+		"lifetime" 230
+		"reload" 60
+		"range override" 400
+		"firing energy" -3800
+		"firing force" 1350
+		"firing heat" 5800
+		"firing hull" 60
+		"trigger radius" 40
+		"blast radius" 230
+		"shield damage" 28750
+		"hull damage" 9060
+		"heat damage" 4920
+		"hit force" 2400
+		"missile strength" 280
+	description "昔日筑造者麾下成千上万劳作无人杂役小机绝大多数均严令禁装任何火炮——毕竟省出空间塞多几吨矿物才最划算；却偏生由此沦作宇宙大盗随时截道强抢之肥美大软柿子！为了教那些贪心贼尝尝偷鸡蚀把米死滋味而不致缩水宝贵载货腹腔……巧手先贤索性发明出这套阴毒绝伦的‘卡赫特应急布设器’：危急一刻直接按令触发船内自有“磁流体发电主核”陷入疯狂失控连锁剧烈爆反应并随之将其整颗一脚踹弹射迎头扑向逼近敌舰——甫一触碰半厘硬物即刻原地爆发犹如一颗迷你太阳毁灭级惨烈大聚爆将贪婪歹徒炸个粉身碎骨！！"
+
+effect "mhd spark"
+	sprite "effect/mhd spark"
+		"frame rate" 12
+		"rewind"
+		"random start frame"
+	"random angle" 360
+	"lifetime" 30
+	"velocity scale" .2
+	"random lifetime" 30
+	"random velocity" 4.45
+
+effect "mhd explosion"
+	sprite "effect/ion explosion"
+		"no repeat"
+		"frame rate" 30
+	sound "explosion nuke"
+	"lifetime" 5
+	"random angle" 360
+	"random spin" 5
+	"random velocity" 1
+	"velocity scale" .2
+
+# Cooling:
+
+outfit "Ka'het Support Cooling"
+	category "Systems"
+	series "Cooling"
+	index 05010
+	cost 218000
+	thumbnail "outfit/ka'het support cooling"
+	"mass" 6
+	"outfit space" -8
+	"active cooling" 32
+	"cooling energy" 3.1
+	description "不同于寻常人造飞船的温控仅仅需费心照顾起居舱以及引擎舱几个小旮旯凉快舒适即可——每一具庞大‘卡赫特’全舰本身根本活脱脱便是一座移动超级恒温冰柜！！从头至尾每寸金属骨架皆必须分秒不差死守极其苛刻窄窄低温带……否则哪怕稍热飙高一丁点儿……藏身在冷铁背壳里面的那头大生物‘赫特’巨蛞蝓立马就得活活中暑熟透死于非命！"
+
+
+outfit "Ka'het Primary Cooling"
+	category "Systems"
+	series "Cooling"
+	index 05020
+	cost 563000
+	thumbnail "outfit/ka'het primary cooling"
+	"mass" 11
+	"outfit space" -14
+	"active cooling" 65
+	"cooling energy" 5.9
+	description "构成整条‘卡赫特’巨怪全身最为核心之核心制冷中枢心脏模块！！尽管耗用电能犹如无底黑洞贪得无厌……偏偏论起实打实暴力降温制冷神力却堪称傲视全星域，甚至往往单凭区区一只单机便足以咬牙硬扛下整头小型‘赫特’生命全天巨额热负！"
+
+# Shield:
+
+outfit "Ka'het Shield Restorer"
+	category "Systems"
+	series "Shields"
+	index 05010
+	cost 138000
+	thumbnail "outfit/ka'het shield restorer"
+	"mass" 14
+	"outfit space" -17
+	"shield generation" 1.02
+	"energy consumption" 1.53
+	description "原本秉持着厚重装甲崇拜之筑造者一向不太看得起浮夸轻飘的护盾矩阵能量屏，向来习惯靠死命加厚实在实体铁皮挨打！然而残酷无情的血火实战铁血教育彻底逼着他们含泪承认护盾之绝对生死价值——遂催生出此种被许多后期卡赫特星舰大量密嵌植入肌体之内极高效率能量护盾修复心脏单元！"
+
+outfit "Ka'het Grand Restorer"
+	category "Systems"
+	series "Shields"
+	index 05020
+	cost 1022000
+	thumbnail "outfit/ka'het grand restorer"
+	"mass" 72
+	"outfit space" -86
+	"delayed shield generation" 7.08
+	"energy consumption" 10.62
+	"depleted shield delay" 350
+	description "这具巍峨沉重构件几乎登临了整个卡赫特护盾神学造诣绝对最高极巅顶峰——一门完全不是在漫长岁月里慢工出细活细细磨炼、而纯粹是在灭族逼近灭顶绝境之下狠砸一切不惜代价疯狂急攻爆种催生出奇葩奇迹神科技！！论实效，这尊巨大无比之‘卡赫特巨构体修复中枢’足足可替代拆掉浑身大把寒酸零散低阶修复器、独力扛起哪怕体积最为惊人巨兽母舰浑厚铁盾防线重任！"
+	description "	有别于星海普遍常见温和连续平滑充能护盾器，这套怪异极端的修复器官偏偏带有一项令人抓狂致命脾气：一旦母舰外层防御光盾遭敌炮彻彻底底轰穿归零……它往往得呆傻歇菜卡死静默整整好几秒钟喘气重置方才重新爬起吐出半口盾丝！！"
+
+# Power:
+
+outfit "Ka'het MHD Generator"
+	category "Power"
+	series "Generators"
+	index 05010
+	cost 1263000
+	thumbnail "outfit/ka'het mhd generator"
+	"mass" 20
+	"outfit space" -22
+	"energy generation" 3.8
+	"heat generation" 5.8
+	description "筑造者工匠们原本立项研发此型‘磁流体发电机’，本心纯粹是给那些小打小闹劳工无人机‘卡马尔’拿来充当主能源心脏；不曾想后来就像很多卡马尔零配件命运一般，阴差阳错顺道拿过来充当各种庞然赫特怪兽身上辅助副反应池，强行替本身出力略显乏味不振之天生生物发电细胞再打上一管鸡血！"
+
+outfit "Ka'het Reserve Accumulator"
+	category "Power"
+	series "Batteries"
+	index 05010
+	cost 27000
+	thumbnail "outfit/ka'het reserve accumulator"
+	"mass" 2
+	"outfit space" -3
+	"energy capacity" 2400
+	description "原本作为极高危断电死境兜底保命险阀，专门精简微型制作成给跑腿劳工无人机‘卡马尔’配套随身携带备用蓄电池小包——免得这帮高能耗主星级装备一旦把可怜主炉吸垮以后瞬间瞎火死于半空。"
+
+outfit "Ka'het Ion Trap"
+	category "Power"
+	series "Generators"
+	index 05010
+	cost 376000
+	thumbnail "outfit/ka'het ion trap"
+	"mass" 2
+	"outfit space" -3
+	"ion resistance" 0.05
+	"ion resistance energy" -3
+	"heat generation" 0.8
+	"energy capacity" 600
+	description "这具怪异无比神秘能源核心展现着颠覆常人之神奇拿手好戏：依靠精准扭曲塑造一圈极为强悍复杂定向极性磁场将四面八方狂乱肆虐劈砸下来高速高能离群带电离子生生偏转遏制吞纳降速、硬生生在这场电磁驯化磨擦之间直接榨取转化出海啸般可观纯净电能！！换言之……只要附近刚好狂舞着足够疯狂致命高能离子飓风或同等毁天灭地辐射风暴——这玩意儿非但不惧怕暴雷瘫痪反而摇身一变为贪得无厌生吃闪电之狂热永久发电永动机！！"
+
+# Engines:
+
+outfit "Maeri Engine Nacelles"
+	plural "Maeri Engine Nacelles"
+	category "Engines"
+	series "Engines"
+	index 05030
+	"cost" 928000
+	thumbnail "outfit/ka'het maeri engine"
+	"mass" 59
+	"outfit space" -76
+	"engine capacity" -59
+	"energy consumption" 5.01
+	"heat generation" 1.1
+	"thrust" 58.08
+	"thrusting heat" 2.8
+	"turn" 1397.1
+	"turning heat" 1.3
+	"flare sprite" "effect/ka'het flare/large"
+		"frame rate" 30
+	"flare sound" "plasma medium"
+	"steering flare sprite" "effect/ka'het flare/large"
+		"frame rate" 30
+	"steering flare sound" "plasma medium"
+	description "卡赫特麾下推进引擎怀揣着一套极其怪诞反常工作哲学：无论战船停在港口发呆还是静止不动，这套引擎均永无止境地贪婪抽吞消耗海量基础稳态电能……偏偏等到真正发狠加速飙飞或者原地疯转调头那一秒却反倒一微安多余启动耗电也不再另讨一毫！！如此荒诞怪脾气固然导致日常必须腾出更大电池余额供养而不免稍微扣瘪了其余火炮系统余电……却奇妙换回来了略胜常见喷口一筹之超高能量推进推重比、加之令人惊奇之极微发热量输出！"
+
+outfit "Ka'het Sustainer Nacelles"
+	plural "Ka'het Sustainer Nacelles"
+	category "Engines"
+	series "Engines"
+	index 05020
+	"cost" 357000
+	thumbnail "outfit/ka'het sustainer engine"
+	"mass" 27
+	"outfit space" -34
+	"engine capacity" -27
+	"heat generation" 0.6
+	"energy consumption" 2.49
+	"thrust" 25.17
+	"thrusting heat" 1.0
+	"turn" 648.15
+	"turning heat" 0.5
+	"flare sprite" "effect/ka'het flare/medium"
+		"frame rate" 30
+	"flare sound" "plasma small"
+	"steering flare sprite" "effect/ka'het flare/medium"
+		"frame rate" 30
+	"steering flare sound" "plasma small"
+	description "虽说绝大多数卡赫特舰早已妥妥背挂上了硕大无朋主推引擎……偏偏笨重巨大主架压根玩不转战场瞬息万变近身格斗微转向！！因此几乎每条巨怪身旁仍旧少不了外挂一两具精巧灵敏之‘维生推进短舱’，替庞大僵硬躯体提供足以在战阵拼杀中扭腰闪避起码够格机动性。遵循一脉相承之玄妙老祖宗设计规律：这组辅舵开转半点不需要额外吞耗瞬间爆发峰值电流，代价同样唯有那永无止境抽血般恒定常驻持续基础能耗。"
+
+outfit "Telis Engine Nacelles"
+	plural "Telis Engine Nacelles"
+	category "Engines"
+	series "Engines"
+	index 05040
+	"cost" 1372000
+	thumbnail "outfit/ka'het telis engine"
+	"mass" 81
+	"outfit space" -101
+	"engine capacity" -81
+	"energy consumption" 6.81
+	"heat generation" 1.4
+	"thrust" 83.1
+	"thrusting heat" 3.5
+	"turn" 2068.8
+	"turning heat" 1.9
+	"flare sprite" "effect/ka'het flare/large"
+		"frame rate" 30
+	"flare sound" "plasma medium"
+	"steering flare sprite" "effect/ka'het flare/large"
+		"frame rate" 30
+	"steering flare sound" "plasma medium"
+	description "曾经完整构成了整艘高敏‘特里斯赫特’主力炮舰核心机动组！！别看它单看身段显得比别家巨兽庞然推进阵矮小一截毫无威慑感……偏生若是老老实实搭配一两套‘卡赫特维生短舱’协奏运转，这套完美兼具主推兼矢量舵向的奇才短舱立刻能爆发出极其骇人惊天伟力！"
+
+outfit "Vareti Engine Block"
+	category "Engines"
+	series "Engines"
+	index 05050
+	"cost" 1815000
+	thumbnail "outfit/ka'het vareti engine"
+	"mass" 137
+	"outfit space" -168
+	"engine capacity" -137
+	"energy consumption" 10.90
+	"heat generation" 2.58
+	"thrust" 140.85
+	"thrusting heat" 6.7
+	"turn" 3500.85
+	"turning heat" 3.32
+	"flare sprite" "effect/ka'het flare/large"
+		"frame rate" 30
+	"flare sound" "plasma large"
+	"steering flare sprite" "effect/ka'het flare/large"
+		"frame rate" 30
+	"steering flare sound" "plasma large"
+	description "筑造者帝国有史以来胆敢亲自建造、专供其手底下最为硕大恐怖灭世级庞然巨舰驱动前行之有史以来第一巨大孤单超级引擎巨无霸！！正因单块体型过于震撼庞大到彻底抛弃了一切精巧模块化组装余地，反而奇迹般凭借绝对纯粹巨大尺度赢来了比全系小弟更绝顶强劲暴力狂推兼极高效能源转换率。"
+
+outfit "Ka'het Compact Engine"
+	category "Engines"
+	series "Engines"
+	index 05010
+	"cost" 172000
+	thumbnail "outfit/ka'het compact engine"
+	"mass" 21
+	"outfit space" -26
+	"engine capacity" -21
+	"heat generation" 0.3
+	"energy consumption" 0.48
+	"thrust" 19.17
+	"thrusting energy" 1.7
+	"thrusting heat" 1.2
+	"turn" 351.6
+	"turning energy" 0.42
+	"turning heat" 0.3
+	"flare sprite" "effect/ka'het flare/medium"
+		"frame rate" 30
+	"flare sound" "plasma small"
+	"steering flare sprite" "effect/ka'het flare/medium"
+		"frame rate" 30
+	"steering flare sound" "plasma small"
+	description "远在卡赫特巨兽诞生以及推进短舱规格被严丝合缝统一定型不知多少漫长万年以前……这套极致迷你的推进小模块便早早作为主力推进器伴陪着初代‘卡马尔’自动矿虫兢兢业业穿梭太空！诚然历经无尽岁月的不断技术改良勉强令其保住了一线不至太过落伍之尚可转化比；然而不像后来出炉大号继任后辈，这枚老古董不仅照样带有筑造者系顽疾之永不间断恒定基础抽血暗流，更悲催的是每逢真正用力喷火启动一秒还得伸手额外再狠抓一笔启动耗电！"
+
+# Hand to Hand:
+
+outfit "Ka'het Electric Stunner"
+	category "Hand to Hand"
+	cost 103500
+	thumbnail "outfit/ka'het taser"
+	"capture attack" 1.3
+	"capture defense" 8.5
+	"unplunderable" 1
+	"can jettison" 1
+	description "造型奇异违和到极其明显的单兵防卫枪器——显而易见在雕刻模具一始压根没考虑过什么五指人类手掌舒适度！极其有限惨痛可怜近距离短射程注定了此枪毫无在深邃海战场上放冷枪之用，唯独极其适合借着你自个儿对爱船每一道熟门熟路狭小铁走廊弯道绝对主场地形死角伏击强敌登舰悍匪。"
