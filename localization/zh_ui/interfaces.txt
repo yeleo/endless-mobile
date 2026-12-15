@@ -33,6 +33,7 @@ color "dead" .4 0. 0. 0.
 # Colors used for certain UI elements. These elements generally have a variable
 # size (e.g. they may fit to the current screen dimensions).
 color "panel background" .1 .1 .1 1.
+color "panel background selected" .13 .13 .13 1.
 color "panel outline" .45 .45 .45 1.
 color "performance info background" .1 .1 .1 .7
 color "dialog backdrop" 0. 0. 0. .7
@@ -40,9 +41,13 @@ color "conversation background" .125 .125 .125 1.
 color "map side panel background" .125 .125 .125 1.
 color "map view range color" .1 .1 .1 .0
 color "map jump range color" .3 .3 .3 .0
+color "shop main panel background" .0 .0 .0 1.
+color "shop main panel background selected" .03 .03 .03 1.
 color "shop side panel background" .2 .2 .2 1.
+color "shop side panel background selected" .23 .23 .23 1.
 color "shop side panel footer" .3 .3 .3 1.
 color "shop info panel background" .055 .055 .055 1.
+color "shop info panel background selected" .1 .1 .1 1.
 color "tooltip background" .2 .2 .2 1.
 color "player info hardpoint gun" .5 .375 0. 1.
 color "player info hardpoint gun hover" .8 .6 0. 1.
@@ -84,6 +89,8 @@ color "cloak highlight" .45 0. 0. .65
 
 color "drag select" .2 1. 0. 0.
 color "drag select invalid" 1. .2 0. 0.
+
+color "black" 0. 0. 0. 1.
 
 # Colors used for drawing mission or job pointers on the map,
 # to indicate where the player should go.
@@ -246,15 +253,15 @@ interface "performance info"
 		color "medium"
 		align left
 	visible if "!ready"
-	label "CPU：计算中……"
+	label "CPU：测算中……"
 		from 570 16
 		color "medium"
 		align left
-	label "GPU：计算中……"
+	label "GPU：测算中……"
 		from 570 30
 		color "medium"
 		align left
-	label "MEM：计算中……"
+	label "内存：测算中……"
 		from 570 44
 		color "medium"
 		align left
@@ -306,6 +313,44 @@ interface "menu background"
 	sprite "_menu/title"
 		center 0 -200
 
+	anchor bottom right
+	# draw the text in black offset by one pixel in every direction,
+	# then draw the real text on top of it. This makes it so that you
+	# can read it, even with the stars in the background.
+	string "game version"
+		center -159 -14
+		dimensions 300 30
+		align right
+		color black
+		size 18
+	string "game version"
+		center -161 -14
+		dimensions 300 30
+		align right
+		color black
+		size 18
+	string "game version"
+		center -159 -16
+		dimensions 300 30
+		align right
+		color black
+		size 18
+	string "game version"
+		center -161 -16
+		dimensions 300 30
+		align right
+		color black
+		size 18
+	string "game version"
+		center -160 -15
+		dimensions 300 30
+		align right
+		color medium
+		size 18
+	# should make this a button, but want to support double-click
+	box "version box"
+		center -160 -15
+		dimensions 300 30
 
 
 interface "main menu"
@@ -323,36 +368,36 @@ interface "main menu"
 
 	sprite "_menu/side panel"
 		center 360 0
-
+	
 	visible if "can load"
-	button e "进入飞船[_e]"
+	button e "登舰起航[_e]"
 		center 435 155
 		dimensions 90 30
 	visible if "gamerules unlocked"
 	sprite "ui/wide button"
 		center 435 195
-	button g "游戏设置[_g]"
+	button g "规则[_g]"
 		center 435 195
 		dimensions 90 30
 	visible if "no pilot loaded"
-	button n "新建驾驶员[_n]"
+	button n "新建档案[_n]"
 		center 435 155
 		dimensions 90 30
 	visible if "pilot dead"
-	button r "重新加载驾驶员[_r]"
+	button r "重载最近存档[_r]"
 		center 435 155
 		dimensions 90 30
-
+	
 	visible
-	button m "管理驾驶员...[_m]"
+	button m "管理驾驶员…[_m]"
 		center 300 155
 		dimensions 120 30
-
+	
 	# Left panel (credits):
 	button q "退出游戏[_q]"
 		center -285 155
 		dimensions 90 30
-	button p "设置...[_p]"
+	button p "偏好设置…[_p]"
 		center -420 155
 		dimensions 120 30
 
@@ -362,7 +407,7 @@ interface "menu player info"
 	outline "ship sprite"
 		center 360 -105
 		dimensions 100 100
-	label "驾驶员:"
+	label "驾驶员："
 		from 250 -35
 		align left
 	string "pilot"
@@ -370,7 +415,7 @@ interface "menu player info"
 		align left
 		width 165
 		truncate middle
-	label "飞船:"
+	label "旗舰："
 		from 250 -15
 		align left
 	string "ship"
@@ -378,7 +423,7 @@ interface "menu player info"
 		align left
 		width 165
 		truncate back
-	label "星球:"
+	label "行星："
 		from 250 15
 		align left
 	string "planet"
@@ -386,7 +431,7 @@ interface "menu player info"
 		align left
 		width 165
 		truncate back
-	label "星系:"
+	label "恒星系："
 		from 250 35
 		align left
 	string "system"
@@ -394,19 +439,19 @@ interface "menu player info"
 		align left
 		width 165
 		truncate back
-	label "资金:"
+	label "信用点："
 		from 250 65
 		align left
 	string "credits"
 		from 315 65
 		align left
-	label "日期:"
+	label "日期："
 		from 250 85
 		align left
 	string "date"
 		from 315 85
 		align left
-	label "游戏时长:"
+	label "航行时长："
 		from 250 105
 		align left
 	string "playtime"
@@ -432,19 +477,19 @@ interface "menu start info"
 	string "date"
 		from 310 -15
 		align left
-	label "星球："
+	label "行星："
 		from 250 15
 		align left
 	string "planet"
 		from 310 15
 		align left
-	label "星系："
+	label "恒星系："
 		from 250 35
 		align left
 	string "system"
 		from 310 35
 		align left
-	label "资金："
+	label "信用点："
 		from 250 65
 		align left
 	string "credits"
@@ -466,21 +511,21 @@ interface "start conditions menu"
 		center 0 0
 	sprite "_menu/buttonless side panel"
 		center 360 0
-
+	
 	button b "返回主菜单[_b]"
 		center -420 155
 		dimensions 120 30
 	active if "unlocked start"
-	button s "开始游戏[_s]"
+	button s "开启航程[_s]"
 		center -285 155
 		dimensions 90 30
 	sprite "ui/wide button"
 		center -435 195
 	active
-	button g "游戏规则[_g]"
+	button g "规则[_g]"
 		center -435 195
 		dimensions 90 30
-
+	
 	# The box that will contain the description text
 	box "start description"
 		from -105 -160
@@ -504,22 +549,22 @@ interface "load menu"
 	box "pilots"
 		center -360 -19
 		dimensions 230 280
-
+	
 	sprite "_menu/side panel"
 		center 0 0
 	box "snapshots"
 		center 0 -19
 		dimensions 230 280
-
+	
 	value "pilot horizontal text pad" 5
 	value "pilot fade out" 10
 	value "snapshot horizontal text pad" 5
 	value "snapshot fade out" 10
-
+	
 	sprite "_menu/side panel"
 		center 360 0
-
-	button n "新建驾驶员[_n]"
+	
+	button n "新建档案[_n]"
 		center -420 155
 		dimensions 120 30
 	active if "pilot selected"
@@ -529,39 +574,60 @@ interface "load menu"
 
 	sprite "ui/wide button"
 		center -435 195
-	active
-	button o "打开存档文件夹[_o]"
+	button x "导出…[_x]"
 		center -435 195
+		dimensions 120 30
+	active
+	sprite "ui/wide button"
+		center -285 195
+	button i "导入…[_i]"
+		center -285 195
 		dimensions 90 30
 
 	active if "can add snapshot"
-	button a "添加快照[_a]"
+	button a "新建快照[_a]"
 		center -60 155
 		dimensions 120 30
 	active if "can remove snapshot"
-	button R "移除[__R]"
+	button R "删除[_R]"
 		center 75 155
 		dimensions 90 30
-
+	
 	active
 	button b "返回主菜单[_b]"
 		center 300 155
 		dimensions 120 30
 	active if "can load"
-	button l "加载游戏[_l]"
+	button l "读取存档[_l]"
 		center 435 155
 		dimensions 90 30
 	active
 	visible if "gamerules unlocked"
 	sprite "ui/wide button"
 		center 435 195
-	button g "游戏规则[_g]"
+	button g "规则[_g]"
 		center 435 195
 		dimensions 90 30
 
 
 
 interface "controls"
+	# Box to hold supported gestures
+	uirect
+		center -344.5 -35
+		dimensions 161 96
+	box "supported gestures"
+		center -344.5 -30
+		dimensions 136 97
+	
+	# dropdown for displayed control type
+	uirect
+		center -344.5 170
+		dimensions 161 30
+	box "control type"
+		center -344.5 170
+		dimensions 159 28
+
 	sprite "ui/settings four buttons"
 		center -337 -180
 	sprite "ui/settings audio bar"
@@ -570,7 +636,7 @@ interface "controls"
 		center -350 102
 	sprite "ui/settings base panel"
 		center -1 -20
-	button c "控制[_c]"
+	button c "控制[_C]"
 		center -300 -230
 		dimensions 90 30
 		color bright
@@ -589,24 +655,24 @@ interface "controls"
 		dimensions 90 30
 		color medium
 		hover bright
-
-	label "附加信息"
+	
+	label "补充说明"
 		from -275 34
 		align top right
 		color bright
 	fill
 		from -400 48 to -270 49
 		color medium
-	"wrapped label" "将鼠标移到某项控制上并按“_x”，即可解除绑定。多项控制可以共用一个按键。"
+	"wrapped label" "Press '_x' over controls to unbind them. Controls can share the same keybind."
 		from -420 70 to -270 130
 		alignment right
 		color medium
-
+	
 	visible if "multiple controls pages"
 	sprite "ui/dialog cancel"
 		center -115 210
 	active if "show next controls"
-	button n "下一页[_n]"
+	button n "下一项[_N]"
 		center -115 210
 		dimensions 70 30
 	sprite "ui/wide button"
@@ -615,6 +681,210 @@ interface "controls"
 	button r "上一页[_r]"
 		center -210 210
 		dimensions 90 30
+
+	uirect
+		center -324 209.5
+		dimensions 120 31
+	button g "手柄映射[_g]"
+		center -324 209.5
+		dimensions 120 31
+		color medium
+		hover bright
+
+interface "gamepad panel"
+	uirect
+		from 50 50 top left
+		to -50 -50 bottom right
+		color "panel background"
+
+	uirect
+		center -120 -25 bottom right
+		dimensions 140 30
+		color "panel background"
+	
+	button b "返回设置[_b]"
+		center -120 -25 bottom right
+		dimensions 140 30
+		color medium
+		hover bright
+	
+	visible if "has controller"
+	uirect
+		center 120 -25 bottom left
+		dimensions 140 30
+		color "panel background"
+	button r "重设按键[_r]"
+		center 120 -25 bottom left
+		dimensions 140 30
+		color medium
+		hover bright
+
+	uirect
+		center 270 -25 bottom left
+		dimensions 140 30
+		color "panel background"
+	button e "重置键位[_e]"
+		center 270 -25 bottom left
+		dimensions 140 30
+		color medium
+		hover bright
+
+	visible if "needs save"
+	uirect
+		center 270 -25 bottom left
+		dimensions 140 30
+		color "panel background"
+	button r "保存映射[_r]"
+		center 270 -25 bottom left
+		dimensions 140 30
+		color medium
+		hover bright
+
+	# gamepad and button overlays
+	visible
+	anchor top left
+	sprite "ui/gamepad"
+		center 316 218.5 top left
+
+	ring "B Button"
+		center 515 215
+		dimensions 20 20
+		color shields
+		size 11
+	ring "A Button"
+		center 472 251
+		dimensions 20 20
+		color shields
+		size 11
+	ring "Y Button"
+		center 475 184
+		dimensions 20 20
+		color shields
+		size 11
+	ring "X Button"
+		center 431 217
+		dimensions 20 20
+		color shields
+		size 11
+
+	ring "Guide Button"
+		center 317 211
+		dimensions 26 26
+		color shields
+		size 14
+	ring "Start Button"
+		center 374 219
+		dimensions 14 14
+		color shields
+		size 8
+	ring "Back Button"
+		center 261 219
+		dimensions 14 14
+		color shields
+		size 8
+	visible if "Left Shoulder Button"
+	fill
+		center 160 120
+		dimensions 90 26
+		color shields
+	visible if "Right Shoulder Button"
+	fill
+		center 476 120
+		dimensions 90 26
+		color shields
+	visible if "Left Trigger Button"
+	fill
+		center 175 84
+		dimensions 30 42
+		color shields
+	visible if "Right Trigger Button"
+	fill
+		center 460 84
+		dimensions 30 42
+		color shields
+	visible
+	fill "Left Stick Button"
+		center 157 236
+		dimensions 26 26
+		color shields
+	fill "Right Stick Button"
+		center 391 314
+		dimensions 26 26
+		color shields
+	visible if "Left Dpad Button"
+	sprite "ui/left_button"
+		center 207 302
+	visible if "Right Dpad Button"
+	sprite "ui/right_button"
+		center 272 302
+	visible if "Up Dpad Button"
+	sprite "ui/up_button"
+		center 240 270
+	visible if "Down Dpad Button"
+	sprite "ui/down_button"
+		center 240 334
+
+	box "Left Joystick"
+		center 157 236
+		dimensions 96 96
+	
+	box "Right Joystick"
+		center 391 314
+		dimensions 96 96
+
+	visible if "Left Joystick Left"
+	sprite "ui/left_button"
+		center 125 236
+	visible if "Left Joystick Right"
+	sprite "ui/right_button"
+		center 189 236
+	visible if "Left Joystick Up"
+	sprite "ui/up_button"
+		center 157 204
+	visible if "Left Joystick Down"
+	sprite "ui/down_button"
+		center 157 268
+
+	visible if "Right Joystick Left"
+	sprite "ui/left_button"
+		center 359 314
+	visible if "Right Joystick Right"
+	sprite "ui/right_button"
+		center 423 314
+	visible if "Right Joystick Up"
+	sprite "ui/up_button"
+		center 391 282
+	visible if "Right Joystick Down"
+	sprite "ui/down_button"
+		center 391 346
+
+	# Begin text
+	visible
+	box "Gamepad Dropdown"
+		from -360 60 to -60 80 top right
+	box "Button List"
+		from -360 82 top right
+		to -60 -60 bottom right
+	
+	label "摇杆死区："
+		from -550 60 to -450 80 top right
+		size 18
+		align right
+	box "Deadzone Dropdown"
+		from -445 60 to -365 80 top right
+	label "扳机触发阈值："
+		from -550 85 to -450 105 top right
+		size 18
+		align right
+	box "Trigger Threshold Dropdown"
+		from -445 85 to -365 105 top right
+
+	string "status"
+		from 60 -60 to 80 -80 bottom left
+		size 18
+		# put the text at the bottom-left of its bounding box. it will overflow
+		# the bounding box to the right
+		align bottom left
 
 
 
@@ -625,7 +895,7 @@ interface "settings"
 		center 285 -82
 	sprite "ui/settings base panel"
 		center -1 -20
-	button c "控制[_c]"
+	button c "控制[_C]"
 		center -300 -230
 		dimensions 90 30
 		color medium
@@ -648,7 +918,7 @@ interface "settings"
 	sprite "ui/dialog cancel"
 		center -115 210
 	active if "show next settings"
-	button n "下一页[_n]"
+	button n "下一项[_N]"
 		center -115 210
 		dimensions 70 30
 	sprite "ui/wide button"
@@ -683,21 +953,34 @@ interface "plugins"
 		center -300 -150
 		dimensions 90 30
 		color bright
-	button a "音频[_A]"
+	button a "音频[_a]"
 		center -300 -110
 		dimensions 90 30
 		color medium
 		hover bright
-	button o "打开插件文件夹[_o]"
-		center -195 210
+	visible if "plugin import"
+	# hide the "open plugin folder button" under the import/remove button
+	fill
+		center -180 210
+		dimensions 20 40
+		color black
+	sprite "ui/dialog cancel"
+		center -220 210
+	button i "导入[_i]"
+		center -220 210
+		dimensions 120 30
+	sprite "ui/dialog cancel"
+		center -140 210
+	button r "移除[_r]"
+		center -140 210
 		dimensions 120 30
 	visible if "show plugins changed"
-	label "重启游戏以生效"
+	label "重启游戏后生效"
 		from -225 -236
 		align top left
 		color "plugin reload required"
 	visible if "!show plugins changed"
-	label "已安装的插件:"
+	label "已装插件："
 		from -225 -236
 		align top left
 		color bright
@@ -739,7 +1022,7 @@ interface "audio"
 		color bright
 	value "volume bar size" 195
 
-	label "音乐"
+	label "背景音乐"
 		center -129.5 -228
 		color bright
 	fill
@@ -769,7 +1052,7 @@ interface "audio"
 		center -238 -208
 
 	visible
-	label "界面"
+	label "界面音效"
 		center -129.5 -168
 		color bright
 	fill
@@ -799,7 +1082,7 @@ interface "audio"
 		center -238 -148
 
 	visible
-	label "反导弹"
+	label "近防反导"
 		center -129.5 -108
 		color bright
 	fill
@@ -829,7 +1112,7 @@ interface "audio"
 		center -238 -88
 
 	visible
-	label "武器"
+	label "武器声效"
 		center -129.5 -48
 		color bright
 	fill
@@ -859,7 +1142,7 @@ interface "audio"
 		center -238 -28
 
 	visible
-	label "引擎"
+	label "推进引擎"
 		center -129.5 12
 		color bright
 	fill
@@ -889,7 +1172,7 @@ interface "audio"
 		center -238 32
 
 	visible
-	label "加力燃烧器"
+	label "加力推进器"
 		center -129.5 72
 		color bright
 	fill
@@ -949,7 +1232,7 @@ interface "audio"
 		center -238 152
 
 	visible
-	label "爆炸"
+	label "爆炸声效"
 		center 129.5 -228
 		color bright
 	fill
@@ -979,7 +1262,7 @@ interface "audio"
 		center 238 -208
 
 	visible
-	label "扫描"
+	label "扫描回波"
 		center 129.5 -168
 		color bright
 	fill
@@ -1009,7 +1292,7 @@ interface "audio"
 		center 238 -148
 
 	visible
-	label "环境"
+	label "环境声效"
 		center 129.5 -108
 		color bright
 	fill
@@ -1039,7 +1322,7 @@ interface "audio"
 		center 238 -88
 
 	visible
-	label "警报"
+	label "警报音"
 		center 129.5 -48
 		color bright
 	fill
@@ -1071,7 +1354,7 @@ interface "audio"
 
 
 interface "preferences"
-	button b "返回主菜单...[_b]"
+	button b "返回主菜单…[_b]"
 		center 195 210
 		dimensions 120 30
 	value "master volume bar size" 220
@@ -1109,10 +1392,10 @@ interface "gamerules"
 		center -350 102
 	sprite "ui/settings base panel"
 		center -1 -20
-	button b "返回主菜单...[_b]"
+	button b "返回主菜单…[_b]"
 		center 195 210
 		dimensions 120 30
-	button g "游戏规则[_g]"
+	button g "规则[_g]"
 		center -304 -230
 		dimensions 90 30
 		color medium
@@ -1122,24 +1405,24 @@ interface "gamerules"
 		dimensions 90 30
 		color medium
 		hover bright
-
-	label "附加信息"
+	
+	label "补充说明"
 		from -275 34
 		align top right
 		color bright
 	fill
 		from -400 48 to -270 49
 		color medium
-	"wrapped label" "将鼠标移到某条规则上并按“_x”，即可将其恢复为所选预设的值。"
+	"wrapped label" "Press '_x' over a rule to reset it to the value from the chosen preset."
 		from -400 60 to -275 130
 		alignment right
 		color medium
-
+	
 	visible if "multiple settings pages"
 	sprite "ui/dialog cancel"
 		center -115 210
 	active if "show next settings"
-	button n "下一页[_n]"
+	button n "下一项[_N]"
 		center -115 210
 		dimensions 70 30
 	sprite "ui/wide button"
@@ -1157,10 +1440,10 @@ interface "gamerules presets"
 		center -350 102
 	sprite "ui/settings base panel"
 		center -1 -20
-	button b "返回主菜单...[_b]"
+	button b "返回主菜单…[_b]"
 		center 195 210
 		dimensions 120 30
-	button g "游戏规则[_g]"
+	button g "规则[_g]"
 		center -304 -230
 		dimensions 90 30
 		color medium
@@ -1170,7 +1453,7 @@ interface "gamerules presets"
 		dimensions 90 30
 		color medium
 		hover bright
-	label "游戏规则预设:"
+	label "规则预设方案："
 		from -225 -236
 		align top left
 		color bright
@@ -1180,15 +1463,15 @@ interface "gamerules presets"
 		from -250 -216 to -10 184
 	box "preset description"
 		from 250 -244 to 10 184
-
-	label "附加信息"
+	
+	label "补充说明"
 		from -275 34
 		align top right
 		color bright
 	fill
 		from -400 48 to -270 49
 		color medium
-	"wrapped label" "点击预设旁的复选框即可启用该预设。"
+	"wrapped label" "Click the checkbox next to a preset to activate it."
 		from -400 50 to -275 120
 		alignment right
 		color medium
@@ -1198,11 +1481,11 @@ interface "gamerules presets"
 interface "hud"
 	# Player status.
 	anchor top right
-
+	
 	sprite "ui/status"
 		from 0 0
 		align top right
-
+	
 	string "location"
 		from -160 25
 		color "medium"
@@ -1217,7 +1500,7 @@ interface "hud"
 		from -20 65
 		color "medium"
 		align right
-
+	
 	visible if "!fast hud sprites"
 	outline "player sprite"
 		center -75 155
@@ -1286,7 +1569,7 @@ interface "hud"
 	value "radar radius" 110
 	value "radar scale" .025
 	value "radar pointer radius" 130
-
+	
 	sprite "ui/navigation"
 		from 200 0
 		align top left
@@ -1300,7 +1583,7 @@ interface "hud"
 		color "medium"
 		width 135
 		truncate back
-
+	
 	sprite "ui/target"
 		from 0 240
 		align top left
@@ -1353,7 +1636,7 @@ interface "hud"
 	string "mission target"
 		center 75 455
 		color "medium"
-
+	
 	visible if "range display"
 	sprite "ui/tactical/range"
 		from 130 263
@@ -1377,7 +1660,7 @@ interface "hud"
 	string "target crew"
 		from 162 286
 		align top left
-
+	
 	visible if "mobility crew display"
 	sprite "ui/tactical/crew"
 		from 13 354
@@ -1455,15 +1738,15 @@ interface "hud"
 	string "target acceleration"
 		from 208 286
 		align top left
-
-
+	
+	
 	# Other HUD elements:
 	box "escorts"
-		from 0 460 top left
-		to 120 0 bottom left
+		from 0 442 top left
+		to 160 0 bottom left
 	box "messages"
-		from 120 0 bottom left
-		to -110 -200 bottom right
+		from 180 0 bottom left
+		to -335 -100 bottom right
 	value "messages reversed" 0
 	value "message animation duration" 30
 	box "ammo"
@@ -1500,8 +1783,8 @@ interface "starfield"
 
 
 interface "escort element"
-	value "width" 120
-	value "basic height" 30
+	value "width" 80
+	value "basic height" 25
 	value "system label height" 15
 
 	anchor top left
@@ -1527,31 +1810,31 @@ interface "escort element"
 	visible if "!multiple"
 	bar "shields high"
 		from 35 1.5
-		dimensions 70 0
+		dimensions 50 0
 		size 1.5
 		reversed
 		color "escort shields"
 	bar "hull high"
 		from 35 5.5
-		dimensions 70 0
+		dimensions 50 0
 		size 1.5
 		reversed
 		color "escort hull"
 	bar "energy high"
 		from 40 9.5
-		dimensions 65 0
+		dimensions 45 0
 		size 1.5
 		reversed
 		color "escort energy"
 	bar "heat high"
 		from 40 13.5
-		dimensions 65 0
+		dimensions 45 0
 		size 1.5
 		reversed
 		color "escort heat"
 	bar "fuel high"
 		from 40 17.5
-		dimensions 65 0
+		dimensions 45 0
 		size 1.5
 		reversed
 		color "escort fuel"
@@ -1559,67 +1842,67 @@ interface "escort element"
 	visible if "multiple"
 	anchor top right
 	string "count"
-		from -15 3 to -55 17
+		from 5 3 to -55 17
 		align right
 		color "escort elsewhere"
 	anchor top left
 	bar "shields high"
 		from 35 1.5
-		dimensions 50 0
+		dimensions 35 0
 		size 1.5
 		reversed
 		color "escort split shields"
 	bar "shields low"
 		from 35 1.5
-		dimensions 50 0
+		dimensions 35 0
 		size 1.5
 		reversed
 		color "escort split shields"
 	bar "hull high"
 		from 35 5.5
-		dimensions 50 0
+		dimensions 35 0
 		size 1.5
 		reversed
 		color "escort split hull"
 	bar "hull low"
 		from 35 5.5
-		dimensions 50 0
+		dimensions 35 0
 		size 1.5
 		reversed
 		color "escort split hull"
 	bar "energy high"
 		from 40 9.5
-		dimensions 45 0
+		dimensions 30 0
 		size 1.5
 		reversed
 		color "escort split energy"
 	bar "energy low"
 		from 40 9.5
-		dimensions 45 0
+		dimensions 30 0
 		size 1.5
 		reversed
 		color "escort split energy"
 	bar "heat high"
 		from 40 13.5
-		dimensions 45 0
+		dimensions 30 0
 		size 1.5
 		reversed
 		color "escort split heat"
 	bar "heat low"
 		from 40 13.5
-		dimensions 45 0
+		dimensions 30 0
 		size 1.5
 		reversed
 		color "escort split heat"
 	bar "fuel high"
 		from 40 17.5
-		dimensions 45 0
+		dimensions 30 0
 		size 1.5
 		reversed
 		color "escort split fuel"
 	bar "fuel low"
 		from 40 17.5
-		dimensions 45 0
+		dimensions 30 0
 		size 1.5
 		reversed
 		color "escort split fuel"
@@ -1634,40 +1917,40 @@ interface "planet"
 	button l
 		center 0 -140
 		dimensions 720 360
-
+	
 	box "content"
 		from -240 80 to 240 320
-
+	
 	visible if "has trade"
 	sprite "ui/planet dialog button"
 		center -340 90
-	button t "交易[_T]"
+	button t "星际贸易[_T]"
 		center -340 90
 		dimensions 140 40
 		size 18
 		align left
 		pad 10 0
-
+	
 	visible if "has job board"
 	sprite "ui/planet dialog button"
 		center -340 145
-	button j "任务板[_J]"
+	button j "委托板[_J]"
 		center -340 145
 		dimensions 140 40
 		size 18
 		align left
 		pad 10 0
-
+	
 	visible
 	sprite "ui/planet dialog button"
 		center -340 200
-	button i "玩家信息[_I]"
+	button i "指挥官档案[_I]"
 		center -340 200
 		dimensions 140 40
 		size 18
 		align left
 		pad 10 0
-
+	
 	visible if "has bank"
 	sprite "ui/planet dialog button"
 		center -340 255
@@ -1677,7 +1960,7 @@ interface "planet"
 		size 18
 		align left
 		pad 10 0
-
+	
 	visible if "has port"
 	sprite "ui/planet dialog button"
 		center -340 310
@@ -1687,42 +1970,42 @@ interface "planet"
 		size 18
 		align left
 		pad 10 0
-
+	
 	visible if "has shipyard"
 	sprite "ui/planet dialog button"
 		center 340 90
-	button s "船厂[_S]"
+	button s "造船厂[_S]"
 		center 340 90
 		dimensions 140 40
 		size 18
 		align right
 		pad 10 0
-
+	
 	visible if "has outfitter"
 	sprite "ui/planet dialog button"
 		center 340 145
-	button o "装备店[_O]"
+	button o "整备库[_O]"
 		center 340 145
 		dimensions 140 40
 		size 18
 		align right
 		pad 10 0
-
+	
 	visible if "can hire crew"
 	sprite "ui/planet dialog button"
 		center 340 200
-	button h "雇佣船员[_H]"
+	button h "招募船员[_H]"
 		center 340 200
 		dimensions 140 40
 		size 18
 		align right
 		pad 10 0
-
+	
 	visible
 	active if "has ship"
 	sprite "ui/planet dialog button"
 		center 340 310
-	button d "出发[_D]"
+	button d "离港[_D]"
 		center 340 310
 		dimensions 140 40
 		size 18
@@ -1739,40 +2022,40 @@ interface "planet (small screen)"
 	button l
 		center -60 -140
 		dimensions 720 360
-
+	
 	box "content"
 		from -300 80 to 180 320
-
+	
 	visible if "has trade"
 	sprite "ui/planet dialog button"
 		center -400 90
-	button t "交易[_T]"
+	button t "星际贸易[_T]"
 		center -400 90
 		dimensions 140 40
 		size 18
 		align left
 		pad 10 0
-
+	
 	visible if "has job board"
 	sprite "ui/planet dialog button"
 		center -400 145
-	button j "任务板[_J]"
+	button j "委托板[_J]"
 		center -400 145
 		dimensions 140 40
 		size 18
 		align left
 		pad 10 0
-
+	
 	visible
 	sprite "ui/planet dialog button"
 		center -400 200
-	button i "玩家信息[_I]"
+	button i "指挥官档案[_I]"
 		center -400 200
 		dimensions 140 40
 		size 18
 		align left
 		pad 10 0
-
+	
 	visible if "has bank"
 	sprite "ui/planet dialog button"
 		center -400 255
@@ -1782,7 +2065,7 @@ interface "planet (small screen)"
 		size 18
 		align left
 		pad 10 0
-
+	
 	visible if "has port"
 	sprite "ui/planet dialog button"
 		center -400 310
@@ -1792,42 +2075,42 @@ interface "planet (small screen)"
 		size 18
 		align left
 		pad 10 0
-
+	
 	visible if "has shipyard"
 	sprite "ui/planet dialog button"
 		center 280 90
-	button s "船厂[_S]"
+	button s "造船厂[_S]"
 		center 280 90
 		dimensions 140 40
 		size 18
 		align right
 		pad 10 0
-
+	
 	visible if "has outfitter"
 	sprite "ui/planet dialog button"
 		center 280 145
-	button o "装备店[_O]"
+	button o "整备库[_O]"
 		center 280 145
 		dimensions 140 40
 		size 18
 		align right
 		pad 10 0
-
+	
 	visible if "can hire crew"
 	sprite "ui/planet dialog button"
 		center 280 200
-	button h "雇佣船员[_H]"
+	button h "招募船员[_H]"
 		center 280 200
 		dimensions 140 40
 		size 18
 		align right
 		pad 10 0
-
+	
 	visible
 	active if "has ship"
 	sprite "ui/planet dialog button"
 		center 280 310
-	button d "出发[_D]"
+	button d "离港[_D]"
 		center 280 310
 		dimensions 140 40
 		size 18
@@ -1902,34 +2185,34 @@ interface "boarding"
 	value "plunder table: size column: width" 70
 	value "plunder table: icon offset" 14
 
-	label "物品"
+	label "项目"
 		from -320 -189
 		align left
-	label "价值"
+	label "估值"
 		from -60 -189
 		align right
 	label "体积"
 		from 10 -189
 		align right
-
-	label "剩余货舱空间："
+	
+	label "可用货舱："
 		from -320 75
 		align left
 	string "cargo space"
 		from 10 75
 		align right
-
-	label "船员"
+	
+	label "舰员"
 		from 190 -112
 		align right
-	label "攻击"
+	label "攻方战力"
 		from 260 -112
 		align right
-	label "防御"
+	label "守方战力"
 		from 330 -112
 		align right
-
-	label "我方飞船："
+	
+	label "我方舰只："
 		from 50 -92
 		align left
 	string "your crew"
@@ -1941,8 +2224,8 @@ interface "boarding"
 	string "your defense"
 		from 330 -92
 		align right
-
-	label "敌方飞船："
+	
+	label "敌方舰只："
 		from 50 -72
 		align left
 	string "enemy crew"
@@ -1954,59 +2237,59 @@ interface "boarding"
 	string "enemy defense"
 		from 330 -72
 		align right
-
-	label "俘获概率（进攻方）："
+	
+	label "接舷胜率（进攻）："
 		from 50 -42
 		align left
 	string "attack odds"
 		from 330 -42
 		align right
-	label "预期损失："
+	label "预计伤亡："
 		from 50 -22
 		align left
 	string "attack casualties"
 		from 330 -22
 		align right
-
-	label "存活概率（防守方）："
+	
+	label "守舰生还率（防御）："
 		from 50 8
 		align left
 	string "defense odds"
 		from 330 8
 		align right
-	label "预期损失："
+	label "预计伤亡："
 		from 50 28
 		align left
 	string "defense casualties"
 		from 330 28
 		align right
-
+	
 	box "messages"
 		from 45 45
 		to 330 160
-
+	
 	active if "can take"
-	button t "夺取[_T]"
+	button t "缴获[_T]"
 		center -235 115
 		dimensions 70 30
-
+	
 	active if "can exit"
 	button d "完成[_D]"
 		center -155 115
 		dimensions 70 30
-
+	
 	active if "can capture"
-	button c "尝试俘获[_C]"
+	button c "尝试夺舰[_C]"
 		center -40 115
 		dimensions 140 30
-
+	
 	active if "can attack"
-	button a "进攻[_A]"
+	button a "强攻[_A]"
 		center 120 185
 		dimensions 80 30
-
+	
 	active if "can defend"
-	button D "防守[__D]"
+	button D "固守[_D]"
 		center 210 185
 		dimensions 80 30
 
@@ -2022,16 +2305,16 @@ interface "hiring"
 		center 110 85
 		color "bright"
 		align right
-	label "薪资"
+	label "日薪"
 		center 230 85
 		color "bright"
 		align right
-
+	
 	fill
 		center 0 95
 		dimensions 480 1
-
-	label "舱位"
+	
+	label "铺位"
 		center -230 110
 		align left
 	string "flagship bunks"
@@ -2040,8 +2323,8 @@ interface "hiring"
 	string "fleet bunks"
 		center 110 110
 		align right
-
-	label "所需船员"
+	
+	label "最低编制"
 		center -230 130
 		align left
 	string "flagship required"
@@ -2053,8 +2336,8 @@ interface "hiring"
 	string "salary required"
 		center 230 130
 		align right
-
-	label "额外船员"
+	
+	label "冗余船员"
 		center -230 150
 		align left
 	string "flagship extra"
@@ -2063,28 +2346,28 @@ interface "hiring"
 	string "salary extra"
 		center 230 150
 		align right
-
+	
 	active if "can hire"
 	sprite "ui/dialog cancel"
 		center 200 355
-	button h "雇佣[_H]"
+	button h "招募[_H]"
 		center 200 355
 		dimensions 80 40
-
+	
 	active if "can fire"
 	sprite "ui/dialog cancel"
 		center 120 355
 	button f "解雇[_F]"
 		center 120 355
 		dimensions 80 40
-
+	
 	active
 	string "modifier"
 		from -5 150
 		color "dim"
 		align left
-
-	label "乘客空间"
+	
+	label "客舱余位"
 		center -230 180
 		align left
 	string "flagship unused"
@@ -2093,17 +2376,17 @@ interface "hiring"
 	string "fleet unused"
 		center 110 180
 		align right
-
-	label "乘客"
+	
+	label "旅客"
 		center -230 200
 		align left
 	string "passengers"
 		center 110 200
 		align right
-
-	label "（旗舰额外船员可提升俘获敌方飞船的几率，"
+	
+	label "（为旗舰增配额外船员可提高接舷俘获胜率，"
 		center 0 290
-	label "并且俘获飞船后需要船员驻守。）"
+	label "且俘获敌舰后亦须指派足够船员接管驾驭。）"
 		center 0 310
 
 
@@ -2119,16 +2402,16 @@ interface "hiring (small screen)"
 		center 50 85
 		color "bright"
 		align right
-	label "薪资"
+	label "日薪"
 		center 170 85
 		color "bright"
 		align right
-
+	
 	fill
 		center -60 95
 		dimensions 480 1
-
-	label "舱位"
+	
+	label "铺位"
 		center -290 110
 		align left
 	string "flagship bunks"
@@ -2137,8 +2420,8 @@ interface "hiring (small screen)"
 	string "fleet bunks"
 		center 50 110
 		align right
-
-	label "所需船员"
+	
+	label "最低编制"
 		center -290 130
 		align left
 	string "flagship required"
@@ -2150,8 +2433,8 @@ interface "hiring (small screen)"
 	string "salary required"
 		center 170 130
 		align right
-
-	label "额外船员"
+	
+	label "冗余船员"
 		center -290 150
 		align left
 	string "flagship extra"
@@ -2160,28 +2443,28 @@ interface "hiring (small screen)"
 	string "salary extra"
 		center 170 150
 		align right
-
+	
 	active if "can hire"
 	sprite "ui/dialog cancel"
 		center 140 355
-	button h "雇佣[_H]"
+	button h "招募[_H]"
 		center 140 355
 		dimensions 80 40
-
+	
 	active if "can fire"
 	sprite "ui/dialog cancel"
 		center 60 355
 	button f "解雇[_F]"
 		center 60 355
 		dimensions 80 40
-
+	
 	active
 	string "modifier"
 		from -65 150
 		color "dim"
 		align left
-
-	label "乘客空间"
+	
+	label "客舱余位"
 		center -290 180
 		align left
 	string "flagship unused"
@@ -2190,17 +2473,17 @@ interface "hiring (small screen)"
 	string "fleet unused"
 		center 50 180
 		align right
-
-	label "乘客"
+	
+	label "旅客"
 		center -290 200
 		align left
 	string "passengers"
 		center 50 200
 		align right
-
-	label "（旗舰额外船员可提升俘获敌方飞船的几率，"
+	
+	label "（为旗舰增配额外船员可提高接舷俘获胜率，"
 		center -60 290
-	label "并且俘获飞船后需要船员驻守。）"
+	label "且俘获敌舰后亦须指派足够船员接管驾驭。）"
 		center -60 310
 
 
@@ -2215,21 +2498,25 @@ interface "trade"
 	value "column: buy" 310
 	value "column: sell" 370
 	value "column: in cargo hold" 430
+	box "buy multiplier"
+		from 60 80 to 118 96
+	box "sell multiplier"
+		from 120 80 to 178 96
 
 	fill
 		center 0 95
 		dimensions 480 1
 
-	label "商品"
+	label "贸易商品"
 		align top left
 		from -230 80
 		color bright
-	label "价格"
+	label "单价"
 		align top left
 		from -110 80
 		color bright
 	visible if "has profit"
-	label "利润"
+	label "预期利润"
 		align top left
 		from 10 80
 		color bright
@@ -2242,7 +2529,7 @@ interface "trade"
 		align top left
 		from 120 80
 		color medium
-	label "货舱中"
+	label "货舱存量"
 		align top left
 		from 180 80
 		color bright
@@ -2251,7 +2538,7 @@ interface "trade"
 		align left
 		from -230 318
 		color medium
-	label "剩余:"
+	label "余舱："
 		align left
 		from 125 318
 		color bright
@@ -2263,35 +2550,35 @@ interface "trade"
 	active if "can buy"
 	sprite "ui/dialog cancel"
 		center 120 355
-	button u "全部买入[__B/_U]"
+	button u "全买[_U]"
 		center 120 355
 		dimensions 70 30
 
 	active if "can sell"
 	sprite "ui/dialog cancel"
 		center 200 355
-	button e "全部卖出[__S/_E]"
+	button e "全卖[_E]"
 		center 200 355
 		dimensions 70 30
 
 	active if "can store outfits"
 	sprite "ui/wide button"
 		center 10 355
-	button r "存放装备[_R]"
+	button r "入库装备[_R]"
 		center 10 355
 		dimensions 90 30
 
 	active if "can sell minables"
 	sprite "ui/wide button"
 		center -90 355
-	button n "出售矿物[__M/_N]"
+	button n "售出矿物[_N]"
 		center -90 355
 		dimensions 90 30
 
 	active if "can sell outfits"
 	sprite "ui/wide button"
 		center -190 355
-	button f "出售装备[__O/_F]"
+	button f "售出装备[_F]"
 		center -190 355
 		dimensions 90 30
 
@@ -2307,21 +2594,25 @@ interface "trade (small screen)"
 	value "column: buy" 310
 	value "column: sell" 370
 	value "column: in cargo hold" 430
+	box "buy multiplier"
+		from 0 80 to 58 96
+	box "sell multiplier"
+		from 60 80 to 118 96
 
 	fill
 		center -60 95
 		dimensions 480 1
 
-	label "商品"
+	label "贸易商品"
 		align top left
 		from -290 80
 		color bright
-	label "价格"
+	label "单价"
 		align top left
 		from -170 80
 		color bright
 	visible if "has profit"
-	label "利润"
+	label "预期利润"
 		align top left
 		from -50 80
 		color bright
@@ -2334,7 +2625,7 @@ interface "trade (small screen)"
 		align top left
 		from 60 80
 		color medium
-	label "货舱中"
+	label "货舱存量"
 		align top left
 		from 120 80
 		color bright
@@ -2343,7 +2634,7 @@ interface "trade (small screen)"
 		align left
 		from -290 318
 		color medium
-	label "剩余:"
+	label "余舱："
 		align left
 		from 65 318
 		color bright
@@ -2355,35 +2646,35 @@ interface "trade (small screen)"
 	active if "can buy"
 	sprite "ui/dialog cancel"
 		center 60 355
-	button u "全部买入[__B/_U]"
+	button u "全买[_U]"
 		center 60 355
 		dimensions 70 30
 
 	active if "can sell"
 	sprite "ui/dialog cancel"
 		center 140 355
-	button e "全部卖出[__S/_E]"
+	button e "全卖[_E]"
 		center 140 355
 		dimensions 70 30
 
 	active if "can store outfits"
 	sprite "ui/wide button"
 		center -50 355
-	button r "存放装备[_R]"
+	button r "入库装备[_R]"
 		center -50 355
 		dimensions 90 30
 
 	active if "can sell minables"
 	sprite "ui/wide button"
 		center -150 355
-	button n "出售矿物[__M/_N]"
+	button n "售出矿物[_N]"
 		center -150 355
 		dimensions 90 30
 
 	active if "can sell outfits"
 	sprite "ui/wide button"
 		center -250 355
-	button f "出售装备[__O/_F]"
+	button f "售出装备[_F]"
 		center -250 355
 		dimensions 90 30
 
@@ -2392,15 +2683,15 @@ interface "trade (small screen)"
 interface "bank"
 	box "content"
 		from -250 78 to 250 355
-
+	
 	fill
 		center 0 95
 		dimensions 480 1
-
+	
 	active if "can pay"
 	sprite "ui/dialog cancel"
 		center 200 355
-	button a "全部还款[_A]"
+	button a "一次清偿[_A]"
 		center 200 355
 		dimensions 80 40
 
@@ -2409,15 +2700,15 @@ interface "bank"
 interface "bank (small screen)"
 	box "content"
 		from -310 78 to 190 355
-
+	
 	fill
 		center -60 95
 		dimensions 480 1
-
+	
 	active if "can pay"
 	sprite "ui/dialog cancel"
 		center 140 355
-	button a "全部还款[_A]"
+	button a "一次清偿[_A]"
 		center 140 355
 		dimensions 80 40
 
@@ -2434,56 +2725,62 @@ interface "mission" bottom
 		align bottom
 
 	visible
-	label "剩余货舱空间："
+	label "可用货舱："
 		center -130 -85
 	string "cargo free"
 		center -130 -65
-
-	label "乘客空间："
+	
+	label "可用客舱："
 		center 0 -85
 	string "bunks free"
 		center 0 -65
-
+	
 	label "当前日期："
 		center 130 -85
 	string "today"
 		center 130 -65
-
+	
 	active if "can accept"
-	button a "接受任务[_A]"
+	button a "承接委托[_A]"
 		center -45 -25
 		dimensions 130 30
-
+	
 	active if "can abort"
-	button A "放弃[__A]"
+	button A "中止放弃[_A]"
 		center 70 -25
 		dimensions 80 30
 
 
 
 interface "map buttons" bottom right
+	active
+	sprite "ui/wide button"
+		from -564 -50 to -454 0
+	button n "星图档案[_n]"
+		from -554 -40 to -464 -10
+
 	active if "!is shipyards"
 	sprite "ui/wide button"
 		from -544 -50 to -434 0
-	button s "船厂[_S]"
+	button s "造船厂[_S]"
 		from -534 -40 to -444 -10
-
+	
 	active if "!is outfitters"
 	sprite "ui/wide button"
 		from -444 -50 to -334 0
-	button o "装备店[_O]"
+	button o "整备库[_O]"
 		from -434 -40 to -344 -10
-
+	
 	active if "!is missions"
 	sprite "ui/dialog cancel"
 		from -344 -50 to -254 0
 	button i "任务[_I]"
 		from -334 -40 to -264 -10
-
+	
 	active if "!is ports"
 	sprite "ui/dialog cancel"
 		from -264 -50 to -174 0
-	button p "港口[_P]"
+	button p "星港[_P]"
 		from -254 -40 to -184 -10
 
 	active if "!is stars"
@@ -2491,42 +2788,48 @@ interface "map buttons" bottom right
 		from -184 -50 to -94 0
 	button t "恒星[_T]"
 		from -174 -40 to -104 -10
-
+	
 	active
 	sprite "ui/dialog cancel"
 		from -90 -50 to 0 0
 	button d "完成[_D]"
 		from -80 -40 to -10 -10
-
+	
 	active
 	sprite "ui/dialog cancel"
 		from 0 -40 to -90 -90
-	button f "搜索[_F]"
+	button f "检索[_f]"
 		from -80 -80 to -10 -50
 
 	sprite "ui/zoom"
 		from 0 -80 to -90 -130
 	active if "!max zoom"
-	button + "放大[_+]"
+	button + "+"
 		from -10 -90 to -40 -120
 		size 18
 	active if "!min zoom"
-	button - "缩小[_-]"
+	button - "-"
 		from -50 -90 to -80 -120
 		size 18
 
 
 interface "map buttons (small screen)" bottom right
+	active
+	sprite "ui/dialog cancel"
+		from -350 -50 to -260 0
+	button n "星图档案[_n]"
+		from -350 -40 to -260 -10
+
 	active if "!is shipyards"
 	sprite "ui/wide button"
 		from -270 -40 to -160 -90
-	button s "船厂[_S]"
+	button s "造船厂[_S]"
 		from -260 -50 to -170 -80
 
 	active if "!is outfitters"
 	sprite "ui/wide button"
 		from -270 -50 to -160 0
-	button o "装备店[_O]"
+	button o "整备库[_O]"
 		from -260 -40 to -170 -10
 
 	active if "!is missions"
@@ -2538,7 +2841,7 @@ interface "map buttons (small screen)" bottom right
 	active if "!is ports"
 	sprite "ui/dialog cancel"
 		from -170 -50 to -80 0
-	button p "港口[_P]"
+	button p "星港[_P]"
 		from -160 -40 to -90 -10
 
 	active if "!is stars"
@@ -2556,17 +2859,17 @@ interface "map buttons (small screen)" bottom right
 	active
 	sprite "ui/dialog cancel"
 		from 0 -40 to -90 -90
-	button f "搜索[_F]"
+	button f "检索[_f]"
 		from -80 -80 to -10 -50
 
 	sprite "ui/zoom"
 		from 0 -80 to -90 -130
 	active if "!max zoom"
-	button + "放大[_+]"
+	button + "+"
 		from -10 -90 to -40 -120
 		size 18
 	active if "!min zoom"
-	button - "缩小[_-]"
+	button - "-"
 		from -50 -90 to -80 -120
 		size 18
 
@@ -2576,23 +2879,23 @@ interface "map buttons (simplified)" bottom right
 	active
 	sprite "ui/dialog cancel"
 		from -90 -50 to 0 0
-	button d "完成[_d]"
+	button d "完成[_D]"
 		from -80 -40 to -10 -10
-
+	
 	active
 	sprite "ui/dialog cancel"
 		from 0 -40 to -90 -90
-	button f "查找[_f]"
+	button f "检索[_f]"
 		from -80 -80 to -10 -50
 
 	sprite "ui/zoom"
 		from 0 -80 to -90 -130
 	active if "!max zoom"
-	button + "放大[_+]"
+	button + "+"
 		from -10 -90 to -40 -120
 		size 18
 	active if "!min zoom"
-	button - "缩小[_-]"
+	button - "-"
 		from -50 -90 to -80 -120
 		size 18
 
@@ -2651,52 +2954,52 @@ interface "map: mission view: key"
 		"orientation angle" 135
 		color "waypoint"
 	visible if "available"
-	label "可接任务；可承接"
+	label "可接委托（容量充足）"
 		align bottom left
 		from 18 -87
 		color bright
 	visible if "!available"
-	label "可接任务；可承接"
+	label "可接委托（容量充足）"
 		align bottom left
 		from 18 -87
 		color dim
 	visible if "unavailable"
-	label "空间不足，无法承接"
+	label "可用空间不足"
 		align bottom left
 		from 18 -67
 		color bright
 	visible if "!unavailable"
-	label "空间不足，无法承接"
+	label "可用空间不足"
 		align bottom left
 		from 18 -67
 		color dim
 	visible if "active"
-	label "进行中任务；前往此处完成"
+	label "在途委托；前往此处交付"
 		align bottom left
 		from 18 -47
 		color bright
 	visible if "!active"
-	label "进行中任务；前往此处完成"
+	label "在途委托；前往此处交付"
 		align bottom left
 		from 18 -47
 		color dim
 	visible if "blocked"
-	label "有未满足的前置条件"
+	label "尚有前置条件未达成"
 		align bottom left
 		from 18 -27
 		color bright
 	visible if "!blocked"
-	label "有未满足的前置条件"
+	label "尚有前置条件未达成"
 		align bottom left
 		from 18 -27
 		color dim
 	visible if "waypoint"
-	label "重要星系"
+	label "关键目标星系"
 		align bottom left
 		from 18 -7
 		color bright
 	visible if "!waypoint"
-	label "重要星系"
+	label "关键目标星系"
 		align bottom left
 		from 18 -7
 		color dim
@@ -2712,12 +3015,12 @@ interface "info panel"
 	visible if "three buttons"
 	sprite "ui/three info buttons"
 		center 0 305
-
+	
 	box "player"
 		from -500 -290 to -250 280
 	box "fleet"
 		from -250 -290 to 500 280
-
+	
 	box "stats"
 		from -500 -290 to -250 280
 	box "outfits"
@@ -2726,91 +3029,91 @@ interface "info panel"
 		from -250 30 to 250 280
 	box "cargo"
 		from 250 -290 to 500 280
-
+	
 	visible if "ship tab"
 	button r
 		center -375 -270
 		dimensions 250 30
 	sprite "ui/ship tab"
 		center 0 -310
-	label "飞船信息"
+	label "舰船配置"
 		center -300 -305
 		color "bright"
-	label "玩家信息[_I]"
+	label "指挥官档案[_I]"
 		center -420 -305
 	button i
 		center -420 -305
 		dimensions 120 30
-
+	
 	visible if "player tab"
 	sprite "ui/player tab"
 		center 0 -310
-	label "飞船信息[_S]"
+	label "舰船配置[_S]"
 		center -300 -305
-	label "玩家信息"
+	label "指挥官档案"
 		center -420 -305
 		color "bright"
 	button s
 		center -300 -305
 		dimensions 120 30
-
+	
 	visible
 	button d "完成[_D]"
 		center 455 305
 		dimensions 90 30
-	button m "任务……[_M]"
+	button m "在途任务…[_M]"
 		center 355 305
 		dimensions 90 30
 	active if "enable logbook"
-	button l "航行日志……[_L]"
+	button l "航海日志…[_L]"
 		center 255 305
 		dimensions 90 30
 	active
-
+	
 	visible if "five buttons"
-	button n "下一艘[_N]"
+	button n "下一项[_N]"
 		center 145 305
 		dimensions 90 30
-	button p "上一艘[_P]"
+	button p "上一项[_P]"
 		center 45 305
 		dimensions 90 30
-
+	
 	visible if "show park"
 	active if "can park"
 	sprite "ui/dialog cancel"
 		center -55 305
-	button k "停泊[_K]"
+	button k "封存[_K]"
 		center -55 305
 		dimensions 70 30
 	active
-
+	
 	visible if "show unpark"
 	sprite "ui/dialog cancel"
 		center -55 305
-	button k "启航[_K]"
+	button k "解封[_K]"
 		center -55 305
 		dimensions 70 30
-
+	
 	visible if "show disown"
 	sprite "ui/dialog cancel"
 		center -150 305
-	button D "放弃飞船[__D]"
+	button D "解编弃船[_D]"
 		center -150 305
 		dimensions 70 30
-
+	
 	visible if "ship tab"
 	sprite "ui/dialog cancel"
 		center -245 305
-	button r "重命名[_R]"
+	button r "舰名重设[_R]"
 		center -245 305
 		dimensions 70 30
-
+	
 	visible if "show dump/jettison button"
 	active if "enable dump/jettison"
 	sprite "ui/wide button"
 		center -65 305
 	visible if "show dump"
-	button c "丢弃货物[_C]"
+	button c "抛弃货物[_C]"
 		center -65 305
 		dimensions 90 30
 	visible if "show jettison"
@@ -2818,29 +3121,29 @@ interface "info panel"
 		center -65 305
 		dimensions 90 30
 	active
-
+	
 	visible if "show park all"
 	sprite "ui/wide button"
 		center 145 305
-	button a "全部停泊[_A]"
+	button a "全数封存[_A]"
 		center 145 305
 		dimensions 90 30
 	visible if "show unpark all"
 	sprite "ui/wide button"
 		center 145 305
-	button a "全部启航[_A]"
+	button a "全数解封[_A]"
 		center 145 305
 		dimensions 90 30
 	visible if "show park system"
 	sprite "ui/wide button"
 		center 40 305
-	button c "停泊本星系[_C]"
+	button c "封存本港[_C]"
 		center 40 305
 		dimensions 90 30
 	visible if "show unpark system"
 	sprite "ui/wide button"
 		center 40 305
-	button c "启航本星系[_C]"
+	button c "解封本港[_C]"
 		center 40 305
 		dimensions 90 30
 	visible if "show save order"
@@ -2874,7 +3177,7 @@ interface "message log"
 	button i ""
 		center 706 -20 bottom left
 		dimensions 142 40
-	"wrapped label" "隐藏次要消息[_I]"
+	"wrapped label" "Hide less _important messages"
 		center 714 -16 bottom left
 		width 130
 		color active
@@ -2887,9 +3190,18 @@ interface "message log"
 		dimensions 70 30
 
 	visible if "empty"
-	label "（通信日志为空。）"
+	label "（通信日志暂无记录。）"
 		from 300 0 left
 		color medium
+
+	visible
+	active
+	uirect
+		center 704 -80 bottom left
+		dimensions 172 40
+	button "View message log" "关闭"
+		center 704 -80 bottom left
+		dimensions 172 40
 
 
 
@@ -2900,7 +3212,7 @@ interface "hail panel"
 		align left
 		width 330
 		truncate back
-
+	
 	box "message"
 		from -50 -50
 		to 280 90
@@ -2911,27 +3223,27 @@ interface "hail panel"
 
 	visible if "!show pay bribe"
 	active if "can bribe"
-	button b "贿赂[_B]"
+	button b "尝试贿赂[_B]"
 		center 130 115
 		dimensions 140 30
 	visible if "show pay bribe"
 	active if "can pay bribe"
-	button b "支付赎金[_B]"
+	button b "缴付买路金[_B]"
 		center 130 115
 		dimensions 140 30
-
+		
 	visible if "show dominate"
 	active if "can dominate"
-	button t "索要贡品[_T]"
+	button t "索要贡金[_T]"
 		center -20 115
 		dimensions 140 30
 	visible if "show relinquish"
-	button t "缴纳贡品[_T]"
+	button t "缴还贡金[_T]"
 		center -20 115
 		dimensions 140 30
 	visible if "show assist"
 	active if "can assist"
-	button h "请求协助[_H]"
+	button h "请求支援[_H]"
 		center -20 115
 		dimensions 140 30
 
@@ -2969,44 +3281,44 @@ interface "map: sales key"
 		color "map: sale marker: item stored"
 
 	visible if "is shipyards"
-	label "无船厂",
+	label "无造船厂",
 		from 350 -72
 		align left
-	label "有船厂",
+	label "设有造船厂",
 		from 350 -52
 		align left
-	label "出售此飞船",
+	label "此港有售该舰型",
 		from 350 -32
 		align left
-	label "飞船停泊于此"
+	label "此港封存有舰只"
 		from 350 -12
 		align left
 
 	visible if "is outfitters"
-	label "无装备商",
+	label "无整备库",
 		from 350 -72
 		align left
-	label "有装备商",
+	label "设有整备库",
 		from 350 -52
 		align left
-	label "出售此装备",
+	label "此港有售该装备",
 		from 350 -32
 		align left
-	label "装备存储于此"
+	label "仓库封存装备"
 		from 350 -12
 		align left
 
 	visible if "is outfitters w/ minerals"
-	label "无装备商",
+	label "无整备库",
 		from 350 -72
 		align left
-	label "有装备商",
+	label "设有整备库",
 		from 350 -52
 		align left
-	label "可在此开采",
+	label "可在此采掘",
 		from 350 -32
 		align left
-	label "矿物存储于此"
+	label "仓库封存矿物"
 		from 350 -12
 		align left
 
@@ -3022,3 +3334,191 @@ interface "map: sales key"
 		color bright
 		dimensions 10 10
 		"orientation vector" 1 0
+
+
+interface "main buttons" bottom right
+	active
+	sprite "ui/round_button_bg"
+		center -40 -40
+		dimensions 60 60
+	sprite "ui/icon_map"
+		center -40 -40
+		dimensions 50 50
+	button "View star map"
+		center -40 -40
+		radius 25
+
+	active
+	sprite "ui/round_button_bg"
+		center -110 -40
+		dimensions 60 60
+	sprite "ui/icon_jump"
+		center -110 -40
+		dimensions 50 50
+	button "Initiate hyperspace jump"
+		center -110 -40
+		radius 25
+
+	visible if "can deploy"
+	sprite "ui/round_button_bg"
+		center -180 -40
+		dimensions 60 60
+	sprite "ui/icon_deploy"
+		center -180 -40
+		dimensions 50 50
+	button "Deploy / recall fighters"
+		center -180 -40
+		radius 25
+
+	visible if "can recall"
+	sprite "ui/round_button_bg"
+		center -180 -40
+		dimensions 60 60
+	sprite "ui/icon_recall"
+		center -180 -40
+		dimensions 50 50
+	button "Deploy / recall fighters"
+		center -180 -40
+		radius 25
+
+	visible if "has secondary"
+	active if "secondary selected"
+	sprite "ui/round_button_bg"
+		center -155 -110
+		dimensions 60 60
+	sprite "ui/icon_secondary"
+		center -155 -110
+		dimensions 50 50
+	button "Fire secondary weapon"
+		center -155 -110
+		radius 25
+	# The engine will draw the secondary weapons list here.
+	box "ammo"
+		from -200 -145 to -110 -300
+
+
+	visible
+	sprite "ui/round_button_bg"
+		center -75 -110
+		dimensions 80 80
+	sprite "ui/icon_fire"
+		center -75 -110
+		dimensions 64 64
+	visible if "!can attack"
+	button "Fire primary weapon"
+		center -75 -110
+		radius 40
+	visible if "can attack"
+	button "Fire primary weapon"
+		center -75 -110
+		radius 40
+		command "Fleet: Fight my target"
+
+	visible
+	sprite "ui/round_button_bg"
+		center -240 -30
+		dimensions 50 50
+	sprite "ui/icon_menu"
+		center -240 -30
+		dimensions 44 44
+	radial
+		center -240 -30
+		radius 22
+		selection_angles -1.5 1.5
+		selection_radius 185
+
+		"Show main menu"
+		"Toggle fast-forward"
+		"Pause"
+		"Stop your ship"
+		"View player info"
+		"Land on planet / station"
+		"Board selected ship"
+		"View message log"
+		visible if "can hail"
+		"Talk to selected ship"
+		"Talk to selected planet"
+		visible if "can scan asteroids"
+		"Select nearest asteroid" "asteroid/small rock/spin"
+
+
+	visible if "can scan"
+	sprite "ui/round_button_bg"
+		center -240 -86
+		dimensions 50 50
+	sprite "ui/icon_scan"
+		center -240 -86
+		dimensions 40 40
+	button "Scan selected ship"
+		center -240 -86
+		radius 22
+
+
+	visible if "can cloak"
+	sprite "ui/round_button_bg"
+		center -296 -86
+		dimensions 50 50
+	sprite "ui/icon_cloak"
+		center -296 -86
+		dimensions 40 40
+	button "Toggle cloaking device"
+		center -296 -86
+		radius 22
+
+	visible if "has fleet"
+	sprite "ui/round_button_bg"
+		center -296 -30
+		dimensions 50 50
+	sprite "ui/icon_fleet"
+		center -296 -30
+		dimensions 40 40
+	radial
+		center -296 -30
+		radius 22
+		selection_angles -1.5 1.1
+		selection_radius 150
+
+		"Fleet: Fight my target"
+		"Fleet: Gather around me"
+		"Fleet: Hold position"
+		"Fleet: Harvest flotsam"
+		"Fleet: Toggle ammo usage"
+		"Fleet: Toggle Formation"
+		"Initiate fleet jump"
+
+	# Overlayed on target display, but the hud doesn't have a panel, so to
+	# handle input, we put it here instead.
+	visible
+	active
+	anchor top left
+	button "Select next ship"
+		center 75 315
+		radius 80
+
+	# Overlayed on the navigational panel, which displays something like
+	# "Can land on: Earth"
+	visible
+	active
+	button "Land on planet / station"
+		from 200 0 to 380 60
+
+	# hidden button in top-left corner that turns on fast-forwarding
+	visible
+	active
+	anchor top left
+	button "Toggle fast-forward"
+		from 0 0 to 48 48
+
+
+	# box in bottom left corner that defines a location for the onscreen joystick
+	anchor bottom left
+	active if "onscreen joystick"
+	box "onscreen joystick"
+		center 128 -128
+		dimensions 192 192
+
+	# This button doesn't do anything. It is here to swallow any clicks on the
+	# onscreen joystick, in case some of these controls overlap
+	button ^ ""
+		center 128 -128
+		radius 96

@@ -15,7 +15,7 @@ interface "planet"
 	visible if "has shipyard"
 	sprite "ui/planet dialog button"
 		center 280 -51
-	button s "船厂[_S]"
+	button s "造船厂[_S]"
 		center 280 -51
 		dimensions 140 40
 		size 18
@@ -25,7 +25,7 @@ interface "planet"
 	visible if "has outfitter"
 	sprite "ui/planet dialog button"
 		center 280 9
-	button o "装备店[_O]"
+	button o "整备库[_O]"
 		center 280 9
 		dimensions 140 40
 		size 18
@@ -35,7 +35,7 @@ interface "planet"
 	visible if "has job board"
 	sprite "ui/planet dialog button"
 		center -400 9
-	button j "任务板[_J]"
+	button j "委托板[_J]"
 		center -400 9
 		dimensions 140 40
 		size 18
@@ -44,7 +44,7 @@ interface "planet"
 	visible if "can hire crew"
 	sprite "ui/planet dialog button"
 		center 280 69
-	button h "雇佣船员[_H]"
+	button h "招船员[_H]"
 		center 280 69
 		dimensions 140 40
 		size 18
@@ -54,7 +54,7 @@ interface "planet"
 	visible if "has trade"
 	sprite "ui/planet dialog button"
 		center -400 -51
-	button t "交易[_T]"
+	button t "贸易[_T]"
 		center -400 -51
 		dimensions 140 40
 		size 18
@@ -94,7 +94,7 @@ interface "planet"
 	visible if "!has port"
 	sprite "ui/planet dialog button"
 		center -400 129
-	button "View player info" "信息"
+	button "View player info" "档案"
 		center -400 129
 		dimensions 140 40
 		size 18
@@ -105,7 +105,7 @@ interface "planet"
 	active if "has ship"
 	sprite "ui/planet dialog button"
 		center 280 129
-	button d "起飞[_D]"
+	button d "离港[_D]"
 		center 280 129
 		dimensions 140 40
 		size 18
@@ -129,7 +129,7 @@ interface "planet (small screen)"
 	visible if "has shipyard"
 	sprite "ui/planet dialog button"
 		center 280 -51
-	button s "船厂[_S]"
+	button s "造船厂[_S]"
 		center 280 -51
 		dimensions 140 40
 		size 18
@@ -139,7 +139,7 @@ interface "planet (small screen)"
 	visible if "has outfitter"
 	sprite "ui/planet dialog button"
 		center 280 9
-	button o "装备店[_O]"
+	button o "整备库[_O]"
 		center 280 9
 		dimensions 140 40
 		size 18
@@ -149,7 +149,7 @@ interface "planet (small screen)"
 	visible if "has job board"
 	sprite "ui/planet dialog button"
 		center -400 9
-	button j "任务板[_J]"
+	button j "委托板[_J]"
 		center -400 9
 		dimensions 140 40
 		size 18
@@ -158,7 +158,7 @@ interface "planet (small screen)"
 	visible if "can hire crew"
 	sprite "ui/planet dialog button"
 		center 280 69
-	button h "雇佣船员[_H]"
+	button h "招船员[_H]"
 		center 280 69
 		dimensions 140 40
 		size 18
@@ -168,7 +168,7 @@ interface "planet (small screen)"
 	visible if "has trade"
 	sprite "ui/planet dialog button"
 		center -400 -51
-	button t "交易[_T]"
+	button t "贸易[_T]"
 		center -400 -51
 		dimensions 140 40
 		size 18
@@ -208,7 +208,7 @@ interface "planet (small screen)"
 	visible if "!has port"
 	sprite "ui/planet dialog button"
 		center -400 129
-	button "View player info" "信息"
+	button "View player info" "档案"
 		center -400 129
 		dimensions 140 40
 		size 18
@@ -219,7 +219,7 @@ interface "planet (small screen)"
 	active if "has ship"
 	sprite "ui/planet dialog button"
 		center 280 129
-	button d "起飞[_D]"
+	button d "离港[_D]"
 		center 280 129
 		dimensions 140 40
 		size 18
@@ -278,11 +278,11 @@ interface "hiring"
 		center -70 -56
 		color "bright"
 		align right
-	label "整支舰队"
+	label "全舰队"
 		center 50 -56
 		color "bright"
 		align right
-	label "薪资"
+	label "日薪"
 		center 170 -56
 		color "bright"
 		align right
@@ -291,7 +291,7 @@ interface "hiring"
 		center -60 -46
 		dimensions 480 1
 
-	label "床位"
+	label "铺位"
 		center -290 -31
 		align left
 	string "flagship bunks"
@@ -301,7 +301,7 @@ interface "hiring"
 		center 50 -31
 		align right
 
-	label "所需船员"
+	label "最低编制"
 		center -290 -11
 		align left
 	string "flagship required"
@@ -314,7 +314,7 @@ interface "hiring"
 		center 170 -11
 		align right
 
-	label "额外船员"
+	label "冗余船员"
 		center -290 9
 		align left
 	string "flagship extra"
@@ -327,7 +327,7 @@ interface "hiring"
 	active if "can hire"
 	sprite "ui/dialog cancel"
 		center 140 214
-	button h "雇佣[_H]"
+	button h "招募[_H]"
 		center 140 214
 		dimensions 80 40
 
@@ -341,14 +341,14 @@ interface "hiring"
 	active if "can hire"
 	sprite "ui/dialog cancel"
 		center -182 214
-	button z "全部雇佣"
+	button z "全数招募"
 		center -182 214
 		dimensions 80 40
 
 	active if "can fire"
 	sprite "ui/dialog cancel"
 		center -262 214
-	button x "全部解雇"
+	button x "全数解雇"
 		center -262 214
 		dimensions 80 40
 
@@ -358,7 +358,7 @@ interface "hiring"
 		color "dim"
 		align left
 
-	label "客舱容量"
+	label "客舱余位"
 		center -290 39
 		align left
 	string "flagship unused"
@@ -368,16 +368,16 @@ interface "hiring"
 		center 50 39
 		align right
 
-	label "乘客"
+	label "旅客"
 		center -290 59
 		align left
 	string "passengers"
 		center 50 59
 		align right
 
-	label "(为旗舰雇佣额外船员可提高俘获敌舰的几率，"
+	label "（为旗舰增配额外船员可提高接舷俘获胜率，"
 		center -60 149
-	label "且俘获飞船后需要船员负责驾驶。)"
+	label "且俘获敌舰后亦须指派足够船员接管驾驭。）"
 		center -60 169
 
 
@@ -388,11 +388,11 @@ interface "hiring (small screen)"
 		center -70 -56
 		color "bright"
 		align right
-	label "整支舰队"
+	label "全舰队"
 		center 50 -56
 		color "bright"
 		align right
-	label "薪资"
+	label "日薪"
 		center 170 -56
 		color "bright"
 		align right
@@ -401,7 +401,7 @@ interface "hiring (small screen)"
 		center -60 -46
 		dimensions 480 1
 
-	label "床位"
+	label "铺位"
 		center -290 -31
 		align left
 	string "flagship bunks"
@@ -411,7 +411,7 @@ interface "hiring (small screen)"
 		center 50 -31
 		align right
 
-	label "所需船员"
+	label "最低编制"
 		center -290 -11
 		align left
 	string "flagship required"
@@ -424,7 +424,7 @@ interface "hiring (small screen)"
 		center 170 -11
 		align right
 
-	label "额外船员"
+	label "冗余船员"
 		center -290 9
 		align left
 	string "flagship extra"
@@ -437,7 +437,7 @@ interface "hiring (small screen)"
 	active if "can hire"
 	sprite "ui/dialog cancel"
 		center 140 214
-	button h "雇佣[_H]"
+	button h "招募[_H]"
 		center 140 214
 		dimensions 80 40
 
@@ -451,14 +451,14 @@ interface "hiring (small screen)"
 	active if "can hire"
 	sprite "ui/dialog cancel"
 		center -182 214
-	button z "全部雇佣"
+	button z "全数招募"
 		center -182 214
 		dimensions 80 40
 
 	active if "can fire"
 	sprite "ui/dialog cancel"
 		center -262 214
-	button x "全部解雇"
+	button x "全数解雇"
 		center -262 214
 		dimensions 80 40
 
@@ -468,7 +468,7 @@ interface "hiring (small screen)"
 		color "dim"
 		align left
 
-	label "客舱容量"
+	label "客舱余位"
 		center -290 39
 		align left
 	string "flagship unused"
@@ -478,16 +478,16 @@ interface "hiring (small screen)"
 		center 50 39
 		align right
 
-	label "乘客"
+	label "旅客"
 		center -290 59
 		align left
 	string "passengers"
 		center 50 59
 		align right
 
-	label "(为旗舰雇佣额外船员可提高俘获敌舰的几率，"
+	label "（为旗舰增配额外船员可提高接舷俘获胜率，"
 		center -60 149
-	label "且俘获飞船后需要船员负责驾驶。)"
+	label "且俘获敌舰后亦须指派足够船员接管驾驭。）"
 		center -60 169
 
 
@@ -516,16 +516,16 @@ interface "trade"
 		center -60 -46
 		dimensions 480 1
 
-	label "商品"
+	label "贸易商品"
 		align top left
 		from -290 -63
 		color bright
-	label "价格"
+	label "单价"
 		align top left
 		from -170 -63
 		color bright
 	visible if "has profit"
-	label "利润"
+	label "预期利润"
 		align top left
 		from -60 -63
 		color bright
@@ -539,7 +539,7 @@ interface "trade"
 		align left
 		from -290 178
 		color medium
-	label "剩余:"
+	label "余舱："
 		align left
 		from 65 178
 		color bright
@@ -551,28 +551,28 @@ interface "trade"
 	active if "can buy"
 	sprite "ui/dialog cancel"
 		center 40 214
-	button u "全部购买[_U]"
+	button u "全买[_U]"
 		center 40 214
 		dimensions 70 30
 
 	active if "can sell"
 	sprite "ui/dialog cancel"
 		center 130 214
-	button e "全部出售[_E]"
+	button e "全卖[_E]"
 		center 130 214
 		dimensions 90 30
 
 	active if "can sell minables"
 	sprite "ui/wide button"
 		center -150 214
-	button n "出售矿物[_N]"
+	button n "售出矿物[_N]"
 		center -150 214
 		dimensions 90 30
 
 	active if "can sell outfits"
 	sprite "ui/wide button"
 		center -250 214
-	button f "出售装备[_F]"
+	button f "售出装备[_F]"
 		center -250 214
 		dimensions 90 30
 
@@ -600,16 +600,16 @@ interface "trade (small screen)"
 		center -60 -46
 		dimensions 480 1
 
-	label "商品"
+	label "贸易商品"
 		align top left
 		from -290 -63
 		color bright
-	label "价格"
+	label "单价"
 		align top left
 		from -170 -63
 		color bright
 	visible if "has profit"
-	label "利润"
+	label "预期利润"
 		align top left
 		from -60 -63
 		color bright
@@ -623,7 +623,7 @@ interface "trade (small screen)"
 		align left
 		from -290 178
 		color medium
-	label "剩余:"
+	label "余舱："
 		align left
 		from 65 178
 		color bright
@@ -635,28 +635,28 @@ interface "trade (small screen)"
 	active if "can buy"
 	sprite "ui/dialog cancel"
 		center 40 214
-	button u "全部购买[_U]"
+	button u "全买[_U]"
 		center 40 214
 		dimensions 70 30
 
 	active if "can sell"
 	sprite "ui/dialog cancel"
 		center 130 214
-	button e "全部出售[_E]"
+	button e "全卖[_E]"
 		center 130 214
 		dimensions 90 30
 
 	active if "can sell minables"
 	sprite "ui/wide button"
 		center -150 214
-	button n "出售矿物[_N]"
+	button n "售出矿物[_N]"
 		center -150 214
 		dimensions 90 30
 
 	active if "can sell outfits"
 	sprite "ui/wide button"
 		center -250 214
-	button f "出售装备[_F]"
+	button f "售出装备[_F]"
 		center -250 214
 		dimensions 90 30
 
@@ -672,7 +672,7 @@ interface "bank"
 	active if "can pay"
 	sprite "ui/dialog cancel"
 		center 140 214
-	button a "全额还款[_A]"
+	button a "一次清偿[_A]"
 		center 140 214
 		dimensions 80 40
 
@@ -688,7 +688,7 @@ interface "bank (small screen)"
 	active if "can pay"
 	sprite "ui/dialog cancel"
 		center 140 214
-	button a "全额还款[_A]"
+	button a "一次清偿[_A]"
 		center 140 214
 		dimensions 80 40
 
@@ -742,10 +742,10 @@ interface "info panel"
 	sprite "ui/ship tab"
 		from -10 0 top left
 		to 1010 40 top left
-	label "舰船信息"
+	label "舰船配置"
 		from 155 15 to 240 35 top left
 		color "bright"
-	label "玩家信息[_I]"
+	label "指挥官档案[_I]"
 		from 35 15 to 120 35 top left
 	button i
 		from 30 10 to 125 40 top left
@@ -754,9 +754,9 @@ interface "info panel"
 	sprite "ui/player tab"
 		from -10 0 top left
 		to 1010 40 top left
-	label "舰船信息[_S]"
+	label "舰船配置[_S]"
 		from 155 15 to 240 35 top left
-	label "玩家信息"
+	label "指挥官档案"
 		from 35 15 to 120 35 top left
 		color "bright"
 	button s
@@ -765,17 +765,17 @@ interface "info panel"
 	visible
 	button d "完成[_D]"
 		from -100 -50 to -10 0 bottom right
-	button m "任务[_M]..."
+	button m "在途任务…[_M]"
 		from -200 -50 to -110 0 bottom right
 	active if "enable logbook"
-	button l "日志[_L]..."
+	button l "航海日志…[_L]"
 		from -300 -50 to -210 0 bottom right
 	active
 
 	visible if "five buttons"
-	button n "下一艘[_N]"
+	button n "下一项[_N]"
 		from -410 -50 to -320 0 bottom right
-	button p "上一艘[_P]"
+	button p "上一项[_P]"
 		from -510 -50 to -420 0 bottom right
 
 
@@ -783,20 +783,20 @@ interface "info panel"
 	active if "can park"
 	sprite "ui/dialog cancel"
 		from -660 -50 to -570 0 bottom right
-	button k "停泊[_K]"
+	button k "封存[_K]"
 		from -660 -50 to -570 0 bottom right
 	active
 
 	visible if "show unpark"
 	sprite "ui/dialog cancel"
 		from -660 -50 to -570 0 bottom right
-	button k "取消停泊[_K]"
+	button k "解封[_K]"
 		from -660 -50 to -570 0 bottom right
 
 	visible if "show disown"
 	sprite "ui/dialog cancel"
 		from -760 -50 to -670 0 bottom right
-	button D "弃船"
+	button D "解编弃船"
 		from -760 -50 to -670 0 bottom right
 
 	visible if "show dump"
@@ -810,22 +810,22 @@ interface "info panel"
 	visible if "show park all"
 	sprite "ui/wide button"
 		from -420 -50 to -310 0 bottom right
-	button a "全部停泊[_A]"
+	button a "全数封存[_A]"
 		from -420 -50 to -310 0 bottom right
 	visible if "show unpark all"
 	sprite "ui/wide button"
 		from -420 -50 to -310 0 bottom right
-	button a "全部起航[_A]"
+	button a "全数解封[_A]"
 		from -420 -50 to -310 0 bottom right
 	visible if "show park system"
 	sprite "ui/wide button"
 		from -530 -50 to -420 0 bottom right
-	button c "本地停泊[_C]"
+	button c "封存本港[_C]"
 		from -530 -50 to -420 0 bottom right
 	visible if "show unpark system"
 	sprite "ui/wide button"
 		from -530 -50 to -420 0 bottom right
-	button c "本地起航[_C]"
+	button c "解封本港[_C]"
 		from -530 -50 to -420 0 bottom right
 	visible if "show save order"
 	sprite "ui/wide button"
