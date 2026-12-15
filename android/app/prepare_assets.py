@@ -60,8 +60,9 @@ def prepare_dependencies() -> None:
         if not archive.is_file():
             cache.mkdir(parents=True, exist_ok=True)
             archive.write_bytes(content)
+        extract_kwargs = {"filter": "data"} if sys.version_info >= (3, 12) else {}
         with tarfile.open(archive) as source:
-            source.extractall(APP_DIR / "jni" / "src", filter="data")
+            source.extractall(APP_DIR / "jni" / "src", **extract_kwargs)
 
 
 def is_placeholder(path: Path) -> bool:
@@ -169,7 +170,10 @@ def main() -> int:
         replace_with_dir(REPO_ROOT / name, ASSETS / name)
         print(f"{name}: 已刷新")
     for name in ASSET_FILES:
-        shutil.copy2(REPO_ROOT / name, ASSETS / name)
+        dst_file = ASSETS / name
+        if dst_file.is_symlink() or dst_file.exists():
+            dst_file.unlink()
+        shutil.copy2(REPO_ROOT / name, dst_file)
         print(f"{name}: 已刷新")
 
     return 0
