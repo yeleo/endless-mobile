@@ -1,0 +1,908 @@
+# Copyright (c) 2016 by Michael Zahniser
+# Copyright (c) 2022 by Lia Gerty, EjoThims, Saugia, and Zitchas
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+outfit "Generator (Candle Class)"
+	plural "Generators (Candle Class)"
+	category "Power"
+	series "Generators"
+	index 04010
+	cost 493000
+	thumbnail "outfit/small korath generator"
+	"mass" 23
+	"outfit space" -23
+	"energy generation" 3.1
+	"heat generation" 7.0
+	description "这具微型发电机利用极不稳定核同位素在放射性衰变过程中释放的庞大热能，源源不断产生出相当可观的电能输出。"
+
+outfit "Generator (Furnace Class)"
+	plural "Generators (Furnace Class)"
+	category "Power"
+	series "Generators"
+	index 04020
+	cost 925000
+	thumbnail "outfit/medium korath generator"
+	"mass" 39
+	"outfit space" -39
+	"energy generation" 5.5
+	"heat generation" 13.0
+	description "正因科拉斯舰载设备一贯耗电如流水，即便在体量局促的舰载歼击机与高速截击机上，他们也宁可强塞进昂贵沉重的放射性同位素热电发电机，绝不肯屈尊使用普通燃料电池之流妥协凑合。"
+
+outfit "Generator (Inferno Class)"
+	plural "Generators (Inferno Class)"
+	category "Power"
+	series "Generators"
+	index 04030
+	cost 1877000
+	thumbnail "outfit/large korath generator"
+	"mass" 71
+	"outfit space" -71
+	"energy generation" 10.4
+	"heat generation" 27.0
+	description "秉持科拉斯工程师向来对技术副作用毫不在乎的狂野作风，他们竟然直接往这座热电发电机里塞进了若干放射性强到骇人的高危同位素——由此换来的充沛狂暴电力输出，也忠实地以滚滚沸腾的废热辐射量加以抵偿。"
+
+outfit "Plasma Core"
+	category "Power"
+	series "Generators"
+	index 04040
+	cost 4188000
+	thumbnail "outfit/plasma core"
+	"mass" 54
+	"outfit space" -54
+	"energy generation" 11.9
+	"heat generation" 36.0
+	description "这套结构紧凑的聚变反应堆乃是科拉斯古老传世的经典设计，早在巨型战列舰与毁天灭地重炮催生出更大动力怪兽需求之前的漫长征战岁月里，曾长期肩负起科拉斯主力战舰集群的能量脊梁重任。"
+
+outfit "Double Plasma Core"
+	category "Power"
+	series "Generators"
+	index 04050
+	cost 9321000
+	thumbnail "outfit/double plasma core"
+	"mass" 93
+	"outfit space" -93
+	"energy generation" 22.0
+	"heat generation" 72.0
+	description "该座反应堆核心将两台久经战火验证的古传科拉斯等离子反应核心硬生生并联捆绑焊铸于单一紧致舱壳之中。"
+
+outfit "Triple Plasma Core"
+	category "Power"
+	series "Generators"
+	index 04060
+	cost 20460000
+	thumbnail "outfit/triple plasma core"
+	"mass" 169
+	"outfit space" -169
+	"energy generation" 43.6
+	"heat generation" 154.0
+	description "为驱动最庞大的末日级主力巨舰，科拉斯造船师呕心沥血造出了这座功率强横、甩开人类同类型聚变核电技术数个时代鸿沟的超级巨型反应堆。"
+
+
+
+outfit "Small Heat Shunt"
+	category "Systems"
+	series "Cooling"
+	index 04010
+	cost 180000
+	thumbnail "outfit/small heat shunt"
+	"mass" 7
+	"outfit space" -7
+	"cooling" 13.5
+	description "科拉斯绝大多数造物那触目惊心的惨低能量转化率，反倒硬生生把这支种族逼成了全银河最精通一项绝活的顶尖行家：如何拼了老命把漫溢全船的海量剧毒废热高效抽散排出。"
+
+outfit "Large Heat Shunt"
+	category "Systems"
+	series "Cooling"
+	index 04020
+	cost 790000
+	thumbnail "outfit/large heat shunt"
+	"mass" 24
+	"outfit space" -24
+	"cooling" 54
+	description "倘若没有这些功率丧心病狂的高强热能冷却系统昼夜死扛托底，绝大多数科拉斯重武装战舰只消全力轰出短短几秒钟火炮集火，整条船便会在瞬间自我过热烧溶停摆。"
+
+outfit "Liquid Sodium Cooler"
+	category "Systems"
+	series "Cooling"
+	index 04030
+	cost 1660000
+	thumbnail "outfit/liquid sodium"
+	"mass" 34
+	"outfit space" -34
+	"active cooling" 116
+	"cooling energy" 5.2
+	"energy consumption" 2.4
+	"heat capacity" 680
+	description "这套主动式冷却系统借由一套高速流动的液态钠循环泵管从整舰温度最滚烫的要害核心狠狠抽离巨量废热；作为代价，其内部一组持续功耗适中的辅助微调机构哪怕在战斗休眠期也绝不敢断电一刻——必须全年无休泵送循环微温维持液态钠恒温融态，否则一旦在熄火状态下冷固凝结，整条主动散热动脉便会彻底死堵报废。"
+
+
+outfit "Systems Core (Tiny)"
+	plural "Systems Cores (Tiny)"
+	category "Systems"
+	series "Shields"
+	index 04010
+	cost 621000
+	thumbnail "outfit/tiny systems core"
+	"mass" 17
+	"outfit space" -17
+	"energy capacity" 1300
+	"shield generation" 0.8
+	"shield energy" 1.2
+	"hull repair rate" 0.1
+	"hull energy" 0.1
+	"hull heat" 0.15
+	description "绝大多数追求极致的科拉斯王牌战机飞行员压根懒得浪费珍贵载荷加装“系统综合核心”——他们宁可咬牙强行往机身塞进超大号功率发电机，指望万一在枪林弹雨里挂了彩便一溜烟飙逃回母舰大舱抢修完事。放眼全星域，唯有在刀口讨生活的民用小艇船长才情愿忍痛割舍掉宝贵炮火输出余量，腾地方装下一这套集聚盾能发生、高容储能蓄电、自律修复微机械群及智能主控电脑于一体的四合一保命核心系统。"
+
+outfit "Systems Core (Small)"
+	plural "Systems Cores (Small)"
+	category "Systems"
+	series "Shields"
+	index 04020
+	cost 1452000
+	thumbnail "outfit/small systems core"
+	"mass" 31
+	"outfit space" -31
+	"energy capacity" 2600
+	"shield generation" 1.6
+	"shield energy" 2.4
+	"hull repair rate" 0.2
+	"hull energy" 0.2
+	"hull heat" 0.3
+	description "任何一艘科拉斯正规大型舰船当之无愧的枢纽中枢心脏——系统综合核心集成了整舰中央电脑大脑、护盾发生器阵列、核心储备电容，以及一处小巧却精密的自给微机械孵化储池：能昼夜不息维持、制造、回收那一小队能在太空中沿船壳爬行开展航行急修的小巧修复微型机械集群。"
+
+outfit "Systems Core (Medium)"
+	plural "Systems Cores (Medium)"
+	category "Systems"
+	series "Shields"
+	index 04030
+	cost 3630000
+	thumbnail "outfit/medium systems core"
+	"mass" 53
+	"outfit space" -53
+	"energy capacity" 5200
+	"shield generation" 3.1
+	"shield energy" 4.6
+	"hull repair rate" 0.4
+	"hull energy" 0.4
+	"hull heat" 0.6
+	description "系统综合核心之内高度整合了一具强力算力中央电脑、高频高强护盾发生站、备用储能电容库以及指挥若定调遣舰体外巡修复微机械大军的精准指挥中枢——这群金属工兵哪怕在交火激战间隙亦能默默滑出外壳逐寸填焊受损船壳伤痕；核心自带的微机械繁育池足堪养活一支颇具规模的高效工程维修虫群。"
+
+outfit "Systems Core (Large)"
+	plural "Systems Cores (Large)"
+	category "Systems"
+	series "Shields"
+	index 04040
+	cost 9075000
+	thumbnail "outfit/large systems core"
+	"mass" 91
+	"outfit space" -91
+	"energy capacity" 10400
+	"shield generation" 6.0
+	"shield energy" 8.8
+	"hull repair rate" 0.8
+	"hull energy" 0.8
+	"hull heat" 1.2
+	description "这座规模堪称震撼的计算核心、庞大护盾阵列矩阵、高压缓冲储电站与密集爬壁修复机械群繁育深渊巨池的超级联合综合体，一手挑起并托底了哪怕是科拉斯宇宙里最伟岸庞大的巨无霸母舰之全生命周期运维重担。"
+
+
+outfit "Fuel Processor"
+	category "Systems"
+	series "Ramscoops"
+	index 04010
+	cost 400000
+	thumbnail "outfit/korath fuel processor"
+	"mass" 14
+	"outfit space" -14
+	"fuel capacity" 200
+	"ramscoop" 2
+	description "此型跃迁燃料精炼装置诞生于惨烈科拉斯内战下半叶的白热化绝境时期：彼时几大科拉斯阵营纷纷疯魔般远程长途偷袭富裕安逸的海伊世界企图夺粮劫掠以战养战，结果往往落得深入敌境却耗干了跃迁燃料被迫孤零零瘫痪在半路任海伊大军按在地上痛宰的悲惨收场！绝境逼迫之下，科拉斯技师咬牙把传统高压燃料储罐同太空氢吸集冲压收集斗熔于一炉打造出了这一跨界神物——至今它已摇身一变成全银河系硕果仅存众科拉斯星舰赖以续命的绝对主力供油源头。"
+
+
+outfit "Command Center"
+	category "Systems"
+	series "Passenger"
+	index 50
+	cost 437000
+	thumbnail "outfit/command center"
+	"mass" 8
+	"outfit space" -24
+	"bunks" 1
+	"required crew" 1
+	"automaton" -1
+	unplunderable 1
+	description "面对内战遗址中仍时常游荡袭扰的残酷机械杀戮机器不时发起的盲目袭城，科尔·埃弗雷特工程组精心研发出这组结构朴素至极却稳固牢靠的极简版“自律舰队指挥中枢”——只需焊嵌塞入缴获的无人机械巨舰腹内，就能强行接管重写其底层冷酷 AI 并把飞船全部操纵权顺畅对接给活人机长！遗憾的是这套急救窄舱仅仅为舰长本人腾出了一张紧促狭小的单人行军铺位；倘使你想驱动这座机器巨怪身上还附挂着的各式需要活人操纵的猛烈炮塔系统，请务必自行再多设法腾塞足额外乘员铺位。"
+
+outfit "Reasoning Node"
+	category "Systems"
+	series "Special Systems"
+	index 04010
+	cost "23000"
+	thumbnail "outfit/reasoning node"
+	"mass" 1
+	"outfit space" -1
+	description "这套物件貌似将某具罕见的超微型高精电脑核心与各色全向敏锐侦察传感器以及跨超空间远距联络中继信号器紧紧耦合焊装在一块——据测度，这正是远隔漫长光年统筹控调庞大的梅雷蒂机械集群或者促成无人机群体间毫秒级协同联动作战的关键奥秘枢纽。"
+
+outfit "Control Transceiver"
+	category "Systems"
+	series "Special Systems"
+	index 04020
+	cost "7000"
+	thumbnail "outfit/control transceiver"
+	"mass" 1
+	"outfit space" -1
+	description "这组极致微型化高精度联络通信组件若能逐一跨线紧扣接入一艘塞斯托机械杀人巨舰的各处动力动脉网络，似乎便具备了远程跨越星空操控这台钢铁巨兽一举一动的绝高权限！偏偏其全套联络信号流加设了极其险恶变态的非对称双重硬加密动态认证校验锁，教任何企图凭野路子伪造入侵伪指令黑掉控制链路的黑客完全无处下手。"
+
+
+outfit "Afterburner (Asteroid Class)"
+	plural "Afterburners (Asteroid Class)"
+	category "Engines"
+	series "Afterburners"
+	index 04010
+	"cost" 136000
+	thumbnail "outfit/tiny korath afterburner"
+	"mass" 9
+	"outfit space" -9
+	"engine capacity" -5
+	"fuel capacity" 100
+	"ramscoop" 0.25
+	"afterburner thrust" 20.6
+	"afterburner energy" 0.6
+	"afterburner heat" 6.25
+	"afterburner fuel" 0.075
+	"afterburner effect" "korath afterburner tiny"
+	description "在科拉斯这支最小巧的加力喷射器家族谱系里，这家伙与其说是一台加力推进设备，不如说有一大半血统直接承袭自燃料精炼装置！靠着这般剑走偏锋的鬼才折衷集成理念，驾驶微型内系巡逻小船的科拉斯小机师居然硬生生有余力把体积笨重的正规超空间引擎强行塞进狭促肚皮、乃至彻底敢扔掉传统慢吞吞的小主推了！"
+	description "	科拉斯式狂暴加力推进器向来奉行极其粗暴玩命的工作逻辑：将高达数千度的过热剧烈超空间燃料直接高压灌泵喷射进正在剧烈狂飙的引擎等离子喷流中心，刹那间引发一连串毁天灭地的受控狂暴爆轰——暴猛推力之余差点连金属喷管都要当场溶毁。"
+
+outfit "Afterburner (Comet Class)"
+	plural "Afterburners (Comet Class)"
+	category "Engines"
+	series "Afterburners"
+	index 04020
+	"cost" 299000
+	thumbnail "outfit/small korath afterburner"
+	"mass" 19
+	"outfit space" -19
+	"engine capacity" -19
+	"afterburner thrust" 84.3
+	"afterburner energy" 2.25
+	"afterburner heat" 22.75
+	"afterburner fuel" 0.25
+	"afterburner effect" "korath afterburner small"
+	description "给轻灵脆弱的高速截击机狠狠加装一具这般疯癫加力设备固然瞬间足以令它狂飙上令常规物理法则目瞪口呆的超绝荒诞高速；然而其瞬间涌爆出的滚烫热洪流亦绝对诚实残酷：若指望连续猛按油门狂奔哪怕稍长时间，舱里必须早先死死堆妥一大堆强力主动极寒冷却组件保命。"
+	description "	科拉斯式狂暴加力推进器向来奉行极其粗暴玩命的工作逻辑：将高达数千度的过热剧烈超空间燃料直接高压灌泵喷射进正在剧烈狂飙的引擎等离子喷流中心，刹那间引发一连串毁天灭地的受控狂暴爆轰——暴猛推力之余差点连金属喷管都要当场溶毁。"
+
+outfit "Afterburner (Lunar Class)"
+	plural "Afterburners (Lunar Class)"
+	category "Engines"
+	series "Afterburners"
+	index 04030
+	"cost" 647000
+	thumbnail "outfit/medium korath afterburner"
+	"mass" 32
+	"outfit space" -32
+	"engine capacity" -32
+	"afterburner thrust" 148.5
+	"afterburner energy" 3.9
+	"afterburner heat" 41.65
+	"afterburner fuel" 0.45
+	"afterburner effect" "korath afterburner medium"
+	description "虽然这套大型加力推进器按单位耗油量折算出来的暴爆发力推力堪称星海一绝，但单看那根喷管边缘近乎随性狂放的粗糙隔热片工艺……实在很难让人安然无恙地按下购买安装键。"
+	description "	科拉斯式狂暴加力推进器向来奉行极其粗暴玩命的工作逻辑：将高达数千度的过热剧烈超空间燃料直接高压灌泵喷射进正在剧烈狂飙的引擎等离子喷流中心，刹那间引发一连串毁天灭地的受控狂暴爆轰——暴猛推力之余差点连金属喷管都要当场溶毁。"
+
+outfit "Afterburner (Planetary Class)"
+	plural "Afterburners (Planetary Class)"
+	category "Engines"
+	series "Afterburners"
+	index 04040
+	"cost" 1459000
+	thumbnail "outfit/large korath afterburner"
+	"mass" 55
+	"outfit space" -55
+	"engine capacity" -55
+	"afterburner thrust" 265.5
+	"afterburner energy" 7.1
+	"afterburner heat" 79.45
+	"afterburner fuel" 0.8
+	"afterburner effect" "korath afterburner large"
+	"heat capacity" 150
+	description "这几座体格震撼的超级重型加力喷管内部总算懂得老老实实隔出了独享加厚强抗爆爆燃室并密布外排散热泄压孔槽，免得每一发猛喷炸起来的燃料等离子混合暴爆顺带把自己尾巴整截轰进太空。"
+	description "	科拉斯式狂暴加力推进器向来奉行极其粗暴玩命的工作逻辑：将高达数千度的过热剧烈超空间燃料直接高压灌泵喷射进正在剧烈狂飙的引擎等离子喷流中心，刹那间引发一连串毁天灭地的受控狂暴爆轰——暴猛推力之余差点连金属喷管都要当场溶毁。"
+
+outfit "Afterburner (Stellar Class)"
+	plural "Afterburners (Stellar Class)"
+	category "Engines"
+	series "Afterburners"
+	index 04060
+	"cost" 3280000
+	thumbnail "outfit/huge korath afterburner"
+	"mass" 94
+	"outfit space" -94
+	"engine capacity" -94
+	"afterburner thrust" 474.3
+	"afterburner energy" 12.65
+	"afterburner heat" 148
+	"afterburner fuel" 1.45
+	"afterburner effect" "korath afterburner huge"
+	"active cooling" 8
+	"cooling energy" 0.4
+	"heat capacity" 150
+	description "贵为科拉斯重型引擎族系里当之无愧的终极巅峰皇冠，这尊庞然大物甚至直接巧夺天工地利用燃料等离子大爆轰自身释散出来的巨额暴涨动能反过来驱动自身集成式强效主动循环液冷体系，硬是在滚滚溶铁地狱般的爆发中心险中求稳地死死守住了爆燃室壁不至于融成铁水。"
+	description "	科拉斯式狂暴加力推进器向来奉行极其粗暴玩命的工作逻辑：将高达数千度的过热剧烈超空间燃料直接高压灌泵喷射进正在剧烈狂飙的引擎等离子喷流中心，刹那间引发一连串毁天灭地的受控狂暴爆轰——暴猛推力之余差点连金属喷管都要当场溶毁。"
+
+effect "korath afterburner tiny"
+	sprite "effect/korath afterburner"
+		scale 0.8
+		"no repeat"
+		"frame rate" 90
+	sound "korath afterburner"
+	"sound category" "afterburner"
+	"lifetime" 7
+	"random angle" 15
+	"random spin" 360
+	"random frame rate" 5
+	"random velocity" 1.
+	"velocity scale" 1
+
+effect "korath afterburner small"
+	sprite "effect/korath afterburner"
+		"no repeat"
+		"frame rate" 60
+	sound "korath afterburner"
+	"sound category" "afterburner"
+	"lifetime" 10
+	"random angle" 15
+	"random spin" 360
+	"random frame rate" 5
+	"random velocity" 1.
+	"velocity scale" 1
+
+effect "korath afterburner medium"
+	sprite "effect/korath afterburner"
+		scale 1.2
+		"no repeat"
+		"frame rate" 45
+	sound "korath afterburner"
+	"sound category" "afterburner"
+	"lifetime" 12
+	"random angle" 15
+	"random spin" 360
+	"random frame rate" 5
+	"random velocity" 1.
+	"velocity scale" 1
+
+effect "korath afterburner large"
+	sprite "effect/korath afterburner"
+		scale 1.4
+		"no repeat"
+		"frame rate" 30
+	sound "korath afterburner"
+	"sound category" "afterburner"
+	"lifetime" 14
+	"random angle" 15
+	"random spin" 360
+	"random frame rate" 5
+	"random velocity" 1.
+	"velocity scale" 1
+
+effect "korath afterburner huge"
+	sprite "effect/korath afterburner"
+		scale 1.6
+		"no repeat"
+		"frame rate" 20
+	sound "korath afterburner"
+	"sound category" "afterburner"
+	"lifetime" 16
+	"random angle" 15
+	"random spin" 360
+	"random frame rate" 5
+	"random velocity" 1.
+	"velocity scale" 1
+
+
+outfit "Engine (Meteor Class)"
+	plural "Engines (Meteor Class)"
+	category "Engines"
+	series "Engines"
+	index 04010
+	"cost" 187000
+	thumbnail "outfit/tiny korath engine"
+	"mass" 18
+	"outfit space" -18
+	"engine capacity" -18
+	"thrust" 15.75
+	"thrusting energy" 1.35
+	"thrusting heat" 2.9
+	"turn" 360
+	"turning energy" 0.65
+	"turning heat" 1.95
+	"flare sprite" "effect/korath flare/tiny"
+		"frame rate" 8
+	"flare sound" "plasma tiny"
+	"steering flare sprite" "effect/korath flare/tiny"
+		"frame rate" 8
+	"steering flare sound" "plasma tiny"
+	description "尽管科拉斯工程美学自始至终皆死忠奉行“更大、更狠、更快、更绝望粗暴”的狂野教条……流离失所的流亡派系在绝境逼迫下也终于学会咬着牙造出了一批温和袖珍却恰当够用的小推力组件——专门让原本紧窄如沙丁鱼罐的护航歼击机省出空间加装大口径重炮乃至多捎几箱救急口粮，为此不得不略微舍弃几分绝对航速。"
+
+outfit "Bow Drive (Meteor Class)"
+	plural "Bow Drives (Meteor Class)"
+	category "Engines"
+	series "Engines"
+	index 04011
+	"cost" 187000
+	thumbnail "outfit/korath bow drive"
+	"mass" 18
+	"outfit space" -18
+	"engine capacity" -15
+	"weapon capacity" -3
+	"turn" 360
+	"turning energy" 0.65
+	"turning heat" 1.95
+	"reverse thrust" 15.75
+	"reverse thrusting energy" 1.35
+	"reverse thrusting heat" 2.9
+	"steering flare sprite" "effect/korath flare/tiny"
+		"frame rate" 8
+	"reverse flare sprite" "effect/korath flare/tiny"
+		"frame rate" 8
+	"reverse flare sound" "plasma tiny"
+	"steering flare sound" "plasma tiny"
+	description "对经典的流星级舰首矢量组件进行倒推流改制而成的多方向逆反推部件，若与原本强劲的主推进阵列并肩搭配配合，便能彻底赋予轻小战机前所未有的惊人悬停机动与退避腾挪灵动本领。"
+
+outfit "Reverser (Asteroid Class)"
+	plural "Reversers (Asteroid Class)"
+	category "Engines"
+	series "Engines"
+	index 04022
+	"cost" 113000
+	thumbnail "outfit/tiny korath reverser"
+	"mass" 14
+	"outfit space" -14
+	"engine capacity" -7
+	"weapon capacity" -7
+	"reverse thrust" 20.76
+	"reverse thrusting energy" 1.5
+	"reverse thrusting heat" 3.4
+	"reverse flare sprite" "effect/korath flare/tiny"
+		"frame rate" 8
+	"reverse flare sound" "plasma tiny"
+	description "这组看似平凡的小行星级逆反推器提供了一股分寸得当的稳健倒车刹车力度，替那些刚好武器挂架还有富裕空格的科拉斯机长们在激烈炮战咬尾拉扯间平添一分出奇制胜的灵巧奇筹码。"
+	description "	这具特异科拉斯推进器经过鬼才巧思削切改造后，能够大半截巧妙腾挪塞进战舰武器挂载甲板空间内，从正面或侧向狠狠爆发出反冲矢量大力推着整条大船凌空急速退却。"
+
+outfit "Reverser (Comet Class)"
+	plural "Reversers (Comet Class)"
+	category "Engines"
+	series "Engines"
+	index 04032
+	"cost" 249000
+	thumbnail "outfit/small korath reverser"
+	"mass" 24
+	"outfit space" -24
+	"engine capacity" -12
+	"weapon capacity" -12
+	"reverse thrust" 37.53
+	"reverse thrusting energy" 2.8
+	"reverse thrusting heat" 6.5
+	"reverse flare sprite" "effect/korath flare/small"
+		"frame rate" 7.5
+	"reverse flare sound" "plasma small"
+	description "然而这款彗星级反推喷口在追求极限强权的科拉斯舰长群里着实有点两头不讨好、爹不疼娘不爱：拿去搭配动力澎湃的行星级主推进器时明显像拿牙签拦高铁般拉胯无力；若硬塞上身却又偏生霸道啃去了一大块本该架设致命重炮的黄金武器槽位。"
+	description "	这具特异科拉斯推进器经过鬼才巧思削切改造后，能够大半截巧妙腾挪塞进战舰武器挂载甲板空间内，从正面或侧向狠狠爆发出反冲矢量大力推着整条大船凌空急速退却。"
+
+outfit "Reverser (Lunar Class)"
+	plural "Reversers (Lunar Class)"
+	category "Engines"
+	series "Engines"
+	index 04042
+	"cost" 539000
+	thumbnail "outfit/medium korath reverser"
+	"mass" 40
+	"outfit space" -40
+	"engine capacity" -20
+	"weapon capacity" -20
+	"reverse thrust" 66.195
+	"reverse thrusting energy" 4.9
+	"reverse thrusting heat" 11.9
+	"reverse flare sprite" "effect/korath flare/medium"
+		"frame rate" 7
+	"reverse flare sound" "plasma medium"
+	description "体量威力一举把人类世界所有寒酸倒车推力装置尽数比得相形见绌——这台重器为体型适中的主力巡洋舰队提供了雄浑充沛的暴力后退制动力，因而几乎成了中坚级别战舰出场标配。"
+	description "	这具特异科拉斯推进器经过鬼才巧思削切改造后，能够大半截巧妙腾挪塞进战舰武器挂载甲板空间内，从正面或侧向狠狠爆发出反冲矢量大力推着整条大船凌空急速退却。"
+
+outfit "Reverser (Planetary Class)"
+	plural "Reversers (Planetary Class)"
+	category "Engines"
+	series "Engines"
+	index 04052
+	"cost" 1216000
+	thumbnail "outfit/large korath reverser"
+	"mass" 68
+	"outfit space" -68
+	"engine capacity" -34
+	"weapon capacity" -34
+	"reverse thrust" 120.0
+	"reverse thrusting energy" 8.9
+	"reverse thrusting heat" 22.7
+	"reverse flare sprite" "effect/korath flare/large"
+		"frame rate" 6.5
+	"reverse flare sound" "plasma large"
+	description "打根底讲不过是一整台稍微调转喷口角度的行星级推进巨炉，但硬生生凭借如山岳般强横狂暴的反向推力矩，令任何舍得挖空大片机腹装上它的大型主战舰都拥有了令人窒息的可怕倒飞变轨霸道机动。"
+	description "	这具特异科拉斯推进器经过鬼才巧思削切改造后，能够大半截巧妙腾挪塞进战舰武器挂载甲板空间内，从正面或侧向狠狠爆发出反冲矢量大力推着整条大船凌空急速退却。"
+
+outfit "Reverser (Stellar Class)"
+	plural "Reversers (Stellar Class)"
+	category "Engines"
+	series "Engines"
+	index 04062
+	"cost" 2733000
+	thumbnail "outfit/huge korath reverser"
+	"mass" 118
+	"outfit space" -118
+	"engine capacity" -59
+	"weapon capacity" -59
+	"reverse thrust" 224.1
+	"reverse thrusting energy" 15.8
+	"reverse thrusting heat" 42.6
+	"reverse flare sprite" "effect/korath flare/huge"
+		"frame rate" 6
+	"reverse flare sound" "plasma huge"
+	description "沿用科拉斯最恐怖巨兽引擎蓝本等比逆改筑就——这套恒星级反向推进系统所喷薄而出的恐怖反冲绝对推力，简直超脱了普通碳基航宇设计师过往认知的想象物理极限！"
+	description "	这具特异科拉斯推进器经过鬼才巧思削切改造后，能够大半截巧妙腾挪塞进战舰武器挂载甲板空间内，从正面或侧向狠狠爆发出反冲矢量大力推着整条大船凌空急速退却。"
+
+
+outfit "Thruster (Asteroid Class)"
+	plural "Thrusters (Asteroid Class)"
+	category "Engines"
+	series "Engines"
+	index 04021
+	"cost" 113000
+	thumbnail "outfit/tiny korath thruster"
+	"mass" 14
+	"outfit space" -14
+	"engine capacity" -14
+	"thrust" 20.76
+	"thrusting energy" 1.5
+	"thrusting heat" 3.4
+	"flare sprite" "effect/korath flare/tiny"
+		"frame rate" 8
+	"flare sound" "plasma tiny"
+	description "就凭这丁点巴掌大塞进指甲缝里的可怜个头，这款微型科拉斯小引擎喷起来那猛踢一脚般的踹背爆发力着实骇人；可惜凡事有得必有失——它啃起电板储备来也像头饿狼般毫不客气。"
+
+outfit "Thruster (Comet Class)"
+	plural "Thrusters (Comet Class)"
+	category "Engines"
+	series "Engines"
+	index 04031
+	"cost" 249000
+	thumbnail "outfit/small korath thruster"
+	"mass" 24
+	"outfit space" -24
+	"engine capacity" -24
+	"thrust" 37.53
+	"thrusting energy" 2.8
+	"thrusting heat" 6.5
+	"flare sprite" "effect/korath flare/small"
+		"frame rate" 7.5
+	"flare sound" "plasma small"
+	description "一如科拉斯诸多狂野黑科技的宿命轨迹——这枚喷射引擎惊人震撼的暴烈推进输出，转眼间就用夸张吞噬电力与令人发狂沸腾滚滚扑面而来的致命废热双倍还给了操船老铁。"
+
+outfit "Thruster (Lunar Class)"
+	plural "Thrusters (Lunar Class)"
+	category "Engines"
+	series "Engines"
+	index 04041
+	"cost" 539000
+	thumbnail "outfit/medium korath thruster"
+	"mass" 40
+	"outfit space" -40
+	"engine capacity" -40
+	"thrust" 66.195
+	"thrusting energy" 4.9
+	"thrusting heat" 11.9
+	"flare sprite" "effect/korath flare/medium"
+		"frame rate" 7
+	"flare sound" "plasma medium"
+	description "科拉斯人向来在银河技术评比榜上独霸一项极其诡异尴尬的绝世殊荣：人家别的文明武器全力轰火冒出来的滚烫废热，竟然还没科拉斯平平常常开动一台引擎随便赶个路喷出来的废气滚烫一半！"
+
+outfit "Thruster (Planetary Class)"
+	plural "Thrusters (Planetary Class)"
+	category "Engines"
+	series "Engines"
+	index 04051
+	"cost" 1216000
+	thumbnail "outfit/large korath thruster"
+	"mass" 68
+	"outfit space" -68
+	"engine capacity" -68
+	"thrust" 120.0
+	"thrusting energy" 8.9
+	"thrusting heat" 22.7
+	"flare sprite" "effect/korath flare/large"
+		"frame rate" 6.5
+	"flare sound" "plasma large"
+	description "毕生追求极端高雅精纯能效、凡事算尽最后一微焦耳得失的夸格大师们，打心眼里实在看极其不顺眼科拉斯这等蠢笨漏能、狂喷废热的粗糙大号喷火炉。"
+
+outfit "Thruster (Stellar Class)"
+	plural "Thrusters (Stellar Class)"
+	category "Engines"
+	series "Engines"
+	index 04061
+	"cost" 2733000
+	thumbnail "outfit/huge korath thruster"
+	"mass" 118
+	"outfit space" -118
+	"engine capacity" -118
+	"thrust" 224.1
+	"thrusting energy" 15.8
+	"thrusting heat" 42.6
+	"flare sprite" "effect/korath flare/huge"
+		"frame rate" 6
+	"flare sound" "plasma huge"
+	description "科拉斯民间至今盛传着一则荒诞离奇的喜剧段子：据说当年科拉斯工程师头一遭把最新一代高能等离子推进器装上测试舰拖赴空旷星海点火大考，正好路过的几艘心地纯善的夸格战舰猛瞅着屏幕雷达读数大惊失色，急吼吼全速扑过来苦口婆心喊着要立刻火速抢救撤离这艘明明快要爆缸烧穿烧成大火球的惨烈待沉难船……及至最后夸格人终于弄清舱尾那团直烧穿五千光年、恨不能把整条尾巴炸溶化了的熊熊烈焰原是人家设计出来的正常标准起飞推进模式时，听说连向来庄重自持的夸格舰长当场都呆愣僵直了好几十秒……"
+
+outfit "Steering (Asteroid Class)"
+	plural "Steerings (Asteroid Class)"
+	category "Engines"
+	series "Engines"
+	index 04020
+	"cost" 95000
+	thumbnail "outfit/tiny korath steering"
+	"mass" 10
+	"outfit space" -10
+	"engine capacity" -10
+	"turn" 420.0
+	"turning energy" 0.7
+	"turning heat" 2.1
+	"steering flare sprite" "effect/korath flare/tiny"
+		"frame rate" 8
+	"steering flare sound" "plasma tiny"
+	description "纵观狂热痴迷重型大家伙的科拉斯舰队，此等纤细小巧的微型姿态舵组多半只配窝在那些最细小袖珍的微型飞船缝隙当中充当拐弯辅件。"
+
+outfit "Steering (Comet Class)"
+	plural "Steerings (Comet Class)"
+	category "Engines"
+	series "Engines"
+	index 04030
+	"cost" 221000
+	thumbnail "outfit/small korath steering"
+	"mass" 18
+	"outfit space" -18
+	"engine capacity" -18
+	"turn" 853.2
+	"turning energy" 1.4
+	"turning heat" 4.1
+	"steering flare sprite" "effect/korath flare/small"
+		"frame rate" 7.5
+	"steering flare sound" "plasma small"
+	description "这套紧实小巧如铁块的姿态转向引擎堪称纯血科拉斯工匠思维的教科书活化石：体量压到最小极限、瞬爆转向力矩劲道骇人……同时能耗浪费效率亦惨不忍睹到了让人崩溃的地步。"
+
+outfit "Steering (Lunar Class)"
+	plural "Steerings (Lunar Class)"
+	category "Engines"
+	series "Engines"
+	index 04040
+	"cost" 473000
+	thumbnail "outfit/medium korath steering"
+	"mass" 30
+	"outfit space" -30
+	"engine capacity" -30
+	"turn" 1584.0
+	"turning energy" 2.5
+	"turning heat" 7.4
+	"steering flare sprite" "effect/korath flare/medium"
+		"frame rate" 7
+	"steering flare sound" "plasma medium"
+	description "平心而论，科拉斯出厂的重型大推几乎能强塞硬改焊上普天底下任意一条够宽敞的钢铁船身；唯独有个致命铁律千万牢记心头：假使没有同步焊牢一套同样残暴给力的原厂散冷系统死扛托底，那汹涌泼天般炸出的炽烈热量多半转眼就会把你自己船舱整锅煮熟蒸发。"
+
+outfit "Steering (Planetary Class)"
+	plural "Steerings (Planetary Class)"
+	category "Engines"
+	series "Engines"
+	index 04050
+	"cost" 1077000
+	thumbnail "outfit/large korath steering"
+	"mass" 52
+	"outfit space" -52
+	"engine capacity" -52
+	"turn" 3104.4
+	"turning energy" 4.6
+	"turning heat" 14.2
+	"steering flare sprite" "effect/korath flare/large"
+		"frame rate" 6.5
+	"steering flare sound" "plasma large"
+	description "换作其余稳健优雅星际种族多半呕心沥血思考怎么省吃俭用将珍贵微弱电力发挥出多一点点微薄推力；反观偏执如疯魔的科拉斯天才却铁心死磕怎么在最窄逼小巧的铁盒内生生塞压出最惊心动魄的高爆发巨力——眼前这台转向舵机恰正是此等疯狂执念登峰造极的骄傲结晶。"
+
+outfit "Steering (Stellar Class)"
+	plural "Steerings (Stellar Class)"
+	category "Engines"
+	series "Engines"
+	index 04060
+	"cost" 2435000
+	thumbnail "outfit/huge korath steering"
+	"mass" 89
+	"outfit space" -89
+	"engine capacity" -89
+	"turn" 6007.5
+	"turning energy" 8.2
+	"turning heat" 26.7
+	"steering flare sprite" "effect/korath flare/huge"
+		"frame rate" 6
+	"steering flare sound" "plasma huge"
+	description "绵延数千年的惨烈内战硬生生催生出了一群比小型卫星还要臃肿吓人的超级末日巨型战舰——正是依托这般堪比小行星碰撞级别的大功率矢量转向喷嘴，那帮宛如漂浮大陆般庞大的移动钢堡才能在生死搏杀的枪林弹雨间依旧维持着令人胆寒的迅捷闪转灵巧度。"
+
+outfit "Arkrof GP Hybrid Thruster"
+	category "Engines"
+	series "Engines"
+	index 04071
+	"cost" 165000
+	thumbnail "outfit/tiny efreti thruster"
+	"mass" 19
+	"outfit space" -19
+	"engine capacity" -19
+	"thrust" 28.95
+	"thrusting energy" 2.6
+	"thrusting heat" 3
+	"flare sprite" "effect/efreti flare/tiny"
+		"frame rate" 8
+	"flare sound" "ion tiny"
+	description "寄人篱下的科尔·埃弗雷特工程组近来终于肯慢慢放下骄傲身段，开始别扭而暗自虚心地向那位不见得完全讨人喜欢却高深莫测的夸格严厉监护人暗暗偷师汲取灵感：他们在传统喷管当中破天荒融入了几分引力波推进核心，使得全系列推力得以再度迈升台阶，代价仅是更贪得无厌的高能耗负荷。眼下你见着的，正是这支重力等离子混血家族最袖珍迷你的一型号产品。"
+
+outfit "Farves GP Hybrid Thruster"
+	category "Engines"
+	series "Engines"
+	index 04081
+	"cost" 405000
+	thumbnail "outfit/small efreti thruster"
+	"mass" 33
+	"outfit space" -33
+	"engine capacity" -33
+	"thrust" 53.1
+	"thrusting energy" 5.05
+	"thrusting heat" 5.9
+	"flare sprite" "effect/efreti flare/small"
+		"frame rate" 7.5
+	"flare sound" "ion small"
+	description "被迫忍痛彻底腰斩星际空间跃迁引擎研发之路后，精力过剩却前路断绝的埃弗雷特天才物理学徒们只好把满腔热血全数倾泻折腾进亚光速常规推进领域内——眼前这排全新引擎系列正是在此悲愤背景下的丰硕结实：巧手借重温和引力牵推机制中和调节旧式粗犷等离子焰流的烈度，实实在在驯服压下了历来教人头疼的狂暴散热量。"
+
+outfit "Gaktem GP Hybrid Thruster"
+	category "Engines"
+	series "Engines"
+	index 04091
+	"cost" 883000
+	thumbnail "outfit/medium efreti thruster"
+	"mass" 57
+	"outfit space" -57
+	"engine capacity" -57
+	"thrust" 97.425
+	"thrusting energy" 9.1
+	"thrusting heat" 11.05
+	"flare sprite" "effect/efreti flare/medium"
+		"frame rate" 7
+	"flare sound" "ion medium"
+	description "单从这套精密混血推器的内部构造推演便可知晓：科尔·埃弗雷特的物理学者早在漫长古史时期恐怕便已远远跨过了那套数学上严密自洽却百年苦于无可证伪实证的弦论死胡同！纵然今日沦落到捉襟见肘物质匮乏之绝境，凭此奇技却依旧让新式座舰严丝合缝死守住了科拉斯祖宗定下“窄壳子飙高极速”的骄傲传统，顺道难得地大削了一大截无谓废热释放。"
+
+outfit "Nelmeb GP Hybrid Thruster"
+	category "Engines"
+	series "Engines"
+	index 04101
+	"cost" 1649000
+	thumbnail "outfit/large efreti thruster"
+	"mass" 86
+	"outfit space" -86
+	"engine capacity" -86
+	"thrust" 156.9
+	"thrusting energy" 14
+	"thrusting heat" 18
+	"flare sprite" "effect/efreti flare/large"
+		"frame rate" 6.5
+	"flare sound" "ion large"
+	description "实际上科拉斯的顶尖物理先驱们早已在好几个世纪以前便率先握住了揭示统一量子引力理论与死死束缚夸克胶子的强核力深层奥秘的实在密钥；可惜科尔·埃弗雷特残存学者近些年痛定思痛、重起炉灶再攀巅峰的步子毕竟起步未久，以致手头这份全新混合技术树比之浸淫亿万年的夸格超然原版正统黑科技终究仍逊了一大截火候。"
+	description "	作为埃弗雷特族迄今能够倾全族残力锻造出来的最大体格重力等离子混合推进器，此类稀世重型引擎通常只会稳妥装配于那几艘体格撼动星辰的大规模民用超级母舰尾舱上。可就算体量吓人推力震地，看在凡事精纯严谨成癖的夸格老前辈眼中，这等依然甩脱不了粗糙挥霍耗能臭毛病的二流改良货还是免不了引来一声轻慢冷哼。"
+
+outfit "Arkrof GP Hybrid Steering"
+	category "Engines"
+	series "Engines"
+	index 04070
+	"cost" 131000
+	thumbnail "outfit/tiny efreti steering"
+	"mass" 12
+	"outfit space" -12
+	"engine capacity" -12
+	"turn" 517.5
+	"turning energy" 1.25
+	"turning heat" 1.3
+	"steering flare sprite" "effect/efreti flare/tiny"
+		"frame rate" 8
+	"steering flare sound" "ion tiny"
+	description "迥异于同族大部队始终抱着纯血等离子烧锅一根筋狂飙突进的固执路径，埃弗雷特推进器独创一格地把科拉斯家传猛火爆燃等离子流与向夸格暗暗讨教研摩得来的高阶引力场控制术熔炼合璧——哪怕最细小这一级姿态喷口，只要敢慷慨管饱倾注狂猛电流，便照样能扭甩出惊动天地的可观角动转矩。"
+
+outfit "Farves GP Hybrid Steering"
+	category "Engines"
+	series "Engines"
+	index 04080
+	"cost" 413000
+	thumbnail "outfit/small efreti steering"
+	"mass" 24
+	"outfit space" -24
+	"engine capacity" -24
+	"turn" 1200
+	"turning energy" 2.7
+	"turning heat" 2.95
+	"steering flare sprite" "effect/efreti flare/small"
+		"frame rate" 7.5
+	"steering flare sound" "ion small"
+	description "埃弗雷特技术团队日夜苦心将前沿抽象基础物理破译转落为真实铁疙瘩的辉煌结晶之一便是这款短小强悍的矢量姿态喷组。纵然在夸格长老眼皮底下悄悄学了几成斯文，骨子里却照旧透着地地道道纯血科拉斯式的狂热疯狂——同样巴掌体积内死塞满炸裂力量，顺道能耗效率同样惨烈得令人直搓牙花子，看样子夸格几百年的潜移默化教诲至今愣是没把这批爱玩火蜥蜴骨子里那种狂野工程哲学掰正多少。"
+
+
+outfit "Gaktem GP Hybrid Steering"
+	category "Engines"
+	series "Engines"
+	index 04090
+	"cost" 833000
+	thumbnail "outfit/medium efreti steering"
+	"mass" 42
+	"outfit space" -42
+	"engine capacity" -42
+	"turn" 2385
+	"turning energy" 4.9
+	"turning heat" 5.85
+	"steering flare sprite" "effect/efreti flare/medium"
+		"frame rate" 7
+	"steering flare sound" "ion medium"
+	description "就在这批混血重力等离子推进机组核心之中，埃弗雷特科学巨擘与实践工程大师开始真刀真枪地把量子引力与微观强相互作用力的大统一最新前沿理论模型严丝合缝锻铸成了真实可见的钢铁脉冲喷口。"
+	description "	倘使没能给整条船配置足够强劲彪悍的同族高标供电能源阵组替它兜底支撑，这具埃弗雷特姿态引擎猛虎吞鲸般的电耗胃口多半直接能把你的电网一口吞干抽瘪停摆！真拿出来跟同个头的其他狂暴老祖宗纯火引擎横比硬指标，它们最核心突出的长处仅仅在于总算舍得稍微低调收敛了一半吓人的自烤热辐射。"
+
+outfit "Nelmeb GP Hybrid Steering"
+	category "Engines"
+	series "Engines"
+	index 04100
+	"cost" 1439000
+	thumbnail "outfit/large efreti steering"
+	"mass" 67
+	"outfit space" -67
+	"engine capacity" -67
+	"turn" 4200
+	"turning energy" 7.85
+	"turning heat" 10
+	"steering flare sprite" "effect/efreti flare/large"
+		"frame rate" 6.5
+	"steering flare sound" "ion large"
+	description "虽遭一纸冷酷铁律死死迫令彻底荒废放弃一切空间跃迁研究心血……凭着哪怕沦为寄居囚徒也誓不肯停止仰望星海之冷冽傲志，埃弗雷特的顶尖头脑最近终于把积淀多年的微观场论转化为真实驱动引擎——首次把精妙无比的空间引力推进波瓣悄无声息缝嫁进聚变等离子喷火口之内。"
+	description "	比起世人对所有高尺码科拉斯重引擎向来必定炸膛自爆的偏见印象而言，这几座巨型姿态舵系统反而显得异常沉着稳健得出奇——它们正是埃弗雷特为了在稠密星云小径间平稳调头掌控本族硕大庞然大舰专程研制出来的王牌掌舵神器；虽然电力喝得依然凶狠无底，所幸平素都有同族同样惊天动地巨型聚变反应大炉作为铁杆稳固后盾撑腰。"
+
+outfit "Thermal Repeater Rifle"
+	category "Hand to Hand"
+	series "H2H"
+	index 04010
+	cost 53000
+	thumbnail "outfit/korath rifle"
+	"capture attack" 1.6
+	"capture defense" 2.4
+	"unplunderable" 1
+	"can jettison" 1
+	description "这种造型粗糙凶悍的滚烫单兵步枪几乎成了科拉斯战士手心里的标配伙伴——论辈分，它诞生的时间比大口径舰载热能连发重炮还要早整整两个多世纪！因为弃用了轻巧激光束而直接拿高压高温超炽等离子团往外轰击，导致这支枪射速偏慢、端枪手腕略一疏忽甚至连握把手都会反过来烤焦自己手心皮肤……然而它向来靠着一条至高无上的简单铁律立足战火世界：凡是不幸挨中哪怕一弹的家伙，压根不可能还活着撑过喘息余温调转枪头对你扣动半分扳机。"
+
+outfit "Microbot Defense Station"
+	category "Hand to Hand"
+	series "Fortifications"
+	index 04010
+	cost 53000
+	thumbnail "outfit/microbot defense station"
+	mass 2
+	"outfit space" -3
+	"capture defense" 18
+	illegal 10000000
+	"energy consumption" 0.01
+	"heat generation" 0.1
+	unplunderable 1
+	description "这座阴森狡诈、教人不寒而栗的铁血死牢机关，正静静守在气密闸口内静候着一切狂妄妄想强行接舷掠夺科拉斯世界舰的贪婪入侵大兵！只要莽撞撞入的突击队员踩踏陷阱立刻封死于此密封暗室之中，头顶暗阀瞬时喷泄而出遮天蔽日般浓稠微机械智能吞噬云雾——这群精密编程的吃肉微虫将在几十秒痛苦折磨里将所有被困生物血肉骨髓活生生高效降解拆解成纯正营养生物凝胶！！紧接着这潭鲜亮滑腻液体凝胶沿着地板排污细格栅顺利汇落底槽备用，整群忠实工兵微虫则自觉自动吸飞归仓待命下一轮加菜！"
+	description "	毫不意外，银河系绝大多数良知未泯的高尚文明面对这等令人头皮炸裂的残忍反接舷惨剧无一不斥之为丧尽天良的毒刑！鉴于落阱被害者在活活融解化脓过程中要经历超越人类痛苦极限却又不立即昏迷的荒诞恐怖惨死、公然践踏绝大多数智慧物种有关同类相食食人禁忌之道德底线、外加宇宙坊间一直捕风捉影谣传微虫万一哪天进化叛乱失控逃逸屠星的可怕恐慌……但凡敢私藏佩戴此等丧心病狂气密舱者，无论飞降任何讲规矩的星港一律免不了挨上一记天价罚单伺候。"

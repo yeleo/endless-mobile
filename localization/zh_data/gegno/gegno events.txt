@@ -1,0 +1,102 @@
+# Copyright (c) 2022 by Saugia
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+event "gegno space label"
+	galaxy "label gegno"
+		sprite label/gegno
+
+
+event "gegno: civilian suspicion"
+	government "Gegno"
+		"send untranslated hails"
+		"friendly hail" "gegno untranslated"
+
+
+event "gegno: quarg talks"
+
+
+event "gegno: apprehension"
+
+
+event "gegno: vi occupy zydee"
+	system "Vesvii"
+		fleet "Scin Warfleet" 2700
+		fleet "Vi Warfleet" 2400
+	system "Kneirc"
+		government "Gegno Vi"
+		attributes "gegno" "vi"
+		fleet "Small Vi" 1400
+		fleet "Vi Warfleet" 3300
+		fleet "Small Scin" 1900
+		fleet "Scin Warfleet" 3000
+	planet "Zydee"
+		attributes "gegno" "vi" "moon"
+		description "斑驳地表尚清晰可见若干邻近格格诺·辛派曾经试图抢占拓殖立足的痕迹——东零西散搁着几座仅仅砌起半截钢骨毛坯的半成品工棚与临时平整起降坪；然而斗转星移新近这几年，势头正猛的宿敌格格诺·维派骤然大举派兵杀进此方空域夺走控制权！眼下维派工兵已在荒凉月表紧锣密鼓四下推进改造接管既定基建残架并新扎自家兵站哨所，霸道高调宣示整颗荒月从此易主归入维派版图。"
+		spaceport "维派铁军在这片孤悬月面上辟建起了这座简陋却杀气森严的野战起降前哨营地，专为驻守巡防全月的精干武士分队补给歇脚。别看驻地面具总兵员规模微薄到充其量只相当于座袖珍边陲村镇，这帮行动力惊人的铁汉凭藉高空护卫大舰队的重炮屏障掩护，硬是在短时间内把月面阵地整饬得颇见气象。"
+		government "Gegno Vi"
+		"required reputation" 1
+	planet "Ghneoe"
+		description "由于星系中心恰有一对双恒星猛烈灼烤牵引，格内奥的公转漫漫岁月中绝大部分时光都死死陷在酷热焦渴、寸草断绝的极其漫长干旱苦季里；偏偏唯有运转交会至极短暂的那一小截岁末轨道，整颗星球才会爆发出极其壮阔剧烈的大气降水水文狂潮！暴雨冲刷干涸石谷催动万千休眠孢子兽卵瞬间疯长爆发，织就出一段虽转瞬即逝却繁华靡丽惊艳到极致的狂野生态盛世。本地万物奇花异兽早已在千万代严酷演化中驯熟了这般沧海桑田般极端急转节奏，一俟炙烤赤炎旱季重临大漠，万灵便再度一齐沉入深土休眠蛰伏待秋。"
+		description "	迥异于头顶那颗抢破头的卫星荒月，格内奥行星主星本地反倒几乎丝毫不见格格诺·维派或辛派半分正规殖民兴建意愿——兴许是忌惮那翻覆无常的极端鬼天气实在难伺候，亦或是慑于轨道上空连年打个不停的炮火兵灾，亦或二者兼而有之吧。"
+
+
+event "gegno: unified defense"
+	government "Gegno Vi"
+		"attitude toward"
+			"Gegno Scin" 1
+	government "Gegno Scin"
+		"attitude toward"
+			"Gegno Vi" 1
+	government "Gegno"
+		"attitude toward"
+			"Gegno Scin" 1
+			"Gegno Vi" 1
+	government "Quarg (Gegno)"
+		"attitude toward"
+			"Gegno" 1
+			"Gegno Vi" 1
+			"Gegno Scin" 1
+	system "Vesvii"
+		remove fleet "Vi Warfleet"
+		remove fleet "Scin Warfleet"
+		add fleet "Gegno Miners" 1000
+	system "Zeinar"
+		add fleet "Scin Warfleet" 600
+		add fleet "Quarg (Gegno)" 1000
+	system "Scija"
+		add fleet "Vi Warfleet" 600
+		add fleet "Quarg (Gegno)" 1000
+	system "Heutesl"
+		add fleet "Scin Warfleet" 600
+		add fleet "Vi Warfleet" 600
+		add fleet "Large Quarg (Gegno)" 600
+
+
+event "gegno leave quarg space"
+	system "Aleit"
+		remove fleet "Gegno Basic"
+		remove fleet "Gegno Cargo"
+	system "Elifennka"
+		remove fleet "Gegno Miners"
+	system "Yllke"
+		remove fleet "Gegno Basic"
+		remove fleet "Gegno Cargo"
+		remove fleet "Gegno Miners"
+	system "Heutesl"
+		remove fleet "Quarg (Gegno)"
+
+
+# Will be defined in the future.
+
+event "Vesvii War"

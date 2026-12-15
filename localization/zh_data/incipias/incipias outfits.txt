@@ -1,0 +1,388 @@
+# Copyright (c) 2023 by RisingLeaf (https://github.com/RisingLeaf)
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Weapons:
+outfit "Plasma Discharger"
+	category "Guns"
+	series "Guns"
+	index 12010
+	cost 140000
+	mass 25
+	"outfit space" -20
+	"weapon capacity" -20
+	"gun ports" -1
+	thumbnail "outfit/plasma discharger"
+	weapon
+		sprite "projectile/plasma discharge"
+		sound "plasma discharger"
+		"hit effect" "blaster impact"
+		"submunition" "plasma particle" 5
+		"inaccuracy" 8
+		"velocity" 10
+		"lifetime" 64
+		"random lifetime" 12
+		"reload" 40
+		"firing energy" 60
+		"firing heat" 30
+		"shield damage" 33
+		"hull damage" 39
+		"minable damage" 90
+	description "早在新一代星内航行时代尚未开启之前，因西皮亚斯族便已凭藉母星浓厚大气与近地行星环毗邻的得天独厚地利，着手开采小行星带矿物。正因如此，这套采矿装备在技术精度上远胜过该族其余民用机械，只是若与人类成熟舰载武器相较，效能仍显相形见绌。"
+	description "	这种等离子泄放器能喷射出高密度高温电浆束，飞行片刻后随即散裂为成群微粒弹雨。依托内嵌等离子增压注能装置，其射速可谓惊人，只是每次倾泻所榨取的能量消耗也极为骇人。"
+
+outfit "plasma particle"
+	weapon
+		sprite "effect/plasma particle"
+		"hit effect" "blaster impact"
+		"lifetime" 60
+		"random velocity" 2
+		"inaccuracy" 20
+		"shield damage" 6.6
+		"hull damage" 7.8
+		"minable damage" 18
+
+outfit "Stagnation Beam"
+	category "Turrets"
+	series "Turrets"
+	index 12010
+	cost 180000
+	mass 30
+	"outfit space" -30
+	"weapon capacity" -30
+	"turret mounts" -1
+	thumbnail "outfit/stagnation beam"
+	licenses
+		"Hicemus Conflict"
+	weapon
+		sprite "projectile/stagnation beam"
+			"random start frame"
+			"frame rate" 6
+		"hardpoint sprite" "hardpoint/stagnation beam"
+		sound "stagnation beam"
+		"hit effect" "stagnation beam impact"
+		"inaccuracy" .5
+		"turret turn" 3.8
+		"velocity" 600
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 0.5
+		"firing heat" 3.2
+		# Deal damage to provoke ships.
+		"shield damage" 0.1
+		"hull damage" 0.1
+		"hit force" -40
+		"slowing damage" 0.1
+	description "迟滞停滞波束是为数不多超越人类迄今所有造物的因西皮亚斯技术之一——事实上，其初代原型早在因西皮亚斯人尚未奢望星海远航时便已建成。这项武器的源头是一批巨型反应堆，当年建造它们是为了将小行星从母星轨道牵引而出，以便更加便捷地获取资源；而为防止意外引发小行星撞击事故，装置中自然也内置了一套使其减速制动的机构。"
+	description "	随着因西皮亚斯人对宇宙航行的驾驭日臻纯熟，发生器的能量转换效率也水涨船高，最终造就了更为紧凑的舰载牵引光束。这些新型号大幅精简了资源采集的流程，令原本航行迟缓笨拙的因西皮亚斯星舰大受裨益。"
+	description "	这些光束背后的运作奥秘至今仍是高度机密，仅有少数处于国家机器严密管控下的因西皮亚斯科学家知晓。这类知识一旦公之于众，对希塞穆斯及其权力根基而言都可能招致灾难性后果。"
+
+effect "stagnation beam impact"
+	sprite "effect/stagnation beam impact"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 5
+	"random angle" 2
+	"velocity scale" -.005
+
+outfit "Star Tail"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 12010
+	cost 320000
+	mass 48
+	"outfit space" -50
+	"weapon capacity" -50
+	"gun ports" -1
+	thumbnail "outfit/star tail launcher"
+	"star tail capacity" 20
+	licenses
+		"Hicemus Conflict"
+	weapon
+		sprite "projectile/star tail upload"
+			"frame rate" 10
+			"no repeat"
+		sound "star tail"
+		"hit effect" "blaster impact"
+		"velocity" 1
+		"lifetime" 58
+		"reload" 180
+		"firing energy" 60
+		"firing heat" 30
+		"shield damage" 820
+		"hull damage" 860
+		"range override" 3000
+		
+		# To make the AI fire even if the ship is not directly in front.
+		"homing"
+			"blindspot"
+		"optical tracking" 1
+		"turn" 0.5
+
+		ammo "Star Tail Cell"
+		"submunition" "Star Tail Projectile" 1
+	description "关于这门武器的信息几乎从未向外界公开。坊间传闻它所发射的是极不稳定的高能等离子团块。"
+	description "	曾动用过该武器的舰长们声称，它射出的弹体能够在飞行途中自主变向——即便目标竭力规避闪躲，弹体依然能死死咬住猎物不放。"
+	description "	此武器的弹药可在任意整备库补充。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+outfit "Star Tail Projectile"
+	weapon
+		sprite "projectile/star tail"
+			"frame rate" 12
+		"hit effect" "star tail hit"
+		"live effect" "star tail live" 120
+		"velocity" 1
+		acceleration 5
+		drag .2
+		"lifetime" 120
+		"shield damage" 410
+		"hull damage" 430
+		"homing"
+			"blindspot"
+		"optical tracking" 1
+		"turn" .5
+
+effect "star tail hit"
+	sprite "effect/star tail hit"
+		"no repeat"
+		"frame rate" 40
+	sound "explosion small"
+	"lifetime" 30
+	"velocity scale" 0.
+
+effect "star tail live"
+	sprite "effect/star tail live"
+		"no repeat"
+		"frame rate" 28
+	"lifetime" 15
+	"velocity scale" 0.
+
+outfit "Star Tail Cell"
+	category "Ammunition"
+	cost 1500
+	thumbnail "outfit/star tail cell"
+	"mass" .1
+	"star tail capacity" -1
+	description "“星尾”追迹微弹在击发时需求极高的瞬时能量，因西皮亚斯人无法在如此短暂的时间内直接生成。为此，“星尾”能量供弹囊内封装了高能物质，在击发刹那释放全部能量；每一枚供弹囊蓄积的能量恰好只够发射一发。"
+
+outfit "Star Tail Storage"
+	category "Ammunition"
+	cost 6000
+	thumbnail "outfit/star tail cell storage"
+	"mass" 10
+	"outfit space" -10
+	"star tail capacity" 20
+	ammo "Star Tail Cell"
+	licenses
+		"Hicemus Conflict"
+	description "由于“星尾”能量供弹囊性质极不稳定，必须配备坚固可靠的储存机构。这一呈放射状构型的储弹仓能够瞬时展开一种变体护盾，从而抵御轻微爆炸带来的冲击。"
+	description "	这套易于扩容的模块装置在随炮出厂时便已附带了一层结构；若要扩充储弹容积，只需在其上方继续叠装更多层级即可。"
+
+outfitter "Star Tail Cell Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: Star Tail"
+			has "outfit: Star Tail Storage"
+	location
+		attributes "outfitter"
+	stock
+		"Star Tail Cell"
+
+
+outfit "Horizon Grappler"
+	category "Turrets"
+	series "Tractor Beams"
+	index 12020
+	cost 200000
+	thumbnail "outfit/horizon grappler"
+	"mass" 25
+	"outfit space" -25
+	"weapon capacity" -25
+	"turret mounts" -1
+	weapon
+		"hardpoint sprite" "hardpoint/horizon grappler"
+		"hardpoint offset" 0.
+		sound "tractor beam"
+		"hit effect" "horizon grappler"
+		"tractor beam" 1.8
+		"velocity" 400
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 3.2
+		"firing heat" 1.1
+	description "这套采矿装置代表着因西皮亚斯科技的巅峰水准。历经数个世纪的不断完善，这束牵引光束已远超因西皮亚斯迄今研发的任何器物。“视界牵引抓钩射线”之名源于宇宙航行时代尚未开启前的初代原型——当年它们曾将小行星从母星行星环中硬生生拽入大气层，以此采集其中蕴藏的矿物。"
+
+effect "horizon grappler"
+	sprite "effect/horizon grappler"
+		"frame rate" 3.5
+	"lifetime" 1
+	"velocity scale" 1
+
+# Shields/Energy:
+outfit "Gas-Class Shield"
+	category "Systems"
+	series "Shields"
+	index 12010
+	thumbnail "outfit/gas class shield"
+	cost 136000
+	mass 60
+	"outfit space" -60
+	"shield generation" .1
+	"energy generation" 4.2
+	"heat generation" 5
+	"shield fuel" .01
+	description "护盾技术是因西皮亚斯人最晚近取得的技术突破之一。尽管这套护盾乍看之下与人类护盾装置颇为相似，其运转机理却截然不同：反应核心内部直接燃烧氢气，以此为护盾再生提供能量；这一方案被证明极其高效，最终演变为因西皮亚斯所有星舰的主动力源。"
+
+outfit "Liquid-Class Shield"
+	category "Systems"
+	series "Shields"
+	index 12020
+	thumbnail "outfit/liquid class shield"
+	cost 216000
+	mass 80
+	"outfit space" -90
+	"shield generation" .25
+	"energy generation" 6.1
+	"heat generation" 6
+	"shield fuel" .02
+	description "这台更先进的护盾发生器以液态工质取代了气体燃料，转换效率得以显著抬升，但同样需要占用更多舱容，因而仅在大型星舰上广受青睐。"
+
+outfit "Metallic Hydrogen Cell"
+	category "Power"
+	series "Batteries"
+	index 12010
+	thumbnail "outfit/metallic hydrogen cell"
+	cost 2500
+	mass 20
+	"outfit space" -20
+	"energy capacity" 500
+	description "由于母星深处蕴藏着巨量金属氢，因西皮亚斯人很早就掌握了氢能储存技术。不过因西皮亚斯星舰通常在能量产出的同时即刻加以利用，对储能容量的需求微不足道，因此大多数舰船往往仅安装一枚此类电池。"
+
+# Engines:
+outfit "MH Blue-Class Thruster"
+	category "Engines"
+	series "Engines"
+	index 12011
+	thumbnail "outfit/mh blue-class thruster"
+	cost 32000
+	mass 27
+	"outfit space" -27
+	"engine capacity" -27
+	"flare sprite" "effect/incipias flare/metallic hydrogen small"
+		"frame rate" 24
+	"flare sound" "incip plasma small"
+	"thrust" 24
+	"thrusting energy" 2
+	"thrusting heat" 2.5
+	description "在因西皮亚斯文化中，蓝色象征着最弱小的力量。一台被标注为“蓝级”的主推进器，对任何装配它的星舰航速而言都绝非佳兆。"
+
+outfit "MH Blue-Class Steering"
+	category "Engines"
+	series "Engines"
+	index 12010
+	thumbnail "outfit/mh blue-class steering"
+	cost 28000
+	mass 24
+	"outfit space" -24
+	"engine capacity" -24
+	"turn" 498
+	"turning energy" 1.
+	"turning heat" 3
+	description "这台姿态引擎几乎只能提供令星舰勉强转向的最低力矩，然而凭借极度低廉的造价，它在舰队中依然十分常见。"
+
+outfit "MH Green-Class Thruster"
+	category "Engines"
+	series "Engines"
+	index 12021
+	thumbnail "outfit/mh green-class thruster"
+	cost 44000
+	mass 32
+	"outfit space" -32
+	"engine capacity" -32
+	"flare sprite" "effect/incipias flare/metallic hydrogen medium"
+		"frame rate" 24
+	"flare sound" "incip plasma med"
+	"thrust" 30
+	"thrusting energy" 2.2
+	"thrusting heat" 2.8
+	description "绿色在因西皮亚斯人眼中象征着均衡。这台主推进器在有限的舱室容积与强劲动力需求之间取得了恰如其分的平衡。"
+
+outfit "MH Green-Class Steering"
+	category "Engines"
+	series "Engines"
+	index 12020
+	thumbnail "outfit/mh green-class steering"
+	cost 35000
+	mass 28
+	"outfit space" -28
+	"engine capacity" -28
+	"turn" 618
+	"turning energy" 1.1
+	"turning heat" 3.1
+	description "因西皮亚斯人似乎天生对让星舰转向这件事颇有抵触。尽管这台姿态引擎理应是蓝级姿态引擎的升级型号，实际表现却几乎难言改进。"
+
+outfit "MH Red-Class Thruster"
+	category "Engines"
+	series "Engines"
+	index 12031
+	thumbnail "outfit/mh red-class thruster"
+	cost 50000
+	mass 41
+	"outfit space" -41
+	"engine capacity" -41
+	"flare sprite" "effect/incipias flare/metallic hydrogen large"
+		"frame rate" 24
+	"flare sound" "incip plasma large"
+	"thrust" 48
+	"thrusting energy" 5
+	"thrusting heat" 10
+	description "因西皮亚斯母星上极为丰沛的金属氢储量，催生出能够直接驾驭这一高能燃料的引擎家族——考虑到因西皮亚斯人涉足宇宙航行的历史尚浅，其主推进器的效率之高可谓超乎预期。"
+
+outfit "MH Red-Class Steering"
+	category "Engines"
+	series "Engines"
+	index 12030
+	thumbnail "outfit/mh red-class steering"
+	cost 49000
+	mass 41
+	"outfit space" -41
+	"engine capacity" -41
+	"turn" 1134
+	"turning energy" 2.5
+	"turning heat" 12
+	description "即便是因西皮亚斯人也明白，星舰总得先把舰艏转向目标才能开火命中。这台姿态引擎专为实战交锋而设计，不过手头阔绰的舰长们发现它在采矿作业中同样大有用处。"
+
+
+# Hand to Hand
+outfit "Cloud Piercer"
+	category "Hand to Hand"
+	series "H2H"
+	index 12010
+	cost 10000
+	thumbnail "outfit/cloud piercer"
+	licenses
+		"Hicemus Conflict"
+	"capture attack" .55
+	"capture defense" 1.5
+	"unplunderable" 1
+	"can jettison" 1
+	description "论及近距离接舷搏杀，因西皮亚斯人堪称棘手至极的劲敌。这件残酷暴烈的武器或许并非登舰强袭的最佳之选，但若用于守卫己舰，它简直能在字面意义上将敌人撕成碎片。"
+
+# Special
+outfit "Hicemus Conflict License"
+	category "Licenses"
+	series "Licenses"
+	index 12010
+	description "希塞穆斯已对你寄予足够信任，特此颁授这份许可，让你得以一窥他们最珍贵的核心技术——这些技术旨在赋予他们压倒其他阵营的优势。"

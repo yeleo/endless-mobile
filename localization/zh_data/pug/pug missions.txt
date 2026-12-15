@@ -1,0 +1,76 @@
+# Copyright (c) 2015 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Ruin: Landing"
+	landing
+	source Ruin
+	
+	on offer
+		conversation
+			"你扫描了这颗行星的地表，只捕捉到一处微弱的孤立能量源。你谨慎逼近，发现了一座废弃的燃料补给站：一圈降落坪环绕着一群形制各异的储罐。其中部分储罐表面覆满坚冰，显然是超低温储罐。几台动作迟缓的虫形机器人正忙着除冰清罐，但它们似乎并未搭载武装，四周也看不到任何其他生物或防卫装置的迹象。"
+			"	你降下飞船。尽管舰载传感器显示大气成分适合呼吸，但为求稳妥，你仍戴上呼吸面罩走下舷梯，步入补给站探查。那些蜘蛛般的机械体对你视若无睹。有的储罐挂满白霜，有的却毫无结冰迹象，由此推测每座罐内封存的燃料各不相同；每具罐体侧面都分杈延伸出数十种规格迥异的输油接口。令你惊讶的是，其中竟有一枚接口完全符合人类星域的制式标准，你得以顺利借此为飞船加注了燃料。"
+			"	除了那些机器人与脚下山谷间盘旋涌动的浓雾，此地再无半点生机或动静；尽管附近几处地表裂隙正不断升腾起滚烫的蒸汽，这里的大气依然阴寒潮湿得令人浑身不适。"
+				decline
+
+mission "Pug Cease Hostilities"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "main plot completed"
+	on offer
+		"reputation: Pug" >?= 1
+		fail
+
+mission "Pug in Wanderer Space"
+	landing
+	to offer
+		has "main plot completed"
+		not "Wanderers Invaded 3C: offered"
+	source "Vara Pug"
+	on offer
+		conversation
+			"这颗行星上栖居着帕格族——正是前不久入侵人类星域、又在未对入侵缘由给出任何明确解释的情况下撤离的那个神秘种族。在这里，他们看起来还算平和，却对你完全视若无物。你要试着同其中一位交谈吗？"
+			choice
+				"	（是的。）"
+				"	（不了，别冒这个险。）"
+					goto ship
+			"	你试图与几名路过的帕格族人交谈，他们却毫无回应，连正眼都不曾向你投来一瞥。如果你刻意挡在他们行进的路径上，他们便径直绕行；你故意撞向其中一人，以此确认他们是真实存在的实体，而非全息投影。从少数几人在移开视线前与你掠过的短暂对视中，你能明显察觉，他们是在刻意无视你的存在。"
+			"	帕格族并不算特别强壮。你大可揪住其中一人逼其回答问题，想必也不至于有受伤之虞。"
+			choice
+				"	（揪住其中一人。）"
+				"	（放弃并离开。）"
+					goto ship
+			"	你一把攥住其中一名帕格族人的手臂。“你们必须给我一个交代。”你说道。对方立刻用一种你完全不懂的语言急促含混地念叨起来，周围的帕格人纷纷聚拢过来。很快，又有几名帕格人赶到现场，手中握着某种长杖，神态极具威胁地指向你，同时用他们自己的语言高声叱令。或许此地的帕格族压根无人通晓人类语言——若果真如此，再试图与他们沟通也只是徒劳。"
+			choice
+				"	（放开那名帕格人，转身离开。）"
+					goto ship
+				"	（威胁要朝他们开枪。）"
+			"	就在你伸手探向配枪的一瞬，一名持杖的帕格族人自杖端激射出一束光流，一股温暖而愉悦的感觉瞬间漫过全身——这是你平生体验过最美妙的感受。你恍恍惚惚地朝飞船踱步走去，途中时不时驻足，由衷惊叹于此前从未留意的周遭景致：水面跃动的碎金阳光、海沼草叶尖端悬垂的晶莹浪沫，以及头顶那片比你平生所见任何蔚蓝都要纯粹湛蓝的苍穹。一切美得令你禁不住流下眼泪。回到飞船后，你坐在驾驶舱里，痴痴望着控制台上明灭闪烁的指示灯，却再也记不起它们究竟各有什么用途。"
+			"	几个小时后，那股美妙的感受被一阵翻江倒海的恶心与欲裂的剧烈头痛所取代。"
+				decline
+			
+			label ship
+			"	你决定稳妥行事，返回了自己的飞船。帕格族依旧如往常般深不可测。"
+				decline
+
+mission "Pug Angry at Being Farmed"
+	landing
+	invisible
+	to offer
+		"reputation: Pug (Wanderer)" < -100
+	npc kill
+		government "Pug (Wanderer)"
+		personality nemesis unconstrained staying
+		system "Pug Iyik"
+		ship "Pug Arfecta" "Ayee Eee Eek"

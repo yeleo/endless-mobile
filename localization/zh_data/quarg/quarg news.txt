@@ -1,0 +1,513 @@
+# Copyright (c) 2021 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+news "anonymous quarg"
+	location
+		government "Quarg"
+		attributes "human quarg" "hai quarg"
+	name
+		word
+			"夸格族人"
+	message
+		word
+			"“你们人类管这种行旅身份叫做‘观光客’吗？”"
+	message
+		word
+			`"`
+		word
+			"请问您是"
+		word
+			" "
+		word
+			"商人"
+			"商船船长"
+			"星际行商"
+			"舰长"
+		word
+			"?"
+		word
+			" "
+		word
+			"一切"
+		word
+			" "
+		word
+			"热爱和平、"
+			"恪守秩序、"
+			"公平经商的访客"
+		word
+			" "
+		word
+			"一律"
+		word
+			" "
+		word
+			"备受欢迎"
+			"深获礼遇"
+		word
+			" "
+		word
+			"在这座港口"
+			"在夸格诸星域"
+			"在全境夸格世界"
+		word
+			"."
+		word
+			`"`
+
+news "linguist on quarg planets in human and hai space"
+	location
+		government "Quarg"
+		attributes "human quarg" "hai quarg"
+	name
+		word
+			"语言学者"
+	message
+		word
+			`"`
+		word
+			"夸格语言体系与人类语法迥异天差地别，"
+		word
+			" "
+		word
+			"乃至"
+		word
+			" "
+		word
+			"绝大多数凡人"
+			"寻常百姓"
+		word
+			" "
+		word
+			"一辈子也无法"
+			"绝难有能力"
+			"终生不可能"
+		word
+			" "
+		word
+			"学会这门语言。"
+			"读懂其中玄机。"
+			"开口发声对话。"
+		word
+			"."
+		word
+			`"`
+	message
+		word
+			`"`
+		word
+			"我苦心研习"
+			"我专攻剖析"
+			"我持续潜心钻研"
+		word
+			" "
+		word
+			"夸格古老语系"
+		word
+			" "
+		word
+			"整整十年光阴"
+			"已有许多寒暑"
+			"耗去大半辈学术生涯"
+			"几乎毕生心力"
+		word
+			", "
+		word
+			"却依然舌头打结吐不出半个正音字眼！"
+			"却始终连这门语言的底层构词逻辑都摸不到门径。"
+		word
+			"."
+		word
+			`"`
+	message
+		word
+			`"`
+		word
+			"我目前"
+		word
+			" "
+		word
+			"正在撰写"
+			"夜以继日赶编"
+		word
+			" "
+		word
+			"一篇学术专论，"
+			"一份田野语法分析，"
+		word
+			" "
+		word
+			"专攻夸格口语构式，"
+		word
+			", "
+		word
+			"尤其聚焦于其中深不可测的"
+		word
+			"喉音共鸣腔发声法"
+			"倒装词序运用规则"
+		word
+			"尤其是那些诡异"
+		word
+			"名词变格系统。"
+			"态动词转义规则。"
+			"修饰语嵌套法。"
+			"基本语义单元。"
+			"代词位格体系。"
+		word
+			"."
+		word
+			`"`
+
+news "tourist on quarg planets in human and hai space"
+	location
+		government "Quarg"
+		attributes "human quarg" "hai quarg"
+		not attributes "station"
+	name
+		word
+			"异星观光客"
+	message
+		word
+			`"`
+		word
+			"这些夸格人的样貌古怪透顶，我每次一撞见还是止不住脊背发凉。"
+			"有一说一，这颗星球太空港里的公共厕所绝对是我闯荡全银河见过最纤尘不染的！"
+		word
+			`"`
+	message
+		word
+			`"`
+		word
+			"我真是太迷恋这些异星建筑线条了！回头我也要把自家"
+		word
+			"小楼外墙"
+			"客厅天花板"
+			"单身公寓"
+			"厨房流理台"
+			"主卧室"
+		word
+			"全按这风格彻底翻装一遍。"
+		word
+			`"`
+	message
+		word
+			`"`
+		word
+			"兄弟你亲眼贴近见识过"
+		word
+			" "
+		word
+			"那一座传说中的"
+			"那几座高悬在深空的"
+		word
+			" "
+		word
+			"夸格环形人造巨环吗？"
+		word
+			"贴近泊入近地轨道才真懂，"
+			""
+		word
+			"? "
+		word
+			"那惊天尺度的工程量我压根连做梦都不敢去算。"
+		word
+			`"`
+
+news "engineer on quarg planets in human space"
+	location
+		government "Quarg"
+		attributes "human quarg"
+	name
+		word
+			"航天工程师"
+			"塔拉泽德首席工程师"
+	message
+		word
+			`"`
+		word
+			"夸格族在黑科技代差上甩出人类太远，哪怕他们把全套蓝图免费送来，按咱手头的工业母机也压根搓不出一颗螺丝！"
+			"我现在正替塔拉泽德联合公司研发新一代旗舰方案——每隔几个月就会特来夸格港采风观摩几周，从这些鬼斧神工舰壳上找点灵感火花。"
+		word
+			`"`
+
+news "merchant on quarg planets in human and hai space"
+	location
+		government "Quarg"
+		attributes "human quarg" "hai quarg"
+	name
+		word
+			"行商船主"
+			"老船长"
+			"商队领航员"
+			"货轮大副"
+			"星舰舰长"
+			"宇航机师"
+			"孤帆客船主"
+			"自由雇佣舰长"
+			"货船飞行员"
+			"星舰舵手"
+			"跨界飞手"
+			"独立驾驶师"
+			"独行游侠机师"
+	message
+		word
+			`"`
+		word
+			"别看夸格飞船造型拉风得紧，要论纯装货肚量，我赌我那艘宝贝"
+		word
+			"“巨兽重型货舰”"
+			"“III型拖运舰”"
+			"“散货巨舰”"
+			"“双峰驼城市舰”"
+		word
+			"一次就能生生顶他们两艘船运量有余！"
+		word
+			`"`
+	message
+		word
+			`"`
+		word
+			"听说夸格表面上和气，其实远古也曾同"
+		word
+			"某支恐怖外星强敌"
+			"几帮穷凶极恶的虫形异族"
+		word
+			" "
+		word
+			"在上古时期"
+			"隔着无数光年外"
+		word
+			"."
+		word
+			`"`
+
+news "merchant on quarg planets in human space"
+	location
+		government "Quarg"
+		attributes "human quarg"
+	name
+		word
+			"行商船主"
+			"老船长"
+			"商队领航员"
+			"货轮大副"
+			"星舰舰长"
+			"宇航机师"
+			"孤帆客船主"
+			"自由雇佣舰长"
+			"货船飞行员"
+			"星舰舵手"
+			"跨界飞手"
+			"独立驾驶师"
+			"独行游侠机师"
+	message
+		word
+			`"`
+		word
+			"正经拼杀过一场惊天动地的星海血战。夸格护卫巡航军把这片空域里的海盗肃清得一干二净——"
+		word
+			"换作平时，我甚至敢把整支"
+		word
+			"星驳船慢船队"
+			"穿梭机新手梯队"
+			"重型穿梭机车队"
+		word
+			"大摇大摆开进此处跑货零护航！"
+		word
+			`"`
+	message
+		word
+			`"`
+		word
+			"都说夸格人性格"
+		word
+			"沉稳平和、"
+			"素来厌恶征战、"
+			"从不轻易惹事生非——"
+		word
+			", "
+		word
+			"可我亲眼见过一次他们正经亮炮开火：人家"
+		word
+			"瞬秒轰飞了"
+			"一炮瘫痪了"
+			"原地汽化蒸发了"
+		word
+			" "
+		word
+			"一艘满编利维坦海盗舰！"
+			"一艘不长眼的悍匪突击舰！"
+			"一艘全装掠夺者魔改舰！"
+		word
+			" "
+		word
+			"前前后后不过眨眼几秒钟功夫，"
+			"压根三秒钟不到，"
+			"人家自家护盾连半星涟漪都没被摸破一下！"
+		word
+			"."
+		word
+			`"`
+
+news "reporter on quarg planets in human space"
+	location
+		government "Quarg"
+		attributes "human quarg"
+	name
+		word
+			"星海专访记者"
+	message
+		word
+			`"`
+		word
+			"速看本人最新重磅深扒特稿："
+			"必读热爆星系大独家！"
+			"速览揭秘专栏！"
+			"欢迎订阅本期调查周刊！"
+			"重磅特写抢先看！"
+		word
+			" '"
+		word
+			"深度剖析——细数"
+			"深度揭秘——细数"
+			"内幕盘点——直击"
+		word
+			" "
+		word
+			"塔拉泽德宇航重工当年暗地窃取自夸格的十大尖端机密黑科技！"
+			"夸格长老当年秘授予塔拉泽德公司、助其制霸商船界的隐秘关键技术清单！"
+			"全人类至今仍蒙在鼓里、悄悄继承自夸格古贤的无价宇宙真谛！"
+		word
+			`"`
+
+news "student on quarg planets"
+	location
+		government "Quarg"
+		attributes "human quarg"
+	name
+		word
+			"游学高校学子"
+			"外星文化研究员"
+			"高校星航院大学生"
+	message
+		word
+			`"`
+		word
+			"这回是我头一回跟着"
+		word
+			" "
+		word
+			"跨星系研学旅行团"
+			"天文系田野实践课"
+			"高校学术交流行"
+		word
+			" "
+		word
+			"跟同班同学"
+		word
+			" "
+		word
+			"和授课教授"
+			"与带队助教"
+			"及导师"
+			"还有同校师生一道飞来这儿。"
+		word
+			"."
+		word
+			" "
+		word
+			"过去课堂教材早就把"
+			"出发前我也查遍了所有"
+		word
+			" "
+		word
+			"环世界的工程力学参数教了千百遍，可"
+			"夸格族人文风俗背得滚瓜烂熟，但"
+		word
+			" "
+		word
+			"直到亲眼站在真身跟前仰视方觉震撼全然不同！"
+			"根本没想到真人站在跟前竟压迫感强到如此骇人！"
+			"亲眼见证现场运转中的高能设施还是震撼得说不出话来！"
+			"这等跨越星系尺度的巨型人造奇观，实在令人感到人类自身的渺小！"
+		word
+			"."
+		word
+			`"`
+
+news "quarg anywhere"
+	location
+		attributes "quarg" "human quarg" "hai quarg"
+		not attributes "korath quarg" "gegno quarg"
+	name
+		word
+			"夸格族人"
+	message
+		word
+			"“是的，人类？有何事相询？”"
+			"“日安，远客。在此世界逗留可还舒心？我等乐意款待怀善而来之人。”"
+			"“深感歉意，然我族科技绝无对外转让之理——唯使人类靠己力独立跋涉成长，方是万全之策。”"
+			"“每念银河仍有多少族类沉湎于无谓自相残杀之血海，便令吾心痛神伤……唯有深祈尔辈早日开蒙见理。”"
+			"“去岁本座主导之数项实验硕果累累；只是规矩所限，碍难将相关成果共享予客君。”"
+			"“日后游历间若发觉夸格任何器物落入不法旁族手中，还望代为通报——绝难坐视神器蒙尘误入奸邪掌心。”"
+			"“只要不在这片星土挑衅生事、兴兵构怨，诸君随时可畅游无碍。”"
+			"一大群高大夸格族人鱼贯从你身畔掠过，周遭竟沉静得如同一潭死水，莫名透着丝丝阴森压迫。"
+			"数位夸格原本聚在一起激烈商讨着某桩高深难题，忽见另一名同伴缓步走近低语数声，全桌之人竟仿佛接获无声共振指令般霎时同时停嘴起身，步调奇异一致地转往机库另一侧深处。"
+			"一位白鳞老夸格正陪伴一株矮得还不到你肩膀高度的年幼夸格孩童嬉戏——那怪异游戏不过是来回传递一只盛满粘稠金属液体的小罐；每当罐子易手一次，内中银亮流体便自行涌动变幻出另一尊奇形怪状的立体雕塑，大半连你都不懂是何种宇宙符号。"
+			"几十名身高未及成人胸口的夸格学童在几名成年向导带领下犹如春游列队走过大厅；一眼瞥见罕见人类站于舷边，幼童们个个扭首侧目窃窃私语不止——看来多数小家伙长到这么大还是生平头一遭见着活生生的人类。"
+
+news "ringworld quarg"
+	location
+		attributes "quarg"
+		attributes "ringworld"
+	name
+		word
+			"夸格族人"
+	message
+		phrase
+			"ringworld quarg phrases" 8
+			"quarg poems on species" 1
+
+phrase "ringworld quarg phrases"
+	word
+		"一老一少两位夸格驻足环世界观景廊边。以夸格岁月推算，个子偏矮的那位尚属初萌孩提，显然正由长辈俯身讲解着头顶脚下这座恢弘巨环的造物法则。"
+		"某位夸格面壁贴得近到令人发毛，两只细掌沿着合金环壁缓慢敲击探听。你就这么冷眼驻足看了几分钟，直至对方仿佛得获某种答案般骤然停手，神色如常迈步离去。"
+		"环形港廊平素川流不息的人潮骤然分开避让——几十名全副厚重动力战甲的夸格士兵步伐迅捷地押运着一根自行悬空滑行的硕大柱状密封容器呼啸穿行，四周住民个个神色凛然，早早远远闪出十几米安全净空。"
+		"几位夸格科研人员牵引着一列首尾咬合的沉重悬浮实验挂车慢行而过，满车尽数塞满精密器皿、闪烁试剂、奇异零组件与冷光反应罐——光看着那一串长车队彻底消失在尽头闸门后头，便耗时将近半小时。"
+		"上百名夸格不知为何席地盘坐在圣环最宽阔壮观的中央主干走廊正中，个个低垂首级呆然盯着脚下合金地面静默无言，偶有人极缓慢地仰望一瞬天花板又复垂首。凡途经目睹此幕的同胞，无一不立即噤声止步，绕向偏巷离去。"
+		"一名夸格人忽然径直走停在你面前，低头一眨不眨凝视你的眼底。足有好一阵静默对峙，它最终极其轻微地横眨了一次眼睑，随即转身隐入圣环迷宫般的幽暗通道深处。"
+		"港内一名夸格监理员正静立一旁，注视着几十只足以媲美整艘中型货船规模的标准化集装箱次第滑出泊位；它仿佛压根不依赖仪算器，单纯凭神思默数核对那如出一辙的万千货物，每运妥几千吨后方才在手边平板上轻轻点灭一颗微弱星点图标，复又投入新一轮枯燥盘算。"
+		"相邻两处船坞里竟同时齐齐落下两艘夸格运输船。双舰刚打开舱闸，走出的宛如双方全部整编船员！令你眼珠险些掉落的是——两边队伍沉默交错擦肩，竟互不招呼一声便径直分别登上了原本属于对方那艘船的甲板，随即几乎同时点火升空离港。"
+		"环世界似乎正筹办着某种古怪岁时庆典：一眼望不到头的展台绵延向穹廊尽头，上面却只摆满各式同一物种般的橘色异果——光滑得如同玻璃晶球者有之，满面苍老深皱若干枣者亦有之；最小不过一颗绿豆大小，最大却足媲人间盛夏西瓜——你实在看不穿究竟哪种品质才算夸格眼中的绝品佳珍。"
+		"你分明看见一名夸格族人以在同胞当中极其反常的仓促急步拐进一道幽窄拐角；等你好奇追上前探头一瞧，眼前竟赫然是一堵封死的盲端尽头合金墙——那位夸格早已凭空人间蒸发，连一丝残影都未遗留。"
+
+phrase "quarg poems on species"
+	word
+		"百折坚志 / 铸就太古奇骨 / 攀天问道 / 敢登无神孤座"
+		"暗牵丝缕 / 演尽无休战祸 / 懵懂傀儡 / 或得余生"
+		"残忍掩埋 / 挚爱先贤 / 尽将隐忍 / 化作狂怒"
+		"禁忌之焰 / 不屈征战 / 既受天使宣判 / 从此再无苦痛"
+		"成熟之心 / 遭异族幽囚 / 久安暖炉温床 / 终执起连枷"
+		"自主之形 / 自我毁弃 / 身后不留一物 / 唯余强横利刃"
+		"孤寂遗族 / 重塑世界 / 只为至伟奇观 / 犹待世人仰望"
+		"蕞尔故土 / 举目无亲 / 竟因自家猎犬 / 迎向苦涩终局"
+		"鲁莽新来者 / 当听诸般忠告 / 否则必以己血 / 偿此沉重代价"
+		"多舛往昔 / 曾战昔日旧友 / 今携他族并肩 / 誓赴任何终局"
+		"丰饶馈赠 / 出自昔年绝望残众 / 自积弱中生力 / 只为庇护新生"
+		"令那至强邻邦 / 洞穿伪饰假面 / 莫使世人忘却 / 智者所负诅咒"
+		"身披磐石之肤 / 兼怀勇力、顺服与巧谋 / 砥砺百般能耐 / 亦将战火层层堆叠"
+		"双福临身之朝圣者 / 承袭太古神话 / 芸芸众生谨护 / 尊贵王族种姓"
+		"漂泊于星云之畔 / 尽落凝视眼中 / 此刻启程远航 / 奔赴至高天穹"
+		"呼啸狂澜彼端 / 尘封太古旧话 / 无论颓靡抑或奇观 / 誓必永世夺还"
+		"坟茔彼端之幽魂 / 幽微心智机谋 / 群日震怒照亮前路 / 直指遗落故乡"
+		"扭曲呢喃 / 发自撕裂之群星 / 离心隔绝之双生 / 吾等犹未降世之魂"

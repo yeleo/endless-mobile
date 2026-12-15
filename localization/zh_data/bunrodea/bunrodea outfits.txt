@@ -1,0 +1,402 @@
+# Copyright (c) 2021 by Amazinite
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+outfit "Shield Relay Booster"
+	category "Systems"
+	series "Shields"
+	index 10098
+	cost 59000
+	thumbnail "outfit/shield booster"
+	"mass" 2
+	"outfit space" -2
+	"shield generation" 0.4
+	"shield energy" 1.2
+	"relay upgrades" -1
+	description "护盾中继增压器是一种可加装于布罗迪亚护盾中继发生器内部的调制组件，用以改变其输出特性。增压器能够提升中继发生器的护盾生成强度，但代价是能源利用效率下降。"
+
+outfit "Shield Relay Limiter"
+	category "Systems"
+	series "Shields"
+	index 10099
+	cost 12000
+	thumbnail "outfit/shield limiter"
+	"mass" 1
+	"outfit space" -1
+	"shield generation" -0.02
+	"shield energy" -0.1
+	"relay upgrades" -1
+	description "护盾中继限流阀是一种可加装于布罗迪亚护盾中继发生器内部的调制组件，用以改变其输出特性。限流阀能够提高中继发生器的能源利用效率，但代价是削弱其护盾生成强度。"
+
+outfit "Small Shield Relay"
+	category "Systems"
+	series "Shields"
+	index 10010
+	cost 172000
+	thumbnail "outfit/small shield relay"
+	"mass" 21
+	"outfit space" -21
+	"shield generation" 0.65
+	"shield energy" 0.6
+	"relay upgrades" 6
+	linked "Shield Relay Booster"
+	linked "Shield Relay Limiter"
+	description "布罗迪亚的护盾中继发生器以惊人的能效著称。同体积下，其他势力的护盾发生器或许能提供更高的再生速率，而布罗迪亚护盾中继发生器仅需耗费微薄的电能，便能稳定维持相当可观的护盾充能。"
+	description "	护盾中继发生器可通过加装增压器或限流阀来重新调校运行效能。不过，每座中继器上可供改装的插槽数量均有限。"
+
+outfit "Large Shield Relay"
+	category "Systems"
+	series "Shields"
+	index 10020
+	cost 593000
+	thumbnail "outfit/large shield relay"
+	"mass" 56
+	"outfit space" -56
+	"shield generation" 2
+	"shield energy" 1.6
+	"relay upgrades" 16
+	linked "Shield Relay Booster"
+	linked "Shield Relay Limiter"
+	description "部分布罗迪亚军方舰长认为，为了追求节能而牺牲护盾生成速率实属愚蠢之举；而精打细算、力求榨干反应堆每一分出力的商船船长，却觉得护盾系统还能更加省电。正因如此，布罗迪亚将护盾中继发生器设计为可由船主按需挂载外置组件的模块化架构。"
+	description "	护盾中继发生器可通过加装增压器或限流阀来重新调校运行效能。不过，每座中继器上可供改装的插槽数量均有限。"
+
+
+
+outfit "Nanite Enhancer"
+	category "Systems"
+	series "Repair"
+	index 10098
+	cost 76000
+	thumbnail "outfit/nanite enhancer"
+	"mass" 5
+	"outfit space" -5
+	"hull repair rate" 0.25
+	"hull energy" 0.75
+	"nanite upgrades" -2
+	description "纳米修复增幅器是一种可嵌入布罗迪亚纳米机械制造舱的调制组件，用以改变其作业效能。增幅器能够强化制造舱对船体装甲的修复速率，但代价是能源利用效率降低。"
+
+outfit "Nanite Limiter"
+	category "Systems"
+	series "Repair"
+	index 10099
+	cost 21000
+	thumbnail "outfit/nanite limiter"
+	"mass" 2
+	"outfit space" -2
+	"hull repair rate" -0.025
+	"hull energy" -0.2
+	"nanite upgrades" -1
+	description "纳米修复节流阀是一种可嵌入布罗迪亚纳米机械制造舱的调制组件，用以改变其作业效能。节流阀能够提升制造舱的能源与热能效率，但代价是船体修复强度随之减弱。"
+
+outfit "Small Nanite Fabricator"
+	category "Systems"
+	series "Repair"
+	index 10010
+	cost 650000
+	thumbnail "outfit/small nanite fabricator"
+	"mass" 23
+	"outfit space" -23
+	"hull repair rate" 0.72
+	"hull energy" 1.08
+	"nanite upgrades" 4
+	linked "Nanite Enhancer"
+	linked "Nanite Limiter"
+	description "尽管布罗迪亚星舰通常倚重护盾构筑防线，仍有部分舰长会选装一座纳米机械制造舱。这类制造舱会源源不断地释放微米级纳米机械，令其沿船体外壳游走巡检，随时修复所探明的一切结构损伤。"
+	description "	纳米机械制造舱可通过加装增幅器或节流阀来调节运行效能。不过，每座制造舱上可供改装的插槽数量均有限。"
+
+outfit "Large Nanite Fabricator"
+	category "Systems"
+	series "Repair"
+	index 10020
+	cost 1940000
+	thumbnail "outfit/large nanite fabricator"
+	"mass" 58
+	"outfit space" -58
+	"hull repair rate" 2.12
+	"hull energy" 3.18
+	"nanite upgrades" 10
+	linked "Nanite Enhancer"
+	linked "Nanite Limiter"
+	description "纳米机械制造舱的诞生，源自布罗迪亚与科拉斯早期接触时的技术启迪。科拉斯系统综合核心所释放的舰体爬行微机械群，令科拉斯星舰无需依赖太空港即可实施自持修复——这一特性深得布罗迪亚人青睐，并被迅速引入其远程侦察舰队。"
+	description "	纳米机械制造舱可通过加装增幅器或节流阀来调节运行效能；然而，每座制造舱上可供改装的插槽数量终究有限。"
+
+
+
+outfit "Solar Battery"
+	plural "Solar Batteries"
+	category "Power"
+	series "Batteries"
+	index 10010
+	cost 49000
+	thumbnail "outfit/solar battery"
+	"mass" 7
+	"outfit space" -7
+	"energy capacity" 6000
+	"solar cell" 36
+	linked "Solar Cell"
+	description "安装布罗迪亚聚光电池芯必须先配备聚光电池组，但聚光电池组自身却完全可以独立运作。许多舰长仅仅装配电池组来储存常规反应堆富余的电能，从未加装过任何聚光电池芯。"
+
+outfit "Solar Cell"
+	category "Power"
+	series "Batteries"
+	index 10020
+	cost 17000
+	thumbnail "outfit/solar cell"
+	"mass" 1
+	"outfit space" -1
+	"solar collection" 0.145
+	"solar heat" 0.07
+	"solar cell" -1
+	description "布罗迪亚聚光电池板拥有极其卓越的转化效率，足以直接驱动小型舰艇乃至低功耗战舰。但切记警惕：这些聚光电池芯在提供可观电力的同时，也会按发电功率成比例生成额外废热——当星舰迫近高光度恒星时，这种热积聚效应将格外危险。"
+	description "	这些电池芯必须安装在聚光电池组自带的受电基座平台上，方能投入使用。"
+
+
+
+outfit "Reactor Overclocker"
+	category "Power"
+	series "Generators"
+	index 10098
+	cost 142000
+	thumbnail "outfit/reactor overclocker"
+	"mass" 4
+	"outfit space" -4
+	"energy generation" 0.9
+	"heat generation" 3.15
+	"reactor upgrades" -3
+	description "反应堆过载增频器是一种可加装于布罗迪亚反应堆的调制组件，用以改变其输出特性。增频器能够提高反应堆的能量输出功率，但代价是热效率随之降低。"
+
+outfit "Reactor Limiter"
+	category "Power"
+	series "Generators"
+	index 10099
+	cost 26000
+	thumbnail "outfit/reactor limiter"
+	"mass" 2
+	"outfit space" -2
+	"energy generation" -0.55
+	"heat generation" -6.6
+	"reactor upgrades" -2
+	description "反应堆功率限制器是一种可加装于布罗迪亚反应堆的调制组件，用以改变其输出特性。限制器能够提高反应堆的热效率，但代价是削减其能量输出功率。"
+
+outfit "Quark Reactor"
+	category "Power"
+	series "Generators"
+	index 10010
+	cost 3367000
+	thumbnail "outfit/quark reactor"
+	"mass" 61
+	"outfit space" -61
+	"energy generation" 8.35
+	"heat generation" 10.9
+	"reactor upgrades" 6
+	linked "Reactor Overclocker"
+	linked "Reactor Limiter"
+	description "布罗迪亚反应堆似乎一律以奇异星体命名——这些天体在人类物理学中或曾一度仅存于理论假说，或至今尚未得到观测证实。人类首次发现夸克星是在二十八世纪的北极星系近旁：那是一类核心温度与简并压强极端到足以析出自由夸克物质的奇异恒星。"
+	description "	布罗迪亚反应堆可通过加装反应堆过载增频器或功率限制器来调节运行效能。不过，每座反应堆上可供改装的插槽数量均有限。"
+
+outfit "Electroweak Reactor"
+	category "Power"
+	series "Generators"
+	index 10020
+	cost 8393000
+	thumbnail "outfit/electroweak reactor"
+	"mass" 106
+	"outfit space" -106
+	"energy generation" 17.25
+	"heat generation" 20.5
+	"reactor upgrades" 18
+	linked "Reactor Overclocker"
+	linked "Reactor Limiter"
+	description "这座布罗迪亚反应堆所冠名的奇异恒星，其真实存在与否至今仍未为人类所证实。在天体物理理论中，电弱星是一种依托核心区内夸克向轻子转化所释放的电弱力、从而抵抗自身引力坍缩的致密奇异恒星。"
+	description "	布罗迪亚反应堆可通过加装反应堆过载增频器或功率限制器来调节运行效能。不过，每座反应堆上可供改装的插槽数量均有限。"
+
+outfit "Dark Reactor"
+	category "Power"
+	series "Generators"
+	index 10030
+	cost 15022000
+	thumbnail "outfit/dark reactor"
+	"mass" 142
+	"outfit space" -142
+	"energy generation" 24.7
+	"heat generation" 28.6
+	"reactor upgrades" 30
+	linked "Reactor Overclocker"
+	linked "Reactor Limiter"
+	description "“暗星”一词在物理学中有多重涵义，其中一种指代以大量暗物质为核心凝结而成的恒星。人类天体物理学家推论，此类奇异恒星或许曾诞生于宇宙早期的第一代恒星纪元之中——彼时高浓度暗物质团块正充当着引力凝聚的成核位点。"
+	description "	布罗迪亚反应堆可通过加装反应堆过载增频器或功率限制器来调节运行效能。不过，每座反应堆上可供改装的插槽数量均有限。"
+
+
+
+outfit "Lasher Pistol"
+	category "Hand to Hand"
+	series "H2H"
+	index 10010
+	cost 47000
+	thumbnail "outfit/lasher pistol"
+	"capture attack" 1.1
+	"capture defense" 2.8
+	"unplunderable" 1
+	"can jettison" 1
+	description "在与科拉斯交战的岁月里，布罗迪亚星舰屡遭科拉斯掠夺者强行接舷登舰，企图劫掠技术与补给物资。于是，高效可靠的单兵轻武器成了每一名布罗迪亚船员不可或缺的标配，以便随时迎击并击退任何敢于登舰的敌方突击队。"
+
+
+
+outfit "Chiisana Rift Thruster"
+	category "Engines"
+	series "Engines"
+	index 10011
+	cost 130000
+	thumbnail "outfit/chiisana rift thruster"
+	"mass" 11
+	"outfit space" -11
+	"engine capacity" -11
+	"thrust" 11.6625
+	"thrusting energy" 1.15
+	"thrusting heat" 0.65
+	"flare sprite" "effect/bunrodea flare/large"
+		"frame rate" 1
+		"rewind"
+		"scale" 0.3
+	"flare sound" "ion tiny"
+	description "科拉斯人在引擎设计上偏爱蛮横的绝对推力，而布罗迪亚人却更崇尚冷静的能效哲学——他们宁可采用推力略小的主推进器，也要换取热辐射量的断崖式骤降。"
+
+outfit "Nami Rift Thruster"
+	category "Engines"
+	series "Engines"
+	index 10021
+	cost 262000
+	thumbnail "outfit/nami rift thruster"
+	"mass" 19
+	"outfit space" -19
+	"engine capacity" -19
+	"thrust" 21.135
+	"thrusting energy" 2.3
+	"thrusting heat" 1.3
+	"flare sprite" "effect/bunrodea flare/large"
+		"frame rate" 1
+		"rewind"
+		"scale" 0.6
+	"flare sound" "ion small"
+	description "尽管裂隙推进系统拥有极高的热效率，但若论及单位推力所需的能耗，其电力需求却显得颇为高昂——即便与能效低劣著称的科拉斯引擎相比，亦不例外。"
+
+outfit "Ookii Rift Thruster"
+	category "Engines"
+	series "Engines"
+	index 10031
+	cost 512000
+	thumbnail "outfit/ookii rift thruster"
+	"mass" 32
+	"outfit space" -32
+	"engine capacity" -32
+	"thrust" 37.455
+	"thrusting energy" 4.4
+	"thrusting heat" 2.5
+	"flare sprite" "effect/bunrodea flare/large"
+		"frame rate" 1
+		"rewind"
+		"scale" 0.8
+	"flare sound" "ion medium"
+	description "尽管裂隙推进系统每单位推力的耗电量逊于科拉斯引擎，但受限于相对克制的输出功率，整套裂隙引擎的绝对总能耗相比之下依然低得多。"
+
+outfit "Subarashii Rift Thruster"
+	category "Engines"
+	series "Engines"
+	index 10041
+	cost 1004000
+	thumbnail "outfit/subarashii rift thruster"
+	"mass" 55
+	"outfit space" -55
+	"engine capacity" -55
+	"thrust" 69.75
+	"thrusting energy" 8.6
+	"thrusting heat" 4.9
+	"flare sprite" "effect/bunrodea flare/large"
+		"frame rate" 1
+		"rewind"
+	"flare sound" "ion large"
+	description "受限于裂隙推进系统偏小的体量与推力，布罗迪亚星舰向来不以追击能力见长。然而部分布罗迪亚人之间却流传着一则关于远古引擎秘藏的传闻——据称那批上古引擎拥有超越科拉斯引擎的狂暴推力，足以让任何星舰化作掠过群星的彗星，追上视野中的一切猎物。"
+
+outfit "Chiisana Rift Steering"
+	category "Engines"
+	series "Engines"
+	index 10010
+	cost 201000
+	thumbnail "outfit/chiisana rift steering"
+	"mass" 17
+	"outfit space" -17
+	"engine capacity" -17
+	"turn" 808.5
+	"turning energy" 2.6
+	"turning heat" 1
+	"steering flare sprite" "effect/bunrodea flare/large"
+		"frame rate" 1
+		"rewind"
+		"scale" 0.3
+	"steering flare sound" "ion tiny"
+	description "由于布罗迪亚星舰通常高度倚重舰艏前向直瞄火炮，他们对高转向角速度的渴求远胜过直线极速。正因如此，同等级别的裂隙姿态引擎在体积上总是大于对应的裂隙主推进器。"
+
+outfit "Nami Rift Steering"
+	category "Engines"
+	series "Engines"
+	index 10020
+	cost 442000
+	thumbnail "outfit/nami rift steering"
+	"mass" 31
+	"outfit space" -31
+	"engine capacity" -31
+	"turn" 1705.5
+	"turning energy" 5.3
+	"turning heat" 2.1
+	"steering flare sprite" "effect/bunrodea flare/large"
+		"frame rate" 1
+		"rewind"
+		"scale" 0.6
+	"steering flare sound" "ion small"
+	description "与多数布罗迪亚舰载设备一样，裂隙引擎几乎不产生多余废热。这使得布罗迪亚星舰得以省去笨重的大型主动散热系统，将宝贵的舱内空间尽数留给其他进攻或防御装备。"
+
+outfit "Ookii Rift Steering"
+	category "Engines"
+	series "Engines"
+	index 10030
+	cost 940000
+	thumbnail "outfit/ookii rift steering"
+	"mass" 53
+	"outfit space" -53
+	"engine capacity" -53
+	"turn" 3148.5
+	"turning energy" 9.2
+	"turning heat" 3.65
+	"steering flare sprite" "effect/bunrodea flare/large"
+		"frame rate" 1
+		"rewind"
+		"scale" 0.8
+	"steering flare sound" "ion medium"
+	description "重转向而轻推进的设计固然让布罗迪亚星舰较易被敌方火控系统追踪锁定，但凡是因此便误以为它们是任人宰割的固定靶舰，其愚蠢必将在那凶悍的武器齐射下遭到彻底粉碎。"
+
+outfit "Subarashii Rift Steering"
+	category "Engines"
+	series "Engines"
+	index 10040
+	cost 1577000
+	thumbnail "outfit/subarashii rift steering"
+	"mass" 90
+	"outfit space" -90
+	"engine capacity" -90
+	"turn" 5850
+	"turning energy" 17.1
+	"turning heat" 6.5
+	"steering flare sprite" "effect/bunrodea flare/large"
+		"frame rate" 1
+		"rewind"
+	"steering flare sound" "ion large"
+	description "作为裂隙姿态引擎家族中最庞大的一型，正是这套转向系统赋予了布罗迪亚重型炮舰灵巧回旋的能力，令其得以将成排舰艏火炮精准压向倒霉的猎物。"

@@ -102,6 +102,8 @@ def strip_non_translatable(records: list[tuple[int, int, str, list[str]]], path:
 
     in_translatable_block = False
     translatable_indent = -1
+    in_word_block = False
+    word_indent = -1
     in_conv_block = False
     conv_indent = -1
     in_cargo_items = False
@@ -110,6 +112,9 @@ def strip_non_translatable(records: list[tuple[int, int, str, list[str]]], path:
         if indent <= translatable_indent:
             in_translatable_block = False
             translatable_indent = -1
+        if indent <= word_indent:
+            in_word_block = False
+            word_indent = -1
         if indent <= conv_indent:
             in_conv_block = False
             conv_indent = -1
@@ -151,6 +156,9 @@ def strip_non_translatable(records: list[tuple[int, int, str, list[str]]], path:
             continue
 
         if in_conv_block:
+            if in_word_block:
+                sig.append(("TEXT_LINE", indent))
+                continue
             if head in ("label", "goto", "branch", "scene", "action", "apply", "condition",
                         "has", "not", "set", "clear", "event", "give", "take", "fail", "name"):
                 # Inside conversation: bare `name` takes 0 args; flow ops stay identical
@@ -158,6 +166,13 @@ def strip_non_translatable(records: list[tuple[int, int, str, list[str]]], path:
                     sig.append(("LOG", indent, toks[: min(3, len(toks) - (1 if len(toks) > 2 else 0))]))
                 else:
                     sig.append(("FLOW", indent, toks))
+                continue
+            if head in ("word", "sentence") and len(toks) == 1:
+                sig.append(("PROSE_HDR", indent, head))
+                in_translatable_block = True
+                translatable_indent = indent
+                in_word_block = True
+                word_indent = indent
                 continue
             if head in ("word", "sentence", "choice"):
                 sig.append(("PROSE_HDR", indent, head))

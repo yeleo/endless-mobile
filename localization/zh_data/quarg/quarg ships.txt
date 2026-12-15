@@ -1,0 +1,331 @@
+# Copyright (c) 2014 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+ship "Quarg Lindwyrm"
+	sprite "ship/quarg lindwyrm"
+	thumbnail "thumbnail/quarg lindwyrm"
+	"administrative cost" 9
+	attributes
+		category "Heavy Freighter"
+		"cost" 20000000
+		"shields" 95000
+		"hull" 55000
+		"required crew" 35
+		"bunks" 40
+		"mass" 840
+		"drag" 11.5
+		"heat dissipation" .5
+		"fuel capacity" 1000
+		"cargo space" 400
+		"outfit space" 460
+		"weapon capacity" 140
+		"engine capacity" 100
+		weapon
+			"blast radius" 150
+			"shield damage" 15000
+			"hull damage" 7500
+			"hit force" 2250
+	outfits
+		"Skydagger" 2
+		"Stratospear" 2
+		
+		"Singularity Core"
+		"Quantum Vacuum Battery"
+		"Aspis Shield Generator"
+		"Peripheral Repair Hub"
+		"Phalanx System" 40
+
+		"Small Graviton Thruster"
+		"Medium Graviton Steering"
+		"Jump Drive"
+		
+	engine -29 125
+	engine 29 125
+	turret -19.5 -88.5 "Skydagger"
+	turret 19.5 -88.5 "Skydagger"
+	turret -29.5 69 "Stratospear"
+	turret 29.5 69 "Stratospear"
+	explode "quarg small explosion" 35
+	explode "quarg medium explosion" 50
+	explode "quarg large explosion" 20
+	"final explode" "final explosion medium"
+	description "夸格族将林德虫用作重型货舰，在其宽敞的货舱中运载着无数或寻常、或奇异的物件。在现代货物扫描仪尚未问世、无人得以窥见其中一二端倪的年代，“夸格货舱内部”曾是星际间的流行俚语，专指一切被认为不可知的事物或秘境。"
+
+
+ship "Quarg Guivre"
+	sprite "ship/quarg guivre"
+	thumbnail "thumbnail/quarg guivre"
+	"administrative cost" 14
+	attributes
+		category "Utility"
+		"cost" 75000000
+		"shields" 185000
+		"hull" 115000
+		"required crew" 165
+		"bunks" 180
+		"mass" 2800
+		"drag" 29
+		"heat dissipation" .3
+		"fuel capacity" 2000
+		"cargo space" 300
+		"outfit space" 720
+		"weapon capacity" 280
+		"engine capacity" 140
+		weapon
+			"blast radius" 300
+			"shield damage" 30000
+			"hull damage" 15000
+			"hit force" 4500
+	outfits
+		"Slipstream Projector"
+		"Stratospear" 2
+		
+		"Quasar Core"
+		"Quantum Vacuum Battery"
+		"Ancile Shield Generator"
+		"Central Repair Hub"
+		"Phalanx System" 180
+
+		"Medium Graviton Thruster"
+		"Large Graviton Steering"
+		"Jump Drive"
+		
+	engine -25.5 144
+	engine 25.5 144
+	gun 0 -40 "Slipstream Projector"
+	turret -70 61 "Stratospear"
+	turret 70 61 "Stratospear"
+	explode "quarg small explosion" 40
+	explode "quarg medium explosion" 60
+	explode "quarg large explosion" 45
+	explode "quarg huge explosion" 20
+	"final explode" "final explosion large"
+	description "夸格族将这型奇特舰船视作修建与维护环形世界的主力工程器具之一，每一艘毒龙都在行星尺度的工程任务中连续不断运转数百年乃至数千年。每艘毒龙皆装备有一台引力子滑流场投射器——其功用与人类制造的牵引光束颇为相近，却能以诡谲的优雅与极致精准，挪移体量远远庞大得多的巨物。"
+
+
+ship "Quarg Drake"
+	sprite "ship/quarg drake"
+	thumbnail "thumbnail/quarg drake"
+	"administrative cost" 8
+	attributes
+		category "Light Warship"
+		"cost" 12000000
+		"shields" 95000
+		"hull" 25000
+		"required crew" 20
+		"bunks" 30
+		"mass" 440
+		"drag" 5.7
+		"heat dissipation" .65
+		"fuel capacity" 800
+		"cargo space" 20
+		"outfit space" 450
+		"weapon capacity" 140
+		"engine capacity" 80
+		weapon
+			"blast radius" 120
+			"shield damage" 12000
+			"hull damage" 6000
+			"hit force" 1800
+	outfits
+		"Skydagger" 2
+		"Skylance"
+		"Stratospear"
+		
+		"Antimatter Core"
+		"Quantum Vacuum Battery"
+		"Ancile Shield Generator"
+		"Peripheral Repair Hub"
+		"Phalanx System" 30
+
+		"Small Graviton Thruster"
+		"Small Graviton Steering"
+		"Jump Drive"
+		
+	engine -14 59.5
+	engine 14 59.5
+	turret 0 -29 "Skylance"
+	turret -43.5 4.5 "Skydagger"
+	turret 43.5 4.5 "Skydagger"
+	turret 0 8.5 "Stratospear"
+	explode "quarg tiny explosion" 10
+	explode "quarg small explosion" 15
+	explode "quarg medium explosion" 20
+	explode "quarg large explosion" 10
+	"final explode" "final explosion small"
+	description "火龙是夸格族用于深宇侦察以及与新兴宇航物种进行初次接触的古老舰型。星海间广为流传着一则传说：早在人类刚刚敲开航天大门之际，便曾有一艘火龙抵近勘测过太阳星域。"
+
+
+ship "Quarg Wardragon"
+	sprite "ship/quarg wardragon"
+	thumbnail "thumbnail/quarg wardragon"
+	"administrative cost" 8
+	attributes
+		category "Light Warship"
+		"cost" 15000000
+		"shields" 105000
+		"hull" 30000
+		"required crew" 30
+		"bunks" 40
+		"mass" 600
+		"drag" 8.5
+		"heat dissipation" .6
+		"fuel capacity" 800
+		"cargo space" 30
+		"outfit space" 510
+		"weapon capacity" 180
+		"engine capacity" 100
+		weapon
+			"blast radius" 135
+			"shield damage" 13500
+			"hull damage" 6750
+			"hit force" 2025
+	outfits
+		"Skylance" 2
+		"Stratospear" 2
+		
+		"Singularity Core"
+		"Quantum Vacuum Battery"
+		"Ancile Shield Generator"
+		"Peripheral Repair Hub"
+		"Phalanx System" 40
+
+		"Small Graviton Thruster"
+		"Medium Graviton Steering"
+		"Jump Drive"
+		
+	engine -17 76.5
+	engine 17 76.5
+	turret -13 -18.5 "Stratospear"
+	turret 13 -18.5 "Stratospear"
+	turret -44 0.5 "Skylance"
+	turret 44 0.5 "Skylance"
+	explode "quarg tiny explosion" 5
+	explode "quarg small explosion" 20
+	explode "quarg medium explosion" 25
+	explode "quarg large explosion" 15
+	"final explode" "final explosion medium"
+	description "夸格族将战龙编作轻型战舰使用。它在夸格舰队中属于较早期的构型，据称相较于那些体型更庞巨的主力战舰不那么令人生畏，因而更适合派往与极为稚嫩的新生文明打交道。"
+
+
+ship "Quarg Wyvern"
+	sprite "ship/quarg wyvern"
+	thumbnail "thumbnail/quarg wyvern"
+	"administrative cost" 10
+	attributes
+		category "Medium Warship"
+		"cost" 27000000
+		"shields" 155000
+		"hull" 45000
+		"required crew" 50
+		"bunks" 60
+		"mass" 750
+		"drag" 9
+		"heat dissipation" .55
+		"fuel capacity" 1000
+		"cargo space" 20
+		"outfit space" 575
+		"weapon capacity" 250
+		"engine capacity" 120
+		weapon
+			"blast radius" 200
+			"shield damage" 20000
+			"hull damage" 10000
+			"hit force" 3000
+	outfits
+		"Elysian Ranseur" 2
+		"Astral Ribault" 2
+		"Stratospear"
+		
+		"Singularity Core"
+		"Quantum Vacuum Battery"
+		"Aspis Shield Generator"
+		"Peripheral Repair Hub"
+		"Phalanx System" 60
+
+		"Medium Graviton Thruster"
+		"Medium Graviton Steering"
+		"Jump Drive"
+		
+	engine -23 121
+	engine 23 121
+	gun -17.5 -123 "Elysian Ranseur"
+	gun 17.5 -123 "Elysian Ranseur"
+	turret -38 -74 "Astral Ribault"
+	turret 38 -74 "Astral Ribault"
+	turret 0 6.5 "Stratospear"
+	explode "quarg small explosion" 15
+	explode "quarg medium explosion" 30
+	explode "quarg large explosion" 25
+	"final explode" "final explosion medium"
+	description "人类初遇夸格舰船时，望见那覆盖着怪异鳞片状结构、形态迥异于常理的外星舰体，便迅速以神话中的各色恶龙为其命名。双足飞龙是夸格族的中型战舰，不过除却银河之内寥寥数个至强势力外，夸格战舰各吨位级别之间的差异对其余所有文明而言皆毫无意义。"
+
+
+ship "Quarg Hydra"
+	sprite "ship/quarg hydra"
+	thumbnail "thumbnail/quarg hydra"
+	"administrative cost" 15
+	attributes
+		category "Heavy Warship"
+		"cost" 65000000
+		"shields" 310000
+		"hull" 80000
+		"required crew" 120
+		"bunks" 140
+		"mass" 2600
+		"drag" 25
+		"heat dissipation" .4
+		"fuel capacity" 800
+		"cargo space" 80
+		"outfit space" 925
+		"weapon capacity" 380
+		"engine capacity" 170
+		weapon
+			"blast radius" 390
+			"shield damage" 39000
+			"hull damage" 19500
+			"hit force" 5850
+	outfits
+		"Elysian Ranseur" 2
+		"Celestial Culverin" 3
+		"Stratospear" 2
+		"Astral Ribault"
+
+		"Quasar Core"
+		"Antimatter Core"
+		"Quantum Vacuum Battery"
+		"Aegis Shield Generator"
+		"Central Repair Hub"
+		"Phalanx System" 140
+
+		"Large Graviton Thruster"
+		"Large Graviton Steering"
+		"Jump Drive"
+	
+	engine -23.5 135
+	engine 23.5 135
+	gun -38 -168 "Elysian Ranseur"
+	gun 38 -168 "Elysian Ranseur"
+	gun -78 -129 "Celestial Culverin"
+	gun 78 -129 "Celestial Culverin"
+	gun 0 -130 "Celestial Culverin"
+	turret -52 -71.5 "Stratospear"
+	turret 52 -71.5 "Stratospear"
+	turret 0 7.5 "Astral Ribault"
+	explode "quarg small explosion" 15
+	explode "quarg medium explosion" 30
+	explode "quarg large explosion" 20
+	explode "quarg huge explosion" 10
+	"final explode" "final explosion large"
+	description "传说中古神话里的多头巨蛇九头蛇剧毒无比，凡人只需嗅及一缕吐息或触及一滴毒血便会立毙当场。任何愚蠢到胆敢招惹夸格重型战舰雷霆之怒的舰长，毫无疑问都会在瞬息间切身体会到这则九头蛇传说背后的真切含义。"

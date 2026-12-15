@@ -1,0 +1,140 @@
+# Copyright (c) 2025 by Arachi-Lover
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Drak Revelations: Arachi"
+	entering
+	invisible
+	source
+		system "Flugbu"
+	destination "Earth"
+	to offer
+		has "drak revelations: arachi"
+		has "entered system by: takeoff"
+	on offer
+		clear "drak revelations: arachi"
+		conversation
+			"当<ship>穿过最后一层云霭缓缓攀升之际，你陡然发现自己已置身舰外——身处一片幽深的地底世界。"
+			"	细小的孔隙仅漏进微弱得几乎难以察觉的光线，勉强透入这座逼仄的地下坑道迷宫，却远不足以照亮蛰伏其中的形形色色生灵。从你勉强能窥见的那点景象来看，它们正彼此挤作一团，浑身战栗，蜷缩瑟抖。"
+			"	头顶上方响起连绵不绝的沉重行军声，震得地穴嗡嗡作响。几个胆子稍大的生灵从你身侧疾掠而过——它们身披厚重甲壳，将躯体与密布的多节附肢严密包裹。它们向上掘穿岩土，朝视野中出现的第一个淡金色庞然轮廓猛扑过去，合力将那尊巨人掀翻在地。"
+			"	你再也没见过它们的身影。越来越多的同类仍在推挤着从孔道中涌出，向四面八方蜂拥而去。其中有些仅停下片刻，与躲藏在暗影里的同伴简短交谈几句，便再度向上攀爬。"
+			"	在一次蜂拥冲出中，所有洞孔都被它们庞大的数量彻底堵死，四周顿时陷入一片漆黑。待光线重返视野时，你发现自己刚好驾舰冲出大气层。"
+				decline
+
+
+mission "Drak Revelations: Hai"
+	landing
+	minor
+	invisible
+	source "Darkwaste"
+	to offer
+		"flagship model" == "Anomalocaris"
+	on offer
+		conversation
+			"你走下<ship>，迈步勘察起四周环境。在降落点附近的悬崖边缘，你发现了一汪浅浅的水洼，不由得驻足俯视片刻。"
+			"	当你意识到自己的视线已再也无法移开时，水洼中仿佛正在隆起一撮撮微小的土丘，整汪水洼也随之变得深邃无垠。你定睛望去，竟见到无数纤小的船只正穿梭于一座座“岛屿”之间。"
+			"	舰船不断向远方扩散，整片群岛海域随之变得熙攘繁盛。然而风浪与日光却日趋暴虐，转眼间，酷烈的高温便开始炙烤岛屿与舟楫，将大海煮沸成滚烫的汤釜。狂涛一浪高过一浪，把船只连同岛陆整片吞噬，仿佛欲拔水擎天，将高悬的烈日一举扑熄。"
+			"	当海面终于重归平静、日轮沉落天际时，所有尚存一丝痕迹的岛屿皆已化作焦土废墟，其间往来穿行的船只更是寥寥无几。"
+			"	你眨了眨眼，发现脚边那汪水洼已然恢复如初。"
+				decline
+
+
+mission "Drak Revelations Setup: Humanity"
+	landing
+	invisible
+	non-blocking
+	source "Jupiter"
+	to offer
+		has "chosen sides"
+		not "main plot completed"
+	on offer
+		set "drak revelations: humanity"
+		fail
+
+
+mission "Drak Revelations: Humanity"
+	landing
+	minor
+	invisible
+	source "Earth"
+	to offer
+		has "drak revelations: humanity"
+	on offer
+		clear "drak revelations: humanity"
+		conversation
+			"<ship>于暮色降临之际稳稳降落在<origin>。监督完燃料加注流程、做完舰体结构完整性检查后，你回到自己的舱室歇息。"
+			"	睡意袭来之际，一缕微光轻叩着你视野的边缘，缠绕着某些你一时难以辨明的轮廓边界。四周一根根栏杆向上伸展，交汇于支撑构件之上，宛如一具巨大的摇篮。整座平台似乎正于黑暗之中缓缓旋转。"
+			"	刹那间，一颗硕大无朋的巨石裹挟着死寂的势能向你狂坠而来，眼看便要将整座摇篮砸成齑粉——就在此时，那缕微光骤然炽亮一闪，巨石随之凭空湮灭。"
+			"	摇篮再度缓缓自转。无边黑暗被血红的烈焰吞没，火舌贪婪地啃噬着摇篮边缘；就在木架构发出劈啪爆裂与呻吟的瞬间，那束光环绕着你的视野再度搏动，连火焰本身也反过来化作青烟燃尽。"
+			"	随后是漫长无际的黑暗。紧接着，一场厮杀轰然降临——无形无相的存在在摇篮四周彼此倾轧冲撞，却又以一种危险而傲慢的轻蔑对这具摇篮视若无物。这一次，强光在你周身骤然爆发，迫使你猛然闭紧双眼。"
+			"	当你再次睁开双眸，发现自己安然躺在舱室的床铺之上。"
+				decline
+
+
+mission "Drak Revelations: Korath"
+	entering
+	invisible
+	source
+		system "Mesuket"
+	destination "Earth"
+	to offer
+		has "Efreti: Distress Call 7: done"
+	on offer
+		conversation
+			"就在你的飞船抵近<origin>的一瞬，你微微眨眼，随后便已不在驾驶舱内。"
+			"	一片嶙峋的岩石高原上，沙砾与粗砂铺就了基座，一群身躯敦实、由泥土与锈铁拼合而成的类人身影正在其上大兴土木。一束炽烈的光柱自穹顶倾泻而下，将整片高台照得纤毫毕现。"
+			"	你感觉时间正以惊人的速率向前流逝。年月更迭间，这些生灵筑起愈发高耸宏伟的塔楼，既将自身越托越高，也一寸寸遮蔽了天顶的来光。最终，整座高原都化作了同一座恢弘穹顶巨塔的基座。"
+			"	天光仍从缝隙与裂孔间顽强渗入，却立刻被那些生灵飞快填塞堵死——它们仿佛对着光线发出不满的嘶鸣。随后它们的身躯开始升温发光，愈烧愈炽，直至彻底褪去污浊的土壳，化作一具具熠熠生辉、灼目耀眼的炽铜之躯。"
+			"	这些生灵以全新的形态傲然挺立，强健而骄矜，可体内的热量仍在失控攀升——熔铜化作滚烫的汁液倾流而下，高塔也在酷烈的灼热中开始扭曲崩裂，直至整座穹顶轰然坍塌。"
+			"	当你再次睁开双眼，已重返<ship>的驾驶舱内。"
+				decline
+
+
+mission "Drak Revelations: Quarg"
+	entering
+	invisible
+	source
+		system "Terra Incognita"
+	destination "Earth"
+	to offer
+		or
+			has "FW Pug 3: Quarg: done"
+			has "FWC Pug 4B: Quarg: done"
+		has "Ruin: Landing: offered"
+		not "entered system by: takeoff"
+	on offer
+		conversation
+			"就在你的座舰完成空间跃迁的那一刹那，驾驶舱内的照明灯接连闪烁熄灭，直至四周堕入彻底的漆黑。"
+			"	起初你能看见的唯有贫瘠潮湿的泥土，头顶遥远高处透下一丝幽微的微光。浓重的迷雾自龟裂的地面缝隙中缓缓渗涌升腾，极远处隐约传来浪涛周而复始拍岸的轰响。"
+			"	一尊消瘦的淡金色巨人癫狂般撕开迷雾，一面哀号一面疯狂捶击大地，徒劳地挥掌蹬足试图把地面涌出的积水拍开踢散。天上的微光随它的砸击与哭嚎同步明灭颤动。"
+			"	当微光偶然闪亮到足以看清周遭时，你辨认出了那些坟茔。四面八方都是坟冢，无边无际地铺展向地平线的尽头。巨人从不敢触碰或玷污任何一座坟墓；在它短暂喘息的间隙里，它几乎连直视那些墓碑的勇气都没有，随即又坠入新一轮暴怒。"
+			"	那道光最终彻底熄灭，一切复归虚无。座舰的舱灯重新亮起，你依然端坐在驾驶舱中。"
+				decline
+
+
+mission "Drak Revelations: Saryds"
+	landing
+	minor
+	invisible
+	source "Chosen Nexus"
+	to offer
+		has "drak revelations: saryds"
+	on offer
+		clear "drak revelations: saryds"
+		conversation
+			"在<origin>着陆后，你起身离开驾驶舱准备执行降落后的常规检查。然而推开舱门时，迎面而来的并非<ship>的主通道，而是一片阳光明媚的林间空地。回头望去，连你身后的驾驶舱也仿佛化作了一片幽林。"
+			"	几头由钢铁铸就的雄鹿正栖息在林间空地中央；当一小群高大的淡金色巨人向它们走近时，铁鹿带着好奇与警觉缓缓起身。巨人轻柔地伸出双臂，一头接一头地，雄鹿躯体从黯淡生铁蜕变为流光溢彩的纯银。夜幕悄然降临。"
+			"	次日，微弱的日光再度洒下。透过林缘望去，你看见那些巨人正在追逐小兽，并将它们关进一只只小巧的笼子里。林间空地上，银鹿群再度聚首低鸣，似在就林外的战火争论该如何抉择。落日再次西沉。"
+			"	随即景象骤转，切换至森林之外的旷野——此刻天穹正被席卷全境的狂暴雷雨吞没，唯余密布的闪电照亮大地。银鹿与巨人双双横尸野地，双方躯体上皆布满触目惊心的惨烈创伤。少数幸存的银鹿步履沉重地穿行在尸骸遍野的焦土间，满怀哀恸与绝望，低头凝望着那些碎裂的囚笼。"
+			"	幻象如同它降临之时一般骤然消散，你依然站在自己驾驶舱门的正前方。"
+				decline
+

@@ -1,0 +1,132 @@
+# Copyright (c) 2024 by Saugia
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+mission "Gegno Asteroid Mining - Aluminum"
+	job
+	repeat
+	name "采掘交付 10 吨精炼铝矿"
+	description "前往矿星带掘取收集整整 10 吨高纯度铝矿石，完好无损带回<origin>交付当地格格诺站。"
+	source "Tschyss"
+	to offer
+		has "Gegno Asteroid Mining Prologue: done"
+		random < 10
+	to accept
+		"cargo space" > 10
+	on visit
+		dialog "兴冲冲跑回<origin>港停稳打开货舱却直抓瞎——舱里压根连 10 吨纯铝矿都没凑齐呢！赶紧抽空重飞出太空港挖满整整十吨纯铝收进肚囊再来交付收工吧。"
+	on complete
+		"gegno: mining jobs" ++
+		payment 36000
+		outfit "Aluminum" -10
+		dialog phrase "gegno mining payment dialog"
+
+
+mission "Gegno Asteroid Mining - Copper"
+	job
+	repeat
+	name "采掘交付 10 吨精炼铜矿"
+	description "赴深空小行星矿区采集 10 吨高纯铜矿石，随即安全返航运抵<origin>交予格格诺接货员。"
+	source "Tschyss"
+	to offer
+		has "Gegno Asteroid Mining Prologue: done"
+		random < 10
+	to accept
+		"cargo space" > 10
+	on visit
+		dialog "返回<origin>接货坪却发觉货舱内铜矿储量依然不足十吨！请务必亲自采集收集满足额 10 吨标准铜矿后再来落港验货。"
+	on complete
+		"gegno: mining jobs" ++
+		payment 60000
+		outfit "Copper" -10
+		dialog phrase "gegno mining payment dialog"
+
+
+mission "Gegno Asteroid Mining - Iron"
+	job
+	repeat
+	name "采掘交付 10 吨精炼铁矿"
+	description "深入采矿带采掘凑足 10 吨精选铁矿石，稳稳载回<origin>移交格格诺矿工站。"
+	source "Tschyss"
+	to offer
+		has "Gegno Asteroid Mining Prologue: done"
+		random < 10
+	to accept
+		"cargo space" > 10
+	on visit
+		dialog "船已停入<origin>卸货场却发觉还没把要求的 10 吨铁矿收齐进舱！别急着交差——赶快返回星尘小行星带采足整十吨原矿再落地领钱吧！"
+	on complete
+		"gegno: mining jobs" ++
+		payment 24000
+		outfit "Iron" -10
+		dialog phrase "gegno mining payment dialog"
+
+
+mission "Gegno Asteroid Mining - Lead"
+	job
+	repeat
+	name "采掘交付 10 吨精炼铅矿"
+	description "奔赴小行星群矿场挖掘收集整整 10 吨致密重铅矿石，完整运交<origin>接货的格格诺管理员。"
+	source "Tschyss"
+	to offer
+		has "Gegno Asteroid Mining Prologue: done"
+		random < 10
+	to accept
+		"cargo space" > 10
+	on visit
+		dialog "抵达<origin>停妥才惊觉腹内压根未装满 10 吨足额铅矿！先去外空深岩采掘收妥整 10 吨纯铅再来此地结算交付吧。"
+	on complete
+		"gegno: mining jobs" ++
+		payment 18000
+		outfit "Lead" -10
+		dialog phrase "gegno mining payment dialog"
+
+
+mission "Gegno Asteroid Mining - Silicon"
+	job
+	repeat
+	name "采掘交付 10 吨晶体硅矿"
+	description "驶入碎石星区开采收获足额 10 吨高纯硅矿料，随后稳妥送返<origin>交由格格诺驻员验收入库。"
+	source "Tschyss"
+	to offer
+		has "Gegno Asteroid Mining Prologue: done"
+		random < 10
+	to accept
+		"cargo space" > 10
+	on visit
+		dialog "已落定<origin>码头方才留意仓底并未攒足整 10 吨纯硅料！请先行飞入小行星带挖采并收取足数 10 吨硅矿装妥再来停港交付。"
+	on complete
+		"gegno: mining jobs" ++
+		payment 8000
+		outfit "Silicon" -10
+		dialog phrase "gegno mining payment dialog"
+
+
+mission "Gegno Asteroid Mining - Titanium"
+	job
+	repeat
+	name "采掘交付 10 吨高强度钛矿"
+	description "深入荒矿星群开掘 10 吨珍稀高强度钛原矿，随后安全驶回<origin>移交格格诺工坊接收。"
+	source "Tschyss"
+	to offer
+		has "Gegno Asteroid Mining Prologue: done"
+		random < 10
+	to accept
+		"cargo space" > 10
+	on visit
+		dialog "重落<origin>站台一清点却发现仓里尚未存满十吨纯钛！务须老实切满 10 吨纯钛矿收入大肚货舱内方许着陆交付结账。"
+	on complete
+		"gegno: mining jobs" ++
+		payment 50000
+		outfit "Titanium" -10
+		dialog phrase "gegno mining payment dialog"

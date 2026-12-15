@@ -1,0 +1,1245 @@
+# Copyright (c) 2014-2016 by Michael Zahniser
+# Copyright (c) 2022 by Lia Gerty, EjoThims, Saugia, and Zitchas
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+outfit "Grab-Strike Turret"
+	category "Turrets"
+	series "Turrets"
+	index 04040
+	cost 821000
+	thumbnail "outfit/grab-strike"
+	"mass" 52
+	"outfit space" -52
+	"weapon capacity" -52
+	"energy capacity" 100
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/grab-strike"
+			"frame rate" 25
+			"random start frame"
+		"hardpoint sprite" "hardpoint/grab-strike"
+		"hardpoint offset" 7.
+		sound "grab-strike"
+		"hit effect" "grab-strike impact"
+		"die effect" "grab-strike impact"
+		"inaccuracy" 1
+		"turret turn" 1.6
+		"velocity" 10
+		"lifetime" 100
+		"reload" 20
+		"firing energy" 60
+		"firing heat" 150
+		"acceleration" 1
+		"drag" .1
+		"turn" .2
+		"homing"
+			"leading"
+			"throttle control"
+		"tracking" .7
+		"shield damage" 108
+		"hull damage" 32
+		"hit force" -240
+	description "科拉斯“擒拿”引力牵引炮发射出的沉重高能脉冲束意在把试图开溜逃生的猎物活生生朝自己战舰怀抱硬生生拖扯拉近过来，彻底斩断任何跑路的指望。"
+
+effect "grab-strike impact"
+	sprite "effect/grab-strike impact"
+		"no repeat"
+		"frame rate" 20
+	"lifetime" 15
+	"random angle" 360
+	"velocity scale" -.1
+
+
+outfit "Shunt-Strike Turret"
+	category "Turrets"
+	series "Turrets"
+	index 04080
+	cost 821000
+	thumbnail "outfit/shunt-strike"
+	"mass" 42
+	"outfit space" -42
+	"weapon capacity" -40
+	"energy capacity" 260
+	"turret mounts" -1
+	"required crew" 1
+	"asteroid scan power" 16
+	weapon
+		sprite "projectile/shunt-strike"
+			"frame rate" 24
+			"random start frame"
+		"hardpoint sprite" "hardpoint/shunt-strike"
+		"hardpoint offset" 7.
+		sound "shunt-strike"
+		"hit effect" "shunt-strike hit"
+		"die effect" "shunt-strike sparkle"
+		"inaccuracy" 1
+		"turret turn" 2.6
+		"velocity" 10
+		"lifetime" 81
+		"reload" 30
+		"firing energy" 100
+		"firing heat" 150
+		"relative firing shields" 0.001
+		"acceleration" 1
+		"drag" .1
+		"turn" .2
+		"homing"
+			"leading"
+			"throttle control"
+		"tracking" .9
+		"blast radius" 30
+		"shield damage" 48
+		"corrosion damage" 3
+		"minable damage" 200
+		"piercing" 0.1
+		"missile strength" 80
+		"safe"
+	description "此门歹毒兵器朝敌阵疯狂倾吐出一团团带着寻的追踪逻辑的微机械暴乱蜂群：这批邪门虫群能诡异地彻底无视并滑穿敌人耀眼防御护盾，像一窝饿红眼的饥荒蝗虫般狠狠咬死敌船硬壳并疯了似的企图立刻当场把好端端钢船拆吃拆碎成生矿渣或者甚至拆解拼凑成有用的热能分流器等实用零件搬回己用！万幸流亡匠人到底还算清醒留了最后一分理智防线——微机械体内预埋了严密自断死锁安全回路，一旦断离母船自家系统综合核心场域太远撑不过区区几秒便会主动集体短路自绝断气，绝不至于跑出来闹翻全宇宙……然而即便仅仅这短短几秒死前的发疯啃咬也早够把任何倒霉靶船扒掉一大块外壳鲜肉！"
+	description "	切记一条铁打不动的物理双刃剑定理：那道赋于这群小工蜂穿墙透甲绕过敌方护盾如入无人之境的高频诡异相干波动特性，反过来在出膛瞬间亦照样猛烈紊乱灼伤冲击着己方开火战舰自家原本稳如磐石的能量防护罩！故而任何理智正常的船长绝不敢在缺少极其庞大足额的系统综合核心强力稳压兜底状态下胡乱猛摁发射钮……不过只要你真阔气到配得起足量雄厚盾能储备作为靠山，放出去啃咬冰冷岩石小行星矿带时这群小虫子简直化身为银河界效率绝顶、免人工还顺手帮打包的全自动绝世采矿神兵！"
+
+effect "shunt-strike hit"
+	sprite "effect/shunt-strike-hit"
+		"no repeat"
+		"frame rate" 12
+	"lifetime" 30
+	"velocity scale" 0.05
+
+effect "shunt-strike sparkle"
+	sprite "effect/shunt-strike-sparkle"
+		"frame rate" 30
+	"lifetime" 30
+	"velocity scale" 0.05
+	"random angle" 10
+
+
+outfit "Banisher Grav-Turret"
+	category "Turrets"
+	series "Turrets"
+	index 04050
+	cost 943000
+	thumbnail "outfit/banisher"
+	"mass" 41
+	"outfit space" -41
+	"weapon capacity" -41
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/banisher"
+			"frame rate" 60
+		"hardpoint sprite" "hardpoint/banisher"
+		"hardpoint offset" 5.
+		sound "banisher"
+		"hit effect" "banisher impact"
+		"inaccuracy" .4
+		"turret turn" 3.2
+		"velocity" 590
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 3.3
+		"firing heat" 4.9
+		"shield damage" 2.8
+		"hull damage" .9
+		"hit force" 60
+	description "科拉斯海盗素来极其热衷把肥肉猎物强行留困在眼前一伸爪就抓得着的地方……不过万事讲究分寸，可也不想真贴着脸上让敌人拿破片糊满自己船鼻。"
+
+outfit "Expeller Grav-Ray"
+	category "Guns"
+	series "Guns"
+	index 04030
+	cost 819000
+	thumbnail "outfit/expeller"
+	"mass" 20
+	"outfit space" -20
+	"weapon capacity" -20
+	"gun ports" -1
+	weapon
+		sprite "projectile/expeller"
+			"frame rate" 60
+		sound "banisher"
+		"hit effect" "banisher impact"
+		"inaccuracy" .4
+		"velocity" 590
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 1.75
+		"firing heat" 3.1
+		"shield damage" 1.4
+		"hull damage" .45
+		"hit force" 37.5
+	description "这套缩水弱化轻量版的“放逐者”引力斥推炮通常装配在灵活娇小的科拉斯小战机翼下，旨在关键时刻帮忙把企图趁乱靠近补刀袭扰己方巨型母航母或呆笨运粮民船的猛狼恶狗稳稳推搡甩远。"
+
+effect "banisher impact"
+	sprite "effect/banisher impact"
+		"random start frame"
+		"frame rate" 60
+	"lifetime" 2
+	"velocity scale" 0.
+
+
+outfit "Warder Anti-Missile"
+	category "Turrets"
+	series "Anti-Missile"
+	index 04010
+	cost 845000
+	thumbnail "outfit/warder"
+	"mass" 28
+	"outfit space" -28
+	"weapon capacity" -28
+	"energy capacity" 50
+	"turret mounts" -1
+	weapon
+		"hardpoint sprite" "hardpoint/warder"
+		"hardpoint offset" 3.
+		"hit effect" "korath warder"
+		"anti-missile" 10
+		"velocity" 350
+		"lifetime" 1
+		"reload" 5
+		"firing energy" 24
+		"firing heat" 10
+	description "这套兢兢业业高速旋转的近距离自动导弹拦截系统时刻睁大警惕电眼，只为护卫科拉斯庞大战列舰不遭敌人藏在暗处放出来的远程导弹冷箭撕伤皮毛。"
+
+effect "korath warder"
+	sprite "effect/warder"
+		"no repeat"
+		"frame rate" 6
+	sound "warder"
+	"sound category" "anti-missile"
+	"lifetime" 11
+	"velocity scale" 1
+
+
+outfit "Fire-Lance"
+	category "Guns"
+	series "Guns"
+	index 04020
+	cost 697000
+	thumbnail "outfit/fire-lance"
+	"mass" 22
+	"outfit space" -22
+	"weapon capacity" -22
+	"gun ports" -1
+	weapon
+		sprite "projectile/fire-lance"
+			"frame rate" 12
+			"random start frame"
+		sound "fire-lance"
+		"hit effect" "fire-lance impact"
+		"inaccuracy" .4
+		"velocity" 390
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 2.5
+		"firing heat" 1.7
+		"shield damage" 3.5
+		"hull damage" 1.5
+		"heat damage" 8
+		"burn damage" .15
+	description "科拉斯炽炎等离子光矛是一种杀伤凛冽的中近程集束熔融高热光束武器，最早专程针对流亡军小巧歼击机狭小机腹定制瘦身打造。"
+
+effect "fire-lance impact"
+	sprite "effect/fire-lance impact"
+		"no repeat"
+		"frame rate" 20
+	"lifetime" 10
+	"random angle" 360
+	"velocity scale" 0.
+
+outfit "Blaze-Pike Turret"
+	category "Turrets"
+	series "Turrets"
+	index 04020
+	cost 1970000
+	thumbnail "outfit/blaze-pike"
+	"mass" 57
+	"outfit space" -54
+	"weapon capacity" -54
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/blaze-pike"
+			"frame rate" 20
+		"hardpoint sprite" "hardpoint/blaze-pike"
+		sound "blaze-pike"
+		"hit effect" "blaze-pike hit"
+		"inaccuracy" 0.45
+		"turret turn" 1.2
+		"velocity" 450
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 5
+		"firing heat" 4.5
+		"shield damage" 7.1
+		"hull damage" 3.1
+		"heat damage" 18
+		"burn damage" 0.4
+	description "科拉斯全族从基因深处流传下来的狂热原始拜火宗教崇拜情结几乎一滴不漏、活生生融进了这具杀器每一道焊纹之内！把两具同款炙炎光矛并肩精密锁死焊于一座双管回转炮座上绝非一加一等于二那么简单平庸——在某种神秘磁束场精密干涉聚焦之下，两道暴烈火焰流在出膛霎那竟奇异地共鸣融合为一股超越物理相加常识之“整体大势”——凝炼成一柱更加修长、热度骇人倍增、宛若令生者沉迷眩晕般璀璨夺目之催眠死亡烈焰圣柱！"
+
+effect "blaze-pike hit"
+	sprite "effect/blaze-pike hit"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 5
+	"random angle" 360
+	"random spin" 1
+	"random velocity" 5
+	"velocity scale" .005
+
+outfit "Korath Inferno"
+	category "Turrets"
+	series "Turrets"
+	index 04030
+	cost 2670000
+	thumbnail "outfit/korath inferno"
+	"mass" 86
+	"outfit space" -77
+	"weapon capacity" -77
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/korath inferno"
+			"frame rate" 20
+		"hardpoint sprite" "hardpoint/korath inferno"
+		sound "korath inferno"
+		"hit effect" "korath inferno hit"
+		"inaccuracy" 0.5
+		"turret turn" 0.8
+		"velocity" 550
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 7.5
+		"firing heat" 8.5
+		"shield damage" 10.8
+		"hull damage" 4.8
+		"heat damage" 30
+		"burn damage" 0.75
+	description "无数醉心热能艺术的科拉斯狂热战将至今仍推崇“炼狱”实乃流亡兵器库顶峰无与伦比之艺术绝响：将整整三支炙炎光矛依着极其苛刻精微之几近几何玄学黄金角度三角咬合架立聚火，其间引动的等离子协同共振竟能在宇宙里射出一柱比三根散装单矛孤零零扫射还要修长霸道、连战列厚甲都能一路切穿融化如融黄油般的惊天炎柱！"
+
+effect "korath inferno hit"
+	sprite "effect/korath inferno hit"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 5
+	"random angle" 360
+	"random spin" 1
+	"random velocity" 5
+	"velocity scale" .005
+
+
+outfit "Thermal Repeater"
+	category "Guns"
+	series "Guns"
+	index 04010
+	cost 306000
+	thumbnail "outfit/repeater"
+	"mass" 11
+	"outfit space" -11
+	"weapon capacity" -11
+	"energy capacity" 100
+	"gun ports" -1
+	weapon
+		sprite "projectile/repeater"
+			"frame rate" 5
+		sound "repeater"
+		"hit effect" "repeater impact"
+		"inaccuracy" 4
+		"velocity" 13
+		"lifetime" 40
+		"reload" 10
+		"burst reload" 4
+		"burst count" 3
+		"cluster"
+		"firing energy" 24
+		"firing heat" 108
+		"shield damage" 26
+		"hull damage" 22
+		"heat damage" 33
+	description "这是科拉斯庞大暴力火器谱系当中最袖珍、结构亦最粗糙朴素的实弹抛射小火炮，通常丢给不值钱的随舰小战机和无人巡检机打打下手充当牙齿。一如万变不离其宗的科拉斯臭脾气，它开火射出来那一股股沸腾滚热照样惊世骇俗——常常连扣短短一通连射便不得不喘着粗气干脆彻底卡壳顿住凉快歇好一阵方才不至于烧烂炮膛。"
+
+effect "repeater impact"
+	sprite "effect/repeater impact"
+		"no repeat"
+		"frame rate" 12
+	"lifetime" 21
+	"random angle" 360
+	"random spin" 100
+	"random velocity" .6
+	"velocity scale" -.1
+
+outfit "Thermal Repeater Turret"
+	category "Turrets"
+	series "Turrets"
+	index 04010
+	cost 874000
+	thumbnail "outfit/repeater turret"
+	"mass" 29
+	"outfit space" -29
+	"weapon capacity" -29
+	"energy capacity" 200
+	"required crew" 1
+	"turret mounts" -1
+	weapon
+		sprite "projectile/repeater"
+			"frame rate" 5
+		"hardpoint sprite" "hardpoint/repeater turret"
+		"hardpoint offset" 7.
+		sound "repeater"
+		"hit effect" "repeater impact"
+		"inaccuracy" 3
+		"turret turn" 2.6
+		"velocity" 13
+		"lifetime" 40
+		"reload" 5
+		"burst reload" 2
+		"burst count" 6
+		"cluster"
+		"firing energy" 24
+		"firing heat" 108
+		"shield damage" 26
+		"hull damage" 22
+		"heat damage" 33
+	description "热能高能连发炮塔朝着锁定猎物冷酷不断地泼洒着一颗颗紧致浓缩、烫得足以融化装甲的超临界过热等离子弹丸。凡船身每咬牙多挂上一座这种沸腾滚烫的大家伙，机长往往就老老实实得在腹内多填上一套昂贵沉重的高效辅助强散冷循环机组去替它擦屁股压惊降温。"
+
+
+outfit "Piercer Missile"
+	category "Ammunition"
+	series "Ammunition"
+	index 04030
+	cost 830
+	thumbnail "outfit/piercer"
+	"mass" .07
+	"piercer capacity" -1
+	description "此款致命飞弹专供搭载在“破盾者”飞弹发射器槽位中高速推射出膛。"
+
+outfit "Piercer Missile Rack"
+	category "Ammunition"
+	series "Ammunition"
+	index 04031
+	cost 56000
+	thumbnail "outfit/korath piercer storage"
+	"mass" .1
+	"outfit space" -7
+	"piercer capacity" 98
+	ammo "Piercer Missile"
+	description "专用的“破盾者”飞弹储弹架用以在远征长航腹内多多囤贮额外高能备弹，保证火力绝不断顿。"
+
+outfit "Piercer Missile Launcher"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 04030
+	cost 593000
+	thumbnail "outfit/piercer launcher"
+	"mass" 7
+	"outfit space" -21
+	"weapon capacity" -21
+	"energy capacity" 50
+	"gun ports" -1
+	"piercer capacity" 197
+	weapon
+		sprite "projectile/piercer"
+			"frame rate" 5
+			"random start frame"
+		sound "piercer"
+		ammo "Piercer Missile"
+		icon "icon/piercer"
+		"fire effect" "piercer fire"
+		"hit effect" "piercer impact"
+		"hit effect" "piercer explosion"
+		"die effect" "piercer death"
+		"inaccuracy" 1.5
+		"velocity" 18
+		"lifetime" 47
+		"reload" 23
+		"firing energy" 9
+		"firing heat" 46
+		"shield damage" 130
+		"hull damage" 197
+		"piercing" .2
+		"hit force" 144
+		"missile strength" 23
+		"stream"
+	description "科拉斯毒辣精妙的“破盾者”飞弹内部巧妙藏匿着串联前后双阶复合杀伤战斗部：打头阵躲在弹头最尖端那小枚先导起爆微型炸药会在迎头猛撞上敌船力场障壁一刹率先悍然起爆、当场震裂轰穿出一道短短数微秒微裂漏孔——好紧接着让后半截紧咬着冲进来的主力超大威力核心爆破药头长驱直入一头扎进赤裸裸无防护的内装甲引爆出毁天灭地的血肉内伤！！"
+	description "	此类常见制式弹药但在任何略具规模的军械补给商铺皆可随时顺手花钱填买补满。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+effect "piercer fire"
+	sprite "effect/piercer fire"
+		"no repeat"
+		"frame rate" 8
+	"lifetime" 30
+	"random angle" 5
+	"random spin" 10
+	"random velocity" .5
+	"velocity scale" 1.2
+
+effect "piercer impact"
+	sprite "effect/piercer impact"
+		"no repeat"
+		"frame rate" 8
+	sound "explosion tiny"
+	"lifetime" 31
+	"random angle" 360
+	"random spin" 60
+	"random velocity" .1
+	"velocity scale" .001
+
+effect "piercer explosion"
+	sprite "effect/piercer explosion"
+		"no repeat"
+		"frame rate" 20
+	"lifetime" 28
+	"random angle" 360
+	"random spin" 60
+	"random velocity" .1
+	"velocity scale" .08
+
+effect "piercer death"
+	sprite "effect/piercer explosion"
+		"no repeat"
+		"frame rate" 20
+		"start frame" 4
+	"lifetime" 15
+	"random angle" 360
+	"random spin" 60
+	"random velocity" .1
+	"velocity scale" .08
+
+outfitter "Piercer Missile Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: Piercer Missile Launcher"
+			has "outfit: Piercer Missile Rack"
+	location
+		attributes "outfitter"
+	stock
+		"Piercer Missile"
+
+
+outfit "Korath Detainer"
+	category "Guns"
+	series "Guns"
+	index 04060
+	cost 1340000
+	thumbnail "outfit/detainer"
+	"mass" 76
+	"outfit space" -76
+	"weapon capacity" -76
+	"energy capacity" 1600
+	"gun ports" -1
+	weapon
+		sprite "projectile/detainer"
+			"frame rate" 2.5
+		sound "detainer"
+		"hit effect" "detainer impact" 3
+		"hit effect" "detainer smoke" 5
+		"live effect" "detainer sparks" 50
+		"inaccuracy" .5
+		"velocity" 14
+		"lifetime" 140
+		"reload" 60
+		"burst reload" 10
+		"burst count" 2
+		"firing energy" 756
+		"firing force" 60
+		"firing heat" 400
+		"hit force" 120
+		"shield damage" 320
+		"hull damage" 240
+		"slowing damage" 40
+		"blast radius" 20
+	description "论及单发绝对撕裂破甲破坏数值，这尊冷峻巨炮在同等庞大体量家族里其实压根不算最残暴骇人的头名猛兽——偏生整个深空行者圈子只要一听见“科拉斯空间禁锢重炮”大号却无一不吓得脸色惨白！全因它手握着两大令人绝对抓狂的绝命必杀技：第一是夸张到几乎超越肉眼视线边界的变态超长有效射程，第二则是弹着瞬间便能邪恶狠狠死锁冻结瘫痪任何遭命中的倒霉星舰常规喷射推进动力的绝世赖皮死缠术！正凭这般傲视群雄令所有逃亡之徒闻风丧胆的震世威名，科拉斯人破格极其骄傲地直接拿本民族最高尊称亲自给它赐号冠礼！"
+
+effect "detainer sparks"
+	sprite "effect/detainer sparks"
+		"no repeat"
+		"frame rate" 10
+	"lifetime" 37
+	"random spin" 2
+	"random velocity" .1
+	"velocity scale" .5
+
+effect "detainer impact"
+	sprite "effect/detainer impact"
+		"no repeat"
+		"frame rate" 40
+	"lifetime" 13
+	"random spin" 10
+	"random velocity" .5
+	"velocity scale" -.01
+
+effect "detainer smoke"
+	sprite "effect/smoke"
+		"no repeat"
+		"random start frame"
+		"frame rate" 8
+	"lifetime" 60
+	"random angle" 360
+	"random spin" 5
+	"random velocity" 1
+	"velocity scale" -.01
+
+
+outfit "Cluster Mine"
+	category "Ammunition"
+	series "Ammunition"
+	index 04040
+	cost 3500
+	thumbnail "outfit/korath mine"
+	"mass" .4
+	"minelayer capacity" -1
+	description "此物乃集束星雷布设发射器专用投送母弹药体：一旦抛放出膛稳定滑停至预设伏击坐标点，每一枚沉睡母雷都会骤然炸开散化成整整十一颗漂浮闪烁着蓝冷恶光的感应死亡子雷阵。"
+
+outfit "Cluster Mine Rack"
+	category "Ammunition"
+	series "Ammunition"
+	index 04041
+	cost 31500
+	thumbnail "outfit/korath mine storage"
+	"mass" .8
+	"outfit space" -9
+	"minelayer capacity" 20
+	ammo "Cluster Mine"
+	description "集束星雷弹架用以在腹舱中安稳存放妥帖更多成箱额外感应潜伏地雷弹药。"
+
+outfit "Cluster Mine Layer"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 04040
+	cost 1073000
+	thumbnail "outfit/korath minelayer"
+	"mass" 15
+	"outfit space" -27
+	"weapon capacity" -27
+	"energy capacity" 50
+	"gun ports" -1
+	"minelayer capacity" 41
+	weapon
+		sprite "projectile/korath minelayer"
+			"frame rate" .6
+			"no repeat"
+		sound "minelayer"
+		ammo "Cluster Mine"
+		icon "icon/minelayer"
+		"fire effect" "minelayer fire"
+		"hit effect" "huge explosion"
+		"die effect" "minelayer split" 5
+		"submunition" "Korath Mine Submunition" 11
+		"inaccuracy" 10
+		"velocity" 3
+		"lifetime" 100
+		"reload" 180
+		"firing energy" 36
+		"firing heat" 36
+		"acceleration" .16
+		"drag" .04
+		"turn" 2
+		"homing"
+			"leading"
+			"throttle control"
+		"infrared tracking" .9
+		"missile strength" 35
+		"shield damage" -3200
+		"hull damage" -2400
+		"hit force" -225
+		"stream"
+	description "这套阴险布雷器往空旷战区甩出一串接着一串大威力母雷，随即原地悄然撑散化作一大片幽灵般悬浮滞留死寂的夺命密集死水雷云阵！任何粗心鲁莽撞进去的星舰一旦引爆一枚便得当场承受惊天动地狠狠一记猛轰；不过若赶在母弹尚未彻底张网裂散开花前便恰好让眼尖倒霉蛋直接脸贴着闷头撞个正着，那点尚没全速张裂的哑火伤害倒会仁慈减损好一大截。"
+	description "	此类常见制式弹药但在任何略具规模的军械补给商铺皆可随时顺手花钱填买补满。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+outfit "Korath Mine Submunition"
+	weapon
+		sprite "projectile/korath mine"
+			"frame rate" 1
+			"no repeat"
+		"hit effect" "large explosion"
+		"die effect" "tiny explosion"
+		"inaccuracy" 360
+		"velocity" 2
+		"random velocity" 5
+		"lifetime" 1000
+		"random lifetime" 60
+		"acceleration" .00001
+		"drag" .05
+		"shield damage" 350
+		"hull damage" 280
+		"hit force" 300
+		"missile strength" 22
+
+effect "minelayer fire"
+	sprite "effect/minelayer split"
+		"no repeat"
+		"frame rate" 3
+	"lifetime" 61
+	"random angle" 5
+	"random spin" 10
+	"random velocity" .5
+	"velocity scale" 1.2
+
+effect "minelayer split"
+	sprite "effect/minelayer split"
+		"no repeat"
+		"frame rate" 6
+	sound "mine deploy"
+	"lifetime" 31
+	"random angle" 360
+	"random spin" 5
+	"random velocity" 2.5
+	"velocity scale" .8
+
+outfitter "Cluster Mine Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: Cluster Mine Layer"
+			has "outfit: Cluster Mine Rack"
+	location
+		attributes "outfitter"
+	stock
+		"Cluster Mine"
+
+
+outfit "Shield Disruptor Turret"
+	category "Turrets"
+	series "Turrets"
+	index 04070
+	cost 983000
+	thumbnail "outfit/disruptor"
+	"mass" 35
+	"outfit space" -35
+	"weapon capacity" -35
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/disruptor"
+			"frame rate" 15
+		"hardpoint sprite" "hardpoint/disruptor"
+		"hardpoint offset" 15.
+		sound "disruptor"
+		"hit effect" "disruptor impact"
+		"inaccuracy" 1
+		"turret turn" 1.6
+		"velocity" 480
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 8.0
+		"firing heat" 2.7
+		"shield damage" 3.8
+		"hull damage" .5
+		"disruption damage" .24
+	description "护盾频率瓦解炮塔射出的高频异质能量流旨在精准打乱瘫痪敌舰原本有序稳定的防御护盾晶格场结构——纵然敌方护盾读数表面依旧坚挺健在，照样强行撕出漏缝让各种冷箭直接啃蚀撕裂其后脆弱钢甲船身！只是别太指望单靠它自己这点薄弱直伤就能把对手活活敲碎——它从来天生只管当那个无情扯破敌人护罩棉袄的阴狠开罐器。"
+
+effect "disruptor impact"
+	sprite "effect/static"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 13
+	"random angle" 360
+	"random spin" 10
+	"random velocity" 5
+	"velocity scale" -.004
+
+
+outfit "Husk-Slice"
+	category "Guns"
+	series "Guns"
+	index 04040
+	cost 832000
+	thumbnail "outfit/slicer"
+	"mass" 46
+	"outfit space" -46
+	"weapon capacity" -46
+	"gun ports" -1
+	weapon
+		sprite "projectile/slicer"
+			"frame rate" 6
+		sound "slicer"
+		"hit effect" "slicer impact"
+		"inaccuracy" 0
+		"velocity" 520
+		"lifetime" 1
+		"reload" 1.62
+		"burst reload" 1
+		"burst count" 17
+		"firing energy" 5.6
+		"firing heat" 17.8
+		"shield damage" 6.3
+		"hull damage" 16.7
+	description "这套雄浑笨重的巨型聚能激光束炮打在冰冷滑溜的防护力场盾面上虽略显疲软无力得像棉花刮玻璃……然一旦切中赤条条暴露出来的死硬物理装甲壳，那股恐怖高温瞬间简直如同烧红滚烫电焊刀狠划脆纸般丝滑干脆一刀两断！！"
+
+outfit "Husk-Slice Turret"
+	category "Turrets"
+	series "Turrets"
+	index 04060
+	cost 1473000
+	thumbnail "outfit/slicer turret"
+	"mass" 59
+	"outfit space" -59
+	"weapon capacity" -59
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/slicer"
+			"frame rate" 6
+		"hardpoint sprite" "hardpoint/slicer turret"
+		"hardpoint offset" 17.
+		sound "slicer"
+		"hit effect" "slicer impact"
+		"inaccuracy" 0
+		"turret turn" 2.6
+		"velocity" 520
+		"lifetime" 1
+		"reload" 1.62
+		"burst reload" 1
+		"burst count" 17
+		"firing energy" 5.6
+		"firing heat" 17.8
+		"shield damage" 6.3
+		"hull damage" 16.7
+	description "此炮塔射出一束紧聚到了近乎微米级恐怖高密度能量微束，专挑暴露失去屏蔽保护的金属外板大口狂咬切穿！但凡有眼光狠毒的船长给战舰把这尊切甲狂魔稳稳搭配在一旁不断掀开敌盾面纱的瓦解干扰塔并排同开……眼前立马就是一套令人魂飞魄散、瞬间化敌舰为切碎铁条的绝死杀人组合技！"
+
+effect "slicer impact"
+	sprite "effect/slicer impact"
+		"no repeat"
+		"frame rate" 10
+	"lifetime" 19
+	"random angle" 360
+	"random spin" 2
+	"random velocity" .1
+	"velocity scale" -.002
+
+
+outfit "Digger Mining Turret"
+	category "Turrets"
+	series "Turrets"
+	index 04090
+	cost 509000
+	thumbnail "outfit/korath digger turret"
+	"mass" 16
+	"outfit space" -16
+	"weapon capacity" -14
+	"asteroid scan power" 15
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/digger"
+			"frame rate" 20
+		"hardpoint sprite" "hardpoint/digger turret"
+		sound "korath digger"
+		"hit effect" "korath digger hit"
+		"inaccuracy" 1.5
+		"turret turn" 4.4
+		"velocity" 480
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 2.9
+		"firing heat" 4.9
+		"shield damage" 0.8
+		"hull damage" 1.3
+		"minable damage" 5.2
+		"prospecting" 4.2
+		"disruption damage" .08
+	description "当年流落蛮荒的科拉斯流亡采矿苦力急需一套皮实便宜、砸石头不心疼的新一代挖矿切割强激光束以喂饱庞大的矿运巨兽——他们索性顺手捞出当年那门老实古朴却万古长青耐操得要命的古经典工程蓝图回炉改加了套可万向灵活回旋的炮塔万向基座！没想到连带顺带出来那一丁点儿原本用于碎裂晶岩脉路的弱微护盾震荡瓦解奇效，在被盗匪截胡急眼抄家伙搏命时刻竟然还挺顺手凑合能上台干一架！"
+
+outfit "Digger Mining Beam"
+	category "Guns"
+	series "Guns"
+	index 04070
+	cost 419000
+	thumbnail "outfit/korath digger"
+	"mass" 10
+	"outfit space" -10
+	"weapon capacity" -9
+	"asteroid scan power" 10
+	"gun ports" -1
+	weapon
+		sprite "projectile/digger thin"
+			"frame rate" 20
+		sound "korath digger"
+		"hit effect" "korath digger hit"
+		"inaccuracy" 0.1
+		"velocity" 480
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 2.1
+		"firing heat" 4.3
+		"shield damage" 0.5
+		"hull damage" 0.9
+		"minable damage" 4.6
+		"prospecting" 3.7
+		"disruption damage" .06
+	description "这款拿去拆掉了厚实旋转大底座改为直接焊正死锁进小船船首的古法纯血正射采矿激光束，彻底允许高大威严如母王蜂巢般笨重的主采矿大船舒舒服服蹲在大安全界外稳稳乘凉，反手甩放一大群轻灵小巧的蜂群小采矿机如漫天流萤般狂冲扑进飞石滚滚、随时能拍扁巨舰的死亡危险碎石云阵里大把收割珍宝！"
+
+effect "korath digger hit"
+	sprite "effect/korath digger hit"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 5
+	"random angle" 30
+	"velocity scale" .005
+
+
+outfit "Langrage Hyper-Heaver"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 04050
+	cost 3450000
+	thumbnail "outfit/korath heaver"
+	"mass" 46
+	"outfit space" -46
+	"weapon capacity" -46
+	"fuel capacity" 200
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/heaver hyperspace"
+			"frame rate" 12
+			rewind
+		"hardpoint sprite" "hardpoint/korath heaver"
+		sound "heaver"
+		icon "icon/korath heaver"
+		"hit effect" "heaver hyperspace hit"
+		"inaccuracy" 0.5
+		"turret turn" 2.2
+		velocity 30
+		lifetime 8
+		"reload" 40
+		"burst reload" 12
+		"burst count" 6
+		"firing energy" 31
+		"firing heat" 190
+		"firing fuel" 12.5
+		"shield damage" -342
+		"hull damage" -342
+		"hit force" 5400
+		submunition "Heaver Shard" 20
+	description "“朗格拉格超距抛射巨炮”简直把捡破烂废品拿来当致命重炮弹药打出去的穷鬼美学升华到了叹为观止的艺术殿堂巅峰高度！！这座骇人听闻的古怪炮塔能顺道直接抓来废钢烂铁、飘零碎石块、压扁垃圾箱甚至沿途随便捞着的各种太空渣滓强行搅成一大坨高频毁灭高速废铁冰雹暴雨！里头究竟凭啥非人类空间鬼法门瞬间加速抛飞虽然迄今云遮雾绕……拆解内里那套精密扭曲管网倒隐约透露着几分酷似传统超空间跃迁引擎兼夹“放逐者”引力震荡发生器杂交融合的高端玄学影踪。"
+	description "	近身贴面吃上一发刚喷吐出膛尚未定性的超距破烂霰弹至多仅仅觉得仿佛挨了大汉一巴掌硬推狠撞退飞开一段安全距离……然而紧随其后就在那团裹挟着无数锯齿铁块的高能奇异加速场陡然崩溃解体、将那整大坨压缩废铁狠狠抛回咱们常规平直四维时空那电光火石一霎——死物刹那炸开爆成一片呈爆炸级向外疯狂撕散飙飞的绝对致命超高音速碎铁弹雨死亡阴云！！"
+
+effect "heaver hyperspace hit"
+	sprite "effect/heaver hyperspace hit"
+		"no repeat"
+		rewind
+		"frame rate" 60
+	lifetime 36
+	"velocity scale" .1
+	sound "heaver hyperspace hit"
+
+outfit "Heaver Shard"
+	weapon
+		sprite "projectile/heaver shard"
+			"frame rate" 12
+			"rewind"
+		"hit effect" "heaver shard hit" 5
+		"inaccuracy" 4
+		"velocity" 10
+		"random velocity" 1.5
+		"lifetime" 20
+		"random lifetime" 7.5
+		"hit force" 30
+		submunition "Heaver Splinter" 3
+
+outfit "Heaver Splinter"
+	weapon
+		sprite "projectile/heaver shard"
+			"frame rate" 12
+			rewind
+			scale 0.33
+		"hit effect" "heaver splinter hit" 3
+		"inaccuracy" 5
+		"lifetime" 20
+		"random lifetime" 7.5
+		"shield damage" 5.7
+		"hull damage" 5.7
+		"hit force" 10.05
+
+effect "heaver shard hit"
+	sprite "effect/heaver shard hit"
+		"no repeat"
+		"frame rate" 12
+	sound "heaver shard hit"
+	lifetime 60
+	"velocity scale" .05
+	"random angle" 10
+
+effect "heaver splinter hit"
+	sprite "effect/heaver shard hit"
+		"no repeat"
+		"frame rate" 12
+		scale 0.33
+	sound "heaver shard hit"
+	lifetime 60
+	"velocity scale" .05
+	"random angle" 10
+
+
+outfit "Firelight Storage Rack"
+	category "Ammunition"
+	series "Ammunition"
+	index 04011
+	cost 27400
+	thumbnail "outfit/firelight rack"
+	"mass" 3.2
+	"outfit space" -8
+	"firelight missile capacity" 6
+	ammo "Firelight Missile"
+	description "这座冷酷精钢弹架用来额外多码存一大堆致命流火诱导飞弹，随时喂进流火发射组里痛打远敌。"
+
+outfit "Firelight Missile"
+	category "Ammunition"
+	series "Ammunition"
+	index 04010
+	cost 7600
+	thumbnail "outfit/firelight"
+	"mass" .8
+	"firelight missile capacity" -1
+	"energy generation" 0.02
+	"heat generation" 0.1
+	description "为了时刻保证一旦按下发射键、尾焰无需繁琐死慢热机就能在百分之一秒内立时爆发升空抢命——每一枚静静待发在储槽内的流火飞弹核心内置微核小反应堆必须全年无休保持最低限度微弱怠速运转预热。尽管单论经济性价比堪称浪费糟蹋能源至极……若肯动点巧手焊上接驳电网线巧妙搭个线头导出来，倒也不失为一份稳稳当当白赚进来贴补全船水电费的微小顺道电源小彩蛋。"
+
+outfit "Firelight Missile Bank"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 04010
+	cost 1937000
+	thumbnail "outfit/firelight bank"
+	"mass" 13
+	"outfit space" -28
+	"weapon capacity" -28
+	"gun ports" -1
+	"energy capacity" 700
+	"firelight missile capacity" 18
+	weapon
+		sprite "projectile/firelight"
+		sound "firelight"
+		ammo "Firelight Missile"
+		icon "icon/firelight"
+		"hit effect" "firelight ring" 20
+		"die effect" "piercer fire"
+		"velocity" 4
+		"velocity override" 13
+		"lifetime" 10
+		"reload" 120
+		"burst reload" 30
+		"burst count" 3
+		"firing energy" 211
+		"firing heat" 151
+		"acceleration" 0.6
+		"drag" .1
+		"optical tracking" .7
+		"homing"
+			"throttle control"
+		"hit force" 150
+		"missile strength" 33
+		submunition "Firelight Turning"
+		"stream"
+	description "眼见老迈庞大如油桶般的“火风暴重型鱼雷”压根用不着那套占地方又沉重拖累的厚实护罩外衣和安全死锁保险机构——手痒大胆的科拉斯核武工程疯子索性拿过原本就疯狂简化的“裸奔版反应炉”再狠狠缩小裁剪一大圈狠塞进了秀珍轻灵的普通战术弹壳之中，造就了专门针对并挂载于高机动轻小战机之上痛揍中小灵巧目标的全新“流火”小死神！"
+	description "	有别于传统老古董飞弹尾后那根长长的自燃固体火药火箭筒子——这套冷漠高效、连射如暴雨倾盆的现代化飞弹连发组，其深藏炮膛内发射推进弹射核心竟然与著名“放逐者”引力斥推大炮共用了套一脉相承的空间无后坐力强磁斥推推射原理！"
+	description "	此类常见制式弹药但在任何略具规模的军械补给商铺皆可随时顺手花钱填买补满。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+
+outfit "Firelight Turning"
+	weapon
+		sprite "projectile/firelight"
+		"hit effect" "firelight ring" 20
+		"die effect" "piercer fire"
+		"velocity" 0.1
+		"lifetime" 20
+		"acceleration" -0.1
+		"turn" 4.6
+		"homing"
+		"optical tracking" .9
+		"hit force" 90
+		"missile strength" 30
+		"submunition" "Firelight Activated"
+
+outfit "Firelight Activated"
+	weapon
+		sprite "projectile/firelight active"
+			"frame rate" 12
+			"random start frame"
+		"hit effect" "firelight ring" 20
+		"die effect" "small explosion"
+		"velocity" 3
+		"lifetime" 168
+		"acceleration" 1.6
+		"drag" .12
+		"turn" 1.7
+		"homing"
+			"throttle control"
+		"optical tracking" .7
+		"shield damage" 950
+		"hull damage" 950
+		"heat damage" 1800
+		"burn damage" 10
+		"hit force" 600
+		"missile strength" 33
+
+effect "firelight ring"
+	sprite "effect/firestorm ring"
+		"scale" 0.5
+		"no repeat"
+		"frame rate" 14
+	"lifetime" 50
+	sound "firelight hit"
+	"random angle" 360
+	"random velocity" 2
+	"velocity scale" 0.1
+
+outfitter "Firelight Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: Firelight Missile Bank"
+			has "outfit: Firelight Storage Rack"
+	location
+		attributes "outfitter"
+	stock
+		"Firelight Missile"
+
+
+outfit "Microbot Grinder"
+	category "Guns"
+	series "Guns"
+	index 04080
+	thumbnail "outfit/unknown"
+	"mass" 182
+	"outfit space" -212
+	"weapon capacity" -112
+	"required crew" 20
+	"gun ports" -1
+	"spinal mount" -1
+	"unplunderable" 1
+	weapon
+		"hardpoint sprite" "hardpoint/factory/microbot factory"
+			"frame rate" 12
+		"hit effect" "shunt-strike hit"
+		"die effect" "shunt-strike hit"
+		"inaccuracy" 10
+		"velocity" 10
+		"lifetime" 2
+		"reload" 6
+		"firing energy" 100
+		"blast radius" 100
+		"shield damage" 48
+		"corrosion damage" 3
+		"minable damage" 200
+		"firing hull" -100
+		"piercing" 0.1
+		"safe"
+	description "这尊令人望而生畏、寒毛瞬间根根立起的巨无霸“微机械集群撕碎机”，简直就是一头只为了借助无穷贪婪微虫彻底生吃消化世间一切飞近钢铁物资而诞生的地狱巨口！！其大张黑漆漆如深渊巨洞般的吞噬主进料口门足以轻轻松松把整架全尺寸护卫无人机一口连壳带骨吞入腹内！沿口森然密布的精钢重钳巨爪拥有着撕碎重装主力战列舰坚实外壳如撕烂纸箱的狂暴蛮力！外加里面那团恨不能把全宇宙一切跌落其口内的宏观造物彻彻底底咀嚼解体还原成一团团孤独散乱分子尘埃、好似怀抱着灭世仇怨般的无穷饿狼微机械军团——莫说哪位神智还算正常的船长，哪怕疯子见着它也断然绝不敢糊里糊涂傻飞近半里危险吞吸域之内！"
+
+
+outfit "Firestorm Torpedo"
+	plural "Firestorm Torpedoes"
+	category "Ammunition"
+	series "Ammunition"
+	index 04020
+	cost 19800
+	thumbnail "outfit/firestorm torpedo"
+	"mass" 2
+	"firestorm torpedo capacity" -1
+	"energy generation" 0.06
+	"heat generation" 0.3
+	description "身姿如铁塔般惊人的体量加上毁天灭地般宽广骇人的惊天爆炸毁灭半径——纵使体内早已缺乏如今科拉斯新秀科技那般高精尖灵巧花哨设计，老当益壮的“火风暴重型鱼雷”依仗绝对压迫力照旧稳稳坐在诸多巨无霸主力旗舰深层武库最核心尊贵一席！该鱼雷专供挂载装载到火风暴聚能连射重炮槽位开火倾泻。"
+
+outfit "Firestorm Torpedo Rack"
+	category "Ammunition"
+	series "Ammunition"
+	index 04021
+	cost "135000"
+	thumbnail "outfit/firestorm torpedo rack"
+	"mass" 8
+	"outfit space" -20
+	"firestorm torpedo capacity" 6
+	ammo "Firestorm Torpedo"
+	description "这套宛若巨大铁牢笼般焊满钢铁护栏的巨型支架专门用于稳稳锁住几枚脾气暴躁危险透顶的火风暴超重核聚变鱼雷。"
+
+outfit "Firestorm Battery"
+	plural "Firestorm Batteries"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 04020
+	cost 2383000
+	thumbnail "outfit/firestorm battery"
+	"mass" 22
+	"outfit space" -48
+	"weapon capacity" -48
+	"energy capacity" 1300
+	"turret mounts" -1
+	"required crew" 1
+	"firestorm torpedo capacity" 13
+	weapon
+		sprite "projectile/firestorm torpedo"
+			"frame rate" 6
+			"random start frame"
+		"hardpoint sprite" "hardpoint/firestorm battery"
+		sound "firestorm"
+		ammo "Firestorm Torpedo"
+		"turret turn" 2.6
+		icon "icon/firestorm torpedo"
+		"hit effect" "firestorm ring" 40
+		"die effect" "small explosion"
+		stream
+		"reload" 210
+		"firing energy" 635
+		"firing heat" 451
+		"inaccuracy" 3
+		"lifetime" 1900
+		"velocity" 6.6
+		"velocity override" 5
+		"acceleration" .6
+		"drag" .12
+		"turn" 1.6
+		"homing"
+			"leading"
+			"throttle control"
+		"optical tracking" .9
+		"trigger radius" 40
+		"blast radius" 95
+		"shield damage" 2760
+		"hull damage" 2760
+		"heat damage" 5320
+		"burn damage" 40
+		"hit force" 6000
+		"missile strength" 115
+	description "纵然制作精细工艺远逊色于小巧时髦的后辈“流火”小老弟……这发粗糙原始的恐怖巨雷肚子里实打实塞入了一颗被疯狂武器工匠硬生生把一切厚实核辐射屏蔽防护装甲罩以及全套预防事故安全锁闸彻头彻尾扒得一根毛不剩的增强暴走版科拉斯等离子核心大反应堆！！但凡起爆引信触碰即燃——霎时间爆发出一场排山倒海般恐怖高温高压毁天灭地激波暴爆，不仅狠狠将庞大舰队瞬间吹飞推远，那恐怖炼狱高热甚至能将幸存靠近的厚实钢质外甲活活熔成漫天飞溅的铁浆铁水！"
+	description "	此类常见制式弹药但在任何略具规模的军械补给商铺皆可随时顺手花钱填买补满。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+effect "firestorm ring"
+	sprite "effect/firestorm ring"
+		"no repeat"
+		"frame rate" 7
+	"lifetime" 110
+	sound "firestorm hit"
+	"random angle" 360
+	"random velocity" 3
+	"velocity scale" 0.1
+
+outfitter "Firestorm Torpedo Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: Firestorm Battery"
+			has "outfit: Firestorm Torpedo Rack"
+	location
+		attributes "outfitter"
+	stock
+		"Firestorm Torpedo"

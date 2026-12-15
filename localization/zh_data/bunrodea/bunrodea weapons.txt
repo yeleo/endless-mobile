@@ -1,0 +1,301 @@
+# Copyright (c) 2021 by Amazinite
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+outfit "Locust Blaster"
+	category "Guns"
+	series "Guns"
+	index 10010
+	cost 284000
+	thumbnail "outfit/locust blaster"
+	"mass" 7
+	"outfit space" -7
+	"weapon capacity" -7
+	"gun ports" -1
+	weapon
+		sprite "projectile/locust blaster"
+		sound "locust blaster"
+		"hit effect" "bullet impact"
+		"hardpoint offset" 20
+		"inaccuracy" 5
+		"velocity" 10
+		"random velocity" 2
+		"lifetime" 40
+		"reload" 3
+		"firing energy" 4
+		"firing heat" 3
+		"shield damage" 5
+		"hull damage" 4
+	description "飞蝗生物能爆能炮看似小巧，但论及与其尺寸相伴的毁伤潜能，却绝非等闲之辈。单门火炮即可维持每分钟 1,200 发的持续射速——诚然，单枚射弹造成的杀伤微不足道，可那如洪流般倾泻不绝的密集弹雨，假以时日便足以将最庞大的主力舰撕成碎片。"
+
+outfit "Locust Turret"
+	category "Turrets"
+	series "Turrets"
+	index 10010
+	cost 1265000
+	thumbnail "outfit/locust turret"
+	"mass" 28
+	"outfit space" -28
+	"weapon capacity" -28
+	"turret mounts" -1
+	weapon
+		sprite "projectile/locust blaster"
+		"hardpoint sprite" "hardpoint/locust turret"
+		"hardpoint offset" 40
+		sound "locust blaster"
+		"hit effect" "bullet impact"
+		"inaccuracy" 5
+		"turret turn" 3.7
+		"velocity" 10
+		"random velocity" 2
+		"lifetime" 40
+		"reload" 1
+		"firing energy" 4
+		"firing heat" 3
+		"shield damage" 5
+		"hull damage" 4
+	description "尽管布罗迪亚战舰通常倚重前向固定火炮、并将有限的炮塔基座悉数用于安装近防拦截系统，他们仍专门为飞蝗生物能爆能炮研制了一型炮塔。该炮塔并联三门飞蝗生物能爆能炮同步齐射，向目标倾泻出每分钟高达 3,600 发投射物的惊人弹幕。"
+
+
+
+outfit "Mandible Cannon"
+	category "Guns"
+	series "Guns"
+	index 10020
+	cost 1170000
+	thumbnail "outfit/mandible cannon"
+	"mass" 29
+	"outfit space" -29
+	"weapon capacity" -29
+	"gun ports" -1
+	weapon
+		sprite "projectile/mandible cannon"
+			"frame rate" 10
+			"random start frame"
+		sound "mandible cannon"
+		"hit effect" "proton impact"
+		"inaccuracy" .1
+		"velocity" 34
+		"lifetime" 25
+		"reload" 30
+		"burst reload" 5
+		"burst count" 2
+		"firing energy" 111
+		"firing force" 30
+		"firing heat" 60
+		"hit force" 210
+		"shield damage" 152
+		"hull damage" 98
+	description "大颚重型加农炮凭借其出色的泛用性，成为布罗迪亚武库中举足轻重的组成部分。它的射程远胜小型武器，而适中的体积又允许大多数布罗迪亚战舰将其成组列装。然而，其开火时的能量汲取相当惊人，对于依赖聚光电池芯供能的布罗迪亚星舰而言尤为沉重。"
+
+
+
+outfit "Thorax Cannon"
+	category "Guns"
+	series "Guns"
+	index 10030
+	cost 3484000
+	thumbnail "outfit/thorax cannon"
+	"mass" 105
+	"outfit space" -105
+	"weapon capacity" -105
+	"gun ports" -1
+	"energy capacity" 7000
+	weapon
+		sprite "projectile/thorax cannon"
+			"frame rate" 15
+			"rewind"
+		sound "thorax cannon"
+		"fire effect" "torpedo fire"
+		"live effect" "yellow spark" 140
+		"live effect" "yellow spark trail" 840
+		"live effect" "yellow spark twinkle" 400
+		"hit effect" "finisher impact" 2
+		"hit effect" "yellow spark" 10
+		"hit effect" "yellow spark fragment" 150
+		"inaccuracy" 0
+		"velocity" 15
+		"lifetime" 120
+		"reload" 240
+		"firing energy" 3150
+		"firing force" 1875
+		"firing heat" 1905
+		"hit force" 3750
+		"shield damage" 2870
+		"hull damage" 3430
+	description "胸甲重击加农炮是一门体量庞大、射速迟缓的重型武器，放眼全军亦鲜有星舰能够搭载——不仅源于其惊人的占位体积，更由于其击发所需的巨大能量负荷。为此，该炮自带专属储能电容器，以缓解那极其高昂的能量消耗。"
+
+effect "yellow spark"
+	sprite "effect/yellow spark"
+		"no repeat"
+		"frame rate" 8
+	"lifetime" 30
+	"random angle" 360
+	"random spin" 3
+	"random velocity" 0.1
+	"velocity scale" -0.5
+
+effect "yellow spark trail"
+	sprite "effect/yellow spark"
+		"no repeat"
+		"frame rate" 2
+	"lifetime" 20
+	"random angle" 360
+	"random frame rate" 6
+	"random velocity" 5
+	"random spin" 10
+	"velocity scale" 0.2
+	
+effect "yellow spark twinkle"
+	sprite "effect/yellow spark"
+		"no repeat"
+		"frame rate" 6
+	"lifetime" 20
+	"random angle" 360
+	"random velocity" 3
+	"random spin" 10
+	"velocity scale" 0.1
+
+effect "yellow spark fragment"
+	sprite "effect/yellow spark"
+		"no repeat"
+		"frame rate" 4
+	"lifetime" 5
+	"random angle" 360
+	"random velocity" 6
+	"random spin" 10
+	"velocity scale" -0.1
+
+
+
+outfit "Swarm Clip"
+	category "Ammunition"
+	series "Ammunition"
+	index 10011
+	cost 24000
+	thumbnail "outfit/swarm storage"
+	"mass" 1
+	"outfit space" -7
+	"swarm capacity" 200
+	ammo "Swarm Missile"
+	description "虫群导弹弹夹能够大幅扩充虫群飞弹发射荚的备弹容量——单具弹夹可容纳整整 200 枚飞弹，并在当前弹仓耗尽后迅速装填进发射荚。"
+
+outfit "Swarm Missile"
+	category "Ammunition"
+	series "Ammunition"
+	index 10010
+	cost 250
+	thumbnail "outfit/swarm missile"
+	"mass" 0.03
+	"swarm capacity" -1
+	description "虫群追踪飞弹是专配虫群飞弹发射荚的小型高速弹药。"
+
+outfit "Swarm Pod"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 10010
+	cost 363000
+	thumbnail "outfit/swarm pod"
+	"mass" 3
+	"outfit space" -15
+	"weapon capacity" -15
+	"gun ports" -1
+	"swarm capacity" 400
+	weapon
+		sprite "effect/swarm"
+			"frame rate" .01
+		sound "swarm missile"
+		ammo "Swarm Missile"
+		icon "icon/swarm"
+		"die effect" "missile death"
+		"hit effect" "particle impact"
+		"live effect" "swarm flare" 1000000
+		"inaccuracy" 90
+		"velocity" 13
+		"lifetime" 460
+		"reload" 10
+		"firing energy" 2
+		"firing heat" 1
+		"acceleration" 1.3
+		"drag" .1
+		"turn" 5.35
+		"homing"
+		"radar tracking" 0.2
+		"optical tracking" 0.6
+		"shield damage" 46
+		"hull damage" 24
+		"missile strength" 8
+		"stream"
+	description "在与科拉斯人的早期冲突中，虫群飞弹发射荚曾凭借压倒性的饱和齐射轻易突破科拉斯初代近防拦截网，战果卓著。然而正如布罗迪亚针对科拉斯武器研发了反制装备，科拉斯人亦采取了同样对策，研制出高速连射近防拦截炮塔，从而极大限制了虫群飞弹发射荚面对部分科拉斯目标时的实战价值。"
+	description "	此武器的消耗弹药可在星海各处整备库随时补充购买。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+effect "swarm flare"
+	sprite "effect/swarm"
+		"no repeat"
+		"frame rate" 5
+	"lifetime" 40
+	"velocity scale" 0.1
+
+effect "swarm impact"
+	sprite "effect/particle impact"
+		"no repeat"
+		"frame rate" 30
+	sound "explosion tiny"
+	"lifetime" 20
+	"random angle" 2
+	"random spin" 10
+	"velocity scale" -.05
+
+outfitter "Swarm Missile Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: Swarm Pod"
+			has "outfit: Swarm Clip"
+	location
+		attributes "outfitter"
+	stock
+		"Swarm Missile"
+
+
+outfit "Buzzer Anti-Missile"
+	category "Turrets"
+	series "Anti-Missile"
+	index 10010
+	cost 1195000
+	thumbnail "outfit/buzzer"
+	"mass" 19
+	"outfit space" -19
+	"weapon capacity" -19
+	"turret mounts" -1
+	weapon
+		"hardpoint sprite" "hardpoint/buzzer am"
+		"hardpoint offset" 5
+		"hit effect" "buzzer"
+		"anti-missile" 4
+		"velocity" 300
+		"lifetime" 1
+		"reload" 2.5
+		"firing energy" 16
+		"firing heat" 1
+	description "当科拉斯人开始以密集星雷饱和封锁星系后，布罗迪亚战机的实战效能骤然大幅下滑。作为回应，布罗迪亚人研制了这套高速连射近防拦截系统——它能以令人目眩的速度，将大片空域内的科拉斯星雷清扫一空。"
+
+effect "buzzer"
+	sprite "effect/buzzer am"
+		"no repeat"
+		"frame rate" 10
+	sound "buzzer am"
+	"sound category" "anti-missile"
+	"lifetime" 11
+	"velocity scale" 1

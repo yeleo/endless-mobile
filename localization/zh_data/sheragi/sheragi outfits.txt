@@ -1,0 +1,420 @@
+# Copyright (c) 2020 by @Karirawri
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Outfits
+
+outfit "Small EM Battery"
+	plural "Small EM Batteries"
+	category "Power"
+	series "Batteries"
+	index 13010
+	cost 200000
+	thumbnail "outfit/small embattery"
+	"mass" 14
+	"outfit space" -14
+	"unique" 1
+	"shield generation" 0.14
+	"shield energy" 0.14
+	"shield heat" 0.14
+	"heat generation" 0.8
+	"energy capacity" 8300
+	description "这种精巧便携的超导蓄能感应线圈正好能储存足够支撑一架小型舰载战机长久巡航运转的微末电力；同时其外泄稳定的弱强电磁场还可顺带巧妙抚平维持住整架小机的薄弱防御盾网。"
+
+outfit "Large EM Battery"
+	plural "Large EM Batteries"
+	category "Power"
+	series "Batteries"
+	index 13020
+	cost 1000000
+	thumbnail "outfit/embattery"
+	"mass" 150
+	"outfit space" -150
+	"unique" 1
+	"shield generation" 0.8
+	"shield energy" 0.8
+	"shield heat" 0.8
+	"heat generation" 6.5
+	"energy capacity" 100000
+	description "这具外观极为厚实恢宏的太古超导储电巨线圈组，能够将海量澎湃电能牢牢封压储存在高密度闭环强磁场之内，并可在微秒级瞬间全部倾泻放光以供巨武器爆发所需！此外其泄逸的强效稳恒电磁波亦附带一丝丝修补加速船表极原始护盾充能的微效。"
+
+outfit "Small Hybrid Cooling"
+	category "Systems"
+	series "Cooling"
+	index 13010
+	cost 200000
+	thumbnail "outfit/small sheragi cooling"
+	"mass" 8
+	"outfit space" -8
+	"unique" 1
+	"cooling" 9
+	"active cooling" 17
+	"cooling energy" 3.1
+	description "这款专为小型轻巧舰载战机量身精简设计的微型相变混合散热装置，为了尽量节省每寸苛刻重量容积从而忍痛彻底放弃了内置液态冷媒与附加燃料储囊；然凭巧妙表面鳍片辐射架构，其纯被动静态自然降温功力甚至比大家伙兄长更胜一筹！"
+
+outfit "Large Hybrid Cooling"
+	category "Systems"
+	series "Cooling"
+	index 13020
+	cost 1000000
+	thumbnail "outfit/sheragicooling"
+	"mass" 40
+	"outfit space" -40
+	"unique" 1
+	"cooling" 24
+	"active cooling" 128
+	"cooling energy" 16.2
+	"fuel capacity" 200
+	description "这套谢拉吉太古冷热管理体系在当年水准看来绝对堪称粗糙古拙，偏偏极其巧妙地将主动热交换与被动辐射散热融于一炉，散热极限遥遥抛离寻常光板散热器数个量级！唯一顽疾是只要炮火交加陷入极限高热状态便得狂吮猛吸海海量主电网电力维持泵压；贴心之处在于体内顺带预留了低温深冷夹层兼存些许备用推进燃料，危急关头正可权当临时巨额吸热缓冲冷库使。"
+
+outfit "Fission Drive"
+	category "Engines"
+	series "Engines"
+	index 13010
+	cost 2650000
+	thumbnail "outfit/fissiondrive"
+	"mass" 71
+	"outfit space" -71
+	"engine capacity" -38
+	"unique" 1
+	"energy generation" 5.2
+	"heat generation" 19.4
+	"thrust" 26.7
+	"thrusting energy" 1.508
+	"thrusting heat" 2.86
+	"turn" 479.7
+	"turning energy" 0.585
+	"turning heat" 1.365
+	"flare sprite" "effect/fissionflare"
+		"frame rate" 30
+		"rewind"
+	"flare sound" "atomic small"
+	"steering flare sprite" "effect/fissionflare"
+		"frame rate" 30
+		"rewind"
+	"steering flare sound" "atomic tiny"
+	description "犹如庞大聚变总驱之紧凑袖珍微型堂亲——改以重水受控核裂变而非聚变反应作核心动力引擎来源，为小型敏捷舰体可靠源源输出驱动“重离子回旋加速主炮”喷火所需的稳定电热大推力。"
+
+outfit "Fusion Drive"
+	category "Engines"
+	series "Engines"
+	index 13020
+	cost 80000000
+	thumbnail "outfit/fusiondrive"
+	"mass" 480
+	"outfit space" -480
+	"engine capacity" -230
+	"unique" 1
+	"jump fuel" 100
+	"jump speed" 0.2
+	"hyperdrive" 1
+	"energy generation" 54
+	"heat generation" 156
+	"turn" 3744.0
+	"turning energy" 4.55
+	"turning heat" 12.35
+	"thrust" 270.75
+	"thrusting energy" 11
+	"thrusting heat" 33
+	"reverse thrust" 63.9
+	"reverse thrusting energy" 4.9
+	"reverse thrusting heat" 13.3
+	"flare sprite" "effect/fusionflare"
+		"frame rate" 30
+		"rewind"
+	"flare sound" "atomic huge"
+	"steering flare sprite" "effect/fusionflare"
+		"frame rate" 30
+		"rewind"
+	"steering flare sound" "atomic medium"
+	"reverse flare sprite" "effect/fusionflare"
+		"frame rate" 30
+		"rewind"
+	"reverse flare sound" "atomic large"
+	"unplunderable" 1
+	description "谢拉吉太古总成驱动体系绝非人类想象中仅仅只会傻傻喷射尾焰的金属粗铁管！实际上它堪称一套为了死榨极限总推进效率不惜狠心完全舍弃模块拆解替换灵活性的恐怖深度耦合集成神机：把整台超空间引擎、一座巨无霸级高温受控聚变核心堆、乃至人类生平目睹最骇人狂野的高密度等离子喷推引擎生生焊死揉捏进一具浑然天成钢体内！全套部件无一运用什么高不可攀外星神黑科技，偏偏每一道粗笨传统工艺均被千锤百炼打磨到了工程学物理尽头——引擎更得以直接汲取聚变反应核心直排高能余压化作额外暴猛喷推力，硬生生令硕大如山岳的“翡翠巨剑号”爆发令人瞠目结舌的远征狂奔飞驰神速，穿渡星河竟游刃有余。"
+
+outfit "Electronic Warfare System"
+	category "Systems"
+	series "Scanners"
+	index 13010
+	cost 3400000
+	thumbnail "outfit/sheragi ews"
+	"mass" 6
+	"outfit space" -6
+	"unique" 1
+	"radar jamming" 10
+	"tactical scan power" 25
+	"scan interference" 2
+	"energy consumption" .2
+	description "这套诞生自太古乱世的复杂电子战协同中心集成了宽频段欺骗性主动雷达干扰发射机以及实时全场战术数据链剖析核心——能即刻汇集计算周遭万千导弹电波动态、倍增大幅拉高本舰战阵实战反应精度。当年曾是每一艘谢拉吉主力战舰绝不离身的性命护身神符；其间构设出的古老非对称频移加密干扰手段，纵使跨过万载光阴落至今人精密电脑面前，依然诡谲棘手得极难克制破译。"
+
+# Weapons
+
+outfit "Dragonflame Cannon"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 13020
+	cost 150000000
+	thumbnail "outfit/dragonflame"
+	"mass" 156
+	"outfit space" -156
+	"weapon capacity" -156
+	"required crew" 10
+	"gun ports" -1
+	"spinal mount" -1
+	"unique" 1
+	weapon
+		sound "dragonflame"
+		icon "icon/dragonflame"
+		"fire effect" "dragonflame"
+		"hit effect" "bright hit"
+		"hit effect" "dragonflame plasma" 30
+		"hit effect" "dragonflame debris" 50
+		"velocity" 2000
+		"lifetime" 1
+		"reload" 180
+		"firing energy" 16000
+		"firing fuel" 200
+		"firing heat" 40000
+		"firing force" 1500
+		"hit force" 3000
+		"shield damage" 25000
+		"hull damage" 15000
+		"heat damage" 50000
+		"piercing" 0.4
+		"penetration count" 20
+	description "这尊源自史前灭绝强邦的终极超级杀器，其核心工程原理其实直白冷酷到简直令物理学学生看一眼便拍案——然而为其筹建所需的天文天文级工料耗竭程度与自毁比例，却着实恐怖绝伦令人根本想不通当年这群狂徒究竟在何等疯癫仇恨催逼之下才会批准研发制造出此等恶魔神兵：它每次开火均硬生生汲抽惊骇世俗的瞬间超巨量高能电能，于密封反应腔体内猛烈诱发出一场微缩型失控级热核大聚爆闪，继而借助强磁场强行把轰爆爆发出来的毁灭性九成能量硬挤定向压束向正前方喷射出一道足可熔化撕裂天穹星海的炽烈毁灭伽马辐射光死柱！"
+
+effect "dragonflame"
+	sprite "effect/dragonflame"
+		"no repeat"
+		"frame rate" 12
+	"lifetime" 21
+	"velocity scale" 1
+
+effect "bright hit"
+	sprite "effect/explosion/nuke"
+		"no repeat"
+		"frame rate" 60
+	sound "explosion nuke"
+	"lifetime" 7
+	"random angle" 360
+	"random spin" 30
+	"velocity scale" 0.005
+
+effect "dragonflame plasma"
+	sprite "effect/explosion/large"
+		"no repeat"
+		"frame rate" 20
+	"lifetime" 25
+	"random frame rate" 20
+	"random spin" 5
+	"random angle" 15
+	"random velocity" 40
+	"velocity scale" 0.002
+
+effect "dragonflame debris"
+	sprite "effect/bolide"
+		"no repeat"
+		"frame rate" 6
+	"lifetime" 60
+	"random frame rate" 6
+	"random angle" 25
+	"random spin" 60
+	"random velocity" 30
+	"velocity scale" 0.001
+
+outfit "Sheragi Anti-Missile"
+	category "Turrets"
+	series "Anti-Missile"
+	index 13010
+	cost 845000
+	thumbnail "outfit/sheragiam"
+	"mass" 35
+	"outfit space" -35
+	"weapon capacity" -35
+	"turret mounts" -1
+	"unique" 1
+	weapon
+		"hardpoint sprite" "hardpoint/sheragiam"
+		"hardpoint offset" 1.5
+		"hit effect" "sheragiam"
+		"anti-missile" 200
+		"velocity" 450
+		"lifetime" 1
+		"reload" 60
+		"firing energy" 220
+		"firing heat" 440
+	description "这套谢拉吉古制点防御近防拦截阵能够瞬发打出极度恐怖狂猛的高能激射激光脉冲，面对任何扑面袭来中近程重导弹均足以霸道地一发凌空直接彻底蒸发光消！无奈威力过剩带来的残酷代价便是极其漫长折磨人的电容器回充冷却等待周期。"
+
+effect "sheragiam"
+	sprite "effect/sheragiam"
+		"no repeat"
+		"frame rate" 30
+	sound "proton"
+	"lifetime" 5
+	"velocity scale" 1
+
+outfit "Particle Waveform Turret"
+	category "Turrets"
+	series "Turrets"
+	index 13010
+	cost 1650000
+	thumbnail "outfit/pwave turret"
+	"mass" 47
+	"outfit space" -47
+	"weapon capacity" -47
+	"turret mounts" -1
+	"required crew" 1
+	"unique" 1
+	weapon
+		sprite "projectile/pwavecannon"
+			"frame rate" 20
+		sound "pwave"
+		"hardpoint sprite" "hardpoint/pwavehp"
+		"hardpoint offset" 11
+		"fire effect" "lightning flare"
+		"hit effect" "pwave impact"
+		"inaccuracy" 1.5
+		"turret turn" 1.2
+		"velocity" 50
+		"lifetime" 18
+		"reload" 60
+		"firing energy" 180
+		"firing heat" 651
+		"shield damage" 95
+		"hull damage" 270
+		"heat damage" 224
+		"ion damage" 4.2
+		"scrambling damage" 4.2
+	description "这座沉眠万载的古龙炮塔靠强电磁加速轰射出一团高度致密聚束的高能高速电子流——面对能量护盾时虽然软绵无力简直打不动分毫，一旦轰进裸露船壳却具备极佳惊人的超视距长手杀伤射程与瘫痪瘫痪摧残敌舰内部电力系统的阴狠绝活！仅端详此般搭配组合特性便已不难逆向还原出昔年谢拉吉海军冷酷残忍的标准海战决战章法：先用那门威力毁天灭地的苍龙炎啸主炮从安全极远距一击震碎撕穿强敌所有能量护盾屏障，随即猛推全速扑进近距离范围以内，放开全舰粒子波形炮塔集火电瘫扯碎手无寸铁之重伤猎物！"
+
+effect "lightning flare"
+	sprite "effect/pwaveflare"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 7
+	"velocity scale" 1
+
+effect "pwave impact"
+	sprite "effect/pwave impact"
+		"no repeat"
+		"frame rate" 10
+	"lifetime" 19
+	"random angle" 10
+	"random spin" 1
+	"velocity scale" -.001
+
+outfit "Shard Fabricator"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 13010
+	cost 330000
+	thumbnail "outfit/shard"
+	"mass" 10
+	"outfit space" -10
+	"weapon capacity" -7
+	"fuel capacity" 36
+	"gun ports" -1
+	"unique" 1
+	"operating costs" 150
+	weapon
+		sprite "projectile/shardactive"
+			"frame rate" 30
+			"random start frame"
+		sound "grab-strike"
+		icon "icon/shard"
+		"fire effect" "basic launch"
+		"hit effect" "shard impact"
+		"submunition" "Shard inactive"
+		"inaccuracy" 80
+		"velocity" 15
+		"lifetime" 40
+		"random lifetime" 20
+		"reload" 60
+		"burst reload" 2
+		"burst count" 6
+		"firing energy" 40
+		"firing fuel" 2
+		"firing heat" 60
+		"acceleration" 1.5
+		"drag" .1
+		"turn" 8
+		"homing"
+			"leading"
+			"throttle control"
+		"radar tracking" .8
+		"missile strength" 1
+	description "为了能在漫长无解的残酷全面星战后勤封锁围困里彻底挣脱对僵化后方弹药补给线之死命依赖，谢拉吉工匠在这台武器机身内直接巧妙埋入了一具高速微型立体原位增材制造车床！只管随便丢进几块普通工程备用料坯加少许存余冷推进燃料，即可在航行当口自行按需高速现场压铸打磨出一排排简洁干脆、只靠舰载通用主雷达盲送位置引导的轻型机械动能追踪小飞弹！每轮激发齐射六枚连发破空的密雨弹幕，纵使单弹轻脆极易凌空击碎，照样足够凭数量洪流活活瘫痪撕开敌方近防拦截火力！唯一缺陷在于随弹加注燃料实在是抠门寒酸，飞离炮口仅约短短一秒冲刺加速便燃干沦为彻底失去转向修正的直飞瞎子重铁弹丸；再加上临阵就地车床现压现造，每次打空发射巢后都得苦苦干熬一番极其漫长折磨的装填生产等候期。"
+
+outfit "Shard inactive"
+	weapon
+		sprite "projectile/shardinactive"
+			"frame rate" 5
+			"random start frame"
+		"hit effect" "shard impact"
+		"die effect" "missile death"
+		"lifetime" 60
+		"random lifetime" 40
+		"hit force" 30
+		"shield damage" 110
+		"hull damage" 160
+
+effect "shard impact"
+	sprite "effect/particle impact"
+		"no repeat"
+		"frame rate" 30
+	sound "explosion tiny"
+	"lifetime" 30
+	"velocity scale" 0
+
+outfit "Heavy Ion Cyclotron"
+	category "Guns"
+	series "Guns"
+	index 13010
+	cost 1650000
+	thumbnail "outfit/hion"
+	"mass" 33
+	"outfit space" -33
+	"weapon capacity" -21
+	"gun ports" -1
+	"unique" 1
+	weapon
+		sprite "projectile/hion"
+			"frame rate" 30
+		sound "hion"
+		"hit effect" "proton impact" 3
+		"submunition" "Heavy Ion Fragment" 3
+		"velocity" 28
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 2.9
+		"firing heat" 12.2
+		"firing force" 13.5
+	description "这门专配谢拉吉轻快无人战机的主战火炮本源构造是一座重型直线粒子加速器——单讲思路倒与现世人类共和国海军及辛迪加主流离子粒子炮别无二致；只是太古铁匠硬是把喷出的轻粒子改换成了沉重如铅、质量暴高数十倍的重金属离子致密高速冲击束！结果便是毁天灭地狂暴增倍的单发撕裂毁伤威力，伴随几乎能把小飞机倒蹬甩飞出去的惨烈后坐反冲力。偏巧得益于该炮极其巧思的分离分散布置架构，整根核心粒子大加速筒可直接暗中顺着小飞机脊梁长骨架埋进其它非战斗闲空间，白白替本就逼仄的小机省出一大截宝贵武备空间！"
+
+outfit "Heavy Ion Fragment"
+	weapon
+		sprite "projectile/hionfrag"
+			"no repeat"
+			"frame time" 8
+		"hit effect" "proton impact"
+		"inaccuracy" 1
+		"random velocity" 8
+		"lifetime" 25
+		"random lifetime" 8
+		"acceleration" 0.001
+		"drag" .02
+		"hit force" 4.5
+		"shield damage" 1.79
+		"hull damage" 1.47

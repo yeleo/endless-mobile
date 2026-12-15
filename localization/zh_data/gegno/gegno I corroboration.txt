@@ -1,0 +1,1287 @@
+# Copyright (c) 2023 by Saugia
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+
+mission "Passive-Aggressive Observations"
+	invisible
+	non-blocking
+	landing
+	destination "Vigales"
+	to offer
+		has "First Contact: Gegno Scin: offered"
+		not "Gegno Anticipation: offered"
+		not "Gegno Apprehension: offered"
+		not "Gegno Genocide Defense: offered"
+	on complete
+		"gegno: encounters" ++
+		conversation
+			"巡飞在这颗荒漠星球的高空之际，地底深处反馈出的声呐地层读数令你瞬间警觉——竟与此前初遇格格诺·维派战士那颗沙漠星如出一辙！多半这颗行星的沙海之下，同样盘踞着昔日险些要了你性命的那种巨型蛇形沙兽。未几，雷达边角浮现出一艘停驻沙丘之上的硕大格格诺·维派星舰——不同上次那艘半陷流沙的古骸，眼前这艘明显刚刚着陆不久，舱外正列队行进着一伙全副重甲的维派战士；几乎同一时间，苍穹高处又掠近两艘格格诺舰艇。"
+			choice
+				"	（趁早升空离开。）"
+					goto leave
+				"	（保持距离静观其变。）"
+			"	后至的两艘舰船丝毫未理会空中的你，径直压低姿态俯冲向地面。其中一艘与下方停稳的同款，显然是步兵运输船；另一艘却轮廓锋锐修长，显系某种高速截击机，只是体格依旧庞大得离谱——绝非人类星区袖珍的‘麻雀’所能比拟，怕是几乎足堪抵上一艘‘猎头截击舰’大小。"
+			"	思及脚下黄沙里藏满吞人不吐骨头的巨型沙虫、眼前又扎堆聚拢成群结队的维派武士……乘局势尚未再度失控前见好就收、悄然撤离兴许实乃上策。"
+			choice
+				"	（趁早升空离开。）"
+					goto leave
+				"	（主动抵近维派着陆区一探。）"
+			"	你轻推油门朝维派临时营坪滑翔逼近。彼时另那艘运输舰早已稳稳接地，仍在半空徐徐降落的截击机却骤然敏锐警觉，猛地凌空折翼急旋、舰首死死正对你拦路卡位！不同于几日前遇上格格诺·辛派巡逻舰那般被动冷眼旁观，这回维派铁汉明显怀着毫不掩饰的驱逐敌意逼杀而来——紧接下一秒，通讯频道猛炸开一声怒气冲冲的刺耳喊话："
+			"	“Tchii ciei escitch tchii iedf teih Voordhte！”"
+			choice
+				"	（顺势倒推撤离，免起冲突。）"
+				"	（无视警告继续逼近。）"
+					goto continue
+			"	拿不准继续硬闯下去这帮暴脾气大汉会掏出什么重家伙招呼，你果断熄火拉杆缓慢后退让步。眼见你主动拉开间距，那架维派截击艇犹自愤怒地朝前凶猛虚冲了一小截以示敲打驱赶，直待你彻底撤出监测视野方才休止——看清了，若论排外顽固，格格诺·维派远比辛派冷峻危险百倍。"
+				decline
+
+			label continue
+			action
+				set "provoked military"
+			"	你压根不理会无线电里的凶狠警告，顶着压力继续前突逼近着陆场！维派舰阵毫无半分迟疑——半空那架截击机骤然全速点火扑杀过来，停机坪两艘重船瞬间发动机怒吼筹备起飞，甚至连沙地列阵步兵也纷纷举起厚重长柄兵器冲你所在方怒吼挥臂示威！！显然，维派的容忍底线已被彻彻底底碾穿了。"
+				decline
+
+			label leave
+			action
+			"	你理智地按下挑衅好奇心调头抽身离去；那两艘新至星舰自始至终亦未投来半眼，照常沉稳降落砂丘营区。不论方才下头究竟在排演何等秘戏，瞎掺和进暴躁维派的秘密军事野训怕绝对嫌命太长。"
+				decline
+
+	npc save
+		on kill
+			set "yvx killed"
+		government "Gegno Vi"
+		personality heroic vindictive staying ramming daring uninterested
+		system "Vorsuke"
+		ship "Rhyolite" "Imtydei"
+	npc save
+		government "Gegno Vi"
+		personality heroic vindictive staying uninterested
+		system "Vorsuke"
+		ship "Schist" "Ess Ouec"
+
+mission "Vi Military Group"
+	invisible
+	non-blocking
+	landing
+	to offer
+		has "Passive-Aggressive Observations: done"
+	to complete
+		never
+	on enter "Vorsuke"
+		fail
+
+	npc
+		to spawn
+			has "provoked military"
+		on kill
+			set "yvx killed"
+		government "Gegno Vi (Combative)"
+		personality heroic vindictive ramming daring staying launching
+		system "Vorsuke"
+		ship "Rhyolite" "Imtydei"
+	npc
+		to spawn
+			has "provoked military"
+		government "Gegno Vi (Combative)"
+		personality heroic vindictive staying launching
+		system "Vorsuke"
+		ship "Schist" "Ess Ouec"
+	npc
+		to spawn
+			has "provoked military"
+		government "Gegno Vi (Combative)"
+		personality heroic vindictive staying launching
+		system "Vorsuke"
+		ship "Schist" "Ess Utchec"
+	npc
+		to spawn
+			has "provoked military"
+		government "Gegno Vi (Combative)"
+		personality heroic vindictive staying entering
+		system "Vorsuke"
+		fleet
+			names "gegno vi"
+			variant
+				"Hornfel (Heavy Weapons)" 1
+				"Eclogite" 2
+
+
+mission "Foreign Spectator I"
+	invisible
+	non-blocking
+	landing
+	to offer
+		has "First Contact: Gegno Scin: offered"
+		not "Gegno Anticipation: offered"
+		not "Gegno Apprehension: offered"
+		not "Gegno Genocide Defense: offered"
+	to complete
+		never
+	to fail
+		has "Battle over Zydee: offered"
+	on enter "Oihaug"
+		fail
+		"gegno: encounters" ++
+		conversation
+			"刚跃入星系中心重力井，视野里赫然停峙着一双泾渭分明的庞大阵营——一边是褐铁重甲的维派大舰队，另一边却列着青绿涂装的辛派舰群！然而诡异的是双方大舰均严守阵位克制一炮未发，唯独圈中央有一黑一绿两艘单舰仿佛正围绕固定标线捉对缠斗、激烈切磋较技！……看来这莫非是格格诺两派之间某种神圣庄严的传统比武仪式？切忌贸然撞碎规矩。"
+
+	npc
+		on provoke
+			set "interrupted arena"
+		government "Gegno Vi"
+		personality heroic vindictive ramming staying uninterested
+		system "Oihaug"
+		ship "Eclogite" "Tschelgi Dueyu"
+	npc
+		on provoke
+			set "interrupted arena"
+		government "Gegno Scin"
+		personality heroic vindictive staying uninterested
+			confusion "militia"
+		system "Oihaug"
+		ship "Felsic" "Tschelgi Dueich"
+	npc
+		on provoke
+			set "interrupted arena"
+		government "Gegno Vi (Neutral)"
+		personality heroic vindictive staying uninterested swarming
+		system "Oihaug"
+		fleet
+			names "gegno vi"
+			variant
+				"Hornfel"
+				"Slate" 2
+	npc
+		on provoke
+			set "interrupted arena"
+		government "Gegno Scin (Neutral)"
+		personality heroic vindictive staying uninterested swarming
+		system "Oihaug"
+		fleet
+			names "gegno scin"
+			variant
+				"Coesite" 2
+				"Tridymite"
+				"Mica"
+
+
+mission "Brief Bystander"
+	invisible
+	non-blocking
+	landing
+	destination "Esstch"
+	to offer
+		has "First Contact: Gegno Scin: offered"
+		not "Gegno Anticipation: offered"
+		not "Gegno Apprehension: offered"
+		not "Gegno Genocide Defense: offered"
+	on complete
+		"gegno: encounters" ++
+		conversation
+			"星表零星散落着若干风蚀老旧的无人遥测记录仪，偏偏整个格格诺势力看似对这颗偏处母星系“霍特斯尔”心脏地带近旁的荒行星压根懒得理会，满目苍凉寸人无迹。正因其并不处在重兵严密布防管控之下，倒成了过路旅人歇脚休整的好落脚点——周遭往来的当地飞船似乎压根看不上眼也懒得管你何时落下。"
+			"	然而，当你驾船掠过一处荒原峡谷时，下方砂砾间却突兀停泊着一艘小巧精致的格格诺民用穿梭机！那朴素土黄褐的涂装一看便知隶属温和平民商民序列，只是孤零零降落在这绝无人烟的旧监测区究竟所为何事？"
+			choice
+				"	（降落靠过去查探一番。）"
+					goto investigate
+				"	（别扰人家私事，静静飞走。）"
+					decline
+
+			label investigate
+			action
+				set "gegno: approached bystander"
+			"	你谨慎降向那艘平民穿梭机近侧——眼尖瞥见一名身穿格格诺便装的身影正蹲伏地面捣鼓一台旧探测仪。察觉引擎声响贴近，那人瞬间停下手头拨弄惊警起身奔回自家穿梭机，二话不说点火起飞迅速逃出大气层！看来普通格格诺百姓也同样半点不热衷跟外来者扯上干系。"
+			"	你独自将飞船落稳在一座风尘仆仆的旧卫星旁，穿妥宇航服下舱凑近细查。那具金属测仪从构型到铆接工艺跟先前别处所见毫无二致——通体浑然朴拙，唯一抢眼的只有那层历尽无穷岁月的斑驳古旧铁锈。"
+				decline
+
+
+mission "Scin on Cyife"
+	invisible
+	landing
+	source "Cyife"
+	to offer
+		has "First Contact: Gegno Scin: offered"
+		not "Gegno Anticipation: offered"
+		not "Gegno Apprehension: offered"
+		not "Gegno Genocide Defense: offered"
+	on offer
+		"gegno: encounters" ++
+		conversation
+			"在这天涯角落冰封死寂、毫无半点宜居生机的酷寒孤月上，原本压根期待不着什么风景；可“赛菲”这颗冰月偏偏透出几丝说不清道不明的诡谲质感——掠过苍白地表折返的恒星幽光并未老实散漫射开，反倒时常迸出阵阵怪异奇诡的棱彩衍射！！凑近取景分析，方发觉看似纯白冰面的荒原其实混嵌着大批非冰晶体的奇异透明矿簇……正当你沉思发怔之际，远方苍茫冰原尽头骤然凸现出一座极其扎眼的庞大存在——一艘通体椭圆如巨卵、刷着鲜明青绿主漆色的庞大造物！"
+
+			branch "boarded epidote"
+				has "scin: entered epidote"
+
+			branch "saw epidote"
+				has "scin: approached epidote"
+
+			"	待你悄悄飞近缩距方看清底细——那枚长卵形庞然物竟赫然是一艘体格雄伟的格格诺·辛派主力大船！跑出本土这么远降在偏僻冰荒孤月上到底图啥真是个谜。然而没容你多凑近十步，它已在轰鸣尾焰中垂直拔地腾空、眨眼穿破稀薄冰雾消失在外太空深处——冰面上空空荡荡干净得一根金属屑都没有留下。"
+				decline
+
+			label "saw epidote"
+			"	推近距离一瞅，原来是曾经在星际旧遇里碰过面的那号同款格格诺·辛派大型科学舰！不知为何跑到老远孤寒异月鬼鬼祟祟驻留……不消数秒对方立刻警觉升空远扬，依然不留半丝曾在此停驻过的物证残迹。"
+				decline
+
+			label "boarded epidote"
+			"	待距足够贴近看真切，原来正与昔日受邀登上参观过内部的那型格格诺·辛派大号前沿科考舰一模一样！许是连高冷严谨的辛派学者也抵不住赛菲月身上某些神秘物理现象诱惑才专门跑这一趟吧——可惜仍旧连背影都没留足三秒便干脆拔起直冲苍穹，地面冰原徒留孤风扫雪。"
+				decline
+
+
+mission "Battle over Zydee"
+	invisible
+	landing
+	to offer
+		has "First Contact: Gegno Scin: offered"
+		not "Gegno Anticipation: offered"
+		not "Gegno Apprehension: offered"
+		not "Gegno Genocide Defense: offered"
+	to complete
+		never
+	source "Zydee"
+	on offer
+		"gegno: encounters" ++
+		conversation
+			"虽则脚下星球荒无人烟，广袤戈壁滩头偏偏零星停驻着足足十余艘格格诺·辛派作业工程舰——看上去像正赶工抢修扩建早已开工多时的地下或地表基础站群。一线干活的勤勉辛派匠人们只顾闷头埋首敲打施工，半点也懒分神顾盼天边路过的你。"
+			"	不料没安静几分钟，原先埋头苦干的辛派工队突然脸色剧变蜂拥狂奔回各自机舱！！按自己先前谨小慎微躲远的停泊位置断无惊动至此之理——下一瞬，<ship>舰桥警报雷达突然狂啸炸响！！大群散发森森杀意的格格诺·维派庞大战阵正汹涌闯入本星系重围封锁！！看这架势，这方荒星转眼间便要化作血肉横飞修罗场，此地实在不可久留半刻！！"
+				accept
+	on enter "Kneirc"
+		event "gegno: vi occupy zydee" 1 3
+		fail
+
+	npc
+		on provoke
+			set "zydee interference"
+		government "Gegno Scin"
+		personality timid launching uninterested
+		system "Kneirc"
+		fleet
+			names "gegno scin"
+			variant
+				"Epidote"
+				"Coesite"
+				"Tridymite"
+				"Halite"
+	npc
+		on provoke
+			set "zydee interference"
+		government "Gegno Vi"
+		personality heroic staying
+		system "Kneirc"
+		fleet
+			names "gegno vi"
+			variant
+				"Gneiss"
+				"Hornfel (Heavy Weapons)"
+				"Hornfel (Heavy Load)"
+				"Eclogite" 3
+	npc
+		on provoke
+			set "zydee interference"
+		government "Gegno Vi"
+		personality heroic entering
+		system "Kneirc"
+		fleet
+			names "gegno vi"
+			variant
+				"Diorite"
+				"Schist (Heavy Load)"
+				"Schist (Light Load)"
+	npc
+		on provoke
+			set "zydee interference"
+		government "Gegno Scin"
+			confusion "militia"
+		personality heroic staying
+		system "Kneirc"
+		fleet
+			names "gegno scin"
+			variant
+				"Coesite" 3
+	npc
+		on provoke
+			set "zydee interference"
+		government "Gegno Scin"
+			confusion "militia"
+		personality heroic entering
+		system "Kneirc"
+		fleet
+			names "gegno scin"
+			variant
+				"Feldspar"
+				"Felsic" 3
+				"Coesite" 4
+				"Halite" 6
+
+# Zydee becomes occupied by the Vi even if the player doesn't find the above mission.
+mission "Vi Occupy Zydee"
+	invisible
+	non-blocking
+	landing
+	to offer
+		or
+			has "Gegno Anticipation: offered"
+			has "Gegno Apprehension: offered"
+		not "event: gegno: vi occupy zydee"
+		not "Gegno Genocide Defense: offered"
+	to complete
+		never
+	on offer
+		fail
+		event "gegno: vi occupy zydee" 1 3
+
+mission "Curious Civilians"
+	invisible
+	non-blocking
+	landing
+	to offer
+		has "First Contact: Gegno Scin: offered"
+		not "Gegno Genocide Defense: offered"
+	to complete
+		never
+	on enter
+		system
+			government "Gegno"
+		fail
+		"gegno: encounters" ++
+		event "gegno: civilian suspicion"
+
+
+mission "Gegno Suspicions"
+	invisible
+	landing
+	source "Giaru Gegno"
+	to offer
+		has "gegno: encounters"
+		"gegno: encounters" < 6
+		not "Gegno Intervention: offered"
+		not "Gegno Genocide Defense: offered"
+	on offer
+		conversation
+			"一如既往走完繁琐对接手续跨入夸格族圣环穹廊，脚底板还没站稳你便莫名嗅到空气里渗着一丝极不寻常的僵滞感。寻常日子这儿满街都是迈着修长脚步各奔公干、行色匆匆的夸格住民；今朝不但人影锐减一半不止，沿途仅有的几个三三两两碰头窃窃低语之辈，眼角时不时还要扫来一道意味深长极促的窥瞥。而最触目惊心的，却是一路竟愣是连半个原先随处可见、穿着棕褐皮甲的格格诺行商影子都不复踪影！"
+			"	沿着宽阔纯净的弧形回廊走了不过几分钟，某处岔路口阴凉深处忽然飘来一声深沉浑厚的呼唤。回眸一看——赫然正是在旧日风波里帮扶过你的那位熟识夸格长老，身后还悄然立着数名同族随从。“偶遇重逢再致问候，<first> <last>。未知君今番可否愿意腾出些许宝贵光阴，容吾等当面详商一件要务？”"
+			choice
+				"	“当然没问题，随时洗耳恭听。”"
+					goto follow
+				"	“大概需要耽搁多长时间？”"
+			"	“所需几许，全视事态微奥之处几何——毕竟此番干系甚重，象征意义非同凡响。”它语调略微抬高沉重了几度。"
+
+			label follow
+			"	你只得乖乖随这小队夸格行进，再次被引入一间雅静紧凑的小型议事密室——不知究竟又是上次曾造访过的那一间，抑或凭夸格环世界无穷无尽的体量不过巧似一格蜂巢仿品。落座相对之后，先头领队那位老夸格先静静审度了你片刻，垂目扫视桌面复又昂眼直视回你瞳孔。"
+			
+			branch "negative rep"
+				or
+					"reputation: Gegno Vi" < 0
+					"reputation: Gegno Scin" < 0
+
+			"	“过往吾已多次忠告君须小心慎待格格诺诸事。据报，君其后仍复与彼辈生出若干零星照面；万幸其间尚属克制轻微、多由阁下见机敏退未生枝节，对此我等亦深感欣慰。”夸格话音微停转肃，“然而……纵使阁下已极力恪守约法、几番趋避，依旧有数位在格格诺内部握有相当清望分量的实权大人物流露出对阁下屡次无端现身的不快烦躁——彼等甚至专程行文致函我族，冷言探询‘何以竟放任此无干异类一再冒昧闯扰’。”"
+			choice
+				"	“我压根没干什么坏事啊，他们干嘛反应这么过激火大？”"
+					goto imagine
+				"	“我自问问心无愧，从来没害过他们半个人。”"
+					goto harm
+				"	“纯粹全靠太空路过撞上的巧合罢了，真没半点刻意。”"
+					goto coincidental
+				"	“我是真想实心实意了解这支新发现的银河近邻种族呀。”"
+					goto learn
+
+			label harm
+			"	“世上伤人害己之罪，何须次次必待刀兵相见方才酿成？即便施为者怀揣宇宙间最纯洁晶莹的良善初衷，哪怕一缕极其微末无察的举手轻触，亦常在因果涟漪层层放大后滚落出谁也控制不住之滔天恶果。”那夸格说完默默合目深思片刻。"
+				goto imagine
+				
+			label coincidental
+			"	“殊不知宇宙万象间，哪怕极偶然极渺小的一丝碰撞巧合，都足够掀翻初衷之外谁也始料未及之浩大劫数……试问世上哪一粒众生存在之缘起，不正是源自一连串毫不起眼的茫茫混沌偶合呢？”夸格又沉思片刻。"
+				goto imagine
+
+			label learn
+			"	“探求真知之愿诚非次次皆结甜美硕果。天底下多少怀抱最纯粹童真好奇之生灵，恰因对自身窥探对象凶吉深浅一无所知，轻易便葬身惨痛反噬之下。”那夸格再次陷入沉静回味。"
+
+			label imagine
+			"	“且试以己度人设身一想：倘若早在昔日尔等人类口中所谓血火纷飞的‘势力夺地混战年代’，突然空降一尊来历莫测强悍异星幽灵直挺挺闯入太阳系后院穿梭晃荡……我夸格昔年亦曾眼睁睁惨痛目睹那场内讧血战——何等耗竭民脂民膏、何等草木皆兵朝不保夕、何等猜忌撕裂人心！如今的格格诺正死死悬在类似那般随时一点即燃之脆弱绝壁边缘——此时强行塞进任何外部变数绝非智举。实相坦言：近期已有好几位格格诺高层显要专门就你屡屡现身出面垂询我方、对你的模糊真正图谋流露出重重深疑。”略停半拍，那位夸格蓦地投来一道奇异莫测微光，连你自己也读不透其中深意，“……偏偏有些出乎吾辈素来意料的是，竟亦有零星那么两三次，对方反而私下迂回饶有兴致地探听起你的生平源流身世——这在守旧排外的格格诺身上着实稀罕得教人吃惊。”"
+			"	说罢夸格缓缓自座椅撑身站起，同时抬掌伸肘朝你作了同样起身动作示意。"
+			choice
+				"	（依礼从容起身相迎。）"
+
+			"	“依吾辈至诚上策相劝：往后时日务请务必避开与格格诺任何形式正面折冲照面。与此同时，吾族将以十万分慎重的文火细琢，出面替阁下同其决策阶层迂回斡旋沟通，力求寻出一段尚可彼此包容你留驻此处空域的公允体面折衷线。倘真拨云见日，日后你会接到以我如今受授封号‘阿德劳尼’落款发去的正式召回传讯。”"
+			"	在座其余全神贯注旁听至今的夸格幕僚也随之默默起立，温言护送着你退回门口踏出议事厅。能逼得素来视外族如空气的格格诺大动干戈专程登门向夸格交涉抗议……足见这回对方心里确实把这桩风波掂量得极重。眼下还是识时务暂且退避三舍、静候夸格稳稳居中周旋磨出缓转余地罢。"
+				decline
+
+
+			label "negative rep"
+			"	“昔日我曾苦口婆心屡次忠告阁下须谨言慎行审慎相待格格诺族。不料近来局势愈演愈烈，诸多直接由你亲手点燃的麻烦连锁反应已相继爆发——过去格格诺长老极少踏足我门前多言，近来却连续有数位权高位重者焦急上门追究诘责……更严重者，多半还皆因动武暴行流血而起！！”夸格双眸骤然紧盯如针死死扎入你双目深处，静静等待一个合理交代。"
+			choice
+				"	“明明是他们先开火动手围剿我的！”"
+				"	“没办法，不整出点大动静怎么逼着他们正眼搭理我？”"
+					goto attention
+				"	“人类那片星区天天照样打得不可开交火炮乱轰，没见你们夸格老大人有兴趣去管过半根手指啊！”"
+					goto violence
+
+			"	夸格族人默然凝审你足足好一阵，才慢条斯理沉声回驳：“按特定场合逻辑推演，吾或许能勉强窥见彼辈何以会表现得……显得‘咄咄逼人’之几分原由……然则就算放回当下个案去拼凑，彼等长老的切身利益与任何人为捏造粉饰的托词皆绝不允许纵容如此蛮行。”那双眼睑缓慢闭合又重睁，仿佛消化梳理了一阵。"
+				goto cases
+
+			label attention
+			"	“喔？——”夸格人深长闪烁了一下眼眸，“原来贵驾解决与某族群难以建立友善对话‘困境’的高明独门妙招……便是无端挑衅主动挑起流血炮火交锋么？？”随后整间室陷入了长达半分钟极其难熬的死寂审视当中，显然这等强盗理论在古老夸格眼里荒谬得令人发指；终于他微微扭开视线暗自低叹摇了摇头。"
+				goto cases
+
+			label violence
+			"	夸格族人足足花了极长一段沉默反刍消化你这句强词夺理，宛如从未料及尘世上还有人敢当面理直气壮拿这个当挡箭牌：“不错，早知尔等好斗成性人类之间争强斗狠乃是家常便饭……可惜眼下这宗涉外困局的斤两性质，与你们内耗打群架绝难同日而语！”说罢又皱眉静静推算盘桓许久。"
+
+
+			label cases
+			"	“倘若退回昔年你们人类深陷水深火热、自相残杀的‘势力夺地大混战’危机岁月，忽然天外冒出一尊凶恶陌生异星舰队肆无忌惮杀入人类家园核心兜转开火……当年吾等痛彻心扉遥望尔辈自相残害，只见无穷资源耗毁、四野草木皆兵人心猜疑……如今的格格诺正孤零零悬在一模一样稍碰即碎的火山风口上，绝顶经不起外力恶意加火浇油！近日已有大批格格诺最高层显要严厉质询我方。老夫原心存一丝私心盼把此事按压进严辞告诫范围了结……可惜大失所望，格格诺众怒已沸，决不轻恕。”说罢那夸格挺起身离座，伸掌冷峻示意你也立刻站起身听训。"
+			choice
+				"	（依礼从容起身相迎。）"
+
+			"	“即刻建议贵驾立刻全数撤出格格诺全部掌控宙域，即刻执行绝勿迟滞。趁此空档，吾辈仍将尽最后的微薄棉力同其核心领导层进行极为克制审慎之谈判摸底，探求是否还挤得出哪怕一丁点破冰苟存容身缝隙。一旦幸而有果，阁下将收到我署衔封号‘阿德劳尼’发出之最终通讯召令。”"
+			"	在众位冷静冷漠夸格随员半护送半驱逐般押送出密室之际，领首自号‘阿德劳尼’的大使最后顿足冷言送出一句终告：“船长，往后星途中千万收起所有好斗撒野之念。”连素日对外部充耳不闻的格格诺居然都能忍无可忍跑去夸格跟前集体告状——事态严重程度绝对早已亮透红线！这次还是痛痛快快遵从夸格指令夹紧尾巴滚出彼等领星，静待后局演变成何模样再议。"
+				decline
+
+	on decline
+		event "gegno: quarg talks" 8
+
+
+mission "Under the Nose"
+	invisible
+	non-blocking
+	landing
+	source "Giaru Gegno"
+	to offer
+		has "Gegno Suspicions: declined"
+		not "Gegno Genocide Defense: offered"
+		not "yvx killed"
+	to complete
+		never
+	on enter "Aleit"
+		fail
+
+	npc
+		on kill
+			set "yvx killed"
+		government "Gegno Vi (Neutral)"
+		personality heroic vindictive ramming entering fleeing uninterested
+		system "Aleit"
+		ship "Rhyolite" "Imtydei"
+
+
+mission "Scin Surveillance"
+	invisible
+	non-blocking
+	repeat
+	landing
+	deadline 7
+	source
+		near "Heutesl" 100
+	to offer
+		random < 30
+		has "event: gegno: civilian suspicion"
+		not "Gegno Genocide Defense: offered"
+		not "Gegno Anticipation: offered"
+		not "Gegno Intervention: offered"
+	to complete
+		never
+	npc save
+		government "Gegno Scin"
+		personality surveillance
+			confusion "militia"
+		system
+			government "Gegno Scin"
+		fleet
+			names "gegno scin"
+			variant
+				"Tridymite"
+
+
+mission "Veering Vi A"
+	repeat
+	invisible
+	non-blocking
+	landing
+	deadline 7
+	to offer
+		random < 30
+		has "Gegno Suspicions: declined"
+		not "Full Vi Backlash: offered"
+		not "Gegno Genocide Defense: offered"
+		not	"Gegno Anticipation: offered"
+		not	"Gegno Intervention: offered"
+	npc
+		on kill
+			"vi backlash" ++
+		system "Ookmya"
+		government "Gegno Vi (Combative)"
+		personality heroic staying
+		fleet
+			names "gegno vi"
+			variant 10
+				"Dunite"
+			variant
+				"Dunite" 2
+
+
+mission "Veering Vi B"
+	repeat
+	invisible
+	non-blocking
+	landing
+	deadline 7
+	to offer
+		random < 30
+		has "Gegno Suspicions: declined"
+		not "Full Vi Backlash: offered"
+		not "Gegno Genocide Defense: offered"
+		not	"Gegno Anticipation: offered"
+		not	"Gegno Intervention: offered"
+	npc
+		on kill
+			"vi backlash" ++
+		system
+			government "Gegno Vi"
+		government "Gegno Vi (Combative)"
+		personality heroic staying
+		fleet
+			names "gegno vi"
+			variant
+				"Eclogite"
+
+
+mission "Full Vi Backlash"
+	invisible
+	non-blocking
+	landing
+	to offer
+		"vi backlash" >= 3
+		"reputation: Gegno Vi" >= 0
+	on offer
+		fail
+		clear "vi backlash"
+		"reputation: Gegno Vi" = -1
+
+
+mission "Return to Giaru Gegno"
+	entering
+	description "封号‘阿德劳尼’的夸格使节正急召你立刻火速返回<destination>圣环。"
+	source
+		not system "Aleit"
+	destination "Giaru Gegno"
+	to offer
+		or
+			has "event: gegno: quarg talks"
+			"gegno: encounters" >= 6
+		not "Gegno Intervention: offered"
+		not "Gegno Genocide Defense: offered"
+	on enter
+		dialog "个人通讯主频道蓦地跳进一段简明电传密令：“日安，人类<first> <last>。本讯由受号‘阿德劳尼’之夸格代表专程发来——请抓紧任何最先可行之空隙，火速重归<planet>圣环面叙！”"
+	on complete
+		fail "Scin Surveillance"
+		fail "Veering Vi A"
+		fail "Veering Vi B"
+
+
+mission "Gegno Anticipation"
+	landing
+	name "来自格格诺的召见传票"
+	description "务必在未来八日时限之内亲临<destination>向格格诺高层报到受审——届时将一锤定音揭晓阁下往后究竟还有没有半分立足那方星域的余地。"
+	source "Giaru Gegno"
+	destination "Dueyu Eitch"
+	clearance
+	to offer
+		has "Return to Giaru Gegno: offered"
+		not "Gegno Genocide Defense: offered"
+		not "Gegno Intervention: offered"
+		not "event: gegno: apprehension"
+		"reputation: Gegno Vi" > -100
+		"reputation: Gegno Scin" > -50
+	on offer
+		conversation
+			branch "negative rep"
+				or
+					"reputation: Gegno Vi" < 0
+					"reputation: Gegno Scin" < 0
+
+			"再次飞稳降临整洁得不像凡界尘世之圣环大停机坪，一小队夸格卫士早候在闸边，一言不发伸臂引领你直穿重重圣环迷宫走廊——一如上回般，四野空廊干净得半个格格诺旅人影迹全无。直走到最末长廊拐角处，老熟人阿德劳尼已早早静立候着，引人惊奇的是身畔居然并立着一名身披怪异繁复异星正服的格格诺使者！！双方一照面汇合，其余接引夸格立刻默然分道散走；阿德劳尼略一抬臂缓步沿另一侧廊道前行：“请随老夫二位并行几步，边走边叙。”"
+			"	随他缓步踱行，阿德劳尼忽然舒伸出一侧修长前臂微笑设问：“容我借用一句人类常言权且‘逗个趣’：阁下自个儿试猜一回——我奔走半天同格格诺谈出来的结局，究竟成了几分？”"
+			choice
+				"	“莫非……他们终于大度肯接纳我了吗？”"
+				"	“大概人家巴不得我这辈子彻底消失、老死不相往来吧？”"
+					goto "deny me"
+				"	“老实说我心里完全没底。”"
+					goto unsure
+
+			action
+				set "gegno word: accept"
+			"	略沉吟两息，阿德劳尼侧过身面向身畔那位格格诺低低吐出一串陌异本地乡音咕哝，随后复转回脸来正面答你：“原来如此……那么以船长自居的立场推断，何以竟会推演成此般局面呢？”"
+			choice
+				"	“以前我也没少替他们排忧解难——以后照样能帮大忙呀。”"
+				"	“我还全指望凭着夸格前辈的威望出面替我说通人情呢。”"
+					goto convince
+				"	“老实说我心里完全没底。”"
+					goto unsure
+
+			"	“此等思量……果真是彻头彻尾人类风格之一厢情愿思维。”阿德劳尼踩过洁白无瑕环廊地板慢条斯理叹息剖析，“然切忌把自家那杆‘助人为乐便理当收获感激回馈’的尺子硬套进异族天平之上！纵然你替格格诺立下滔天实功，他们也半分义务都没有回报以礼遇笑颜。说来荒谬……你老老实实听我嘱咐远离风波多日，殊不知这恰恰好正合人家最初打心底唯一想要达成的图谋——彻彻底底再也别出现在他们眼皮底下！”"
+			choice
+				"	“或许……果真听凭其意不再叨扰才算最佳抉择吧。”"
+					goto better
+				"	“总得还有哪怕一丝扭转打破僵局的法子才对！”"
+					goto understand
+
+			label "convince"
+			"	正在阔廊稳步推进的阿德劳尼陡然偏首甩来一道颇带不悦微刺眼神：“阁下莫非这么快便健忘了先前吾亲自叮嘱过的肺腑旧事？……我夸格一族自己都不知软磨硬泡劝过他们几千回依然撞了一鼻子冷灰！在自家家规教条一事上，格格诺倔得连十头星牛都拉不转头——哪怕真敢当面顶撞抗拒吾等夸格使节也在所不惜！”"
+			choice
+				"	“或许……果真听凭其意不再叨扰才算最佳抉择吧。”"
+					goto better
+				"	“总得还有哪怕一丝扭转打破僵局的法子才对！”"
+					goto understand
+
+			label "deny me"
+			action
+				set "gegno word: reject"
+			"	略沉吟两息，阿德劳尼侧过身面向身畔那位格格诺低低吐出一串陌异本地乡音咕哝，随后复转回脸来正面答你：“原来如此……那么以船长自居的立场推断，何以竟会推演成此般局面呢？”"
+			choice
+				"	“光看大伙日常躲我跟躲瘟神一样就早看穿一半了。”"
+				"	“全听前辈上次苦口婆心敲打提醒的教训呀。”"
+					goto before
+				"	“老实说我心里完全没底。”"
+					goto unsure
+
+			"	“确然如是——格格诺生性极畏忌如阁下这般毫不知避嫌、横冲直撞的外来冒失鬼。”沉默数秒，阿德劳尼忽用余光复杂瞟了一旁的格格诺随行者一眼，天晓得那脑子里在盘算什么玄机；偏巧旁侧那位格格诺仿佛正巧听出几分动静用母语急问了一句什么，却直接被阿德劳尼冷冷掠过理都没理。阿德劳尼顿步良久方始重开口续道：“可纵使屡遭排斥、行险踏错钢丝……君偏偏鬼使神差一脚迈进了一座就连吾等都不曾踩中过的惊奇险峰：吾夸格向来只以冷面旁观全种族之大局去接洽格格诺；而放眼整个星海孤寂深空，唯独君是以一介鲜活人类个体独行至今……说不定恰恰正是这道微妙绝伦的‘差异’，暗中撬出了一线生机呢。”"
+			choice
+				"	“听前辈的意思——难不成我自个儿还真有法子扭转局面？”"
+					goto understand
+				"	“抱歉前辈……绕来绕去我有点没听懂您弦外之音。”"
+					goto interest
+
+			label "before"
+			"	“原是如此。”阿德劳尼极为缓慢地眨了一回眼睑、目光定死在你面颊——似乎实打实为这个老成持重乖顺答复泛起了一丝惊喜诧异，“能迷途知返谨遵忠告，洵为难得明智之举！……若阁下当初执拗不听劝告依旧闯祸……今日此时立于廊下与你心平气和接谈者便绝不再是我——甚或全环之中再无一人肯赐见！”他复又收回冷眸仰视长廊尽头微茫天光，任凭余音沉重撞击你的耳膜，“令人扼腕的是，夸格实亦难以在此等极其纤细敏感之家务裂隙中代君操持强出头了——犹记前日提及乎？纵使由我方出面力劝，固执的格格诺依然只肯咬死故步自封，连我夸格金口照顶不买账！”"
+			choice
+				"	“或许……果真听凭其意不再叨扰才算最佳抉择吧。”"
+					goto better
+				"	“总得还有哪怕一丝扭转打破僵局的法子才对！”"
+					goto understand
+
+			label "unsure"
+			action
+				set "gegno word: unsure"
+			"	阿德劳尼微偏头木然瞪着你盯了片刻，复又回头朝着格格诺嘀咕了好几声本族方言，随后转身回视开口质问：“那且问君——何以偏偏自觉摸不准呢？”"
+			choice
+				"	“主要是连我都实在不敢担保……这回前辈出面就能啃得下人家那股死犟驴脾气。”"
+					goto convince
+				"	“因为我对格格诺族的历史文化、脾性规则，简直彻底一问三不知！”"
+
+			action
+				set "gegno word: friend"
+			"	短暂沉默悬在空中。阿德劳尼侧过头朝你淡淡扫了一记颇嫌锐利的眼神，复将视角收直继续引着你们三人沿着弧形金道迈进：“能自认无知，其实正乃极其紧要难得之清醒大彻大悟，不是么？吾也曾反反复复叮嘱警告过不知多少遍——人类对格格诺文化几乎宛如盲人摸象般茫然无知！甚至哪怕他日真吃透些微皮毛……恐怕终究还得醒悟一件悲伤实情：那群死认死理的格格诺压根就不稀罕人类口中热衷标榜那套……叫啥字眼来着……啊，‘惺惺相惜的战友情谊’！”刚说完，身畔那位格格诺立刻忍不住插嘴朝前询问了一大串，于是阿德劳尼索性撇下你不管，边走边用异言与之嘀嘀咕咕展开了冗长无尽头的详密密谈。"
+			choice
+				"	“或许……果真听凭其意不再叨扰才算最佳抉择吧。”"
+					goto better
+				"	“总得还有哪怕一丝扭转打破僵局的法子才对！”"
+					goto understand
+
+			label "interest"
+			"	夸格使节重新偏转半面面向你：“此身今日能够驻足斯地，实非顺应贵邦盲目野心躁动人类之民意裹挟——而纯出君一己独立决断！此间尔所行所为或印有典型人类鲁莽烙印，绝非整个人族共同所授之命。”阿德劳尼再次缓缓眨眸，转头投向肩并肩漫步在侧的格格诺，再次沉浸进只有彼等听得懂的漫长窃语之中。"
+				goto "visit a"
+
+			label "understand"
+			"	三人沉默并肩行进的尴尬静谧仿佛拉长成了一整段荒年。整座圣环虽然流光溢彩工巧夺天，可环视左右那几乎永恒不变的冷灰孤廊反倒教人压抑窒息——甚至觉得绕来绕去仿佛早已把同一段走廊重复踏了八回！总算前方廊壁豁然变奏，你们跟着阿德劳尼跟那位一言不发格格诺折进了一条异乎寻常阔绰宏敞的全新巨廊……未等你再忍不住张口发问，阿德劳尼先自开了金口：“看来阁下此刻心底多半也算略悟自身这根独木桥何其细险脆弱了吧。其实此局至此……要害早已不在于我、或夸格还能替你周旋摆平些许什么；而全系于——你自个儿打算拿自己如何决断行事。”"
+				goto "visit a"
+
+			label "better"
+			"	阿德劳尼复又拧首和格格诺代表拉起新一轮漫长难解的咕哝密聊。哪怕周围夸格圣环建筑处处展现神鬼莫测几何美感，走在一模一样望不到头的冷色调壁廊里依旧让人毛骨悚然、恍惚如陷鬼打墙……正当你几乎怀疑人生之际，前方廊道骤然变宽豁朗；阿德劳尼冷不防沉步收足面向正前方、双臂反剪身后立定开口：“……诚然，莫如说……君干脆趁早急流勇退告别此地，方才是这一局里各方最体面皆大欢喜的上佳终局……”长到几乎令人抓狂的一片死静后，他又轻轻一抖袍袖自言自语般加上一句，“……只是你我双方心里只怕都亮堂得很……以阁下骨子里这股撞南墙不回头的脾气，多半断不可能就此乖乖走人罢。”"
+				goto "visit a"
+
+			label "visit a"
+			"	领着的那位沉默格格诺突然在一个偏门前微一颔首径自转身退场离去，唯剩你随着阿德劳尼走完最后一程。漫漫长途迂回穿梭过几千米圣环腹廊，兜兜转转一掀气闸门居然戏剧性地精准绕回原地起点——正静泊着你心爱飞船的起始大码头！！区区十几分钟步程便令人晕头转向迷宫至此，若把整条夸格圣环走遍怕是半生都嫌不够用……阿德劳尼彻底驻足定定转面向你，微微屈膝弯下高挑躯体好与你眼睛齐平：“想要敲开真正心扉，唯余独闯一条血路：亲赴彼等生于斯长于斯之本家核心母星——‘杜埃尤·艾奇星’！切记堂堂正正亮出君心底最期盼对方记住的那般真实气象与气魄亲身面对面请见！惟有亲脚踩过这一遭，方才求得你千般叩问心结的正解回音。”"
+			
+			label "epilogue a"
+			choice
+				"	“可那边星港大炮不会直接把我轰出大气层、禁止降落吗？”"
+					to display
+						not "gegno: landing dialog"
+
+				"	“干嘛非飞大老远去母星找死啊，刚才那位格格诺代表不就走在身边直接当面问不行吗？”"
+					to display
+						not "gegno: asked dialog"
+					goto ask
+
+				"	“这……贸然单刀直入闯进本土老巢怕不是十死无生……前辈肯派艘夸格战舰替我护个航不？”"
+					to display
+						not "gegno: escort dialog"
+					goto escort
+			
+				"	“明白了。谢过前辈一路苦心周旋指点，我即刻启程。”"
+					to display
+						has "gegno: landing dialog"
+					goto "end a"
+
+			action
+				set "gegno: landing dialog"
+			"	“恰恰相反——若吾所料不差，此刻那座星辰反倒正瞪大无数双眼睛严阵以待你准时赴会哩！……切记降落进大气层前务必主动向地面发射规范降落呼叫申请。”"
+				goto "epilogue a"
+
+			label "ask"
+			action
+				set "gegno: asked dialog"
+			"	阿德劳尼微略沉吟整理片刻措辞后温言释疑：“啊，差点忘却人类对格格诺门规忌讳之蒙昧。据辛派自古传统，但凡派驻我这儿治学的女性高阶学者均须立下几乎耗尽毕生岁月之闭关誓约，彻底剥离红尘政务——刚才陪行的那位虽博学多才，在我这处亦不过一介专心客座研习者耳，半分权柄都插手不得！欲要在格格诺世界讨一纸名正言顺立足通行证，绝无可取巧之便门，非得亲自向帝国心脏腹地总枢低头禀见不可。”"
+				goto "epilogue a"
+
+			label "escort"
+			action
+				set "gegno: escort dialog"
+			"	阿德劳尼略略一眨眼，眸底透出一线微弱惋惜：“我本私心盼望经过刚才那轮肺腑深谈，君早该澈悟这一层微妙关窍……”他转身侧望虚空若有所思沉思良久，复回首面向你正色直言，“论理守则，纵使鸡毛蒜皮小事我夸格亦向来极少随意闯入格格诺家门惹人嫌厌……倘若眼下这敏感档口偏偏顶着我夸格金字招牌大摇大摆护送你压境登门……那群本就极度敏感受惊格格诺对你本就捉摸不透的心弦立刻就会彻底拧歪走样！且换位试想——假使明天忽然有一艘巨无霸夸格战列舰押着另一帮长相怪异未知外星怪船直降太阳系母星地球白宫草坪上空……后果还用多想吗？”你甚至发誓这位老派高贵夸格刚才喉间轻轻发出了一声人类式的沉长无奈叹息，“……虽则道理摆在这儿，若君真觉胆怯心寒非要护驾撑腰，我确仍有权批派一艘夸格重舰远护一程。只是这步棋下下去孰祸孰福，君可得思量妥帖拿定主意！”"
+			choice
+				"	“稳妥保命要紧——还是劳烦前辈替我配一艘护航随行壮胆吧。”"
+					goto "quarg escort"
+				"	“其实仔细一想……单枪匹马敞开胸襟诚恳走这一趟反而更好。我自己去就行了。”"
+					goto "no escort"
+
+			label "quarg escort"
+			action
+				set "gegno: escort dialog"
+				set "gegno anticipation: quarg escort"
+			"	阿德劳尼眉宇间掠过一丝微末踟蹰，终仍点首应允：“既已决断……离港升空后护卫舰即刻赶往归队。”"
+				goto "epilogue a"
+
+			label "no escort"
+			action
+				set "gegno: escort dialog"
+			"	“果能有这般胆识担当……但愿天佑此行终证得失正果。”"
+				goto "epilogue a"
+
+			label "end a"
+			"	“一路顺风顺水，<first> <last>！真切期盼君前路每一步勇武抉择，皆如圣哲般明智澄明。”阿德劳尼依礼深深躬身作了一揖深沉古礼，言毕果断扭头迈步悄然离去，背影沉静得教人隐约预感到此生怕再难有重逢机缘。当你走回空荡停机坪重返船舱之际，遥远暗处几位早将这席话全数收在眼底的寻常夸格护卫亦悄然收拢目光、照常埋头巡守，仿佛什么千秋大戏都不曾上演过。接下来究竟能否融化格格诺心头的万年寒冰，全凭你自己孤身去赌这一把了。"
+				accept
+
+			label "negative rep"
+
+			"座舰刚缓缓降入环世界内侧指定停机泊位，余光赫然瞥见机库边缘暗影里居然赫然矗立着一小排体态犹如铁塔山丘般的壮硕身影——一帮身披标志性厚铁重铠、煞气腾腾的维派武士！！哪怕全身纹丝不动宛如钢铁石雕，那一双双鹰隼般冷酷恶狠的眼睛自打你脚踏出气闸的第一秒起便死死锁死在你的脊背之上！迎面上来几名神色冷淡急促的夸格引路官，迅速打手势催你跟随穿行多道高廊……绕了一通大圈后，最终竟把你重新带回了旧日与阿德劳尼促膝深谈的那座密闭会客小室（抑或又是一间布局严丝合缝翻版的标准单间）。“请正坐席前。”"
+			"	刚在冷硬金属桌旁坐妥，便见两名随行夸格面无表情落座陪审，余者鱼贯退出，厚重无缝合金自动移门无声合死。正对面早已稳坐如山的阿德劳尼用那双无喜无悲深瞳冷盯你足足几十秒，终于开口打破冷寂：“想来不用我多嘴，阁下自家早已算得出我冒着遭嫌风险跑去同那帮固执己见的格格诺撕扯谈判，最终磨出了一纸怎样的苦果吧？”"
+			choice
+				"	“难道他们真对我彻底咬牙切齿记恨透顶了？”"
+					goto upset
+				"	“难不成……他们好歹勉强答应姑且忍耐容忍我的存在了？”"
+				"	“完全摸不着头脑……究竟谈崩了还是勉强扯平了？”"
+					goto "no idea"
+
+			"	阿德劳尼依然半声不吭冷凝你数秒，方才极慢极慢地横眨一遍眼睑开口问回：“好呀……依阁下这种古怪人类对所谓‘忍耐包容’四字词典之理解——且听听，在眼下这一局里究竟算作什么标准？”"
+			choice
+				"	“起码准我平平安安把船降在他们星球做个正经访客歇脚呗。”"
+				"	“放开大门允许我掏真金白银选购使用他们的军工船械技术呀。”"
+					goto tech
+				"	“老实说我心里完全没底。”"
+					goto "dont know"
+
+			"	阿德劳尼沉思数息轻笑一声：“果真是再直白实际不过的人类小九九。”它指尖轻叩金属桌沿，“诚然，哪怕照你们人类那套狭隘字面逻辑定义，我夸格好歹也算对人类表现出了低限度的包容——吾等姑且开放了若干圣环璀璨奇迹世界准尔参观落脚。可反过来试问一句人类自身对旁族又待若何？假使今天格格诺大老远跑进太阳系地球，或者随便哪个长着八只触手的古怪异类想大摇大摆降落伦敦或纽约市中心草坪闲逛……哪怕阁下大度拍胸说‘请便’，难道猜忌重重的亿万整个人类同胞真的能容忍吗？！”说到此处，一旁旁听的一位夸格代表骤然低声用冷奥乡音急插一句，阿德劳尼偏首回语交流起一阵加密对答。"
+			choice
+				"	“这……难道往后我就半点插足跟格格诺建立正规往来的指望都没有了吗？”"
+					goto work
+				"	“明白……那看样子，趁早打退堂鼓收帆闪人算球。”"
+					goto alone
+
+			label "tech"
+			"	只见阿德劳尼嘴里牙齿竟啪嗒啪嗒急促叩撞了一阵宛若冷哂——那是你过往从未在他这尊木胎泥像脸上见过的人性化讥诮讽笑！“放眼我们大批常年安分守己定居人类星域周围的众多夸格先贤……人类哪怕拿正眼给我们半分自由选购或研究人类独家专利神物过吗？休想打着‘包容礼让’那面空洞大旗，强讨旁人家用几万年汗水心血熬出来的保命科技！那位同伴甚至也觉得这话奇谬。”那另外两位夸格果真齐齐朝阿德劳尼投以错愕眼神，三只高大智慧生命干脆直接抛下你撇过头用纯夸格腔调辩论了好几句话；转眼间另外二位竟也不约而同斜转寒目死死盯住了你！室里气氛霎时尴尬冷寒如冰窖，直到阿德劳尼总算再回过脸冷然开口打破冻僵沉默：“实话讲透了吧——就连跟我们打了多年交道的格格诺自己，对着我们夸格尚且浑身刺挠、恨不能退避三舍绝少分享半分自家底牌机密呢！”"
+			choice
+				"	“照这么说……横竖怎么努力，我跟格格诺都绝无可能打通往来沟通之路啰？”"
+					goto work
+				"	“明白……那看样子，趁早打退堂鼓收帆闪人算球。”"
+					goto alone
+
+			label "dont know"
+			"	“正是毫无疑问的盲目错判。”阿德劳尼微微扬颏冷言界定，“真正‘容忍’之本义，乃指纵使对某事之前因后果深恶痛绝、浑身不适，依然明文特许放任其无拘无束生灭发生……恰如方才反复言明之，绝不顺从格格诺骨子里千秋祖训本意！”说着它垂首仰思半晌忽地轻扯嘴角继续，“……抑或在汝略显稚嫩浅薄的人类世俗法度下，倒另有一番奇妙例外？你们人类往往同样自诩‘宽容体谅’自家文明胎里养出来的地痞流氓——即是那些满天劫货杀人的星际海盗狂徒；一部分老实人类被迫默默隐忍那帮恶心寄生虫成日晃悠，另一拨人则咬牙死磕痛剿……偏偏哪天真换成完全异血外族跨过门口大摇大摆做出一模一样冒犯撒野之举，怕是一百个人里九十九个瞬间全炸毛扑上去了罢！”阿德劳尼言毕再次扭头用晦涩母语同身边两位夸格同事嘀咕商讨不停。"
+			choice
+				"	“您绕这么多弯……说到底不就是明白告诉我跟格格诺之间绝没戏了么？”"
+					goto work
+				"	“明白……那看样子，趁早打退堂鼓收帆闪人算球。”"
+					goto alone
+
+
+			label "upset"
+			"	“单凭今日连最蛮横死犟之维派重甲兵丁都敢大摇大摆直接踏进我夸格圣环阵地来下通牒……结局早已刻上石碑一目了然！”阿德劳尼音调罕见地彻底失掉以往飘逸超然、带上沉重挫败苦涩，“直接亮明刀枪肌肉上圣环门前逼宫……此等蛮荒无礼粗鄙之举实属旷古未闻，与一切平和理性的优雅沟通外交之道背道而驰！原本我还傻傻暗存一丝天真幻想——指望你真听懂了昔日苦口婆心之‘戒暴守静’金言，还险些以为你们这支年轻活泼族类或许真带着一丝打破死水陈规的希望生机……可惜现实无情狠狠甩了我一巴掌！”言至此，身旁两名同僚骤然冷不防把你视如空气直接大声插嘴反驳起阿德劳尼，三个人顿时用夸格快语吵得不可开交，辩到激动处那两只金瞳还不时怒气冲冲恶狠狠斜剜向你这边！"
+			choice
+				"	“照这么说……横竖怎么努力，我跟格格诺都绝无可能打通往来沟通之路啰？”"
+					goto work
+				"	“明白……那看样子，趁早打退堂鼓收帆闪人算球。”"
+					goto alone
+
+
+			label "no idea"
+			"	“一点不错——诸位此刻亲耳听见了么！恰恰印证了此人从头至尾贯行之鲁莽通病：遇事不求真知便盲目动手乱闯，实乃最要命催死大患！多少载年来我辈苦苦劝诫尔等冲动易怒人类切戒轻躁……纵使反复促膝面教过诸多回合，此番现实活生生摆在眼前——阁下照样还是在不知天高地厚间一步跨出了一切宽容体谅之底线极限！”阿德劳尼罕见地眉角抽紧露出一抹几乎显形的怒斥厉容，紧盯着你，“更遑论这一切发生在连续无数次明言严重警告之后！！”旁听的一位夸格代表也连忙偏首用本族急促语调朝阿德劳尼说了几句，三者再度拉响一番加密交锋。"
+			choice
+				"	“照这么说……横竖怎么努力，我跟格格诺都绝无可能打通往来沟通之路啰？”"
+					goto work
+				"	“明白……那看样子，趁早打退堂鼓收帆闪人算球。”"
+					goto alone
+
+			
+			label "work"
+			"	整间会议室陷进长达数分钟令人窒息如坠冰窟的难堪死寂之中——此刻甚至连傲慢矜持的夸格彼此也拉沉了脸不再发声。头顶过于刺白亮堂的无影强光与扭曲古怪无直角建筑壁面丝毫不能安抚人心，反倒衬得那些高大身影犹如冷峻石像在心头掂秤评判你的生死功过。良久，那三位终于重新低低互吐起快速沉稳母语决断，压根连半秒插嘴自辩空隙都不留给你；约莫议定过十分钟并投来数道莫测审视后，两名旁听卫官同时起立左右齐齐一步夹到你身畔，唯有阿德劳尼立身最后正声下达裁决：“憾极至斯，事态演进至此地步，无论是吾抑或全夸格评议团，皆再无任何法门回答你之千般叩问——吾等一致决议，严正彻底反对阁下今后与格格诺之间再行任何往来接触。”话末，这尊素来滴水不漏的大使甚至宛如累透凡人般暗暗长吐出一缕长吁。"
+				goto "visit b"
+
+			label "alone"
+			"	全室凝固在一场令汗毛倒竖的无尽寂寞煎熬中，连平时偶有低吟私语的夸格此刻亦沉默得可怕。冷峻古拙的高顶白屋毫无人间暖意。苦等几轮沉默流逝后，三人终于彼此开启高速语流最终商议，直到大局拍板……两名旁听夸格稳步挺身走至你左右两翼并肩押立；唯有阿德劳尼独自站定正前给出最后定论：“说得好极——‘趁早撤帆退散’，正合吾等此刻至高期望与最优处置方案！”他高挑起身背负双手悠然站直，冷笑补充一句，“……可惜你我心里都门清：凭阁下这种钻牛角尖的性格，这结果大概率也只是说说罢了。”"
+				goto "visit b"
+
+			label "visit b"
+			"	身后合金大门无声滑退。几名夸格卫士冰冷伸掌虚引护送（几乎算半押送）你重走出议事厅返往主停机坪——沿途走道里显然凭空增派了比平素翻倍还多的整肃卫队巡弋驻守重要甬道叉口。想到这里充其量仅仅相当于一座庞大到几乎无垠的圣环上一枚米粒大小角落泊位，不禁心头愈发震颤究竟全环内部还蛰伏着多少亿万深不可测的夸格精锐……回到熟悉机坪口的一刻，迎面撞见原先那群杀气逼人的维派重甲壮士已被更庞大一倍的厚甲夸格禁卫稳稳堵隔在远端警戒线以外，两边皆缄默森严既不动粗也无半声交谈。阿德劳尼停步立定于你战舰踏梯前发出最后一言：“此刻吾辈已彻彻底底放弃调解，且再无管辖越权替你撑伞之余地。倘若阁下当真铁了心仍要硬闯到底追索格格诺秘密……去吧，亲驾己舟飞临格格诺生于斯长于斯之心腹老巢‘杜埃尤·艾奇星’！自己堂堂正正把自身心意气象递给全族长老们看罢——此举能否挣出一线命门还是惨遭灭顶，全由老天爷给你揭晓谜底了。”"
+
+			label "epilogue b"
+			choice
+				"	“等一下——真飞去老巢不怕直接叫人家拿炮轰落大气层外头、半寸坪地都不让落吗？”"
+					to display
+						not "gegno: deny dialog"
+
+				"	“其实何必飞死远……角落警戒线后头不就正瞪着一帮真格格诺武士吗，当面把人拽来聊两句不就行啦？”"
+					to display
+						not "gegno: there dialog"
+					goto there
+			
+				"	“听明教诲了。就此告别离去。”"
+					to display
+						has "gegno: deny dialog"
+					goto "end b"
+
+			action
+				set "gegno: deny dialog"
+			"	微停顿片刻，阿德劳尼稳稳答道：“放心，实情恰与阁下杞忧相反——打从听到这番天大风波起，彼方上下早绷紧脖子日日翘首盼着阁下亲自登门呢。”"
+				goto "epilogue b"
+
+			label "there"
+			action
+				set "gegno: there dialog"
+			"	“区区一队披甲守门维派岂能妄代格格诺苍生大统！立在眼前这几位维派战士，仅仅隶属其庞大宗族体系里零星某一支‘战门家族’罢了——此等世袭战斗支系放眼本土尚且成百上千！……说来这等独特制度甚至对年轻人类亦堪称颇具玩味之奇观。”说着夸格眼里竟难得流出一丝微淡治学兴味，“在维派古制之下，决定谁算‘同宗家人’的尺子从来既非血缘亲疏，亦非同门师承……”"
+				goto "epilogue b"
+
+			label "end b"
+			"	“纵然阁下至今种种躁进实在教吾大失所望，然临行依然期盼你往后星途中作下的每一个抉择都能无愧智者清明之名。权当领受一段刻骨铭心游学苦旅吧，<first> <last>！”阿德劳尼照例严肃深弯一躬作揖告别，随后飘然离席而去——冥冥预感几乎确信此乃此生与他最后一眼诀别。转身迈向座舰时，远端一群铁甲维派依然冰雕般远远虎视眈眈冷盯，只是被厚重如林夸格禁卫死死截隔动弹不得分毫。究竟还能否撬开格格诺一丝善意缝隙，只能独自驾船直冲风暴眼去验真伪了。"
+				accept
+
+	on accept
+		clear "gegno: landing dialog"
+		clear "gegno: asked dialog"
+		clear "gegno: escort dialog"
+		clear "gegno: deny dialog"
+		clear "gegno: there dialog"
+
+	npc
+		to spawn
+			has "gegno anticipation: quarg escort"
+		government "Quarg (Gegno)"
+		system "Heutesl"
+		personality entering staying escort
+		fleet
+			names "quarg"
+			variant
+				"Quarg Wardragon"
+
+	npc
+		on provoke
+			fail
+			"reputation: Gegno" = -100
+			"reputation: Gegno Vi" = -100
+			"reputation: Gegno Vi (Neutral)" = -100
+			"reputation: Gegno Scin" = -100
+			"reputation: Gegno Scin (Neutral)" = -100
+			dialog "竟敢公然对着奉命监察护航你降临格格诺母星轨道的守卫舰群抢先开火挑衅！！顷刻间满雷达怒浪翻卷、通讯仪炸开成千上万道听不懂却充斥雷霆暴怒咆哮的无差别厉喝！！完蛋——你亲手烧光了自己同格格诺这支文明往后世世代代尚存的最后一缕对话余烬。"
+		government "Gegno Vi (Neutral)"
+		personality heroic vindictive staying
+		system "Heutesl"
+		fleet "Vi Warfleet" 3
+	npc
+		on provoke
+			fail
+			"reputation: Gegno" = -100
+			"reputation: Gegno Vi" = -100
+			"reputation: Gegno Vi (Neutral)" = -100
+			"reputation: Gegno Scin" = -100
+			"reputation: Gegno Scin (Neutral)" = -100
+			dialog "竟敢公然对着奉命监察护航你降临格格诺母星轨道的守卫舰群抢先开火挑衅！！顷刻间满雷达怒浪翻卷、通讯仪炸开成千上万道听不懂却充斥雷霆暴怒咆哮的无差别厉喝！！完蛋——你亲手烧光了自己同格格诺这支文明往后世世代代尚存的最后一缕对话余烬。"
+		government "Gegno Scin (Neutral)"
+		personality heroic vindictive staying
+			confusion "militia"
+		system "Heutesl"
+		fleet "Scin Warfleet" 3
+
+
+mission "Gegno Apprehension"
+	invisible
+	non-blocking
+	landing
+	to complete
+		never
+	to offer
+		or
+			"gegno: encounters" >= 6
+			has "dead augen"
+			and
+				"gegno: encounters" >= 3
+				has "Full Vi Backlash: offered"
+			and
+				"gegno: encounters" >= 3
+				or
+					"reputation: Gegno Vi" <= -100
+					"reputation: Gegno Scin" <= -50
+			and
+				"gegno: encounters" >= 3
+				or
+					has "interrupted arena"
+					has "zydee interference"
+	on offer
+		event "gegno: apprehension"
+		fail
+
+
+mission "Gegno Intervention"
+	landing
+	clearance
+	name "来自格格诺的召见传票"
+	description "务必在未来八日时限之内亲临<destination>向格格诺高层报到受审——届时将一锤定音揭晓阁下往后究竟还有没有半分立足那方星域的余地。"
+	to offer
+		has "event: gegno: apprehension"
+		not "Gegno Genocide Defense: offered"
+		not "Gegno Anticipation: offered"
+	source "Giaru Gegno"
+	destination "Dueyu Eitch"
+	deadline 8
+	on offer
+		fail "Scin Surveillance"
+		fail "Veering Vi A"
+		fail "Veering Vi B"
+		"reputation: Quarg (Gegno)" = 0
+		conversation
+			"刚缓缓调整船位滑落进环世界指定接驳大机库，眼角便蓦地紧绷——硕大机坪中间竟赫然横停着一艘通体刷着土黄平民原色的巨大格格诺特种运输舰，两侧密密匝匝拱卫着数十艘分属辛派青绿与维派褐甲的战列护卫艇！！旁边空地上一小撮夸格官员正神色焦躁同十几个显得气急败坏、怒发冲冠的格格诺大人物唇枪舌剑激烈掰扯什么。你刚迈步跨出本船舱门，那边两方骤然齐刷刷收音停战齐齐回头死死拧望过来！随即熟悉的阿德劳尼快步领着一位身着奇异精美镂花重铠——既不似辛派轻便制式，亦远胜维派粗重荒蛮风格的神秘格格诺大人物大步跨来！"
+			"	未待你寒暄行礼，阿德劳尼当场便沉脸直截点题：“<first> <last>……想来眼下这副三方对峙排场究竟冲着谁来，你心中早已明镜高悬了吧？”"
+			choice
+				"	“真说不清……前面闹这么大动静到底是发生什么状况了？”"
+				"	“差不多猜出前因后果十之八九了。”"
+
+			"	老夸格驻足你身前勉力俯下身躯直视你道：“事态果真一路滑进最坏预演——日前我方连续接获格格诺诸方联名强硬投诉照会！阁下屡屡越界强行涉入其内政干系一再破禁，次数早已多到忍无可忍之境界。即便吾内心犹念往昔微薄情分盼望与君多叙几番……现实所迫，从此刻起，无论是我个人抑或夸格全邦，在此片星区之内再无半毫余力或权限替阁下兜底周旋！”阿德劳尼随即转身微偏脸望向一旁那位华铠神秘格格诺——只见对方神情极尽轻蔑冷漠，压根自始至终刻意撇转眼神连多赏你一瞥眼角余光都不肯！二人低声快速对谈了几句完全听不明白何意的格格诺土语，那名大人物二话不吐直接拂袖阔步转身走回自己土黄大母舰；仿佛早有默契信号般，满机场几十名各色维派辛派护卫齐齐立正掉头大步奔回各舰准备拔锚起飞。"
+			"	目送那支混编舰队轰隆呼啸次第离坞腾空，阿德劳尼终于沉沉转身面向你道出最终死限通牒：“……格格诺已共同决意给你批下最后八个昼夜回旋之宽限——限你在八个自转日内亲赴其母星投案自陈！一旦逾期抗拒不尊……依其本族古律直译，即刻对你正式颁行‘永世逐出家门令’！！”"
+			choice
+				"	“‘逐出家门’？不就是撵我出境别再来呗？”"
+				"	“那么届时老前辈您会陪我飞那一趟母星撑个场么？”"
+					goto coming
+				"	“行，既下死帖，那我就飞去母星会一会他们！”"
+					goto end
+
+			"	阿德劳尼微微蹙眉推敲片刻措辞方才谨慎回答：“不，若用人类史书近似典章来对照……其实作‘放逐流放’，乃至近似严厉绝交令之‘绝迹弃绝’更为贴切。格格诺古宗法向来将整个疆域星空视同同一座祖传大家宅——你往日飞进其空域，本就已经相当于踏进了人家家门厅堂……只是从今往后，人家把门栓狠狠一落，再也不迎你这尊恶客踏入宅门半步了。”"
+			choice
+				"	“咦，听上去他们以前好像也从来没怎么热烈欢迎过我啊？”"
+				"	“笑话！这宇宙星空偌大无垠，几时轮到他们几条土霸王说不准我往哪边飞？！”"
+					goto where
+			
+			"	“这番幽微宗族心哲学说三言两语实难言透——其实何止阁下，早年连我等傲然夸格自己初至此地亦曾吃过不少严峻冷遇闭门羹，直至今日若干深层禁忌依旧彼此互不涉足……唯独个中尺度轻重之别，却不可与今日混为一谈。”"
+				goto end
+
+			label "where"
+			"	“切莫一时意气用事把人家克制体面误作软弱可欺！在其自家母星地表界域以内，唯独格格诺自家祖法握有最高生杀裁夺权。至于君在这片宙域里最终会落个什么收场……别忘头顶可正高悬着无数双雪亮冷眼一分一秒记录在案呢！”"
+				goto end
+
+			label "coming"
+			"	“此行老夫万万不能同往。遗憾归遗憾，我已再无半毫资格出手相帮——是生是死、是友是敌，此战往后彻底只是你跟格格诺族两家自决的因果宿命了。”"
+				goto end
+
+			label "end"
+			"	最后一次，阿德劳尼在你跟前缓慢舒展开全部孤高颀长身躯俯视而下：“为了拼命死保夸格同格格诺这线苟延残喘仅余微末香火的稀薄邦交……吾不得不沉痛通告阁下：自今时今日起，本座亦断无可能再允许君靠泊我族坐落于此方星域的任何前哨圣界世界了。纵逢此劫，吾心底依然翘盼你在接下来茫茫暗路间所作出的每步抉择，皆不负智者明哲之高义，再会了，<first> <last>……”老夸格端端正正行出最后一记沉缓古揖，旋即再无半点留恋飘然退入圣环穹门深影——此生大抵当真永不再见。能否自虎口挽回一丝与格格诺相交的微小可能，全看你此刻敢不敢单刀赴会闯向那座浓雾重重母星了。"
+				accept
+
+	npc
+		on provoke
+			fail
+			"reputation: Gegno" = -100
+			"reputation: Gegno Vi" = -100
+			"reputation: Gegno Vi (Neutral)" = -100
+			"reputation: Gegno Scin" = -100
+			"reputation: Gegno Scin (Neutral)" = -100
+			dialog "竟敢公然对着奉命监察护航你降临格格诺母星轨道的守卫舰群抢先开火挑衅！！顷刻间满雷达怒浪翻卷、通讯仪炸开成千上万道听不懂却充斥雷霆暴怒咆哮的无差别厉喝！！完蛋——你亲手烧光了自己同格格诺这支文明往后世世代代尚存的最后一缕对话余烬。"
+		government "Gegno Vi (Neutral)"
+		personality heroic vindictive staying
+		system "Heutesl"
+		fleet "Vi Warfleet" 3
+	npc
+		on provoke
+			fail
+			"reputation: Gegno" = -100
+			"reputation: Gegno Vi" = -100
+			"reputation: Gegno Vi (Neutral)" = -100
+			"reputation: Gegno Scin" = -100
+			"reputation: Gegno Scin (Neutral)" = -100
+			dialog "竟敢公然对着奉命监察护航你降临格格诺母星轨道的守卫舰群抢先开火挑衅！！顷刻间满雷达怒浪翻卷、通讯仪炸开成千上万道听不懂却充斥雷霆暴怒咆哮的无差别厉喝！！完蛋——你亲手烧光了自己同格格诺这支文明往后世世代代尚存的最后一缕对话余烬。"
+		government "Gegno Scin (Neutral)"
+		personality heroic vindictive staying
+			confusion "militia"
+		system "Heutesl"
+		fleet "Scin Warfleet" 3
+
+
+
+mission "Acquiescence"
+	name "押送维派战士前往<destination>"
+	landing
+	clearance
+	description "载上这位神秘的格格诺·维派战士这位特殊的“乘客”前往<destination>。"
+	blocked "船上至少要清理出 1 个空余船员床位，才有办法承接这项委托。"
+	source "Dueyu Eitch"
+	passengers 1
+	to offer
+		or
+			has "Gegno Anticipation: offered"
+			has "Gegno Intervention: offered"
+		not "Gegno Anticipation: failed"
+		not "Gegno Intervention: failed"
+		not "Gegno Genocide Defense: offered"
+
+	destination "Tschyss"
+	on offer
+		conversation
+			"沿着母星外层近地轨道压低姿态缓缓下滑进浓云层……方才赫然看见母星高轨已布满严防警戒的辛派和维派双料大舰队——显然对你的光临依然戒备重重！随行一路那艘事先已在此等候你的“夸格护卫舰”识趣悬停外空未再紧跟压线，改由上下两派各自抽调出的几艘精巧护航小船顺顺当当一左一右贴翼领路引航。"
+				to display
+					has "gegno anticipation: quarg escort"
+				
+			"降落母星大气前线警戒网严丝合缝——高空中密密排着重兵把守的辛派及维派混编大舰群，全神戒备盯着你的航向微动！几艘各属两家派系的小型护航快艇随后稳稳编成引导梯队护贴在你的前锋两侧，直直引带着你扎入厚密翻滚灰黑大气云层深处。"
+				to display
+					not "gegno anticipation: quarg escort"
+
+			"	接连冲破几道刺鼻浑浊厚重工业浓霾烟障，眼前再度浮现出格格诺母星那片宛若远古城堡巨塔林立、灯光闪烁通明的魔幻都市天际线！出人意料的是这回领航舰队压根没有带着你转入熙攘繁华中央区，反而笔直切向偏远荒僻灰霾重重工业荒区——前方雾障深处隐隐耸起一座庞伟绝伦、阴沉压抑的高耸黑铁塔楼，仿佛正是上回来过见过的同一座要塞级神塔，唯独今朝四野诡谲静寂无人，比往昔萧索冷清百倍！"
+			"	领路小舰并没有引导你泊入塔腰半空中平素常规开放的钢骨悬浮船坞码头，而是径直垂直向下切穿翻滚墨黑阴浓酸雾、一路指引入阴寒寂静的大地最底端塔基旷坪之上！！等你的座舰平稳压进焦灰沙石地表，天上引航舰立刻稳稳悬泊高空监视压阵，绝不跟着落下来半分；荒凉得犹如鬼城的开阔塔基广场方圆百米内半个格格诺居民踪影都不见，静得令人头皮发麻。"
+			choice
+				"	（稳住不动，留在船舱内观望静待。）"
+				"	（穿好随身防护服，坦荡走下舱门！）"
+					goto exit
+			
+			"	你决定按兵不动稳在密封坚固的主控驾驶舱里见招拆招——反正天上悬着的大帮格格诺飞船也只管远远死盯并无落场动静。放眼荒凉空场，既无接驳车辆也没有第二艘飞船停靠。苦熬了不大一会儿，前方浓得像黑纱一样的翻腾烟障深处骤然闪出一道模模糊糊的高大孤影，手里似乎拄提着一根硕长奇型长柄重杖——只见一名独来独往的格格诺大步沉稳走出毒烟浓雾，踏着沉重步伐一直走到离你座舰几米开外方才稳稳站定不动！"
+			"	事到如今怎么走怎么退完全由你自己掂量拍板——其实走到这步绝路前，脚底下本来也只剩唯独一条路敢走罢了。"
+			choice
+				"	（打开舱门下去见那位格格诺战士。）"
+				"	（越发感到此地阴冷凶险，还是弃局点火离开格格诺世界算了。）"
+					goto "no more gegno"
+
+			"	既已一脚踏上门来还安稳站在人家心脏星地面，眼见对方也没摆出半点直接炮击灭口架势，岂有半途掉头打道回府之理！经过大气安全自检分析，这儿环境虽恶劣得近似地球污染爆表的超级重工业黑城但尚且勉强撑不死人类——于是你照例顺手把便携自卫射线手枪揣紧枪套扣稳枪扣，沉着步出舱门朝那道独立伟岸人影走近。纵然浓霾微微挡了视线，凑近几步你还是一眼百分百认准——眼前这尊身躯格外魁梧壮实的大汉，分明恰是当年在荒漠黄沙风暴里跟你并肩厮杀巨型沙虫后搭便车的那位熟识维派老铁汉！！全身唯一多出的一件醒目标记，便唯有他强壮左臂外甲上紧紧缚绑着的一圈鲜明血红丝带。才一见你真跨下舷梯会合，天上盘旋监押的舰队骤然轰鸣掉头飞远撤走；那维派汉子默不作声转身迈开大步，直奔眼前那座如巴别天塔般直刺浓黑天幕的古老巨塔大门走去。"
+				goto tower
+
+
+			label "exit"
+			"	地表大环境经传感测报勉强堪算“毒不死人类”——大致就相当于把太阳系老家地球原本的重度霾天污染再黑化升级几倍的恶劣程度！慎重扣妥腰间随时可拔枪的防身配枪后你果断步出舱门。高空悬飞的格格诺群舰紧跟着每步俯瞰监控，四下除了天穹之上飘下来的引擎低频共振嗡嗡作响外静若坟场。没过几分钟，浓浊前雾陡然游动切出一道提拽硕长兵刃大杆的高大轮廓！一名沉重迈出烟幕的孤身格格诺战士直走到距舰尾不过两三步远处沉稳驻足。纵使黑雾略有些模糊视线，你依然一眼便极其笃定地认出了那个熟悉宽厚背影——没错！正是当年那场沙漠险地惊心动魄手撕嗜血大蠕虫以后搭你便车的正牌老牌格格诺·维派狠人！！全身唯一新增的点缀装饰，无非那只粗壮左臂铠上赫然扎缠着一条刺目深红徽带。"
+			"	走投无路也好、千钧一发也罢，眼下每步进退都得靠你自己拿主意——不过打心底你再清楚不过，能走完的死路其实本来仅此一条。"
+			choice
+				"	（打开舱门下去见那位格格诺战士。）"
+				"	（越发感到此地阴冷凶险，还是弃局点火离开格格诺世界算了。）"
+					goto "no more gegno"
+
+			"	果断选择继续推进到底！既然费尽周折再回故地且对方压根还没挥刀驱赶，此时窝囊认怂未免把前面所有心血通通扔进水里。紧步走近确认面容——赫然果真是当年风沙里并肩过一回的老熟人！刚一碰头，头顶那群始终紧紧盯防的护航编队陡然集体撤离远飞；那位默然无语的老牌维派硬汉随即便毅然转过厚背大步迈前，领着你径直奔往眼前黑塔根底那座高阔幽暗的大铁门。"
+
+
+			label "tower"
+			"	贴近仰望跟前这座直矗入墨黑高天的参天古塔，那种历史沧桑压缩到极致而生的窒息威严简直无与伦比！整体体格高伟广袤得甩开一切人类当代摩天大厦不知多少倍，可细瞅近底面几层残蚀石头雕痕又分明比头顶云端高耸钢楼古老原始得多——愈往下趋近底座，粗阔庞大塔基越似群山盘踞，四周环列绕塔筑成整整一圈熊熊燃烧的巨型长明火炬灯台，火苗狂舞舔舐向苍茫天际！及至跨进巍峨巨门内部，眼底所见宛若瞬间穿越进了中世纪欧洲冷血神殿石堡遗迹：穹拱全呈原始粗犷人工敲琢出肌理的风化顽石筑成，仅仅间或混插了几道晚近强行凿壁新嵌进来的亮银特种金属防爆门廊。"
+			"	正惊诧全格格诺帝国上下难道从古至今全盖着这种古怪铁石混血古塔当建筑标准，走在前头甩开几步之遥的那名维派向导忽地喉间低吼出声咕噜警示，接着停下脚步伸厚甲大掌指指那座广袤石头殿厅另一侧——角落正冷冰冰停吊着一架黑黝黝如同铁牢笼般四面通透的特大号金属升降机平台！"
+			choice
+				"	（毫不怯场迈步踏进铁笼。）"
+			"	谢天谢地这玩意儿幸好并非真正用来关死囚的阴冷铁笼——伴着一连串咯吱刺耳老铁链条拽动与不知哪口大齿轮啃合摩擦重响，整架梯台晃晃悠悠缓缓托着你向上升起！！只是这破笼子一路咔啦狂晃嘎吱呻吟的德行真教人捏足一把冷汗……突然！正头顶黑暗天井高处轰隆隆滚下低沉有序宛如打夯般的闷雷震响！！未等你琢磨清楚是啥天象，一阵狂烈呼啸高空寒风倏然猛灌扑打脸庞——天爷！！你这才惊骇低头发现这台破铁笼居然一路穿壁伸到了黑塔外立面裸露半空中，仅仅全仗几条瘦骨嶙峋单薄铁轨兼滑轮悬空拉着飞快往上窜升！！再扫向主塔核心那侧高耸钢架间——另一架一模一样的铁笼正吊在左远侧凌空升腾，里头孤零零立着的正是你那位沉默维派老领路！随着铁笼不断刺破滚滚灰黑酸烟节节登高，你惊愕望见每一层宽阔露台外檐均密密麻麻严阵排立着无数身披战甲的格格诺武士——人人眼前支着一口硕大如牛棚的古战鼓，伴随着浑厚统一极有章法的战吼号角声，齐刷刷双手重锤如雨砸出震撼山摇地动的轰鸣绝响！！"
+			"	熬过了几分钟震得耳膜嗡嗡生鸣的催命战鼓声、穿过几重乌黑浓烟兼一路几乎逼出高原反应似的高空失重眩晕后，剧烈震颤的铁笼总算轰然顿停在黑塔最顶端极点之上——那是一座毫无半分遮挡、完全敞开于阴沉苍穹之下的硕大环形石台！高台中央整整齐齐团立着一大群身披各色式样精致全副战甲的格格诺长老精英，围拢在正中一张铺陈着数枚微小行星微缩模型连同星舰缩模的庞大电子沙盘桌面（或高敏战区全息态势演映台）四周！高台圆周边缘一圈昂扬直插黑云的高高电子长明火把猛烈喷吐跃动灼亮冷焰，把苍茫铁台映衬得宛若上古群雄会盟之星海祭坛。"
+			"	陪同升至顶台的那位格格诺向导抬掌平稳示意，邀你走入中央长桌近前跟那群大人物并肩汇聚。"
+			choice
+				"	（干脆利落大步走向那群格格诺。）"
+					goto meeting
+				"	（暂且站在原地不动，以静制动观其变。）"
+
+			"	才僵原地犹豫不到数秒，队列两侧立刻缓步走出两名精壮铁甲哨兵，一左一右用极其明确却不容半点拒绝的“铁壁迫近站位法”无声推迫着你往中心挪步——看来入乡随俗遵守人家这套仪式威仪方为明智之选。"
+
+			label meeting
+			"	一旦双脚稳稳踏进众大人物围立的聚议圈内，环绕整座万丈石塔四面敲彻天穹的震天战鼓声宛如遭神刀斩断般瞬间齐刷刷骤歇归寂！！正中央立体桌面大屏随即亮出大段不知何意的陌生格格诺棱角符号文本。场中独立出来最靠前方的三名核心重臣随即缓缓开口——低沉厚重如闷雷滚地的晦涩语言字字砸入空气：当中一名身格格外高壮雄伟、活脱是维派顶级武圣化身；另左顾右盼立于左右两翼的二位则身材较瘦削矫健许多。偏偏这三位首脑从头到脚披戴着一整套一模一样工艺极其繁复极尽华贵、肩披垂帘棱角锐刺纵横交错的礼仪神甲！反观周边其余里三层外三层静立列席的数十名格格诺众官，虽说高矮胖瘦体格各异、明显混集了不同派系族类，身上铁甲却奇异地统一净抹去了一切代表维派褐甲或辛派青绿的鲜明派系涂装色——少数人冷冷抬眸时不时偷瞄你几眼，更多则面如玄铁自始至终正眼不斜半分。"
+			"	沉默尴尬在无边风声里一分一秒拉长熬人……期间偶尔只见围观众队列中有几名代表迈前几步走到沙盘另端，同三巨头面对面压声辩驳议论些什么。你悄悄偏眸瞅了一眼静立身侧的那位护送领路大汉——只见他一双硬朗瞳仁一眨不眨死死盯死前头场中激辩，全然无暇理会你！正在此时，三巨头里其中一人忽然抬臂高声唤他迈上前，同时抬起另一手轻轻把一枚微型荒漠黄沙行星雕模稳放进光影大桌最显眼正中——分明正是昔年你二人并肩斗过巨沙虫的初遇故星！随即将领与三位主审展开一场火药味浓到几近炸裂的高烈度激辩；冷眼瞧去你忽地心惊发现：满场上下几十号格格诺大人物里，敢情竟唯独他老哥左胳膊扎着那道醒目鲜红臂章！！更教人捏冷汗的是周边密密围坐着这大群格格诺群臣，随着激辩推进脸上表情越发阴郁难看、甚至隐约透着敌意不满！"
+			"	眼看煎熬几近没完没了无休止拖下去，突然——三巨头中最壮实威武的那尊铁塔巨人猛地一停语，毫不避讳抬起一根粗铁指正正死指着你的眉心！！瞬间全场空气几乎冻结爆裂！巨人沉沉对着大众用本族重喉音宣诵数言，旋即抬掌重重朝长桌另一侧空出来的席位点指——示意你正步上前立定与三巨头面对面相对受讯！！刹那间全座高台上下千百双各异瞳仁齐刷刷如利剑聚光死盯向你孤零零身躯，那位红袖标老友则悄悄沉默退隐进旁侧人墙阴影里。"
+			choice
+				"	（昂首挺胸直迈步上前来面对三巨头。）"
+					goto trio
+				"	（僵住脚立定在原地，看他们如何落招。）"
+
+			"	你干脆两手垂下死站原地一动不动——眼下深处虎穴绝壁，哪怕乱挥半下小手指都有可能惹祸招罪。又是难熬漫长十几秒冷场，三巨头只略一互交换冷目便转身重新扑回沙盘大桌，摆弄着案面上林林总总实体行星舰模展开内部推演磋商。主光屏上来回快速翻滚大段文电影像，隔着老远你压根看不真切一个角标。熬到连自己都快泛出神游倦意之际，狂风高台骤然再一次落回死一般的冰冷静默……三巨头中有一尊沉步抬首呼唤示意，硬生生逼回你涣散神经注视沙盘中央大屏。"
+				goto "what does home mean"
+
+
+			label "trio"
+			"	凡挡在前方去路沿线的格格诺群臣纷纷自动左右分开让出笔直坦途——这一刻你宛若被千盏探照强光钉杀在银河公审中央祭台之上，冷风呼啸衬得这片无声寂静几乎震耳欲聋！！刚走到沙盘前定步，大屏上蓦地极其清晰投映出几帧来自截然不同角度及场合偷拍高清抓拍影像……主人公赫然全是你自己的座驾“<ship>”！！紧接三巨头之一微弯铁躯顺手将好几枚迷你微小行星球一一推近定位——赫然一一精确对应着你自入局至今涉足过的每一颗格格诺秘境星辰！待全场上下又憋足了十几秒压抑死寂的凝视，主审三位之中居中的一位忽然放轻声调，隔桌正对你的双目缓缓吐出了一句深沉问话："
+			"	“Eyuu udyom Gegno tyysis. Udiyh tei arrtes ofor tei piyepuo？”"
+			choice
+				"	“呃……你们是在问我对于格格诺族了解多少，还是有什么诉求？”"
+				"	“我真心希望能与格格诺族携手达成友善和解的契约。”"
+				"	“十分抱歉，我真的一个字也听不懂贵方说的话。”"
+
+			"	问完那位巨人并没有半分表情波动，只自顾低首抬手轻点电子全息沙盘大屏——屏上顿时以极沉缓优雅步调依次徐徐拉出重重往昔画卷，将你自打介入格格诺领域起闯下的几桩大案一桩不漏重现眼前："
+
+			"	首先放大显映的是一幅极度精微清晰的黄沙戈壁星球全息地貌——但明显并非最初搭车那第一颗荒沙星！旁侧悬浮着大串精密兵力图谱：清晰标示着一队维派陆战队编组、昔年那型罕见战舰剪影，并飞快滚滑过长长一列陌生字符（多半正是当日在场每名维派士兵的名讳吧！）。紧傍星名旁还附着一只缩微凶恶大沙虫图案——暗指同类恐怖猛兽果然盘踞不止一处沙漠世界。"
+				to display
+					has "Passive-Aggressive Observations: done"
+
+
+			"	你悄悄余光瞥过桌面边缘——发现角落里赫然静放着一枚极其像太阳系水星般炽热光秃的熟悉行星微缩球体（正是他们在母星本系里那颗无人老监测站荒星！），诡异的是主大屏却从头至尾半张图都没往那颗星上切过哪怕一毫秒。"
+				to display
+					has "Brief Bystander: done"
+
+
+			"	画面转瞬一变，双舰同框的高清立体投影正正叠照在桌面上摆好的成对模型上方！左边清晰是一艘当初半掩埋进流沙的经典维派战舰；而右边却是另派风格迥异却又带着几分同源血统奇观的格格诺·辛派星舰！甫见此帧图影出屏，场外人墙里陡然炸出一声压抑不住的高声悲叱狂呼（倒像发泄对某些叛逆败家子的失望怒骂！），转瞬便被三巨头冷厉喝止压平。"
+				to display
+					has "Foreign Spectator I: failed"
+
+
+			"	紧随其后大屏聚焦在最惹眼的某场冲突大事上——那回林海卫星近地轨道上方维派与辛派两大舰队摆开千军万马惨烈决死血战的惊心动魄全程实况！！连串繁杂冗长战情战绩标语伴随参战双方大舰剪影疾飞如流，周围观审众大人物顿时纷纷咬牙交头接耳低低议论抱怨、间或喉间响起阵阵克制愤哼。"
+				to display
+					has "Battle over Zydee: offered"
+
+
+			"	瞥望宏大桌盘最远梢末角，孤零零立着一只玲珑剔透微小冰月模型——除此之外屏幕依旧对这只古怪冰月只字未提。"
+				to display
+					has "Scin on Cyife: offered"
+
+			"	你抬眼迎望前方，只见三巨头目光犹如冰铸鹰隼般死死锁定在你的脸上；环绕周遭的整圈数百尊格格诺亦几乎个个摆出毫无转圜之冷峻凝重神情。大屏骤然裂作左右双栏，左徽右记下齐齐瀑泻下无边无际冗长如卷宗的滚滚评判词条！！霎时间四周彻底炸开锅般的喧哗议论潮，群臣或厉声抗议或低语交锋。正吵闹间三巨头之一骤然向前一步高声演说震慑全场——臂手频频挥指向底下情绪起伏群臣，忽又严正指回你孤立中央的身躯！纵然大半格格诺面上皆泛起掩不住的不甘焦躁与敌意怨气，三巨头强悍无匹威信仍硬生生镇住了骚动风暴。"
+				to display
+					or
+						"reputation: Gegno Vi" < 0
+						"reputation: Gegno Scin" < 0
+
+			"	随即三巨头里身躯最壮阔如巨山那尊巨人伸铁臂沉稳抓起一枚体型吓人的巍峨维派重型战舰模型，“咚”地一声重重压镇于沙盘最核心！！此模一落，周围观审人群骤然再度炸起排山倒海怒吼谴责浪潮，连同放模型那巨人自个儿亦双目冒火朝你死瞪！幸亏身畔另二位稳重同伴及时出言安抚转圜，总算再次勉强熄平风潮。"
+				to display
+					has "dead augen"
+
+
+			"	整部记录你过往行径全部档案“十宗罪”或功过履历终于尽数盘点播完。三巨头重新聚立一起面向万众高台拉开了又一轮声如洪钟庄严雄伟之总陈辞！宏亮音浪回荡于阴风狂舞的高天之巅，全场格格诺整齐如一轰然回敬以排山倒海撼天战吼与沉雄应和圣咏，随即齐刷刷复又陷入鸦雀无声寂灭！莫名诡谲的是，此刻被严严实实围拥在这片狂野礼仪当中……心头非但感受不到丝毫受辱拘押或沦为阶下囚之惊惶，反倒油然而生仿佛正站在一场外星大部落古老国民公会当中当场议政般的奇异平等尊严——莫忘了，自始至终哪怕腰间明晃晃别着枪，也没谁强缴搜走你的半分佩器！"
+			"	三巨头里身材最小巧玲珑那一位缓缓抬臂再次指回你，沉稳开口再颁一段令谕。哪怕一个字符听不懂，仅看紧接着发生这一幕便足知其中份量重若千钧——除了那个戴红箍老哥照旧留步之外，满台近百格格诺群臣竟然齐齐整齐划一齐退开数大步！！那位三巨头温和摊开双臂朝桌面上大堆精微模型及屏盘作了诚恳无比“大请随意使用施展”大礼，紧接着居然三巨头自己也一齐沉步后退远离桌面——把整个高耸神台中心彻底空荡让给孤零零一个人站在万众聚焦眼底的你！！"
+			choice
+				"	（阔步迈前至大沙盘边，尽量拿手头星海道具手势比划讲清过往一桩桩前因缘由！）"
+					goto explain
+				"	（莫搞糊涂出丑了，稳当呆立原地少动多看最安全。）"
+
+			action
+				set "gegno: no proclamation"
+			"	你索性原地立定像根木头桩子，干脆按兵不动一语不发！心底想着既然自己在人家眼皮底下本就是根惹嫌的导火索，还不如多做多错不如不动不言！一分一秒尴尬煎熬过去——整整六十秒钟内从三巨头到台边上百名精锐格格诺竟连半丝声息都不出，全都冷冷瞪大眼睛品鉴评估你这份“固执缄默态度”。终于，三巨头面不改色迈大步重新踱回桌面，整齐划一把上头一切杂乱微缩模型轻轻拨推归边腾出正位，仿佛又要演映最后一幕重头大戏。"
+				goto "what does home mean"
+
+
+			label "explain"
+			"	你深吸一口冷霾鼓足浑身勇气走近电子高台大桌！既然屏幕文字一窍不通压根没法操作点击，索性伸掌极其礼貌稳妥地一一托起桌面摆放的各类微型飞船行星雕偶逐件模拟示范——令你微感欣慰的是，全场上下包括三巨头在内居然没有一个人因为外邦凡人触碰圣模而显出半点恼怒阻止！你用尽量平缓不具任何进攻挑衅色彩的手势把小船模型轻轻拨飞移开，嘴里还试着比划着一再示意当年遇到冲突时自己都是本着善意“退避远离”为主。心底明知他们一丁点人类语言绝对听不懂，却偏偏敏锐觉察对方眼睛根本没死盯你究竟做了什么鬼动作——而是神情肃穆地在全心感应你神情流露出来那一股子不卑不亢、心无奸邪的真诚情感底色！费尽唇舌肢体表演完最后一件风波始末，你肃然退后两步让回桌边。三巨头立刻沉稳重新踱回沙盘，三人低首聚精会神相互密议点评了一轮你方才的诚恳辩白，随后动手悄然将所有杂散小行星和船模尽数清让推去桌旁，腾净中央大屏准备打出最终一幕奇观！"
+				goto "what does home mean"
+
+
+			label "what does home mean"
+			"	下一帧——屏幕中央赫然弹出一幅蓝莹莹璀璨瑰丽行星三维全息实时图影！不仅你自己瞬间魂飞天外，连环绕四周那成百上千格格诺都仿佛见鬼般齐齐猛抽冷气骚动不止！！只因大屏正正悬挂在众人瞳仁焦点的，绝不是这片异域里任何一颗格格诺荒星……而是人类万世祖宗诞育之地——太阳系母星·地球（EARTH）的高清真实全貌！！凭格格诺如今那点堪堪只在边陲摸爬滚打的技术底蕴，打死一万回也绝对不曾远渡重洋迈出自家国境门半步、更休想飞临太阳系拍回来如此详尽绝密照片！！究竟天底下何方神圣把人类母星大照偷递进了这套森严黑塔？！未容惊骇思绪理顺，方才全场始终半声未吭、最低调神秘那位三巨头老大人骤然从人群前列跨步迈出——不是走去沙盘前，而是一步步笔直冲着你正身迫近过来！！"
+			choice
+				"	（按兵不动稳若磐石站定，迎受目光检验。）"
+					goto home
+				"	（神色凛然，右手缓缓悄无声息摸贴上腰间配枪枪套扣！）"
+			"	既然连亿万光年外的老母星地球卫星影像都早握在手心里，鬼晓得这帮家伙背地里究竟暗自掌握了你与人类全族多少恐怖机密底细！你神经绷如拉满钢弓，不动声色顺手缓缓沉下右手紧护按实腰间配枪套以防万一……偏偏那位高大格格诺对你的拔枪防御动作半丝惊慌停顿都没有，依旧沉稳如山一步步踏近到你胸前一步开外，只有周围人墙里有那么一两个格格诺微皱眉宇露出一丝警戒忧虑。"
+
+			label "home"
+			"	已近到不到两米咫尺之内，那名深藏不露长老死死俯视着你一双瞳仁。随它抬掌凌空虚点，方才那幅蔚蓝美丽的地球图画之上骤然平滑滑叠盖上另一幅昏黄滚滚工业云海环绕的熟识星图——正是此刻你脚底下踩实着这颗母星“杜埃尤·艾奇星”！老者缓缓伸重指点定母星低呼：“Gegno Dueyu Eitch echre, echre isend Gegno。”指尖未停，大屏图像“啪”地再度翻切回那颗蔚蓝水球母星地球，对方再次死指回蓝球直问：“Eyuu dueyu nnepta, viehetch eyuu。”话末手指猛地朝垂直脚下石板猛顿：“Viehetch eyuu ayyr Dueyu Eitch. Udiyh tei tsider？”"
+			choice
+				"	（保持肃穆缄默，绝不轻易妄吐一字。）"
+				"	“……难道你们把‘地球（Earth）’叫成……Dueyu Earth？！”"
+					goto dueyu
+
+			"	你死抿嘴唇不作一声回话，就这么昂头毫不退让静静回望过去——那尊格格诺亦一言不发沉默对峙良久，仿佛拼命在把你眼里流露的沉默分量拆解透彻。末了它粗鼻翼里微不可察沉喷出一记浊气哼声，决绝撤步回身重站返三巨头队列。"
+				goto decision
+
+			label "dueyu"
+			"	听到这句意外的生硬母音仿诵，眼前这尊格格诺大人物猛然大幅俯下高大躯干直凑近与你同高、面上瞬间浮出一副极怪异莫测——怎么瞅都像极其不悦厌憎——的冷沉严峻脸谱！！险些吓得你魂飞魄散，连四周格格诺人堆里亦泛起几声惊呼！然而它并没有扑上咬杀，只是用极其压抑低沉、宛若猛兽自喉咙最深渊滚出来的嘶声贴耳一字一字砸落：“Eyuu idu keiou ghynem uf, ‘Dueyu.’。”话末重新挺起巍峨高身，步履缓慢稳重撤返另外二位并肩而立。"
+
+			branch "done with the gegno"
+				or
+					or
+						"reputation: Gegno Vi" <= -100
+						"reputation: Gegno Scin" <= -50
+					and
+						"reputation: Gegno Vi" < 0
+						"reputation: Gegno Scin" < 0
+						has "zydee interference"
+					and
+						has "Full Vi Backlash: offered"
+						has "dead augen"
+					and
+						"gegno: encounters" >= 6
+						has "gegno: no proclamation"
+
+
+			label "decision"
+			action
+				"reputation: Gegno" = 1
+			"	带着一种尘埃落定、仪式终章般的凛然庄重感，三巨头面向全场肃立大众振臂发表了最后一段高昂冗长总决辞！随即大屏闪现出一座冰冷宏伟深空宇宙空间站全息三视图，听见这画面一亮……广场人群瞬间炸锅掀起了一场堪称白热化的高声激辩，两拨意见分歧的格格诺大员当众争红了眼几欲吵翻天！偏在这节骨眼上，原先一直安静贴在边缘当背景板的那位红袖箍维派老领路忽地悄无声息挤靠上你肩旁轻碰一肘，神色平常地示意你跟着转身直接走向铁笼电梯——全场竟然任凭一人把你从沸腾广场眼皮底下悄悄领走、连半双眼睛都没多投送来一丝疑问！"
+			"	又是数分钟惊心动魄钢缆云雾呼啸坠落，铁笼重稳轻磕停驻冰冷山脚塔坪。岂料方才去时死寂无人的底座空地此时却赫然挤满了成百上千仰着脖子看西洋镜般的各色格格诺普通平民百姓——齐刷刷朝你跟你的黑铠领路行着古怪瞩目礼！一通晕头转向穿过人群走到座舰弦下，大脑袋嗡嗡响还没彻底消化刚刚山巅神坛到底审出了条啥荒诞玄机……便见那位沉默老兄如当年初遇黄沙一样干脆伸大掌往舱门迈步，从腰包递出一具熟悉古旧星图指南仪，指尖精准在这块小仪屏幕的另一个全新坐标角落点出一道鲜明微光印记！"
+			"	……不管究竟闹出啥结果，接下这块发亮新星路指引盘起码证实了一件事：格格诺绝还没彻底算完咱俩的这盘账呢！你随即跃进舱门开启引擎按指示新标直航起飞！"
+				launch
+
+
+			label "done with the gegno"
+			"	万事已定般，三巨头威仪并肩向众军民颁下沉雄最终宣判演词。大辞落音，满天台方圆几百人再度如听号令般骤沉死静。一旁红臂章维派领路大汉轻靠过来肘碰一记你的肩膀，稳步领着你绕过静如坟墓的人墙重登崖边铁笼升降井。数分钟后再度落地昏黑塔底荒坪——恰如降落初见那般荒凉冷死不见半人影。直把你一路稳妥送还至自家飞船登船梯下，那尊铁塔般的身影一言未发停立数丈安全线外目送你登舱升火准备离去。"
+			"	就在主舱密封口刚缓缓抬起闭合的最后那零点几秒内——你分明透过观察玻璃骇然瞥见静立砂坪上的老哥猛然沉腕高举起手里那根标志性锋锐炮矛、倒转枪身稳稳对准前方！！一道耀眼橘焰伴着震耳剧烈炸裂轰雷狂啸骤然炸起一团遮天滚滚黑烟——下一瞬就在距离<ship>护甲板侧缘仅仅不到三步远的砂石空坪上活生生炸砸出一个冒烟焦黑巨坑！！意图再直白不过了：格格诺永久向你下了逐客绝杀令！可越是寒毛倒竖反越觉得哪儿透着一丝奇谲暗语——面对这般近在咫尺的百吨死靶，那位神枪悍将偏偏像是极精密计算好了偏差般刻意打偏了这发必杀威慑炮？！……无论如何，从踏进星渊黑门起这一回次生死试炼里，你的小命其实一直就悬在这帮铁面巨人弹指一线间罢。"
+			"	纵然那记贴身威慑炮响彻九霄，真等飞船升空跃出毒气高空以后，格格诺护卫舰竟丝毫未加尾追杀咬。"
+				flee
+
+
+			label "no more gegno"
+			"	仔细权衡利弊之后你终于心灰意冷——继续死磕陪这帮油盐不进的神秘硬石头玩这套没完没了的无字天书猜哑谜游戏，纯属白费宝贵光阴与命血！哪怕费尽移山填海神功勉强换来几字通译，鬼晓得又要熬破多少头脑、拿命赌几次虎穴？……实在说，或许最初不顾警告偏要单身强落这颗甚至对傲慢夸格都爱答不理、骨子里极度排外严酷的格格诺大母星，本身就是步臭得离谱的昏招！鬼才猜得到要是头铁继续留下耗着下秒会遭哪样惨祸……"
+			"	主推进器开始低低预热轰鸣的刹那——坪边一直宛如黑岩木雕死瞪飞船的那位格格诺战士蓦然大步昂首抄起身侧那根沉重矛盾炮矛倒甩过手！！一团炙亮喷爆火球伴随着冲天翻滚浓烟瞬间掀翻砂坪——在距<ship>防热裙边几米正前方猛烈豁开一只直冒余烟的焦黑大弹坑！！纵然看去十成十是在怒斥撵滚，可转念细思却偏透出几分蹊跷荒诞：明明此前人家早已恨得巴不得将你彻底剔出世界之外，此刻偏生为你转身打算识趣走人反而震怒鸣炮？且以维派神箭手百步穿杨之功力，故意偏过一整个硕大货舰体廓炸在空地……真教人看傻了眼。万幸捡回条小命，只是早早醒觉刚才全程每寸生死早就牢牢捏在人家铁腕心头。"
+			"	纵然那记贴身威慑炮响彻九霄，真等飞船升空跃出毒气高空以后，格格诺护卫舰竟丝毫未加尾追杀咬。"
+				flee
+
+
+
+mission "Gegno Asteroid Mining Prologue"
+	landing
+	name "开采并运回 5 吨精炼铁矿石"
+	description "飞去星渊挖掘 5 吨标准高纯铁矿送交指定<destination>站坪。"
+	source "Tschyss"
+	to offer
+		has "Acquiescence: offered"
+		not "Gegno Genocide Defense: offered"
+	on offer
+		conversation
+			branch "returned"
+				has "Gegno Asteroid Mining Prologue: deferred"
+
+			"顺着新标导引飞抵这座深藏雾海之孤寂目的地——原来竟是一座庞伟恢宏到震撼眼球的太空前哨大空间站！顺便提一句，那位格格诺向导此趟倒不再固执冷冰冰站在你驾驶座正后方盯梢压迫，反倒老老实实就近挑了排闲置船员卧铺沉默盘膝打坐一路、自始至终纹丝不动直到靠站。尽管这座格格诺一族唯一举国打造出来的巍峨星港架构极其浩瀚惊人，亲脚踏进内舱方觉整站几乎早已衰败老迈半死不活：放眼浩阔无比的钢构中空大腹内，大半区竟然还停留在只架起裸露巨型管道桁架和支撑钢铁骨条的毛坯骨架阶段，全线运转器械和干活工匠稀寥到可怜；部分边陲隔舱甚至连正常大气加压都不健全——好在多亏自个穿戴着精密密封宇航服顶住缺氧。沿路稀稀落落偶遇几波搬运格格诺散工，个个垂头丧气动作滞缓，仿佛早已麻木透顶、提不起半分精气神。"
+			"	绕过重重残旧空洞长廊后，总算切进一座热热闹闹堆满货物和小型作业船只的大停泊枢纽湾。零星散落着几位拉箱卸货的壮汉或抱臂低聊的苦力。身边这名沉默引路格格诺伸爪遥指对面墙角正闪着雪花微光的一块半裂残破大显示终端面板；言罢，它回眸向你深深望来最后一眼——那一双沧桑眼神里似乎藏着千万句道不破的心照难言——紧接转身大步溶入黑暗走廊背影渐行渐远……天知道这个冒着大逆不道指责、手臂绑红巾的孤僻老兄弟在返呈“杜埃尤·艾奇星”议政神台受过那场冷酷众议之后……往后咱们还能不能在广袤冰海重逢一次？"
+			choice
+				"	（凑近去研究那块破裂的作业发布屏看看怎么用。）"
+					goto board
+				"	（先找旁边歇脚歇气的当地格格诺工友打听套套近乎。）"
+			
+			"	你试着挥手凑上前试图同港池内几个当地格格诺搬运工友搭话示好，绝大多数汉子要不就是朝你投来冷冰冰几分戒备白眼、要不干脆背过身去理都没懒得理你半声；直到其中一位实在被你缠得有些不耐烦的工头面色阴沉抬掌粗暴朝对面墙角正闪微光的裂屏怒一努嘴示意滚那边看去。"
+
+			label "board"
+			"	走近细查那台遍布蜘蛛裂纹、机壳亦遭砸瘪好几处的残破控制大屏……万幸主显像元件居然还在顽强尽职实时刷新跳出一条条任务清单！！屏幕左侧整齐绘出各款可供挖掘开采之小行星矿石矿脉标准简图，右侧则列着一道道类似计数“正”字般的奇异竖道符记！一看便心领神会——这压根是一座全自动化太空矿区外包派单终端！看来固执守旧的格格诺议政团总算勉强松开了一条细小门缝，打算冷眼瞧瞧你这个外来客到底愿不愿意老老实实凭实干劳动“出力流汗自证价值”、权当替前面唐突无礼赎点分吧。"
+			choice
+				"	（挑起一条简单的采矿活计试着接单干一回。）"
+				"	（算了，何必留这受气当廉价苦力，直接离开！）"
+					goto nothing
+			
+			label "accept"
+			"	你凑近裂屏试图破解这台老掉牙机器的操作手法；旁边好几个格格诺矿工依然虎着脸远远冷冷盯着你的蠢动作。摸索半天好不容易猜透这破面板居然还装了阻尼巨沉的老式电阻触控膜——只不过历经万古尘油糊卡滞涩，非得拿手指浑身吃奶劲狠死死捅摁下去才肯勉强跳一下确认响应。"
+			"	拼死按下第一道亮框确认后，主面板立刻稳定弹出一块富涵赤铁矿脉的小行星切面彩图、右旁整齐跟着五记代表“五标准重量单位”的刻痕横杠！虽然干苦力挖矿石听来实在不算啥能直白扒开格格诺高深内幕的捷径……可既然这是唯一敲开对方心防厚壁的门砖，撸起袖子先干起这头一桩活吧。"
+				accept
+
+			label "nothing"
+			"	思考再三你决定甩甩手不接这笔苦哈哈的差事直接转身离开。周围照常忙碌搬运货箱的格格诺众工匠仿佛面前空气飘过般头都不抬半分，各自依然如机器般闷首劳作。"
+				defer
+
+			label "returned"
+			"纵然上一遭摆摆手不欢而散，此次重飞回站依然意外畅通无阻获得靠泊许可。要不要移步再去劳务矿工悬赏大屏前瞧一瞧、顺道接一单苦力活证明实力？"
+			choice
+				"	（好，我去矿工面板看一眼接单。）"
+					goto accept
+				"	（暂时不必。）"
+					defer
+	on defer
+		set "Gegno Asteroid Mining Prologue: deferred"
+	on visit
+		dialog "再次飞稳靠妥<origin>货站停机坪，一查自家船肚才记起竟然还压根没挖满五吨纯铁矿装舱！赶紧出站飞进附近碎岩小行星带实打实采足整整 5 吨铁矿收妥入库再来交货吧！"
+	on complete
+		payment 12000
+		outfit "Iron" -5
+		conversation
+			"你听从新规专门将船改停在矿业装卸专侧泊位而非先前的礼宾大门。刚落稳闸门便早已候了一整排身披磨损陈旧锈迹工作服的格格诺壮汉苦力！众人先围着货舱定定审看片刻低语咕哝交谈一番，随后默不作声手脚极其麻利麻溜将满满矿筐搬空卸载殆尽，完事转身该干啥干啥绝不多寒暄半个字；偏在此际另一名工头模样的矮汉子走近跟前、在令你大感惊喜错愕间，居然干干脆脆向你结算支付了足足<payment>实打实工钱酬劳！！敢情这帮冷脸硬汉骨子里竟是个绝对只看实干功绩的实诚派——无论帮干活的是哪方怪异外来异族，只要踏踏实实出力交货就半分报酬都不吝啬短斤少两！"
+			"	当下起码这座冷肃古旧的星港暂时依然对你敞开大门，外加这一摊稳定零碎采矿短工差事可接。但愿日积月累凭汗水一点一滴踏实交出漂亮成绩单，总有一日这帮桀骜难驯的格格诺会真心承认阁下配得起他们眼中最有尊严的名号。"

@@ -663,7 +663,7 @@ interface "controls"
 	fill
 		from -400 48 to -270 49
 		color medium
-	"wrapped label" "Press '_x' over controls to unbind them. Controls can share the same keybind."
+	"wrapped label" "在键位上按「X」可清除绑定；不同控制动作允许共用同一按键。"
 		from -420 70 to -270 130
 		alignment right
 		color medium
@@ -1413,7 +1413,7 @@ interface "gamerules"
 	fill
 		from -400 48 to -270 49
 		color medium
-	"wrapped label" "Press '_x' over a rule to reset it to the value from the chosen preset."
+	"wrapped label" "在规则项上按「X」可将该条规则重置为所选预设方案的默认值。"
 		from -400 60 to -275 130
 		alignment right
 		color medium
@@ -1471,7 +1471,7 @@ interface "gamerules presets"
 	fill
 		from -400 48 to -270 49
 		color medium
-	"wrapped label" "Click the checkbox next to a preset to activate it."
+	"wrapped label" "勾选预设方案左侧的复选框即可启用对应规则方案。"
 		from -400 50 to -275 120
 		alignment right
 		color medium
@@ -3177,7 +3177,7 @@ interface "message log"
 	button i ""
 		center 706 -20 bottom left
 		dimensions 142 40
-	"wrapped label" "Hide less _important messages"
+	"wrapped label" "隐藏次要讯息[_i]"
 		center 714 -16 bottom left
 		width 130
 		color active

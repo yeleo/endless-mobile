@@ -1,0 +1,1652 @@
+# Copyright (c) 2022 by Saugia
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Gegno Civilians:
+
+ship "Shale"
+	sprite "ship/gegno shale"
+	thumbnail "thumbnail/gegno shale"
+	"administrative cost" 1
+	attributes
+		category "Transport"
+		licenses
+			"Gegno Civilian"
+		"cost" 148000
+		"shields" 0
+		"hull" 800
+		"required crew" 1
+		"bunks" 7
+		"mass" 114
+		"drag" 2
+		"heat dissipation" 0.73
+		"fuel capacity" 400
+		"cargo space" 54
+		"outfit space" 113
+		"weapon capacity" 0
+		"engine capacity" 58
+		weapon
+			"blast radius" 18
+			"shield damage" 40
+			"hull damage" 132
+			"hit force" 210
+	outfits
+		"C3 Scrap Cell"
+		"R01 Skirmish Battery"
+		
+		"RG15 Torch Thruster"
+		"RG15 Torch Steering"
+		"Hyperdrive"
+	engine 0 40
+	leak "leak" 50 60
+	explode "small explosion" 5
+	explode "tiny explosion" 10
+	description "当年格格诺一族历尽千难万险终得以勘明破译并安全驾驭深空超空间天然星门通道之后，先辈们当年那批体量跟移山巨岳般大到令人哭笑不得（且造价堪称国库毁灭机！）之巨无霸亚光速殖民方舟立刻显得蠢笨臃肿到寸步难行，全无半分适应敏捷跨星商贸往来的余地……恰在此时，“页岩级轻量驳船”应运而生！它在整个格格诺宇航世系里正正完美对应着人类星海遍地驰骋之经典“穿梭机”地位：灵动紧凑、皮实好用，无论捎货载客、调动军民旅人乃至运送新入伍小兵上阵……正是万千条如此不辞辛劳的袖珍小页岩日夜不停奔波穿行，才稳稳撑起了今日整个格格诺跨星大文明的基石脊梁！"
+
+ship "Dolomite"
+	sprite "ship/gegno dolomite"
+	thumbnail "thumbnail/gegno dolomite"
+	"administrative cost" 3
+	attributes
+		category "Heavy Freighter"
+		licenses
+			"Gegno Civilian"
+		"cost" 2768000
+		"shields" 0
+		"hull" 8200
+		"required crew" 9
+		"bunks" 79
+		"mass" 850
+		"drag" 6.7
+		"heat dissipation" 0.42
+		"fuel capacity" 500
+		"cargo space" 200
+		"outfit space" 152
+		"weapon capacity" 0
+		"engine capacity" 81
+		weapon
+			"blast radius" 72
+			"shield damage" 320
+			"hull damage" 620
+			"hit force" 720
+	outfits
+		"C7 Brawl Cell"
+		"R01 Skirmish Battery"
+		
+		"RG15 Torch Thruster"
+		"RG15 Torch Steering" 2
+		"Hyperdrive"
+	engine -22.5 158
+	engine 22.5 158
+	leak "leak" 60 50
+	leak "flame" 60 80
+	explode "large explosion" 14
+	explode "medium explosion" 24
+	explode "small explosion" 26
+	explode "tiny explosion" 10
+	"final explode" "final explosion medium"
+	description "身材尺码直逼一艘人类正牌标准重巡洋舰上下大小的“白云岩级运输舰”，长久以来始终稳坐格格诺海运现役大宗货轮界当之无愧绝对一哥宝座！原始图纸据考证甚至可一路追溯至整族刚刚踏出母星拓荒殖民最早黎明时代……既能塞满杂货当大力货轮，拆加座椅立刻变身能挤满几百乡亲的大型客运班轮！正因结构无比皮实万金油且全星系保有量巨大，如今无论是维派猛汉还是辛派极客都纷纷以此经典旧躯为母本大动刀斧各自魔改出满地奇特衍生作战变体。"
+
+ship "Conglomerate"
+	sprite "ship/gegno conglomerate"
+	thumbnail "thumbnail/gegno conglomerate"
+	"administrative cost" 4
+	attributes
+		category "Heavy Freighter"
+		licenses
+			"Gegno Civilian"
+		"cost" 5909000
+		"shields" 0
+		"hull" 10600
+		"required crew" 13
+		"bunks" 50
+		"mass" 1484
+		"drag" 20.9
+		"heat dissipation" 0.4
+		"fuel capacity" 500
+		"cargo space" 415
+		"outfit space" 253
+		"weapon capacity" 0
+		"engine capacity" 146
+		weapon
+			"blast radius" 124
+			"shield damage" 960
+			"hull damage" 1160
+			"hit force" 1650
+	outfits
+		"C7 Brawl Cell"
+		"C3 Scrap Cell"
+		"R02 Battlezone Battery"
+		
+		"RG18 Torch Thruster"
+		"RG15 Torch Thruster"
+		"RG18 Torch Steering"
+		"RG15 Torch Steering"
+		"Hyperdrive"
+	engine -34.5 220
+	engine 34.5 220
+	engine 15 210 0.75
+	engine -15 210 0.75
+	leak "leak" 30 40
+	leak "flame" 80 20
+	explode "huge explosion" 10
+	explode "large explosion" 30
+	explode "medium explosion" 38
+	explode "small explosion" 26
+	"final explode" "final explosion large"
+	description "伴随着扩张领地版图不断沿星系疆界急速膨胀扩展，格格诺迅速清醒发觉原本依靠笨拙高耗的老式殖民巨船简直如同拿万吨洲际客机拉煤送快递般亏到呕血，偏偏那批袖珍穿梭小页岩船舱又着实装不满日益激增的亿万吨重基建钢铁大料！于是恰好介于两极断层正中的强力大中型骨干散装运输平台——“砾岩级大型散货舰”遂应声腾空出世挑起跨界大梁！"
+
+ship "Granofel"
+	sprite "ship/gegno granofel"
+	thumbnail "thumbnail/gegno granofel"
+	"administrative cost" 3
+	attributes
+		category "Heavy Freighter"
+		licenses
+			"Gegno Civilian"
+		"cost" 5150000
+		"shields" 0
+		"hull" 8800
+		"required crew" 10
+		"bunks" 15
+		"mass" 1367
+		"drag" 16.3
+		"heat dissipation" 0.39
+		"fuel capacity" 500
+		"cargo space" 560
+		"outfit space" 230
+		"weapon capacity" 0
+		"engine capacity" 151
+		weapon
+			"blast radius" 96
+			"shield damage" 480
+			"hull damage" 860
+			"hit force" 970
+	outfits
+		"C7 Brawl Cell"
+		"R02 Battlezone Battery"
+		
+		"RG18 Torch Thruster" 2
+		"RG18 Torch Steering"
+		"Hyperdrive"
+	engine -36 114
+	engine 36 114
+	"steering engine" 94 -6 0.75
+		left
+	"steering engine" -94 -6 0.75
+		right
+	leak "leak" 20 30
+	leak "flame" 60 10
+	explode "huge explosion" 6
+	explode "large explosion" 22
+	explode "medium explosion" 30
+	explode "small explosion" 24
+	"final explode" "final explosion large"
+	description "迥异于许多惯于一船多能什么杂活都凑合干一点的普通格格诺混搭舰船，“粒岩级中型货舰”从出生画下第一笔龙骨那一刻起便死心塌地只咬死一个纯粹绝不折衷唯一死目标——把每一毫多余空间榨干极致专供吞装万吨惊人矿产货物！！别说豪华观光客厢或舒适长途旅伴卧铺，船上连多塞半条给外搭随行人员休息多余硬木铺板都统统狠心剃得干干净净，只严丝合缝卡够维持船只飞行的标配定员席！平日大抵成群结队紧盯满负荷狂拉滚烫原始矿石连同提炼重金属锭往返各重工业基地炼钢厂之间；遇上长线远征深岩采矿作业时，亦常看见精明船主派上一艘体量雄阔它充当大屁股跟班移动粮库贴紧采矿母船收集满地碎石延长滞空作业！除却开矿拉铁外，帝国新建超级大工程调集海量化石混凝土金属大梁同样全然倚仗这种忠厚实干铁驴！"
+
+ship "Gypsum"
+	sprite "ship/gegno gypsum"
+	thumbnail "thumbnail/gegno gypsum"
+	"administrative cost" 2
+	attributes
+		category "Light Freighter"
+		licenses
+			"Gegno Civilian"
+			"Gegno Driller"
+		"cost" 1692000
+		"shields" 0
+		"hull" 5500
+		"required crew" 5
+		"bunks" 9
+		"mass" 540
+		"drag" 3.9
+		"heat dissipation" 0.62
+		"fuel capacity" 600
+		"cargo space" 160
+		"outfit space" 240
+		"weapon capacity" 42
+		"engine capacity" 120
+		"drill port" 1
+		"drill lock" -1
+		weapon
+			"blast radius" 72
+			"shield damage" 320
+			"hull damage" 620
+			"hit force" 720
+	outfits
+		"Excavator"
+		"C7 Brawl Cell"
+		"R01 Skirmish Battery"
+		
+		"RG18 Torch Thruster"
+		"RG15 Torch Steering"
+		"RG18 Torch Steering"
+		"Hyperdrive"
+	engine 0 124
+	gun 0 -117 Excavator
+	leak "leak" 60 50
+	leak "flame" 60 80
+	explode "large explosion" 14
+	explode "medium explosion" 24
+	explode "small explosion" 26
+	explode "tiny explosion" 10
+	"final explode" "final explosion medium"
+	description "为勉力填饱整个帝国日夜狂飙暴食各类原矿工业血槽无底巨口，格格诺矿政总署狠心专门批建了一代专攻狂暴剥矿之特化神车级别——“石膏级采矿勤务艇”！！从审美看压根别想在它身上找到半寸流畅优雅线条：说透了它活脱就是把一门大口径开山破岩猛钻、外挂几只铁皮大矿筐、屁股勉强糊上引擎再顶前一间光秃秃窄窄驾驶舱勉强粗暴电焊绑在一块！！成本低廉到发指、船坞流水线三天搓出两艘且极易大拆大修！"
+	description "	老实说，向来不善轻灵高机动的格格诺粗笨推进器实在很难撵得上那些在外太空翻滚如飞快跑逃命的高速狂飙硬岩小行星……可是死脑筋工程队愣是不肯为了追石头去咬牙塞大块头大功率昂贵大引擎，反手别出心裁搞出了一个极其暴躁简单粗暴极客解——直接在船鼻头狠狠硬怼上那套能几秒钟内活生生撕粉撕碎一颗小陨铁的狂暴超大型‘碎岩破掘大钻机’！！只要勉强凑着矿头蹭贴着目标陨石边皮擦过哪怕短短三两秒钟工夫……全颗岩体直接碎粉榨汁吸入肚子完事，哪儿用得着跟在屁股后头追马拉松跑圈呢？！"
+
+ship "Corundum"
+	sprite "ship/gegno corundum"
+	thumbnail "thumbnail/gegno corundum"
+	"administrative cost" 2
+	attributes
+		category "Light Freighter"
+		licenses
+			"Gegno Civilian"
+			"Gegno Driller"
+		"cost" 2465000
+		"shields" 0
+		"hull" 5400
+		"required crew" 6
+		"bunks" 9
+		"mass" 630
+		"drag" 4.5
+		"heat dissipation" 0.64
+		"fuel capacity" 600
+		"cargo space" 140
+		"outfit space" 316
+		"weapon capacity" 64
+		"engine capacity" 162
+		"drill spar" 2
+		weapon
+			"blast radius" 84
+			"shield damage" 410
+			"hull damage" 710
+			"hit force" 800
+	outfits
+		"Burrower" 2
+		"C3 Scrap Cell"
+		"C7 Brawl Cell"
+		"R01 Skirmish Battery"
+		
+		"RG18 Torch Thruster"
+		"RG18 Torch Steering" 2
+		"Hyperdrive"
+	engine 58 -58
+	engine -58 -58
+	"steering engine" 58 -58
+		left
+	"steering engine" -58 -58
+		right
+	gun 9 -132
+		parallel
+		over
+	gun -9 -132
+		parallel
+		over
+	leak "leak" 50 60
+	leak "flame" 70 70
+	explode "large explosion" 16
+	explode "medium explosion" 22
+	explode "small explosion" 28
+	explode "tiny explosion" 12
+	"final explode" "final explosion medium"
+	description "虽然经久耐用老“石膏级”已经兢兢业业统御了格格诺好几代矿业天下，然而着眼于科技树日新月异爆裂攀升新时代，工程师终于还是拍板推出了拥有极高灵活可换装模块化架构之划时代旗舰新一代——“刚玉级主力战列/超采掘舰”！传承自“石膏”大兄之实干思路却远超前辈格局：整船主龙骨彻底打通改造为同时可左右灵活挂设、随时按将来发现何等新鲜尖端黑科技奇门采掘道具顺滑抽换升级之双管齐下可调神座！！"
+	description "	虽说结构限制令“刚玉级”痛失硬塞那门硕大暴力‘重型碎岩钻’的狂野资格，作为黄金补偿——其腹部引擎舱容竟然生生翻倍超越石膏老前辈整整两倍！！加之双臂搭载可随时无缝抽插换代的超前模块化通用特种挂载接口，令这座强悍新生代采掘母舰拥有了随时紧跟格格诺未来科技树持续狂飙进化的无穷潜力空间！"
+
+ship "Corundum" "Corundum (Torch)"
+	outfits
+		"Ion Torch" 2
+		"C3 Scrap Cell"
+		"C7 Brawl Cell"
+		"R01 Skirmish Battery"
+		
+		"RG18 Torch Thruster"
+		"RG18 Torch Steering" 2
+		"Hyperdrive"
+
+ship "Protolith"
+	sprite "ship/gegno protolith"
+	thumbnail "thumbnail/gegno protolith"
+	"administrative cost" 17
+	attributes
+		category "Heavy Freighter"
+		"cost" 115700000
+		"shields" 0
+		"hull" 48600
+		"required crew" 402
+		"bunks" 4040
+		"mass" 10885
+		"drag" 131
+		"heat dissipation" 0.18
+		"fuel capacity" 2100
+		"cargo space" 1160
+		"outfit space" 942
+		"weapon capacity" 0
+		"engine capacity" 480
+		weapon
+			"blast radius" 360
+			"shield damage" 1860
+			"hull damage" 2400
+			"hit force" 2720
+	outfits
+		"C7 Brawl Cell" 2
+		"C3 Scrap Cell" 2
+		"R03 Warforge Battery" 2
+
+		"RG3 Torch Thruster" 4
+		"RG3 Torch Steering" 2
+	"steering engine" 87 -289 0.5
+		angle -90
+		left
+	"steering engine" -87 -289 0.5
+		angle 90
+		right
+	"steering engine" 97 214 0.5
+		angle -90
+		right
+	"steering engine" -97 214 0.5
+		angle 90
+		left
+	engine 76 365
+	engine -76 365
+	engine 46 366
+	engine -46 366
+	leak "leak" 40 50
+	leak "flame" 40 70
+	leak "big leak" 60 40
+	explode "huge explosion" 34
+	explode "large explosion" 38
+	explode "medium explosion" 46
+	explode "small explosion" 42
+	"final explode" "final explosion large"
+	description "宛如自沉睡太古尘封历史书中活脱脱飘出来一艘沧桑幽灵孤舟——“原岩级”乃是昔日人类至今还难窥底细那场格格诺星际黎明征程时代留存下来最后一代宏大亚光速“跨世代殖民方舟母舰”残存遗老！！伴随后来高超便携超空间引擎大白天下且小巧快捷的新一代常规远洋穿梭巨轮遍地开花，动辄臃肿如浮空大陆般庞大沉重“原岩级”早已彻底退出主流现役军商名录；目前整个星海间侥幸逃过拆船高炉侥幸留喘仅有的寥寥几尊硕大老古董，要嘛作为纪念圣物静静封存博物馆供人瞻仰，至多偶尔还有少数倔强老水手开着它勉强在母恒星系“霍特斯尔”近几颗老卫星间拉两趟重货跑跑圈。"
+
+# Gegno Vi:
+
+ship "Dunite"
+	sprite "ship/gegno dunite"
+	thumbnail "thumbnail/gegno dunite"
+	"administrative cost" 1
+	attributes
+		category "Interceptor"
+		licenses
+			"Vi Evocati"
+		"cost" 50000
+		"shields" 0
+		"hull" 500
+		"required crew" 1
+		"bunks" 1
+		"mass" 109
+		"drag" 0.63
+		"heat dissipation" 0.86
+		"fuel capacity" 1
+		"cargo capacity" 1
+		"outfit space" 115
+		"weapon capacity" 22
+		"engine capacity" 56
+		weapon
+			"blast radius" 10
+			"shield damage" 20
+			"hull damage" 100
+			"hit force" 100
+	outfits
+		"Irate Cannon"
+		"Savagery Bludgeon"
+		
+		"C3 Scrap Cell"
+		"R01 Skirmish Battery"
+		"Savagery Pike"
+
+		"RG15 Torch Thruster"
+		"RG15 Torch Steering"
+	engine 0 40
+	gun -3 -80 "Savagery Bludgeon"
+	gun 4.5 -60 "Irate Cannon"
+	leak "leak" 40 20
+	explode "small explosion" 4
+	explode "tiny explosion" 8
+	description "“橄榄岩级轻战舰”简直堪称格格诺·维派战文化里极尽狂热执念造出的一件奇诡孤品怪物——通体打造纯粹死磕着维派血性男人最痴迷之单对单死斗竞技！仔细瞅那结构压根没有任何结构力学严谨审美可言，活脱脱就像几个喝醉了酒的狂躁铁匠大吼着顺手把一台推进器、一块大电池、一间铁包皮窄驾驶窝外加一挺“暴躁火炮”粗暴野蛮地电焊拼成一团勉强飞天！！全船最令人眼角猛跳惊骇的，还要算死硬并排斜插溶接在那门主炮侧沿那一根长如长矛的实心钝铁冲撞猛棍——在铁血一对一决斗撞击比武时专用来像中世纪骑士长枪般正面冲撞狠怼粉碎死敌铁甲！！"
+	description "	全副身躯既塞得如此支离破碎乱七八糟、压根没给昂贵跨星空间引擎留半毫娇贵安置缝隙——自然，狂傲“橄榄岩级”连跃迁发动机影儿都装不进半个，注定一辈子只能老老实实窝在单颗行星或者母恒星系里绕圈拼杀决死。"
+
+ship "Augen"
+	sprite "ship/gegno augen"
+	thumbnail "thumbnail/gegno augen"
+	"administrative cost" 24
+	attributes
+		category "Superheavy"
+		licenses
+			"Vi Lord"
+		"cost" 58800000
+		"shields" 0
+		"hull" 167000
+		"required crew" 280
+		"bunks" 360
+		"mass" 14615
+		"drag" 120
+		"heat dissipation" 0.17
+		"fuel capacity" 500
+		"cargo space" 84
+		"outfit space" 1868
+		"weapon capacity" 1073
+		"engine capacity" 460
+		weapon
+			"blast radius" 450
+			"shield damage" 2000
+			"hull damage" 2700
+			"hit force" 2100
+	outfits
+		"Choleric Cannon"
+		"Irate Cannon" 17
+		"Ballistic Cannon Turret" 6
+		"Choleric Cannon Turret" 2
+		"Irate Cannon Turret"
+
+		"C17 Warzone Core"
+		"C27 Campaign Core"
+		"R04 Crusade Battery"
+		"Savagery Pike" 280
+		"Irate Carronade" 4
+		
+		"RG3 Torch Thruster" 4
+		"RG3 Torch Steering" 2
+		"Hyperdrive"
+	engine 94 302
+	engine 60 372
+	engine -80 206
+	engine -40 268
+	"steering engine" 94 302
+		left
+	"steering engine" 60 372
+		left
+	"steering engine" -80 206
+		right
+	"steering engine" -40 268
+		right
+	"steering engine" 132 95
+		angle -60
+		zoom 0.3
+		right
+	"steering engine" 131 125
+		zoom 0.3
+		angle -60
+		right
+	"steering engine" -126 103
+		zoom 0.3
+		angle 65
+		left
+	"steering engine" -125 131
+		zoom 0.3
+		angle 65
+		left
+	gun 58 -385 "Choleric Cannon"
+	gun -29 -378.5 "Irate Cannon"
+	gun -35.5 -373.5 "Irate Cannon"
+	gun -42.5 -367.5 "Irate Cannon"
+	gun 100.5 -309 "Irate Cannon"
+		parallel
+		angle 40
+	gun -85.5 -309.5 "Irate Cannon"
+		parallel
+		angle -43
+	gun 116.5 -200.5 "Irate Cannon"
+		parallel
+		angle 90
+	gun 116.5 -195.5 "Irate Cannon"
+		parallel
+		angle 90
+	gun -121.5 -115.5 "Irate Cannon"
+		parallel
+		angle -90
+	gun -121 -109.5 "Irate Cannon"
+		parallel
+		angle -90
+	gun 127 -37.5 "Irate Cannon"
+		parallel
+		angle 85
+	gun -134.5 33.5 "Irate Cannon"
+		parallel
+		angle -90
+	gun -134.5 39 "Irate Cannon"
+		parallel
+		angle -90
+	gun -119 140.5 "Irate Cannon"
+		parallel
+		angle -115
+	gun 114 186.5 "Irate Cannon"
+		parallel
+		angle 90
+	gun 114 192 "Irate Cannon"
+		parallel
+		angle 90
+	gun -58.5 256 "Irate Cannon"
+		parallel
+		angle -150
+	gun 88.5 334 "Irate Cannon"
+		parallel
+		angle 155
+	turret 13 -297.5 "Ballistic Cannon Turret"
+	turret 13 -212 "Ballistic Cannon Turret"
+	turret 27 -122.5 "Ballistic Cannon Turret"
+	turret 27 140.5 "Ballistic Cannon Turret"
+	turret 17.5 229 "Ballistic Cannon Turret"
+	turret 17.5 317 "Ballistic Cannon Turret"
+	turret 92 -208 "Choleric Cannon Turret"
+	turret -81.5 -25.5 "Irate Cannon Turret"
+	turret -81.5 100 "Choleric Cannon Turret"
+	leak "leak" 50 50
+	leak "flame" 80 140
+	explode "huge explosion" 36
+	explode "large explosion" 40
+	explode "medium explosion" 60
+	explode "small explosion" 20
+	explode "tiny explosion" 60
+	"final explode" "final explosion large"
+	description "威名赫赫的“眼球岩级战列舰”实则是维派军事史上一代沉眠秘辛重炮巨物——当年立项初衷纯粹旨在打造一座足以凌空撑起满排超重口径“实弹加农巨炮”移动海上浮堡！整舰曾经绝密藏匿在“恩比星”深邃大峡谷地下秘密军工船坞里悄无声息打造了许多漫长年月，中途数度甚至险些因内政反复争吵而全面无限期搁置停摆……直到近年来同极端激进“辛派”爆发了刺刀见红之大规模内战血拼才终于咬牙抢工火线竣工出厂。虽若拿到如今一线新锐战阵来较量颇显略带陈旧笨拙古风，依然是不容轻易贴脸直撄其锋之恐怖海上大杀器。"
+	description "	其实当年秘密造舰黑计划最初原本拟定的是一对并肩齐飞镇压寰宇之威猛孪生姐妹大舰队蓝图；鬼知道怎么搞的，另一艘绝密重型姐妹舰全套施工原始总设计图竟在早期保密阶段离奇蒸发失踪得干干净净，至今下落成谜毫无踪影。"
+
+ship "Slate"
+	sprite "ship/gegno slate"
+	thumbnail "thumbnail/gegno slate"
+	"administrative cost" 1
+	attributes
+		category "Light Freighter"
+		licenses
+			"Vi Evocati"
+		"cost" 169000
+		"shields" 0
+		"hull" 1000
+		"required crew" 1
+		"bunks" 4
+		"mass" 140
+		"drag" 2.2
+		"heat dissipation" 0.73
+		"fuel capacity" 400
+		"cargo space" 81
+		"outfit space" 122
+		"weapon capacity" 0
+		"engine capacity" 58
+		weapon
+			"blast radius" 18
+			"shield damage" 40
+			"hull damage" 132
+			"hit force" 210
+	outfits
+		"C3 Scrap Cell"
+		"R01 Skirmish Battery"
+		"Savagery Pike" 1
+		
+		"RG15 Torch Thruster"
+		"RG15 Torch Steering"
+		"Hyperdrive"
+	engine 0 40
+	leak "leak" 60 50
+	explode "small explosion" 5
+	explode "tiny explosion" 10
+	description "出自好斗格格诺·维派铁汉巧手改造的“板岩级轻量驳船”，本质上即是拿温和通用原版民用“页岩级”套上几层加厚铁板、硬生生撑大肚腹内宽敞容积而成的硬核军用改型！正如每一艘打上维派烙印的铁船一脉相承：为契合塞下魁梧雄健的维派高大躯体，全船尺度略微膨胀饱满了一圈，既装得进几名新兵雏鹰战士随行出操训练，顺手也能多囤塞上一截相当扎实的战备军火杂货！"
+
+ship "Schist"
+	sprite "ship/gegno schist a"
+	thumbnail "thumbnail/gegno schist a"
+	"administrative cost" 4
+	attributes
+		category "Heavy Freighter"
+		licenses
+			"Vi Evocati"
+		"cost" 3737000
+		"shields" 0
+		"hull" 10700
+		"required crew" 23
+		"bunks" 73
+		"mass" 950
+		"drag" 8.5
+		"heat dissipation" 0.5
+		"fuel capacity" 500
+		"cargo space" 140
+		"outfit space" 298
+		"weapon capacity" 100
+		"engine capacity" 96
+		weapon
+			"blast radius" 71
+			"shield damage" 310
+			"hull damage" 660
+			"hit force" 700
+	outfits
+		"Irate Cannon" 6
+		"Irate Cannon Turret"
+		
+		"C7 Brawl Cell"
+		"R02 Battlezone Battery"
+		"Savagery Pike" 23
+		"Irate Carronade"
+		
+		"RG18 Torch Thruster"
+		"RG18 Torch Steering"
+		"Hyperdrive"
+	engine 0 153.5
+	gun -16.5 -181.5 "Irate Cannon"
+	gun 16.5 -181.5 "Irate Cannon"
+	gun 44.5 -81 "Irate Cannon"
+		parallel
+		angle 80
+	gun -44.5 -81 "Irate Cannon"
+		parallel
+		angle -80
+	gun 56.5 30.5 "Irate Cannon"
+		parallel
+		angle 112
+	gun -56.5 30.5 "Irate Cannon"
+		parallel
+		angle -112
+	turret 0 -139.5 "Irate Cannon Turret"
+	leak "leak" 60 50
+	leak "flame" 60 80
+	explode "large explosion" 10
+	explode "medium explosion" 25
+	explode "small explosion" 25
+	explode "tiny explosion" 10
+	"final explode" "final explosion medium"
+	description "脱胎于经典民用老大哥“白云岩级运输舰”，硬核“片岩级”堪称维派常备野战军里当之无愧的通用全能主战运输车！它不仅腹中颇宽能一口吞下成吨军粮弹药补给，内部密布坚固铁铺更能一次性齐齐整整搭载起一整个满编百人级精锐重步兵战斗排赶赴前线！长年累月充当替边疆战火一线运送热血新丁赴死、并护载功成勋重老英雄荣归故里主力大班车。"
+	description "	诚然，单论凶猛炮力对比维派那些纯血主力重铁怪显得颇有逊色，精明多疑维派设计组依然顺手给“片岩”车头死死嵌进了并列双联前向实弹机炮连同一尊可旋转大炮塔——确保一旦在星海孤途撞上偷袭狗盗随时敢亮出獠牙正面痛揍！同时左右两肋更是狡黠倾斜外装了数门偏角副卫防炮，严严实实封死那些自恃灵活轻小快艇试图切入盲区偷袭绕背之非分妄念。"
+
+ship "Schist" "Schist (Light Load)"
+	sprite "ship/gegno schist b"
+	thumbnail "thumbnail/gegno schist b"
+	add attributes
+		"mass" 33
+		"drag" 0.15
+		"cargo space" 25
+
+ship "Schist" "Schist (Heavy Load)"
+	sprite "ship/gegno schist c"
+	thumbnail "thumbnail/gegno schist c"
+	add attributes
+		"bunks" -12
+		"mass" 57
+		"drag" 0.3
+		"cargo space" 49
+
+ship "Rhyolite"
+	sprite "ship/gegno rhyolite"
+	thumbnail "thumbnail/gegno rhyolite"
+	"administrative cost" 1
+	attributes
+		category "Interceptor"
+		licenses
+			"Vi Centurion"
+		"cost" 1165000
+		"shields" 0
+		"hull" 4000
+		"required crew" 5
+		"bunks" 9
+		"mass" 225
+		"drag" 4
+		"heat dissipation" 0.64
+		"fuel capacity" 400
+		"cargo space" 30
+		"outfit space" 220
+		"weapon capacity" 78
+		"engine capacity" 100
+		weapon
+			"blast radius" 28
+			"shield damage" 190
+			"hull damage" 360
+			"hit force" 330
+	outfits
+		"Irate Cannon" 4
+		
+		"C7 Brawl Cell"
+		"R02 Battlezone Battery"
+		"Savagery Pike" 5
+		
+		"RG18 Torch Thruster"
+		"RG18 Torch Steering"
+		"Hyperdrive"
+	engine -28.5 61.5
+	engine 28.5 61.5
+	gun -43.5 -15 "Irate Cannon"
+	gun 43.5 -15 "Irate Cannon"
+	gun -52 -11 "Irate Cannon"
+	gun 52 -11 "Irate Cannon"
+	leak "leak" 50 40
+	leak "flame" 40 70
+	explode "medium explosion" 10
+	explode "small explosion" 15
+	explode "tiny explosion" 10
+	"final explode" "final explosion small"
+	description "绝密原型高速拦截猛虎——“流纹岩级”出自与当家战舰“榴辉岩”、“闪长岩”完全同一座明星主力造船厂之手，是维派军工近期力推小巧狠辣轻量杀手试验星！！迄今出厂总数量极其罕见寥寥无几，当前飞在天上的少数幸运座驾几乎清一色全掌握在负责极限实测新舰性能的试飞王牌尖兵或者财大气粗私人贵族老将手心里。"
+
+ship "Eclogite"
+	sprite "ship/gegno eclogite"
+	thumbnail "thumbnail/gegno eclogite"
+	"administrative cost" 2
+	attributes
+		category "Light Warship"
+		licenses
+			"Vi Centurion"
+		"cost" 2500000
+		"shields" 0
+		"hull" 6900
+		"required crew" 9
+		"bunks" 12
+		"mass" 415
+		"drag" 4.6
+		"heat dissipation" 0.56
+		"fuel capacity" 400
+		"cargo space" 70
+		"outfit space" 285
+		"weapon capacity" 96
+		"engine capacity" 94
+		weapon
+			"blast radius" 36
+			"shield damage" 210
+			"hull damage" 490
+			"hit force" 470
+	outfits
+		"Choleric Cannon"
+		"Irate Cannon" 4
+		
+		"C7 Brawl Cell"
+		"R03 Warforge Battery"
+		"Savagery Pike" 9
+		
+		"RG18 Torch Thruster"
+		"RG18 Torch Steering"
+		"Hyperdrive"
+	engine 0 82
+	gun 0 -98 "Choleric Cannon"
+	gun -11.5 -53 "Irate Cannon"
+	gun 11.5 -53 "Irate Cannon"
+	gun -11.5 -29 "Irate Cannon"
+	gun 11.5 -29 "Irate Cannon"
+	leak "leak" 60 50
+	leak "flame" 50 80
+	explode "medium explosion" 10
+	explode "small explosion" 20
+	explode "tiny explosion" 15
+	"final explode" "final explosion small"
+	description "在习惯崇尚巨舰大炮如山脊纵列推进的维派钢铁海运风尚之外，近期另一家雄心勃勃新锐军事巨厂却骤然掀起了一场凌厉截然不同风格设计暗潮——诞生出当前维派现役序列里最新鲜烫手绝杀黑马：“榴辉岩级重炮艇”！！整船里三层外三层狂妄塞满骇人稠密的重火炮挂点，偏偏还附带了大块头战列舰做梦都抢不来的敏捷灵巧瞬变机动能力！！完美定位纯粹充当亡命游击突击大杀器：猛然飙突切入敌人盾防死角狂风暴雨倾泻毁天灭地重磅金属全炮齐射，紧接着立刻干净利落甩尾闪退调整好站位伺机劈落第二刀绝杀！"
+
+ship "Diorite"
+	sprite "ship/gegno diorite"
+	thumbnail "thumbnail/gegno diorite"
+	"administrative cost" 2
+	attributes
+		category "Medium Warship"
+		licenses
+			"Vi Centurion"
+		"cost" 3350000
+		"shields" 0
+		"hull" 7900
+		"required crew" 14
+		"bunks" 29
+		"mass" 549
+		"drag" 7.54
+		"heat dissipation" 0.56
+		"fuel capacity" 500
+		"cargo space" 40
+		"outfit space" 453
+		"weapon capacity" 195
+		"engine capacity" 140
+		weapon
+			"blast radius" 90
+			"shield damage" 540
+			"hull damage" 770
+			"hit force" 810
+	outfits
+		"Choleric Cannon" 3
+		"Choleric Cannon Turret" 2
+		
+		"C17 Warzone Core"
+		"R02 Battlezone Battery"
+		"Savagery Pike" 14
+		"Irate Carronade"
+		
+		"RG18 Torch Thruster"
+		"RG3 Torch Steering"
+		"Hyperdrive"
+	engine -19.5 132
+	engine 0 137
+	engine 19.5 132
+	gun -6 -160 "Choleric Cannon"
+	gun 6 -160 "Choleric Cannon"
+	gun 0 116 "Choleric Cannon"
+		angle 180
+	turret -19.5 -63 "Choleric Cannon Turret"
+	turret 19.5 -63 "Choleric Cannon Turret"
+	leak "leak" 30 50
+	leak "flame" 50 90
+	explode "large explosion" 9
+	explode "medium explosion" 15
+	explode "small explosion" 20
+	explode "tiny explosion" 17
+	"final explode" "final explosion medium"
+	description "延续一脉承自神勇爆款“榴辉岩级”追求的极速灵巧缠斗绝技——由另家精锐厂工秘密精造的敏捷“闪长岩级护卫舰”更将身法机动性死磕到超越常规同吨位所有笨重维派姐妹之上！！实战演练时凭借凌厉得可怕变向敏捷轻松咬死同等级任何对手屁股后门死打不放，甚至逼急了连迎战小巧一圈敏捷敌机照样游刃有余不落下风！"
+
+ship "Diorite" "Diorite (Ballistic)"
+	outfits
+		"Ballistic Cannon" 2
+		
+		"C7 Brawl Cell" 2
+		"R01 Skirmish Battery"
+		
+		"RG18 Torch Thruster"
+		"RG3 Torch Steering"
+		"RG15 Torch Steering"
+		"Hyperdrive"
+
+ship "Hornfel"
+	sprite "ship/gegno hornfel a"
+	thumbnail "thumbnail/gegno hornfel a"
+	"administrative cost" 5
+	attributes
+		category "Medium Warship"
+		licenses
+			"Vi Centurion"
+		"cost" 5052000
+		"shields" 0
+		"hull" 14600
+		"required crew" 32
+		"bunks" 48
+		"mass" 1489
+		"drag" 10.1
+		"heat dissipation" 0.38
+		"fuel capacity" 600
+		"cargo space" 120
+		"outfit space" 508
+		"weapon capacity" 240
+		"engine capacity" 94
+		weapon
+			"blast radius" 90
+			"shield damage" 600
+			"hull damage" 840
+			"hit force" 900
+	outfits
+		"Irate Cannon" 10
+		"Choleric Cannon Turret" 2
+		
+		"C17 Warzone Core"
+		"R03 Warforge Battery"
+		"Savagery Pike" 32
+		"Irate Carronade" 2
+		
+		"RG18 Torch Thruster"
+		"RG18 Torch Steering"
+		"Hyperdrive"
+	engine -18 193
+	engine 18 193
+	gun 18.5 -220 "Irate Cannon"
+	gun -18.5 -220 "Irate Cannon"
+	gun -24.5 -208 "Irate Cannon"
+	gun 24.5 -208 "Irate Cannon"
+	gun 29 -120 "Irate Cannon"
+		parallel
+		angle 60
+	gun -29 -107.5 "Irate Cannon"
+		parallel
+		angle -60
+	gun -38 -1.5 "Irate Cannon"
+		parallel
+		angle -90
+	gun 40.5 30 "Irate Cannon"
+		parallel
+		angle 90
+	gun -29 141.5 "Irate Cannon"
+		parallel
+		angle -135
+	gun 29 120.5 "Irate Cannon"
+		parallel
+		angle 135
+	turret 0 -111 "Choleric Cannon Turret"
+	turret 0 -42 "Choleric Cannon Turret"
+	leak "leak" 60 50
+	leak "flame" 60 80
+	explode "large explosion" 10
+	explode "medium explosion" 25
+	explode "small explosion" 25
+	explode "tiny explosion" 10
+	"final explode" "final explosion medium"
+	description "皮实稳健、火力威猛且百折不屈之全能铁马——“角岩级装甲炮艇”堪称撑起整个格格诺·维派大海军日常铁血战线运作的真正脊梁基石中军！体型大小拿捏绝佳、冲刺速度颇合拍且一身武器硬得足叫强敌头疼不已；最令一线大将拍案赞不绝口的当属它周身密布多极外挂适配挂锁——前线缺粮少弹药之际只须快速挂入标准货运外挂罐舱，堂堂炮艇瞬息变身强行武装高速抢险运补车！而另一些战团军官更是爽快直接将挂架全撤反手狂塞塞爆额外几门巨炮火筒上阵暴力轰杀！！如此刚猛与万用绝佳融一使得“角岩”一跃成为整个维派军队里最受全军将领宠爱的万金油明星座驾。"
+
+ship "Hornfel" "Hornfel (Light Load)"
+	sprite "ship/gegno hornfel b"
+	thumbnail "thumbnail/gegno hornfel b"
+	add attributes
+		"mass" 64
+		"drag" 0.64
+		"cargo space" 40
+
+ship "Hornfel" "Hornfel (Heavy Load)"
+	sprite "ship/gegno hornfel c"
+	thumbnail "thumbnail/gegno hornfel c"
+	add attributes
+		"mass" 112
+		"drag" 1.12
+		"cargo space" 80
+
+ship "Hornfel" "Hornfel (Heavy Weapons)"
+	sprite "ship/gegno hornfel d"
+	thumbnail "thumbnail/gegno hornfel d"
+	add attributes
+		"mass" 108
+		"drag" 2.1
+		"cargo space" -70
+		"outfit space" 20
+		"weapon capacity" 70
+	outfits
+		"Choleric Cannon" 2
+		"Irate Cannon" 8
+		"Choleric Cannon Turret" 2
+		"Irate Cannon Turret"
+		
+		"C17 Warzone Core"
+		"R03 Warforge Battery"
+		
+		"RG18 Torch Thruster"
+		"RG18 Torch Steering"
+		"Hyperdrive"
+	gun 18.5 -220 "Choleric Cannon"
+	gun -18.5 -220 "Choleric Cannon"
+	gun -24.5 -208 "Irate Cannon"
+	gun 24.5 -208 "Irate Cannon"
+	gun 29 -120 "Irate Cannon"
+		parallel
+		angle 60
+	gun -29 -107.5 "Irate Cannon"
+		parallel
+		angle -60
+	gun -38 -1.5 "Irate Cannon"
+		parallel
+		angle -90
+	gun 40.5 30 "Irate Cannon"
+		parallel
+		angle 90
+	gun -29 141.5 "Irate Cannon"
+		parallel
+		angle -135
+	gun 29 120.5 "Irate Cannon"
+		parallel
+		angle 135
+	turret 0 -174 "Irate Cannon Turret"
+	turret 0 -111 "Choleric Cannon Turret"
+	turret 0 -42 "Choleric Cannon Turret"
+
+ship "Gneiss"
+	plural "Gneiss"
+	sprite "ship/gegno gneiss"
+	thumbnail "thumbnail/gegno gneiss"
+	"administrative cost" 7
+	attributes
+		category "Heavy Warship"
+		licenses
+			"Vi Lord"
+		"cost" 15066000
+		"shields" 0
+		"hull" 26300
+		"required crew" 112
+		"bunks" 162
+		"mass" 2718
+		"drag" 24.5
+		"heat dissipation" 0.22
+		"fuel capacity" 500
+		"cargo space" 95
+		"outfit space" 841
+		"weapon capacity" 504
+		"engine capacity" 150
+		weapon
+			"blast radius" 150
+			"shield damage" 1150
+			"hull damage" 1570
+			"hit force" 1200
+	outfits
+		"Irate Cannon" 12
+		"Ballistic Cannon Turret" 3
+		
+		"C17 Warzone Core"
+		"R04 Crusade Battery"
+		"Savagery Pike" 112
+		"Irate Carronade" 3
+		
+		"RG3 Torch Thruster"
+		"RG3 Torch Steering"
+		"Hyperdrive"
+	engine 0 270
+	gun -17 -286 "Irate Cannon"
+	gun 17 -286 "Irate Cannon"
+	gun -23 -270.5 "Irate Cannon"
+	gun 23 -270.5 "Irate Cannon"
+	gun -38.5 -192.5 "Irate Cannon"
+		parallel
+		angle -60
+	gun 39 -185 "Irate Cannon"
+		parallel
+		angle 60
+	gun 46.5 -66.5 "Irate Cannon"
+		parallel
+		angle 90
+	gun -58 -14 "Irate Cannon"
+		parallel
+		angle -40
+	gun -69.5 5.5 "Irate Cannon"
+		parallel
+		angle -95
+	gun 65.5 9.5 "Irate Cannon"
+		parallel
+		angle 45
+	gun 66 87 "Irate Cannon"
+		parallel
+		angle 135
+	gun -55.5 133.5 "Irate Cannon"
+		parallel
+		angle -135
+	turret 0 -97.5 "Ballistic Cannon Turret"
+	turret 0 -23 "Ballistic Cannon Turret"
+	turret 0 46 "Ballistic Cannon Turret"
+	leak "leak" 50 50
+	leak "flame" 80 140
+	explode "huge explosion" 18
+	explode "large explosion" 30
+	explode "medium explosion" 46
+	explode "small explosion" 40
+	explode "tiny explosion" 80
+	"final explode" "final explosion large"
+	description "威压战场的“片麻岩级重型战列舰”才是格格诺·维派大军真正握紧拳头正面破阵、无往不利的开山神剑连带不破铁盾！！固然按舰龄设计略微比新锐“角岩”及“片岩”稍长一辈，论到正面对垒重炮实力却是当仁不让老牌一哥——单船雄霸着整整三座堪称骇世绝伦巨大重装大口炮座专供焊死巨无霸实弹火炮连番嘶吼！！更可怕的是它裹了无数层百炼厚钢铁装甲硬到离谱，哪怕在枪林弹雨交加最炽烈核心里咬死承受着暴雨轰击亦照样能从容摆开侧舷把毁天灭地毁灭弹幕狂倾劈落敌营！！"
+	description "	当然啦，为了死磕到底榨干那等摧山碎岳恐怖重火力与城墙般硬护甲——即便拼了老命直接给屁股底塞入维派全系列最大号猛兽发动机阵……实际开起来那蠢笨迟缓、慢吞吞像座挪动山丘般的龟速及极差大转弯依然令人抓狂！"
+
+ship "Granulite"
+	sprite "ship/gegno granulite"
+	thumbnail "thumbnail/gegno granulite"
+	"administrative cost" 7
+	attributes
+		category "Heavy Freighter"
+		licenses
+			"Vi Lord"
+		"cost" 16820000
+		"shields" 0
+		"hull" 21200
+		"required crew" 53
+		"bunks" 237
+		"mass" 2980
+		"drag" 44.7
+		"heat dissipation" 0.22
+		"fuel capacity" 900
+		"cargo space" 718
+		"outfit space" 651
+		"weapon capacity" 216
+		"engine capacity" 203
+		weapon
+			"blast radius" 280
+			"shield damage" 1550
+			"hull damage" 2050
+			"hit force" 3950
+	outfits
+		"Irate Cannon" 11
+		"Irate Cannon Turret"
+		"Choleric Cannon Turret"
+		
+		"C7 Brawl Cell" 2
+		"C3 Scrap Cell"
+		"R03 Warforge Battery" 3
+		"Savagery Pike" 53
+		
+		"RG3 Torch Thruster"
+		"RG15 Torch Thruster"
+		"RG3 Torch Steering"
+		"RG15 Torch Steering"
+		"Hyperdrive"
+	engine 0 266
+	engine -48 258
+	engine 48 258
+	engine 28 263 0.5
+	engine -28 263 0.5
+	gun -22.5 -269 "Irate Cannon"
+	gun 22.5 -269 "Irate Cannon"
+	gun 62.5 -186.5 "Irate Cannon"
+		parallel
+		angle 45
+	gun -74 -165 "Irate Cannon"
+		parallel
+		angle -90
+	gun 93 -27.5 "Irate Cannon"
+		parallel
+		angle 100
+	gun -86.5 -60 "Irate Cannon"
+		parallel
+		angle -50
+	gun 107 -11.5 "Irate Cannon"
+		parallel
+		angle 35
+	gun -124.5 103.5 "Irate Cannon"
+		parallel
+		angle -90
+	gun 105 142 "Irate Cannon"
+		parallel
+		angle 95
+	gun -101 194.5 "Irate Cannon"
+		parallel
+		angle -125
+	gun 94.5 211 "Irate Cannon"
+		parallel
+		angle 150
+	turret 0 21 "Choleric Cannon Turret"
+	turret -69.5 21 "Irate Cannon Turret"
+	leak "leak" 30 50
+	leak "flame" 30 80
+	leak "big leak" 50 30
+	explode "huge explosion" 30
+	explode "large explosion" 45
+	explode "medium explosion" 35
+	explode "small explosion" 25
+	"final explode" "final explosion large"
+	description "流淌着先民格格诺上古跨星亚光速殖民方舟巨舰直系光荣血脉——雄伟庞大的“麻粒岩级重型突击运输舰”早年在没有超空间时代承担了跨越高天绝域开拓疆土的史诗伟业。时至今日它仍旧常常一口气装进整整几百名威武雄壮维派铁血精兵穿梭火线增援，或满载如山高纯后勤弹药直扑前哨战储大仓库！平时虽并不打着正统主战炮舰旗号主动找死搏杀，真叫贼寇摸上身照样能随时抖露浑身绝不含糊硬火炮轰残寻常轻量猎船、乃至顽强死死拼力顶住巨头舰队狂轰烂炸熬到大批己方友军铁骑驰援杀到。"
+
+# Gegno Scin:
+
+ship "Halite"
+	sprite "ship/gegno halite"
+	thumbnail "thumbnail/gegno halite"
+	"administrative cost" 0
+	attributes
+		category "Fighter"
+		licenses
+			"Scin Hoplologist"
+			"Scin Architect"
+		"cost" 71000
+		"shields" 300
+		"hull" 500
+		"required crew" 1
+		"bunks" 1
+		"mass" 30
+		"drag" 0.74
+		"heat dissipation" 0.95
+		"outfit space" 78
+		"weapon capacity" 30
+		"engine capacity" 21
+		weapon
+			"blast radius" 14
+			"shield damage" 160
+			"hull damage" 85
+			"hit force" 160
+	outfits
+		"Guile Pulse Laser" 2
+		
+		"I70 Ameliorate Cell"
+		"Plasmasickle"
+		
+		"SC-1 Plasma Engines"
+	engine -11 42
+	engine 11 42
+	gun -18.5 -44.5 "Guile Pulse Laser"
+	gun 18.5 -44.5 "Guile Pulse Laser"
+	leak "leak" 60 50
+	explode "small explosion" 8
+	explode "tiny explosion" 10
+	description "令聪明绝顶辛派科学家倍感自豪骄傲的新世代高精试飞里程碑试验平台——灵动锐利之“岩盐级战机”！！它是全格格诺宇航史上第一代真正突破成军标准舰载战斗机雏形，更一举抢先点亮并实船塞入初代“脉冲高能能量激光兵器”连带“能量防护盾阵”这两大划时代外星级黑科技！！毫不夸张地说——整架小飞机里面差不多足有一半躯壳面积专门掏空喂给了这几套绝密新生代装置。"
+	description "	成群结队嗡嗡掠过战场死角，恰如一群带毒金针胡蜂贴脸对着慢动作笨重维派铁块巨舰倾泻出防不胜防瞬时能量暴雨……仗着微弱却珍贵护盾保护，今日在各路辛派正规主力航母广阔机库里早已整齐叠放成批停满了这类高危迅捷神鹰！"
+	description "	凡舰载机出厂均不配设超空间引擎。您的随行编队里务须配备了搭载专用舰载机库泊位的母舰，方能将其收容携带随征。"
+
+ship "Mica"
+	sprite "ship/gegno mica"
+	thumbnail "thumbnail/gegno mica"
+	"administrative cost" 1
+	attributes
+		category "Transport"
+		licenses
+			"Scin Adjutant"
+		"cost" 201000
+		"shields" 0
+		"hull" 700
+		"required crew" 1
+		"bunks" 10
+		"mass" 90
+		"drag" 1.9
+		"heat dissipation" 0.6
+		"fuel capacity" 400
+		"cargo space" 36
+		"outfit space" 118
+		"weapon capacity" 0
+		"engine capacity" 50
+		weapon
+			"blast radius" 18
+			"shield damage" 40
+			"hull damage" 132
+			"hit force" 210
+	outfits
+		"C3 Scrap Cell"
+		"R01 Skirmish Battery"
+		"Plasma Grenades"
+		
+		"SC-12 Plasma Thruster"
+		"SC-12 Plasma Steering"
+		"Hyperdrive"
+	engine 0 40
+	leak "leak" 30 40
+	explode "small explosion" 4
+	explode "tiny explosion" 12
+	description "由机敏过人的辛派工程师一手效仿民用老祖“页岩”及维派兄长“板岩”构型微调重铸出的精品微舟——灵秀“云母级侦察快艇”！！鉴于辛派自身骨架相对修长轻盈不似猛男大哥那么占地方，该舰微收窄了一小圈多余轮廓且焕然一新换上领先代差等离子高推引擎，使其最大巡航冲锋速度一举几乎甩出老式页岩及板岩将近翻倍！"
+
+ship "Coesite"
+	sprite "ship/gegno coesite"
+	thumbnail "thumbnail/gegno coesite"
+	"administrative cost" 2
+	attributes
+		category "Light Warship"
+		licenses
+			"Scin Adjutant"
+		"cost" 1872000
+		"shields" 0
+		"hull" 5600
+		"required crew" 8
+		"bunks" 14
+		"mass" 305
+		"drag" 4.6
+		"heat dissipation" 0.61
+		"fuel capacity" 500
+		"cargo space" 40
+		"outfit space" 264
+		"weapon capacity" 86
+		"engine capacity" 80
+		weapon
+			"blast radius" 40
+			"shield damage" 240
+			"hull damage" 460
+			"hit force" 440
+	outfits
+		"Astuit Battery" 2
+		
+		"C7 Brawl Cell"
+		"C3 Scrap Cell"
+		"R01 Skirmish Battery"
+		"R02 Battlezone Battery"
+		"Plasmasickle" 6
+		"Plasma Grenades" 2
+		
+		"SC-12 Plasma Thruster"
+		"SC-14 Plasma Steering"
+		"SC-1 Plasma Engines"
+		"Hyperdrive"
+	engine 47 85
+	engine -47 85
+	engine 32 84 0.5
+	engine -32 84 0.5
+	turret -25.5 -25.5 "Astuit Battery"
+	turret 25.5 -25.5 "Astuit Battery"
+	leak "leak" 60 50
+	leak "flame" 50 80
+	explode "medium explosion" 6
+	explode "small explosion" 24
+	explode "tiny explosion" 18
+	"final explode" "final explosion small"
+	description "轻快毒辣之“柯石英级轻护航战舰”在辛派对抗维派重锤军团的海上游击防卫战阵中专门负责执行外围灵活穿插筛选与干扰掩护任务！依托远高于大船极高身位机动、搭配背腹两尊可全向自由旋回死咬的炮塔底座，使得它们最擅长一直保持恰到好处优雅环绕弧线边绕着强敌疯转圈圈边猛倾密集火舌绝不露半破绽！因为设计简洁工期极短易于大批量铺开下水投产，往往聚成乌泱泱铺天盖地恶狼群阵直接活生生群殴绞杀掉体格大出己方不知凡几笨重猎物。"
+
+ship "Tridymite"
+	sprite "ship/gegno tridymite"
+	thumbnail "thumbnail/gegno tridymite"
+	"administrative cost" 2
+	attributes
+		category "Transport"
+		licenses
+			"Scin Architect"
+			"Scin Hoplologist"
+		"cost" 1170000
+		"shields" 0
+		"hull" 4000
+		"required crew" 7
+		"bunks" 29
+		"mass" 268
+		"drag" 4.2
+		"heat dissipation" 0.59
+		"fuel capacity" 800
+		"cargo space" 56
+		"outfit space" 200
+		"weapon capacity" 0
+		"engine capacity" 86
+
+		"outfit scan power" 18
+		"outfit scan efficiency" 8
+		"cargo scan power" 6
+		"cargo scan efficiency" 2
+		weapon
+			"blast radius" 35
+			"shield damage" 220
+			"hull damage" 430
+			"hit force" 410
+	outfits
+		"C7 Brawl Cell"
+		"R02 Battlezone Battery"
+		"Plasmasickle" 3
+		"Plasma Grenades" 4
+		
+		"SC-14 Plasma Thruster"
+		"SC-14 Plasma Steering"
+		"Hyperdrive"
+	engine 44.5 63
+		zoom 0.9
+	engine -44.5 63
+		zoom 0.9
+	engine 0 60
+	leak "leak" 50 40
+	leak "flame" 40 70
+	explode "medium explosion" 3
+	explode "small explosion" 19
+	explode "tiny explosion" 14
+	"final explode" "final explosion small"
+	description "直接复用同源于“柯石英级”成熟稳妥底盘框架精细豪华精装翻新而成的——便是高贵典雅“鳞石英级精锐专乘快船”。平日往往被辛派当成高速远洋前沿科考特勤母船、安稳载着一车厢骄傲顶尖智库学者赴诸星外野采集真知；遇上尊崇大导或科学院巨擘私巡出行亦专备作高雅奢华私人飞舟使。偶或也会被辛派军方征召充作军用快速哨探侦察船——只因在打造骨架初始便预先深暗嵌了套绝密早研试制型远程深空主动扫测仪！"
+
+ship "Felsic"
+	sprite "ship/gegno felsic"
+	thumbnail "thumbnail/gegno felsic"
+	"administrative cost" 3
+	attributes
+		category "Utility"
+		licenses
+			"Scin Architect"
+			"Scin Hoplologist"
+		"cost" 3955000
+		"shields" 0
+		"hull" 9100
+		"required crew" 18
+		"bunks" 53
+		"mass" 920
+		"drag" 8.3
+		"heat dissipation" 0.5
+		"fuel capacity" 500
+		"cargo space" 150
+		"outfit space" 322
+		"weapon capacity" 109
+		"engine capacity" 106
+		weapon
+			"blast radius" 74
+			"shield damage" 340
+			"hull damage" 650
+			"hit force" 690
+	outfits
+		"Astuit Battery" 3
+		
+		"C17 Warzone Core"
+		"R02 Battlezone Battery"
+		"Plasmasickle" 9
+		"Plasma Grenades" 9
+		
+		"SC-14 Plasma Thruster"
+		"SC-14 Plasma Steering"
+		"SC-12 Plasma Steering"
+		"Hyperdrive"
+	engine -18.5 155.5
+	engine 18.5 155.5
+	turret 0 -73.5 "Astuit Battery"
+	turret -41.5 84.5 "Astuit Battery"
+	turret 41.5 84.5 "Astuit Battery"
+	leak "leak" 60 50
+	leak "flame" 60 80
+	explode "large explosion" 7
+	explode "medium explosion" 20
+	explode "small explosion" 28
+	explode "tiny explosion" 16
+	"final explode" "final explosion medium"
+	description "直接抓着维派厚重老款“片岩”底盘作为跳板大幅魔改、不惜大幅砍削下大半笨重抗打防壳硬铁甲换取极致空间性能突破之后，辛派终于拿出了一代高能万能新王炸——“长英质护航舰”！！足足强力加装进三座全向重火力炮塔挂载座之余，内腹更是奇迹般扩出极为充裕宽松的武器装备库与大容量引擎仓！！凭着这股强悍硬底子，“长英质”平时拉起满舱物资跑勤务补给运筹帷幄不在话下，一俟前线吃紧立时调转枪头兼差担纲前线主力辅助突击战船迎敌猛打——妥妥填补了过往辛派正规阵营长期短缺专门定制纯血大型作战主力舰的一大历史短板！！"
+
+ship "Feldspar"
+	sprite "ship/gegno feldspar"
+	thumbnail "thumbnail/gegno feldspar"
+	"administrative cost" 7
+	attributes
+		category "Heavy Warship"
+		licenses
+			"Scin Architect"
+			"Scin Hoplologist"
+		"cost" 14760000
+		"shields" 0
+		"hull" 20700
+		"required crew" 133
+		"bunks" 192
+		"mass" 2332
+		"drag" 26.2
+		"heat dissipation" 0.3
+		"fuel capacity" 600
+		"cargo space" 82
+		"outfit space" 566
+		"weapon capacity" 234
+		"engine capacity" 172
+		weapon
+			"blast radius" 180
+			"shield damage" 1650
+			"hull damage" 1200
+			"hit force" 1000
+	outfits
+		"Acuit Artillery" 2
+		
+		"C27 Campaign Core"
+		"R03 Warforge Battery"
+		"Plasmasickle" 66
+		"Plasma Grenades" 66
+		
+		"SC-15 Plasma Thrusters"
+		"SC-12 Plasma Steering"
+		"SC-14 Plasma Steering"
+		"Hyperdrive"
+	engine 31 194
+	engine -31 194
+	"reverse engine" -36 -186
+		zoom 0.7
+	"reverse engine" 36 -186
+		zoom 0.7
+	"steering engine" 108 34
+		zoom 0.7
+		angle -58
+		left
+	"steering engine" -108 34
+		zoom 0.7
+		angle 58
+		right
+	turret -74.5 13 "Acuit Artillery"
+	turret 74.5 13 "Acuit Artillery"
+	bay "Fighter" -73 -173.5
+		"launch effect" "scin launch"
+		over
+	bay "Fighter" 73 -173.5
+		"launch effect" "scin launch"
+		over
+	bay "Fighter" -70 -98
+		"launch effect" "scin launch"
+		over
+	bay "Fighter" 70 -98
+		"launch effect" "scin launch"
+		over
+	bay "Fighter" -65.5 120
+		"launch effect" "scin launch"
+		angle -180
+		over
+	bay "Fighter" 65.5 120
+		"launch effect" "scin launch"
+		angle -180
+		over
+	leak "leak" 50 50
+	leak "flame" 80 140
+	explode "huge explosion" 18
+	explode "large explosion" 30
+	explode "medium explosion" 46
+	explode "small explosion" 50
+	explode "tiny explosion" 40
+	"final explode" "final explosion large"
+	description "霸气十足、威仪无双之辛派顶尖制造结晶传奇巨舰——雄伟“长石级航空母舰”当仁不让闪亮登场！！打出生一刻起便旨在充当新式高能‘岩盐级’无人机神鹰集群之专属浮动老母巢：靠着随身自带一群密匝如蜂群护卫僚机，一旦踏进阵前直接放飞群蜂瞬息铺天盖地将傻眼敌人溺死淹没！！同期自身本质仍被辛派定位为一尊超级大型半试验型先进技术前沿综合检验母舰——全身环绕新研多极复合推进奇引擎组与当今全格格诺帝国最为狂野先锋等离子科技神物构建！！"
+	description "	能够巧妙狡猾悬站在激烈主交战炮火正前方极安全超长远程狙击圈以外从容抛落稳稳炮击压制……单凭自身战斗素质平衡度言之，“长石级”放眼同吨位阵营几乎堪称危险且无可挑剔全才多面手！唯一暗藏要命软肋如同辛派家族几乎通病般致命：剥下护盾光壁后本身船体甲片薄脆到令人发怵——尤其孤身被猛汉死死迫近近战肉搏之际更是凶险万分！故此平素冲杀绝少离开那群拼命挡刀死护主人身侧的忠心僚机群护驾左右！"
+
+ship "Epidote"
+	sprite "ship/gegno epidote"
+	thumbnail "thumbnail/gegno epidote"
+	"administrative cost" 6
+	attributes
+		category "Utility"
+		licenses
+			"Scin Architect"
+			"Scin Hoplologist"
+		"cost" 14454000
+		"shields" 0
+		"hull" 16900
+		"required crew" 102
+		"bunks" 170
+		"mass" 2420
+		"drag" 28.2
+		"heat dissipation" 0.32
+		"fuel capacity" 600
+		"cargo space" 430
+		"outfit space" 552
+		"weapon capacity" 166
+		"engine capacity" 182
+		weapon
+			"blast radius" 216
+			"shield damage" 1920
+			"hull damage" 1630
+			"hit force" 3200
+	outfits
+		"Astuit Battery" 2
+		"Acuit Artillery"
+		
+		"C7 Brawl Cell"
+		"C17 Warzone Core"
+		"R02 Battlezone Battery"
+		"R03 Warforge Battery"
+		"Plasmasickle" 51
+		"Plasma Grenades" 51
+		
+		"SC-15 Plasma Thrusters"
+		"SC-14 Plasma Steering" 2
+		"Hyperdrive"
+	engine 64 188
+	engine -64 188
+	"reverse engine" 66 -155
+	"reverse engine" -66 -155
+	turret 0 -144.5 "Astuit Battery"
+	turret 0 -27 "Astuit Battery"
+	turret 0 65 "Acuit Artillery"
+	bay "Fighter" 0 122
+		"launch effect" "scin launch"
+		angle -180
+		under
+	bay "Fighter" 0 180
+		"launch effect" "scin launch"
+		angle -180
+		under
+	leak "leak" 10 40
+	leak "flame" 40 70
+	leak "big leak" 30 50
+	explode "huge explosion" 15
+	explode "large explosion" 42
+	explode "medium explosion" 42
+	explode "small explosion" 38
+	"final explode" "final explosion large"
+	description "宏伟庞大而独立自持的“绿帘石级前沿大科考移动基地舰”不仅腹内自带足以塞下山积杂货的硕大海量储存舱容（干起大型远程重货运干货照样老老实实妥帖无比！），船体当中铺排齐整极多舒坦舱铺更能整团整团浩荡接送一大帮辛派研究大团队赴千光年外异界筑营实测、甚至干脆就地腾出大厅直接变身移动航行演示科普大讲堂！！更令同行惊羡莫名者莫过于它尾腹处顺带塞藏了一整座可妥善停泊两架完整“岩盐级”小战斗机的高标准秘密尾机库——平日多用来安稳跨界转运补给新式战斗机赴诸大舰队替补耗损；万一荒路遭遇伏击，放出自带双神鹰僚机再顺手拉响背脊高耸三座重炮塔同时喷火反击……转眼化为令人绝对不敢小觑的凶悍二线武装护航猛舰！"
+	description "	正如同辛派武库内所有先锋新潮战舰共有血统那样，“绿帘石”从诞生那一刻便注定兼具实验品检验神格——整船背脊后侧几乎原封不动焊接套用着最初在“长石”重母上狠心试验成功那具巨无霸强力推进引擎全阵，跑起来那骇人惊艳推速度简直轻快到完全不把这等庞大笨体格放在眼里！！"
+
+ship "Kyanite"
+	sprite "ship/gegno kyanite"
+	thumbnail "thumbnail/gegno kyanite"
+	"administrative cost" 5
+	attributes
+		category "Utility"
+		"cost" 28870000
+		"shields" 0
+		"hull" 13650
+		"required crew" 66
+		"bunks" 93
+		"mass" 1735
+		"drag" 22.6
+		"heat dissipation" 0.33
+		"fuel capacity" 400
+		"cargo space" 76
+		"outfit space" 380
+		"weapon capacity" 202
+		"engine capacity" 160
+		"energy capacity" 21300
+		"energy generation" 11.3
+		"heat generation" 27.2
+		"outfit scan power" 18
+		"outfit scan efficiency" 8
+		"cargo scan power" 6
+		"cargo scan efficiency" 2
+		weapon
+			"blast radius" 197
+			"shield damage" 2030
+			"hull damage" 1440
+			"hit force" 2800
+	outfits
+		"Astuit Battery" 2
+		"Acuit Artillery"
+
+		"Plasmasickle" 33
+		"Plasma Grenades" 33
+
+		"SC-14 Plasma Thruster" 2
+		"SC-14 Plasma Steering" 2
+		"Hyperdrive"
+	"steering engine" -84 -100 0.5
+		angle 58.5
+		right
+	"steering engine" 84 -100 0.5
+		angle -58.5
+		left
+	engine -15 140
+	engine 15 140
+	engine -28.5 169
+	engine 28.5 169
+	gun -40 -350
+	gun 40 -350
+	gun 0 -62.5
+	turret -46 -102 "Astuit Battery"
+	turret 46 -102 "Astuit Battery"
+	turret 0 69 "Acuit Artillery"
+	leak "leak" 20 50
+	leak "flame" 90 160
+	leak "big leak" 30 50
+	explode "huge explosion" 12
+	explode "large explosion" 46
+	explode "medium explosion" 44
+	explode "small explosion" 30
+	"final explode" "final explosion large"
+	description "精密复杂如天文时钟机械仪器般鬼斧神工之“蓝晶石级前沿绝密尖端武器测试平台”——从内至外几乎无处不插塞满极端丰厚豪华的自供电大发电炉及海量超级备能储能电池库，足以从容不迫任性伺候天底下绝大多数疯狂吞电前沿怪咖武备！！一旦开始对新兵器威力参数进行惨绝人寰疯狂试射……前方那两根长得极反常夸张细长突出钢架正前端密密麻麻挂满的全套高精度遥感探头瞬间即可将微秒级实时爆轰光波全数截回入档。偏巧正因浑身上下绝密精细精密仪器暴露得彻彻底底、连半层防弹像样铁甲片都舍不得遮挡上去……导致哪怕贵为科研神器的“蓝晶石”根本毫无半分上战场挨打作战能力可言！再加上造价极高、制造精密难度逆天，纵遍寻整个辛派星域亦唯独零星寥寥几艘稀世存世而已。"
+	description "	今日普及装载在精致小快船“鳞石英级”船腹上那套令众人啧啧称赞先进扫描探测仪——昔年原始原型雏机正是早早在“蓝晶石”试验尖兵那两根长叉架上历尽千次试错微调完善才成功走向成熟固化融入新舰龙骨当中。"
+
+ship "Kyanite" "Kyanite (Guile)"
+	outfits
+		"Guile Pulse Laser" 2
+
+		"Plasmasickle" 33
+		"Plasma Grenades" 33
+
+		"SC-14 Plasma Thruster" 2
+		"SC-14 Plasma Steering" 2
+		"Hyperdrive"
+
+	gun "Guile Pulse Laser"
+	gun "Guile Pulse Laser"
+	gun
+	turret
+	turret
+	turret
+
+ship "Kyanite" "Kyanite (Acumen)"
+	outfits
+		"Acumen Bolt Cannon"
+
+		"Plasmasickle" 33
+		"Plasma Grenades" 33
+
+		"SC-14 Plasma Thruster" 2
+		"SC-14 Plasma Steering" 2
+		"Hyperdrive"
+
+	gun
+	gun
+	gun "Acumen Bolt Cannon"
+	turret
+	turret
+	turret

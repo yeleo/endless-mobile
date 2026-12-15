@@ -1,0 +1,259 @@
+# Copyright (c) 2015 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+phrase "pug"
+	word
+		"Pak"
+		"Mug"
+		"Prot"
+		"Dor"
+		"Mek"
+		"Cam"
+		"Yot"
+		"Quim"
+		"Tsoop"
+		"Froid"
+		"Groip"
+		"Ploort"
+		"Schmar"
+		"Klar"
+		"Brek"
+	word
+		" " 3
+		" Kim "
+		" Wor "
+		" Moof "
+		" Plat "
+		" Del "
+		" Ben "
+		" Gred "
+		" Klort "
+		" Rep "
+		" For "
+		" a "
+		" io "
+		" el "
+	word
+		"Glorf"
+		"Florp"
+		"Marg"
+		"Graw"
+		"Ged"
+		"Peg"
+		"Plog"
+		"Hort"
+		"Noor"
+		"Joop"
+		"Drap"
+		"Loit"
+		"Sol"
+		"Wan"
+
+phrase "friendly pug"
+	word
+		"我们"
+		"帕格族"
+		"我们的使命是"
+		"我们的天职是"
+		"我们这一物种将"
+		"我们意在"
+		"我们唯愿"
+	word
+		" "
+	word
+		"带来"
+		"促进"
+		"推进"
+		"确保"
+		"缔造"
+		"造就"
+		"催生"
+		"支持"
+		"维护"
+		"协助带来"
+		"助力推动"
+		"致力于"
+		"促成"
+	word
+		" "
+	word
+		"和平"
+		"疗愈"
+		"正义"
+		"自由"
+		"冲突的终结"
+		"暴力的止息"
+		"战争的终结"
+		"繁荣"
+		"和解"
+		"友谊"
+		"团结"
+		"暴力的终结"
+	word
+		"."
+		"，遍及整座银河。"
+		"，遍布整个宇宙。"
+		"，遍及一切智慧生命。"
+
+phrase "friendly disabled pug"
+	word
+		"我们只是更宏大整体的一部分"
+		"我们的时刻已至"
+		"我们已被击败，但大业仍将继续"
+	word
+		"; "
+	word
+		"任我们在此消亡吧"
+		"没有我们也请继续战斗"
+		"不必为我们担忧"
+	word
+		"."
+
+phrase "hostile pug"
+	word
+		"你"
+	word
+		" "
+	word
+		"已经做出"
+		"正在做出"
+		"已经犯下"
+		"犯有"
+		"正在实施"
+		"已经选择"
+		"正在施行"
+		"正在延续"
+	word
+		" "
+	word
+		"令人遗憾的"
+		"可以理解的"
+		"令人惋惜的"
+		"严重的"
+		"重大的"
+		"极端的"
+		"考虑欠妥的"
+		"荒诞的"
+		"愚蠢的"
+		"愚昧的"
+		"疯狂的"
+		"荒谬绝伦的"
+		"不明智的"
+		"糟糕的"
+	word
+		" "
+	word
+		"错误"
+		"谬误"
+		"判断失误"
+		"抉择"
+		"决定"
+		"失策"
+		"误判"
+		"失当之举"
+		"过失"
+		"恶行"
+	word
+		"."
+
+
+
+fleet "Small Pug"
+	government "Pug"
+	names "pug"
+	cargo 1
+	personality
+		heroic
+	variant 1
+		"Pug Zibruka"
+	variant 2
+		"Pug Zibruka" 2
+	variant 2
+		"Pug Enfolta"
+	variant 1
+		"Pug Enfolta"
+		"Pug Zibruka"
+
+fleet "Large Pug"
+	government "Pug"
+	names "pug"
+	cargo 1
+	personality
+		heroic
+	variant 1
+		"Pug Enfolta"
+		"Pug Zibruka" 2
+	variant 1
+		"Pug Enfolta" 2
+	variant 1
+		"Pug Zibruka" 5
+	variant 2
+		"Pug Maboro"
+		"Pug Zibruka" 2
+	variant 3
+		"Pug Maboro"
+		"Pug Enfolta"
+		"Pug Zibruka"
+	variant 2
+		"Pug Maboro"
+		"Pug Enfolta" 2
+	variant 1
+		"Pug Maboro"
+		"Pug Enfolta"
+		"Pug Zibruka" 2
+
+
+
+fleet "Small Pug (Wanderer)"
+	government "Pug (Wanderer)"
+	names "pug"
+	cargo 1
+	personality
+		heroic
+	variant 1
+		"Pug Zibruka"
+	variant 2
+		"Pug Zibruka" 2
+	variant 2
+		"Pug Enfolta"
+	variant 1
+		"Pug Enfolta"
+		"Pug Zibruka"
+
+fleet "Large Pug (Wanderer)"
+	government "Pug (Wanderer)"
+	names "pug"
+	cargo 1
+	personality
+		heroic
+	variant 1
+		"Pug Enfolta"
+		"Pug Zibruka" 2
+	variant 1
+		"Pug Enfolta" 2
+	variant 1
+		"Pug Zibruka" 5
+	variant 2
+		"Pug Maboro"
+		"Pug Zibruka" 2
+	variant 3
+		"Pug Maboro"
+		"Pug Enfolta"
+		"Pug Zibruka"
+	variant 2
+		"Pug Maboro"
+		"Pug Enfolta" 2
+	variant 1
+		"Pug Maboro"
+		"Pug Enfolta"
+		"Pug Zibruka" 2

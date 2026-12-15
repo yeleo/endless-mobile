@@ -301,3 +301,733 @@ tip "display name: ship: Wardragon"
 
 tip "display name: ship: Waverider"
 	"逐浪级原型舰"
+
+# --- Alien, Special, and Legacy Ships (Batch 5) ---
+tip "display name: ship: 'nra'ret"
+	"恩拉雷特掠袭舰"
+
+tip "display name: ship: 'olofez"
+	"奥洛费兹无人战机"
+
+tip "display name: ship: ???"
+	"未知信号源"
+
+tip "display name: ship: Aaulqra"
+	"奥尔克拉轻型快艇"
+
+tip "display name: ship: Akoustiki"
+	"声纹轻型探测舰"
+
+tip "display name: ship: Albatross"
+	"信天翁重型战舰"
+
+tip "display name: ship: Anomalocaris"
+	"奇虾重型战舰"
+
+tip "display name: ship: Aphid"
+	"蚜虫轻型货舰"
+
+tip "display name: ship: Arach Courier"
+	"蛛族信使高速船"
+
+tip "display name: ship: Arach Freighter"
+	"蛛族中型货舰"
+
+tip "display name: ship: Arach Hulk"
+	"蛛族重型散货巨舰"
+
+tip "display name: ship: Arach Spindle"
+	"纺锤轻型勤务船"
+
+tip "display name: ship: Arach Transport"
+	"蛛族客运航船"
+
+tip "display name: ship: Ararebo"
+	"霰棒重锤战舰"
+
+tip "display name: ship: Arch-Carrack"
+	"大帆船重型海盗舰"
+
+tip "display name: ship: Archon"
+	"执政使太古巨构体"
+
+tip "display name: ship: Asteroid Blocker"
+	"掩体小行星"
+
+tip "display name: ship: Asteroid Planet"
+	"小行星天体"
+
+tip "display name: ship: Astral Cetacean"
+	"星海巨鲸"
+
+tip "display name: ship: Atenuatia"
+	"衰减隐身截击艇"
+
+tip "display name: ship: Augen"
+	"眼球岩轻型货舰"
+
+tip "display name: ship: Autumn Leaf"
+	"秋叶轻型货艇"
+
+tip "display name: ship: Avlaki"
+	"沟壑护卫巡逻舰"
+
+tip "display name: ship: Ayym"
+	"艾姆异星使船"
+
+tip "display name: ship: Black Diamond"
+	"黑曜钻石无人战机"
+
+tip "display name: ship: Builder Satellite"
+	"筑造者中继卫星"
+
+tip "display name: ship: Centipede"
+	"百足虫星际客轮"
+
+tip "display name: ship: Charm-Shallop"
+	"魔咒轻型袭扰艇"
+
+tip "display name: ship: Chigiriki"
+	"契木链锤突击舰"
+
+tip "display name: ship: Cicada"
+	"鸣蝉武装运输舰"
+
+tip "display name: ship: Cloak Check"
+	"隐身探测信标"
+
+tip "display name: ship: Coesite"
+	"柯石英级重型战舰"
+
+tip "display name: ship: Conglomerate"
+	"砾岩级大型散货舰"
+
+tip "display name: ship: Cool Breeze"
+	"清风轻型战机"
+
+tip "display name: ship: Corundum"
+	"刚玉级主力战列舰"
+
+tip "display name: ship: Dathnak A'awoj"
+	"达斯纳克世界舰"
+
+tip "display name: ship: Deep River"
+	"深流大型散货舰"
+
+tip "display name: ship: Deep River Transport"
+	"深流客运改型"
+
+tip "display name: ship: Derecho"
+	"暴风重型战列舰"
+
+tip "display name: ship: Diaspersi"
+	"弥散无人机"
+
+tip "display name: ship: Difraktos"
+	"衍射重型打击舰"
+
+tip "display name: ship: Diorite"
+	"闪长岩级护卫舰"
+
+tip "display name: ship: Dolomite"
+	"白云岩级运输舰"
+
+tip "display name: ship: Dunite"
+	"橄榄岩级轻战舰"
+
+tip "display name: ship: Earth Shaper"
+	"塑地者大气改造舰"
+
+tip "display name: ship: Echo-Galleon"
+	"回声巨型掠夺舰"
+
+tip "display name: ship: Eclogite"
+	"榴辉岩级重炮舰"
+
+tip "display name: ship: Ejniisde"
+	"埃吉尼斯德护卫舰"
+
+tip "display name: ship: Ejniisde-Khora"
+	"埃吉尼斯德-科拉改型"
+
+tip "display name: ship: Ember Waste Node"
+	"余烬荒原跃迁节点"
+
+tip "display name: ship: Embershade"
+	"余烬幽影"
+
+tip "display name: ship: Embersylph"
+	"余烬灵精"
+
+tip "display name: ship: Emerald Sword"
+	"翡翠巨剑太古战舰"
+
+tip "display name: ship: Emperor Beetle"
+	"皇甲虫重型母舰"
+
+tip "display name: ship: Entasi"
+	"张力中级战舰"
+
+tip "display name: ship: Epidote"
+	"绿帘石级轻型战舰"
+
+tip "display name: ship: Faes'mar"
+	"法伊斯马尔哨戒体"
+
+tip "display name: ship: Far Lek 14"
+	"法尔·莱克 14 型无人战机"
+
+tip "display name: ship: Far Osk 27"
+	"法尔·奥斯克 27 型无人重机"
+
+tip "display name: ship: Feldspar"
+	"长石级穿梭货艇"
+
+tip "display name: ship: Felsic"
+	"长英质护航舰"
+
+tip "display name: ship: Fetri'sei"
+	"费特里塞伊重构舰"
+
+tip "display name: ship: Flea"
+	"跳蚤无人战机"
+
+tip "display name: ship: Flycatcher"
+	"捕蝇鸟无人防空艇"
+
+tip "display name: ship: Frequentia"
+	"频段电子侦察舰"
+
+tip "display name: ship: Geocoris"
+	"大眼蝽轻型护卫舰"
+
+tip "display name: ship: Gero"
+	"盖罗轻型星艇"
+
+tip "display name: ship: Gneiss"
+	"片麻岩级重型运输舰"
+
+tip "display name: ship: Granofel"
+	"粒岩级中型货舰"
+
+tip "display name: ship: Granulite"
+	"麻粒岩级突击舰"
+
+tip "display name: ship: Grasshopper"
+	"蝗虫快速截击舰"
+
+tip "display name: ship: Gull"
+	"海鸥多用途货舰"
+
+tip "display name: ship: Gypsum"
+	"石膏级采矿勤务艇"
+
+tip "display name: ship: Halite"
+	"岩盐级轻型采矿船"
+
+tip "display name: ship: Harmonikos"
+	"谐波多用途舰"
+
+tip "display name: ship: Hasur, Vowsworn"
+	"誓约者·哈苏尔座舰"
+
+tip "display name: ship: Heavy Gust"
+	"强风中型货舰"
+
+tip "display name: ship: Heliarch Breacher"
+	"执政官团破阵战舰"
+
+tip "display name: ship: Heliarch Hunter"
+	"执政官团猎手巡洋舰"
+
+tip "display name: ship: Heliarch Interdictor"
+	"执政官团拦截重舰"
+
+tip "display name: ship: Heliarch Judicator"
+	"执政官团裁决无畏舰"
+
+tip "display name: ship: Heliarch Neutralizer"
+	"执政官团压制炮舰"
+
+tip "display name: ship: Heliarch Punisher"
+	"执政官团惩戒战列舰"
+
+tip "display name: ship: Heliarch Pursuer"
+	"执政官团追猎护卫舰"
+
+tip "display name: ship: Heliarch Rover"
+	"执政官团巡弋艇"
+
+tip "display name: ship: Heliarch Stalker"
+	"执政官团潜行侦察舰"
+
+tip "display name: ship: Heron"
+	"苍鹭重型科研母舰"
+
+tip "display name: ship: Hornfel"
+	"角岩级装甲炮艇"
+
+tip "display name: ship: Hurricane"
+	"飓风重型主力舰"
+
+tip "display name: ship: Ibis"
+	"朱鹮载机重巡洋舰"
+
+tip "display name: ship: Ikatila'ej"
+	"伊卡提拉埃吉轻巡洋舰"
+
+tip "display name: ship: Ikfar A'awoj"
+	"伊克法尔世界舰"
+
+tip "display name: ship: Interferos"
+	"干涉重型巡洋舰"
+
+tip "display name: ship: Jje"
+	"杰异星巨构体"
+
+tip `display name: ship: K-IA "Latte"`
+	"K-IA“拿铁”无人矿机"
+
+tip `display name: ship: K-IB "Chomper"`
+	"K-IB“大嘴”碎岩无人机"
+
+tip `display name: ship: K-IC "Pileup"`
+	"K-IC“堆积”工程无人机"
+
+tip "display name: ship: K-IC Pileup"
+	"K-IC 堆积工程无人机"
+
+tip `display name: ship: K-IE "Hugger"`
+	"K-IE“抱石”抓捕无人机"
+
+tip `display name: ship: K-IF "Longfellow"`
+	"K-IF“朗费罗”修长巡逻艇"
+
+tip `display name: ship: K-IG "Dancer"`
+	"K-IG“舞者”轻型无人机"
+
+tip `display name: ship: K-IIA "Junior"`
+	"K-IIA“小不点”工程舰"
+
+tip `display name: ship: K-IIB "Icebreaker"`
+	"K-IIB“破冰船”重型破障舰"
+
+tip `display name: ship: K-IIC "Pike"`
+	"K-IIC“长矛”突击舰"
+
+tip `display name: ship: K-IID "Mole"`
+	"K-IID“鼹鼠”深井采矿舰"
+
+tip `display name: ship: K-IIE "Whiskers"`
+	"K-IIE“胡须”探测舰"
+
+tip `display name: ship: K-IIF "Trip"`
+	"K-IIF“行者”长距勘探舰"
+
+tip `display name: ship: K-IIG "Triplet"`
+	"K-IIG“三联”重型护航舰"
+
+tip "display name: ship: Kaiken"
+	"怀剑轻型截击机"
+
+tip "display name: ship: Kama"
+	"镰刃轻型战舰"
+
+tip "display name: ship: Kar Ik Vot 349"
+	"卡尔·伊克·沃特 349 型战列舰"
+
+tip "display name: ship: Karek A'awoj"
+	"卡雷克世界舰"
+
+tip "display name: ship: Kas'ik Tek 7"
+	"卡西克·泰克 7 型无人艇"
+
+tip "display name: ship: Kasichara A'awoj"
+	"卡西查拉世界舰"
+
+tip "display name: ship: Kaskhorade"
+	"卡斯科拉德重型运输舰"
+
+tip "display name: ship: Kimek Briar"
+	"基梅克荆棘轻战舰"
+
+tip "display name: ship: Kimek Spire"
+	"基梅克尖塔大型邮轮"
+
+tip "display name: ship: Kimek Thistle"
+	"基梅克蓟刺护航舰"
+
+tip "display name: ship: Kimek Thorn"
+	"基梅克芒刺快艇"
+
+tip "display name: ship: Korath Chaser"
+	"科拉斯追猎者（旧型）"
+
+tip "display name: ship: Korath Dredger"
+	"科拉斯挖泥船（旧型）"
+
+tip "display name: ship: Korath Raider"
+	"科拉斯掠袭舰（旧型）"
+
+tip "display name: ship: Korath World-Ship"
+	"科拉斯世界舰（旧型）"
+
+tip "display name: ship: Korsmanath A'awoj"
+	"科尔斯马纳特世界舰"
+
+tip "display name: ship: Koryfi"
+	"峰巅重型战列舰"
+
+tip "display name: ship: Kunai"
+	"苦无高速侦察艇"
+
+tip "display name: ship: Kvelqde"
+	"克维尔克德中型战舰"
+
+tip "display name: ship: Kvelqde-Khora"
+	"克维尔克德-科拉改型"
+
+tip "display name: ship: Kyanite"
+	"蓝晶石级截击舰"
+
+tip "display name: ship: Ladybug"
+	"瓢虫轻型战舰"
+
+tip "display name: ship: Lightning Bug"
+	"萤火虫炮击舰"
+
+tip "display name: ship: Maeri'het"
+	"玛埃里赫特战体"
+
+tip "display name: ship: Melodikos"
+	"韵律轻型运输舰"
+
+tip "display name: ship: Merganser"
+	"秋沙鸭战机"
+
+tip "display name: ship: Met Par Tek 53"
+	"梅特·帕尔·泰克 53 型主力舰"
+
+tip "display name: ship: Mica"
+	"云母级轻型侦察艇"
+
+tip "display name: ship: Model 128"
+	"自律构型 128 型战舰"
+
+tip "display name: ship: Model 16"
+	"自律构型 16 型战舰"
+
+tip "display name: ship: Model 256"
+	"自律构型 256 型战舰"
+
+tip "display name: ship: Model 32"
+	"自律构型 32 型战舰"
+
+tip "display name: ship: Model 512"
+	"自律构型 512 型无畏舰"
+
+tip "display name: ship: Model 64"
+	"自律构型 64 型战舰"
+
+tip "display name: ship: Model 8"
+	"自律构型 8 型战舰"
+
+tip "display name: ship: Modified Carrier"
+	"漫游者改装航空母舰"
+
+tip "display name: ship: Modified Dromedary"
+	"改装单峰驼科研船"
+
+tip "display name: ship: Modified Tachytia"
+	"改装快子高速艇"
+
+tip "display name: ship: Myaede"
+	"米亚埃德侦察舰"
+
+tip "display name: ship: Nanobot"
+	"纳米自律微机"
+
+tip "display name: ship: Nimbo Cirrus"
+	"雨卷云级科研船"
+
+tip "display name: ship: Nimbo Stratus"
+	"雨层云级重型母舰"
+
+tip "display name: ship: Nimbus"
+	"积雨云级多用途舰"
+
+tip "display name: ship: Nnaatej"
+	"纳阿泰吉无人战机"
+
+tip "display name: ship: Nnesaarau"
+	"内萨阿拉乌截击艇"
+
+tip "display name: ship: Ojde"
+	"奥杰德主力战舰"
+
+tip "display name: ship: Optikon"
+	"光学哨戒侦察艇"
+
+tip "display name: ship: Palavret"
+	"帕拉夫雷特战舰"
+
+tip "display name: ship: Pelican"
+	"鹈鹕大型货舰"
+
+tip "display name: ship: Penguin"
+	"企鹅隐蔽侦察舰"
+
+tip "display name: ship: Peregrine"
+	"游隼高速截击舰"
+
+tip "display name: ship: Petrel"
+	"海燕轻型无人艇"
+
+tip "display name: ship: Phononos"
+	"声子无人攻击机"
+
+tip "display name: ship: Photikon"
+	"光子载机母舰"
+
+tip "display name: ship: Polari"
+	"极化护航驱逐舰"
+
+tip "display name: ship: Pollen"
+	"孢粉微粒无人艇"
+
+tip "display name: ship: Pond Strider"
+	"水黾大型货舰"
+
+tip "display name: ship: Prismaios"
+	"棱镜主力战舰"
+
+tip "display name: ship: Protolith"
+	"原岩级重型母舰"
+
+tip "display name: ship: Puffin"
+	"海鹦武装护卫舰"
+
+tip "display name: ship: Pug Arfecta"
+	"帕格·阿费克塔裁决舰"
+
+tip "display name: ship: Pug Enfolta"
+	"帕格·恩福尔塔战舰"
+
+tip "display name: ship: Pug Maboro"
+	"帕格·马波罗重巡洋舰"
+
+tip "display name: ship: Pug Zibruka"
+	"帕格·齐布鲁卡护卫舰"
+
+tip "display name: ship: Quarg Drake"
+	"夸格·火龙战舰"
+
+tip "display name: ship: Quarg Guivre"
+	"夸格·毒龙轻战舰"
+
+tip "display name: ship: Quarg Hydra"
+	"夸格·九头蛇重战舰"
+
+tip "display name: ship: Quarg Lindwyrm"
+	"夸格·林德虫突击舰"
+
+tip "display name: ship: Quarg Skylark"
+	"夸格·云雀古舰（旧型）"
+
+tip "display name: ship: Quarg Wardragon"
+	"夸格·战龙古舰"
+
+tip "display name: ship: Quarg Wyvern"
+	"夸格·双足飞龙战舰"
+
+tip "display name: ship: Queru, Luminous Gaze"
+	"璀璨凝视·奎鲁座舰"
+
+tip "display name: ship: Rai'alorej"
+	"莱阿洛雷吉护卫舰"
+
+tip "display name: ship: Rano'erek"
+	"拉诺埃雷克重型货舰"
+
+tip "display name: ship: Refraktos"
+	"折射截击战机"
+
+tip "display name: ship: Remnant Satellite"
+	"遗民监测卫星"
+
+tip "display name: ship: Rescue Dummy"
+	"救援标靶舰"
+
+tip "display name: ship: Resja, of the Nine Eyes"
+	"九目·雷斯贾座舰"
+
+tip "display name: ship: Rhyolite"
+	"流纹岩级快速驱逐舰"
+
+tip "display name: ship: Riptide"
+	"激流中型战舰"
+
+tip "display name: ship: Sapira A'awoj"
+	"萨皮拉世界舰"
+
+tip "display name: ship: Saryd Runabout"
+	"萨里德巡游穿梭艇"
+
+tip "display name: ship: Saryd Sojourner"
+	"萨里德旅者重货舰"
+
+tip "display name: ship: Saryd Traveler"
+	"萨里德行者多用途舰"
+
+tip "display name: ship: Saryd Visitor"
+	"萨里德访客轻型运输舰"
+
+tip "display name: ship: Sasumata"
+	"刺叉重型压制舰"
+
+tip "display name: ship: Scarab"
+	"圣甲虫武装货舰"
+
+tip "display name: ship: Schist"
+	"片岩级多功能护卫舰"
+
+tip "display name: ship: Sea Scorpion"
+	"海蝎重型突击舰"
+
+tip "display name: ship: Seiitej"
+	"塞伊泰吉载机重舰"
+
+tip "display name: ship: Selii'mar"
+	"塞利马尔核心舰"
+
+tip "display name: ship: Shale"
+	"页岩级近程货艇"
+
+tip "display name: ship: Shield Beetle"
+	"圣盾甲虫重型战舰"
+
+tip "display name: ship: Slate"
+	"板岩级轻量驳船"
+
+tip "display name: ship: Smew"
+	"斑头秋沙鸭轻战舰"
+
+tip "display name: ship: Solifuge"
+	"避日蛛超重型航母"
+
+tip "display name: ship: Sonikis"
+	"音爆突击炮艇"
+
+tip "display name: ship: Spera A'awoj"
+	"斯佩拉世界舰"
+
+tip "display name: ship: Sprout"
+	"萌芽工程拓荒舰"
+
+tip "display name: ship: Starling"
+	"椋鸟隐身探测舰"
+
+tip "display name: ship: Stolsaqra"
+	"斯托尔萨克拉重型战舰"
+
+tip "display name: ship: Strong Wind"
+	"烈风突击巡洋舰"
+
+tip "display name: ship: Subsidurial"
+	"星尘巨兽"
+
+tip "display name: ship: Summer Leaf"
+	"夏叶高速侦察舰"
+
+tip "display name: ship: Swan"
+	"天鹅级重型巡洋舰"
+
+tip "display name: ship: Tace Mesa"
+	"塔塞台地级生态舰"
+
+tip "display name: ship: Tanto"
+	"短刀轻型护卫舰"
+
+tip "display name: ship: Tek Far 109"
+	"泰克·法尔 109 型载机战舰"
+
+tip "display name: ship: Tek Far 71 - Lek"
+	"泰克·法尔 71-莱克 携机母舰"
+
+tip "display name: ship: Tek Far 78 - Osk"
+	"泰克·法尔 78-奥斯克 携机母舰"
+
+tip "display name: ship: Tekkan"
+	"铁鞭重装突击舰"
+
+tip "display name: ship: Telis'het"
+	"特里斯赫特炮击体"
+
+tip "display name: ship: Tempest"
+	"风暴重型护航舰"
+
+tip "display name: ship: Tern"
+	"燕鸥无人护卫艇"
+
+tip "display name: ship: Timer Ship"
+	"遗迹计时实体"
+
+tip "display name: ship: Tremoros"
+	"震颤重炮战舰"
+
+tip "display name: ship: Tridymite"
+	"鳞石英级精锐战舰"
+
+tip "display name: ship: Tubfalet"
+	"图布法莱特重型截击舰"
+
+tip "display name: ship: Undsyni"
+	"波涌远航货舰"
+
+tip "display name: ship: Undulon"
+	"波动重型运输舰"
+
+tip "display name: ship: Valkkyiara-Khorasaqra"
+	"瓦尔基亚拉-科拉萨克拉王舰"
+
+tip "display name: ship: Vareti'het"
+	"瓦雷蒂赫特重型母体"
+
+tip "display name: ship: Venta"
+	"文塔高速侦察艇"
+
+tip "display name: ship: Veusade"
+	"维乌萨德多用途舰"
+
+tip "display name: ship: Vibratia"
+	"振波轻型炮艇"
+
+tip "display name: ship: Violin Spider"
+	"提琴蛛小型货艇"
+
+tip "display name: ship: Void Sprite"
+	"虚空精灵"
+
+tip "display name: ship: Vujlet"
+	"武伊莱特重炮巡洋舰"
+
+tip "display name: ship: Vujlet-Usaqri"
+	"武伊莱特-乌萨克里改型"
+
+tip "display name: ship: Vyrmeid"
+	"维尔梅德星兽"
+
+tip "display name: ship: Water Bug"
+	"负子蝽重型货舰"
+
+tip "display name: ship: Windjammer"
+	"乘风者帆翼母舰"
+
+tip "display name: ship: Winter Gale"
+	"冬凛精锐战舰"
+
+tip "display name: ship: _Ion Timer Ship"
+	"离子风暴计时实体"
+
+tip "display name: ship: vyu-Ir"
+	"维尤-伊尔圣裁巨舰"

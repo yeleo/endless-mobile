@@ -1,0 +1,579 @@
+# Copyright (c) 2014 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+# Engines
+
+outfit "Small Graviton Thruster"
+	category "Engines"
+	series "Engines"
+	index 91011
+	"cost" 12000000
+	thumbnail "outfit/small quarg thruster"
+	"mass" 50
+	"outfit space" -50
+	"engine capacity" -50
+	"thrust" 80
+	"thrusting energy" 5.6
+	"thrusting heat" 1.5
+	"reverse thrust" 40
+	"reverse thrusting energy" 2.8
+	"reverse thrusting heat" .75
+	"force protection" 0.1
+	"inertia reduction" 0.1
+	"flare sprite" "effect/graviton flare/graviton flare"
+		"frame rate" 5
+		"scale" .75
+	description "夸格主推进器的确切工作原理尚无人知晓，然而即便仅仅驱动这组小型主推进器，其供能机制消耗的能量也远超部分人类战舰。这些巨量能量究竟去向何方，完全是一个谜。"
+	description "	这套主推进器还具备某种奇异特性，仿佛公然违背了人类所认知的物理学定律：装配它的星舰在自身推力驱动下能获得超出常理的加速性能，同时所受外部冲击力的影响也大幅削弱。"
+
+outfit "Small Graviton Steering"
+	category "Engines"
+	series "Engines"
+	index 91010
+	"cost" 9000000
+	thumbnail "outfit/small quarg steering"
+	"mass" 30
+	"outfit space" -30
+	"engine capacity" -30
+	"turn" 1200
+	"turning energy" 2.4
+	"turning heat" .75
+	"force protection" 0.1
+	"inertia reduction" 0.1
+	description "尽管体积小巧，这套夸格姿态引擎却能让星舰在瞬息之间敏捷转向。传闻与人类姿态引擎截然不同，夸格族根本不在乎将其安装在船体的哪个位置——即便直接与星舰质心共线安装，它依然能产生丝毫不减的旋转力矩。"
+	description "	它们同样具备某种奇异特性，仿佛公然违背了人类所认知的物理学定律：搭载这套姿态引擎的星舰在自身推力驱动下能获得超出常理的加速性能，同时所受外部冲击力的影响也大幅削弱。"
+
+
+outfit "Medium Graviton Thruster"
+	category "Engines"
+	series "Engines"
+	index 91021
+	"cost" 20000000
+	thumbnail "outfit/medium quarg thruster"
+	"mass" 70
+	"outfit space" -70
+	"engine capacity" -70
+	"thrust" 120
+	"thrusting energy" 8
+	"thrusting heat" 2
+	"reverse thrust" 60
+	"reverse thrusting energy" 4
+	"reverse thrusting heat" 1
+	"force protection" 0.15
+	"inertia reduction" 0.15
+	"flare sprite" "effect/graviton flare/graviton flare"
+		"frame rate" 5
+	description "相对于自身尺寸而言，夸格主推进器的推力可谓极其强劲，且产热微乎其微，代价则是近乎海量的能量消耗。它产生推力的机制依然成谜，但传闻每当一艘夸格星舰掠过，整片星域内的所有引力波天线都会陷入剧烈紊乱。"
+	description "	它们同样具备某种奇异特性，仿佛公然违背了人类所认知的物理学定律：搭载这套姿态引擎的星舰在自身推力驱动下能获得超出常理的加速性能，同时所受外部冲击力的影响也大幅削弱。"
+
+
+outfit "Medium Graviton Steering"
+	category "Engines"
+	series "Engines"
+	index 91020
+	"cost" 16000000
+	thumbnail "outfit/medium quarg steering"
+	"mass" 50
+	"outfit space" -50
+	"engine capacity" -50
+	"turn" 2400
+	"turning energy" 4
+	"turning heat" 1
+	"force protection" 0.15
+	"inertia reduction" 0.15
+	description "据传部分夸格星舰将姿态引擎深埋于舰体内部，根本无须在船体外部布置任何外置姿态引擎。它们如同陀螺仪般，仿佛能从舰内任意位置改变整艘飞船的指向，却又与陀螺仪截然不同——永远不会发生饱和或锁死。"
+	description "	它们同样具备某种奇异特性，仿佛公然违背了人类所认知的物理学定律：搭载这套姿态引擎的星舰在自身推力驱动下能获得超出常理的加速性能，同时所受外部冲击力的影响也大幅削弱。"
+
+
+outfit "Large Graviton Thruster"
+	category "Engines"
+	series "Engines"
+	index 91031
+	"cost" 32000000
+	thumbnail "outfit/large quarg thruster"
+	"mass" 100
+	"outfit space" -100
+	"engine capacity" -100
+	"thrust" 185
+	"thrusting energy" 12
+	"thrusting heat" 3
+	"reverse thrust" 92.5
+	"reverse thrusting energy" 6
+	"reverse thrusting heat" 1.5
+	"force protection" 0.2
+	"inertia reduction" 0.2
+	"flare sprite" "effect/graviton flare/graviton flare"
+		"frame rate" 5
+		"scale" 1.25
+	description "这套大型夸格主推进器强劲而内敛，既不会拖出耀眼的尾焰轨迹，除却一缕幽微紫芒外也不辐射任何可探测的射线。与之形成鲜明反差的，是这套主推进器吞噬的恐怖能耗——其功率足以供应整座星站的全部运转。"
+	description "	它们同样具备某种奇异特性，仿佛公然违背了人类所认知的物理学定律：搭载这套姿态引擎的星舰在自身推力驱动下能获得超出常理的加速性能，同时所受外部冲击力的影响也大幅削弱。"
+
+
+outfit "Large Graviton Steering"
+	category "Engines"
+	series "Engines"
+	index 91030
+	"cost" 25000000
+	thumbnail "outfit/large quarg steering"
+	"mass" 70
+	"outfit space" -70
+	"engine capacity" -70
+	"turn" 3600
+	"turning energy" 6
+	"turning heat" 1.5
+	"force protection" 0.2
+	"inertia reduction" 0.2
+	description "夸格星舰向来以迅捷而精准的转向能力闻名于世，仿佛受一只神明巨手无形拨转，全非人类姿态引擎靠明灭闪烁的喷流所能比拟。依部分学者对其运作机理的推测，这种比喻兴许比人们想象的更接近真相。"
+	description "	它们同样具备某种奇异特性，仿佛公然违背了人类所认知的物理学定律：搭载这套姿态引擎的星舰在自身推力驱动下能获得超出常理的加速性能，同时所受外部冲击力的影响也大幅削弱。"
+
+# Power
+
+outfit "Quantum Vacuum Battery"
+	category "Power"
+	series "Batteries"
+	index 91010
+	cost 3000000
+	thumbnail "outfit/quarg quantum battery"
+	"mass" 50
+	"outfit space" -50
+	"energy capacity" 60000
+	"active cooling" 25
+	"cooling energy" 1.25
+	description "首批接触夸格科技的人类工程师，无不被其技术所展现出的惊人能量密度深感震撼。这组夸格储能电池蕴含的能量足以夷平一座小城，传闻其能量封存于无数微小极板之间的量子虚无负压之中。更令人匪夷所思的是，它在释放能量的同时竟会自行降温，仿佛公然违逆了人类所理解的热力学法则。"
+
+
+outfit "Antimatter Core"
+	category "Power"
+	series "Generators"
+	index 91010
+	cost 20000000
+	thumbnail "outfit/quarg antimatter core"
+	"mass" 50
+	"outfit space" -50
+	"energy generation" 12
+	"heat generation" 10
+	description "尽管与千年前相比，如今的人类已能以相当可观的规模制备反物质，但与夸格族的产能相比依然微不足道——夸格人产出的反物质丰裕到连民用舰船都能配装结构极度紧凑的反物质反应堆芯。这台装置以简洁优雅的封装释放出惊人能量，所产生的废热却少得令人惊异。"
+
+
+outfit "Singularity Core"
+	category "Power"
+	series "Generators"
+	index 91020
+	cost 50000000
+	thumbnail "outfit/quarg singularity core"
+	"mass" 400
+	"outfit space" -80
+	"energy generation" 23.5
+	"heat generation" 22.5
+	"inertia reduction" 0.15
+	description "据夸格族寥寥数语的隐晦提及，此类发电机内部囚禁着一颗微缩黑洞，靠持续注入微弱的质量流不断喷涌辐射。这颗黑洞足够微小，足以通过霍金辐射输出骇人听闻的能量；而黑洞越小、霍金辐射功率越盛，由此不难推知，奇点压缩能量核心内部封装的黑洞已然微小到微观尺度。"
+	description "	科学家与阴谋论者们进一步大胆猜想，夸格族或许掌握了某种戏弄物理定律本身的手段，使这颗黑洞的等效质量远低于其应有的量级——硬生生将一颗小卫星般的沉重天体，削减到了星舰尚有希望推动的重量。"
+
+
+outfit "Quasar Core"
+	category "Power"
+	series "Generators"
+	index 91030
+	cost 100000000
+	thumbnail "outfit/quarg quasar core"
+	"mass" 600
+	"outfit space" -120
+	"energy generation" 37.5
+	"heat generation" 35
+	"inertia reduction" 0.15
+	description "这座体型更大的发电机看似与奇点压缩能量核心一脉相承，只是功率更为骇人。人们对其确切原理所知极少，但仅从名称推断，便有人猜测：类星体高能核心之所以拥有更高输出，是因为它向核心黑洞喂入了足够形成小型吸积盘的质量——物质坠向事件视界并在难以想象的极限下被剧烈压缩，随之倾泻出炽烈的光与热。"
+	description "	尽管从理论上看，这种过程的燃料利用效率应当远逊于单纯捕获黑洞自身的霍金辐射，但这座发电机令人瞠目的功率密度似乎已充分证明，这笔能量账算得物有所值。"
+
+
+# Systems
+
+outfit "Aspis Shield Generator"
+	category "Systems"
+	series "Shields"
+	index 91010
+	cost 5000000
+	thumbnail "outfit/quarg aspis shield generator"
+	"mass" 40
+	"outfit space" -40
+	"shield generation" 4
+	"shield energy" 2
+	"disruption protection" .2
+	"piercing protection" .4
+	description "即便夸格护盾发生器序列中最小巧的型号，其展现出的防御威能也已远超人类通常认为绰绰有余的水准。"
+
+
+outfit "Ancile Shield Generator"
+	category "Systems"
+	series "Shields"
+	index 91020
+	cost 7500000
+	thumbnail "outfit/quarg ancile shield generator"
+	"mass" 55
+	"outfit space" -55
+	"shield generation" 6.25
+	"shield energy" 3.125
+	"disruption protection" .3
+	"piercing protection" .6
+	description "夸格护盾发生器不仅能以远胜同类体量任何已知科技的速度与效率恢复护盾，对于那些专为完全绕过护盾、直击船体而设的武器，它同样能提供令人惊叹的拦截防护。"
+
+
+outfit "Aegis Shield Generator"
+	category "Systems"
+	series "Shields"
+	index 91030
+	cost 12500000
+	thumbnail "outfit/quarg aegis shield generator"
+	"mass" 80
+	"outfit space" -80
+	"shield generation" 10
+	"shield energy" 5
+	"disruption protection" .5
+	"piercing protection" 1
+	description "最初邂逅夸格族的人类以为他们的技术靠魔法驱动，直至今日仍有不少人作此想。这台夸格护盾发生器究竟遵循何种原理运转，对人类而言依然是个彻头彻尾的谜团；它能构筑起惊世骇俗的防护屏障，而夸格族也全无意将其中的奥秘公之于众。"
+
+
+outfit "Peripheral Repair Hub"
+	category "Systems"
+	series "Repair"
+	index 91010
+	cost 2000000
+	thumbnail "outfit/quarg peripheral repair hub"
+	"mass" 25
+	"outfit space" -25
+	"fuel generation" 0.025
+	"hull repair rate" 1
+	"hull energy" .5
+	description "夸格族所采用的修复装置以一种近乎违背现实常理的方式运作，不知如何捕集物质并将其精准注入星舰的船体与燃料回路之中。它所提供的关键维保直接裨益于星际航行的三大核心要素——结构耐久、持久续航，以及最为攸关生死的战场存续力。"
+
+
+outfit "Central Repair Hub"
+	category "Systems"
+	series "Repair"
+	index 91020
+	cost 5000000
+	thumbnail "outfit/quarg central repair hub"
+	"mass" 55
+	"outfit space" -55
+	"fuel generation" 0.07
+	"hull repair rate" 2.5
+	"hull energy" 1.25
+	description "这套装置以人类难以洞悉的机理收集星际游离物质，再经由线缆与管路纵横交错的庞大中央枢纽回输全舰。积聚而来的物质既用于再生修复船体创伤，亦用来重新充盈舰载燃料储备。"
+
+
+# Weapons
+
+outfit "Skydagger"
+	category "Turrets"
+	series "Turrets"
+	index 91010
+	cost 8500000
+	thumbnail "outfit/quarg skydagger"
+	"mass" 25
+	"outfit space" -25
+	"weapon capacity" -25
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/skydagger"
+			"frame rate" 1
+		"hardpoint sprite" "hardpoint/quarg skydagger"
+		"hardpoint offset" 7
+		sound "skydagger"
+		"hit effect" "skylance impact"
+		"inaccuracy" .6
+		"turret turn" 3.1
+		"velocity" 350
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 4
+		"firing heat" .5
+		"shield damage" 7.5
+		"hull damage" 6
+		"ion damage" .05
+		"scrambling damage" .05
+	description "在无须动用压倒性武力的场合，这类光束武器往往取代重型火力，专为非战斗舰船提供自卫防御。尽管如此，它的杀伤威力依然绝不可等闲视之。"
+
+outfit "Skylance"
+	category "Turrets"
+	series "Turrets"
+	index 91020
+	cost 18000000
+	thumbnail "outfit/quarg skylance"
+	"mass" 50
+	"outfit space" -50
+	"weapon capacity" -50
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/skylance"
+			"frame rate" 1
+		"hardpoint sprite" "hardpoint/quarg skylance"
+		"hardpoint offset" 10
+		sound "skylance"
+		"hit effect" "skylance impact"
+		"inaccuracy" .4
+		"turret turn" 2.6
+		"velocity" 500
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 8
+		"firing heat" 1
+		"shield damage" 15
+		"hull damage" 12
+		"ion damage" .1
+		"scrambling damage" .1
+	description "尽管堪称夸格军械库中最古老、也最欠缺专精特化的武器之一，这门威力绝伦的光束炮依然令所有胆敢与之为敌者闻风丧胆。天矛聚能粒子炮塔的设计定型更早于人类文明本身的诞生——它是一件优雅的兵器，源自一个更加文明的时代。"
+
+effect "skylance impact"
+	sprite "effect/skylance impact"
+		"no repeat"
+		"frame rate" 12
+	"lifetime" 10
+	"random angle" 180
+	"velocity scale" 0.
+
+
+outfit "Stratospear"
+	category "Turrets"
+	series "Anti-Missile"
+	index 91010
+	cost 9000000
+	thumbnail "outfit/quarg stratospear"
+	"mass" 40
+	"outfit space" -40
+	"weapon capacity" -40
+	"turret mounts" -1
+	weapon
+		"hit effect" "quarg anti-missile"
+		"hardpoint sprite" "hardpoint/quarg anti missile"
+		"hardpoint offset" 4
+		"anti-missile" 25
+		"velocity" 500
+		"lifetime" 1
+		"reload" 10
+		"firing energy" 40
+	description "世间鲜有能在能量武器威力上与夸格族正面抗衡者，然而总有些愚昧的后起种族妄图以核弹头导弹与之抗衡，寄望于核爆的毁灭性威力能扳平交战天平。这些夸格近防拦截矩阵以点射级高能光束精确锁敌，屡屡将此类妄想击得粉碎——它们在极远距离外便能逐一锁定来袭弹头，确保唯有最顶尖的重型导弹才有一丝逼近夸格星舰的可能。"
+
+effect "quarg anti-missile"
+	sprite "effect/quarg anti missile"
+		"no repeat"
+		"frame rate" 3
+	sound "quarg anti-missile"
+	"sound category" "anti-missile"
+	"lifetime" 21
+	"velocity scale" 1
+
+
+outfit "Elysian Ranseur"
+	category Guns
+	series "Guns"
+	index 91010
+	cost 40000000
+	mass 65
+	thumbnail "outfit/quarg ranseur"
+	"gun ports" -1
+	"outfit space" -65
+	"weapon capacity" -65
+	weapon
+		sound "ranseur"
+		"fire effect" "ranseur"
+		"hit effect" "jump drive"
+		"hit effect" "disruptor impact" 10
+		lifetime 1
+		reload 100
+		velocity 600
+		"firing energy" 900
+		"firing heat" 30
+		"shield damage" 2100
+		"hull damage" 1500
+		"hit force" 600
+		"penetration count" 5
+	description "这门武器背后的技术复杂到令人难以理解，能迸发出足以扭曲时间与维度本身的能量脉冲。强横的引力脉冲被强行压入那道褶皱之中，势如破竹地接连贯穿多个目标，对沿途一切舰船造成致命重创。它究竟如何达成此等伟力，世间唯有夸格族自身知晓。"
+
+
+effect "ranseur"
+	sprite effect/ranseur
+		"frame rate" 30
+		"no repeat"
+	lifetime 11
+
+
+outfit "Celestial Culverin"
+	category Guns
+	series "Guns"
+	index 91020
+	cost 22000000
+	mass 45
+	thumbnail "outfit/quarg culverin"
+	"gun ports" -1
+	"outfit space" -45
+	"weapon capacity" -45
+	weapon
+		sprite projectile/culverin
+			"frame rate" 60
+			"random start frame"
+			rewind
+		sound "culverin"
+		"hit effect" "culverin hit" 20
+		"die effect" "culverin die"
+		lifetime 110
+		reload 36
+		"homing"
+			"leading"
+			"throttle control"
+		velocity 10
+		acceleration 0.6
+		drag 0.05
+		turn 60
+		inaccuracy 12
+		"stream"
+		tracking .7
+		"firing energy" 180
+		"firing heat" 22.5
+		"shield damage" 300
+		"hull damage" 225
+		"slowing damage" 4.5
+		"fuel damage" 9
+		"missile strength" 600
+	description "这门武器以人类难以理解的方式牵扯时间与维度结构，诱发引力场强行迟滞目标机动。弹体仿佛循着冥冥中早已写就的宿命自行导引寻敌，精准扰乱对方的燃料管路。加之其几近无法规避的弹道特性，这件兵器足以将远方的敌舰死死封锁在夸格族的掌控之中。"
+
+effect "culverin hit"
+	sprite "effect/skylance impact"
+		"frame rate" 30
+		"no repeat"
+	lifetime 2
+	"random lifetime" 4
+	"velocity scale" 0
+	"random angle" 180
+	"random velocity" 8
+
+effect "culverin die"
+	sprite "effect/jump drive"
+		"frame rate" 30
+		"no repeat"
+	lifetime 5
+	"velocity scale" 0.4
+
+
+outfit "Astral Ribault"
+	category "Turrets"
+	series "Turrets"
+	index 91030
+	cost 15000000
+	thumbnail "outfit/quarg ribault"
+	"mass" 35
+	"outfit space" -35
+	"weapon capacity" -35
+	"required crew" 1
+	"turret mounts" -1
+	weapon
+		sprite "projectile/ribault"
+		"hardpoint sprite" "hardpoint/quarg ribault"
+		"hardpoint offset" 10.
+		"fire effect" "ribault flare"
+		"hit effect" "electron impact"
+		sound "ribault"
+		"inaccuracy" 13
+		"turret turn" 2.5
+		"velocity" 13
+		"reload" 17
+		"burst reload" 2
+		"burst count" 19
+		"firing energy" 80
+		"firing heat" 5
+		"submunition" "ribault unguided" 2
+	description "这座炮塔倾泻出的疾速弹幕可在远距离上覆盖广袤宙域，宛如卷起一场负能量粒子风暴。吸引力场牵引着这片粒子洪流精准扑向目标，对近距敌舰倾注毁灭性的高额杀伤，同时将妄图逃逸之敌死死拉拽在夸格族的火力打击范围之内。"
+
+outfit "ribault unguided"
+	weapon
+		sprite "projectile/ribault"
+		"hit effect" "ribault impact"
+		"inaccuracy" 11
+		"lifetime" 20
+		"submunition" "ribault guided"
+
+outfit "ribault guided"
+	weapon
+		sprite "projectile/ribault"
+			"frame rate" 10
+			"random start frame"
+		"hit effect" "ribault impact"
+		"inaccuracy" 11
+		"lifetime" 30
+		"fade out" 7
+		"turn" 5
+		"homing"
+			"leading"
+			"throttle control"
+		"tracking" .6
+		"acceleration" 1
+		"drag" .1
+		"hit force" -120
+		"shield damage" 100
+		"hull damage" 35
+
+effect "ribault flare"
+	sprite "effect/distancer"
+		"frame rate" 1.2
+	"lifetime" 0
+	"velocity scale" .1
+
+effect "ribault impact"
+	sprite "effect/electron impact"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 5
+	"random angle" 2
+	"random spin" 1
+	"velocity scale" -.003
+
+
+outfit "Slipstream Projector"
+	category "Guns"
+	series "Guns"
+	index 91030
+	cost 18000000
+	thumbnail "outfit/unknown"
+	"mass" 200
+	"outfit space" -200
+	"weapon capacity" -200
+	"gun ports" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/slipstream projector/slipstream"
+			"frame rate" 20
+		sound "slipstream projector"
+		"inaccuracy" .1
+		"velocity" 500
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 30
+		"firing heat" 2
+		"hit force" -400
+		"shield damage" 30
+		"penetration count" 100
+	description "尽管引力子技术的精确运作机理依然成谜，但人尽皆知，这台装置对引力的精妙操控已臻化境——竟能随心所欲地牵动庞大无比的环形世界结构。虽然这种力道尚不足以损伤环体本身精妙脆弱的构架，其蕴含的负能量却足以在极短时间内将一艘星舰的护盾生生撕碎剥离。"
+
+
+# Special
+
+outfit "Phalanx System"
+	category "Hand to Hand"
+	series "Fortifications"
+	index 91010
+	thumbnail "outfit/quarg countermeasures"
+	"capture defense" 36
+	"unplunderable" 1
+	"can jettison" 1
+	description "出于对自家科技遭窃乃至被滥用的极度审慎，夸格星舰上均配备了专司抗击接舷突击的特殊防御矩阵，其拦截烈度堪称杀鸡用牛刀。由于世上无人敢冒着被夸格族当场抓获私藏赃物的风险，这套防御矩阵在公开市场上几乎一文不值。"

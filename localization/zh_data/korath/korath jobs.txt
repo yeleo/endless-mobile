@@ -1,0 +1,245 @@
+# Copyright (c) 2020 by W1zrad
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Kor Efreti: Cargo"
+	name "送货至<planet>"
+	job
+	repeat
+	description "替科尔·埃弗雷特运送<cargo>至<destination>。报酬为<payment>。"
+	cargo random 10 2 .18
+	to offer
+		has "wanderers sestor done"
+		random < 50
+	source
+		government "Kor Efret"
+	destination
+		distance 1 8
+		government "Kor Efret" "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		dialog phrase "generic cargo delivery payment"
+		
+mission "Kor Efreti: Cargo [1]"
+	name "送货至<planet>"
+	job
+	repeat
+	description "替科尔·埃弗雷特运送<cargo>至<destination>。报酬为<payment>。"
+	cargo random 10 2 .14
+	to offer
+		has "wanderers sestor done"
+		random < 20
+	source
+		government "Kor Efret"
+	destination
+		distance 1 8
+		government "Kor Efret" "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 500
+		dialog phrase "generic cargo delivery payment"
+
+mission "Kor Efreti: Food Cargo [0]"
+	name "向<planet>运送粮食"
+	job
+	repeat
+	description "科尔·埃弗雷特急需将这批粮食转运往另一颗行星。将<cargo>送至<destination>，报酬为<payment>。"
+	cargo "Food" 5 3 .16
+	to offer
+		has "wanderers sestor done"
+	source
+		government "Kor Efret"
+		not attributes "station"
+	destination
+		distance 1 8
+		government "Kor Efret"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		dialog phrase "generic cargo delivery payment"
+
+mission "Kor Efreti: Food Cargo [1]"
+	name "向<planet>运送粮食"
+	job
+	repeat
+	description "科尔·埃弗雷特急需将这批粮食转运往另一颗行星。将<cargo>送至<destination>，报酬为<payment>。"
+	cargo "Food" 5 3 .14
+	to offer
+		has "wanderers sestor done"
+		random < 70
+	source
+		government "Kor Efret"
+		not attributes "station"
+	destination
+		distance 1 8
+		government "Kor Efret"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 1000
+		dialog phrase "generic cargo delivery payment"
+
+
+mission "Kor Efreti: Industrial to Wanderers"
+	name "送货至<planet>"
+	job
+	repeat
+	description "科尔·埃弗雷特缺乏自主制造能力，但这批原材料却正好能派上漫游者星球的用场。将<cargo>送往<destination>，报酬为<payment>。"
+	cargo "Industrial" 5 3 .13
+	to offer
+		has "wanderers sestor done"
+		random < 75
+	source
+		government "Kor Efret"
+	destination
+		distance 2 8
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 500
+		dialog phrase "generic cargo delivery payment"
+		
+mission "Kor Efreti: Cargo to Wanderers"
+	name "送货至<planet>"
+	job
+	repeat
+	description "科尔·埃弗雷特本土工业生产薄弱，但这批材料恰好可供漫游者族群利用。将<cargo>送抵<destination>的漫游者手中，报酬为<payment>。"
+	cargo random 5 4 .12
+	to offer
+		has "wanderers sestor done"
+		random < 60
+	source
+		government "Kor Efret"
+	destination
+		distance 2 8
+		government "Wanderer"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 700
+		dialog phrase "generic cargo delivery payment"
+		
+mission "Kor Efreti: Rush Delivery Food"
+	name "加急送货至<planet>"
+	job
+	repeat
+	description "<destination>上的科尔·埃弗雷特食品补给已陷入危险枯竭。须于<date>前将<cargo>运抵以解燃眉之急，报酬为<payment>。"
+	cargo "Food" 10 6 .1
+	deadline
+	to offer
+		has "wanderers sestor done"
+		random < 60
+	source
+		government "Kor Efret"
+		not attributes "station"
+	destination
+		distance 1 8
+		government "Kor Efret"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 2000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Kor Efreti: Passengers [0]"
+	name "接送科拉斯旅客至<planet>"
+	job
+	repeat
+	description "将这批共<bunks>名科尔·埃弗雷特乘员护送至<destination>，报酬为<payment>。"
+	passengers 3 2 .15
+	to offer
+		has "wanderers sestor done"
+	source
+		government "Kor Efret"
+	destination
+		distance 1 8
+		government "Kor Efret"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Kor Efreti: Passengers [1]"
+	name "接送科拉斯旅客至<planet>"
+	job
+	repeat
+	description "将这批共<bunks>名科尔·埃弗雷特乘员护送至<destination>，报酬为<payment>。"
+	passengers 3 2 .1
+	to offer
+		has "wanderers sestor done"
+		random < 60
+	source
+		government "Kor Efret"
+		not attributes "station"
+	destination
+		distance 1 8
+		government "Kor Efret"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 500
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Kor Efreti: Settlers"
+	name "护送科拉斯定居者至<planet>"
+	job
+	repeat
+	description "将这<bunks>名迁徙的科尔·埃弗雷特居民及其随行<cargo>送往位于<destination>的漫游者-科拉斯共建定居点，报酬为<payment>。"
+	passengers 10 5 .15
+	cargo "补给物资" 5 3 .16
+	to offer
+		has "event: wanderers: sabira eseskrai colony"
+		random < 90
+	source
+		government "Kor Efret"
+		not attributes "station"
+	destination "Sabira Eseskrai"
+	on visit
+		dialog phrase "generic cargo and passenger on visit"
+	on complete
+		payment
+		payment 2000
+		dialog "这批科拉斯移民携带着家当缓缓离开你的飞船，脚步似乎带着几分踏上这颗曾经死寂星球的忐忑与敬畏。为首的科拉斯主事者向你行了一礼，随后递过<payment>。"
+
+mission "Kor Efreti to Wanderers: Farming"
+	name "传授漫游者农耕之术"
+	job
+	repeat
+	description "搭载<bunks>名科尔·埃弗雷特前往<stopovers>学习漫游者的生态耕作技术，随后将其接回<planet>。报酬为<payment>。"
+	passengers 5 1 .2
+	to offer
+		has "wanderers sestor done"
+		random < 70
+	source
+		government "Kor Efret"
+	stopover
+		distance 2 8
+		government "Wanderer"
+	on visit
+		dialog phrase "generic missing stopover or passengers"
+	on stopover
+		dialog "漫游者竭尽全力想向这批科拉斯农夫传授自己的生态农法，无奈巨大的语言隔阂令教学步履维艰。尽管如此，科拉斯农人们终究还是凭着观摩一点一滴领会到了其中门道。是时候返航回<destination>了。"
+	on complete
+		payment 10000 200
+		dialog "返航落地之际，科拉斯人们将手掌正面向你摊开并划出圆弧致谢。他们交予你<payment>，随即有序下船离去。"

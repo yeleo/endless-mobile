@@ -1,0 +1,170 @@
+# Copyright (c) 2022 by Saugia
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+# Previous iterations of first two missions are failed on offer to ensure save compatibility.
+mission "Relic of Pasts"
+	invisible
+	non-blocking
+	transition
+	source
+		system "Kanguwa"
+	destination "Earth"
+	to complete
+		never
+	npc save
+		government "Rulei"
+		personality heroic vindictive staying mute unconstrained frugal
+		system "Kanguwa"
+		ship "vyu-Ir" "Solemnity"
+
+mission "First Contact: Rulei"
+	invisible
+	entering
+	source
+		system "Kanguwa"
+	destination "Earth"
+	on offer
+		log "Factions" "Rulei" "鲁雷伊极可能是一个活跃于远古时代、技术高度发达的史前文明，然而如今残存于世间的，仅余一艘诡异的孤舰与两颗伤痕累累的行星。"
+			`They communicate through some sort of invasive psionic ability, speaking in a thousand voices all at once. Prolonged contact seems unhealthy.`
+		conversation
+			"跃入该恒星系的片刻之后，一股强烈而窒息的虚无感便如潮水般将你吞没。正当你想方设法理清这股异样情绪的由来时，耳畔身后竟响起了阵阵低语。"
+			choice
+				"	（缓缓转身。）"
+				"	（拔出随身佩枪，猛然转身。）"
+			"	你转过身去，身后除了座舰熟悉冰冷的舱壁结构外空无一物。可那窃窃私语依然紧贴在你的后脑勺萦绕不去，如同皮下深处一块永远挠不着的奇痒。低语使用的是某种全然陌生的语言，你连半个音节的含义都无从揣测。随着你不断环顾四周，喃喃呢语声却愈发密集嘈杂——仿佛有数百道截然不同的嗓音正同时从四面八方拉扯撕拽你的神智，令你的感官彻底超载。就在你几乎要崩溃的临界点上，一切喧嚣骤然归于死寂。"
+			choice
+				"	“喂？”"
+				"	“那边有人吗？”"
+				"	“给我现身！”"
+			scene "scene/rulei"
+			"	“人类。”"
+			"	脑海中陡然闪过一幅画面——你感到仿佛有数百万双眼睛正越过空间的边界死死注视着自己。再次扫视舰外星空，你发现前方不远处的虚空中静静悬停着一艘构造诡谲的星舰，舰艏正正朝向你的方位。群声依旧盘踞在你的思绪周围，声势仅比方才略微减弱了几分。"
+			choice
+				"	“你们是谁？”"
+				"	“我在什么地方？”"
+					goto where
+			"	无数道嗓音再度响起，然而这次并未拔高声量，反倒在你颅内此起彼伏地来回交错，宛如正进行一场私下商议。数秒过后，群声陡停，紧接着以一种刺耳失谐却又整齐划一的齐鸣吐出一个词。"
+			"	“先驱。”"
+			choice
+				"	“这是什么地方？”"
+				"	“什么的先驱？”"
+			label where
+			"	低语声蓄起更汹涌的力量再度涌来。无休无止的音浪漩涡猛烈冲击着你的颅脑，每一瞬都比上一瞬更加撕裂剧痛。最终，一切声响戛然而止，唯留你一人陷于死寂之中。"
+			"	“终结。”"
+			choice
+				"	“什么的终结？”"
+				"	“这话是什么意思？”"
+			"	那些声音再度响起，但语调中透出一种前所未有的沉郁与荒凉。你再次试图与那艘星舰沟通，然而尽管背景中始终萦绕着连绵不绝的低语，它却再无任何回应。"
+			"	再次审视那艘舰船，它显然源自某种极为先进的造物文明。舰体表面流淌着幽诡的星芒状纹路，外观上看不到任何常规推进装置；舰尾后方则悬浮着一圈奇异的物体环阵，正以诡谲的方式旋转着。"
+			"	这片星区中的行星也带着与那艘星舰如出一辙的反常外观，而且不知为何，哪怕只是注视它们，都会令你的颅脑隐隐作痛。漫长岁月以前，这里必定发生过某种非同寻常的变故。"
+				decline
+
+# Fail the old versions of the above two missions.
+mission "Rulei Patch"
+	invisible
+	landing
+	to offer
+		or
+			has "Ira Contact: active"
+			has "Relic of the Past: active"
+	on offer
+		fail "Relic of the Past"
+		fail "Ira Contact"
+		fail
+
+mission "Rulei Planet"
+	invisible
+	landing
+	source
+		attributes "rulei"
+	on offer
+		conversation
+			"置身这颗星球时，你只觉意识仿佛承受着难以估量的重压。先前悬于苍穹之上的那艘异星舰船上泛着的幽紫星辉，同样浮现在大地各处奇诡的构型之中。与先前的低语不同，此地的声音令人痛楚难当、无法承受——尤其是越迫近地表，这种折磨便越发剧烈。"
+			"	你几乎听不清自己思考的声音。"
+			"	这足以令任何生灵陷入癫狂。"
+			"	此地最令人不祥的异感，是你的意识仿佛正被脚下深处持续不断地向下拽扯。"
+			"	仿佛有什么存在正试图将"
+			"	你的"
+			"	神智拖入脚下的行星深处。"
+			"​"
+			"​"
+			"​"
+			"	你最好不要在此地停留太久。"
+				decline
+
+mission "Rulei: You Are (Not) Alone: L-118"
+	invisible
+	entering
+	source
+		system "L-118"
+	destination "Earth"
+	# Don't offer if the old version of this mission from prior to v0.11.0 was already offered.
+	to offer
+		not "Rulei: You Are (Not) Alone: offered"
+	on offer
+		log "在银心以东发现了一片荒寂的宙域，这里的星区皆被浩瀚而诡谲的黑暗笼罩。除了黯淡的恒星与寥寥几颗行星之外，一无所有。"
+		conversation
+			"刚跃入这片星区，你便注意到一层奇异的晦冥如帷幕般垂落，将远方群星尽数遮蔽，舰载扫描仪也难以解析它的本质。此间仅存的寥寥几颗天体，被一片浩瀚而迷蒙的暗影诡异地遮抹殆尽。除它们之外，这里仿佛一无所有。就连那片暗影本身，也不过是纯粹的宇宙太虚——纵观整片宙域，无人，亦无物。"
+				decline
+
+mission "Rulei: You Are (Not) Alone: L-6181"
+	invisible
+	transition
+	source
+		system "L-6181"
+	destination "Earth"
+	# Don't offer if the old version of this mission from prior to v0.11.0 was already offered.
+	to offer
+		not "Rulei: You Are (Not) Alone: offered"
+	on enter
+		conversation
+			"随着你继续穿行于这片荒寂宇宙，沿途所见唯余光华衰微的恒星与死寂的行星。然而，刚一驶入这片星区，你迎面遇上了一个看似某种生物的存在。诡异的是，扫描仪并未将其识别为任何生命体，而仅仅将其归类为一团普通的物质“聚合体”。它与周围的宙宇融为一体，仿佛只是无垠深邃宇宙彼端那片黑暗的一道倒影。"
+				decline
+	npc
+		government "Indigenous Lifeform (Acheron)"
+		personality mute timid unconstrained uninterested
+		system "L-6181"
+		ship "Jje" ""
+
+mission "Rulei: Umbral Reach"
+	invisible
+	entering
+	source
+		system "Kanguwa"
+	destination "Earth"
+	to offer
+		has "First Contact: Rulei: offered"
+		has "visited system: L-118"
+	on offer
+		event "umbral reach label"
+		log "Factions" "Rulei" "鲁雷伊似乎将银心以东那片虚无星区带称为“幽影远境”，而且对这片区域怀有某种情感关联。除了告诫“警惕”该处之外，他们再未对此多言。"
+		conversation
+			"毫无征兆地，鲁雷伊那神秘的低语再次渗入你的脑海。起初只是从那艘远古星舰的方向传来迟缓的呢喃，随后语速渐疾、声浪骤升，最终凝聚成一句清晰的话语。"
+			"	“警惕……”"
+			"	“……幽影远境……”"
+			"	你能感受到这句低语背后承载的千钧分量，仿佛直击并撼动了你的心智本身。一时间，世间所有情绪仿佛同时涌入你的颅内——悲恸、愤怒、欢愉、厌憎，更夹杂着几种你根本无从理解的异样情愫。未等你来得及回应，那些声音便倏然消散，只余你独自置身于令人不安的寂静之中。"
+			"	你唯一能联想到的，便是近旁那片荒凉死寂的星区群落。回想此前与鲁雷伊接触的经历，他们或许以某种灵能方式触及并连接上了你造访该处的记忆。然而，恰似那些死寂的星区一般，他们再度保持着毫不动摇的沉默。"
+				decline
+
+event "umbral reach label"
+	galaxy "label umbral"
+		sprite "label/umbral"
+
+
+phrase "rulei hostile"
+	word
+		"屈服。"
+		"终结。"
+		"融入。"
+		"陨落。"

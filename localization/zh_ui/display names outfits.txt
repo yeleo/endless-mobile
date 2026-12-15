@@ -597,3 +597,2255 @@ tip "display name: outfit: Prototype Fusion Cannon"
 
 tip "display name: outfit: Tree Skeleton Key Stone"
 	"枯枝骸骨秘钥石"
+
+# --- Minable Display Names (harvesting.txt, Batch 5) ---
+tip "display name: outfit: Amber Integral"
+	"琥珀色积分木"
+
+tip "display name: outfit: Dead Integral"
+	"枯死积分木"
+
+tip "display name: outfit: Frosted Integral"
+	"凝霜积分木"
+
+tip "display name: outfit: Huge"
+	"巨型"
+
+tip "display name: outfit: Integral"
+	"活性积分木"
+
+tip "display name: outfit: Large"
+	"大型"
+
+tip "display name: outfit: Large Plant"
+	"大型星际植株"
+
+tip "display name: outfit: Large Plant Cluster"
+	"大型星植簇群"
+
+tip "display name: outfit: Large Space Flora"
+	"大型虚空奇花"
+
+tip "display name: outfit: Live Crystal"
+	"活体异质晶簇"
+
+tip "display name: outfit: Medium"
+	"中型"
+
+tip "display name: outfit: Plant"
+	"星际植株"
+
+tip "display name: outfit: Plant Cluster"
+	"星植簇群"
+
+tip "display name: outfit: Small"
+	"小型"
+
+tip "display name: outfit: Space Flora"
+	"虚空奇花"
+
+tip "display name: outfit: Tiny"
+	"微型"
+
+tip "display name: outfit: Unknown"
+	"未知矿体"
+
+tip "display name: outfit: Wizened Integral"
+	"苍老积分木"
+
+# --- Alien, Special, and Legacy Outfits (Batch 5) ---
+tip `display name: outfit: "Aqra" Inductive Reverser`
+	"「阿克拉」磁感应反向推进器"
+
+tip `display name: outfit: "Aqra" Inductive Steering`
+	"「阿克拉」磁感应姿态引擎"
+
+tip `display name: outfit: "Aqra" Inductive Thruster`
+	"「阿克拉」磁感应主推进器"
+
+tip `display name: outfit: "Baellie" Atomic Engines`
+	"“贝利”微型原子引擎组"
+
+tip `display name: outfit: "Basrem" Atomic Steering`
+	"“巴斯雷姆”原子姿态引擎"
+
+tip `display name: outfit: "Basrem" Atomic Thruster`
+	"“巴斯雷姆”原子主推进器"
+
+tip `display name: outfit: "Basrem" Reverse Thruster`
+	"“巴斯雷姆”原子反向推进器"
+
+tip `display name: outfit: "Benga" Atomic Steering`
+	"“本加”原子姿态引擎"
+
+tip `display name: outfit: "Benga" Atomic Thruster`
+	"“本加”原子主推进器"
+
+tip `display name: outfit: "Benga" Reverse Thruster`
+	"“本加”原子反向推进器"
+
+tip `display name: outfit: "Biroo" Atomic Steering`
+	"“比鲁”原子姿态引擎"
+
+tip `display name: outfit: "Biroo" Atomic Thruster`
+	"“比鲁”原子主推进器"
+
+tip `display name: outfit: "Biroo" Reverse Thruster`
+	"“比鲁”原子反向推进器"
+
+tip `display name: outfit: "Bondir" Atomic Steering`
+	"“邦迪尔”原子姿态引擎"
+
+tip `display name: outfit: "Bondir" Atomic Thruster`
+	"“邦迪尔”原子主推进器"
+
+tip `display name: outfit: "Bufaer" Atomic Steering`
+	"“布法尔”原子姿态引擎"
+
+tip `display name: outfit: "Bufaer" Atomic Thruster`
+	"“布法尔”原子主推进器"
+
+tip `display name: outfit: "Byiaa" Shield Cortex`
+	"「比亚」神经皮层护盾"
+
+tip `display name: outfit: "Chyyra" Inductive Reverser`
+	"「奇拉」磁感应反向推进器"
+
+tip `display name: outfit: "Chyyra" Inductive Steering`
+	"「奇拉」磁感应姿态引擎"
+
+tip `display name: outfit: "Chyyra" Inductive Thruster`
+	"「奇拉」磁感应主推进器"
+
+tip `display name: outfit: "Ej" Shield Cortex`
+	"「艾吉」微型护盾皮层"
+
+tip `display name: outfit: "Iasa," Lethal Word`
+	"「伊阿萨」致死真言"
+
+tip `display name: outfit: "Ija" Heirloom Reactor`
+	"「伊贾」世传遗宝反应堆"
+
+tip `display name: outfit: "Jaase" Shield Cortex`
+	"「贾阿塞」神经皮层护盾"
+
+tip `display name: outfit: "Jiita" Heirloom Shielding`
+	"「吉塔」世传圣盾发生器"
+
+tip `display name: outfit: "Jorv" Shield Cortex`
+	"「约尔夫」神经皮层护盾"
+
+tip `display name: outfit: "Kis," Lethal Wish`
+	"「基斯」绝命祈愿"
+
+tip `display name: outfit: "Nettle" KKV`
+	"“荨麻”动能拦截弹"
+
+tip `display name: outfit: "Niis" Inductive Engines`
+	"「尼斯」一体磁感应引擎组"
+
+tip `display name: outfit: "Nnesa" Fusion Core`
+	"「内萨」紧凑聚变堆芯"
+
+tip `display name: outfit: "Ojet" Bimodal Coilgun`
+	"「奥杰特」双模磁轨线圈炮"
+
+tip `display name: outfit: "Ophrys" Nuclear Torpedo`
+	"“眉兰”核动力鱼雷"
+
+tip `display name: outfit: "Orchid" Nuclear Missile`
+	"“兰花”核聚变导弹"
+
+tip `display name: outfit: "Ryuit" Fusion Core`
+	"「柳伊特」中型聚变堆芯"
+
+tip `display name: outfit: "Sarija" Heirloom Coilgun`
+	"「萨里贾」世传电磁线圈炮"
+
+tip `display name: outfit: "Sjeja" Kinetic Lance`
+	"「斯耶贾」超高速动能光矛"
+
+tip `display name: outfit: "Tijra" Heirloom Lance`
+	"「提伊拉」世传聚能光矛"
+
+tip `display name: outfit: "Torji," Lethal Sight`
+	"「托尔吉」致命凝视"
+
+tip `display name: outfit: "Tuur" Scanning Suite`
+	"「图尔」综合遥感扫描套件"
+
+tip `display name: outfit: "Uoret" Fusion Core`
+	"「沃雷特」高能聚变堆芯"
+
+tip `display name: outfit: "Veldt" Combat Scanner`
+	"「维尔特」战术目标扫描仪"
+
+tip `display name: outfit: "Veusa" Inductive Reverser`
+	"「维乌萨」磁感应反向推进器"
+
+tip `display name: outfit: "Veusa" Inductive Steering`
+	"「维乌萨」磁感应姿态引擎"
+
+tip `display name: outfit: "Veusa" Inductive Thruster`
+	"「维乌萨」磁感应主推进器"
+
+tip `display name: outfit: 1-"Uurau" Betavoltaic Cell`
+	"1-「乌劳」贝塔伏特核电池"
+
+tip `display name: outfit: 3-"Kaska" Betavoltaic Cell`
+	"3-「卡斯卡」贝塔伏特核电池"
+
+tip `display name: outfit: 6-"Ruuv" Betavoltaic Cell`
+	"6-「鲁乌夫」贝塔伏特核电池"
+
+tip "display name: outfit: ???"
+	"未知装置"
+
+tip `display name: outfit: A-3600 "Beam" Amat Drive`
+	"A-3600“光束”反物质驱动引擎"
+
+tip "display name: outfit: Aberrant Spiker"
+	"畸变体尖刺投射器"
+
+tip "display name: outfit: Absorption Organ"
+	"星能吸收器官"
+
+tip "display name: outfit: Abyssal Composer"
+	"深渊构曲共鸣器官"
+
+tip "display name: outfit: Active Finisher"
+	"终结者主动巡航弹体"
+
+tip "display name: outfit: Acuit Artillery"
+	"“锐锋”重型榴弹炮"
+
+tip "display name: outfit: Acumen Bolt Cannon"
+	"“锐思”高能射钉炮"
+
+tip "display name: outfit: Aegis Shield Generator"
+	"神盾矩阵护盾发生器"
+
+tip "display name: outfit: Aeon Cell"
+	"纪元级长寿裂变电池"
+
+tip "display name: outfit: Afterburner"
+	"通用加力推进器（旧型）"
+
+tip "display name: outfit: Afterburner (Asteroid Class)"
+	"加力推进器（小行星级）"
+
+tip "display name: outfit: Afterburner (Comet Class)"
+	"加力推进器（彗星级）"
+
+tip "display name: outfit: Afterburner (Lunar Class)"
+	"加力推进器（卫星级）"
+
+tip "display name: outfit: Afterburner (Planetary Class)"
+	"加力推进器（行星级）"
+
+tip "display name: outfit: Afterburner (Stellar Class)"
+	"加力推进器（恒星级）"
+
+tip "display name: outfit: Ancile Shield Generator"
+	"圣盾环绕护盾发生器"
+
+tip "display name: outfit: Annihilator Projectile"
+	"湮灭者高能弹体"
+
+tip "display name: outfit: Anomalous Mass"
+	"质量异常奇异块"
+
+tip "display name: outfit: Anomalous Shield Restorer"
+	"异常护盾再生核心"
+
+tip "display name: outfit: Anti-Materiel Gun"
+	"反器材重型狙击枪"
+
+tip "display name: outfit: Antimatter Core"
+	"夸格反物质反应堆芯"
+
+tip "display name: outfit: Antimatter Power Cell"
+	"反物质高能电池"
+
+tip "display name: outfit: Anvil-Class Engine"
+	"铁砧级复合矢量引擎"
+
+tip "display name: outfit: Arkrof GP Hybrid Steering"
+	"阿克罗夫 GP 混合姿态引擎"
+
+tip "display name: outfit: Arkrof GP Hybrid Thruster"
+	"阿克罗夫 GP 混合主推进器"
+
+tip "display name: outfit: Aspis Shield Generator"
+	"圆盾偏转护盾发生器"
+
+tip "display name: outfit: Asteroid Circle Submunition"
+	"环绕岩体次级子母弹"
+
+tip "display name: outfit: Astral Mouth"
+	"星海巨兽噬口"
+
+tip "display name: outfit: Astral Ribault"
+	"星穹排炮发射阵"
+
+tip "display name: outfit: Astuit Battery"
+	"“阿斯图伊特”蓄电池"
+
+tip "display name: outfit: Auxiliary Power Reserve"
+	"辅助高密度备能池"
+
+tip "display name: outfit: Avgi Atomics License"
+	"阿夫吉原子能技术许可"
+
+tip "display name: outfit: Avgi Torch License"
+	"阿夫吉核火炬推进许可"
+
+tip "display name: outfit: Ballistic Cannon"
+	"大口径实弹加农炮"
+
+tip "display name: outfit: Ballistic Cannon Turret"
+	"实弹加农炮塔"
+
+tip "display name: outfit: Banisher Grav-Turret"
+	"“放逐者”引力斥推炮塔"
+
+tip "display name: outfit: Bellows-Class Afterburner"
+	"风箱级脉冲加力推进器"
+
+tip "display name: outfit: Beyond the Hyperdrive"
+	"《超空间航道之外》"
+
+tip "display name: outfit: Bimodal Coilgun Turret"
+	"双模磁轨线圈炮塔"
+
+tip "display name: outfit: Bimodal Switch"
+	"双模弹道切换模块"
+
+tip "display name: outfit: Blaze-Pike Turret"
+	"“炽矛”近战射线炮塔"
+
+tip "display name: outfit: Blue Optical Laser"
+	"蓝光高精度激光器"
+
+tip "display name: outfit: Blue Sun Reactor"
+	"蓝巨星级聚变反应堆"
+
+tip "display name: outfit: Bombardment Cannon"
+	"执政官轰击加农炮"
+
+tip "display name: outfit: Bombardment Turret"
+	"执政官轰击炮塔"
+
+tip "display name: outfit: Boomerang Organ"
+	"回旋生物投射器官"
+
+tip "display name: outfit: Boulder Reactor"
+	"巨砾核聚变反应堆"
+
+tip "display name: outfit: Bow Drive (Meteor Class)"
+	"舰首矢量推进器（流星级）"
+
+tip "display name: outfit: Bright Cloud Shielding"
+	"晴云高频护盾发生器"
+
+tip "display name: outfit: Bullfrog Anti-Missile"
+	"牛蛙近防拦截系统"
+
+tip "display name: outfit: Bullfrog Anti-Missile Turret"
+	"牛蛙近防拦截炮塔（旧型）"
+
+tip "display name: outfit: Burrower"
+	"深井凿岩开采束"
+
+tip "display name: outfit: Buzzer Anti-Missile"
+	"嗡蜂近防拦截系统"
+
+tip "display name: outfit: C17 Warzone Core"
+	"C17 战区重型堆芯"
+
+tip "display name: outfit: C27 Campaign Core"
+	"C27 战役主力堆芯"
+
+tip "display name: outfit: C3 Scrap Cell"
+	"C3 废料凑合电池"
+
+tip "display name: outfit: C7 Brawl Cell"
+	"C7 乱战裂变电池"
+
+tip "display name: outfit: Carrier License"
+	"航空母舰执照（旧型）"
+
+tip "display name: outfit: Celestial Culverin"
+	"天穹重型蛇炮"
+
+tip "display name: outfit: Central Repair Hub"
+	"夸格中央纳米修护枢纽"
+
+tip "display name: outfit: Chameleon Anti-Missile"
+	"变色龙近防拦截系统"
+
+tip "display name: outfit: Chameleon Anti-Missile Turret"
+	"变色龙近防拦截炮塔（旧型）"
+
+tip "display name: outfit: Chiisana Rift Steering"
+	"小隙·裂隙姿态引擎"
+
+tip "display name: outfit: Chiisana Rift Thruster"
+	"小隙·裂隙主推进器"
+
+tip "display name: outfit: Choleric Cannon"
+	"“怒火”高速突击炮"
+
+tip "display name: outfit: Choleric Cannon Turret"
+	"“怒火”高速炮塔"
+
+tip "display name: outfit: Cloak Checker"
+	"隐蔽力场探测标"
+
+tip "display name: outfit: Cloud Piercer"
+	"穿云强磁光矛"
+
+tip "display name: outfit: Cluster Mine"
+	"集束空间感应星雷"
+
+tip "display name: outfit: Cluster Mine Layer"
+	"集束星雷布设发射器"
+
+tip "display name: outfit: Cluster Mine Rack"
+	"集束星雷储弹挂架"
+
+tip "display name: outfit: Coalition License"
+	"联合体公民执照"
+
+tip "display name: outfit: Command Center"
+	"自律舰队指挥中枢"
+
+tip "display name: outfit: Concealment Lamina"
+	"隐匿热信号薄片阵列"
+
+tip "display name: outfit: Concentrating Solar Array"
+	"大型聚光太阳能阵列"
+
+tip "display name: outfit: Concentrating Solar Cell"
+	"小型聚光太阳能电池"
+
+tip "display name: outfit: Control Transceiver"
+	"主控高频收发信标"
+
+tip "display name: outfit: Cooling Module"
+	"联合体标准化散热模块"
+
+tip "display name: outfit: Crimson Halo"
+	"绯红光环高能光束"
+
+tip "display name: outfit: Crucible-Class Steering"
+	"坩埚级姿态引擎"
+
+tip "display name: outfit: Crucible-Class Thruster"
+	"坩埚级主推进器"
+
+tip "display name: outfit: Cruiser License"
+	"巡洋舰执照（旧型）"
+
+tip "display name: outfit: Cryogenic Deuterium Tank"
+	"深冷液态氘燃料罐"
+
+tip "display name: outfit: Crystal Capacitor"
+	"晶体高能储电容器"
+
+tip "display name: outfit: Damselflyman"
+	"“豆娘人”放射性异瘤"
+
+tip "display name: outfit: Dark Reactor"
+	"暗物质聚变反应堆"
+
+tip "display name: outfit: Dark Storm Shielding"
+	"阴云风暴护盾发生器"
+
+tip "display name: outfit: Decoy Plating"
+	"伪装诱饵假甲板"
+
+tip "display name: outfit: Deuterium Slush Tank"
+	"氘固液混合浆罐"
+
+tip "display name: outfit: Diffuse Deflector"
+	"漫反射偏导护盾"
+
+tip "display name: outfit: Digger Mining Beam"
+	"深岩掘进采矿光束"
+
+tip "display name: outfit: Digger Mining Turret"
+	"深岩掘进采矿炮塔"
+
+tip "display name: outfit: Double Plasma Core"
+	"双联等离子反应堆"
+
+tip "display name: outfit: Drag Cannon"
+	"惯性迟滞阻力炮"
+
+tip "display name: outfit: Drag Projectile"
+	"迟滞场投射弹体"
+
+tip "display name: outfit: Dragonflame Cannon"
+	"苍龙炎啸重型主炮"
+
+tip "display name: outfit: Drak Anti-Missile Field"
+	"德拉克近防拦截力场"
+
+tip "display name: outfit: Drak Anti-Missile Field (Augmented)"
+	"德拉克近防拦截力场（强化型）"
+
+tip "display name: outfit: Drak Antimatter Cannon"
+	"德拉克反物质加农炮"
+
+tip "display name: outfit: Drak Antimatter Cannon (Augmented)"
+	"德拉克反物质加农炮（强化型）"
+
+tip "display name: outfit: Drak Antimatter Fragment"
+	"德拉克反物质破片"
+
+tip "display name: outfit: Drak Antimatter Fragment (Augmented)"
+	"德拉克反物质破片（强化型）"
+
+tip "display name: outfit: Drak Distancer"
+	"德拉克空间斥离力场"
+
+tip "display name: outfit: Drak Draining Field"
+	"德拉克能量抽吸力场"
+
+tip "display name: outfit: Drak Draining Field (Augmented)"
+	"德拉克能量抽吸力场（强化型）"
+
+tip "display name: outfit: Drak Turret"
+	"德拉克高能粒子炮塔"
+
+tip "display name: outfit: Drak Turret (Augmented)"
+	"德拉克高能粒子炮塔（强化型）"
+
+tip "display name: outfit: Dual Sunbeam Turret"
+	"双联阳炎光束炮塔"
+
+tip "display name: outfit: EMP Torpedo"
+	"电磁脉冲重型鱼雷"
+
+tip "display name: outfit: EMP Torpedo Bay"
+	"电磁脉冲鱼雷发射舱"
+
+tip "display name: outfit: EMP Torpedo Storage Bay"
+	"电磁脉冲鱼雷储弹舱"
+
+tip "display name: outfit: Electronic Warfare System"
+	"太古电子战压制中枢"
+
+tip "display name: outfit: Electroweak Reactor"
+	"电弱统一反应堆"
+
+tip "display name: outfit: Elysian Ranseur"
+	"极乐三叉戟粒子炮"
+
+tip "display name: outfit: Ember Tear"
+	"余烬撕裂之泪"
+
+tip "display name: outfit: Emergency Ramscoop"
+	"应急微型星际采集器"
+
+tip "display name: outfit: Enforcer Confrontation Gear"
+	"执法者镇暴装甲"
+
+tip "display name: outfit: Enforcer Riot Staff"
+	"执法者镇暴电杖"
+
+tip "display name: outfit: Engine (Meteor Class)"
+	"流星级复合推进引擎"
+
+tip "display name: outfit: Epoch Cell"
+	"时代级高能反应电池"
+
+tip "display name: outfit: Excavator"
+	"重型碎岩采掘激光"
+
+tip "display name: outfit: Expeller Grav-Ray"
+	"“驱逐者”引力冲击射线"
+
+tip "display name: outfit: External Launch Rail"
+	"外挂式发射导轨"
+
+tip "display name: outfit: External Launch Tube"
+	"外挂式发射管"
+
+tip "display name: outfit: Farves GP Hybrid Steering"
+	"法尔维斯 GP 混合姿态引擎"
+
+tip "display name: outfit: Farves GP Hybrid Thruster"
+	"法尔维斯 GP 混合主推进器"
+
+tip "display name: outfit: Fate Divider"
+	"命理分割射线"
+
+tip "display name: outfit: Fate Divider Activated"
+	"命理分割射线（激活态）"
+
+tip "display name: outfit: Fate Sealer"
+	"命理封缄奇点弹"
+
+tip "display name: outfit: Fate Sealer Activated"
+	"命理封缄奇点弹（激活态）"
+
+tip "display name: outfit: Finisher Maegrolain"
+	"终结者·迈格罗兰诱导弹头"
+
+tip "display name: outfit: Finisher Pod"
+	"终结者鱼雷外挂发射舱"
+
+tip "display name: outfit: Finisher Storage Tube"
+	"终结者鱼雷储弹管"
+
+tip "display name: outfit: Finisher Torpedo"
+	"终结者重型攻坚鱼雷"
+
+tip "display name: outfit: Fire-Lance"
+	"炽炎等离子光矛"
+
+tip "display name: outfit: Firelight Activated"
+	"流火激活态制导飞弹"
+
+tip "display name: outfit: Firelight Missile"
+	"“流火”诱导飞弹"
+
+tip "display name: outfit: Firelight Missile Bank"
+	"“流火”飞弹发射组"
+
+tip "display name: outfit: Firelight Storage Rack"
+	"“流火”飞弹储弹架"
+
+tip "display name: outfit: Firelight Turning"
+	"流火末段转向姿态体"
+
+tip "display name: outfit: Firestorm Battery"
+	"火风暴聚能连射炮"
+
+tip "display name: outfit: Firestorm Torpedo"
+	"火风暴重型鱼雷"
+
+tip "display name: outfit: Firestorm Torpedo Rack"
+	"火风暴鱼雷储弹架"
+
+tip "display name: outfit: Fission Drive"
+	"谢拉吉重水裂变引擎"
+
+tip "display name: outfit: Forge-Class Steering"
+	"锻炉级姿态引擎"
+
+tip "display name: outfit: Forge-Class Thruster"
+	"锻炉级主推进器"
+
+tip "display name: outfit: Fuel Module"
+	"联合体拓展燃料模块"
+
+tip "display name: outfit: Fuel Processor"
+	"高能跃迁燃料精炼器"
+
+tip "display name: outfit: Fuel Removal"
+	"燃料剥夺节点"
+
+tip "display name: outfit: Fusion Drive"
+	"谢拉吉高温聚变引擎"
+
+tip "display name: outfit: Gaktem GP Hybrid Steering"
+	"加克特姆 GP 混合姿态引擎"
+
+tip "display name: outfit: Gaktem GP Hybrid Thruster"
+	"加克特姆 GP 混合主推进器"
+
+tip "display name: outfit: Gas-Class Shield"
+	"气态晶格护盾发生器"
+
+tip "display name: outfit: GeV Electron Bunch"
+	"吉电子伏特电子束团"
+
+tip "display name: outfit: Gegno Civilian License"
+	"格格诺平民航行许可"
+
+tip "display name: outfit: Gegno Driller License"
+	"格格诺钻探作业执照"
+
+tip "display name: outfit: Generator (Candle Class)"
+	"等离子发电机（烛火级）"
+
+tip "display name: outfit: Generator (Furnace Class)"
+	"等离子发电机（熔炉级）"
+
+tip "display name: outfit: Generator (Inferno Class)"
+	"等离子发电机（炼狱级）"
+
+tip "display name: outfit: Geode Reactor"
+	"晶洞核聚变反应堆"
+
+tip "display name: outfit: Grab-Strike Turret"
+	"“擒拿”引力牵引炮塔"
+
+tip "display name: outfit: Green Optical Laser"
+	"绿光光学激光炮"
+
+tip "display name: outfit: Guardian Turret"
+	"守护者双联重炮塔"
+
+tip "display name: outfit: Guile Pulse Laser"
+	"“诡光”脉冲激光炮"
+
+tip "display name: outfit: Hai Chasm Batteries"
+	"海伊深渊蓄电池组"
+
+tip "display name: outfit: Hai Corundum Regenerator"
+	"海伊刚玉护盾再生器"
+
+tip "display name: outfit: Hai Cuttlefish Jammer"
+	"海伊乌贼电子干扰器"
+
+tip "display name: outfit: Hai Diamond Regenerator"
+	"海伊金刚石护盾再生器"
+
+tip "display name: outfit: Hai Fissure Batteries"
+	"海伊地缝蓄电池组"
+
+tip "display name: outfit: Hai Gorge Batteries"
+	"海伊峡谷蓄电池组"
+
+tip "display name: outfit: Hai Octopus Jammer"
+	"海伊章鱼电子干扰器"
+
+tip "display name: outfit: Hai Ravine Batteries"
+	"海伊幽涧蓄电池组"
+
+tip "display name: outfit: Hai Tracker"
+	"海伊追踪飞弹"
+
+tip "display name: outfit: Hai Tracker Pod"
+	"海伊追踪飞弹发射巢"
+
+tip "display name: outfit: Hai Valley Batteries"
+	"海伊山谷蓄电池组"
+
+tip "display name: outfit: Hai Williwaw Cooling"
+	"海伊狂风液冷散热器"
+
+tip "display name: outfit: Harmonic Keystone"
+	"谐振量化秘钥石"
+
+tip "display name: outfit: Heatsink Partition"
+	"分隔式辐射散热鳍"
+
+tip "display name: outfit: Heaver Shard"
+	"超距抛射子母弹片"
+
+tip "display name: outfit: Heaver Splinter"
+	"超距抛射次级破片"
+
+tip "display name: outfit: Heavy Ion Cyclotron"
+	"重离子回旋加速主炮"
+
+tip "display name: outfit: Heavy Ion Fragment"
+	"重离子聚束破片"
+
+tip "display name: outfit: Heirloom Cooling"
+	"世传高效散热核心"
+
+tip "display name: outfit: Heirloom Power Reserve"
+	"世传高能储电核心"
+
+tip "display name: outfit: Heliarch Attractor"
+	"执政官引力牵引射线"
+
+tip "display name: outfit: Heliarch License"
+	"执政官团服役执照"
+
+tip "display name: outfit: Heliarch Repulsor"
+	"执政官斥力偏转射线"
+
+tip "display name: outfit: Hicemus Conflict License"
+	"希塞穆斯战备许可"
+
+tip "display name: outfit: High Houses License"
+	"高贵门阀准入执照"
+
+tip "display name: outfit: High-Velocity Spike"
+	"高初速穿甲钢钉"
+
+tip "display name: outfit: High-Velocity Spike Rack"
+	"高初速钢钉储弹架"
+
+tip "display name: outfit: Holovid Zone"
+	"全息幻影娱乐舱"
+
+tip "display name: outfit: Horizon Grappler"
+	"视界牵引抓钩射线"
+
+tip "display name: outfit: Husk-Slice"
+	"碎壳高热切割炮"
+
+tip "display name: outfit: Husk-Slice Turret"
+	"碎壳高热切割炮塔"
+
+tip "display name: outfit: I70 Ameliorate Cell"
+	"I70 改良裂变电池"
+
+tip "display name: outfit: Inductive Extractor"
+	"感应式矿脉萃取光束"
+
+tip "display name: outfit: Inhibitor Cannon"
+	"抑制者高频脉冲炮"
+
+tip "display name: outfit: Inhibitor Turret"
+	"抑制者高频脉冲炮塔"
+
+tip "display name: outfit: Internal Plasma Exhaust"
+	"内循环等离子排气系统"
+
+tip "display name: outfit: Intrusion Countermeasures"
+	"接舷反制系统（旧型）"
+
+tip "display name: outfit: Ion Cannon"
+	"海伊离子冲击主炮"
+
+tip "display name: outfit: Ion Hail Turret"
+	"离子雹幕重炮塔"
+
+tip "display name: outfit: Ion Rain Gun"
+	"离子暴雨速射炮"
+
+tip "display name: outfit: Ion Torch"
+	"格格诺离子切割焊枪"
+
+tip "display name: outfit: Ionic Blaster Prototype"
+	"离子爆能炮原型机"
+
+tip "display name: outfit: Ionic Turret Prototype"
+	"离子炮塔原型机"
+
+tip "display name: outfit: Irate Cannon"
+	"“暴躁”重锤炮"
+
+tip "display name: outfit: Irate Cannon Turret"
+	"“暴躁”重锤炮塔"
+
+tip "display name: outfit: Irate Carronade"
+	"“暴躁”短管轰击炮"
+
+tip "display name: outfit: Jamfruit"
+	"风帆树甜酱果"
+
+tip "display name: outfit: Ka'het Annihilator"
+	"卡赫特湮灭主炮"
+
+tip "display name: outfit: Ka'het Annihilator Turret"
+	"卡赫特湮灭炮塔"
+
+tip "display name: outfit: Ka'het Compact Engine"
+	"卡赫特紧凑矢量推进囊"
+
+tip "display name: outfit: Ka'het EMP Deployer"
+	"卡赫特电磁脉冲布设器"
+
+tip "display name: outfit: Ka'het Electric Stunner"
+	"卡赫特电击麻痹炮"
+
+tip "display name: outfit: Ka'het Emergency Deployer"
+	"卡赫特应急布设器"
+
+tip "display name: outfit: Ka'het Grand Restorer"
+	"卡赫特巨构体修复中枢"
+
+tip "display name: outfit: Ka'het Ion Trap"
+	"卡赫特离子陷阱发射器"
+
+tip "display name: outfit: Ka'het MHD Generator"
+	"卡赫特磁流体发电机"
+
+tip "display name: outfit: Ka'het Machinery"
+	"卡赫特生物机械脏器"
+
+tip "display name: outfit: Ka'het Nullifier"
+	"卡赫特能量湮灭射线"
+
+tip "display name: outfit: Ka'het Primary Cooling"
+	"卡赫特主级生物冷却管"
+
+tip "display name: outfit: Ka'het Ravager Beam"
+	"卡赫特掠夺热融光束"
+
+tip "display name: outfit: Ka'het Ravager Turret"
+	"卡赫特掠夺热融炮塔"
+
+tip "display name: outfit: Ka'het Reserve Accumulator"
+	"卡赫特备用生物蓄能池"
+
+tip "display name: outfit: Ka'het Shield Restorer"
+	"卡赫特护盾自愈器官"
+
+tip "display name: outfit: Ka'het Support Cooling"
+	"卡赫特辅助生物冷却管"
+
+tip "display name: outfit: Ka'het Sustainer Nacelles"
+	"卡赫特维生推进短舱"
+
+tip "display name: outfit: Kinetic Rail Rifle"
+	"动能磁轨单兵步枪"
+
+tip "display name: outfit: Korath Ark'parat Steering"
+	"科拉斯·阿克帕拉特姿态引擎（旧型）"
+
+tip "display name: outfit: Korath Ark'torbal Thruster"
+	"科拉斯·阿克托巴尔主推进器（旧型）"
+
+tip "display name: outfit: Korath Banisher"
+	"科拉斯放逐引力炮（旧型）"
+
+tip "display name: outfit: Korath Detainer"
+	"科拉斯空间禁锢重炮"
+
+tip "display name: outfit: Korath Disruptor"
+	"科拉斯瓦解光线（旧型）"
+
+tip "display name: outfit: Korath Fire-Lance"
+	"科拉斯炽炎光矛（旧型）"
+
+tip "display name: outfit: Korath Grab-Strike"
+	"科拉斯擒拿引力炮（旧型）"
+
+tip "display name: outfit: Korath Heat Shunt"
+	"科拉斯热能分流器（旧型）"
+
+tip "display name: outfit: Korath Inferno"
+	"科拉斯炼狱聚能射线"
+
+tip "display name: outfit: Korath Jak'parat Steering"
+	"科拉斯·雅克帕拉特姿态引擎（旧型）"
+
+tip "display name: outfit: Korath Jak'torbal Thruster"
+	"科拉斯·雅克托巴尔主推进器（旧型）"
+
+tip "display name: outfit: Korath Mine"
+	"科拉斯星雷（旧型）"
+
+tip "display name: outfit: Korath Mine Rack"
+	"科拉斯星雷弹架（旧型）"
+
+tip "display name: outfit: Korath Mine Submunition"
+	"科拉斯星雷子母弹"
+
+tip "display name: outfit: Korath Minelayer"
+	"科拉斯布雷器（旧型）"
+
+tip "display name: outfit: Korath Piercer"
+	"科拉斯穿盾飞弹（旧型）"
+
+tip "display name: outfit: Korath Piercer Launcher"
+	"科拉斯穿盾飞弹发射器（旧型）"
+
+tip "display name: outfit: Korath Piercer Rack"
+	"科拉斯穿盾飞弹架（旧型）"
+
+tip "display name: outfit: Korath Repeater"
+	"科拉斯热能连发炮（旧型）"
+
+tip "display name: outfit: Korath Repeater Rifle"
+	"科拉斯连发步枪（旧型）"
+
+tip "display name: outfit: Korath Repeater Turret"
+	"科拉斯热能连发炮塔（旧型）"
+
+tip "display name: outfit: Korath Shield Generator"
+	"科拉斯护盾发生器（旧型）"
+
+tip "display name: outfit: Korath Slicer"
+	"科拉斯光刃切割炮（旧型）"
+
+tip "display name: outfit: Korath Slicer Turret"
+	"科拉斯光刃切割炮塔（旧型）"
+
+tip "display name: outfit: Korath Tek'far Reactor"
+	"科拉斯·泰克法尔反应堆（旧型）"
+
+tip "display name: outfit: Korath Tek'nel Reactor"
+	"科拉斯·泰克内尔反应堆（旧型）"
+
+tip "display name: outfit: Korath Warder"
+	"科拉斯守望近防炮（旧型）"
+
+tip "display name: outfit: Lancet Adamant"
+	"“柳叶刀”金刚石穿甲弹"
+
+tip "display name: outfit: Langrage Hyper-Heaver"
+	"朗格拉格超距抛射巨炮"
+
+tip "display name: outfit: Lantern Fission Core"
+	"“提灯”裂变反应堆芯"
+
+tip "display name: outfit: Large Battery Module"
+	"大型储能电池模块"
+
+tip "display name: outfit: Large Biochemical Cell"
+	"大型生化蓄电池"
+
+tip "display name: outfit: Large Cogeneration Module"
+	"大型热电联产模块"
+
+tip "display name: outfit: Large Collector Module"
+	"大型恒星集能模块"
+
+tip "display name: outfit: Large EM Battery"
+	"大型强电磁储能电池"
+
+tip "display name: outfit: Large Graviton Steering"
+	"大型引力子姿态引擎"
+
+tip "display name: outfit: Large Graviton Thruster"
+	"大型引力子主推进器"
+
+tip "display name: outfit: Large Heat Shunt"
+	"大型高导热能分流器"
+
+tip "display name: outfit: Large Hybrid Cooling"
+	"大型相变混合散热器"
+
+tip "display name: outfit: Large Nanite Fabricator"
+	"大型纳米机械制造舱"
+
+tip "display name: outfit: Large Reactor Module"
+	"大型标准反应堆模块"
+
+tip "display name: outfit: Large Repair Module"
+	"大型舰体修复模块"
+
+tip "display name: outfit: Large Reverse Module"
+	"大型反向制动模块"
+
+tip "display name: outfit: Large Shield Module"
+	"大型护盾发生模块"
+
+tip "display name: outfit: Large Shield Relay"
+	"大型护盾中继发生器"
+
+tip "display name: outfit: Large Steering Module"
+	"大型姿态转向模块"
+
+tip "display name: outfit: Large Thrust Module"
+	"大型主推进器模块"
+
+tip "display name: outfit: Lasher Pistol"
+	"鞭击电弧手枪"
+
+tip "display name: outfit: Liquid Sodium Cooler"
+	"液态钠主动冷却循环器"
+
+tip "display name: outfit: Liquid-Class Shield"
+	"液态晶格护盾发生器"
+
+tip "display name: outfit: Locust Blaster"
+	"飞蝗生物能爆能炮"
+
+tip "display name: outfit: Locust Turret"
+	"飞蝗生物能炮塔"
+
+tip "display name: outfit: MCS Extractor"
+	"MCS 物质萃取仪"
+
+tip "display name: outfit: MH Blue-Class Steering"
+	"金属氢蓝级姿态引擎"
+
+tip "display name: outfit: MH Blue-Class Thruster"
+	"金属氢蓝级主推进器"
+
+tip "display name: outfit: MH Green-Class Steering"
+	"金属氢绿级姿态引擎"
+
+tip "display name: outfit: MH Green-Class Thruster"
+	"金属氢绿级主推进器"
+
+tip "display name: outfit: MH Red-Class Steering"
+	"金属氢红级姿态引擎"
+
+tip "display name: outfit: MH Red-Class Thruster"
+	"金属氢红级主推进器"
+
+tip "display name: outfit: Maeri Engine Nacelles"
+	"玛埃里生物推进短舱"
+
+tip "display name: outfit: Magnetic Scoop"
+	"磁约束氢采集漏斗"
+
+tip "display name: outfit: Magnetoplasma Drive"
+	"磁等离子体主推进器"
+
+tip "display name: outfit: Mandible Cannon"
+	"大颚重型加农炮"
+
+tip "display name: outfit: Mass Expansion"
+	"结构扩容组件（旧型）"
+
+tip "display name: outfit: Medium Graviton Steering"
+	"中型引力子姿态引擎"
+
+tip "display name: outfit: Medium Graviton Thruster"
+	"中型引力子主推进器"
+
+tip "display name: outfit: Metallic Hydrogen Cell"
+	"超高压金属氢电池"
+
+tip "display name: outfit: Microbot Defense Station"
+	"微机械防接舷防御站"
+
+tip "display name: outfit: Microbot Grinder"
+	"微机械集群撕碎机"
+
+tip "display name: outfit: Millennium Cell"
+	"千年级便携同位素电池"
+
+tip "display name: outfit: Moonbeam"
+	"月华低温聚焦光束"
+
+tip "display name: outfit: Moonbeam Turret"
+	"月华聚焦光束炮塔"
+
+tip "display name: outfit: Mouthparts?"
+	"未知星兽口器？"
+
+tip "display name: outfit: Multimodal Armor: Heavy"
+	"多模态复合装甲：重甲型"
+
+tip "display name: outfit: Multimodal Armor: Keystone"
+	"多模态复合装甲：秘钥型"
+
+tip "display name: outfit: Multimodal Armor: Light"
+	"多模态复合装甲：轻甲型"
+
+tip "display name: outfit: Multimodal Armor: Regen"
+	"多模态复合装甲：自愈型"
+
+tip "display name: outfit: Multimodal Armor: Resilient"
+	"多模态装甲：韧性型（旧型）"
+
+tip "display name: outfit: Multispectral Scanner"
+	"全波段多光谱扫描仪"
+
+tip "display name: outfit: NDR-114 Android"
+	"NDR-114 自律仿生人船员"
+
+tip "display name: outfit: Nami Rift Steering"
+	"波浪·裂隙姿态引擎"
+
+tip "display name: outfit: Nami Rift Thruster"
+	"波浪·裂隙主推进器"
+
+tip "display name: outfit: Nanite Enhancer"
+	"纳米修复增幅器"
+
+tip "display name: outfit: Nanite Limiter"
+	"纳米修复节流阀"
+
+tip "display name: outfit: Nano Strike"
+	"纳米微机袭杀光束"
+
+tip "display name: outfit: Nanotech Battery"
+	"纳米蓄电池组（旧型）"
+
+tip "display name: outfit: Nelmeb GP Hybrid Steering"
+	"内尔梅布 GP 混合姿态引擎"
+
+tip "display name: outfit: Nelmeb GP Hybrid Thruster"
+	"内尔梅布 GP 混合主推进器"
+
+tip "display name: outfit: Nettle Active"
+	"“荨麻”主动寻的弹体"
+
+tip "display name: outfit: Nettle Flecks"
+	"“荨麻”微粒霰弹片"
+
+tip "display name: outfit: Nettle Magazine"
+	"“荨麻”弹药仓（旧型）"
+
+tip "display name: outfit: Nucleolysis Beam"
+	"核解崩析光束"
+
+tip `display name: outfit: OC-"Mavra" Betavoltaic Cell`
+	"OC-「马夫拉」超频贝塔伏特电池"
+
+tip "display name: outfit: Ookii Rift Steering"
+	"巨涛·裂隙姿态引擎"
+
+tip "display name: outfit: Ookii Rift Thruster"
+	"巨涛·裂隙主推进器"
+
+tip "display name: outfit: Ophrys Stockpile"
+	"“眉兰”核鱼雷备弹库"
+
+tip "display name: outfit: Ophrys Terminal"
+	"“眉兰”末端制导阶段"
+
+tip "display name: outfit: Optical Laser Rifle"
+	"光学激光单兵步枪"
+
+tip "display name: outfit: Optical Lasing Generator"
+	"强相干光学激射发生器"
+
+tip "display name: outfit: Orchid Active"
+	"“兰花”主动制导弹体"
+
+tip "display name: outfit: Orchid Boost"
+	"“兰花”助推段"
+
+tip "display name: outfit: Orchid Boost Stage Expended"
+	"“兰花”剥离助推级"
+
+tip "display name: outfit: Orchid Coast"
+	"“兰花”惯性滑行段"
+
+tip "display name: outfit: Orchid Divert"
+	"“兰花”变轨机动段"
+
+tip "display name: outfit: Orchid Divert Stage Expended"
+	"“兰花”剥离变轨级"
+
+tip "display name: outfit: Orchid Magazine"
+	"“兰花”导弹仓（旧型）"
+
+tip "display name: outfit: Orchid Terminal"
+	"“兰花”末端俯冲段"
+
+tip "display name: outfit: Outskirts Gauger"
+	"边疆深空测绘扫描仪"
+
+tip "display name: outfit: Overcharged Laser Turret"
+	"超频脉冲激光炮塔"
+
+tip "display name: outfit: Overcharged Pulse Laser"
+	"超频脉冲激光主炮"
+
+tip "display name: outfit: Overcharged Shield Module"
+	"超频增压护盾模块"
+
+tip "display name: outfit: Overclocked Repair Module"
+	"超频高速修复模块"
+
+tip "display name: outfit: Particle Waveform Turret"
+	"粒子波形变频炮塔"
+
+tip "display name: outfit: Pebble Core"
+	"卵石微型聚变核"
+
+tip "display name: outfit: Peripheral Repair Hub"
+	"夸格外围纳米修护枢纽"
+
+tip "display name: outfit: Phalanx System"
+	"夸格方阵防御矩阵"
+
+tip "display name: outfit: Phantom Pallet"
+	"幻影伪装货盘"
+
+tip "display name: outfit: Photoelectric Lamina"
+	"光电转换覆盖薄片"
+
+tip "display name: outfit: Piercer Missile"
+	"“破盾者”穿甲飞弹"
+
+tip "display name: outfit: Piercer Missile Launcher"
+	"“破盾者”飞弹发射器"
+
+tip "display name: outfit: Piercer Missile Rack"
+	"“破盾者”飞弹储弹架"
+
+tip "display name: outfit: Pinecone Launcher"
+	"“松果”分导发射器"
+
+tip "display name: outfit: Plankton Mouth"
+	"浮游吞噬口器"
+
+tip "display name: outfit: Plasma Core"
+	"单核等离子反应堆"
+
+tip "display name: outfit: Plasma Discharger"
+	"等离子泄放投射器"
+
+tip "display name: outfit: Plasma Grenades"
+	"等离子破片手雷"
+
+tip "display name: outfit: Plasmadyne Scoop"
+	"等离子动力星际采集器"
+
+tip "display name: outfit: Plasmasickle"
+	"等离子战镰近战刃"
+
+tip "display name: outfit: Point Defense Turret"
+	"遗民近防点防御炮塔"
+
+tip "display name: outfit: Point Drive"
+	"点跃迁短距驱动器"
+
+tip "display name: outfit: Pollen"
+	"“花粉”微粒弹"
+
+tip "display name: outfit: Primary Power Reserve"
+	"主级高密度备能池"
+
+tip "display name: outfit: Pug Akfar Steering"
+	"帕格·阿克法尔姿态引擎"
+
+tip "display name: outfit: Pug Akfar Thruster"
+	"帕格·阿克法尔主推进器"
+
+tip "display name: outfit: Pug Anti-Missile"
+	"帕格近防拦截矩阵"
+
+tip "display name: outfit: Pug Biodefenses"
+	"帕格生物防御器官群"
+
+tip "display name: outfit: Pug Cormet Steering"
+	"帕格·科梅特姿态引擎"
+
+tip "display name: outfit: Pug Cormet Thruster"
+	"帕格·科梅特主推进器"
+
+tip "display name: outfit: Pug Gridfire Turret"
+	"帕格格火审判炮塔"
+
+tip "display name: outfit: Pug Lohmar Steering"
+	"帕格·洛马尔姿态引擎"
+
+tip "display name: outfit: Pug Lohmar Thruster"
+	"帕格·洛马尔主推进器"
+
+tip "display name: outfit: Pug Peacekeeping Staff"
+	"帕格维和镇暴权杖"
+
+tip "display name: outfit: Pug Seeker"
+	"帕格折跃追迹导弹"
+
+tip "display name: outfit: Pug Zapper"
+	"帕格电弧击穿射线"
+
+tip "display name: outfit: Pug Zapper Turret"
+	"帕格电弧击穿炮塔"
+
+tip "display name: outfit: Pulse Cannon"
+	"海伊高频脉冲炮"
+
+tip "display name: outfit: Pulse Laser Turret"
+	"继业者脉冲激光炮塔"
+
+tip "display name: outfit: Pulse Rifle"
+	"海伊脉冲步枪"
+
+tip "display name: outfit: Pulse Turret"
+	"海伊高频脉冲炮塔"
+
+tip "display name: outfit: Quantum Key Stone"
+	"量子秘钥石（遗民制式）"
+
+tip "display name: outfit: Quantum Keystone"
+	"量子秘钥石"
+
+tip "display name: outfit: Quantum Shield Generator"
+	"量子护盾发生器（旧型）"
+
+tip "display name: outfit: Quantum Vacuum Battery"
+	"量子真空零点能电池"
+
+tip "display name: outfit: Quarg Anti-Missile"
+	"夸格近防拦截系统（旧型）"
+
+tip "display name: outfit: Quarg Skylance"
+	"夸格天矛聚能炮塔（旧型）"
+
+tip "display name: outfit: Quark Reactor"
+	"夸克能级反应堆"
+
+tip "display name: outfit: Quasar Core"
+	"类星体高能核心"
+
+tip "display name: outfit: R-180 RCS Thrusters"
+	"R-180 反作用姿态推力器"
+
+tip "display name: outfit: R-360 RCS Thrusters"
+	"R-360 反作用姿态推力器"
+
+tip "display name: outfit: R-720 RCS Thrusters"
+	"R-720 反作用姿态推力器"
+
+tip "display name: outfit: R01 Skirmish Battery"
+	"R01 前哨冲突电池组"
+
+tip "display name: outfit: R02 Battlezone Battery"
+	"R02 战地蓄电池组"
+
+tip "display name: outfit: R03 Warforge Battery"
+	"R03 战炉高容电池组"
+
+tip "display name: outfit: R04 Crusade Battery"
+	"R04 远征超重电池组"
+
+tip "display name: outfit: RG15 Torch Steering"
+	"RG15 火炬姿态引擎"
+
+tip "display name: outfit: RG15 Torch Thruster"
+	"RG15 火炬主推进器"
+
+tip "display name: outfit: RG18 Torch Steering"
+	"RG18 火炬姿态引擎"
+
+tip "display name: outfit: RG18 Torch Thruster"
+	"RG18 火炬主推进器"
+
+tip "display name: outfit: RG3 Torch Steering"
+	"RG3 火炬姿态引擎"
+
+tip "display name: outfit: RG3 Torch Thruster"
+	"RG3 火炬主推进器"
+
+tip "display name: outfit: Radiant Shield Shunt"
+	"辐射热盾分流矩阵"
+
+tip "display name: outfit: Radiative Lamina"
+	"热辐射红外消散薄片"
+
+tip "display name: outfit: Reactor Limiter"
+	"反应堆功率限制器"
+
+tip "display name: outfit: Reactor Overclocker"
+	"反应堆过载增频器"
+
+tip "display name: outfit: Reasoning Node"
+	"自律逻辑推演节点"
+
+tip "display name: outfit: Red Sun Reactor"
+	"红巨星级聚变反应堆"
+
+tip "display name: outfit: Refueling Module"
+	"舰间自动补给燃料模块"
+
+tip "display name: outfit: Remass Injector"
+	"推进工质加注器"
+
+tip "display name: outfit: Remnant Capital License"
+	"遗民主力舰驾驶执照"
+
+tip "display name: outfit: Remnant License"
+	"遗民军舰准入执照"
+
+tip "display name: outfit: Research Laboratory"
+	"深空前沿移动实验室"
+
+tip "display name: outfit: Reverse Thruster"
+	"通用反向推进器（旧型）"
+
+tip "display name: outfit: Reverser (Asteroid Class)"
+	"反向推进器（小行星级）"
+
+tip "display name: outfit: Reverser (Comet Class)"
+	"反向推进器（彗星级）"
+
+tip "display name: outfit: Reverser (Lunar Class)"
+	"反向推进器（卫星级）"
+
+tip "display name: outfit: Reverser (Planetary Class)"
+	"反向推进器（行星级）"
+
+tip "display name: outfit: Reverser (Stellar Class)"
+	"反向推进器（恒星级）"
+
+tip "display name: outfit: SC-1 Plasma Engines"
+	"SC-1 微型等离子引擎组"
+
+tip "display name: outfit: SC-12 Plasma Steering"
+	"SC-12 等离子姿态引擎"
+
+tip "display name: outfit: SC-12 Plasma Thruster"
+	"SC-12 等离子主推进器"
+
+tip "display name: outfit: SC-14 Plasma Steering"
+	"SC-14 等离子姿态引擎"
+
+tip "display name: outfit: SC-14 Plasma Thruster"
+	"SC-14 等离子主推进器"
+
+tip "display name: outfit: SC-15 Plasma Thrusters"
+	"SC-15 重型等离子推进器"
+
+tip "display name: outfit: Salvage Scanner"
+	"残骸打捞精密扫描仪"
+
+tip "display name: outfit: Sand Cell"
+	"海伊砂砾微电池"
+
+tip "display name: outfit: Savagery Bludgeon"
+	"蛮力重型撞锤"
+
+tip "display name: outfit: Savagery Pike"
+	"蛮力破甲长矛"
+
+tip "display name: outfit: Scanning Module"
+	"联合体综合扫描模块"
+
+tip "display name: outfit: Scin Adjutant License"
+	"辛派副官资质许可"
+
+tip "display name: outfit: Scin Architect License"
+	"辛派总师资质许可"
+
+tip "display name: outfit: Scin Hoplologist License"
+	"辛派军械士执照"
+
+tip "display name: outfit: Shard Fabricator"
+	"晶簇破片原位增材器"
+
+tip "display name: outfit: Shard inactive"
+	"未激发晶簇弹胚"
+
+tip "display name: outfit: Sheragi Anti-Missile"
+	"谢拉吉近防拦截光束"
+
+tip "display name: outfit: Shield Beetle Pendant"
+	"圣盾甲虫徽记挂坠"
+
+tip "display name: outfit: Shield Cortex Interface"
+	"护盾神经皮层耦合接口"
+
+tip "display name: outfit: Shield Disruptor Turret"
+	"护盾频率瓦解炮塔"
+
+tip "display name: outfit: Shield Refactor Module"
+	"护盾重构调频模块"
+
+tip "display name: outfit: Shield Relay Booster"
+	"护盾中继增压器"
+
+tip "display name: outfit: Shield Relay Limiter"
+	"护盾中继限流阀"
+
+tip "display name: outfit: Shunt-Strike Turret"
+	"热能分流突击炮塔"
+
+tip "display name: outfit: Singularity Core"
+	"奇点压缩能量核心"
+
+tip "display name: outfit: Skipper Railgun"
+	"“弄潮儿”电磁轨炮"
+
+tip "display name: outfit: Skipper Railgun Slug"
+	"“弄潮儿”磁轨钨弹"
+
+tip "display name: outfit: Skipper Slug Rack"
+	"“弄潮儿”磁轨弹药架"
+
+tip "display name: outfit: Skydagger"
+	"天匕高频光束炮"
+
+tip "display name: outfit: Skylance"
+	"天矛聚能粒子炮塔"
+
+tip "display name: outfit: Slipstream Projector"
+	"空间滑流场投射器"
+
+tip "display name: outfit: Small Battery Module"
+	"小型储能电池模块"
+
+tip "display name: outfit: Small Biochemical Cell"
+	"小型生化蓄电池"
+
+tip "display name: outfit: Small Cogeneration Module"
+	"小型热电联产模块"
+
+tip "display name: outfit: Small Collector Module"
+	"小型恒星集能模块"
+
+tip "display name: outfit: Small EM Battery"
+	"小型强电磁储能电池"
+
+tip "display name: outfit: Small Graviton Steering"
+	"小型引力子姿态引擎"
+
+tip "display name: outfit: Small Graviton Thruster"
+	"小型引力子主推进器"
+
+tip "display name: outfit: Small Heat Shunt"
+	"小型高导热能分流器"
+
+tip "display name: outfit: Small Hybrid Cooling"
+	"小型相变混合散热器"
+
+tip "display name: outfit: Small Nanite Fabricator"
+	"小型纳米机械制造舱"
+
+tip "display name: outfit: Small Reactor Module"
+	"小型标准反应堆模块"
+
+tip "display name: outfit: Small Recovery Module"
+	"小型急救再生模块"
+
+tip "display name: outfit: Small Repair Module"
+	"小型舰体修复模块"
+
+tip "display name: outfit: Small Reverse Module"
+	"小型反向制动模块"
+
+tip "display name: outfit: Small Shield Module"
+	"小型护盾发生模块"
+
+tip "display name: outfit: Small Shield Relay"
+	"小型护盾中继发生器"
+
+tip "display name: outfit: Small Steering Module"
+	"小型姿态转向模块"
+
+tip "display name: outfit: Small Thrust Module"
+	"小型主推进器模块"
+
+tip "display name: outfit: Smelter-Class Steering"
+	"冶炼炉级姿态引擎"
+
+tip "display name: outfit: Smelter-Class Thruster"
+	"冶炼炉级主推进器"
+
+tip "display name: outfit: Solar Battery"
+	"布罗迪亚聚光电池组"
+
+tip "display name: outfit: Solar Cell"
+	"布罗迪亚聚光电池芯"
+
+tip "display name: outfit: Speck"
+	"“微尘”高速线圈炮"
+
+tip "display name: outfit: Speck Magazine"
+	"“微尘”弹药箱"
+
+tip "display name: outfit: Speck Round"
+	"“微尘”实心弹芯"
+
+tip "display name: outfit: Speckle Coilgun"
+	"“斑点”电磁线圈炮"
+
+tip "display name: outfit: Speckle Turret"
+	"“斑点”电磁线圈炮塔"
+
+tip "display name: outfit: Spectrometer Array"
+	"深空光谱质谱分析阵"
+
+tip "display name: outfit: Specular Deflector"
+	"镜面反射偏导护盾"
+
+tip "display name: outfit: Stagnation Beam"
+	"迟滞停滞波束"
+
+tip "display name: outfit: Star Tail"
+	"“星尾”追迹微弹"
+
+tip "display name: outfit: Star Tail Cell"
+	"“星尾”能量供弹囊"
+
+tip "display name: outfit: Star Tail Projectile"
+	"“星尾”弹体"
+
+tip "display name: outfit: Star Tail Storage"
+	"“星尾”储弹仓"
+
+tip "display name: outfit: Steering (Asteroid Class)"
+	"姿态引擎（小行星级）"
+
+tip "display name: outfit: Steering (Comet Class)"
+	"姿态引擎（彗星级）"
+
+tip "display name: outfit: Steering (Lunar Class)"
+	"姿态引擎（卫星级）"
+
+tip "display name: outfit: Steering (Planetary Class)"
+	"姿态引擎（行星级）"
+
+tip "display name: outfit: Steering (Stellar Class)"
+	"姿态引擎（恒星级）"
+
+tip "display name: outfit: Stolen Cloak (Deactivated)"
+	"窃取的隐蔽力场装置（未激活）"
+
+tip "display name: outfit: Strange Ray"
+	"奇异夸克射线"
+
+tip "display name: outfit: Stratospear"
+	"云霄长矛粒子加农炮"
+
+tip "display name: outfit: Subarashii Rift Steering"
+	"华严·裂隙姿态引擎"
+
+tip "display name: outfit: Subarashii Rift Thruster"
+	"华严·裂隙主推进器"
+
+tip "display name: outfit: Successor Cooling"
+	"继业者循环散热器"
+
+tip "display name: outfit: Successor Fuel Sail"
+	"继业者星风燃料收集帆"
+
+tip "display name: outfit: Successor License"
+	"继业者联邦准入执照"
+
+tip "display name: outfit: Successor Pulse Laser"
+	"继业者制式脉冲激光炮"
+
+tip "display name: outfit: Suicide Gun"
+	"自毁过载诱爆装置"
+
+tip "display name: outfit: Sunbeam"
+	"阳炎高能聚变光束"
+
+tip "display name: outfit: Sunbeam Turret"
+	"阳炎高能光束炮塔"
+
+tip "display name: outfit: Swarm Clip"
+	"虫群导弹弹夹"
+
+tip "display name: outfit: Swarm Missile"
+	"虫群追踪飞弹"
+
+tip "display name: outfit: Swarm Pod"
+	"虫群飞弹发射荚"
+
+tip "display name: outfit: Systems Core (Large)"
+	"系统综合核心（大型）"
+
+tip "display name: outfit: Systems Core (Medium)"
+	"系统综合核心（中型）"
+
+tip "display name: outfit: Systems Core (Small)"
+	"系统综合核心（小型）"
+
+tip "display name: outfit: Systems Core (Tiny)"
+	"系统综合核心（微型）"
+
+tip "display name: outfit: TeV Electron Bunch"
+	"太电子伏特电子束团"
+
+tip "display name: outfit: Teciimach Bay"
+	"特西玛赫集束发射舱"
+
+tip "display name: outfit: Teciimach Canister"
+	"特西玛赫集束弹匣（旧型）"
+
+tip "display name: outfit: Teciimach Canister Rack"
+	"特西玛赫弹匣挂架（旧型）"
+
+tip "display name: outfit: Teciimach Pod"
+	"特西玛赫集束导弹荚"
+
+tip "display name: outfit: Telescopic Antimissile"
+	"套叠式近防拦截波束"
+
+tip "display name: outfit: Telis Engine Nacelles"
+	"特里斯生物推进短舱"
+
+tip "display name: outfit: Thermal Repeater"
+	"热能高能连发炮"
+
+tip "display name: outfit: Thermal Repeater Rifle"
+	"热能连发单兵步枪"
+
+tip "display name: outfit: Thermal Repeater Turret"
+	"热能高能连发炮塔"
+
+tip "display name: outfit: Thermoelectric Cooler"
+	"帕尔帖热电主动冷却器"
+
+tip "display name: outfit: Thorax Cannon"
+	"胸甲重击加农炮"
+
+tip "display name: outfit: Thrasher Cannon"
+	"脱粒者高频速射炮"
+
+tip "display name: outfit: Thrasher Turret"
+	"脱粒者高频速射炮塔"
+
+tip "display name: outfit: Thruster (Asteroid Class)"
+	"主推进器（小行星级）"
+
+tip "display name: outfit: Thruster (Comet Class)"
+	"主推进器（彗星级）"
+
+tip "display name: outfit: Thruster (Lunar Class)"
+	"主推进器（卫星级）"
+
+tip "display name: outfit: Thruster (Planetary Class)"
+	"主推进器（行星级）"
+
+tip "display name: outfit: Thruster (Stellar Class)"
+	"主推进器（恒星级）"
+
+tip "display name: outfit: Thunderhead"
+	"雷暴云母体分裂导弹"
+
+tip "display name: outfit: Thunderhead Launcher"
+	"雷暴云导弹发射器"
+
+tip "display name: outfit: Thunderhead Missile"
+	"雷暴云分导子导弹"
+
+tip "display name: outfit: Thunderhead Storage Array"
+	"雷暴云导弹储弹阵列"
+
+tip "display name: outfit: Tier 3 Anti-Missile"
+	"三阶高维近防拦截阵"
+
+tip "display name: outfit: Timer Submunition"
+	"定时引信子母弹"
+
+tip "display name: outfit: Timer Weapon"
+	"遗迹定时触发武器"
+
+tip "display name: outfit: Tracker Storage Pod"
+	"海伊追踪飞弹储弹舱"
+
+tip "display name: outfit: Trefoil Board"
+	"三叶棋积分木棋盘"
+
+tip "display name: outfit: Triple Plasma Core"
+	"三联等离子反应堆"
+
+tip "display name: outfit: Tripulse Shredder"
+	"三联脉冲撕裂炮"
+
+tip "display name: outfit: Tuning Rifle"
+	"谐振调频单兵步枪"
+
+tip "display name: outfit: Twilight Guard License"
+	"暮光守卫准入许可"
+
+tip "display name: outfit: Type 1 Radiant Steering"
+	"1 型辐射光压姿态引擎"
+
+tip "display name: outfit: Type 1 Radiant Thruster"
+	"1 型辐射光压主推进器"
+
+tip "display name: outfit: Type 2 Radiant Steering"
+	"2 型辐射光压姿态引擎"
+
+tip "display name: outfit: Type 2 Radiant Thruster"
+	"2 型辐射光压主推进器"
+
+tip "display name: outfit: Type 3 Radiant Steering"
+	"3 型辐射光压姿态引擎"
+
+tip "display name: outfit: Type 3 Radiant Thruster"
+	"3 型辐射光压主推进器"
+
+tip "display name: outfit: Type 4 Radiant Steering"
+	"4 型辐射光压姿态引擎"
+
+tip "display name: outfit: Type 4 Radiant Thruster"
+	"4 型辐射光压主推进器"
+
+tip "display name: outfit: UREB Turret"
+	"超相对论电子束炮塔"
+
+tip "display name: outfit: Ultracapacitor Bank"
+	"大型超级电容器组"
+
+tip "display name: outfit: Ultracapacitor Cell"
+	"微型超级电容单元"
+
+tip "display name: outfit: Ultrarelativistic Electron Beam"
+	"超相对论电子束主炮"
+
+tip "display name: outfit: Ultraviolet Excimer Laser"
+	"极紫外准分子激光炮"
+
+tip "display name: outfit: Value Detector"
+	"价值精密探测仪"
+
+tip "display name: outfit: Vapor Nuclear Rocket"
+	"核气态热推运载火箭"
+
+tip "display name: outfit: Vareti Engine Block"
+	"瓦雷蒂重型推进器组"
+
+tip "display name: outfit: Vertical Launch Array (18)"
+	"垂直发射单元阵列（18管）"
+
+tip "display name: outfit: Vertical Launch Array (36)"
+	"垂直发射单元阵列（36管）"
+
+tip "display name: outfit: Vertical Launch Array (9)"
+	"垂直发射单元阵列（9管）"
+
+tip "display name: outfit: Vi Centurion License"
+	"维派百夫长战舰许可"
+
+tip "display name: outfit: Vi Evocati License"
+	"维派老兵特许执照"
+
+tip "display name: outfit: Vi Lord License"
+	"维派领主统御执照"
+
+tip "display name: outfit: Visions of Rime"
+	"凝霜幻境散热矩阵"
+
+tip "display name: outfit: Void Rifle"
+	"虚空穿甲电磁步枪"
+
+tip "display name: outfit: Void Sprite Parts"
+	"虚空精灵生物残骸标本"
+
+tip "display name: outfit: Wanderer Anti-Missile"
+	"漫游者近防拦截光束"
+
+tip "display name: outfit: Wanderer Heat Sink"
+	"漫游者高容储热散热器"
+
+tip "display name: outfit: Wanderer License"
+	"漫游者民航许可"
+
+tip "display name: outfit: Wanderer Military License"
+	"漫游者军用战舰执照"
+
+tip "display name: outfit: Wanderer Outfits License"
+	"漫游者制式装备执照"
+
+tip "display name: outfit: Wanderer Ramscoop"
+	"漫游者星际采集器"
+
+tip "display name: outfit: Warder Anti-Missile"
+	"“守望者”近防拦截系统"
+
+tip "display name: outfit: White Sun Reactor"
+	"白矮星级微型反应堆"
+
+tip "display name: outfit: Yellow Sun Reactor"
+	"黄恒星级聚变反应堆"
+
+tip `display name: outfit: Z-333 "Spark" Fusion Torch`
+	"Z-333“电火花”核聚变火炬"
+
+tip `display name: outfit: Z-3600 "Beam" Amat Torch`
+	"Z-3600“光束”反物质火炬推进器（旧型）"
+
+tip `display name: outfit: Z-666 "Zap" Fusion Torch`
+	"Z-666“雷击”核聚变火炬"
+
+tip `display name: outfit: Z-999 "Arc" Fusion Torch`
+	"Z-999“电弧”核聚变火炬"
+
+tip "display name: outfit: _Ion Storm Timer: Generator"
+	"离子风暴计时发生器"
+
+tip "display name: outfit: asteroid fragment"
+	"碎裂小行星残块"
+
+tip "display name: outfit: asteroid laser 1"
+	"异化岩体激光 1 型"
+
+tip "display name: outfit: asteroid launch"
+	"异化岩体弹射阵"
+
+tip "display name: outfit: asteroid missile"
+	"异化岩体飞弹"
+
+tip "display name: outfit: creeper1 print"
+	"蔓生蚀痕印记 1"
+
+tip "display name: outfit: creeper1 static"
+	"蔓生蚀痕静态场 1"
+
+tip "display name: outfit: creeper10 print"
+	"蔓生蚀痕印记 10"
+
+tip "display name: outfit: creeper10 static"
+	"蔓生蚀痕静态场 10"
+
+tip "display name: outfit: creeper11 print"
+	"蔓生蚀痕印记 11"
+
+tip "display name: outfit: creeper11 static"
+	"蔓生蚀痕静态场 11"
+
+tip "display name: outfit: creeper12 print"
+	"蔓生蚀痕印记 12"
+
+tip "display name: outfit: creeper12 static"
+	"蔓生蚀痕静态场 12"
+
+tip "display name: outfit: creeper13 print"
+	"蔓生蚀痕印记 13"
+
+tip "display name: outfit: creeper13 static"
+	"蔓生蚀痕静态场 13"
+
+tip "display name: outfit: creeper14 print"
+	"蔓生蚀痕印记 14"
+
+tip "display name: outfit: creeper14 static"
+	"蔓生蚀痕静态场 14"
+
+tip "display name: outfit: creeper15 print"
+	"蔓生蚀痕印记 15"
+
+tip "display name: outfit: creeper15 static"
+	"蔓生蚀痕静态场 15"
+
+tip "display name: outfit: creeper2 print"
+	"蔓生蚀痕印记 2"
+
+tip "display name: outfit: creeper2 static"
+	"蔓生蚀痕静态场 2"
+
+tip "display name: outfit: creeper3 print"
+	"蔓生蚀痕印记 3"
+
+tip "display name: outfit: creeper3 static"
+	"蔓生蚀痕静态场 3"
+
+tip "display name: outfit: creeper4 print"
+	"蔓生蚀痕印记 4"
+
+tip "display name: outfit: creeper4 static"
+	"蔓生蚀痕静态场 4"
+
+tip "display name: outfit: creeper5 print"
+	"蔓生蚀痕印记 5"
+
+tip "display name: outfit: creeper5 static"
+	"蔓生蚀痕静态场 5"
+
+tip "display name: outfit: creeper6 print"
+	"蔓生蚀痕印记 6"
+
+tip "display name: outfit: creeper6 static"
+	"蔓生蚀痕静态场 6"
+
+tip "display name: outfit: creeper7 print"
+	"蔓生蚀痕印记 7"
+
+tip "display name: outfit: creeper7 static"
+	"蔓生蚀痕静态场 7"
+
+tip "display name: outfit: creeper8 print"
+	"蔓生蚀痕印记 8"
+
+tip "display name: outfit: creeper8 static"
+	"蔓生蚀痕静态场 8"
+
+tip "display name: outfit: creeper9 print"
+	"蔓生蚀痕印记 9"
+
+tip "display name: outfit: creeper9 static"
+	"蔓生蚀痕静态场 9"
+
+tip "display name: outfit: ion hail"
+	"离子雹弹体"
+
+tip "display name: outfit: kis long range"
+	"「基斯」远程模式"
+
+tip "display name: outfit: kis short range"
+	"「基斯」近距散射模式"
+
+tip "display name: outfit: magic deployer1"
+	"异象布设节点 1"
+
+tip "display name: outfit: magic deployer2"
+	"异象布设节点 2"
+
+tip "display name: outfit: magic deployer3"
+	"异象布设节点 3"
+
+tip "display name: outfit: magic deployer4"
+	"异象布设节点 4"
+
+tip "display name: outfit: magic deployer5"
+	"异象布设节点 5"
+
+tip "display name: outfit: magic deployer6"
+	"异象布设节点 6"
+
+tip "display name: outfit: plasma particle"
+	"等离子微粒束"
+
+tip "display name: outfit: ribault guided"
+	"星穹排炮制导束"
+
+tip "display name: outfit: ribault unguided"
+	"星穹排炮直射束"
+
+tip "display name: outfit: rslug"
+	"反作用磁轨弹丸"
+
+tip "display name: outfit: spin1 print left"
+	"旋臂投影 1（左）"
+
+tip "display name: outfit: spin1 print right"
+	"旋臂投影 1（右）"
+
+tip "display name: outfit: spin2 print left"
+	"旋臂投影 2（左）"
+
+tip "display name: outfit: spin2 print right"
+	"旋臂投影 2（右）"
+
+tip "display name: outfit: spin3 print left"
+	"旋臂投影 3（左）"
+
+tip "display name: outfit: spin3 print right"
+	"旋臂投影 3（右）"
+
+tip "display name: outfit: spin4 print left"
+	"旋臂投影 4（左）"
+
+tip "display name: outfit: spin4 print right"
+	"旋臂投影 4（右）"
+
+tip "display name: outfit: track1 print left"
+	"循迹投影 1（左）"
+
+tip "display name: outfit: track1 print right"
+	"循迹投影 1（右）"
+
+tip "display name: outfit: track2 print left"
+	"循迹投影 2（左）"
+
+tip "display name: outfit: track2 print right"
+	"循迹投影 2（右）"
+
+tip "display name: outfit: track3 print left"
+	"循迹投影 3（左）"
+
+tip "display name: outfit: track3 print right"
+	"循迹投影 3（右）"
+
+tip "display name: outfit: track4 print left"
+	"循迹投影 4（左）"
+
+tip "display name: outfit: track4 print right"
+	"循迹投影 4（右）"
+
+tip "display name: outfit: wep static"
+	"畸变静态能场"
+
+tip "display name: outfit: wep1 print"
+	"畸变脉冲印记 1"
+
+tip "display name: outfit: wep10 print"
+	"畸变脉冲印记 10"
+
+tip "display name: outfit: wep11 print"
+	"畸变脉冲印记 11"
+
+tip "display name: outfit: wep12 print"
+	"畸变脉冲印记 12"
+
+tip "display name: outfit: wep13 print"
+	"畸变脉冲印记 13"
+
+tip "display name: outfit: wep14 print"
+	"畸变脉冲印记 14"
+
+tip "display name: outfit: wep15 print"
+	"畸变脉冲印记 15"
+
+tip "display name: outfit: wep16 print"
+	"畸变脉冲印记 16"
+
+tip "display name: outfit: wep17 print"
+	"畸变脉冲印记 17"
+
+tip "display name: outfit: wep18 print"
+	"畸变脉冲印记 18"
+
+tip "display name: outfit: wep19 print"
+	"畸变脉冲印记 19"
+
+tip "display name: outfit: wep2 print"
+	"畸变脉冲印记 2"
+
+tip "display name: outfit: wep20 print"
+	"畸变脉冲印记 20"
+
+tip "display name: outfit: wep21 print"
+	"畸变脉冲印记 21"
+
+tip "display name: outfit: wep22 print"
+	"畸变脉冲印记 22"
+
+tip "display name: outfit: wep23 print"
+	"畸变脉冲印记 23"
+
+tip "display name: outfit: wep24 print"
+	"畸变脉冲印记 24"
+
+tip "display name: outfit: wep25 print"
+	"畸变脉冲印记 25"
+
+tip "display name: outfit: wep26 print"
+	"畸变脉冲印记 26"
+
+tip "display name: outfit: wep27 print"
+	"畸变脉冲印记 27"
+
+tip "display name: outfit: wep28 print"
+	"畸变脉冲印记 28"
+
+tip "display name: outfit: wep29 print"
+	"畸变脉冲印记 29"
+
+tip "display name: outfit: wep3 print"
+	"畸变脉冲印记 3"
+
+tip "display name: outfit: wep30 print"
+	"畸变脉冲印记 30"
+
+tip "display name: outfit: wep31 print"
+	"畸变脉冲印记 31"
+
+tip "display name: outfit: wep32 print"
+	"畸变脉冲印记 32"
+
+tip "display name: outfit: wep33 print"
+	"畸变脉冲印记 33"
+
+tip "display name: outfit: wep34 print"
+	"畸变脉冲印记 34"
+
+tip "display name: outfit: wep35 print"
+	"畸变脉冲印记 35"
+
+tip "display name: outfit: wep36 print"
+	"畸变脉冲印记 36"
+
+tip "display name: outfit: wep37 print"
+	"畸变脉冲印记 37"
+
+tip "display name: outfit: wep38 print"
+	"畸变脉冲印记 38"
+
+tip "display name: outfit: wep39 print"
+	"畸变脉冲印记 39"
+
+tip "display name: outfit: wep4 print"
+	"畸变脉冲印记 4"
+
+tip "display name: outfit: wep40 print"
+	"畸变脉冲印记 40"
+
+tip "display name: outfit: wep41 print"
+	"畸变脉冲印记 41"
+
+tip "display name: outfit: wep42 print"
+	"畸变脉冲印记 42"
+
+tip "display name: outfit: wep5 print"
+	"畸变脉冲印记 5"
+
+tip "display name: outfit: wep6 print"
+	"畸变脉冲印记 6"
+
+tip "display name: outfit: wep7 print"
+	"畸变脉冲印记 7"
+
+tip "display name: outfit: wep8 print"
+	"畸变脉冲印记 8"
+
+tip "display name: outfit: wep9 print"
+	"畸变脉冲印记 9"

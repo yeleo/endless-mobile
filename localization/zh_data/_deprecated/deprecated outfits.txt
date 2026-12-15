@@ -1,0 +1,792 @@
+# Copyright (c) 2014-2016 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Note: this file contains outfits that are no longer used in the game, but that
+# must be maintained in case anyone installed one of them while they were available.
+
+outfit "Korath Tek'far Reactor"
+	category "Power"
+	cost 1200000
+	thumbnail "outfit/unknown"
+	"mass" 25
+	"outfit space" -25
+	"energy generation" 3.9
+	"heat generation" 7.3
+	description "科拉斯制造的微型核反应堆，专为其舰载歼击机提供核心动力。"
+
+outfit "Korath Tek'nel Reactor"
+	category "Power"
+	cost 14000000
+	thumbnail "outfit/unknown"
+	"mass" 140
+	"outfit space" -140
+	"energy generation" 27.1
+	"heat generation" 80
+	description "这座庞大的核反应堆由科拉斯打造，专为满足其最巨型主力舰船的磅礴能耗而设计。"
+
+
+outfit "Korath Shield Generator"
+	category "Systems"
+	cost 1700000
+	thumbnail "outfit/unknown"
+	"mass" 52
+	"outfit space" -52
+	"shield generation" 2.4
+	"shield energy" 2.4
+	description "科拉斯的舰载歼击机不具备护盾自充能能力，但其大型战舰均配备了这种护盾发生装置。"
+
+outfit "Korath Heat Shunt"
+	category "Systems"
+	cost 450000
+	thumbnail "outfit/unknown"
+	"mass" 34
+	"outfit space" -34
+	"cooling" 78
+	description "科拉斯武器在发射时会产生极其惊人的废热，因此其配套的散热冷却系统亦极为庞大。"
+
+outfit "Korath Ark'torbal Thruster"
+	category "Engines"
+	"cost" 40000
+	thumbnail "outfit/unknown"
+	"mass" 17
+	"outfit space" -17
+	"engine capacity" -17
+	"thrust" 13.35
+	"thrusting energy" 1.1
+	"thrusting heat" 1.0
+	"flare sprite" "effect/plasma flare/tiny"
+		"frame rate" 5
+	"flare sound" "plasma tiny"
+	description "此型推进引擎专供科拉斯舰载歼击机装配使用。"
+
+outfit "Korath Ark'parat Steering"
+	category "Engines"
+	"cost" 36000
+	thumbnail "outfit/unknown"
+	"mass" 12
+	"outfit space" -12
+	"engine capacity" -12
+	"turn" 360
+	"turning energy" .6
+	"turning heat" .7
+	description "此型推进引擎专供科拉斯舰载歼击机装配使用。"
+
+outfit "Korath Jak'torbal Thruster"
+	category "Engines"
+	"cost" 317000
+	thumbnail "outfit/unknown"
+	"mass" 89
+	"outfit space" -89
+	"engine capacity" -89
+	"thrust" 94.65
+	"thrusting energy" 5.9
+	"thrusting heat" 14.3
+	"flare sprite" "effect/plasma flare/large"
+		"frame rate" 8
+	"flare sound" "plasma large"
+	description "此型推进引擎专用于科拉斯的主力战舰。"
+
+outfit "Korath Jak'parat Steering"
+	category "Engines"
+	"cost" 2740000
+	thumbnail "outfit/unknown"
+	"mass" 67
+	"outfit space" -67
+	"engine capacity" -67
+	"turn" 2520
+	"turning energy" 3.1
+	"turning heat" 7.9
+	description "此型推进引擎专用于科拉斯的主力战舰。"
+
+
+# Deprecated in favor of the Outfits Expansion, which has a cooling penalty that
+# stacks up and limits how many you can install.
+outfit "Mass Expansion"
+	category "Systems"
+	cost 50000
+	thumbnail "outfit/blue screwdriver"
+	"mass" 5
+	"outfit space" 15
+	"cargo space" -20
+	unplunderable 1
+	description "结构扩容组件通过牺牲部分货舱容积来腾出额外的装备空间，适合在仅差毫厘即可装入某套关键系统时救急。遗憾的是，它无法增加你的武器载荷或引擎舱容。"
+
+# Deprecated to give it a less generic name.
+outfit "Reverse Thruster"
+	category "Engines"
+	"cost" 140000
+	thumbnail "outfit/reverse thruster"
+	"mass" 22
+	"outfit space" -22
+	"weapon capacity" -22
+	"reverse thrust" 28.06
+	"reverse thrusting energy" 1.8
+	"reverse thrusting heat" 3.5
+
+# Deprecated for 0.9.2 due to long outfit names.
+outfit "Bullfrog Anti-Missile Turret"
+	category "Turrets"
+	cost 55000
+	thumbnail "outfit/anti-missile hai"
+	"mass" 10
+	"outfit space" -10
+	"weapon capacity" -10
+	"turret mounts" -1
+	weapon
+		"hit effect" "small anti-missile"
+		"anti-missile" 12
+		"velocity" 150
+		"lifetime" 1
+		"reload" 20
+		"firing energy" 12
+		"firing heat" 5
+		"stream"
+	description "（暂无说明）"
+
+outfit "Chameleon Anti-Missile Turret"
+	category "Turrets"
+	cost 140000
+	thumbnail "outfit/heavy anti-missile hai"
+	"mass" 22
+	"outfit space" -22
+	"weapon capacity" -22
+	"turret mounts" -1
+	weapon
+		"hit effect" "large anti-missile"
+		"anti-missile" 16
+		"velocity" 200
+		"lifetime" 1
+		"reload" 15
+		"firing energy" 23
+		"firing heat" 6
+		"stream"
+	description "（暂无说明）"
+
+# Because of "big explosion" being renamed to "large explosion":
+effect "big explosion"
+	sprite "effect/explosion/large"
+		"no repeat"
+		"frame rate" 15
+	sound "explosion large"
+	"lifetime" 32
+	"random angle" 360
+	"random frame rate" 5
+	"random spin" 4
+	"random velocity" .8
+	"velocity scale" .4
+
+# Deprecated to clarify their name as being part of the Navy, and not a general purpose license for cruiser type ships.
+outfit "Cruiser License"
+	category "Special"
+	thumbnail "outfit/navy cruiser license"
+	description "获准以私人名义购置海军主力战舰堪称极为罕见的特权——这不仅源于巡洋舰本身的可怖火力，更因为它是共和国星际武威的鲜明象征。"
+
+# Deprecated to clarify their name as being part of the Navy, and not a general purpose license for carrier type ships.
+outfit "Carrier License"
+	category "Special"
+	thumbnail "outfit/navy carrier license"
+	description "过去一百年间，能获准以私人名义购置海军航空母舰（哪怕只是退役舰体）的人，全星海屈指可数。"
+
+# Compatibility patch for those who use plug-ins that give all the licenses.
+# Each one checks for the presence of one of the two licenses, then replaces it.
+mission "Navy Cruiser License Compatibility"
+	landing
+	invisible
+	to offer
+		has "license: Cruiser"
+	on offer
+		set "license: Navy Cruiser"
+		fail
+
+
+
+mission "Navy Carrier License Compatibility"
+	landing
+	invisible
+	to offer
+		has "license: Carrier"
+	on offer
+		set "license: Navy Carrier"
+		fail
+
+outfit "Afterburner"
+	category "Engines"
+	"cost" 70000
+	thumbnail "outfit/afterburner"
+	"mass" 10
+	"outfit space" -10
+	"engine capacity" -10
+	"afterburner thrust" 56.25
+	"afterburner fuel" .1
+	"afterburner heat" 10.0
+	"afterburner effect" "afterburner"
+	description "加力推进器通过将超空间燃料直接泄入引擎喷口并瞬时引燃，从而爆发出极为可观的额外推力。这在规避来袭导弹或短暂摆脱高速追敌时颇为实用，但务必谨防燃料耗竭，免得丧失进行超空间航行的余量。"
+
+
+
+outfit "Korath Grab-Strike"
+	category "Turrets"
+	cost 821000
+	thumbnail "outfit/grab-strike"
+	"mass" 52
+	"outfit space" -52
+	"weapon capacity" -52
+	"energy capacity" 100
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/grab-strike"
+			"frame rate" 25
+			"random start frame"
+		"hardpoint sprite" "hardpoint/grab-strike"
+		"hardpoint offset" 7.
+		sound "grab-strike"
+		"hit effect" "grab-strike impact"
+		"die effect" "grab-strike impact"
+		"inaccuracy" 1
+		"turret turn" 1.9
+		"velocity" 10
+		"lifetime" 100
+		"reload" 20
+		"firing energy" 60
+		"firing heat" 150
+		"acceleration" 1
+		"drag" .1
+		"turn" .2
+		"homing"
+			"leading"
+			"throttle control"
+		"tracking" .7
+		"shield damage" 108
+		"hull damage" 32
+		"hit force" -240
+	description "科拉斯擒拿引力炮射出的高能弹体旨在将目标向本舰方向拖拽拉近，令猎物无从逃逸。"
+
+outfit "Korath Banisher"
+	category "Turrets"
+	cost 943000
+	thumbnail "outfit/banisher"
+	"mass" 41
+	"outfit space" -41
+	"weapon capacity" -41
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/banisher"
+			"frame rate" 60
+		"hardpoint sprite" "hardpoint/banisher"
+		"hardpoint offset" 5.
+		sound "banisher"
+		"hit effect" "banisher impact"
+		"inaccuracy" .4
+		"turret turn" 4.2
+		"velocity" 590
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 3.3
+		"firing heat" 4.9
+		"shield damage" 2.8
+		"hull damage" .9
+		"hit force" 60
+	description "科拉斯向来喜欢把敌人困在近前……但也别离得太近。"
+
+outfit "Korath Warder"
+	category "Turrets"
+	cost 845000
+	thumbnail "outfit/warder"
+	"mass" 28
+	"outfit space" -28
+	"weapon capacity" -28
+	"energy capacity" 50
+	"turret mounts" -1
+	weapon
+		"hardpoint sprite" "hardpoint/warder"
+		"hardpoint offset" 3.
+		"hit effect" "korath warder"
+		"anti-missile" 10
+		"velocity" 350
+		"lifetime" 1
+		"reload" 5
+		"firing energy" 24
+		"firing heat" 10
+	description "这套近防拦截系统用于护卫科拉斯战舰，抵御来自远距离的导弹打击。"
+
+outfit "Korath Fire-Lance"
+	category "Guns"
+	cost 697000
+	thumbnail "outfit/fire-lance"
+	"mass" 22
+	"outfit space" -22
+	"weapon capacity" -22
+	"gun ports" -1
+	weapon
+		sprite "projectile/fire-lance"
+			"frame rate" 12
+			"random start frame"
+		sound "fire-lance"
+		"hit effect" "fire-lance impact"
+		"inaccuracy" .4
+		"velocity" 350
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 2.5
+		"firing heat" 1.7
+		"shield damage" 3.5
+		"hull damage" 1.5
+		"heat damage" 12
+	description "科拉斯炽炎光矛是一种中程聚能光束武器，专为配装于其舰载歼击机而设计。"
+
+outfit "Korath Repeater"
+	category "Guns"
+	cost 306000
+	thumbnail "outfit/repeater"
+	"mass" 11
+	"outfit space" -11
+	"weapon capacity" -11
+	"energy capacity" 100
+	"gun ports" -1
+	weapon
+		sprite "projectile/repeater"
+			"frame rate" 5
+		sound "repeater"
+		"hit effect" "repeater impact"
+		"inaccuracy" 4
+		"velocity" 13
+		"lifetime" 40
+		"reload" 10
+		"burst reload" 4
+		"burst count" 3
+		"cluster"
+		"firing energy" 24
+		"firing heat" 108
+		"shield damage" 26
+		"hull damage" 22
+		"heat damage" 33
+	description "这是科拉斯武器库中最为小巧简练的射弹火炮，主要装配于舰载歼击机与无人战机。如同大多数科拉斯造物一样，它在开火时会积聚巨量废热，每连射数发便须短暂停顿以等待散热。"
+
+outfit "Korath Repeater Turret"
+	category "Turrets"
+	cost 874000
+	thumbnail "outfit/repeater turret"
+	"mass" 29
+	"outfit space" -29
+	"weapon capacity" -29
+	"energy capacity" 200
+	"required crew" 1
+	"turret mounts" -1
+	weapon
+		sprite "projectile/repeater"
+			"frame rate" 5
+		"hardpoint sprite" "hardpoint/repeater turret"
+		"hardpoint offset" 7.
+		sound "repeater"
+		"hit effect" "repeater impact"
+		"inaccuracy" 3
+		"turret turn" 2.6
+		"velocity" 13
+		"lifetime" 40
+		"reload" 5
+		"burst reload" 2
+		"burst count" 6
+		"cluster"
+		"firing energy" 24
+		"firing heat" 108
+		"shield damage" 26
+		"hull damage" 22
+		"heat damage" 33
+	description "科拉斯热能连发炮向目标倾泻致密的高温超热等离子弹丸。舰体每加装一座此类炮塔，通常都需同步配备一套辅助散热系统，方能压制其可观的热量输出。"
+
+outfit "Korath Piercer"
+	category "Ammunition"
+	cost 3500
+	thumbnail "outfit/piercer"
+	"mass" .3
+	"piercer capacity" -1
+	description "此型穿盾飞弹由科拉斯穿盾飞弹发射器射出。"
+
+outfit "Korath Piercer Rack"
+	category "Ammunition"
+	cost 56000
+	thumbnail "outfit/korath piercer storage"
+	"mass" 2.2
+	"outfit space" -7
+	"piercer capacity" 16
+	ammo "Korath Piercer"
+	description "科拉斯穿盾飞弹架用于为科拉斯穿盾飞弹发射器存储额外备弹。"
+
+outfit "Korath Piercer Launcher"
+	category "Secondary Weapons"
+	cost 593000
+	thumbnail "outfit/piercer launcher"
+	"mass" 18
+	"outfit space" -27
+	"weapon capacity" -27
+	"energy capacity" 50
+	"gun ports" -1
+	"piercer capacity" 31
+	weapon
+		sprite "projectile/piercer"
+			"frame rate" 5
+			"random start frame"
+		sound "piercer"
+		ammo "Korath Piercer"
+		icon "icon/piercer"
+		"fire effect" "piercer fire"
+		"hit effect" "piercer impact"
+		"hit effect" "piercer explosion"
+		"die effect" "piercer explosion"
+		"inaccuracy" 3
+		"velocity" 18
+		"lifetime" 200
+		"reload" 72
+		"firing energy" 29
+		"firing heat" 144
+		"acceleration" .54
+		"drag" .03
+		"turn" 1.6
+		"homing"
+			"leading"
+			"throttle control"
+		"infrared tracking" .9
+		"shield damage" 290
+		"hull damage" 440
+		"piercing" .2
+		"hit force" 450
+		"missile strength" 73
+		"stream"
+	description "科拉斯穿盾飞弹采用串联双战斗部结构。弹体最前端的微型先导装药率先在撞击瞬间起爆，在敌舰护盾上撕开一道瞬时缺口，从而使紧随其后的主战斗部爆炸得以穿透护盾直击舰体。"
+
+outfit "Korath Mine"
+	category "Ammunition"
+	cost 3500
+	thumbnail "outfit/korath mine"
+	"mass" .7
+	"minelayer capacity" -1
+	description "此为科拉斯布雷器的专用弹药。每枚母雷在部署展开后均会分裂成十一枚子母弹。"
+
+outfit "Korath Mine Rack"
+	category "Ammunition"
+	cost 31500
+	thumbnail "outfit/korath mine storage"
+	"mass" 2.7
+	"outfit space" -9
+	"minelayer capacity" 9
+	ammo "Korath Mine"
+	description "科拉斯星雷弹架用于为科拉斯布雷器存放额外备弹。"
+
+outfit "Korath Minelayer"
+	category "Secondary Weapons"
+	cost 1073000
+	thumbnail "outfit/korath minelayer"
+	"mass" 36
+	"outfit space" -48
+	"weapon capacity" -48
+	"energy capacity" 50
+	"gun ports" -1
+	"minelayer capacity" 17
+	weapon
+		sprite "projectile/korath minelayer"
+			"frame rate" .6
+			"no repeat"
+		sound "minelayer"
+		ammo "Korath Mine"
+		icon "icon/minelayer"
+		"fire effect" "minelayer fire"
+		"hit effect" "huge explosion"
+		"die effect" "minelayer split" 5
+		"submunition" "Korath Mine Submunition" 11
+		"inaccuracy" 10
+		"velocity" 3
+		"lifetime" 100
+		"reload" 180
+		"firing energy" 36
+		"firing heat" 36
+		"acceleration" .16
+		"drag" .04
+		"turn" 2
+		"homing"
+			"leading"
+			"throttle control"
+		"infrared tracking" .9
+		"missile strength" 35
+		"shield damage" -3200
+		"hull damage" -2400
+		"hit force" -225
+		"stream"
+	description "该发射器投射的集束弹药会在展开后散成一片悬浮星雷阵；一旦有船只误撞其中，每枚子雷都将造成相当惨重的毁伤。然而，若目标在星雷尚未完全展开部署前便与之相撞，其杀伤威力则会大幅衰减。"
+
+outfit "Korath Disruptor"
+	category "Turrets"
+	cost 983000
+	thumbnail "outfit/disruptor"
+	"mass" 35
+	"outfit space" -35
+	"weapon capacity" -35
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/disruptor"
+			"frame rate" 15
+		"hardpoint sprite" "hardpoint/disruptor"
+		"hardpoint offset" 15.
+		sound "disruptor"
+		"hit effect" "disruptor impact"
+		"inaccuracy" 1
+		"turret turn" 1.5
+		"velocity" 480
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 8.0
+		"firing heat" 2.7
+		"shield damage" 3.8
+		"hull damage" .5
+		"disruption damage" .24
+	description "科拉斯瓦解光线能够剧烈干扰敌舰护盾矩阵，令即便处于护盾开启状态下的船体也会直接承受损伤。不过，该武器自身对船体的直接破坏力微乎其微。"
+
+outfit "Korath Slicer"
+	category "Guns"
+	cost 832000
+	thumbnail "outfit/slicer"
+	"mass" 46
+	"outfit space" -46
+	"weapon capacity" -46
+	"gun ports" -1
+	weapon
+		sprite "projectile/slicer"
+			"frame rate" 6
+		sound "slicer"
+		"hit effect" "slicer impact"
+		"inaccuracy" 0
+		"velocity" 520
+		"lifetime" 1
+		"reload" 1.62
+		"burst reload" 1
+		"burst count" 17
+		"firing energy" 5.6
+		"firing heat" 17.8
+		"shield damage" 6.3
+		"hull damage" 16.7
+	description "这门巨型聚能光束炮对护盾的效果平平，但一旦切入船体装甲，便如热刀切纸般势如破竹。"
+
+outfit "Korath Slicer Turret"
+	category "Turrets"
+	cost 1473000
+	thumbnail "outfit/slicer turret"
+	"mass" 59
+	"outfit space" -59
+	"weapon capacity" -59
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/slicer"
+			"frame rate" 6
+		"hardpoint sprite" "hardpoint/slicer turret"
+		"hardpoint offset" 17.
+		sound "slicer"
+		"hit effect" "slicer impact"
+		"inaccuracy" 0
+		"turret turn" 2.9
+		"velocity" 520
+		"lifetime" 1
+		"reload" 1.62
+		"burst reload" 1
+		"burst count" 17
+		"firing energy" 5.6
+		"firing heat" 17.8
+		"shield damage" 6.3
+		"hull damage" 16.7
+	description "该炮塔射出一道高度准直聚焦的高能光束，对船体装甲具有极强的切割破坏力。若与瓦解光线炮塔协同配装，二者便能构成致命的破甲组合。"
+
+outfit "Korath Repeater Rifle"
+	category "Hand to Hand"
+	cost 53000
+	thumbnail "outfit/korath rifle"
+	"capture attack" 1.6
+	"capture defense" 2.4
+	"unplunderable" 1
+	"can jettison" 1
+	description "此型单兵步枪在科拉斯族群中极为普及，其问世时间至少早于舰载连发炮两个世纪。因采用超热等离子体而非激光束作为杀伤介质，该枪射速偏慢，稍有不慎还可能灼伤射手双手；但它也以绝对的毁灭性弥补了缺陷——任何中弹者都绝无机会活到开火反击的那一刻。"
+
+outfit "Nanotech Battery"
+	plural "Nanotech Batteries"
+	category "Power"
+	cost 3000000
+	thumbnail "outfit/quarg quantum battery"
+	"mass" 50
+	"outfit space" -50
+	"energy capacity" 60000
+	description "首批接触到夸格族技术的人类工程师，曾为其造物惊世骇俗的工程效率深感震撼。夸格储能电池的能量密度无可匹敌——相比人类最顶尖的同类电池，其体积缩小逾三分之一，储电量却反超近三分之一。"
+
+outfit "Quantum Shield Generator"
+	category "Systems"
+	cost 30000000
+	thumbnail "outfit/quarg aegis shield generator"
+	"mass" 120
+	"outfit space" -120
+	"shield generation" 10
+	"shield energy" 10
+	description "最初遭遇夸格族的人类以为他们的技术近乎巫术魔法，时至今日仍有不少人怀此想法。这台夸格护盾发生器的物理运转机理对人类而言完全是个未知之谜，而夸格族也毫无向外界交出奥秘的兴致。"
+
+outfit "Intrusion Countermeasures"
+	plural "Intrusion Countermeasures"
+	category "Hand to Hand"
+	thumbnail "outfit/quarg countermeasures"
+	"capture defense" 24
+	"unplunderable" 1
+	"can jettison" 1
+	description "夸格舰船内部均装配有专司反制登舰接舷的特殊防御系统。由于无人敢冒着被夸格族当场抓获的风险私藏赃物技术，这类系统在公开市场上几乎一文不值。"
+
+outfit "Quarg Skylance"
+	category "Turrets"
+	cost 18000000
+	thumbnail "outfit/quarg skylance"
+	"mass" 60
+	"outfit space" -60
+	"weapon capacity" -60
+	"turret mounts" -1
+	"required crew" 1
+	weapon
+		sprite "projectile/skylance"
+			"frame rate" 1
+		"hardpoint sprite" "hardpoint/quarg skylance"
+		"hardpoint offset" 10
+		sound "skylance"
+		"hit effect" "skylance impact"
+		"inaccuracy" .4
+		"turret turn" 2.6
+		"velocity" 500
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 30
+		"firing heat" 10
+		"shield damage" 50
+		"hull damage" 40
+		"ion damage" .1
+		"scrambling damage" .1
+	description "夸格战舰凭此等威力骇人的高能光束武器，令一切胆敢挑衅其威严的敌手胆寒震慑。"
+
+outfit "Quarg Anti-Missile"
+	category "Turrets"
+	cost 6000000
+	thumbnail "outfit/quarg stratospear"
+	"mass" 40
+	"outfit space" -40
+	"weapon capacity" -40
+	"turret mounts" -1
+	weapon
+		"hit effect" "quarg anti-missile"
+		"hardpoint sprite" "hardpoint/quarg anti missile"
+		"hardpoint offset" 4
+		"anti-missile" 25
+		"velocity" 500
+		"lifetime" 1
+		"reload" 10
+		"firing energy" 50
+	description "相较人类现有科技，夸格近防拦截系统能在遥远得多的截击距离上锁定来袭弹头，确保唯有最顶尖的重型导弹才有一线可能逼近夸格舰体。"
+
+outfit "Multimodal Armor: Resilient"
+	category "Systems"
+	series "Special Systems"
+	index 11030
+	thumbnail "outfit/successor armor light"
+	licenses
+		"High Houses"
+	"slowing protection" 0.5
+	"corrosion protection" 0.5
+	"multimodal armor" -1
+	"unplunderable" 1
+	description "继业者战舰所敷设的超材料装甲，可在配备相应设施的太空港内重构微结构，从而改变其防护特性。"
+	description "	此构型专为深入险恶星域探勘而设，大幅强化了装甲对引擎阻滞效应与长期退化损毁的抗性。"
+
+outfit "Nettle Magazine"
+	category "Ammunition"
+	series "Ammunition"
+	index 07021
+	licenses
+		"Twilight Guard"
+	cost 60000
+	thumbnail "outfit/nettle magazine"
+	"mass" 3
+	"outfit space" -12
+	"nettle capacity" 72
+	ammo `"Nettle" KKV`
+	description "为提升依靠海量微型导弹饱和战区舰船的持续作战耐力，该弹药仓可从发射单元底部持续供弹，以此扩展“荨麻”发射槽的携弹上限。"
+
+outfit "Orchid Magazine"
+	category "Ammunition"
+	series "Ammunition"
+	index 07031
+	licenses
+		"Avgi Atomics"
+	cost 150000
+	thumbnail "outfit/orchid magazine"
+	"mass" 3
+	"outfit space" -12
+	"orchid capacity" 3
+	ammo `"Orchid" Nuclear Missile`
+	description "这座大型弹药存储仓仅凭寥寥几根线缆、作动器与电磁阀便能将新的“兰花”导弹推入发射管。尽管其构造已力求极致简练，但单枚“兰花”导弹本身的惊人尺度，仍使整座弹仓相较其有限携弹量显得相当臃肿庞大。"
+
+outfit `Z-3600 "Beam" Amat Torch`
+	plural `Z-3600 "Beam" Amat Torches`
+	category "Engines"
+	series "Engines"
+	index 07080
+	"cost" 300000000
+	thumbnail "outfit/beam antimatter drive"
+	"mass" 3600
+	"outfit space" -360
+	"engine capacity" -360
+	"thrust" 600
+	"thrusting energy" 15
+	"thrusting heat" 90
+	"thrusting fuel" 0.3
+	"drag reduction" 9
+	"flare sprite" "effect/avgi flare/antimatter"
+		"frame rate" 15
+	"flare sound" "fusion torch"
+	"turn" 6000
+	"turning energy" 9
+	"turning heat" 54
+	"steering flare sprite" "effect/avgi flare/rcs"
+		"frame rate" 15
+		"scale" 0.5
+	"steering flare sound" "remnant afterburner"
+	"magnetic nozzle" 18
+	description "阿夫吉最迅捷的星际飞船不仅依靠自身引擎推进，更借助架设于阿纳克斯星系的巨型激光与粒子束阵列将舰体加速至超越 0.2c 的高速，随后以磁帆或等离子磁体实施制动。然而就在超空间引擎横空出世前夕，阿夫吉人刚刚臻于完善这套束芯反物质推进器：只要携带足够多的反物质燃料，它便能将星舰一路推上 0.4c 乃至更高的极限速度。由于该推进器需耗费天文数字般的反物质，一旦投入量产，阿纳克斯周边的反物质制备站（如安蒂夫利空间站）势必被榨取至产能极限；不过随着超空间引擎的意外诞生，这项设计在一夜之间便沦为了荒唐的过时古董。"
+
+outfit "Teciimach Canister"
+	category "Ammunition"
+	series "Ammunition"
+	index 03020
+	cost 35500
+	thumbnail "outfit/emp torpedo"
+	"mass" 1
+	"teciimach canister capacity" -1
+	description "该集束弹匣内封装了现场组装一枚特西玛赫鱼雷所需的全套组件。此类武器发射时会辐射出强烈电磁脉冲，干扰目标舰只的发电机组并中和消弭其部分储能。"
+	description "	与上一代的“电磁脉冲鱼雷”不同，特西玛赫鱼雷能够主动塑形调制脉冲辐射场型，从而避免波及友军舰船。"
+
+outfit "Teciimach Canister Rack"
+	category "Ammunition"
+	series "Ammunition"
+	index 03021
+	licenses
+		Remnant
+	cost 295000
+	thumbnail "outfit/emp rack"
+	"mass" 5
+	"outfit space" -9
+	"energy capacity" 500
+	"teciimach canister capacity" 9
+	ammo "Teciimach Canister"
+	description "特西玛赫弹匣挂架用于存放额外的组装组件套件，既可扩充载舰自身的弹药基数，也能部署于航空母舰上为舰载歼击机提供补给。"
+	description "	除弹药储量外，该储弹舱还能容纳少量电荷，足以让原本未装配储能电池的舰船同样完成特西玛赫鱼雷的组装。"

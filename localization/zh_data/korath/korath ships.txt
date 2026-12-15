@@ -1,0 +1,2363 @@
+# Copyright (c) 2014-2016 by Michael Zahniser
+# Copyright (c) 2022 by Lia Gerty, Saugia, and Zitchas
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+ship "Rano'erek"
+	sprite "ship/dredger"
+	thumbnail "thumbnail/dredger"
+	"administrative cost" 9
+	attributes
+		category "Utility"
+		"cost" 29370000
+		"shields" 32500
+		"hull" 16500
+		"required crew" 137
+		"bunks" 357
+		"mass" 3542
+		"drag" 32.5
+		"heat dissipation" .24
+		"fuel capacity" 900
+		"cargo space" 675
+		"outfit space" 763
+		"weapon capacity" 276
+		"engine capacity" 206
+		weapon
+			"blast radius" 300
+			"shield damage" 4600
+			"hull damage" 2300
+			"hit force" 5900
+	outfits
+		"Grab-Strike Turret" 2
+		"Banisher Grav-Turret"
+		"Warder Anti-Missile"
+		"Digger Mining Turret" 3
+		
+		"Systems Core (Large)"
+		"Triple Plasma Core"
+		"Large Heat Shunt" 2
+		"Small Heat Shunt"
+		"Fuel Processor"
+		"Thermal Repeater Rifle" 190
+		
+		"Reverser (Lunar Class)"
+		"Steering (Planetary Class)"
+		"Thruster (Planetary Class)"
+		"Scram Drive"
+		"Jump Drive"
+		
+	turret 0 -153 "Grab-Strike Turret"
+	turret -37.5 -152.5 "Digger Mining Turret"
+	turret 37.5 -152.5 "Grab-Strike Turret"
+	turret -45 -27.5 "Warder Anti-Missile"
+	turret 45 -27.5 "Digger Mining Turret"
+	turret -85.5 128 "Digger Mining Turret"
+	turret 85.5 128 "Banisher Grav-Turret"
+	engine 0 179
+	engine -32 164 .7
+	engine 32 164 .7
+	"reverse engine" -116 -68
+		zoom 0.6
+	"reverse engine" 116 -68
+		zoom 0.6
+	"reverse engine" -80.5 73
+		over
+		zoom 0.7
+	"reverse engine" 80.5 73
+		over
+		zoom 0.7
+	bay "Fighter" -93.5 -61
+		"launch effect" "korath internal"
+	bay "Fighter" 93.5 -61
+		"launch effect" "korath internal"
+	bay "Fighter" -84 174
+		back
+		"launch effect" "korath internal"
+	bay "Fighter" 84 174
+		back
+		"launch effect" "korath internal"
+	explode "tiny explosion" 120
+	explode "small explosion" 60
+	explode "medium explosion" 70
+	explode "large explosion" 50
+	explode "huge explosion" 15
+	"final explode" "final explosion large"
+	description "自打流落边陲流放星海告别物产丰饶故国祖园后，如何死里抠出最高性价比采掘捞取矿产维持全族血脉不断顿时跃升为头等天大生死考题——昔年那批耗尽心血修出来的神圣母体“世界舰”绝不敢轻易放进高危矿坑去瞎拼命碰运气，而主打高速抢杀突袭的传统轻装掠夺艇肚腹窄小又装不下几两矿石……正是在这般抓襟见肘的绝境缝隙里，“拉诺埃雷克”级小行星疏浚采掘重型货舰（以一位生前深受平民爱戴、政绩卓著的温和文官兼资深大经济学家尊名光荣命名）应运而生！"
+	description "	不仅怀抱充裕到令人垂涎的浩瀚载货腹舱与海量水手定额空间、兼顾挂满全身毫不示弱的强悍防御火网——这类敦厚巨兽甚至还能从容稳压战阵前沿、替孤军突击在前冲杀的帕拉夫雷特战舰群筑起一堵绝不后退半寸的铁骨移动堡垒兼火力强支撑柱。"
+
+
+ship "Palavret"
+	sprite "ship/raider"
+	thumbnail "thumbnail/raider"
+	"administrative cost" 7
+	attributes
+		category "Utility"
+		"cost" 16570000
+		"shields" 27000
+		"hull" 9000
+		"required crew" 145
+		"bunks" 250
+		"mass" 1770
+		"drag" 20.4
+		"heat dissipation" .3
+		"fuel capacity" 600
+		"cargo space" 175
+		"outfit space" 777
+		"weapon capacity" 339
+		"engine capacity" 159
+		weapon
+			"blast radius" 250
+			"shield damage" 3600
+			"hull damage" 1800
+			"hit force" 5400
+	outfits
+		"Grab-Strike Turret" 4
+		"Banisher Grav-Turret"
+		"Warder Anti-Missile"
+		"Firelight Missile Bank" 2
+		"Firelight Storage Rack"
+		"Firelight Missile" 42
+		
+		"Double Plasma Core"
+		"Generator (Inferno Class)"
+		"Systems Core (Medium)"
+		"Large Heat Shunt"
+		"Small Heat Shunt" 3
+		"Fuel Processor"
+		"Thermal Repeater Rifle" 196
+		
+		"Thruster (Planetary Class)"
+		"Steering (Planetary Class)"
+		"Bow Drive (Meteor Class)"
+		"Jump Drive"
+	
+	engine -20 127
+	engine 20 127
+	"reverse engine" -9 -154
+		zoom 0.7
+	"reverse engine" 9 -154
+		zoom 0.7
+	gun 32.5 -1 "Firelight Missile Bank"
+		angle 60
+	gun -32.5 -1 "Firelight Missile Bank"
+		angle 300
+	turret -10 -143 "Grab-Strike Turret"
+	turret 10 -143 "Grab-Strike Turret"
+	turret -36 -141 "Grab-Strike Turret"
+	turret 36 -141 "Grab-Strike Turret"
+	turret 0 41 "Banisher Grav-Turret"
+	turret 0 94 "Warder Anti-Missile"
+	bay "Fighter" -80 151 back
+		"launch effect" "korath internal"
+	bay "Fighter" 80 151 back
+		"launch effect" "korath internal"
+	explode "tiny explosion" 20
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 10
+	"final explode" "final explosion large"
+	description "历代反复推敲锤炼衍生出来的各型掠袭战舰向来是科拉斯嗜血猎手洗劫周边弱族邻邦粮库的不二杀手锏！今时今日依然驰骋血路延续冷酷杀戮传统的“帕拉夫雷特”级重掠袭船，据考究正以古代某位女名将船长光辉芳名永垂舰史——当年这位巾帼英雄在全舰重创垂危之际决然舍己垫后、拿生命硬生生护送整艘载满抢来救急海鱼的残破座舰冲回了饥荒哀嚎的自家母港！"
+	description "	一如全套流亡舰族血脉相承的苦难哲学——帕拉夫雷特亦必须惨然妥协，硬是将本来娇健苗条的纯血杀手战舰活活吹胀撑肥了一整圈，只为了能够紧巴巴硬塞进尽量多名拖家带口无家可归的落难科拉斯同袍且尽量维持勉强像人的舒坦生活容积……可怜结果硬生生搞得体型膨胀甚至超越其余种族同等火力的常规正经军舰一大截！依托独特且精湛的高超太空船坞模块化拼装工艺，哪怕这等巨舰整队成片挨炮碎灭，转眼亦能批量迅速重新拼回补建，好教那一波又一波掠袭狂潮绝不停歇地持续撞击邻近安宁宙域。"
+
+
+ship "Tubfalet"
+	sprite "ship/tubfalet"
+	thumbnail "thumbnail/tubfalet"
+	"administrative cost" 8
+	attributes
+		category "Utility"
+		"cost" 22895000
+		"shields" 29500
+		"hull" 11000
+		"required crew" 157
+		"bunks" 250
+		"mass" 2228
+		"drag" 25.5
+		"heat dissipation" .36
+		"heat protection" 0.1
+		"hull protection" 0.1
+		"fuel capacity" 700
+		"cargo space" 163
+		"outfit space" 871
+		"weapon capacity" 377
+		"engine capacity" 212
+		weapon
+			"blast radius" 250
+			"shield damage" 3700
+			"hull damage" 1900
+			"hit force" 5500
+	outfits
+		"Grab-Strike Turret" 4
+		"Banisher Grav-Turret"
+		"Warder Anti-Missile"
+		"Fire-Lance"
+		"Firelight Missile Bank" 2
+		"Firelight Missile" 36
+		
+		"Triple Plasma Core"
+		"Systems Core (Medium)"
+		"Large Heat Shunt" 2
+		"Small Heat Shunt" 2
+		"Fuel Processor"
+		"Thermal Repeater Rifle" 196
+		
+		"Thruster (Planetary Class)"
+		"Thruster (Lunar Class)"
+		"Steering (Planetary Class)"
+		"Jump Drive"
+	
+	engine -20 132
+		over
+	engine 20 132
+		over
+	engine 0 142
+		over
+	"reverse engine" -9 -154
+		zoom 0.7
+	"reverse engine" 9 -154
+		zoom 0.7
+	"steering engine" -89 33.5
+		zoom 0.3
+		angle 126
+		left
+	"steering engine" 89 33.5
+		zoom 0.3
+		angle -126
+		right
+	"steering engine" -82.5 30
+		zoom 0.3
+		angle 126
+		left
+	"steering engine" 82.5 30
+		zoom 0.3
+		angle -126
+		right
+	"steering engine" -69.5 -103.5
+		zoom 0.3
+		angle 38
+		right
+	"steering engine" 69.5 -103.5
+		zoom 0.3
+		angle -38
+		left
+	"steering engine" -76 -106
+		zoom 0.3
+		angle 38
+		right
+	"steering engine" 76 -106
+		zoom 0.3
+		angle -38
+		left
+	gun -45 -150 "Fire-Lance"
+	gun 32.5 -1 "Firelight Missile Bank"
+		angle 60
+	gun -32.5 -1 "Firelight Missile Bank"
+		angle 300
+	turret -10 -143 "Grab-Strike Turret"
+	turret 10 -143 "Grab-Strike Turret"
+	turret -36 -141 "Grab-Strike Turret"
+	turret 36 -141 "Grab-Strike Turret"
+	turret 0 41 "Banisher Grav-Turret"
+	turret 0 94 "Warder Anti-Missile"
+	bay "Fighter" -80 151 back
+		"launch effect" "korath internal"
+	bay "Fighter" 80 151 back
+		"launch effect" "korath internal"
+	bay "Fighter" 28.5 145 back
+		"launch effect" "korath internal"
+	explode "tiny explosion" 20
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 10
+	"final explode" "final explosion large"
+	description "老牌而冷肃的帕拉夫雷特数世纪以来始终是科拉斯海盗掠夺远征舰队中当之无愧的中流砥柱老元老——其核心龙骨结构设计渊源甚至能够一路往上回溯至尚未爆发惨烈流放断绝危机、还未遭遇这般漫长贫穷挣扎苦难时代之前！算起来前后怕已见证了整整四十代冷酷掠袭者一代代驾驶着同款狰狞阴影去疯狂恐怖撕咬邻近星域无助文明的血泪史。"
+	description "	四面八方饱受欺辱压迫的异星强邻渐次绝地反击，如山般压下的实战威胁正逼迫着深空流亡科拉斯船坞不惜工本重整早已生疏的顶尖百年军工荣耀！而今借着一条日臻稳固完善的新建深空重工供应链强力输血撑腰，科拉斯造船师终于打磨出了专杀当今强敌的全新现代猛兽——“图布法莱特”级强击掠袭战舰，正是以一位血战此等大敌的传奇将军勋名立碑：当年纵遭残星遗民奇袭遍体鳞伤浴血不止，这位硬汉竟始终挺立破碎旗舰舰桥指挥到底，率残破编队悍然死咬杀退大敌凯旋而归！"
+
+
+ship "'nra'ret"
+	sprite "ship/-nra-ret"
+	thumbnail "thumbnail/-nra-ret"
+	"administrative cost" 8
+	attributes
+		category "Heavy Warship"
+		"cost" 24760000
+		"shields" 32700
+		"hull" 9850
+		"required crew" 193
+		"bunks" 221
+		"mass" 2228
+		"drag" 18.7
+		"heat dissipation" .39
+		"fuel capacity" 900
+		"cargo space" 50
+		"outfit space" 943
+		"weapon capacity" 407
+		"engine capacity" 177
+		weapon
+			"blast radius" 300
+			"shield damage" 4400
+			"hull damage" 2200
+			"hit force" 6600
+	outfits
+		"Langrage Hyper-Heaver" 2
+		"Warder Anti-Missile"
+		"Fire-Lance" 2
+		"Firelight Missile Bank" 6
+		"Firelight Missile" 144
+		"Firelight Storage Rack" 6
+
+		"Systems Core (Large)"
+		"Systems Core (Medium)"
+		"Fuel Processor" 3
+		"Triple Plasma Core"
+		"Liquid Sodium Cooler"
+		"Thermal Repeater Rifle" 219
+
+		"Afterburner (Planetary Class)"
+		"Steering (Lunar Class)"
+		"Thruster (Planetary Class)"
+		"Jump Drive"
+
+	engine -29 96
+	engine 29 96
+	engine 0 90 0.9
+	gun -28 -133.5 "Fire-Lance"
+	gun 28 -133.5 "Fire-Lance"
+	gun -48.5 -85.5 "Firelight Missile Bank"
+		angle 320
+	gun 48.5 -85.5 "Firelight Missile Bank"
+		angle 40
+	gun -145 14.5 "Firelight Missile Bank"
+		angle 250
+	gun 145 14.5 "Firelight Missile Bank"
+		angle 110
+	gun -98 75 "Firelight Missile Bank"
+		angle 190
+	gun 98 75 "Firelight Missile Bank"
+		angle 170
+	turret -32.5 -53.5 "Langrage Hyper-Heaver"
+	turret 32.5 -53.5 "Langrage Hyper-Heaver"
+	turret 0 -23 "Warder Anti-Missile"
+	explode "tiny explosion" 120
+	explode "small explosion" 60
+	explode "medium explosion" 70
+	explode "large explosion" 50
+	explode "huge explosion" 15
+	"final explode" "final explosion large"
+	description "初乍一眼扫去似乎不过像极了一只超级发福放大版的舰载恩拉级前辈兄弟小艇——可只要稍微走近端详方才看真切：这套新锐“恩拉雷特”级追击猎舰非但贵为流亡军自打凄凉大撤退以来首次摒弃东拼西凑旧框、从零突破的纯血原创新构型主力舰……更是头一回彻彻底底甩脱掉拖泥带水当客舱或者搬运粮库的重担，百炼成钢般专为正面撕碎敌人而生！！也正因体格雄伟且绝非老式模块化散件所能凑合拼装出来，打造如此精品猛兽只能硬生生挤上如伊卡提拉埃吉与科尔斯马纳特世界舰一般少数最豪华顶级的超巨型船台方能压模成型——如此尊贵待遇在不久前还压根轮不到普通常规主力巡逻舰染指半寸呢！"
+	description "	以当年为死守独门致命兵器秘辛落入异族魔掌不惜自裁绝命的科拉斯天才兵器巨匠尊姓冠名之作——“恩拉雷特”级高速追击炮舰如今既能在大型掠袭远征舰队编队里担任冷面翼卫突击拳，又足以独当一面化身深空游猎幽灵死神独自巡杀！为成就这一全能猎手本色，全身密匝塞满密集远程发射舱企图用遮天飞弹风暴远远淹死目标；近中段更有成双朗格拉格超距抛射重炮死死倾泻不停手，贴脸贴骨处竟还阴险隐伏着一双绝命破甲火矛以应付近搏贴身生死血战！"
+
+
+ship "'olofez"
+	plural "'olofezes"
+	sprite "ship/chaser"
+	thumbnail "thumbnail/chaser"
+	"administrative cost" 0
+	attributes
+		category "Fighter"
+		"cost" 671000
+		"shields" 2300
+		"hull" 900
+		"required crew" 1
+		"bunks" 1
+		"mass" 40
+		"drag" .9
+		"heat dissipation" .9
+		"outfit space" 92
+		"weapon capacity" 25
+		"engine capacity" 30
+		weapon
+			"blast radius" 48
+			"shield damage" 320
+			"hull damage" 160
+			"hit force" 480
+	outfits
+		"Fire-Lance"
+		
+		"Generator (Furnace Class)"
+		"Small Heat Shunt"
+		"Thermal Repeater Rifle"
+		
+		"Thruster (Asteroid Class)"
+		"Steering (Asteroid Class)"
+	
+	engine -13 23
+	engine 13 23
+	gun 0 -28 "Fire-Lance"
+	explode "tiny explosion" 20
+	description "“奥洛费兹”级轻型随舰追猎战机以古代某位精妙描绘远古茹毛饮血先祖猎杀盛景的绝世画师高雅题名——它向来是最常伴随栖身于流亡科拉斯重型旗舰腹部甲板之中准备随时俯冲撕咬逃敌的锐利爪牙。"
+	description "	凡常规舰载型轻战机出厂一概无缘装配笨重的超空间长途跃迁引擎——若阁下自家编队里没能留足专用的舰载机起降容纳机库甲板，压根没法携带着这类小家伙跃入遥远星海。"
+
+
+ship "Kas'ik Tek 7"
+	sprite "ship/kas-ik tek 7"
+	thumbnail "thumbnail/kas-ik tek 7"
+	"administrative cost" 0
+	attributes
+		category "Drone"
+		"cost" 210000
+		"shields" 1400
+		"hull" 800
+		"automaton" 1
+		"crew equivalent" 1
+		"mass" 21
+		"drag" 0.6
+		"heat dissipation" 1
+		"cargo space" 4
+		"outfit space" 48
+		"engine capacity" 18
+		"atmosphere scan" 100
+		"outfit scan power" 18
+		"outfit scan efficiency" 20
+		"cargo scan power" 6
+		"cargo scan efficiency" 10
+		"tactical scan power" 30
+		"asteroid scan power" 20
+		weapon
+			"blast radius" 6
+			"shield damage" 40
+			"hull damage" 30
+			"hit force" 80
+	outfits
+		"Generator (Candle Class)"
+		"Small Heat Shunt"
+		"Engine (Meteor Class)"
+	engine 0 22.5
+	engine -8.5 25
+	engine 8.5 25
+	explode "tiny explosion" 9
+	explode "small explosion" 6
+	description "这群游弋飘飞的小巧探测无人机主要负责从高高在上的流亡大型主力母舰腹内悄然滑出放飞，在茫茫冰冷虚空里瞪圆高敏电子复眼四处扫描警戒潜在外来闯入者、详尽测算辨识异域陌生战舰实力，顺便测绘周边陌星参数。它们另一项绝佳妙用则是沿着航迹耐心打捞拾掇散失在太空各处的零星金属碎屑乃至此前意外失落甲板、由热能分流突击炮喷散出去、抑或索性人为撒布失能断线的大量废微机械小虫——单靠其中某一只微型蚂蚁机器人所能嗅探记录下的星海片段固然寥寥近乎鸡肋，可一旦回传汇总进主数据库经过成千上万份同步协同反演运算拼图，竟能奇迹般提炼成一套极为罕见无价的战区全局全景动态情报网！最妙不可言的是回收回来这群半休眠废机械蚂蚁顺手就能重新回炉充电再用，绝对丝毫不浪费半毫珍贵合金。"
+	description "	凡常规无人侦察与攻击机出厂一概无缘装配笨重的超空间长途跃迁引擎——若阁下自家编队里没能留足专用的无人战机挂载机库停机坪，压根没法顺带着它们一同越界远航。"
+
+
+ship "Rai'alorej"
+	sprite "ship/rai-alorej"
+	thumbnail "thumbnail/rai-alorej"
+	"administrative cost" 11
+	attributes
+		category "Utility"
+		cost 31970000
+		shields 43000
+		hull 27000
+		"required crew" 523
+		"bunks" 1433
+		"mass" 4050
+		"drag" 53.8
+		"heat dissipation" .19
+		"fuel capacity" 700
+
+		"cargo space" 351
+		"outfit space" 856
+		"weapon capacity" 237
+		"engine capacity" 195
+		weapon
+			"blast radius" 600
+			"shield damage" 9000
+			"hull damage" 4800
+			"hit force" 20000
+	outfits
+		"Banisher Grav-Turret"
+		"Warder Anti-Missile" 2
+		"Langrage Hyper-Heaver" 2
+		"Firelight Missile Bank"
+		"Firelight Missile" 18
+
+		"Double Plasma Core"
+		"Systems Core (Large)"
+		"Systems Core (Medium)"
+		"Liquid Sodium Cooler"
+		"Fuel Processor" 2
+		"Thermal Repeater Rifle" 526
+		"Microbot Defense Station" 25
+
+		"Afterburner (Planetary Class)"
+		"Reverser (Lunar Class)"
+		"Thruster (Planetary Class)"
+		"Steering (Planetary Class)"
+		"Scram Drive"
+		"Jump Drive"
+
+	"reverse engine" -79 -186
+		zoom 0.8
+	"reverse engine" 79 -186
+		zoom 0.8
+	engine -101 196
+		zoom 0.9
+	engine 101 196
+		zoom 0.9
+	engine -60 190 0.8
+	engine 60 190 0.8
+	engine -29 212
+	engine 29 212
+	gun -81.5 58 "Firelight Missile Bank"
+		angle 270
+	turret -96.5 -129.5 "Langrage Hyper-Heaver"
+	turret 96.5 -129.5 "Warder Anti-Missile"
+	turret 36.5 -55.5 "Banisher Grav-Turret"
+	turret -62.5 55 "Warder Anti-Missile"
+	turret 62.5 55 "Langrage Hyper-Heaver"
+	bay "Fighter" -115 -152
+		angle 30
+		"launch effect" "korath internal"
+	bay "Fighter" 115 -152
+		angle 330
+		"launch effect" "korath internal"
+	explode "tiny explosion" 30
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 50
+	"final explode" "final explosion large"
+	description "尽管上阵死拼时凶猛狂野得好比不死疯兽、在极端险境里更是生命力惊人——然而一旦负创失血重伤，科拉斯战士肉身自愈缓慢得却几乎令人抓狂。要是没能第一时间碰上高明战地外科医生施手妙手回春、或是身旁缺乏常规窄小救生逃生舱怎么也塞不下的庞大医疗维生仪器相助，孤立无援重创垂死的伤兵落进宇宙孤舟生还率几乎清零！由此这群漂泊星海、深知人命脆薄金贵的流亡大将对构建能在尸山血海碎骸边际第一时间捞起垂危伤患保命抢救的大型浮动机动战地医院船倾注了极度偏执的敬畏与疯狂投入力度。"
+	description "	“莱阿洛雷吉”级野战战地医疗救助舰（以一位早年大胆跨界开创微观纳米辅助外科手术传奇新纪元的先驱圣医芳名荣耀立碑）全身上下密布着超高精度远距离生息扫描探测雷达、全向求救微弱信标捕获天线阵、全速突入抢伤高速急救穿梭小艇以及精干特种战区救援小组。只要幸运把垂死伤兵从破碎火海中扯入大舱，伤员立马便能享受到流亡者当下力所能及攒出的全宇宙顶配重症急救手术房、微机械精确显微修补疗法以及海量急救灵药补给——整船深处甚至极其温情罕见地专为在冰冷旅途出世成长起来的未来花朵细心隔辟出恒温育婴保温箱与阳光模拟幼儿托管大厅。"
+
+
+ship "Ikatila'ej"
+	sprite "ship/ikatila-ej"
+	thumbnail "thumbnail/ikatila-ej"
+	"administrative cost" 24
+	attributes
+		category "Superheavy"
+		"cost" 109375000
+		"shields" 72700
+		"hull" 93000
+		"required crew" 957
+		"bunks" 1933
+		"mass" 14082
+		"drag" 133.4
+		"heat dissipation" .13
+		"fuel capacity" 800
+		"cargo space" 845
+		"outfit space" 1314
+		"weapon capacity" 440
+		"engine capacity" 259
+		"spinal mount" 1
+		weapon
+			"blast radius" 600
+			"shield damage" 9000
+			"hull damage" 4800
+			"hit force" 20000
+	outfits
+		"Microbot Grinder"
+		"Shunt-Strike Turret" 3
+		"Grab-Strike Turret" 2
+		"Warder Anti-Missile" 3
+
+		"Triple Plasma Core"
+		"Double Plasma Core"
+		"Systems Core (Large)"
+		"Large Heat Shunt" 2
+		"Thermal Repeater Rifle" 986
+		"Microbot Defense Station" 26
+
+		"Afterburner (Lunar Class)"
+		"Reverser (Lunar Class)"
+		"Steering (Stellar Class)"
+		"Thruster (Stellar Class)"
+		"Scram Drive"
+
+	"reverse engine" -105 -190.5
+		zoom 0.8
+	"reverse engine" 105 -190.5
+		zoom 0.8
+	engine -84 231.5
+		zoom 0.8
+	engine 84 231.5
+		zoom 0.8
+	engine -61 262.5
+	engine 61 262.5
+	engine -27 249.5
+		zoom 0.8
+	engine 27 249.5
+		zoom 0.8
+	gun 0 -190 "Microbot Grinder"
+	turret 89 -168 "Grab-Strike Turret"
+	turret -89 -168 "Grab-Strike Turret"
+	turret -56 -96 "Shunt-Strike Turret"
+	turret 56 -96 "Warder Anti-Missile"
+	turret -146 83.5 "Warder Anti-Missile"
+	turret 146 83.5 "Shunt-Strike Turret"
+	turret -141.5 177 "Shunt-Strike Turret"
+	turret 141.5 177 "Warder Anti-Missile"
+	explode "tiny explosion" 180
+	explode "small explosion" 80
+	explode "medium explosion" 90
+	explode "large explosion" 60
+	explode "huge explosion" 25
+	"final explode" "final explosion large"
+	description "尽管和许多牢牢依附行星母土的陆地种族在工艺逻辑上仍有千丝万缕相通之处，身在无土流亡星海的科拉斯终究只能将全部身家产业重心尽数孤注一掷押上冰冷深空空间站及开采矿区微行星基地——然而悬在绝对零度边缘生存，意味着哪怕半场生产链意外崩溃掉链子都足以在几周内饿死全舰老小！一旦哪座重要太空站或漫游世界大城不幸碰上重器崩坏断料停产的绝命大祸，以昔年精通风水力学、电子与微雕全能领域的一代全才匠圣冠名的“伊卡提拉埃吉”全能支援巨舰便会立时应召轰然压阵而至：其肚内那套全由忠实微机械大军操纵不眠不休运转的移动全能自动化超级无人工厂，能从零硬生生搓吐出日常维生紧俏物资、精密替代零部件甚至连极其金贵的系统综合核心都能现手搓造接济复工。"
+	description "	哪怕正逢四海承平无需匆匆奔波救场修船、自家舱柜库料亦早已堆到满溢无忧——闲极无聊的“伊卡提拉埃吉”依然绝不会白吃闲饭，转身化作一具把碎矿采集、高温熔炼、废件再生循环跟高精总装完美合一的移动万能超级母工厂：依靠舰首如恶魔巨口般狂卷的微机械磨盘狂啸吞碎沿路荒芜漂流冰陨铁石乃至陈年工业太空垃圾，随手即按照平民经济民生统筹委员会每日急急火火批下来最缺哪件民生必需品指令源源吐成崭新救命现成成品。"
+
+
+ship "Lor'kas Ik 577"
+	"display name" "Karek A'awoj"
+	sprite "ship/world-ship a"
+	thumbnail "thumbnail/world-ship a"
+	"administrative cost" 11
+	attributes
+		category "Heavy Freighter"
+		cost 29650000
+		shields 32700
+		hull 29600
+		"required crew" 234
+		"bunks" 453
+		"mass" 4791
+		"drag" 39
+		"heat dissipation" .2
+		"fuel capacity" 1000
+		"cargo space" 1375
+		"outfit space" 883
+		"weapon capacity" 338
+		"engine capacity" 238
+		weapon
+			"blast radius" 400
+			"shield damage" 8000
+			"hull damage" 4000
+			"hit force" 12000
+	outfits
+		"Banisher Grav-Turret" 2
+		"Warder Anti-Missile" 4
+		"Grab-Strike Turret" 2
+		"Expeller Grav-Ray" 2
+		
+		"Triple Plasma Core"
+		"Systems Core (Medium)"
+		"Large Heat Shunt" 2
+		"Small Heat Shunt" 2
+		"Fuel Processor"
+		"Thermal Repeater Rifle" 238
+		"Microbot Defense Station" 15
+		
+		"Thruster (Stellar Class)"
+		"Steering (Planetary Class)"
+		"Scram Drive"
+	
+	engine -37 333 .8
+	engine 0 333 .8
+	engine 37 333 .8
+	"reverse engine" -19 -303 0.5
+		over
+	"reverse engine" 0 -303 0.5
+		over
+	"reverse engine" 19 -303 0.5
+		over
+	gun -47 -244 "Expeller Grav-Ray"
+	gun 47 -244 "Expeller Grav-Ray"
+	turret -73 -159 "Warder Anti-Missile"
+	turret 73 -159 "Grab-Strike Turret"
+	turret -56 -137 "Warder Anti-Missile"
+	turret 56 -137 "Warder Anti-Missile"
+	turret -58 -6 "Banisher Grav-Turret"
+	turret 58 -6 "Banisher Grav-Turret"
+	turret -58 25 "Grab-Strike Turret"
+	turret 58 25 "Warder Anti-Missile"
+	bay "Fighter" -72 294 back
+		"launch effect" "korath internal"
+	bay "Fighter" 0 294 back
+		"launch effect" "korath internal"
+	bay "Fighter" 72 294 back
+		"launch effect" "korath internal"
+	explode "tiny explosion" 30
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 50
+	"final explode" "final explosion large"
+	description "体格硕大惊人的各型科拉斯生产主力巨舰，说穿了全都是从同一种古朴传世的巨无霸万用主骨架龙骨演变分支衍生出来的亲兄弟：其中最温顺安分平实的一款经过简单改装后专司穿梭在炼钢厂与精加工空间站之间来回大宗搬运各种基础原料；全族极富寓意地特地拿那颗原本归属于温和纯善的埃弗雷特氏族的高产老牌实业殖民行星作为此舰荣号，深情致敬着昔日曾经专注和平建设之故日美好荣光。"
+
+
+ship "Ra'gru Ik 618"
+	"display name" "Sapira A'awoj"
+	sprite "ship/world-ship b"
+	thumbnail "thumbnail/world-ship b"
+	"administrative cost" 13
+	attributes
+		category "Heavy Warship"
+		cost 49640000
+		shields 51000
+		hull 39500
+		"required crew" 619
+		"bunks" 794
+		"mass" 5070
+		"drag" 44.1
+		"heat dissipation" .23
+		"fuel capacity" 1000
+		"cargo space" 191
+		"outfit space" 1278
+		"weapon capacity" 633
+		"engine capacity" 263
+		weapon
+			"blast radius" 400
+			"shield damage" 8000
+			"hull damage" 4000
+			"hit force" 12000
+	outfits
+		"Grab-Strike Turret" 2
+		"Banisher Grav-Turret" 2
+		"Warder Anti-Missile" 2
+		"Fire-Lance" 3
+		"Korath Inferno" 2
+		"Blaze-Pike Turret" 2
+		"Firelight Missile Bank" 2
+		"Firelight Missile" 36
+		
+		"Triple Plasma Core"
+		"Plasma Core"
+		"Systems Core (Large)"
+		"Liquid Sodium Cooler"
+		"Small Heat Shunt" 3
+		"Fuel Processor"
+		"Brig"
+		"Microbot Defense Station" 13
+		"Thermal Repeater Rifle" 794
+		
+		"Thruster (Stellar Class)"
+		"Steering (Stellar Class)"
+		"Jump Drive"
+	
+	engine -37 333 .7
+	engine 0 333 .7
+	engine 37 333 .7
+	engine -55 323 .4
+	engine 55 323 .4
+	"reverse engine" -19 -303 0.5
+		over
+	"reverse engine" 0 -303 0.5
+		over
+	"reverse engine" 19 -303 0.5
+		over
+	gun -75 -112 "Fire-Lance"
+	gun 75 -112 "Fire-Lance"
+	gun 0 -112 "Fire-Lance"
+	gun 42 90 "Firelight Missile Bank"
+		angle 110
+	gun -42 90 "Firelight Missile Bank"
+		angle 250
+	turret -56 -254 "Warder Anti-Missile"
+	turret 56 -254 "Banisher Grav-Turret"
+	turret -73.5 -221 "Korath Inferno"
+	turret 73.5 -221 "Korath Inferno"
+	turret -56 -186.5 "Grab-Strike Turret"
+	turret 56 -186.5 "Grab-Strike Turret"
+	turret -83 163.5 "Blaze-Pike Turret"
+	turret 83 163.5 "Blaze-Pike Turret"
+	turret -68 195 "Banisher Grav-Turret"
+	turret 68 195 "Warder Anti-Missile"
+	explode "tiny explosion" 30
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 50
+	"final explode" "final explosion large"
+	description "体格硕大惊人的各型科拉斯生产主力巨舰，全皆由同一种古朴传世巨型骨架演变分支而来；可眼下你看到的这支分支却堪称披着精瘦清奇假皮的凶猛披甲豪猪——表面乍看似细长孱弱、内里浑身骨缝竟刺满密密匝匝恐怖大口径重武器炮座，专用于高强度护镖或强硬铁血远征劫货！全军甚至极其露骨地干脆拿当年靠纯模块化零配件拼拼凑凑造出了无敌机械杀人舰队的“梅雷蒂”狂暴首都行星尊名为其授名。"
+
+
+ship "Kas'lor Ik 582"
+	"display name" "Dathnak A'awoj"
+	sprite "ship/world-ship c"
+	thumbnail "thumbnail/world-ship c"
+	"administrative cost" 12
+	attributes
+		category "Heavy Freighter"
+		cost 28190000
+		shields 39750
+		hull 26100
+		"required crew" 314
+		"bunks" 551
+		"mass" 4778
+		"drag" 34.9
+		"heat dissipation" .18
+		"solar collection" 3.8
+		"fuel capacity" 32700
+		"cargo space" 734
+		"outfit space" 839
+		"weapon capacity" 321
+		"engine capacity" 241
+		weapon
+			"blast radius" 400
+			"shield damage" 8000
+			"hull damage" 4000
+			"hit force" 12000
+	outfits
+		"Langrage Hyper-Heaver" 2
+		"Banisher Grav-Turret" 3
+		"Warder Anti-Missile" 3
+		
+		"Triple Plasma Core"
+		"Systems Core (Large)"
+		"Liquid Sodium Cooler"
+		"Fuel Processor" 6
+		"Thermal Repeater Rifle" 317
+		"Microbot Defense Station" 4
+		
+		"Thruster (Planetary Class)"
+		"Steering (Planetary Class)"
+		"Scram Drive"
+	
+	engine -37 333 .8
+	engine 0 333 .8
+	engine 37 333 .8
+	"reverse engine" -19 -303 0.5
+		over
+	"reverse engine" 0 -303 0.5
+		over
+	"reverse engine" 19 -303 0.5
+		over
+	bay "Fighter" -70 51 back
+		"launch effect" "korath internal"
+	bay "Fighter" 0 51 back
+		"launch effect" "korath internal"
+	bay "Fighter" 70 51 back
+		"launch effect" "korath internal"
+	turret -52.5 -80.5 "Banisher Grav-Turret"
+	turret 52.5 -80.5 "Warder Anti-Missile"
+	turret -57 -50.5 "Warder Anti-Missile"
+	turret 57.5 -50.5 "Banisher Grav-Turret"
+	turret -56.5 55 "Langrage Hyper-Heaver"
+	turret 56.5 55 "Langrage Hyper-Heaver"
+	turret -80 283 "Banisher Grav-Turret"
+	turret 80 283 "Warder Anti-Missile"
+	explode "tiny explosion" 30
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 50
+	"final explode" "final explosion large"
+	description "体格硕大惊人的各型科拉斯生产主力巨舰，全都脱胎于同一款古早万用龙骨底座；唯独这套显得稍微修长秀逸几分、风阻宛如深海游鱼般流顺的改装型号，被彻底特化成专业搜集提炼与大批量转运宝贵超空间穿梭液态燃料的高速远洋油轮。其别致的名字竟俏皮典出自远古时代曾欢快畅游在科拉斯各大巨型气态巨行星浓厚云海里——尤其是名满星区的德卡·达斯纳克气态巨星上那美味可口、令全族馋得直流涎水的香鲜大乌贼！"
+
+
+ship "Lor'nag Ik 590"
+	"display name" "Spera A'awoj"
+	sprite "ship/world-ship d"
+	thumbnail "thumbnail/world-ship d"
+	"administrative cost" 12
+	attributes
+		category "Space Liner"
+		cost 33640000
+		shields 47000
+		hull 34800
+		"required crew" 538
+		"bunks" 1492
+		"mass" 4853
+		"drag" 36.9
+		"heat dissipation" .19
+		"solar collection" 5.6
+		"fuel capacity" 1000
+		"cargo space" 264
+		"outfit space" 856
+		"weapon capacity" 321
+		"engine capacity" 241
+		weapon
+			"blast radius" 400
+			"shield damage" 8000
+			"hull damage" 4000
+			"hit force" 12000
+	outfits
+		"Grab-Strike Turret" 1
+		"Banisher Grav-Turret" 3
+		"Warder Anti-Missile" 2
+		"Digger Mining Beam" 2
+		
+		"Triple Plasma Core"
+		"Systems Core (Large)"
+		"Large Heat Shunt" 2
+		"Small Heat Shunt" 2
+		"Fuel Processor"
+		"Brig"
+		"Microbot Defense Station" 17
+		"Thermal Repeater Rifle" 272
+		
+		"Thruster (Stellar Class)"
+		"Steering (Planetary Class)"
+		"Scram Drive"
+	
+	engine -37 333 .8
+	engine 0 333 .8
+	engine 37 333 .8
+	"reverse engine" -19 -303 0.5
+		over
+	"reverse engine" 0 -303 0.5
+		over
+	"reverse engine" 19 -303 0.5
+		over
+	bay "Fighter" -90 160 back
+		"launch effect" "korath internal"
+	bay "Fighter" 0 160 back
+		"launch effect" "korath internal"
+	bay "Fighter" 90 160 back
+		"launch effect" "korath internal"
+	gun -45 -253 "Digger Mining Beam"
+	gun 45 -253 "Digger Mining Beam"
+	turret -77 -116.5 "Grab-Strike Turret"
+	turret 77 -116.5 "Warder Anti-Missile"
+	turret -87 -83 "Banisher Grav-Turret"
+	turret 87 -83 "Banisher Grav-Turret"
+	turret -51 276.5 "Warder Anti-Missile"
+	turret 51 276.5 "Banisher Grav-Turret"
+	explode "tiny explosion" 30
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 50
+	"final explode" "final explosion large"
+	description "体格硕大惊人的各型科拉斯生产主力巨舰，全都脱胎于同一款古早万用龙骨底座。这款体格格外圆浑鼓胀如肥蚕般的奇特改装型，专为频繁摆渡运送大股星港工人通勤换班——乃至一举整船装载冷酷武装接舷强击军阵狠扑敌阵要塞腹地而生。此舰光荣名字正是在深切追悼那批当年突破物理学极限、最早缔造出传世神器空间跃迁引擎的一代先贤传奇种族“阿纳特鲁斯科尔”。"
+
+
+ship "Ra'at Ik 621"
+	"display name" "Ikfar A'awoj"
+	sprite "ship/world-ship e"
+	thumbnail "thumbnail/world-ship e"
+	"administrative cost" 12
+	attributes
+		category "Heavy Warship"
+		cost 43590000
+		shields 48000
+		hull 31400
+		"required crew" 794
+		"bunks" 1037
+		"mass" 4647
+		"drag" 55.4
+		"heat dissipation" .2
+		"fuel capacity" 1000
+		"cargo space" 228
+		"outfit space" 999
+		"weapon capacity" 407
+		"engine capacity" 277
+		weapon
+			"blast radius" 400
+			"shield damage" 8000
+			"hull damage" 4000
+			"hit force" 12000
+	outfits
+		"Grab-Strike Turret" 3
+		"Banisher Grav-Turret" 2
+		"Warder Anti-Missile" 2
+		"Fire-Lance" 3
+		
+		"Triple Plasma Core"
+		"Systems Core (Large)"
+		"Large Heat Shunt" 2
+		"Small Heat Shunt" 2
+		"Fuel Processor"
+		"Microbot Defense Station" 12
+		"Thermal Repeater Rifle" 799
+		
+		"Reverser (Lunar Class)"
+		"Thruster (Stellar Class)"
+		"Steering (Stellar Class)"
+		"Jump Drive"
+	
+	engine -42 343 .6
+	engine -22 343 .6
+	engine -22 343 .6
+	engine 22 343 .6
+	engine 22 343 .6
+	engine 42 343 .6
+	"reverse engine" -16 -336 0.9
+	"reverse engine" 16 -336 0.9
+	bay "Fighter" -100 -169
+		"launch effect" "korath internal"
+	bay "Fighter" 0 -169
+		"launch effect" "korath internal"
+	bay "Fighter" 100 -169
+		"launch effect" "korath internal"
+	bay "Fighter" -98 156 back
+		"launch effect" "korath internal"
+	bay "Fighter" 98 156 back
+		"launch effect" "korath internal"
+	bay "Fighter" -50 303 back
+		"launch effect" "korath internal"
+	bay "Fighter" -50 303 back
+		"launch effect" "korath internal"
+	bay "Fighter" 50 303 back
+		"launch effect" "korath internal"
+	bay "Fighter" 50 303 back
+		"launch effect" "korath internal"
+	gun -71 -209 "Fire-Lance"
+	gun 0 -209 "Fire-Lance"
+	gun 71 -209 "Fire-Lance"
+	turret -52 -295 "Grab-Strike Turret"
+	turret 52 -295 "Warder Anti-Missile"
+	turret -104 -13 "Banisher Grav-Turret"
+	turret 0 -13 "Grab-Strike Turret"
+	turret 104 -13 "Grab-Strike Turret"
+	turret -80.5 191.5 "Warder Anti-Missile"
+	turret 80.5 191.5 "Banisher Grav-Turret"
+	explode "tiny explosion" 30
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 50
+	"final explode" "final explosion large"
+	description "体格硕大惊人的各型科拉斯生产主力巨舰，全皆由同一种古朴传世巨型骨架演变分支而来。眼下这套布满层层外突鼓囊、造型宛若奇异花瓣巨兽般的重装型号，正是专为把浩荡满仓的舰载机或蜂拥而出的采矿重艇一齐投送去展开毁天灭地大远征掠夺或扑向稠密小行星碎石带的机动母堡！其那套匠心独具的四周辐射散射式外挂蜂窝机库架构，能替出击战鹰们提供最大密度且极不易被敌火堵死的交叉切入进退奇谋角度；昔日极其痴迷航空航母大集群战法的科尔·塞斯托狂热分子在流落异乡之际，满怀热泪将自己往昔那颗辉煌骄傲主都故星的高贵封号亲赠给了这套传奇架构。"
+
+
+ship "Kasichara A'awoj"
+	sprite "ship/world-ship f"
+	thumbnail "thumbnail/world-ship f"
+	"administrative cost" 13
+	attributes
+		category "Space Liner"
+		cost 42290000
+		shields 44000
+		hull 49600
+		"required crew" 543
+		"bunks" 1997
+		"mass" 5562
+		"drag" 50.4
+		"heat dissipation" .21
+		"solar collection" 12.7
+		"fuel capacity" 600
+		"cargo space" 532
+		"outfit space" 1038
+		"weapon capacity" 331
+		"engine capacity" 251
+		weapon
+			"blast radius" 400
+			"shield damage" 8000
+			"hull damage" 4000
+			"hit force" 12000
+	outfits
+		"Banisher Grav-Turret" 3
+		"Warder Anti-Missile" 3
+		"Grab-Strike Turret" 2
+		
+		"Triple Plasma Core"
+		"Systems Core (Large)"
+		"Systems Core (Small)"
+		"Large Heat Shunt" 2
+		"Small Heat Shunt" 3
+		"Fuel Processor" 2
+		"Luxury Accommodations"
+		"Microbot Defense Station" 23
+		"Thermal Repeater Rifle" 548
+		
+		"Afterburner (Comet Class)"
+		"Reverser (Lunar Class)"
+		"Thruster (Stellar Class)"
+		"Steering (Planetary Class)"
+		"Scram Drive"
+	
+	engine -37 343 .8
+	engine 0 343 .8
+	engine 37 343 .8
+	"reverse engine" -16 -336 0.9
+	"reverse engine" 16 -336 0.9
+	turret -78 -233.5 "Banisher Grav-Turret"
+	turret 78 -233.5 "Warder Anti-Missile"
+	turret -78 9.5 "Grab-Strike Turret"
+	turret 78 9.5 "Grab-Strike Turret"
+	turret -73.5 41 "Banisher Grav-Turret"
+	turret 73.5 41 "Warder Anti-Missile"
+	turret -78 231.5 "Warder Anti-Missile"
+	turret 78 231.5 "Banisher Grav-Turret"
+	explode "tiny explosion" 30
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 50
+	"final explode" "final explosion large"
+	description "当初建造这尊体量足令凡人眩晕的超巨型“世界方舟”之初衷，本不过是让少数泼天富豪们舒坦享乐、得以彻底逃离早已被工业彻底摧毁污浊毒化的科拉斯行星地面；及至惨遭胜利对头无情踢出故园彻底断水断电的毁灭流放绝境夜里，无路可逃的大批绝望老少难民硬生生扶老携幼像沙丁鱼般挤塌舱门狂塞进了这些硕大无朋巨腹之内，咬牙含血一路跌撞向冰冷荒蛮的银河中心极渊亡命狂奔！怀着刻骨铭心的怀旧凄凉与万代警醒悲愿，后世将此款传奇级别彻底冠上了如今已彻底毁灭破碎成绝地禁区之科拉斯原初圣母行星尊称——“科尔斯马纳蒂”——谨以此永悼全体科拉斯大族共有的生身祖先。"
+	description "	自从专为全员永居太空、秩序严明的新一代都市生态母舰批量问世接棒以来，这些老态龙钟的远古传世遗老大多难逃彻底退役解体拆成钢水、被拖进近地轨道就地焊成固定大太空站，要不干脆砍瓜切菜肢解重组回几艘瘦身特种功能小艇的平淡归宿……即便如此，时至今日冷落寂寞的深空商路上依然偶能撞见少数几艘挂着百年锈迹、依然倔强点燃引擎慢悠悠晃荡穿行不休的孤傲老兵——驾驭着它们的往往是那样一群嫌窝在死气沉沉铁皮太空站上憋闷得发狂、却偏生心底少了几分跑去别族家门口扛枪抢血食的狠绝血性的温和浪漫流浪汉。"
+
+
+ship "Korsmanath A'awoj"
+	sprite "ship/korsmanath a-awoj"
+	thumbnail "thumbnail/korsmanath a-awoj"
+	"administrative cost" 50
+	"uncapturable"
+	attributes
+		category "Superheavy"
+		cost 276900000
+		shields 196420
+		hull 320690
+		"required crew" 1940
+		"bunks" 31920
+		"mass" 38565
+		"drag" 231
+		"heat dissipation" .08
+		"solar collection" 4.2
+		"fuel capacity" 1000
+		"cargo space" 1864
+		"outfit space" 3180
+		"weapon capacity" 1148
+		"engine capacity" 480
+		"atmosphere scan" 100
+		weapon
+			"blast radius" 800
+			"shield damage" 15000
+			"hull damage" 7500
+			"hit force" 22500
+	outfits
+		"Banisher Grav-Turret" 7
+		"Langrage Hyper-Heaver" 3
+		"Korath Inferno" 4
+		"Warder Anti-Missile" 7
+		"Firelight Missile Bank" 4
+		"Firelight Storage Rack" 3
+		"Firelight Missile" 92
+		"Firestorm Torpedo" 13
+		"Firestorm Battery" 1
+
+		"Triple Plasma Core" 3
+		"Systems Core (Large)" 2
+		"Liquid Sodium Cooler" 2
+		"Fuel Processor" 7
+		"Thermal Repeater Rifle" 1954
+		"Microbot Defense Station" 214
+		
+		"Afterburner (Stellar Class)"
+		"Reverser (Stellar Class)"
+		"Thruster (Stellar Class)"
+		"Thruster (Planetary Class)"
+		"Steering (Stellar Class)"
+		"Steering (Planetary Class)"
+		"Scram Drive"
+
+	"reverse engine" -90 -464 0.8
+	"reverse engine" 90 -464 0.8
+	"reverse engine" -115.5 -445.5 0.7
+	"reverse engine" 115.5 -445.5 0.7
+	"steering engine" -90 -464
+		zoom 0.7
+		left
+		angle 180
+	"steering engine" 90 -464
+		zoom 0.7
+		right
+		angle 180
+	"steering engine" -115.5 -445.5
+		zoom 0.6
+		left
+		angle 180
+	"steering engine" 115.5 -445.5
+		zoom 0.6
+		right
+		angle 180
+	"steering engine" -152.5 -270
+		angle 45
+		right
+		zoom 0.6
+	"steering engine" 152.5 -270
+		angle 315
+		left
+		zoom 0.6
+	"steering engine" -172 169
+		angle 135
+		left
+		zoom 0.6
+	"steering engine" 172 169
+		angle 225
+		right
+		zoom 0.6
+	"steering engine" -135.5 444
+		zoom 1.2
+		right
+	"steering engine" 135.5 444
+		zoom 1.2
+		left
+	engine 0 481.5
+		zoom 1.7
+	engine -135.5 444
+		zoom 1.6
+	engine 135.5 444
+		zoom 1.6
+	engine -88.5 430.5
+		zoom 0.7
+	engine 88.5 430.5
+		zoom 0.7
+	engine -77 436
+		zoom 0.7
+	engine 77 436
+		zoom 0.7
+	engine -46 454.5
+		zoom 0.8
+	engine 46 454.5
+		zoom 0.8
+	turret -19.5 -438.5 "Banisher Grav-Turret"
+	turret 19.5 -438.5 "Warder Anti-Missile"
+	turret -178 -332 "Warder Anti-Missile"
+	turret 178 -332 "Banisher Grav-Turret"
+	turret -186 -285.5 "Banisher Grav-Turret"
+	turret 186 -285.5 "Warder Anti-Missile"
+	turret -131.5 -173.5 "Langrage Hyper-Heaver"
+	turret 131.5 -173.5 "Korath Inferno"
+	turret -131.5 -156 "Korath Inferno"
+	turret 131.5 -156 "Warder Anti-Missile"
+	turret 46 -12 "Warder Anti-Missile"
+	turret -16.5 16 "Banisher Grav-Turret"
+	turret 62 128 "Langrage Hyper-Heaver"
+	turret -75.5 162.5 "Firestorm Battery"
+	turret -204.5 200 "Banisher Grav-Turret"
+	turret 204.5 200 "Warder Anti-Missile"
+	turret -192.5 257.5 "Warder Anti-Missile"
+	turret 192.5 257.5 "Banisher Grav-Turret"
+	turret -72.5 338.5 "Langrage Hyper-Heaver"
+	turret 72.5 338.5 "Korath Inferno"
+	turret -95.5 365.5 "Korath Inferno"
+	turret 95.5 365.5 "Banisher Grav-Turret"
+	gun -170 -104 "Firelight Missile Bank"
+		angle 315
+	gun 170 -104 "Firelight Missile Bank"
+		angle 45
+	gun -178 -84 "Firelight Missile Bank"
+		angle 290
+	gun 178 -84 "Firelight Missile Bank"
+		angle 70
+	bay "Fighter" -167.5 -420
+		angle 315
+		"launch effect" "korath internal"
+	bay "Fighter" 167.5 -420
+		angle 45
+		"launch effect" "korath internal"
+	bay "Fighter" -179.5 80
+		angle 45
+		back
+		"launch effect" "korath internal"
+	bay "Fighter" 179.5 80
+		angle 315
+		back
+		"launch effect" "korath internal"
+	bay "Fighter" -167.5 -420
+		angle 315
+		"launch effect" "korath internal"
+	bay "Fighter" 167.5 -420
+		angle 45
+		"launch effect" "korath internal"
+	bay "Fighter" -179.5 80
+		angle 45
+		back
+		"launch effect" "korath internal"
+	bay "Fighter" 179.5 80
+		angle 315
+		back
+		"launch effect" "korath internal"
+	bay "Fighter" -167.5 -420
+		angle 315
+		"launch effect" "korath internal"
+	bay "Fighter" 167.5 -420
+		angle 45
+		"launch effect" "korath internal"
+	bay "Fighter" -179.5 80
+		angle 45
+		back
+		"launch effect" "korath internal"
+	bay "Fighter" 179.5 80
+		angle 315
+		back
+		"launch effect" "korath internal"
+	bay "Fighter" -167.5 -420
+		angle 315
+		"launch effect" "korath internal"
+	bay "Fighter" 167.5 -420
+		angle 45
+		"launch effect" "korath internal"
+	bay "Fighter" -179.5 80
+		angle 45
+		back
+		"launch effect" "korath internal"
+	bay "Fighter" 179.5 80
+		angle 315
+		back
+		"launch effect" "korath internal"
+	bay "Fighter" -167.5 -420
+		angle 315
+		"launch effect" "korath internal"
+	bay "Fighter" 167.5 -420
+		angle 45
+		"launch effect" "korath internal"
+	bay "Fighter" -179.5 80
+		angle 45
+		back
+		"launch effect" "korath internal"
+	bay "Fighter" 179.5 80
+		angle 315
+		back
+		"launch effect" "korath internal"
+	bay "Fighter" -167.5 -420
+		angle 315
+		"launch effect" "korath internal"
+	bay "Fighter" 167.5 -420
+		angle 45
+		"launch effect" "korath internal"
+	bay "Fighter" -179.5 80
+		angle 45
+		back
+		"launch effect" "korath internal"
+	bay "Fighter" 179.5 80
+		angle 315
+		back
+		"launch effect" "korath internal"
+	explode "tiny explosion" 30
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 50
+	"final explode" "final explosion large"
+	description "“科尔斯马纳特世界舰”——冠名以深深寄托全族对科拉斯远古祖星系一往情深之无限思念——如今已是充当绝大多数流离失所幸存种族日用起居的真正流动家园。这艘名副其实飞翔于深空夜海的移动都市固然生来本有希望彻底演进成自给自足闭合循环的小小微缩大天地……无奈残酷战争逼使其不得不在甲板上死堆满目可怖的重型防御火力武备，且从根底起至今仍被迫高度依赖不可再生之稀缺消耗原矿、粗放蛮横炼制工艺以及动辄冒烟暴走的凶猛高耗能供电源。"
+	description "	但凡计划从零再动工筑造一艘全新的“科尔斯马纳特世界舰”，无异于开启一场漫长煎熬得教人剥层皮、资源耗竭如水泄、且内里明争暗斗血雨腥风不断的残酷大折磨！战功彪炳却急功近利的主战派海军督军们整天扯着嗓子跟文官政府抢夺稀缺钢锭配额和宝贵深空船坞排期——在武将眼里，什么拖家带口民船全都应该靠边让路，统统优先让位于能出门抢粮换命的暴力进攻掠袭与钢盾守备舰队！底下一大批绝望厌倦拥挤在旧铁皮破城里的平头百姓则为了抢到下一艘新大舟上哪怕半张狭窄上下铺卖命托关系暗暗竞价火拼；而向来固执保守的经济计划委员会那帮老顽固则每日照着账本跟那群满脑子新奇狂想、压根不顾及能耗爆表的工程师拍桌对骂到底该采用何种旧技术与新工艺！这般永无休止的大扯皮大倾轧往轻里算至少拖慢十年工程周期、酿成偷工减料大塌方、抑或把一条好好城市活生生扭改成浑身塞满重炮的怪胎海上要塞；往狠里说更是没少在街头爆出持械斗殴乃至见血暗杀的恶性党同伐异火并血案！"
+
+
+
+ship "Echo-Galleon"
+	sprite "ship/echo-galleon"
+	thumbnail "thumbnail/echo-galleon"
+	"administrative cost" 10
+	attributes
+		category "Utility"
+		cost 27690000
+		shields 39000
+		hull 27000
+		"required crew" 243
+		"bunks" 972
+		"mass" 3791
+		"drag" 42
+		"heat dissipation" .3
+		"fuel capacity" 600
+		"cargo space" 734
+		"outfit space" 721
+		"weapon capacity" 285
+		"engine capacity" 155
+		weapon
+			"blast radius" 360
+			"shield damage" 7200
+			"hull damage" 3600
+			"hit force" 10800
+	outfits
+		"Digger Mining Beam" 4
+		"Grab-Strike Turret" 2
+		"Banisher Grav-Turret"
+		"Warder Anti-Missile" 2
+		
+		"Double Plasma Core"
+		"Generator (Inferno Class)"
+		"Systems Core (Large)"
+		"Large Heat Shunt"
+		"Fuel Processor"
+		"Thermal Repeater Rifle" 246
+		
+		"Nelmeb GP Hybrid Thruster"
+		"Nelmeb GP Hybrid Steering"
+		"Scram Drive"
+
+	"reverse engine" -31 -290
+	"reverse engine" 31 -290
+	engine -69 230
+	engine 69 230
+	turret 0 -166 "Grab-Strike Turret"
+	turret -41 -69 "Grab-Strike Turret"
+	turret 41 -69 "Warder Anti-Missile"
+	turret -41.5 264 "Warder Anti-Missile"
+	turret 41.5 264 "Banisher Grav-Turret"
+	gun -75 -250 "Digger Mining Beam"
+	gun 75 -250 "Digger Mining Beam"
+	gun -60 -214.5 "Digger Mining Beam"
+	gun 60 -214.5 "Digger Mining Beam"
+	explode "tiny explosion" 30
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 50
+	"final explode" "final explosion large"
+	description "全系体型硕大如小岛般的各款科拉斯主力制造母舰皆同宗源自一道万世传袭古怪主龙骨架构——眼下这艘看似体态格外舒朗的埃弗雷特直系传承子嗣亦毫不例外！幸好面临全然迥异的生存绝境考卷，再加上多少耳濡目染悄悄借用融合进了冷峻夸格监护宗师点拨指引的诸多奇技精艺，这位埃弗雷特血统下的古老“世界方舟”直系玄孙比那群远在核心火海拼抢刀尖上舔血的流亡蛮族兄弟来得明显清瘦、敏捷轻灵以及节俭省油得多——理所当然代价便是少去了几分足以令敌胆裂的绝对狠绝暴力。"
+
+
+ship "Arch-Carrack"
+	sprite "ship/arch-carrack"
+	thumbnail "thumbnail/arch-carrack"
+	"administrative cost" 7
+	attributes
+		category "Heavy Freighter"
+		"cost" 15815000
+		"shields" 21800
+		"hull" 19300
+		"required crew" 54
+		"bunks" 97
+		"mass" 1906
+		"drag" 22.3
+		"heat dissipation" .34
+		"fuel capacity" 600
+		"cargo space" 635
+		"outfit space" 582
+		"weapon capacity" 193
+		"engine capacity" 147
+		"disruption resistance" 0.24
+		"disruption resistance energy" 2.4
+		"disruption resistance heat" 2.4
+		weapon
+			"blast radius" 300
+			"shield damage" 4600
+			"hull damage" 2300
+			"hit force" 5900
+	outfits
+		"Banisher Grav-Turret" 1
+		"Digger Mining Beam" 2
+		"Warder Anti-Missile" 2
+		
+		"Double Plasma Core"
+		"Generator (Furnace Class)"
+		"Systems Core (Large)"
+		"Large Heat Shunt"
+		"Fuel Processor"
+		"Thermal Repeater Rifle" 55
+		
+		"Gaktem GP Hybrid Thruster"
+		"Farves GP Hybrid Thruster"
+		"Gaktem GP Hybrid Steering"
+		"Scram Drive"
+
+	engine 19.5 189.5
+	engine -19.5 189.5
+	engine 46 170 0.7
+	engine -46 170 0.7
+	"reverse engine" 14.5 -187.5
+	"reverse engine" -14.5 -187.5
+	turret 0 -119.5 "Warder Anti-Missile"
+	turret 0 42 "Banisher Grav-Turret"
+	turret 0 138.5 "Warder Anti-Missile"
+	gun -37.5 -187 "Digger Mining Beam"
+	gun 37.5 -187 "Digger Mining Beam"
+	explode "tiny explosion" 120
+	explode "small explosion" 60
+	explode "medium explosion" 70
+	explode "large explosion" 50
+	explode "huge explosion" 15
+	"final explode" "final explosion large"
+	description "尽管在正面抵御强敌炮火方面着实显得有点乏力抓瞎、还得处处仰人鼻息讨生活，温顺务实的科尔·埃弗雷特至今依旧独自挑起了星区内老百姓每日柴米油盐日常货运奔忙与补给输送重担。比起其余同胞家族出厂那种动辄笨重得如移动山丘般的重装甲大怪船来，此等轻装快运大货舰飞奔往返于埃弗雷特仅存屈指可数的寥寥几座悲情孤星之间明显迅捷麻利不知几多筹——更何况船身上好歹也还是规规矩矩焊上了足够吓退抑或顺手拍碎少数溜过夸格铁桶高防巡逻盲区胡乱游荡过来的零星梅雷蒂偷袭毒蜂微舰的硬扎防身火力网！"
+
+
+ship "Charm-Shallop"
+	sprite "ship/charm-shallop"
+	thumbnail "thumbnail/charm-shallop"
+	"administrative cost" 6
+	attributes
+		category "Utility"
+		"cost" 14070000
+		"shields" 19700
+		"hull" 15200
+		"required crew" 65
+		"bunks" 203
+		"mass" 882
+		"drag" 10.5
+		"heat dissipation" .5
+		"fuel capacity" 500
+		"cargo space" 194
+		"outfit space" 473
+		"weapon capacity" 158
+		"engine capacity" 129
+		"disruption resistance" 0.2
+		"disruption resistance energy" 2
+		"disruption resistance heat" 2
+		weapon
+			"blast radius" 250
+			"shield damage" 3600
+			"hull damage" 1800
+			"hit force" 5400
+	outfits
+		"Digger Mining Beam" 3
+		"Warder Anti-Missile"
+		"Banisher Grav-Turret"
+		
+		"Double Plasma Core"
+		"Generator (Candle Class)"
+		"Systems Core (Medium)"
+		"Large Heat Shunt"
+		"Fuel Processor"
+		"Thermal Repeater Rifle" 66
+		
+		"Gaktem GP Hybrid Thruster"
+		"Gaktem GP Hybrid Steering"
+		"Scram Drive"
+
+	engine -17.5 139.5
+	engine 17.5 139.5
+	turret 0 -35 "Warder Anti-Missile"
+	turret 0 97 "Banisher Grav-Turret"
+	gun 0 -118 "Digger Mining Beam"
+	gun -16.5 -114.5 "Digger Mining Beam"
+	gun 16.5 -114.5 "Digger Mining Beam"
+	explode "tiny explosion" 20
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 10
+	"final explode" "final explosion large"
+	description "这是一款近些年才刚刚从冷清老旧船台滑出下水的新锐埃弗雷特全能万用大杂烩：它如今一肩扛下了昔日那批早已彻底进炉化水拆除的古老掠袭旧舰群曾经奔忙的五花八门杂活儿！有的船东将整船舱改成了往返接送邻近星民的舒坦大客轮，另一些则索性给甲板架满高压工业掘进激光束一头扎进冰冷碎石海狠狠狂掏矿石——借以勉力填补科尔·埃弗雷特一贯捉襟见肘、饿极渴极的矿石原料无底大胃口。因为大量套用了源于夸格高人真传的高端轻量化仿生骨构理念，它凭借那身清盈敏捷得多的高强骨架在太空各种跑腿打工活计上展现出了罕见凌厉得远胜任何一艘独立原版科拉斯大笨船的超然身手！"
+
+
+
+ship "Kar Ik Vot 349"
+	sprite "ship/kar ik vot 349"
+	thumbnail "thumbnail/kar ik vot 349"
+	"administrative cost" 10
+	attributes
+		category "Heavy Warship"
+		"cost" 41280000
+		"shields" 57200
+		"hull" 65400
+		"automaton" 1
+		"crew equivalent" 150
+		"mass" 3754
+		"drag" 33.6
+		"heat dissipation" .25
+		"fuel capacity" 400
+		"cargo space" 87
+		"outfit space" 1054
+		"weapon capacity" 447
+		"engine capacity" 173
+		"self destruct" .8
+		"ramscoop" 3
+		weapon
+			"blast radius" 450
+			"shield damage" 6400
+			"hull damage" 3200
+			"hit force" 9600
+	outfits
+		"Korath Detainer" 2
+		"Piercer Missile Launcher" 2
+		"Piercer Missile" 590
+		"Piercer Missile Rack" 2
+		"Warder Anti-Missile" 2
+		"Thermal Repeater Turret" 6
+		
+		"Triple Plasma Core"
+		"Plasma Core"
+		"Systems Core (Large)"
+		"Large Heat Shunt" 4
+		"Small Heat Shunt" 2
+		"Control Transceiver"
+		
+		"Thruster (Planetary Class)"
+		"Steering (Stellar Class)"
+		Hyperdrive
+	
+	engine -24 237
+	engine 24 237
+	gun -8 -212 "Korath Detainer"
+	gun 8 -212 "Korath Detainer"
+	gun -16 -158 "Piercer Missile Launcher"
+	gun 16 -158 "Piercer Missile Launcher"
+	turret -37 -150 "Thermal Repeater Turret"
+	turret 37 -150 "Thermal Repeater Turret"
+	turret -38 -132 "Thermal Repeater Turret"
+	turret 38 -132 "Thermal Repeater Turret"
+	turret -40 -111 "Thermal Repeater Turret"
+	turret 40 -111 "Thermal Repeater Turret"
+	turret -102 188 "Warder Anti-Missile"
+	turret 102 188 "Warder Anti-Missile"
+	explode "tiny explosion" 120
+	explode "small explosion" 60
+	explode "medium explosion" 70
+	explode "large explosion" 50
+	explode "huge explosion" 15
+	"final explode" "final explosion large"
+	description "贵为科尔·塞斯托自动化冰冷无人机器大军里最庞大、亦最令神鬼皆惊、生人避之唯恐不及的终极死神头牌主力战列舰——单凭一艘此等恐怖杀神，便足以硬碰硬压得整支由普通二流战舰结成的大杂烩远征舰队连头都抬不起来！"
+
+
+ship "Tek Far 71 - Lek"
+	sprite "ship/tek far 71 lek"
+	thumbnail "thumbnail/tek far 71 lek"
+	"administrative cost" 5
+	attributes
+		category "Medium Warship"
+		"cost" 22870000
+		"shields" 25400
+		"hull" 29500
+		"automaton" 1
+		"crew equivalent" 50
+		"mass" 1240
+		"drag" 14.9
+		"heat dissipation" .39
+		"fuel capacity" 400
+		"cargo space" 36
+		"outfit space" 533
+		"weapon capacity" 235
+		"engine capacity" 102
+		"self destruct" .7
+		"ramscoop" 3
+		weapon
+			"blast radius" 320
+			"shield damage" 4000
+			"hull damage" 2000
+			"hit force" 6000
+	outfits
+		"Korath Detainer"
+		"Piercer Missile Launcher" 2
+		"Piercer Missile" 394
+		"Banisher Grav-Turret"
+		"Warder Anti-Missile" 2
+		
+		"Double Plasma Core"
+		"Generator (Furnace Class)"
+		"Systems Core (Medium)"
+		"Large Heat Shunt"
+		"Control Transceiver"
+		
+		"Thruster (Lunar Class)"
+		"Steering (Lunar Class)"
+		"Hyperdrive"
+	
+	engine -9 219
+	engine 9 219
+	gun 10 -180 "Korath Detainer"
+	gun 10 -180 "Piercer Missile Launcher"
+	gun 10 -180 "Piercer Missile Launcher"
+	turret -10 -85 "Warder Anti-Missile"
+	turret -13 -61
+	turret -14 -38 "Banisher Grav-Turret"
+	turret 14 177 "Warder Anti-Missile"
+	bay "Drone" 20.5 -65 over
+		"launch effect" "korath external"
+	bay "Drone" 44.5 -40 over
+		"launch effect" "korath external"
+	bay "Drone" 30 67 over
+		"launch effect" "korath external"
+	bay "Drone" 61.5 83 over
+		"launch effect" "korath external"
+	bay "Drone" 43 137 over
+		"launch effect" "korath external"
+	bay "Drone" 18 171.5 over
+		"launch effect" "korath external"
+	bay "Drone" 30 -106 under
+		"launch effect" "korath external"
+	bay "Drone" 24 -8 under
+		"launch effect" "korath external"
+	bay "Drone" 42 55 under
+		"launch effect" "korath external"
+	bay "Drone" 34 172 under
+		"launch effect" "korath external"
+	explode "tiny explosion" 80
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 10
+	"final explode" "final explosion large"
+	description "科尔·塞斯托的冰冷钢铁战斗群极其迷信并重度倚仗那群宛如漫天噬人黑蝗般密密麻麻涌出的迷你精锐战机与凶猛无人巡飞突击艇——这艘凶悍的战争运载巨母舰宽厚冷硬的铁壳外部密密麻麻挂焊着专用的强磁外抱挂卡，一次即可稳稳外携起整整十架全副武装战斗无人机同时投入厮杀！"
+
+
+ship "Tek Far 78 - Osk"
+	sprite "ship/tek far 78 osk"
+	thumbnail "thumbnail/tek far 78 osk"
+	"administrative cost" 6
+	attributes
+		category "Medium Warship"
+		"cost" 25630000
+		"shields" 27600
+		"hull" 34100
+		"automaton" 1
+		"crew equivalent" 50
+		"mass" 1471
+		"drag" 16.3
+		"heat dissipation" .35
+		"fuel capacity" 400
+		"cargo space" 43
+		"outfit space" 611
+		"weapon capacity" 272
+		"engine capacity" 117
+		"self destruct" .7
+		"ramscoop" 3
+		weapon
+			"blast radius" 340
+			"shield damage" 4400
+			"hull damage" 2200
+			"hit force" 6600
+	outfits
+		"Korath Detainer"
+		"Piercer Missile Launcher" 3
+		"Piercer Missile" 591
+		"Banisher Grav-Turret"
+		"Warder Anti-Missile" 2
+		
+		"Double Plasma Core"
+		"Generator (Inferno Class)"
+		"Systems Core (Medium)"
+		"Large Heat Shunt"
+		"Control Transceiver"
+		
+		"Thruster (Lunar Class)"
+		"Steering (Planetary Class)"
+		Hyperdrive
+	
+	engine -9 245
+	engine 9 245
+	gun 0 -239 "Korath Detainer"
+	gun 0 -239 "Piercer Missile Launcher"
+	gun -9 -220 "Piercer Missile Launcher"
+	gun -9 -220 "Piercer Missile Launcher"
+	turret 17 -133 "Warder Anti-Missile"
+	turret 19 -110
+	turret 21 -87
+	turret 23 -64 "Banisher Grav-Turret"
+	turret 38 145 "Warder Anti-Missile"
+	bay "Fighter" -18.5 -163 over
+		"launch effect" "korath external"
+	bay "Fighter" -43.5 -103.5 over
+		"launch effect" "korath external"
+	bay "Fighter" -16.5 -32.5 over
+		"launch effect" "korath external"
+	bay "Fighter" -30 57 over
+		"launch effect" "korath external"
+	bay "Fighter" -55.5 96.5 over
+		"launch effect" "korath external"
+	bay "Fighter" -21.5 150.5 over
+		"launch effect" "korath external"
+	bay "Fighter" -32.5 -76.5 under
+		"launch effect" "korath external"
+	bay "Fighter" -14.5 43.5 under
+		"launch effect" "korath external"
+	bay "Fighter" -42.5 193.5 under
+		"launch effect" "korath external"
+	explode "tiny explosion" 90
+	explode "small explosion" 50
+	explode "medium explosion" 55
+	explode "large explosion" 45
+	explode "huge explosion" 12
+	"final explode" "final explosion large"
+	description "这套专为屠戮打造的冷酷重型载机母舰两舷同样严整密排焊接满了足供整整九架大型无人机挂停待战的外置弹射强磁锁架。一旦把舱外全部挂槽塞满塞严那批以凶猛厚实绝不畏死闻名星海的科尔·塞斯托纯机器杀人轻鹰，这尊移动武库便是任何舰队恶梦中的绝对大煞星！"
+
+
+ship "Tek Far 109"
+	sprite "ship/tek far 109"
+	thumbnail "thumbnail/tek far 109"
+	"administrative cost" 4
+	attributes
+		category "Medium Warship"
+		"cost" 18290000
+		"shields" 17900
+		"hull" 15800
+		"automaton" 1
+		"crew equivalent" 100
+		"mass" 1056
+		"drag" 13.7
+		"heat dissipation" .44
+		"fuel capacity" 400
+		"cargo space" 31
+		"outfit space" 491
+		"weapon capacity" 217
+		"engine capacity" 98
+		"self destruct" .7
+		"ramscoop" 3
+		weapon
+			"blast radius" 280
+			"shield damage" 3200
+			"hull damage" 1600
+			"hit force" 4800
+	outfits
+		"Korath Detainer"
+		"Piercer Missile Launcher" 2
+		"Piercer Missile" 394
+		"Banisher Grav-Turret" 2
+		
+		"Double Plasma Core"
+		"Systems Core (Medium)"
+		"Small Heat Shunt" 2
+		"Control Transceiver"
+		
+		"Thruster (Lunar Class)"
+		"Steering (Planetary Class)"
+		Hyperdrive
+	
+	engine -9 205
+	engine 9 205
+	gun 0 -214 "Korath Detainer"
+	gun -14 -206 "Piercer Missile Launcher"
+	gun 14 -206 "Piercer Missile Launcher"
+	turret -89 32
+	turret 89 32
+	bay "Drone" 38.5 -115.5 over
+		"launch effect" "korath external"
+	bay "Drone" 25 -50.5 over
+		"launch effect" "korath external"
+	bay "Drone" 59 28 over
+		"launch effect" "korath external"
+	bay "Drone" 28 79 over
+		"launch effect" "korath external"
+	bay "Drone" 19.5 145.5 over
+		"launch effect" "korath external"
+	bay "Drone" 57.5 -56.5 under
+		"launch effect" "korath external"
+	bay "Drone" 40 19 under
+		"launch effect" "korath external"
+	bay "Drone" 60 58.5 under
+		"launch effect" "korath external"
+	bay "Drone" 45.5 135 under
+		"launch effect" "korath external"
+	bay "Fighter" -36.5 -130.5 over
+		"launch effect" "korath external"
+	bay "Fighter" -61.5 -68 over
+		"launch effect" "korath external"
+	bay "Fighter" -29.5 -17 over
+		"launch effect" "korath external"
+	bay "Fighter" -54.5 55 over
+		"launch effect" "korath external"
+	bay "Fighter" -62 24 under
+		"launch effect" "korath external"
+	bay "Fighter" -35 136.5 under
+		"launch effect" "korath external"
+	bay "Fighter" -22 -82 under
+		"launch effect" "korath external"
+	explode "tiny explosion" 70
+	explode "small explosion" 40
+	explode "medium explosion" 45
+	explode "large explosion" 30
+	explode "huge explosion" 8
+	"final explode" "final explosion medium"
+	description "泰克·法尔 109 型（TF109）载机战舰打立项头天画下第一笔蓝图起，便彻底把自己押宝孤注一掷在了“纯粹只做一大群杀人无人机与猛兽无人战机的太空移动死神老母巢”这一条不归死路上——只要护在身侧遮天蔽日那团狂暴机器鸟群全数被敌炮清理扫光，这条外硬内空的笨重空壳本尊立马便原形毕露沦为任人轻松揉捏爆锤的无牙废铁块。"
+
+
+ship "Met Par Tek 53"
+	sprite "ship/met par tek 53"
+	thumbnail "thumbnail/met par tek 53"
+	"administrative cost" 4
+	attributes
+		category "Light Warship"
+		"cost" 14480000
+		"shields" 15100
+		"hull" 22200
+		"automaton" 1
+		"crew equivalent" 25
+		"mass" 935
+		"drag" 8.6
+		"heat dissipation" .54
+		"fuel capacity" 400
+		"cargo space" 26
+		"outfit space" 610
+		"weapon capacity" 213
+		"engine capacity" 110
+		"self destruct" .65
+		"ramscoop" 3
+		weapon
+			"blast radius" 250
+			"shield damage" 3200
+			"hull damage" 1600
+			"hit force" 4800
+	outfits
+		"Thermal Repeater" 3
+		"Thermal Repeater Turret" 6
+		
+		"Double Plasma Core"
+		"Generator (Inferno Class)"
+		"Systems Core (Medium)"
+		"Large Heat Shunt" 3
+		"Control Transceiver"
+		
+		"Thruster (Lunar Class)"
+		"Steering (Planetary Class)"
+		"Hyperdrive"
+	
+	engine -24 132
+	engine 24 132
+	gun 0 -92 "Thermal Repeater"
+	gun -10 -65 "Thermal Repeater"
+	gun 10 -65 "Thermal Repeater"
+	turret -36 -45 "Thermal Repeater Turret"
+	turret 36 -45 "Thermal Repeater Turret"
+	turret -38 -28 "Thermal Repeater Turret"
+	turret 38 -28 "Thermal Repeater Turret"
+	turret -40 -8 "Thermal Repeater Turret"
+	turret 40 -8 "Thermal Repeater Turret"
+	explode "tiny explosion" 60
+	explode "small explosion" 30
+	explode "medium explosion" 35
+	explode "large explosion" 20
+	explode "huge explosion" 6
+	"final explode" "final explosion medium"
+	description "别看这位老兄在精锐冷血的塞斯托武器谱系里勉强只算得上是除了最小蚊虫无人机以外身形最小巧的小老弟——真拿去跟人类引以为豪的主战大舰摆进同一片星空里硬比尺寸威仪，这位所谓“小弟”依然把人类大半常规主力大舰生生压低一头且全向火力更是凶残暴涨数倍！"
+
+
+ship "Far Lek 14"
+	sprite "ship/far lek 14"
+	thumbnail "thumbnail/far lek 14"
+	"administrative cost" 0
+	attributes
+		category "Drone"
+		"cost" 573000
+		"shields" 900
+		"hull" 1600
+		"automaton" 1
+		"crew equivalent" 1
+		"mass" 26
+		"drag" .8
+		"heat dissipation" 1.1
+		"outfit space" 65
+		"weapon capacity" 11
+		"engine capacity" 24
+		"self destruct" .6
+		weapon
+			"blast radius" 5
+			"shield damage" 50
+			"hull damage" 25
+			"hit force" 75
+	outfits
+		"Thermal Repeater"
+		
+		"Generator (Candle Class)"
+		"Small Heat Shunt"
+		
+		"Thruster (Asteroid Class)"
+		"Steering (Asteroid Class)"
+		
+	engine -2 28
+	engine 8 28
+	gun 0 -30
+	explode "tiny explosion" 20
+	explode "small explosion" 10
+	description "就在那场把半壁星海杀成焦土焦灰的残酷内战最为血红疯狂的顶峰时刻，陷入红眼杀疯境界的科尔·塞斯托流水线彻底开足马力海量吐出了这一款全自动化冷酷杀戮无人突击艇：构造极端便于大工厂昼夜无休暴力冲压量产、外层包裹着厚度简直违反常识的超致密强装外壳——竟足以替它硬生生扛住多轮疯狂猛轰却依旧倔强咬紧猎物不撒嘴。"
+	description "	此类纯粹靠机械冷脑计算的无人杀戮机出厂一概无缘装配笨重的空间长途跃迁引擎——若阁下自家编队里没能留足专用的无人战机挂载机库停机坪，压根没法携带着这群冷血死神游历远方。"
+
+
+ship "Far Osk 27"
+	sprite "ship/far osk 27"
+	thumbnail "thumbnail/far osk 27"
+	"administrative cost" 0
+	attributes
+		category "Fighter"
+		"cost" 761000
+		"shields" 1500
+		"hull" 2400
+		"automaton" 1
+		"crew equivalent" 2
+		"mass" 34
+		"drag" 1.1
+		"heat dissipation" 1.0
+		"outfit space" 99
+		"weapon capacity" 22
+		"engine capacity" 24
+		"self destruct" .6
+		weapon
+			"blast radius" 12
+			"shield damage" 120
+			"hull damage" 60
+			"hit force" 180
+	outfits
+		"Thermal Repeater" 2
+		
+		"Generator (Furnace Class)"
+		"Small Heat Shunt" 2
+		
+		"Thruster (Asteroid Class)"
+		"Steering (Asteroid Class)"
+		
+	engine -4 37
+	engine 4 37
+	gun 7 -15
+	gun 13 -8
+	explode "tiny explosion" 25
+	explode "small explosion" 15
+	description "由于彻底将脆弱的活人飞行员与笨重繁琐的密封座舱、供氧空调水暖乃至于保命弹射椅系统一刀削个干净、全权托付冰冷高速计算机掌舵飞奔——这架狠戾精巧的 FS27 无人机竟 硬生生靠省出来的惊人宝贵体积和载重，狠狠堆砌塞进了比任何人类同级战鹰更加抗揍厚重的护甲装甲、更加澎湃难缠的持久护盾，外加猛烈数倍的可怕迎头重武器火力网！"
+	description "	凡常规舰载型轻战机出厂一概无缘装配笨重的超空间长途跃迁引擎——若阁下自家编队里没能留足专用的舰载机起降容纳机库甲板，压根没法携带着这类小家伙跃入遥远星海。"
+
+
+
+ship "Model 8"
+	sprite "ship/model 8"
+	thumbnail "thumbnail/model 8"
+	"administrative cost" 1
+	attributes
+		category "Interceptor"
+		"cost" 3725000
+		"shields" 5450
+		"hull" 3320
+		"automaton" 1
+		"crew equivalent" 5
+		"mass" 160
+		"drag" 3.7
+		"heat dissipation" 1.3
+		"fuel capacity" 200
+		"cargo space" 29
+		"outfit space" 220
+		"weapon capacity" 49
+		"engine capacity" 60
+		"self destruct" .60
+		"ramscoop" 3
+		weapon
+			"blast radius" 100
+			"shield damage" 1200
+			"hull damage" 600
+			"hit force" 1800
+	outfits
+		"Husk-Slice"
+		
+		"Generator (Furnace Class)"
+		"Generator (Candle Class)"
+		"Systems Core (Small)"
+		"Reasoning Node"
+		
+		"Thruster (Comet Class)"
+		"Steering (Lunar Class)"
+		Hyperdrive
+	
+	engine -11 49
+	engine 11 49
+	gun 9 -36 "Husk-Slice"
+	gun -11 -15
+	explode "tiny explosion" 30
+	explode "small explosion" 10
+	"final explode" "final explosion small"
+	description "这群游弋穿梭的小体型基础梅雷蒂机械蜜蜂原本不过安分肩负着掘掏深空荒冷小行星碎块挖矿的平凡苦力天职；奈何只要系统判定任何陌生飞船对矿区或领地稍显威胁，这批小家伙那两门高聚能工业切割激光立马毫不含糊调转枪口化身致命杀人兵器猛火齐轰！"
+
+
+ship "Model 16"
+	sprite "ship/model 16"
+	thumbnail "thumbnail/model 16"
+	"administrative cost" 3
+	attributes
+		category "Light Warship"
+		"cost" 8449000
+		"shields" 15700
+		"hull" 9800
+		"automaton" 1
+		"crew equivalent" 10
+		"mass" 390
+		"drag" 8.3
+		"heat dissipation" 1.09
+		"fuel capacity" 400
+		"cargo space" 7
+		"outfit space" 426
+		"weapon capacity" 149
+		"engine capacity" 107
+		"self destruct" .65
+		"ramscoop" 3
+		weapon
+			"blast radius" 200
+			"shield damage" 2200
+			"hull damage" 1100
+			"hit force" 3300
+	outfits
+		"Cluster Mine Layer"
+		"Cluster Mine" 41
+		"Shield Disruptor Turret"
+		"Husk-Slice Turret"
+		
+		"Plasma Core"
+		"Generator (Inferno Class)"
+		"Systems Core (Small)"
+		"Small Heat Shunt"
+		"Reasoning Node"
+		
+		"Thruster (Planetary Class)"
+		"Steering (Lunar Class)"
+		Hyperdrive
+	
+	engine -10 99
+	engine 10 99
+	gun 0 -99 "Cluster Mine Layer"
+	turret -18 -31 "Shield Disruptor Turret"
+	turret 19 49 "Husk-Slice Turret"
+	explode "tiny explosion" 60
+	explode "small explosion" 40
+	explode "medium explosion" 30
+	explode "large explosion" 10
+	"final explode" "final explosion small"
+	description "冷冽怪异的科尔·梅雷蒂战争无人机竟然彻头彻尾采纳了一种可拼装演进的模块化生物仿生架构理念——只要后续有充足富余原料持续不断吞噬补充上来，单台死机器便能像一条慢慢吃肥脱皮的怪蚕般一圈圈持续向上拼积壮大！眼前这一只方才从自动化船坞下线没多久，看着还显得相对纤巧幼嫩。"
+
+
+ship "Model 32"
+	sprite "ship/model 32"
+	thumbnail "thumbnail/model 32"
+	"administrative cost" 4
+	attributes
+		category "Light Warship"
+		"cost" 12765000
+		"shields" 27900
+		"hull" 13400
+		"automaton" 1
+		"crew equivalent" 25
+		"mass" 625
+		"drag" 11.7
+		"heat dissipation" 1.0
+		"fuel capacity" 400
+		"cargo space" 16
+		"outfit space" 481
+		"weapon capacity" 205
+		"engine capacity" 110
+		"self destruct" .70
+		"ramscoop" 3
+		weapon
+			"blast radius" 240
+			"shield damage" 3200
+			"hull damage" 1600
+			"hit force" 4800
+	outfits
+		"Cluster Mine Layer"
+		"Cluster Mine" 41
+		"Shield Disruptor Turret"
+		"Husk-Slice Turret" 2
+		
+		"Double Plasma Core"
+		"Generator (Candle Class)"
+		"Systems Core (Small)"
+		"Small Heat Shunt"
+		"Reasoning Node"
+		
+		"Thruster (Planetary Class)"
+		"Steering (Lunar Class)"
+		Hyperdrive
+
+	engine -10 128
+	engine 10 128
+	gun 0 -129 "Cluster Mine Layer"
+	turret 32 -24 "Shield Disruptor Turret"
+	turret -31 -9 "Husk-Slice Turret"
+	turret 24 19 "Husk-Slice Turret"
+	explode "tiny explosion" 80
+	explode "small explosion" 55
+	explode "medium explosion" 40
+	explode "large explosion" 15
+	"final explode" "final explosion medium"
+	description "最初打造这套科尔·梅雷蒂无人机集群的狂想学者明显是把自然界演化史诗直接焊进冰冷齿轮里去了：每一代机型都能按阶段一步步吞并扩建成长蜕变。在战区阴影里潜伏昼夜不停运转的巨大自动化黑工厂可以随时召回战机、毫不留情地加装抑或抽拔下大块模块化组件，将其活活重拼塑造成威力更上层的全新战斗形态！"
+
+
+ship "Model 64"
+	sprite "ship/model 64"
+	thumbnail "thumbnail/model 64"
+	"administrative cost" 5
+	attributes
+		category "Medium Warship"
+		"cost" 19552000
+		"shields" 41700
+		"hull" 18000
+		"automaton" 1
+		"crew equivalent" 50
+		"mass" 1096
+		"drag" 16.1
+		"heat dissipation" .76
+		"fuel capacity" 400
+		"cargo space" 34
+		"outfit space" 567
+		"weapon capacity" 263
+		"engine capacity" 114
+		"self destruct" .74
+		"ramscoop" 3
+		weapon
+			"blast radius" 280
+			"shield damage" 4000
+			"hull damage" 2000
+			"hit force" 6000
+	outfits
+		"Cluster Mine Layer"
+		"Cluster Mine" 81
+		"Cluster Mine Rack" 2
+		"Shield Disruptor Turret" 2
+		"Husk-Slice Turret" 2
+		
+		"Double Plasma Core"
+		"Generator (Furnace Class)"
+		"Systems Core (Medium)"
+		"Reasoning Node" 2
+		
+		"Thruster (Lunar Class)"
+		"Thruster (Asteroid Class)"
+		"Steering (Planetary Class)"
+		Hyperdrive
+	
+	engine -19 159
+	engine 19 159
+	gun 0 -159 "Cluster Mine Layer"
+	turret 20 -74 "Husk-Slice Turret"
+	turret -35 -69 "Shield Disruptor Turret"
+	turret -29 71 "Husk-Slice Turret"
+	turret 34 77 "Shield Disruptor Turret"
+	explode "tiny explosion" 100
+	explode "small explosion" 70
+	explode "medium explosion" 50
+	explode "large explosion" 20
+	"final explode" "final explosion medium"
+	description "这套中规中矩、恰如人类舰队里巡防护卫舰那般大小体量的中等形态机械战舰，虽在冷酷梅雷蒂海里平平无奇充当跑腿侦察主力，若论倾泻出来的恐怖倾盆火力总额却早已远甩人类历史上造过的每门大炮不知多少条银河街区。"
+
+
+ship "Model 128"
+	sprite "ship/model 128"
+	thumbnail "thumbnail/model 128"
+	"administrative cost" 6
+	attributes
+		category "Medium Warship"
+		"cost" 24073000
+		"shields" 57000
+		"hull" 23100
+		"automaton" 1
+		"crew equivalent" 75
+		"mass" 1601
+		"drag" 20.5
+		"heat dissipation" .65
+		"fuel capacity" 400
+		"cargo space" 53
+		"outfit space" 713
+		"weapon capacity" 344
+		"engine capacity" 132
+		"self destruct" .77
+		"ramscoop" 3
+		weapon
+			"blast radius" 320
+			"shield damage" 4600
+			"hull damage" 2300
+			"hit force" 6900
+	outfits
+		"Cluster Mine Layer" 2
+		"Cluster Mine" 82
+		"Shield Disruptor Turret" 2
+		"Husk-Slice Turret" 3
+		
+		"Double Plasma Core"
+		"Generator (Inferno Class)"
+		"Systems Core (Medium)"
+		"Reasoning Node" 2
+		
+		"Thruster (Planetary Class)"
+		"Steering (Planetary Class)"
+		"Steering (Asteroid Class)"
+		Hyperdrive
+
+	engine -14 178
+	engine 14 178
+	gun -11 -166 "Cluster Mine Layer"
+	gun 11 -166 "Cluster Mine Layer"
+	turret 29 -83 "Husk-Slice Turret"
+	turret -26 -53 "Shield Disruptor Turret"
+	turret 56 35 "Husk-Slice Turret"
+	turret 50 84 "Shield Disruptor Turret"
+	turret -24 115 "Husk-Slice Turret"
+	explode "tiny explosion" 120
+	explode "small explosion" 85
+	explode "medium explosion" 60
+	explode "large explosion" 25
+	"final explode" "final explosion large"
+	description "随着这头铁铸的梅雷蒂战争巨虫在战火间持续吞噬金属演进成长到生命最后辉煌一幕……整具庞然躯体竟在某个临界时刻顺着中线诡异地彻底撕裂分岔成对称双半弧形！同时伴随这般畸形裂变蜕皮，它的高强能量屏障护盾与全向暴烈武器阵也同步爆发出几何级数的恐怖飙升。"
+
+
+ship "Model 256"
+	sprite "ship/model 256"
+	thumbnail "thumbnail/model 256"
+	"administrative cost" 8
+	attributes
+		category "Heavy Warship"
+		"cost" 34920000
+		"shields" 71700
+		"hull" 28700
+		"automaton" 1
+		"crew equivalent" 100
+		"mass" 2340
+		"drag" 26.8
+		"heat dissipation" .52
+		"fuel capacity" 400
+		"cargo space" 78
+		"outfit space" 857
+		"weapon capacity" 393
+		"engine capacity" 145
+		"self destruct" .79
+		"ramscoop" 3
+		weapon
+			"blast radius" 340
+			"shield damage" 5200
+			"hull damage" 2600
+			"hit force" 7800
+	outfits
+		"Cluster Mine Layer" 2
+		"Cluster Mine" 142
+		"Cluster Mine Rack" 3
+		"Shield Disruptor Turret" 3
+		"Husk-Slice Turret" 3
+		
+		"Triple Plasma Core"
+		"Systems Core (Large)"
+		"Large Heat Shunt"
+		"Reasoning Node" 3
+		
+		"Thruster (Planetary Class)"
+		"Steering (Planetary Class)"
+		"Steering (Comet Class)"
+		Hyperdrive
+
+	engine -60 147
+	engine 60 147
+	gun -22 -148 "Cluster Mine Layer"
+	gun 22 -148 "Cluster Mine Layer"
+	turret 36 -85 "Shield Disruptor Turret"
+	turret -56 -45 "Husk-Slice Turret"
+	turret 69 3 "Shield Disruptor Turret"
+	turret -73 38 "Husk-Slice Turret"
+	turret 66 64 "Husk-Slice Turret"
+	turret -56 101 "Shield Disruptor Turret"
+	explode "tiny explosion" 140
+	explode "small explosion" 100
+	explode "medium explosion" 70
+	explode "large explosion" 30
+	"final explode" "final explosion large"
+	description "睿智古老的夸格先贤至今传颂着一句沉沉如铁钟的长存警训：“凡是不知止步、偏执穷尽心力钻研杀戮艺术之智慧物种，终将在无尽的兵器迭代里亲手铸出一头活生生吞没并熬死创造者本身的冰冷战争怪物。”——望向满目枯骨废土、至今依旧在无人死城天穹嗡嗡巡猎不休的科拉斯机械铁流，那句毛骨悚然的古老魔咒几乎已被彻底应验到了最后半分毫。"
+
+
+ship "Model 512"
+	sprite "ship/model 512"
+	thumbnail "thumbnail/model 512"
+	"administrative cost" 9
+	attributes
+		category "Heavy Warship"
+		"cost" 40375000
+		"shields" 86400
+		"hull" 34200
+		"automaton" 1
+		"crew equivalent" 150
+		"mass" 3186
+		"drag" 33.9
+		"heat dissipation" .42
+		"fuel capacity" 400
+		"cargo space" 107
+		"outfit space" 994
+		"weapon capacity" 440
+		"engine capacity" 161
+		"self destruct" .80
+		"ramscoop" 3
+		weapon
+			"blast radius" 380
+			"shield damage" 5600
+			"hull damage" 2800
+			"hit force" 8400
+	outfits
+		"Cluster Mine Layer" 2
+		"Cluster Mine" 122
+		"Cluster Mine Rack" 2
+		"Shield Disruptor Turret" 3
+		"Husk-Slice Turret" 4
+		
+		"Triple Plasma Core"
+		"Plasma Core"
+		"Systems Core (Large)"
+		"Large Heat Shunt"
+		"Small Heat Shunt" 2
+		"Reasoning Node" 3
+		
+		"Thruster (Lunar Class)"
+		"Thruster (Planetary Class)"
+		"Steering (Planetary Class)"
+		Hyperdrive
+
+	engine -145 97
+	engine 145 97
+	gun -22 -143 "Cluster Mine Layer"
+	gun 22 -143 "Cluster Mine Layer"
+	turret -23 -134 "Husk-Slice Turret"
+	turret 91 -102 "Shield Disruptor Turret"
+	turret 124 -57 "Husk-Slice Turret"
+	turret -130 -33 "Shield Disruptor Turret"
+	turret 138 20 "Husk-Slice Turret"
+	turret -121 86 "Husk-Slice Turret"
+	turret 54 138 "Shield Disruptor Turret"
+	explode "tiny explosion" 160
+	explode "small explosion" 115
+	explode "medium explosion" 80
+	explode "large explosion" 35
+	"final explode" "final explosion large"
+	description "这便是科尔·梅雷蒂战争机器演化漫长血路之后所抵达的至高完美终极形态：一尊毫无无谓棱角破绽、完美闭合如玄黑神环的恐怖几何巨环，护罩着几乎坚不可摧的绝望巨盾、身上每一寸圆周朝天宇上下左右三百六十度毫不停歇吐出无死角死亡炙炎弹幕！"

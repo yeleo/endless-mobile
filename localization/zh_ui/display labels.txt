@@ -1705,3 +1705,52 @@ tip "display label: Void Sprites"
 tip "display label: Wanderers"
 	"漫游者"
 
+tip "display label: (None)"
+	"（无）"
+
+tip "display label: Automatic chase"
+	"自动追击目标"
+
+tip "display label: Draw a <"
+	"绘制 < 形"
+
+tip "display label: Draw a >"
+	"绘制 > 形"
+
+tip "display label: Draw a O"
+	"绘制 O 形"
+
+tip "display label: Draw a V"
+	"绘制 V 形"
+
+tip "display label: Draw a ^"
+	"绘制 ^ 形"
+
+tip "display label: Draw an X"
+	"绘制 X 形"
+
+tip "display label: Fleet: Toggle Formation"
+	"舰队：切换阵型"
+
+tip "display label: Initiate fleet jump"
+	"发起舰队协同跃迁"
+
+tip "display label: Keyboard Navigation"
+	"键盘航行操控"
+
+tip "display label: Onscreen Joystick"
+	"屏幕虚拟摇杆"
+
+tip "display label: Show buttons on map"
+	"星图显示快捷按钮"
+
+tip "display label: Stop your ship"
+	"停船制动"
+
+tip "display label: Talk to selected planet"
+	"与选定星球通讯"
+
+tip "display label: Touchscreen"
+	"触控屏幕设置"
+
+

@@ -3009,6 +3009,222 @@
       "line": "\t\t\"  July\", \"  August\", \"  September\", \"  October\", \"  November\", \"  December\"};",
       "zh": "\t\t\"  七月\", \"  八月\", \"  九月\", \"  十月\", \"  十一月\", \"  十二月\"};",
       "count": 1
+    },
+    {
+      "file": "source/GamepadPanel.cpp",
+      "line": "\tconst std::vector<std::string> NO_CONTROLLERS{\"No Controllers Connected\"};",
+      "zh": "\tconst std::vector<std::string> NO_CONTROLLERS{\"未连接控制器\"};",
+      "count": 1
+    },
+    {
+      "file": "source/GamepadPanel.cpp",
+      "line": "\t\t\t\"Please move do the following:\\n\\n\"",
+      "zh": "\t\t\t\"请按以下步骤操作：\\n\\n\"",
+      "count": 1
+    },
+    {
+      "file": "source/GamepadPanel.cpp",
+      "line": "\t\t\t\"1. Slowly move each joystick to its maximum and minimum position in each axis\\n\\n\"",
+      "zh": "\t\t\t\"1. 缓慢将各摇杆沿每个轴向推至极限位置\\n\\n\"",
+      "count": 1
+    },
+    {
+      "file": "source/GamepadPanel.cpp",
+      "line": "\t\t\t\"2. Slowly move each trigger to its maximum and minimum position\\n\\n\"",
+      "zh": "\t\t\t\"2. 缓慢将各扳机键扣压并释放至极限行程\\n\\n\"",
+      "count": 1
+    },
+    {
+      "file": "source/GamepadPanel.cpp",
+      "line": "\t\t\t\"3. Click ok\"",
+      "zh": "\t\t\t\"3. 点击确定\"",
+      "count": 1
+    },
+    {
+      "file": "source/GamepadPanel.cpp",
+      "line": "\t\t\tuserMessage = \"Mapping Saved.\";",
+      "zh": "\t\t\tuserMessage = \"键位映射已保存。\";",
+      "count": 1
+    },
+    {
+      "file": "source/GamepadPanel.cpp",
+      "line": "\t\t\tuserMessage += \": Waiting for input (press escape or back to skip)\";",
+      "zh": "\t\t\tuserMessage += \"：等待按键输入（按 Esc 或返回键跳过）\";",
+      "count": 2
+    },
+    {
+      "file": "source/OptionalInputDialogPanel.cpp",
+      "line": "\tbuttonThree = FunctionButton(this, \"Unset\", 'u', &OptionalInputDialogPanel::Unset);",
+      "zh": "\tbuttonThree = FunctionButton(this, \"清除\", 'u', &OptionalInputDialogPanel::Unset);",
+      "count": 1
+    },
+    {
+      "file": "source/ShipNameDialogPanel.cpp",
+      "line": "\tbuttonThree = FunctionButton(this, \"Random\", 'r', &ShipNameDialogPanel::RandomName);",
+      "zh": "\tbuttonThree = FunctionButton(this, \"随机\", 'r', &ShipNameDialogPanel::RandomName);",
+      "count": 1
+    },
+    {
+      "file": "source/Gesture.cpp",
+      "line": "      {Gesture::X, \"Draw an X\"},",
+      "zh": "      {Gesture::X, \"绘制 X 形\"},",
+      "count": 1
+    },
+    {
+      "file": "source/Gesture.cpp",
+      "line": "      {Gesture::CIRCLE, \"Draw a O\"},",
+      "zh": "      {Gesture::CIRCLE, \"绘制 O 形\"},",
+      "count": 1
+    },
+    {
+      "file": "source/Gesture.cpp",
+      "line": "      {Gesture::CARET_UP, \"Draw a ^\"},",
+      "zh": "      {Gesture::CARET_UP, \"绘制 ^ 形\"},",
+      "count": 1
+    },
+    {
+      "file": "source/Gesture.cpp",
+      "line": "      {Gesture::CARET_LEFT, \"Draw a <\"},",
+      "zh": "      {Gesture::CARET_LEFT, \"绘制 < 形\"},",
+      "count": 1
+    },
+    {
+      "file": "source/Gesture.cpp",
+      "line": "      {Gesture::CARET_RIGHT, \"Draw a >\"},",
+      "zh": "      {Gesture::CARET_RIGHT, \"绘制 > 形\"},",
+      "count": 1
+    },
+    {
+      "file": "source/Gesture.cpp",
+      "line": "      {Gesture::CARET_DOWN, \"Draw a V\"}",
+      "zh": "      {Gesture::CARET_DOWN, \"绘制 V 形\"}",
+      "count": 1
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\tconst string SHOW_KEYS = \"Show Keys\";",
+      "zh": "\tconst string SHOW_KEYS = \"显示按键\";",
+      "count": 1
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\tconst string SHOW_GESTURES = \"Show Gestures\";",
+      "zh": "\tconst string SHOW_GESTURES = \"显示手势\";",
+      "count": 1
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\tconst string SHOW_GAMEPAD = \"Show Gamepad\";",
+      "zh": "\tconst string SHOW_GAMEPAD = \"显示手柄\";",
+      "count": 1
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\tGetUI().Push(DialogPanel::CallFunctionIfOk(&GetUI(), &UI::Quit, \"Plugin installed. Endless Sky needs to be restarted.\"));",
+      "zh": "\t\t\tGetUI().Push(DialogPanel::CallFunctionIfOk(&GetUI(), &UI::Quit, \"模组已安装，需要重启 Endless Sky 生效。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t\tGetUI().Push(DialogPanel::CallFunctionIfOk(&GetUI(), &UI::Quit, \"Plugin removed. Endless Sky needs to be restarted.\"));",
+      "zh": "\t\t\t\tGetUI().Push(DialogPanel::CallFunctionIfOk(&GetUI(), &UI::Quit, \"模组已移除，需要重启 Endless Sky 生效。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\t\t\t\tGetUI().Push(DialogPanel::Info(\"Failed to remove plugin.\"));",
+      "zh": "\t\t\t\tGetUI().Push(DialogPanel::Info(\"移除模组失败。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/PreferencesPanel.cpp",
+      "line": "\tconst string gestureLabel = \"Supported Gestures\";",
+      "zh": "\tconst string gestureLabel = \"可用触控手势\";",
+      "count": 1
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\t\t+ selectedFile + \"\\\"?\"));",
+      "zh": "\t\t\t\t\t+ selectedFile + \"」吗？\"));",
+      "count": 1
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\tGetUI().Push(DialogPanel::Info(\"The pilot you currently have loaded is playing with restricted save \"",
+      "zh": "\t\t\tGetUI().Push(DialogPanel::Info(\"当前载入的驾驶员档案正启用「受限存档读取」规则，\"",
+      "count": 1
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\t\"loading. You cannot load another save unless you are landed.\"));",
+      "zh": "\t\t\t\t\"仅在泊港着陆状态下允许载入其他存档。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\t\t\"The selected file does not appear to be a valid \"",
+      "zh": "\t\t\t\t\t\"所选文件似乎不是有效的 \"",
+      "count": 1
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\t\t\"endless-sky save game.\"));",
+      "zh": "\t\t\t\t\t\"Endless Sky 航行存档。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\tGetUI().Push(DialogPanel::Info(\"Error: unable to create the file \\\"\" + snapshotName.string() + \"\\\".\"));",
+      "zh": "\t\tGetUI().Push(DialogPanel::Info(\"错误：无法创建文件「\" + snapshotName.string() + \"」。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\t\tGetUI().Push(DialogPanel::Info(\"This gamerule is locked to true because \\\"Permadeath\\\" is set \"",
+      "zh": "\t\t\tGetUI().Push(DialogPanel::Info(\"因当前「永久死亡（Permadeath）」规则设定已将其锁定为开启，\"",
+      "count": 2
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\t\t\t\"to \\\"delete on takeoff\\\". Change the permadeath rule to a different value to toggle this rule.\"));",
+      "zh": "\t\t\t\t\"（当前为「起飞删档」），无法切换。请先更改永久死亡规则。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\t\t\t\"to \\\"lock on takeoff\\\" or \\\"delete on takeoff\\\". Change the permadeath rule to a different \"",
+      "zh": "\t\t\t\t\"（当前为「起飞锁定」或「起飞删档」），无法切换。请先更改\"",
+      "count": 1
+    },
+    {
+      "file": "source/GamerulesPanel.cpp",
+      "line": "\t\t\t\t\"value to toggle this rule.\"));",
+      "zh": "\t\t\t\t\"永久死亡规则。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/GameLoadingPanel.cpp",
+      "line": "\t\t\tGetUI().Push(DialogPanel::Info(\"Endless Sky crashed during a previously attempted load. \"",
+      "zh": "\t\t\tGetUI().Push(DialogPanel::Info(\"上次加载游戏时 Endless Sky 意外崩溃。\"",
+      "count": 1
+    },
+    {
+      "file": "source/GameLoadingPanel.cpp",
+      "line": "\t\t\t\t\t\t\t\t\t\t\t \"\\\"Reduced Graphics\\\" mode has been turned on, and all \"",
+      "zh": "\t\t\t\t\t\t\t\t\t\t\t \"系统已自动开启「精简画面」模式并停用全部\"",
+      "count": 1
+    },
+    {
+      "file": "source/GameLoadingPanel.cpp",
+      "line": "\t\t\t\t\t\t\t\t\t\t\t \"plugins have been disabled. Please remove or disable any plugins \"",
+      "zh": "\t\t\t\t\t\t\t\t\t\t\t \"模组。请在重启前移除或停用不需要的\"",
+      "count": 1
+    },
+    {
+      "file": "source/GameLoadingPanel.cpp",
+      "line": "\t\t\t\t\t\t\t\t\t\t\t \"you do not need before restarting.\"));",
+      "zh": "\t\t\t\t\t\t\t\t\t\t\t \"模组。\"));",
+      "count": 1
     }
   ]
 }

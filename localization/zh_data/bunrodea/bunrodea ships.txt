@@ -1,0 +1,515 @@
+# Copyright (c) 2021 by Amazinite
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+ship "Kaiken"
+	sprite "ship/kaiken"
+	thumbnail "thumbnail/kaiken"
+	"administrative cost" 0
+	attributes
+		category "Fighter"
+		"cost" 1199000
+		"shields" 3200
+		"hull" 800
+		"required crew" 1
+		"bunks" 1
+		"mass" 60
+		"drag" 1.05
+		"heat dissipation" 0.91
+		"outfit space" 121
+		"weapon capacity" 35
+		"engine capacity" 45
+		weapon
+			"blast radius" 40
+			"shield damage" 400
+			"hull damage" 200
+			"hit force" 600
+	outfits
+		"Locust Blaster" 3
+		"Lasher Pistol"
+		
+		"Solar Battery"
+		"Solar Cell" 27
+		"Small Shield Relay"
+		"Shield Relay Limiter" 6
+		
+		"Chiisana Rift Thruster" 2
+		"Chiisana Rift Steering"
+	
+	engine -5.5 30.5
+	engine 5.5 30.5
+	gun -7 -31
+	gun 7 -31
+	gun 0 -20
+	leak "flame" 60 80
+	explode "tiny explosion" 20
+	explode "small explosion" 15
+	description "以星际战机的标准而言，“怀剑”的航速并不出众；然而它所欠缺的速度，尽数由过人的耐久与火力弥补了回来。其机体拥有极为宽裕的武器舱容，并配有足足三座火炮挂点，既可齐装三门飞蝗生物能爆能炮，亦能换挂一门体量更大的大颚重型加农炮。"
+	description "	舰载歼击机本身未配备超空间引擎，须编入带有舰载机泊位的母舰方能随队跨星系航行。"
+
+
+
+ship "Sasumata"
+	sprite "ship/sasumata"
+	thumbnail "thumbnail/sasumata"
+	"administrative cost" 4
+	attributes
+		category "Transport"
+		"cost" 12650000
+		"shields" 15500
+		"hull" 4200
+		"required crew" 10
+		"bunks" 72
+		"mass" 710
+		"drag" 7.05
+		"heat dissipation" 0.54
+		"fuel capacity" 700
+		"cargo space" 32
+		"outfit space" 397
+		"weapon capacity" 122
+		"engine capacity" 126
+		"cloak" .05
+		"cloaked regen multiplier" -1
+		"cloaked repair multiplier" -1
+		"cloaking energy" 10
+		"cloaking fuel" .05
+		weapon
+			"blast radius" 90
+			"shield damage" 900
+			"hull damage" 450
+			"hit force" 1350
+	outfits
+		"Swarm Pod" 2
+		"Swarm Missile" 1000
+		"Swarm Clip"
+		"Buzzer Anti-Missile" 2
+		"Lasher Pistol" 41
+		
+		"Quark Reactor"
+		"Reactor Overclocker" 2
+		"Solar Battery" 2
+		"Solar Cell" 30
+		"Large Shield Relay"
+		"Shield Relay Limiter" 10
+		
+		"Subarashii Rift Thruster"
+		"Ookii Rift Steering"
+		"Hyperdrive"
+	
+	engine -11 109
+	engine 11 109
+	gun -12.5 -110.5
+	gun 12.5 -110.5
+	turret -10 -5
+	turret 10 -5
+	bay "Fighter" 0 -93
+	bay "Fighter" 0 -93
+	bay "Fighter" 0 -93
+	bay "Fighter" 0 -93
+	leak "leak" 50 50
+	leak "big leak" 80 30
+	explode "tiny explosion" 30
+	explode "small explosion" 30
+	explode "medium explosion" 20
+	explode "large explosion" 5
+	"final explode" "final explosion small"
+	description "“刺叉”是布罗迪亚的主力侦察舰。尽管并非专为正面交战而设，这艘隐形运输舰面对部分小型战舰时依然足堪一战；一旦释放出机库内搭载的四架舰载战机，“刺叉”便会化作一股绝不可轻视的作战力量。"
+	description "	隐形装置已直接集成于“刺叉”的舰体结构之中，无法拆卸，亦不可转移至其他星舰。"
+
+
+
+ship "Tanto"
+	sprite "ship/tanto"
+	thumbnail "thumbnail/tanto"
+	"administrative cost" 3
+	attributes
+		category "Light Freighter"
+		"cost" 5995000
+		"shields" 16200
+		"hull" 3600
+		"required crew" 3
+		"bunks" 7
+		"mass" 247
+		"drag" 3.9
+		"heat dissipation" 0.7
+		"fuel capacity" 600
+		"cargo space" 219
+		"outfit space" 231
+		"weapon capacity" 56
+		"engine capacity" 102
+		weapon
+			"blast radius" 120
+			"shield damage" 1200
+			"hull damage" 600
+			"hit force" 1800
+	outfits
+		"Buzzer Anti-Missile" 2
+		"Lasher Pistol" 5
+		
+		"Solar Battery" 2
+		"Solar Cell" 42
+		"Small Shield Relay"
+		
+		"Ookii Rift Thruster"
+		"Ookii Rift Steering"
+		"Chiisana Rift Thruster"
+		"Hyperdrive"
+		
+	engine -20 148
+	engine 20 148
+	gun -16.5 -135
+	gun 16.5 -135
+	turret 0 -74.5
+	turret 0 108
+	leak "leak" 60 50
+	leak "flame" 40 80
+	leak "big leak" 80 30
+	explode "tiny explosion" 30
+	explode "small explosion" 30
+	explode "medium explosion" 15
+	"final explode" "final explosion small"
+	description "“短刀”货舰专职充当高速突破封锁的运输舰。尽管火力与装甲皆颇为单薄，但以同级别体量而言，“短刀”的航速可谓快如闪电——足以在任何敌对势力来得及集中全部火力压制这艘小船之前，便瞬息跃迁切入并迅速脱出星系。"
+
+
+
+ship "Ararebo"
+	sprite "ship/ararebo"
+	thumbnail "thumbnail/ararebo"
+	"administrative cost" 6
+	attributes
+		category "Utility"
+		"cost" 17565000
+		"shields" 50300
+		"hull" 13600
+		"required crew" 15
+		"bunks" 43
+		"mass" 1068
+		"drag" 19.7
+		"heat dissipation" 0.53
+		"fuel capacity" 700
+		"cargo space" 414
+		"outfit space" 594
+		"weapon capacity" 112
+		"engine capacity" 108
+		weapon
+			"blast radius" 200
+			"shield damage" 2000
+			"hull damage" 1000
+			"hit force" 3000
+	outfits
+		"Locust Turret" 2
+		"Buzzer Anti-Missile" 2
+		"Lasher Pistol" 29
+		
+		"Dark Reactor"
+		"Reactor Overclocker" 8
+		"Reactor Limiter" 3
+		"Solar Battery"
+		"Solar Cell" 36
+		"Large Shield Relay"
+		"Shield Relay Booster" 16
+		"Large Nanite Fabricator"
+		"Nanite Enhancer" 5
+		
+		"Ookii Rift Thruster"
+		"Ookii Rift Steering"
+		"Hyperdrive"
+	
+	engine -17 185
+	engine 17 185
+	turret 0 -118.5 "Buzzer Anti-Missile"
+	turret 0 -41 "Locust Turret"
+	turret 0 79.5 "Locust Turret"
+	turret 0 112 "Buzzer Anti-Missile"
+	bay "Fighter" 0 -132
+	bay "Fighter" 0 -132
+	bay "Fighter" -7 -132
+	bay "Fighter" 7 -132
+	bay "Fighter" -17 -132
+	bay "Fighter" 17 -132
+	bay "Fighter" -29 -133.5
+	bay "Fighter" 29 -133.5
+	leak "leak" 40 50
+	leak "flame" 30 80
+	leak "big leak" 50 30
+	explode "tiny explosion" 50
+	explode "small explosion" 30
+	explode "medium explosion" 10
+	explode "large explosion" 10
+	"final explode" "final explosion medium"
+	description "“霰棒”是布罗迪亚跨星系大宗货运的主力舰船之一；但若有人胆敢将这艘货舰视作软弱可欺的猎物，那便大错特错了。“霰棒”同时兼任布罗迪亚的主力支援航母——其搭载的八架战机中队，足以将绝大多数星舰撕成漫天碎片。"
+
+
+
+ship "Tekkan"
+	sprite "ship/tekkan"
+	thumbnail "thumbnail/tekkan"
+	"administrative cost" 4
+	attributes
+		category "Light Warship"
+		"cost" 10119000
+		"shields" 18600
+		"hull" 5200
+		"required crew" 6
+		"bunks" 9
+		"mass" 364
+		"drag" 4.0
+		"heat dissipation" 0.75
+		"fuel capacity" 700
+		"cargo space" 21
+		"outfit space" 321
+		"weapon capacity" 100
+		"engine capacity" 85
+		weapon
+			"blast radius" 140
+			"shield damage" 1400
+			"hull damage" 700
+			"hit force" 2100
+	outfits
+		"Locust Blaster" 2
+		"Locust Turret"
+		"Buzzer Anti-Missile" 2
+		"Lasher Pistol" 8
+		
+		"Quark Reactor"
+		"Solar Battery"
+		"Solar Cell" 36
+		"Small Shield Relay"
+		"Shield Relay Booster" 5
+		
+		"Ookii Rift Thruster"
+		"Ookii Rift Steering"
+		"Hyperdrive"
+	
+	engine -11.5 66.5
+	engine 11.5 66.5
+	gun -24 -62.5
+	gun 24 -62.5
+	turret 0 -42 "Locust Turret"
+	turret -25 -2 "Buzzer Anti-Missile"
+	turret 25 -2 "Buzzer Anti-Missile"
+	leak "leak" 50 50
+	leak "flame" 80 80
+	explode "tiny explosion" 40
+	explode "small explosion" 20
+	explode "medium explosion" 10
+	explode "large explosion" 5
+	"final explode" "final explosion small"
+	description "在布罗迪亚的军械谱系中，“铁鞭”是唯一一型炮塔配置多于前向固定火炮的星舰。这种取舍让这艘小巧迅捷的舰艇得以充当大型布罗迪亚战舰的主要近防盾牌——毕竟重型僚舰的炮塔挂点往往远少于固定炮位。此外，“铁鞭”亦能搭载极少现身却威力凶悍的飞蝗生物能炮塔，从而在紧凑的舰体内凝练出极为可观的毁伤火力。"
+
+
+
+ship "Kunai"
+	sprite "ship/kunai"
+	thumbnail "thumbnail/kunai"
+	"administrative cost" 4
+	attributes
+		category "Light Warship"
+		"cost" 12444000
+		"shields" 21400
+		"hull" 5700
+		"required crew" 15
+		"bunks" 37
+		"mass" 603
+		"drag" 6.8
+		"heat dissipation" 0.66
+		"fuel capacity" 700
+		"cargo space" 28
+		"outfit space" 407
+		"weapon capacity" 158
+		"engine capacity" 102
+		weapon
+			"blast radius" 210
+			"shield damage" 2100
+			"hull damage" 1050
+			"hit force" 3150
+	outfits
+		"Mandible Cannon" 4
+		"Locust Blaster" 2
+		"Lasher Pistol" 26
+		
+		"Quark Reactor"
+		"Solar Battery" 2
+		"Solar Cell" 28
+		"Small Shield Relay"
+		"Shield Relay Booster" 4
+		"Small Nanite Fabricator"
+		
+		"Ookii Rift Thruster"
+		"Ookii Rift Steering"
+		"Chiisana Rift Steering"
+		"Hyperdrive"
+	
+	engine -8 49
+	engine 8 49
+	gun -5.5 -29.5 "Locust Blaster"
+	gun 5.5 -29.5 "Locust Blaster"
+	gun -13.5 -20.5 "Mandible Cannon"
+	gun 13.5 -20.5 "Mandible Cannon"
+	gun -40 -19 "Mandible Cannon"
+	gun 40 -19 "Mandible Cannon"
+	leak "leak" 50 50
+	leak "flame" 80 80
+	explode "tiny explosion" 60
+	explode "small explosion" 30
+	explode "medium explosion" 40
+	explode "large explosion" 20
+	"final explode" "final explosion small"
+	description "“苦无”是布罗迪亚炮舰家族中最小的一级——此类战舰将全部重心倾注于舰艏前向火炮的集中毁伤。由于全舰不设任何炮塔挂点，且设计上偏重急速转向而非高速航行，“苦无”面对导弹兵器时极为脆弱，必须仰赖编队中配备近防拦截炮塔的友舰提供掩护。"
+
+
+
+ship "Kama"
+	sprite "ship/kama"
+	thumbnail "thumbnail/kama"
+	"administrative cost" 7
+	attributes
+		category "Medium Warship"
+		"cost" 20580000
+		"shields" 43700
+		"hull" 11500
+		"required crew" 39
+		"bunks" 43
+		"mass" 1160
+		"drag" 12.6
+		"heat dissipation" 0.5
+		"fuel capacity" 800
+		"cargo space" 56
+		"outfit space" 573
+		"weapon capacity" 247
+		"engine capacity" 121
+		weapon
+			"blast radius" 350
+			"shield damage" 3500
+			"hull damage" 1750
+			"hit force" 5250
+	outfits
+		"Mandible Cannon" 4
+		"Swarm Pod" 6
+		"Swarm Missile" 2400
+		"Lasher Pistol" 41
+		
+		"Electroweak Reactor"
+		"Reactor Overclocker" 2
+		"Solar Battery"
+		"Solar Cell" 36
+		"Large Shield Relay"
+		"Shield Relay Booster" 6
+		"Outfits Expansion" 2
+		
+		"Ookii Rift Thruster"
+		"Ookii Rift Steering"
+		"Nami Rift Steering"
+		"Hyperdrive"
+		
+	engine -11.5 132.5
+	engine 11.5 132.5
+	gun -24.5 -129 "Swarm Pod"
+	gun 24.5 -129 "Swarm Pod"
+	gun -5 -114 "Mandible Cannon"
+	gun 5 -114 "Mandible Cannon"
+	gun -14 -105.5 "Mandible Cannon"
+	gun 14 -105.5 "Mandible Cannon"
+	gun -54.5 -20 "Swarm Pod"
+	gun 54.5 -20 "Swarm Pod"
+	gun -62.5 -9.5 "Swarm Pod"
+	gun 62.5 -9.5 "Swarm Pod"
+	turret 0 54.5
+	leak "leak" 50 50
+	leak "flame" 80 80
+	leak "big leak" 80 30
+	explode "tiny explosion" 80
+	explode "small explosion" 40
+	explode "medium explosion" 40
+	explode "large explosion" 30
+	explode "huge explosion" 10
+	"final explode" "final explosion medium"
+	description "“镰刃”炮舰是一艘令人生畏的战舰，多达十门前向火炮的配置令其正面火力极其凶猛；此外舰上还设有一座常规配备近防系统的炮塔挂点。凭借这处全向防空点位，相较于体型更小的姊妹舰“苦无”，“镰刃”面对导弹威胁时的抗打击能力更为出色。"
+
+
+
+ship "Chigiriki"
+	sprite "ship/chigiriki"
+	thumbnail "thumbnail/chigiriki"
+	"administrative cost" 8
+	attributes
+		category "Heavy Warship"
+		"cost" 30876000
+		"shields" 64200
+		"hull" 21000
+		"required crew" 49
+		"bunks" 69
+		"mass" 1698
+		"drag" 16.54
+		"heat dissipation" 0.4
+		"fuel capacity" 900
+		"cargo space" 102
+		"outfit space" 747
+		"weapon capacity" 504
+		"engine capacity" 145
+		weapon
+			"blast radius" 410
+			"shield damage" 4100
+			"hull damage" 2050
+			"hit force" 6600
+	outfits
+		"Thorax Cannon"
+		"Locust Blaster" 6
+		"Swarm Pod" 10
+		"Swarm Missile" 4000
+		"Lasher Pistol" 59
+		
+		"Dark Reactor"
+		"Reactor Limiter" 3
+		"Solar Battery" 3
+		"Solar Cell" 19
+		"Large Shield Relay"
+		"Shield Relay Booster" 16
+		"Outfits Expansion" 4
+		
+		"Ookii Rift Thruster"
+		"Subarashii Rift Steering"
+		"Hyperdrive"
+		
+	engine -75 155
+	engine 75 155
+	engine -22.5 183.5
+	engine 22.5 183.5
+	gun -33.5 -175 "Locust Blaster"
+	gun 33.5 -175 "Locust Blaster"
+	gun -24 -157.5 "Locust Blaster"
+	gun 24 -157.5 "Locust Blaster"
+	gun -14.5 -153 "Locust Blaster"
+	gun 14.5 -153 "Locust Blaster"
+	gun 0 -143 "Thorax Cannon"
+	gun -67 -26.5 "Swarm Pod"
+	gun 67 -26.5 "Swarm Pod"
+	gun -75 12.5 "Swarm Pod"
+	gun 75 12.5 "Swarm Pod"
+	gun -82.5 21.5 "Swarm Pod"
+	gun 82.5 21.5 "Swarm Pod"
+	gun -95.5 85.5 "Swarm Pod"
+	gun 95.5 85.5 "Swarm Pod"
+	gun -106.5 105.5 "Swarm Pod"
+	gun 106.5 105.5 "Swarm Pod"
+	turret -20.5 40
+	turret 20.5 40
+	leak "leak" 30 50
+	leak "flame" 30 80
+	leak "big leak" 30 30
+	explode "tiny explosion" 90
+	explode "small explosion" 70
+	explode "medium explosion" 45
+	explode "large explosion" 20
+	explode "huge explosion" 10
+	"final explode" "final explosion large"
+	description "“契木”是布罗迪亚体型最为庞大的重型炮舰，舰艏密布着令人瞠目的十七座火炮挂点。其中一座炮位专为毁灭性的胸甲重击加农炮而留——凡是胆敢横亘在“契木”航线正前方的任何星舰，都将遭到这门巨炮的毁灭性打击。部分“契木”亦兼作饱和导弹打击平台，倾泻出的导弹弹幕遮天蔽日，浓密到仿佛能将近旁恒星的光芒彻底掩没。"

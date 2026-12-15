@@ -1,0 +1,374 @@
+# Copyright (c) 2023 by RisingLeaf (https://github.com/RisingLeaf)
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Ship names:
+phrase "hicemus military"
+	word
+		"HIC "
+	phrase
+		"latin name"
+	word
+		"en #"
+	phrase
+		"hex color"
+
+phrase "incipias civilian"
+	phrase
+		"vocal consonant (capitalized)" 5
+		"consonant vocal (capitalized)" 10
+	word
+		"'"
+	phrase
+		"latin name"
+	word
+		"ius"
+		"ias"
+		"ium"
+		"iam"
+	word
+		" #"
+	phrase
+		"hex color"
+
+phrase "latin name"
+	phrase
+		"vocal consonant (capitalized)" 5
+		"consonant vocal (capitalized)" 10
+	phrase
+		"vocal consonant" 10
+		"consonant vocal" 5
+	phrase
+		"vocal consonant" 5
+		"consonant vocal" 10
+
+phrase "vocal consonant"
+	phrase
+		"vocal"
+	phrase
+		"incipias consonant"
+
+phrase "consonant vocal"
+	phrase
+		"incipias consonant"
+	phrase
+		"vocal"
+
+phrase "vocal consonant (capitalized)"
+	phrase
+		"vocal (capitalized)"
+	phrase
+		"incipias consonant"
+
+phrase "consonant vocal (capitalized)"
+	phrase
+		"incipias consonant (capitalized)"
+	phrase
+		"vocal"
+
+phrase "vocal"
+	word
+		"a"
+		"e"
+		"i"
+		"o"
+		"u"
+
+phrase "vocal (capitalized)"
+	word
+		"A"
+		"E"
+		"I"
+		"O"
+		"U"
+
+phrase "incipias consonant"
+	word
+		"b"
+		"d"
+		"g"
+		"k"
+		"l"
+		"m"
+		"n"
+		"r"
+		"s"
+		"t"
+
+phrase "incipias consonant (capitalized)"
+	word
+		"B"
+		"D"
+		"G"
+		"K"
+		"L"
+		"M"
+		"N"
+		"R"
+		"S"
+		"T"
+
+phrase "hex color"
+	phrase
+		"hex digit"
+	phrase
+		"hex digit"
+	phrase
+		"hex digit"
+	phrase
+		"hex digit"
+	phrase
+		"hex digit"
+	phrase
+		"hex digit"
+
+phrase "hex digit"
+	word
+		"0"
+		"1"
+		"2"
+		"3"
+		"4"
+		"5"
+		"6"
+		"7"
+		"8"
+		"9"
+		"a"
+		"b"
+		"c"
+		"d"
+		"e"
+		"f"
+
+fleet "Hicemus Standard Surveilance"
+	government "Hicemus"
+	names "hicemus military"
+	cargo 0
+	personality
+		heroic vindictive
+	variant 10
+		"Nimbus"
+	variant 4
+		"Nimbus" 2
+	variant 4
+		"Venta"
+
+fleet "Incipias Standard Mining"
+	government "Incipias Civilian"
+	names "incipias civilian"
+	cargo 0
+	personality
+		confusion "miner"
+		timid mining harvests coward
+	variant 5
+		"Nimbus (Mining)"
+	variant 5
+		"Nimbo Stratus"
+	variant 4
+		"Nimbo Stratus" 2
+	variant 1
+		"Nimbo Stratus"
+		"Nimbus (Mining)"
+
+fleet "Incipias Standard Trade"
+	government "Incipias Civilian"
+	names "incipias civilian"
+	cargo 50
+	personality
+		timid appeasing
+	variant 5
+		"Nimbo Cirrus"
+	variant 1
+		"Nimbus (Civilian)"
+	variant 4
+		"Nimbo Cirrus" 2
+	variant 3
+		"Gero"
+	variant 2
+		"Gero" 2
+	variant 2
+		"Gero"
+		"Nimbo Cirrus"
+	variant 1
+		"Nimbo Cirrus" 2
+		"Nimbus (Civilian)"
+
+outfitter "Hicemus"
+	"Plasma Discharger"
+	"Stagnation Beam"
+	"Horizon Grappler"
+	"Gas-Class Shield"
+	"Liquid-Class Shield"
+	"Metallic Hydrogen Cell"
+	"Cloud Piercer"
+
+	"MH Blue-Class Thruster"
+	"MH Blue-Class Steering"
+	"MH Green-Class Thruster"
+	"MH Green-Class Steering"
+	"MH Red-Class Thruster"
+	"MH Red-Class Steering"
+
+shipyard "Hicemus"
+	"Nimbo Cirrus"
+	"Nimbo Stratus"
+	"Nimbus"
+	"Gero"
+
+news "Incipias common"
+	location
+		government "Conlatio" "Hicemus"
+	name
+		word
+			"因西皮亚斯舰长"
+			"因西皮亚斯船员"
+	message
+		phrase
+			"incipias common hard defined"
+			"incipias common praise"
+
+phrase "incipias common"
+	phrase
+		"incipias common hard defined" 1
+		"incipias common praise" 5
+		"incipias common interest" 3
+		"incipias common advise" 3
+
+phrase "incipias common hard defined"
+	word
+		"你说你曾飞离这座家园星域？有朝一日，我也要亲眼去看看别处的家园星域。"
+		"往昔岁月里驾舰穿行远比眼下有趣得多。现如今，拥有星舰的人随处可见。"
+		"我刚办完船员执舰执照的续期手续。政府对这东西卡得极严。"
+		"没有什么比切换至涡轮模式、穿行于我们源初故园的云海地貌之间更激动人心的了。"
+		"距离科技研探领域上一次取得重大知识突破，已经过去相当长一段时日了。政府总信誓旦旦地向我们保证正在紧锣密鼓推进研发，但我猜他们自己多半也一筹莫展。"
+		"前不久我见过一门生出渗漏裂隙的等离子泄放投射器。那艘船从外面看还体面完好，舱内却早已沦为一片火海风暴。"
+		"我从未见过你们这样的物种。你们为什么不像我们这般漂浮？"
+		"前不久我外出执行一趟采矿任务差事时，曾看见一艘政府舰船投下一只小匣子。那只匣子朝某个方向骤然剧烈加速，随后伴着一道闪光瞬间消逝了。"
+
+phrase "incipias common praise"
+	word
+		"这些技术"
+		"这些星舰"
+		"这些致死兵器"
+		"这些引擎"
+		"这些护生之盾"
+	word
+		" "
+	word
+		"皆为你所有，"
+		"由你执掌，"
+		"由你装配启用的，"
+		"源自你们一族，"
+	word
+		" "
+	word
+		"着实令人赞叹。"
+		"效能极度惊人。"
+		"外观颇具格调。"
+		"似乎以极致效率运转不息。"
+
+phrase "incipias common interest"
+	word
+		"试问"
+	word
+		"你曾目睹过何等景象"
+		"你曾遭遇过何等境况"
+		"你曾邂逅过何等存在"
+		"那里潜藏着何等奇观"
+	word
+		" "
+	word
+		"——远在我们的家园星域之外"
+		"——在璀璨群星深处"
+		"——远离了安稳庇护之地"
+		"——越出我等航行疆界之外"
+	word
+		"? "
+	word
+		"可曾令你震撼？"
+		"可曾令人生畏？"
+		"可曾危及性命？"
+
+phrase "incipias common advise"
+	word
+		"请看"
+		"请注视"
+		"请留意"
+		"请照见"
+	word
+		"我的"
+	word
+		"忠告"
+		"箴言"
+		"呼告"
+		"期许"
+	word
+		"：切勿"
+	word
+		"在我们的母星家园上动用引擎"
+		"随意摆弄等离子泄放投射器"
+		"抗拒政府当局"
+		"将武器用于采矿以外的用途" "2"
+	word
+		"；此举只会招致死寂与哀恸。"
+
+
+news "Hicemus official"
+	location
+		government "Hicemus"
+	name
+		word
+			"希塞穆斯巡警"
+			"希塞穆斯执行官"
+			"希塞穆斯督察官"
+	message
+		word
+			"我们迈步向前，只为演进跃升。没有任何力量能阻挡我们的脚步。"
+			"你可曾见识并领悟我族最新一代引擎的奥妙？其推进效率远胜过往一切前代造物。"
+			"我们的科技冠绝群伦。无人有资格质疑我们的权威。"
+			"只要我们尚存一日，演进变革的步伐便永不停歇。"
+			"星际航行新时代的破晓曙光已近在眼前。"
+
+
+phrase "incipias friendly disabled"
+	word
+		"朋友"
+		"相识的异客"
+		"同行舰长"
+	word
+		"，我正"
+		"，我们正"
+	word
+		"身陷险峻危局"
+		"陷入窘迫困境"
+		"亟待抢修援手"
+		"彻底丧失航行能力"
+		"濒临报废边缘"
+	word
+		"."
+	word
+		"能否请你"
+	word
+		"向我伸出援手"
+		"搭救我脱离险境"
+		"成就一次非凡壮举"
+	word
+		"?"
+
+phrase "incipias hostile disabled"
+	word
+		"难道你真要如此扼杀毁灭我们的未来吗？"
+		"你的荣耀何在？"
+		"倘若星海中再多出几个你这般行径之徒，我们的文明将沦落至何等地步？"
+		"住手，收起你那失序狂暴的暴行！"
+		"难道你对未来与生灵竟毫无敬畏与珍视吗？"

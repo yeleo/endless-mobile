@@ -1,0 +1,362 @@
+# Copyright (c) 2023 by tibetiroka
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+news "artist on post-fw Deneb"
+	location
+		government "Neutral"
+		system "Deneb"
+	name
+		word
+			"作家"
+			"画家"
+			"艺术家"
+			"雕塑家"
+			"设计师"
+			"摄影师"
+			"作曲家"
+	message
+		word
+			"这一"
+		word
+			"星球"
+			"城市"
+			"建筑"
+		word
+			"的"
+		word
+			"异星"
+			"地外"
+			"独特"
+			"帕格族"
+		word
+			"渊源实在"
+		word
+			"令人深受启发"
+			"耐人寻味"
+			"令人心潮澎湃"
+			"令人振奋"
+		word
+			"！我现在"
+		word
+			"浑身充盈着"
+			"浑身激荡着"
+		word
+			" "
+		word
+			"奇思妙想"
+			"创造力"
+			"活力"
+		word
+			"!"
+
+news "tourist on post-fw Deneb"
+	location
+		government "Neutral"
+		system "Deneb"
+	name
+		word
+			"游客"
+			"观光客"
+			"星际旅人"
+	message
+		word
+			"你能想象吗"
+			"你可知道"
+		word
+			"，其实"
+		word
+			"这整座"
+			"这一整座"
+			"里里外外整座"
+		word
+			" "
+		word
+			"城市"
+			"建筑"
+		word
+			"竟然"
+		word
+			"得以构筑成形"
+			"被一手创造"
+			"得以修建落成"
+			"被精工打造出来"
+		word
+			"，而主导这一切的正是"
+		word
+			"某个外星物种"
+			"外星人"
+			"虫形外星生物"
+			"另一个种族"
+		word
+			"? "
+		word
+			"那真是"
+			"我觉得这"
+		word
+			" "
+			"实在"
+		word
+			"令人深受启发"
+			"不可思议"
+			"令人振奋"
+			"令人着迷"
+		word
+			"!"
+
+news "conspiracy theorist on post-fw Deneb"
+	location
+		government "Neutral"
+		system "Deneb"
+	name
+		word
+			"阴谋论者"
+			"独立思考者"
+			"真相追寻者"
+	message
+		word
+			"你难道真"
+			"你怎么会"
+		word
+			" "
+		word
+			"相信"
+			"至今还以为"
+			"认可"
+			"轻信"
+		word
+			"这一"
+		word
+			"城市"
+			"spaceport"
+			"建筑"
+			"地方"
+		word
+			"竟然"
+		word
+			"被一手创造"
+			"被精工打造出来"
+			"曾有过长久聚居"
+		word
+			"，而主导这一切的正是"
+		word
+			"另一个物种"
+			"外星人"
+			"另一个异族"
+		word
+			"? "
+		word
+			"这里"
+		word
+			"分明"
+			"显然"
+			"毫无疑问"
+		word
+			"是由人类亲手为人类自己修筑的。"
+		word
+			"你迟早会明白这一点的"
+			"你总有一天会看清这一点的"
+			"我正在为一场公开审判搜集铁证"
+			"你要的所有确凿证据我都能替你拿出来"
+			"这一切不过是共和国和自由世界联手炮制的政治作秀"
+		word
+			"."
+
+news "reporter on post-fw Deneb"
+	location
+		government "Neutral"
+		system "Deneb"
+	name
+		word
+			"记者"
+			"新闻撰稿人"
+			"特派记者"
+	message
+		word
+			"我并不认为有多"
+			"我实在看不出有多"
+			"这里根本谈不上有多"
+		word
+			" "
+		word
+			"特别"
+			"独特"
+			"与众不同"
+		word
+			"——就这一"
+		word
+			"星球"
+			"地方"
+		word
+			"来说，但"
+		word
+			"民众"
+			"我的观众们"
+		word
+			" "
+		word
+			"并不这么想"
+			"总爱看我在这里连线报道"
+			"依然喜欢在这里见到我"
+			"希望我留在这里，于是我就来了"
+			"觉得这里耐人寻味"
+		word
+			"。不管怎样，我"
+		word
+			"现在得走了"
+			"得赶回演播室了"
+			"该动身出发了"
+			"已经逗留太久了"
+			"不该一直拉着你闲聊了"
+		word
+			", "
+		word
+			"这档节目"
+			"我的专栏时段"
+		word
+			" "
+		word
+			"马上就要开播了"
+			"三分钟后就要开始了"
+			"一分钟后就将开启直播"
+		word
+			"."
+
+news "merchant on post-fw Deneb"
+	location
+		government "Neutral"
+		system "Deneb"
+	name
+		phrase
+			"merchant names"
+	message
+		word
+			"你简直不敢相信"
+			"我压根没想到"
+		word
+			"这里竟有如此"
+		word
+			"丰富门类"
+			"庞大数量"
+			"繁杂型制"
+			"惊人体量"
+		word
+			"的"
+		word
+			"星舰"
+			"客货航流"
+			"商旅船队"
+		word
+			"穿梭过境"
+		word
+			"于此"
+			"于这座星域"
+			""
+		word
+			"。这里正是连接"
+		word
+			"自由世界"
+			"尘埃带"
+			"南疆"
+			"河鼓三"
+		word
+			"与辛迪加之间的捷径。"
+		word
+			"就在昨天，"
+			"就在前几天，"
+			"我刚进港那会儿，"
+		word
+			" "
+		word
+			"我只好悬停待命"
+			"我被硬生生延误了"
+			"塔台把我压进待降队列"
+			"港务管制反复推说没有可用停机坪"
+		word
+			"，前后等了"
+		word
+			""
+			"大概"
+			"仿佛整整"
+			"大约"
+			"将近"
+		word
+			"四个小时"
+			"半天"
+			"九十分钟"
+		word
+			"!"
+
+news "worker on pug-occupied planet after fw"
+	location
+		neighbor system "Deneb"
+		not government "Pug"
+	name
+		word
+			"星港装卸工"
+			"星港工人"
+	message
+		word
+			"我"
+		word
+			"当时正好在岗"
+			"当时一直照常开工"
+			"那阵子碰巧驻留"
+			"那阵子正好身背工约"
+		word
+			"，人就在这里，正值"
+		word
+			"占领时期"
+			"帕格战争期间"
+			"帕格族向我们发动进攻那会儿"
+		word
+			". "
+		word
+			"别看这帮外星人古怪得很"
+			"哪怕被人挑衅惹毛了"
+			"绝大多数时候"
+		word
+			"，他们其实"
+		word
+			"没怎么真惹麻烦"
+			"没造成多大破坏"
+			"只是各过各的，不来烦我们"
+		word
+			". "
+		word
+			"他们可不像有些"
+		word
+			"政客"
+			"案牍冗员"
+			"家伙"
+			"官僚"
+		word
+			" "
+		word
+			"——比如老家那边的"
+			"——比如地球上的"
+			"——就是我认识的那几个"
+			"——比如这儿本地的"
+			"——就是咱们如今常遇上的那批"
+		word
+			"."
+
+news "pug on pug planets during fw"
+	location
+		government "Pug"
+		not attributes "uninhabited"
+	name
+		word
+			"帕格族"
+	message
+		phrase
+			"friendly pug"

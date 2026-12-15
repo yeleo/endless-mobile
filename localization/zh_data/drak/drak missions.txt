@@ -1,0 +1,155 @@
+# Copyright (c) 2016 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Drak guarding Korath space"
+	invisible
+	non-blocking
+	transition
+	repeat
+	source
+		system "Fasitopfar" "Kasikfar" "Peresedersi"
+	destination "Earth"
+	to offer
+		not "Drak guarding Korath space: active"
+	to complete
+		never
+	npc save
+		government Drak
+		personality heroic vindictive staying frugal forbearing
+		system Fasitopfar
+		ship "Archon" "Kasiliri's Folly"
+	npc save
+		government Drak
+		personality heroic vindictive staying frugal forbearing
+		system Kasikfar
+		ship "Archon B" "Sword of Eden"
+	npc save
+		government Drak
+		personality heroic vindictive staying frugal forbearing
+		system Peresedersi
+		ship "Archon C" "Snows of Far Door Nai"
+
+mission "Drak guarding Sayaiban"
+	invisible
+	non-blocking
+	transition
+	repeat
+	source
+		system "Sayaiban"
+	destination "Earth"
+	to offer
+		not "Drak guarding Sayaiban: active"
+	to complete
+		never
+	npc save
+		government Drak
+		personality heroic vindictive staying frugal forbearing
+		system Sayaiban
+		ship "Archon" "Watchful Gravetender"
+	
+mission "Conversation on Sayaiban"
+	invisible
+	entering
+	source
+		system "Sayaiban"
+	destination "Earth"
+	on offer
+		log "Factions" "Archons" "执政使将维护和平与阻止文明灭绝视为己任。倘若无法阻止某一智慧物种走向自我毁灭，他们仍会设法保留该物种留下的部分造物，作为献给消逝者的永恒纪念碑。"
+			`They are capable of communicating telepathically.`
+		conversation
+			"一个声音响起：“此恒星系禁止擅入。你应当立刻离开。”"
+			"	一秒过后，你才骤然惊觉，那声音根本不是从通讯设备里传来的。细想之下，你连它究竟是能被双耳听见的声波，抑或直接印刻在脑海里的念头，都一时难以分辨。"
+			choice
+				"	（置之不理。）"
+				"	“我为什么要离开？”"
+					goto why
+				"	“轮不到你来命令我。”"
+					goto why
+			"	“你应当离开。”那道意念执拗地再度回响。要么是你自己陷入了疯癫，要么便是某个存在正在对你进行心灵感应通讯。"
+			choice
+				"	“我为什么要离开？”"
+				"	“轮不到你来命令我。”"
+			label why
+			"	你仿佛感受到某个浩瀚而极富耐心的存在刚刚发出了一声深沉的叹息。“人类，莫要对执政使的告诫置若罔闻。吾驻守于此，正是为了劝离那些可能遭本星系肆虐的蜂群智能所害的过客。倘若你在此久留，你的飞船将被这股蜂群彻底分解吞噬。”"
+			"	你随即回想起，“执政使”正是外界对德拉克舰船的称谓。"
+			choice
+				"	“你说的‘分解吞噬’是什么意思？”"
+				"	“什么是‘蜂群智能’？”"
+					goto swarm
+			"	“意即你的飞船将被拆解成最基础的构成部件。”就在话音落下的瞬间，你注意到舰载护盾传感读数上正闪现出一连串微弱的能量脉冲，仿佛船体正遭受无形武器的高频叩击。"
+			"	“这股蜂群究竟是什么？”你追问道。"
+			label swarm
+			"	“能够自我复制的微型机械体。”那声音应答道，“科拉斯造出的武器——也是他们留下的最后一件祸胎造物。倘若你执意拿自己的飞船去喂饱它们，吾也不会阻拦；只是此地的原料已然足够丰沛，并不缺你这一份。”如果说一道无形无质的脑海虚音也能流露出语气的话，那语调此刻正透着一丝冷峻的讥诮。"
+			choice
+				"	“行了行了，我这就离开。”"
+					goto end
+				"	“等一下，我还有问题想问。”"
+			"	“何事？”"
+			"	你开口问道：“既然这东西如此危险，你们为何不干脆彻底毁灭它？”"
+			"	那声音答道：“因为倘若科拉斯终究将自己推向灭绝的深渊，这股智能便将成为他们存于世间的最后、也是最宏大的遗泽，吾等将会保留它作为对科拉斯一族的活体纪念碑。请勿在此肆意干涉。”当这声音吐出“推向灭绝”几个字时，字句间裹挟着一股你无法名状的复杂情绪。"
+			"	与此同时，座舰四周的真空开始亮起密密麻麻的细小电弧火星，宛如一群暴躁狂舞的萤火虫。"
+			choice
+				"	“好吧，能与阁下交谈不胜荣幸。我这就启程离开。”"
+					goto end
+				"	“他们是否灭绝，与你们何干？”"
+			"	“吾等的律令便是维护和平、阻止灭绝。”那声音说道。正如此前那般，“阻止灭绝”四字在你脑海中轰然回响，仿佛被某种无名情绪重重勾勒。“好了，问题到此为止。”那声音说道。"
+			label end
+			"	脑海中的那股庞然存在仿佛骤然退潮抽离，只留你独自一人对着空寂的舱室自言自语。"
+				decline
+
+mission "Drak guarding Void Sprites"
+	invisible
+	non-blocking
+	entering
+	repeat
+	source
+		system "Nenia"
+	destination "Earth"
+	to offer
+		not "Drak guarding Void Sprites: active"
+	to complete
+		never
+	npc save
+		government Drak
+		personality heroic vindictive staying frugal
+		system Nenia
+		ship "Archon (Cloaked)" "Sleeping Dragon"
+
+mission "Drak guarding Incipias space"
+	invisible
+	non-blocking
+	transition
+	repeat
+	source
+		near "Il'le" 10
+	destination "Earth"
+	to offer
+		not "Drak guarding Incipias space: active"
+	to complete
+		never
+	npc save
+		government "Drak (Incipias)"
+		personality forbearing frugal heroic vindictive
+		system "Il'le"
+		ship "Archon (Hyperdrive Cloaked)" "Guardian of Spring"
+
+# Mission for those who had a savefile prior to 0.9.15 with the old Archon missions
+mission "Archon Personality Compatibility Patch"
+	invisible
+	non-blocking
+	landing
+	on offer
+		fail "Drak guarding Korath space"
+		fail "Drak guarding Sayaiban"
+		fail "Drak guarding Void Sprites"
+		fail

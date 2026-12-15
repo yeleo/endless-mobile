@@ -1,0 +1,220 @@
+# Copyright (c) 2023 by Amazinite
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "First Contact: Bunrodea (Hostile)"
+	landing
+	name "耐人寻味的邀约"
+	description "一群形似螳螂的外星生物似乎一直在人类星域暗中尾随你的航迹。如今，你收到了一份指向星图标记星系的邀请——或者说，是一道传召。"
+	source
+		near "Sol" 0 100
+		not attributes "urban" "station"
+		attributes "spaceport"
+	destination "Erabuthro"
+	clearance "After hailing the planet the map pointed you towards, you hear an alien voice respond. Before you can think of what to say, the small device that the aliens threw at you on <origin> responds for you. The voice on the other end says something short, then cuts the feed. It seems like you've been cleared to land."
+	to offer
+		random < 10
+		or
+			"reputation: Bunrodea" < 1
+			"reputation: Bunrodea (Megasa)" < 1
+			"reputation: Bunrodea (Erabu)" < 1
+			"reputation: Bunrodea (Guard)" < -1
+	
+	on offer
+		"bunrodea: guard rep" = "reputation: Bunrodea (Guard)"
+		"bunrodea: megasa rep" = "reputation: Bunrodea (Megasa)"
+		"bunrodea: erabu rep" = "reputation: Bunrodea (Erabu)"
+		"bunrodea: normal rep" = "reputation: Bunrodea"
+		conversation
+			"当你走下飞船时，一艘小型外星飞船骤然在正前方解除隐形，毫无征兆地现出身形，着实令你大吃一惊。两名体态优雅、形似螳螂的外星生灵走下舷梯，各自手持奇异武器直指于你。它们生有四条纤长的节肢长足与两条手臂；手臂末端虽生着类似手掌的器官，前臂外侧却还延展出奇特的爪状骨甲，将手掌半包覆其中，并用这副结构稳稳扣住武器。你本能地环顾四周，想看看是否还有旁人目击此景——然而此刻已是深夜，在<origin>的主太空港内，放眼望去竟只有你这一名人类。"
+			"	两名异星来客开口对你说话，语声尽是陌生的音节，其间夹杂着密集的喀哒弹响。其中一名发声时带着近乎机械合成的质感，仿佛语音经过了某种声码器。你定睛细看，发觉它躯体多处似乎经历过义体改造——咽喉、一只眼睛，乃至四足的关节部位，皆显露出非有机的机械结构；而它的同伴体表却全无此类机械修饰的痕迹。"
+			choice
+				"	“你们是怀着和平意愿而来的吗？”"
+				"	“我一个字也听不懂你们在说什么。”"
+				"	“别开枪！我这就带你们去见我们的领袖。”"
+			"	两名外星人彼此对视一眼，低声交谈了几句。随即，其中一人从腰带取下一枚小型装置，直接抛在你面前的地面上。"
+			choice
+				"	（俯身拾起装置。）"
+				"	（闪身寻找掩体。）"
+					goto dodge
+			"	你捡起装置端详，它却骤然在掌心弹开，惊得你脱手将其跌落。装置落地后，立即向上投射出一幅全息星图。你辨认出星图上的几座星系——正是你曾与一支异星舰队交战的空域，而那支舰队的舰型与眼前这艘如出一辙。整片星域之中，独有一座星系被重点高亮标出。两名来客转身登回飞船，舰体旋即再度沉入隐形力场之中；虽然肉眼已无从捕捉，你仍清晰听见引擎点火升空、破空远去的呼啸。"
+				accept
+			label dodge
+			"	你敏捷地闪身躲到座舰后方。几秒过后，空地上响起一声机括弹开的脆响。当你从舰体后探头张望时，两名外星人已然不见踪影，而他们抛在地上的装置正投射出一幅全息星图。你辨认出星图上的几座星系——正是你曾与一支异星舰队交战的空域，而那支舰队的舰型与眼前这艘如出一辙。整片星域之中，独有一座星系被重点高亮标出。异星飞船再度沉入隐形力场之中；虽然肉眼已无从捕捉，你仍清晰听见它升空远去的呼啸。"
+				accept
+	
+	on accept
+		"reputation: Bunrodea" = 0
+		"reputation: Bunrodea (Guard)" = 0
+		"reputation: Bunrodea (Megasa)" = 0
+		"reputation: Bunrodea (Erabu)" = 0
+	
+	on complete
+		"reputation: Bunrodea" = 10
+		conversation
+			"刚一切入大气层，两艘庞大的异星战舰便在左右翼伴飞护航，引导你穿越大气降至地表，将你带往一处指定的着陆区。走下舷梯时，迎接你的是两名与在<origin>惊扰过你的来客身形相仿的外星人，连手中握持的武器也一模一样。"
+			"	你趁隙环顾四周，发现自己正置身于一座宏阔无比的巨型都市腹地。比人类星域任何造物都更为高耸的摩天巨塔连绵至天际线尽头，却绝无半分笨重压抑之感——周遭楼宇的建筑线条反而透着一种冷峻优雅的几何美感。正前方矗立着一座宫殿般的巍峨建筑，数量惊人的层层石阶一路攀升，直通向高处的宏伟正门。"
+			"	你刚向前迈出一步，其中一名外星人便晃动着手中的武器出声喝止，你立刻会意，眼下绝非擅自走动的时候。另一名则对着通讯装置说了几句，随后直接在原地坐下，并抬手示意你也照做。你隐约预感到，这场等待恐怕不会太短。"
+			choice
+				"	（原地坐下。）"
+					goto sit
+				"	（转身返回飞船。）"
+			"	你转身走回座舰，外星人并未上前阻拦。你决定重启飞船强行升空，可就在你试图激活反重力斥力引擎的瞬间，舱外骤然传来一阵低沉刺耳的嗡鸣。透过最近的舷窗望去，只见外星人已将一辆不知名的特种载具驶至你舰旁，车体正激荡着高频能量的震颤。你全力拉杆尝试起飞，飞船的斥力引擎却纹丝不动，丝毫未能离地半寸——那辆载具似乎正将周边所有反重力斥力装置强行压制锁死。"
+			choice
+				"	（调转炮塔轰击那辆载具。）"
+					to display
+						"flagship base attribute: turret mounts" > "flagship attribute: turret mounts"
+				"	（离开飞船，随外星人一同坐下等待。）"
+					goto leave
+			action
+				"reputation: Bunrodea" = -10
+				"reputation: Bunrodea (Guard)" = -10
+				"reputation: Bunrodea (Megasa)" = -10
+				"reputation: Bunrodea (Erabu)" = -10
+			"	你将一座炮塔转向那辆载具悍然开火，紧接着猛拉操纵杆强行升空。那一击或许彻底摧毁了载具，或许成功扰乱了它的压制场——你的飞船骤然挣脱束缚，迅猛攀升直入大气层。不过，这群外星人显然对你的举动极为不满：雷达屏幕上，数艘敌舰的火控锁定信号已然亮起。"
+				flee
+			label leave
+			"	你走出飞船，坐在登舰舷梯上。那两名监视着你的外星卫兵对你方才企图逃离的举动似乎毫不在意。"
+				goto intro
+			label sit
+			"	你在座舰的登舰舷梯上落座，在等待中静静眺望周遭异星都市的景致。"
+			label intro
+			"	不知过了多久，你抬眼望向宫殿高阶，注意到一个六肢生灵正从上方缓缓下行，其体态与看守你的螳螂状外星人截然不同。待它慢吞吞地走完最后几级台阶，守在一旁的外星卫兵立刻肃然立正。你不禁暗忖：难道刚才这一整段漫长的等待，不过就是在等这位外星使者走完这段漫长的台阶？"
+			"	那名生灵六肢着地向你行来，直至距你仅剩几步之遥时，才用后两条腿直立起身。它体格颇为矮小，完全直立也勉强只及你的下巴高度；它生着一双圆溜溜的大眼睛和一只硕大球状的鼻子，四条手臂向外平展，亮出光洁的掌心。除却面部与手掌，它浑身覆盖着一层薄薄的金棕色短毛。接着，它开口发声。你听不懂它在说什么，只听它似乎在逐一轮换各种迥异的语言，每说完一句便略作停顿——因为每一句话的音律与前一句都大相径庭。就在这时，它突然字正腔圆地吐出一句：“你好。”——这突如其来的清晰问候令你猛然一震。"
+			choice
+				"	“你好？”"
+				"	“等等，把刚才那句话再说一遍。”"
+			label loop
+			"	“你好，”这名异星生灵重复道，“你好。你好。你好。”它接连不断地念叨着。"
+			choice
+				"	“你还会说别的吗？”"
+				"	“你怎么会懂我的语言？”"
+					goto language
+				"	“你好。”"
+					goto loop
+			"	“你还会说别的吗？”它原封不动地复述了一遍。"
+				goto human
+			label language
+			"	“你怎么会懂我的语言？”它原封不动地复述了一遍。"
+			label human
+			"	“人类？”它试探着问道。"
+			choice
+				"	“是的，我是人类。”"
+				"	“你究竟是什么生物？”"
+			"	“人类，”它笃定地自言自语道，“人类。人类。人类。”它一边反复念叨，一边环顾四周，仿佛正从记忆深处搜寻着某个尘封的词条。“一百……年前。人类。”它说道。"
+			choice
+				"	“我不是第一个来到这里的人类？”"
+				"	“你说的‘一百年前’是什么意思？”"
+			"	“人类访客，很多年前的事了，”它答道，“无关紧要。女王陛下要见你。”随即，它用螳螂状外星人能听懂的语言说了几句。卫兵挥手示意你跟上，那名矮小外星使者则转身重新踏上宫殿长阶。你有种强烈的预感——接下来的半小时恐怕绝不好过。"
+			"	当你终于攀至宫殿长阶顶端时，早已筋疲力尽；而同行的几名外星生灵却仿佛方才根本不费吹灰之力，毫无半分疲态。"
+			"	外星卫兵领着你步入宫殿，穿过一条条装潢典雅的长廊。走廊两侧陈列着大理石雕像与画作，似乎描绘着这个外星种族历史上的重要人物与事件；可惜他们不容你驻足细看，你根本无暇端详其中任何一件。"
+			"	一行人最终来到一扇繁复华丽的门扉前。卫兵推开大门，门后显然便是女王的御前大厅——那是一座狭长深邃的殿堂，两侧镶嵌着绚丽的彩绘玻璃高窗；尽头端坐于疑似王座之上的，便是异星女王。女王同样属于螳螂状种族，体型却比押送你的卫兵宏伟得多。"
+			"	当你走近时，那名矮小生灵向女王禀报了几句，女王随即作答。小生灵转向你，开口充当传译。"
+			branch royalty
+				"bunrodea: erabu rep" < 1
+			branch guard
+				"bunrodea: guard rep" < -1
+			branch civi
+				"bunrodea: normal rep" < 1
+			"	“听说你曾袭击过我的一名梅加萨。”"
+			choice
+				"	“你的什么？”"
+					goto megasa
+				"	“我当时只是在自卫。”"
+					goto lie
+				"	“确有此事，我为此致歉。”"
+					goto apologize
+				"	“好吧，那又怎样？”"
+					goto and
+			
+			label civi
+			"	“听说你曾袭击过我的一名平民。”"
+			choice
+				"	“我当时只是在自卫。”"
+					goto lie
+				"	“确有此事，我为此致歉。”"
+					goto apologize
+				"	“好吧，那又怎样？”"
+					goto and
+			
+			label guard
+			"	“听说你曾与我的一名护卫交战。”"
+			choice
+				"	“我当时只是在自卫。”"
+					goto defending
+				"	“嘿，那是他们自找的——是他们先向我开火的。”"
+					goto attacked
+				"	“确有此事，我为此致歉。”"
+					goto apologize
+				"	“好吧，那又怎样？”"
+					goto and
+			
+			label royalty
+			"	“听说你曾袭击过我的一名埃拉布。”"
+			choice
+				"	“你的什么？”"
+					goto erabu
+				"	“我当时只是在自卫。”"
+					goto lie
+				"	“确有此事，我为此致歉。”"
+					goto apologize
+				"	“好吧，那又怎样？”"
+					goto and
+			
+			
+			label erabu
+			"	小生灵替你传译时，女王似乎发出了一阵奇特的喀哒笑声。“埃拉布乃是我疆土之上的贵族阶层，冒犯他们乃是重罪，”译员传达着女王的威严话语，“你还有何话可说？”"
+				goto rechoice
+			
+			label megasa
+			"	小生灵替你传译时，女王似乎发出了一阵奇特的喀哒笑声。“梅加萨乃是我族之中地位最低微的阶层，但终究仍是我理应庇护的子民，”译员传达着女王的威严话语，“你还有何话可说？”"
+			
+			label rechoice
+			choice
+				"	“无论对方是谁，我当时都只是正当防卫。”"
+					goto lie
+				"	“好吧，那么我为此致歉。”"
+					goto apologize
+				"	“好吧，那又怎样？”"
+					goto and
+			
+			label defending
+			"	小生灵替你传译时，女王似乎发出了一阵奇特的喀哒笑声。“不错，我的皇家卫队确实有些……急于护主，对此我向你致歉，”译员同步转述着女王的话语，“可若连未知威胁都不去阻拦，我的皇家卫队又岂算尽忠职守？话虽如此，他们在甄别真正威胁时或许确实该多几分耐心。我本该惩戒那些鲁莽的当事者，但看起来，那些轻慢了你的人，你自己早就替我教训过了。”"
+				goto slighted
+			
+			label attacked
+			"	小生灵替你传译时，女王似乎发出了一阵奇特的喀哒笑声。“自找的，你是这么说的吗？”译员同步转述着女王的话语，“可若连未知威胁都不去阻拦，我的皇家卫队又岂算尽忠职守？话虽如此，他们在甄别真正威胁时或许确实该多几分耐心。我本该惩戒那些鲁莽的当事者，但看起来，那些轻慢了你的人，你自己早就替我教训过了。”"
+				goto slighted
+			
+			label lie
+			"	小生灵替你传译时，女王蓦然起身走下王座，步步逼近到你身前。她舒展四足，居高临下地俯视着你，高大身躯足有你身高的两倍以上。她沉声开口，译员紧随传译：“敢在至高王权面前如此轻慢撒谎，你若非胆大包天，便是愚不可及。”女王转身走回王座：“仅此一次，我予你宽恕。但下一次，你绝不会再有这般好运。”"
+				goto threatened
+			
+			label and
+			"	小生灵替你传译时，女王蓦然起身走下王座，步步逼近到你身前。她舒展四足，居高临下地俯视着你，高大身躯足有你身高的两倍以上。她沉声开口，译员紧随传译：“敢在至高王权面前如此轻慢放肆，你若非胆大包天，便是愚不可及。”女王转身走回王座：“仅此一次，我予你宽恕。但下一次，你绝不会再有这般好运。”"
+				goto threatened
+			
+			label apologize
+			"	小生灵替你传译时，女王的神态仿佛浮现出一丝笑意。“一句致歉。真是……出乎意料的回应，”译员继续转述着女王的话语，“寻常冒犯了女王之人，总是极力为自己开脱辩解。你的道歉，我接受了。”"
+			"	女王向一名近卫抬手示意，并交代了一番译员并未转译的话。随后她望向你开口，译员随声传译：“既然你已致歉，我便准你留下一命。我已下令卫队不再对你采取敌对行动，你也获准在我疆域内少数几颗星球往来停靠。但此举仅仅是为了防止你再生事端，并容你在途经我方星系时补充燃料。你的到来仅止于被容忍，绝非受欢迎。现在，请退出我的宫廷。”"
+				goto end
+			
+			label threatened
+			"	女王向一名近卫抬手示意，并交代了一番译员并未转译的话。随后她望向你开口，译员随声传译：“既然我已对你网开一面，便准你留下一命。我已下令卫队不再对你采取敌对行动，你也获准在我疆域内少数几颗星球往来停靠。但此举仅仅是为了防止你再生事端，并容你在途经我方星系时补充燃料。你的到来仅止于被容忍，绝非受欢迎。现在，请退出我的宫廷。”"
+				goto end
+			
+			label slighted
+			"	女王向一名近卫抬手示意，并交代了一番译员并未转译的话。随后她望向你开口，译员随声传译：“既然是我的卫队失礼在先，我便准你留下一命。我已下令卫队不再对你采取敌对行动，你也获准在我疆域内少数几颗星球往来停靠。但此举仅仅是为了防止你再生事端，并容你在途经我方星系时补充燃料。你的到来仅止于被容忍，绝非受欢迎。现在，请退出我的宫廷。”"
+			
+			label end
+			"	你在护送下退出王座大殿，那名矮小生灵叮嘱你一回到飞船便立刻离境。走出宫殿，你望着眼前避无可避的漫长石阶，不由深深吸了一口气，准备迎接那段漫长的下行之路。"
+				launch
