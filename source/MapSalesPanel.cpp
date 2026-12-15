@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "CategoryType.h"
 #include "Command.h"
 #include "DialogPanel.h"
+#include "text/DisplayLabel.h"
 #include "text/DisplayText.h"
 #include "Drawable.h"
 #include "shader/FillShader.h"
@@ -358,7 +359,7 @@ bool MapSalesPanel::DrawHeader(Point &corner, const string &category)
 
 	const Color &textColor = *GameData::Colors().Get(hide ? "medium" : "bright");
 	const Font &bigFont = FontSet::Get(18);
-	bigFont.Draw(category, corner + Point(30., 15.), textColor);
+	bigFont.Draw(CjkDisplay::Label(category), corner + Point(30., 15.), textColor);
 	AddZone(Rectangle::FromCorner(corner, Point(WIDTH, 40.)), [this, category](){ ClickCategory(category); });
 	corner.Y() += 40.;
 

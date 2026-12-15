@@ -3058,7 +3058,7 @@ void Engine::DoCollection(Flotsam &flotsam)
 					: CjkDisplay::ObjectLabel("outfit", outfit->DisplayName(), outfit->PluralName())) + ".";
 	}
 	else
-		commodity = flotsam.CommodityType();
+		commodity = CjkDisplay::ObjectLabel("commodity", flotsam.CommodityType());
 
 	// If an ordinary commodity or harvestable was collected, describe it in
 	// terms of tons, not in terms of units.

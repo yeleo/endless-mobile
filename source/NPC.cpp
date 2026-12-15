@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "DataNode.h"
 #include "DataWriter.h"
 #include "DialogPanel.h"
+#include "text/DisplayLabel.h"
 #include "Fleet.h"
 #include "GameData.h"
 #include "Government.h"
@@ -704,7 +705,7 @@ NPC NPC::Instantiate(const PlayerInfo &player, map<string, string> &subs, const 
 	if(!result.ships.empty())
 	{
 		subs["<npc>"] = result.ships.front()->GivenName();
-		subs["<npc model>"] = result.ships.front()->DisplayModelName();
+		subs["<npc model>"] = CjkDisplay::ObjectLabel("ship", result.ships.front()->DisplayModelName());
 	}
 	// Do string replacement on any dialog or conversation.
 	result.dialog = dialog.Instantiate(subs);

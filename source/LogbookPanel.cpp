@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Alignment.h"
 #include "Color.h"
 #include "Date.h"
+#include "text/DisplayLabel.h"
 #include "text/DisplayText.h"
 #include "shader/FillShader.h"
 #include "text/Font.h"
@@ -409,7 +410,7 @@ void LogbookPanel::DrawLogbook()
 			FillShader::Fill(pos + highlightOffset - Point(1., 0.), highlightSize + Point(0., 2.), lineColor);
 			FillShader::Fill(pos + highlightOffset, highlightSize, backColor);
 		}
-		font.Draw(name, pos + textOffset, bright);
+		font.Draw(CjkDisplay::Label(name), pos + textOffset, bright);
 		pos.Y() += LINE_HEIGHT;
 		selectionZones.emplace_back(Rectangle::FromCorner(zoneStart, zoneSize), make_pair(name, section.back().first));
 		if(selection.first != name || !isExpandable)
@@ -423,7 +424,7 @@ void LogbookPanel::DrawLogbook()
 				FillShader::Fill(pos + highlightOffset - Point(1., 0.), highlightSize + Point(0., 2.), lineColor);
 				FillShader::Fill(pos + highlightOffset, highlightSize, backColor);
 			}
-			font.Draw(pageName, pos + textOffset, medium);
+			font.Draw(CjkDisplay::Label(pageName), pos + textOffset, medium);
 			pos.Y() += LINE_HEIGHT;
 			selectionZones.emplace_back(Rectangle::FromCorner(zoneStart, zoneSize), make_pair(name, pageName));
 		}
@@ -458,7 +459,7 @@ void LogbookPanel::DrawLogbook()
 		if(page.type == PageType::DATE)
 			mainFont.Draw({entry.heading, layout}, pos + Point(0., textOffset.Y()), dim);
 		else
-			mainFont.Draw(entry.heading, pos + textOffset, bright);
+			mainFont.Draw(CjkDisplay::Label(entry.heading), pos + textOffset, bright);
 		pos.Y() += LINE_HEIGHT;
 		pos.Y() += entry.body.Draw(pos, wrap, medium);
 

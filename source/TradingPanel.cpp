@@ -189,7 +189,7 @@ void TradingPanel::Draw()
 
 		bool isSelected = (i++ == selectedRow);
 		const Color &color = (isSelected ? selected : unselected);
-		font.Draw(commodity.name, Point(minX + nameX, y), color);
+		font.Draw(CjkDisplay::ObjectLabel("commodity", commodity.name), Point(minX + nameX, y), color);
 
 		if(price)
 		{

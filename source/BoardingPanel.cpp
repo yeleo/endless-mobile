@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "CargoHold.h"
 #include "Depreciation.h"
 #include "DialogPanel.h"
+#include "text/DisplayLabel.h"
 #include "text/DisplayText.h"
 #include "shader/FillShader.h"
 #include "text/Font.h"
@@ -194,7 +195,9 @@ void BoardingPanel::Draw()
 
 		// Color the item based on whether you have space for it.
 		const Color &color = item.CanTake(*you) ? isSelected ? bright : medium : dim;
-		font.Draw(item.Name(), pos, color);
+		const string displayName = item.GetOutfit() ? CjkDisplay::ObjectLabel("outfit", item.Name())
+			: CjkDisplay::ObjectLabel("commodity", item.Name());
+		font.Draw(displayName, pos, color);
 		font.Draw({item.Value(), {tableWidth - sizeColWidth - iconOffset, Alignment::RIGHT}}, pos, color);
 		font.Draw({item.Size(), {tableWidth - iconOffset, Alignment::RIGHT}}, pos, color);
 	}

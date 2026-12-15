@@ -1593,3 +1593,115 @@ tip "display label: % firing hull / shot:"
 tip "display label: % firing shields / shot:"
 	"% 开火护盾消耗 / 发："
 
+# Logbook section categories and faction headers (preserving log save keys in data/)
+tip "display label: Factions"
+	"阵营势力"
+
+tip "display label: People"
+	"关键人物"
+
+tip "display label: Minor People"
+	"邂逅人物"
+
+tip "display label: Alphas"
+	"阿尔法叛军"
+
+tip "display label: Arachi"
+	"阿拉奇"
+
+tip "display label: Archons"
+	"执政仲裁者"
+
+tip "display label: Avgi"
+	"阿夫吉"
+
+tip "display label: Avgi Consonance"
+	"阿夫吉·谐音派"
+
+tip "display label: Avgi Dissonance"
+	"阿夫吉·失谐派"
+
+tip "display label: Builders"
+	"筑造者"
+
+tip "display label: Coalition"
+	"联合体"
+
+tip "display label: Drak"
+	"德拉克"
+
+tip "display label: Free Worlds"
+	"自由世界"
+
+tip "display label: Gegno"
+	"格格诺"
+
+tip "display label: Hai"
+	"海伊族"
+
+tip "display label: Heliarchs"
+	"执政官团"
+
+tip "display label: Incipias"
+	"因西皮亚斯"
+
+tip "display label: Ka'het"
+	"卡赫特"
+
+tip "display label: Kimek"
+	"基梅克"
+
+tip "display label: Korath"
+	"科拉斯"
+
+tip "display label: Lunarium Redoubt"
+	"月隐会堡垒"
+
+tip "display label: Navy Intelligence"
+	"海军情报部"
+
+tip "display label: Oathkeepers"
+	"守誓派"
+
+tip "display label: Pirates"
+	"星际海盗"
+
+tip "display label: Pug"
+	"帕格族"
+
+tip "display label: Quarg"
+	"夸格族"
+
+tip "display label: Remnant"
+	"遗民"
+
+tip "display label: Republic"
+	"共和国"
+
+tip "display label: Rulei"
+	"鲁雷伊"
+
+tip "display label: Saryds"
+	"萨里德"
+
+tip "display label: Sheragi"
+	"谢拉吉"
+
+tip "display label: Successors"
+	"继业者"
+
+tip "display label: Syndicate"
+	"辛迪加"
+
+tip "display label: Twilight Guard"
+	"暮光守卫"
+
+tip "display label: Unfettered Hai"
+	"海伊（放逐派）"
+
+tip "display label: Void Sprites"
+	"虚空精灵"
+
+tip "display label: Wanderers"
+	"漫游者"
+

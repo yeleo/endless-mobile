@@ -1651,18 +1651,18 @@ Mission Mission::Instantiate(const PlayerInfo &player, const shared_ptr<Ship> &b
 	map<string, string> subs;
 	GameData::GetTextReplacements().Substitutions(subs);
 	substitutions.Substitutions(subs);
-	subs["<commodity>"] = result.cargo;
+	subs["<commodity>"] = CjkDisplay::ObjectLabel("commodity", result.cargo);
 	subs["<tons>"] = Format::MassString(result.cargoSize);
 	subs["<cargo>"] = Format::CargoString(result.cargoSize, subs["<commodity>"]);
 	subs["<bunks>"] = to_string(result.passengers);
 	subs["<passengers>"] = (result.passengers == 1) ? "passenger" : "passengers";
 	subs["<fare>"] = (result.passengers == 1) ? "a passenger" : (subs["<bunks>"] + " passengers");
 	if(player.GetPlanet())
-		subs["<origin>"] = player.GetPlanet()->DisplayName();
+		subs["<origin>"] = CjkDisplay::ObjectLabel("planet", player.GetPlanet()->DisplayName());
 	else if(boardingShip)
 		subs["<origin>"] = boardingShip->GivenName();
 	else if(player.GetSystem())
-		subs["<origin>"] = player.GetSystem()->DisplayName();
+		subs["<origin>"] = CjkDisplay::ObjectLabel("system", player.GetSystem()->DisplayName());
 	subs["<planet>"] = result.destination ? CjkDisplay::ObjectLabel("planet", result.destination->DisplayName()) : "";
 	subs["<system>"] = result.destination ? CjkDisplay::ObjectLabel("system", result.destination->GetSystem()->DisplayName()) : "";
 	subs["<destination>"] = subs["<planet>"] + " in the " + subs["<system>"] + " system";
@@ -1670,25 +1670,32 @@ Mission Mission::Instantiate(const PlayerInfo &player, const shared_ptr<Ship> &b
 	subs["<day>"] = result.deadline.LongString();
 	if(result.paymentApparent)
 		subs["<payment>"] = Format::CreditString(abs(result.paymentApparent));
-	// Stopovers: "<name> in the <system name> system" with "," and "and".
-	auto getDisplayName = [](const auto *const &item)
-	{
-		return item->DisplayName();
-	};
 	if(!result.stopovers.empty())
 	{
 		subs["<stopovers>"] = Format::List<set, const Planet *>(result.stopovers,
 			[](const Planet *const &planet)
 			{
-				return planet->DisplayName() + " in the " + planet->GetSystem()->DisplayName() + " system";
+				return CjkDisplay::ObjectLabel("system", planet->GetSystem()->DisplayName()) + " 星系的 " + CjkDisplay::ObjectLabel("planet", planet->DisplayName());
 			});
-		subs["<planet stopovers>"] = Format::List<set, const Planet *>(result.stopovers, getDisplayName);
+		subs["<planet stopovers>"] = Format::List<set, const Planet *>(result.stopovers,
+			[](const Planet *const &planet)
+			{
+				return CjkDisplay::ObjectLabel("planet", planet->DisplayName());
+			});
 	}
 	// Waypoints and marks: "<system name>" with "," and "and".
 	if(!result.waypoints.empty())
-		subs["<waypoints>"] = Format::List<set, const System *>(result.waypoints, getDisplayName);
+		subs["<waypoints>"] = Format::List<set, const System *>(result.waypoints,
+			[](const System *const &system)
+			{
+				return CjkDisplay::ObjectLabel("system", system->DisplayName());
+			});
 	if(!result.markedSystems.empty())
-		subs["<marks>"] = Format::List<set, const System *>(result.markedSystems, getDisplayName);
+		subs["<marks>"] = Format::List<set, const System *>(result.markedSystems,
+			[](const System *const &system)
+			{
+				return CjkDisplay::ObjectLabel("system", system->DisplayName());
+			});
 
 	// Done making subs, so expand the phrases and recursively substitute.
 	for(const auto &keyValue : subs)

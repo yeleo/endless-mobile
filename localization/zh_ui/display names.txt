@@ -227,3 +227,35 @@ tip "display name: government: Wandering Fleet"
 
 tip "display name: government: Wormhole Alpha"
 	"阿尔法虫洞"
+
+# Display-name translations for core trade commodities (C++ retains English keys).
+
+tip "display name: commodity: Clothing"
+	"纺织衣物"
+
+tip "display name: commodity: Electronics"
+	"电子元件"
+
+tip "display name: commodity: Equipment"
+	"机械设备"
+
+tip "display name: commodity: Food"
+	"食品补给"
+
+tip "display name: commodity: Heavy Metals"
+	"重金属"
+
+tip "display name: commodity: Industrial"
+	"工业原料"
+
+tip "display name: commodity: Luxury Goods"
+	"高档奢侈品"
+
+tip "display name: commodity: Medical"
+	"医疗物资"
+
+tip "display name: commodity: Metal"
+	"常规金属"
+
+tip "display name: commodity: Plastic"
+	"合成塑料"

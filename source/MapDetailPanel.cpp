@@ -752,7 +752,7 @@ void MapDetailPanel::DrawInfo()
 		// Add the click zone for this commodity.
 		clickZones.emplace_back(Rectangle::FromCorner(Point(Screen::Left(), uiPoint.Y()), Point(170, 20)), i);
 
-		font.Draw(commodity.name, uiPoint, color);
+		font.Draw(CjkDisplay::ObjectLabel("commodity", commodity.name), uiPoint, color);
 
 		string price;
 		if(canView && otherIsInhabited)

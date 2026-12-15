@@ -672,7 +672,7 @@ void ShipInfoPanel::DrawCargo(const Rectangle &bounds)
 			if(it.first == selectedCommodity || it.first == hoverCommodity)
 				table.DrawHighlight(backColor);
 
-			table.Draw(it.first, dim);
+			table.Draw(CjkDisplay::ObjectLabel("commodity", it.first), dim);
 			table.Draw(to_string(it.second), bright);
 
 			// Truncate the list if there is not enough space.
@@ -720,7 +720,7 @@ void ShipInfoPanel::DrawCargo(const Rectangle &bounds)
 		for(const auto &it : cargo.MissionCargo())
 		{
 			// Capitalize the name of the cargo.
-			table.Draw(Format::Capitalize(it.first->Cargo()), dim);
+			table.Draw(Format::Capitalize(CjkDisplay::ObjectLabel("commodity", it.first->Cargo())), dim);
 			table.Draw(to_string(it.second), bright);
 
 			// Truncate the list if there is not enough space.
