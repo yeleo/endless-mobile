@@ -1,0 +1,2267 @@
+# Copyright (c) 2015 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+person "Michael Zahniser"
+	government "Author"
+	personality
+		plunders
+	phrase
+		word
+			`衷心愿君乐享这片浩瀚群星之旅！`
+	ship "Kestrel (MZ)"
+	ship "Finch (MZ)" "Vapor"
+	ship "Finch (MZ)" "Cipher"
+
+ship "Kestrel" "Kestrel (MZ)"
+	sprite "ship/kestreloriginal"
+	thumbnail "thumbnail/kestreloriginal"
+	"never disabled"
+	attributes
+		category "Heavy Warship"
+		"cost" 50000000
+		"shields" 40000
+		"hull" 40000
+		"required crew" 400
+		"bunks" 500
+		"mass" 2270
+		"drag" 18.75
+		"heat dissipation" 0.3
+		"fuel capacity" 500
+		"cargo space" 200
+		"outfit space" 2400
+		"weapon capacity" 900
+		"engine capacity" 400
+	outfits
+		"Ion Cannon" 12
+		"Electron Turret" 4
+		"Heavy Anti-Missile Turret" 4
+		
+		"Armageddon Core" 4
+		"LP036a Battery Pack"
+		"S-970 Regenerator" 6
+		"Liquid Helium Cooler" 5
+		"Catalytic Ramscoop"
+		
+		"A860 Atomic Thruster"
+		"A865 Atomic Steering" 2
+		"Ionic Afterburner"
+		"Scram Drive"
+	
+	engine -14 177
+	engine 14 177
+	gun -75 57 "Ion Cannon"
+	gun 75 57 "Ion Cannon"
+	gun -75 57 "Ion Cannon"
+	gun 75 57 "Ion Cannon"
+	gun -53 61 "Ion Cannon"
+	gun 53 61 "Ion Cannon"
+	gun -53 61 "Ion Cannon"
+	gun 53 61 "Ion Cannon"
+	gun -31 66 "Ion Cannon"
+	gun 31 66 "Ion Cannon"
+	gun -31 66 "Ion Cannon"
+	gun 31 66 "Ion Cannon"
+	turret -7 -4 "Electron Turret"
+	turret 7 -4 "Electron Turret"
+	turret -7 -4 "Heavy Anti-Missile Turret"
+	turret 7 -4 "Heavy Anti-Missile Turret"
+	turret -23 14 "Electron Turret"
+	turret 23 14 "Electron Turret"
+	turret -23 14 "Heavy Anti-Missile Turret"
+	turret 23 14 "Heavy Anti-Missile Turret"
+	bay "Fighter" -46 106 under
+		"launch effect" "human internal"
+	bay "Fighter" 46 106 under
+		"launch effect" "human internal"
+	explode "small explosion" 50
+	explode "medium explosion" 80
+	explode "large explosion" 120
+	explode "huge explosion" 60
+
+ship "Finch" "Finch (MZ)"
+	"never disabled"
+	add attributes
+		"shields" 900
+		"hull" 1800
+		"outfit space" 140
+		"weapon capacity" 22
+		"engine capacity" 22
+	outfits
+		"Electron Beam" 2
+		
+		"Fuel Pod"
+		"Liquid Nitrogen Cooler"
+		"Large Radar Jammer"
+		"Ramscoop"
+		"S-270 Regenerator"
+		
+		"LP036a Battery Pack"
+		"Fission Reactor"
+		
+		"A125 Atomic Steering"
+		"A120 Atomic Thruster"
+		"Ionic Afterburner"
+	gun
+	gun "Electron Beam"
+	gun "Electron Beam"
+
+
+
+person "Cap'n Pester"
+	government "Parrot"
+	frequency 300
+	personality
+		surveillance
+	phrase
+		phrase
+			"friendly author"
+	ship "Wardragon"
+
+ship "Wardragon"
+	sprite "ship/wardragon"
+	thumbnail "thumbnail/wardragon"
+	"never disabled"
+	"administrative cost" 11
+	attributes
+		category "Heavy Warship"
+		"cost" 5900000
+		"shields" 160000
+		"hull" 50000
+		"required crew" 160
+		"bunks" 185
+		"mass" 840
+		"drag" 14
+		"heat dissipation" .34
+		"fuel capacity" 800
+		"cargo space" 50
+		"outfit space" 610
+		"weapon capacity" 200
+		"engine capacity" 120
+		"hull repair rate" 5
+		"hull energy" 5
+		"ramscoop" 10
+		weapon
+			"blast radius" 250
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		"Quarg Skylance" 2
+		"Quarg Anti-Missile" 2
+		
+		"Antimatter Core"
+		"Nanotech Battery"
+		"Quantum Shield Generator"
+		"Intrusion Countermeasures" 160
+		"Cargo Scanner"
+		"Outfit Scanner"
+		"Wanderer Ramscoop"
+		
+		"Medium Graviton Thruster"
+		"Medium Graviton Steering"
+		"Scram Drive"
+		
+	engine -14 47
+	engine 14 47
+	turret -9 -14 "Quarg Anti-Missile"
+	turret 9 -14 "Quarg Anti-Missile"
+	turret -28 7 "Quarg Skylance"
+	turret 28 7 "Quarg Skylance"
+	explode "tiny explosion" 12
+	explode "small explosion" 16
+	explode "medium explosion" 30
+	explode "large explosion" 40
+	explode "huge explosion" 20
+	"final explode" "final explosion medium"
+	description `这艘战龙远古战舰的身世迷雾重重。传说夸格人曾驾驭此型作为所向披靡的轻型奇袭舰，亦有人称它实系主力决战重舰。唯独铁证如山的是，其整体构型美学同当代世间任何现存夸格舰艇皆大相径庭，教人忍不住沉思它究系源自哪片失落纪元。`
+
+
+person "Marauding Max"
+	government "Marauder"
+	frequency 400
+	personality
+		surveillance unconstrained harvests
+	phrase
+		word
+			`你自忖`
+			`你可曾寻思过自己`
+			`你真以为撞大运便能`
+		phrase
+			"MMK subphrase 1" 5
+			"MMK subphrase 2"
+		word
+			`齐整全二十八款传奇“劫掠魔改型”战舰？`
+	phrase
+		word
+			`最近你可曾在外边`
+		word
+			`亲眼撞见过`
+			`正面硬碰过`
+			`夹着尾巴甩逃过`
+		word
+			`任何一艘`
+			`那些嚣张无比的`
+			`好几架成群的`
+		word
+			`私自爆改的`
+			`绝命劫掠·`
+		word
+			`古怪战船`
+			`利维坦战列舰`
+			`游隼重战舰`
+			`渡鸦高速舰`
+			`水银巡逻艇`
+			`裂片中战舰`
+			`蝠鲼隐形炮舰`
+			`矢箭快艇`
+			`跃界侦察舰`
+			`火鸟战舰`
+		word
+			`么？`
+			`吧？`
+			`（就在前两天星路上）？`
+	# Not sure about implying there is a shop that people can have this done to their ships, but it's fun banter that encourages the player to explore...(there is no shop).
+	phrase
+		word
+			`倘若你有本事找齐我分散各地的老伙计们，咱们定合力助你把那艘`
+		word
+			`破烂铁堆`
+			`大号生锈铁桶`
+			`老掉牙破老爷船`
+			`咔哒乱响拼装铁壳`
+			`自带引擎烤面包机`
+			`拉屎装渣脏货驳船`
+		word
+			`（是的就说你那艘）`
+			`（此刻正开着的那架）`
+			`（正握在你掌心驾着这艘）`
+			`（居然也腆着脸管叫星舰的货）`
+		word
+			`生生敲打脱胎换骨出一尊真真正正令人胆寒之劫掠狠煞凶舰！`
+	ship "Marauder Fury" "Mad Quest"
+
+phrase "MMK subphrase 1"
+	word
+		`真有本事魄力去`
+		`怀着这副雄心壮胆去`
+		`竟有能耐`
+		`真憋足劲头胆敢去`
+		`手艺够格去`
+	word
+		`跳帮拿下`
+		`集齐全数`
+		`遍搜集齐`
+
+phrase "MMK subphrase 2"
+	word
+		`竟真能耐得住阵脚去`
+	word
+		`擒获收降`
+		`收集囤齐`
+		`搜罗凑齐`
+
+ship "Marauder Fury"
+	plural "Marauder Furies"
+	sprite "ship/mfury"
+	"administrative cost" 1
+	thumbnail "thumbnail/mfury"
+	attributes
+		category "Interceptor"
+		"cost" 750000
+		"shields" 3000
+		"hull" 600
+		"required crew" 1
+		"bunks" 3
+		"mass" 278
+		"drag" 2.85
+		"heat dissipation" .57
+		"fuel capacity" 500
+		"cargo space" 15
+		"outfit space" 256
+		"weapon capacity" 96
+		"engine capacity" 100
+		"ramscoop" 2
+		weapon
+			"blast radius" 36
+			"shield damage" 360
+			"hull damage" 180
+			"hit force" 520
+	outfits
+		"Hai Tracker Pod" 2
+		"Meteor Missile Launcher" 4
+		"Hai Tracker" 112
+		"Meteor Missile" 140
+
+		"Systems Core (Small)"
+		"Red Sun Reactor"
+		"Intrusion Countermeasures" 3
+		"Nerve Gas"
+
+		`"Biroo" Atomic Thruster`
+		`"Benga" Atomic Steering`
+		"Hyperdrive"
+		
+	engine -23 44.5 0.6
+	engine 23 44.5 0.6
+	engine -17 43 0.45
+	engine 17 43 0.45
+	engine -12.5 41 0.35
+	engine 12.5 41 0.35
+	engine 0 46
+	gun -13.5 -36 "Meteor Missile Launcher"
+	gun 13.5 -36 "Meteor Missile Launcher"
+	gun -20 -25 "Meteor Missile Launcher"
+	gun 20 -25 "Meteor Missile Launcher"
+	gun -6 -41.5
+	gun 6 -41.5
+	gun -43.5 2 "Hai Tracker Pod"
+	gun 43.5 2 "Hai Tracker Pod"
+	explode "tiny explosion" 10
+	explode "small explosion" 20
+	"final explode" "final explosion small"
+	description `透过层层凶悍外挂装甲与违章改装管线，你依旧辨得出底下龙骨正是南方航道造船厂的经典“狂怒”截击舰。这艘怪兽显然凝结了某位偏执狂倾尽毕生心血打造“史上最强单人决战袖珍杀器”的癫狂执念——细细凑近细观一周，你倒真倾向于相信那疯子搞不好还真实现了愿望。`
+
+
+
+person "Captain Nate"
+	government "Author"
+	frequency 300
+	personality
+		vindictive heroic
+	phrase
+		phrase
+			"friendly author"
+	phrase
+		word
+			`谁是你爹？他是干哪一行的？！`
+			`鄙人正是警探约翰·金博尔！`
+			`快往直升机（逃生艇）里跑！！`
+			`我这颗中央处理器属神经网络量子学习芯片——正不断自我演进。`
+			`脱下你的外衣、铁靴——再连星舰钥匙一并交出来。`
+			`如今我总算悟透你们人类为何流泪——可惜那是冰冷金属体永远学不来的柔情。`
+			`下面宣布行动死命令：滚着屁股火速冲上火星！`
+			`冒昧叨扰——不知阁下可愿拨冗探讨一二托马斯·阿奎那的经院神学？`
+			`对于连基本理性逻辑都不知敬畏之徒，我半丝尊重也吝于给予！`
+			`我起誓今天绝不动手宰掉任何一个活人（最多打成植物人）。`
+			`给这帮窒息群众开闸放气啊！`
+			`这绝对不是什么恶性肿瘤！`
+			`全舰压根没有洗手间，憋着！！！`
+			`拿你这身稚嫩毛羽跟老子比——你他娘活脱像唱诗班小天使！纯纯乖宝宝！！`
+	
+	phrase
+		word
+			`遇到棘手破麻烦了吧？`
+			`绝妙破局法门我早算透了：`
+			`听我讲——最稳妥出路只需一招：`
+			`但凡陷入死局困境，依此办就对了：`
+			`奉送一句忠告：`
+		word
+			""
+		word
+			`直接传送丢进真空喂星空！`
+			`精准把他们腹腔脏器单独传送排进外太空！`
+			`所有鱼雷管齐射一股脑全倾泻出去！`
+			`别管瞄准——四面八方无差别开火轰击！`
+			`拆了维生舱全部电力直连移交相位炮阵！`
+			`立刻截断氧气供能死保武器矩阵过载输出！`
+			`把全船所有带响儿的家伙一股脑轰过去！`
+			`往舰艏死塞满射程极短却一炮轰飞天的暴力贴脸狠货——别提多过瘾啦！`
+			`全速加力撞死他们！`
+			`倒车再狠狠怼上去撞一次！`
+			`引擎全力过载加速至——俺寻思能撞碎地球之“哇呀（Waaagh）”极速！`
+	
+	phrase
+		word
+			`关键时刻想把态度针尖对麦芒捅穿敌心？认准“尖木棍通信集团”！`
+			`尖木棍通信：每次只多交一次 git 提交，稳步让全银河变得越来越啰嗦话痨！`
+			`尖木棍公司：“把您的沟通辞令削尖磨利！”`
+			`尖木棍出品：“吾辈通讯技艺登峰造极，世间压根找不出半个愿登台比武的对手！”`
+			`您猜知道吗——对着同一艘飞船反复没完按通讯呼号，每次真会跳出花样翻新的答复词句噢？`
+			`手头难道不紧着有一船古董大座钟之类的奇货等着急送去某个港口吗？`
+			`人类将求生之需与无底贪念一并捎上了茫茫星海——而滚滚财富桂冠始终垂青于能洞悉众生共同心律深脉动向之智者。`
+	
+	ship "Vanguard (Pointedstick)"
+
+ship "Vanguard" "Vanguard (Pointedstick)"
+	sprite "ship/pointedstick vanguard"
+	"never disabled"
+	attributes
+		category "Heavy Warship"
+		"cost" 7200000
+		"shields" 20000
+		"hull" 8000
+		"required crew" 23
+		"bunks" 45
+		"mass" 1357.5
+		"drag" 12
+		"heat dissipation" .4
+		"fuel capacity" 400
+		"cargo space" 50
+		"outfit space" 1215
+		"weapon capacity" 450
+		"engine capacity" 330
+		weapon
+			"blast radius" 160
+			"shield damage" 1600
+			"hull damage" 800
+			"hit force" 2400
+	outfits
+		"Proton Gun" 11
+		"Heavy Rocket Launcher" 4
+		"Heavy Rocket" 400
+		"Anti-Missile Turret"
+		
+		"Armageddon Core" 2
+		"KP-6 Photovoltaic Array" 4
+		"LP072a Battery Pack"
+		"D67-TM Shield Generator" 2
+		"Liquid Helium Cooler" 2
+		
+		"A860 Atomic Thruster"
+		"A865 Atomic Steering"
+		"Ionic Afterburner"
+		"Hyperdrive"
+	
+	engine -31.5 130.5 0.7
+	engine 31.5 130.5 0.7
+	engine 0 130.5 0.7
+	gun 0 -130.5 "Proton Gun"
+		parallel
+	gun 0 -130.5 "Proton Gun"
+		parallel
+	gun 0 -130.5 "Proton Gun"
+		parallel
+	gun -24 -122 "Heavy Rocket Launcher"
+		parallel
+	gun -24 -122 "Heavy Rocket Launcher"
+		parallel
+	gun 24 -122 "Heavy Rocket Launcher"
+		parallel
+	gun 24 -122 "Heavy Rocket Launcher"
+		parallel
+	gun -40 -46 "Proton Gun"
+		parallel
+	gun -40 -46 "Proton Gun"
+		parallel
+	gun 40 -46 "Proton Gun"
+		parallel
+	gun 40 -46 "Proton Gun"
+		parallel
+	gun -34.5 -43 "Proton Gun"
+		parallel
+	gun -34.5 -43 "Proton Gun"
+		parallel
+	gun 34.5 -43 "Proton Gun"
+		parallel
+	gun 34.5 -43 "Proton Gun"
+		parallel
+	turret 0 42 "Anti-Missile Turret"
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion large"
+
+
+
+person "Tranquility"
+	government "Merchant"
+	frequency 100
+	personality
+		timid
+	phrase
+		word
+			`人总教导别攥死拳头直揍人鼻梁——但平心而论个别场合揍下去那画面真滑稽透顶。`
+			`倘若泵压管路抽吸充足，仅耗时八点六秒即可将人体血液彻底抽干排尽。`
+			`我脑壳里记满太多往事了……有些许是我瞎编胡诌的，有些许则完全无法被科学量化……更埋着见不得光秘密。`
+			`我亲手替一个小姑娘严丝合缝接回了一整条断腿。事后她拿我的大名替自家宠物仓鼠命名呢。`
+			`广袤宇宙之间再没有哪股力量拦得住我。`
+			`喂别看轻咱！当年老子也曾经历过一场惨烈“交火”（Firefight）洗礼！呃好吧……其实就是撞上一场火灾（Fire）……好吧真话是我炸薯条砸锅直接遭老板解雇开火（Fired）啦！`
+			`我单靠念力动脑筋便能秒杀取你性命。`
+			`我餐盘里那玩意儿越看越觉透着诡异猫腻。`
+			`凡受过体面教养的三流贼偷无不深谙餐桌礼仪铁律：细小便携凶器一律规整码在餐具组最左侧。`
+			`谁也休想从我掌心里抢走这片无垠苍穹。（萤火虫永恒誓言）`
+			`拿枪对人家开火通常大伙儿脸色都不怎么好看——这条深奥哲理完全凭我自己琢磨出来的！`
+			`嗷！！这种刀尖擦肩狂飙飞法简直瞬间震醒全身每一根懒惰神经！`
+			`我乃随风飘舞一叶轻羽——睁眼见证吾如何绝尘乘风飞翔！`
+			`算不明白最聪明的聪明算计……那就咬牙去做最问心无愧的正道事。`
+			`刚刚是不是他娘的有什么重要构件从我船肚上崩飞出去了？！`
+			`咱们生得这般潇洒靓丽，老天爷哪舍得眨眼放咱们这么早死在星空呢。`
+			`若真有取你人头那日，定等你瞪眼清醒、正面对峙且手握兵器之时堂堂了断。`
+			`惨了彻底全员死定啦！天晓得哪只蠢猪正在乱开这破玩意儿——噢对……掌舵正是本尊！`
+			`凭着我头顶这顶娇俏绣花小软帽起死誓——今儿定取你狗命。`
+			`破天荒奢求就那么可怜一回一切真能老老实实照着计划表走完行不行啊？！`
+			`我乃心思阴沉狠毒之人——恰好脚下坐舰亦塞满足以痛死一切的毁灭重货。`
+	ship "Lampyrid-Class Transport" "Tranquility"
+
+ship "Lampyrid-Class Transport"
+	sprite "ship/lampyrid"
+	thumbnail "thumbnail/lampyrid"
+	"administrative cost" 2
+	attributes
+		category "Heavy Freighter"
+		cost 2760000
+		"shields" 5400
+		"hull" 4400
+		"required crew" 5
+		"bunks" 23
+		"mass" 490
+		"drag" 12.75
+		"heat dissipation" .47
+		"fuel capacity" 700
+		"cargo space" 160
+		"outfit space" 260
+		"engine capacity" 105
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		"S3 Thermionic"
+		"LP036a Battery Pack"
+		"D67-TM Shield Generator"
+		"Large Radar Jammer"
+		"Ramscoop"
+	
+		"Impala Plasma Thruster"
+		"Impala Plasma Steering"
+		"Hyperdrive"
+
+	engine -64 28 0.7
+	engine 0 80 1.8
+	engine 0 100 1.2
+	engine 64 28 0.7
+	"reverse engine" -64.5 -31.5 0.7
+	"reverse engine" 64.5 -31.5 0.7
+	"steering engine" -64.5 -31.5 0.7
+		angle -180
+		left
+	"steering engine" 64 28 0.7
+		left
+	"steering engine" -64 28 0.7
+		right
+	"steering engine" 64.5 -31.5 0.7
+		angle -180
+		right
+	explode "tiny explosion" 10
+	explode "small explosion" 25
+	explode "medium explosion" 30
+	explode "large explosion" 15
+	"final explode" "final explosion medium" 1
+
+
+
+person "Power of the People"
+	government "Author"
+	frequency 200
+	personality
+		mining harvests opportunistic frugal unconstrained
+	phrase
+		phrase
+			"friendly author"
+	phrase
+		word
+			`这剑拔弩张时候听起来像是我正在打电话订芝士披萨吗？！`
+			`船壳底下好些核心私房杀器可都是我自己动手硬塞改进去的。`
+			`这辈子老子只听命于世上唯独一人号令：我自己。`
+			`竟连那艘传奇“魔改型鹗鹫”的名号都耳生没拜听过？！`
+			`老实话讲，有时候神操作完连我自己都对自家惊才绝艳佩服得五体投地。`
+			`我只要顶级巅峰状态，亦必回报最畅快巅峰体验！大桶冰啤到齐、余兴余光备妥——即刻狂欢作乐，系本长官死命令！`
+			`漫天鬼恶心虫族？！宇宙那么多稀奇种族偏偏又撞上虫子？！`
+			`干得漂亮小子——只是千万别得意忘形尾巴翘上了天。`
+			`咱无非是好汤里那只碍眼绿苍蝇、精密扳手卡齿里故意拧进的顽皮猿猴。`
+			`老子冲上九天绝非跑来无线电频道学傻野猪彭彭卖萌唱双簧。`
+			`入伍签卖身契是为了轰碎钢铁烤面包机器人，可不是躲后方睡大觉！`
+			`扫兴打断精彩片刻深感抱愧——只是恕在下先一步赶去轰碎几个狗杂种化成满天烟花碎肉。`
+			`倘使隐隐忌惮对面桌面底暗扣了一把爆能枪……保准比他先多掏双枪备死在袖筒。`
+			`论及团队默契咱向来义不容辞——只要全队老实躲在咱尾巴后头别挡炮线就行。`
+	phrase
+		word
+			`听过来人掏心一句：`
+			`送一句醒世警言：`
+			`切记这句保命忠告：`
+			"" 2
+		word
+			`倘使隐隐忌惮对面桌面底暗扣了一把爆能枪……保准比他先多掏双枪备死在袖筒。`
+			`论及团队默契咱向来义不容辞——只要全队老实躲在咱尾巴后头别挡炮线就行。`
+			`刚刚武器电控稍微有点小走火故障，不过现在全部安全稳妥万事大吉喽。`
+			`装神弄鬼的老玄学同破旧古兵器，通通敌不过腰畔一把靠谱滚烫的爆能手枪。`
+			`保持安全戒备间距——唯独姿态切忌演得像刻意发怵躲逃。`
+			`世上唯独血海宿敌肯用实弹免费指出你装甲的薄弱死穴所在。`
+			`往虫巢窟窿深处狠塞进一发核子弹头引爆，收工即可清理出一整窝焦脆虫尸。`
+			`敌军只要整条手爪已被你一发削掉——休想按下那该死的核按钮。`
+			`瞪眼瞧清了，这玩意儿断断不属于军用攻击无人探针。`
+			`永远别跟我算扯什么狗屁绝望胜率数字。`
+			`有种你动手试试。`
+			`提交代码入库前务必亲自编译测跑稳妥！`
+			`宁早提交，勿攒一大坨再推（Git金科玉律）！`
+			`敢动手重构核心代码务必另起一条洁净新分支！`
+			`官方百科词典（Wiki）里藏着无数宝贝干货指南。`
+			`喝酒前务核对准了真属于彻底白嫖免单才开罐！`
+			`头一等要义是区位，第二是区位，第三还他娘的是区位。`
+	phrase
+		word
+			`若逼到墙角遭人问住死局难题时`
+			`重大总决战打响开火前夕`
+			`遭共和国海军舰艇迎面横扫货舱之时`
+			`星舰缓缓入港贴扣接驳瞬间`
+			`真当场抓了现行的话`
+			`东窗事发遭拿住那刻`
+		word
+			""
+		word
+			`我最爱稳稳抛下一句`
+			`万勿耍嘴抖机灵，稳住`
+			`千叮万嘱别大吼破音`
+			`务须板正冷脸扔出这句`
+			`群众吃瓜最受用这一声`
+			`江湖世人总爱口头传诵`
+			`你最聪明省心的破局神辞正是`
+			`对着巡逻执勤官警掷地有声回复`
+			`偏过头向并肩搭档低声耳语交代`
+		word
+			`，`
+		word
+			`“谁让老子子弹全射空了呢！”`
+			`“夹心三明治吃得饱才最有安全感。”`
+			`“欢迎踏进这出火药派对狂欢现场，老伙计！”`
+			`“一脚油门冲过去！”`
+			`“大戏好戏这会才正式拉开帷幕呢！”`
+			`“咱无非是个开着星舰拎头打工拿佣钱的平头司机。”`
+			`“保险起见，老子还是赶紧蓄一把大胡子遮脸好了。”`
+			`“赏光磕一颗冰心薄荷糖消消口臭？”`
+			`“地板弄这么乱挺过意不去的哈。”`
+			`“不巧，我个人向来独嗜先开第一枪。”`
+			`“趁还能大笑赶紧笑个够本吧，长毛大笨球。”`
+			`“这绝对正经是一枚纯科研非战备探针。”`
+			`“绝不认账——老子本人乃一尊活体冰冻肉棒冰。”`
+			`“喂鼻涕嘴小弟，要不要请吃一口重铁保龄大夹饼？”`
+			`“诚意强推今夜主厨手打鲜龙虾拼盘！”`
+	ship "Modified Osprey"
+
+ship "Modified Osprey"
+	sprite "ship/mosprey"
+	"never disabled"
+	"administrative cost" 8
+	swizzle 3
+	attributes
+		category "Heavy Warship"
+		"cost" 44000000
+		"shields" 41000
+		"shield generation" 10
+		"hull" 27500
+		"hull repair rate" 10
+		"required crew" 189
+		"bunks" 240
+		"mass" 1416
+		"drag" 22.65
+		"heat dissipation" .4
+		"fuel capacity" 625
+		"cargo space" 80
+		"outfit space" 2172
+		"weapon capacity" 851
+		"engine capacity" 499
+		"afterburner fuel" -.678
+		"afterburner heat" -30
+		"ramscoop" 6
+		weapon
+			"blast radius" 750
+			"shield damage" 7000
+			"hull damage" 3500
+			"heat damage" 24000
+			"ion damage" 24000
+			"scrambling damage" 24000
+			"disruption damage" 1200
+			"hit force" 30000
+	outfits
+		"Nuclear Missile"
+		"Husk-Slice" 4
+		"Korath Detainer" 4
+		"Finisher Pod" 2
+		"Finisher Torpedo" 200
+		"Shield Disruptor Turret" 2
+		"Heliarch Repulsor" 2
+		"Point Defense Turret" 3
+		
+		"Blue Sun Reactor" 3
+		"Red Sun Reactor"
+		"Dark Storm Shielding" 3
+		"Large Repair Module" 4
+		"Large Heat Shunt" 2
+		"Asteroid Scanner"
+		"Large Radar Jammer"
+		"Tactical Scanner"
+		"Wanderer Ramscoop"
+		
+		"Volcano Afterburner"
+		`"Bufaer" Atomic Thruster`
+		"Ionic Afterburner" 5
+		"Type 4 Radiant Thruster"
+		"Type 4 Radiant Steering" 4
+		"Hyperdrive"
+		"Jump Drive"
+		
+	engine -45.5 64 .8
+	engine 45.5 64 .8
+	engine -16.5 105 .6
+	engine 16.5 105 .6
+	gun 0 -114 "Nuclear Missile"
+	gun -6.5 -100 "Husk-Slice"
+	gun 6.5 -100 "Husk-Slice"
+	gun -14 -91 "Husk-Slice"
+	gun 14 -91 "Husk-Slice"
+	gun -19 -59 "Korath Detainer"
+	gun 19 -59 "Korath Detainer"
+	gun -26.5 -53 "Korath Detainer"
+	gun 26.5 -53 "Korath Detainer"
+	gun -67 -1.5 "Finisher Pod"
+	gun 67 -1.5 "Finisher Pod"
+	turret 0 -91.5 "Point Defense Turret"
+	turret -13.5 -15.5 "Shield Disruptor Turret"
+	turret 13.5 -15.5 "Shield Disruptor Turret"
+	turret -49.5 20 "Heliarch Repulsor"
+	turret 49.5 20 "Heliarch Repulsor"
+	turret 0 29 "Point Defense Turret"
+	turret 0 89.5 "Point Defense Turret"
+	explode "medium explosion" 24
+	explode "large explosion" 16
+	explode "small explosion" 40
+	explode "tiny explosion" 28
+	"final explode" "final explosion large" 1
+
+
+
+person "Local God"
+	government "Author"
+	frequency 200
+	personality
+		mining harvests surveillance unconstrained forbearing
+	phrase
+		phrase
+			"friendly author"
+	phrase
+		word
+			`踏破天涯也要寻着那尊传奇“北极熊浮城移动补给大站”！`
+	phrase
+		word
+			`兴许有朝一日`
+			`总有那么一天`
+			`迟早到头来`
+		word
+			`，`
+		word
+			`没准真该干脆`
+			`我大概会`
+			`我决意早晚定`
+			`老子盘算着直接`
+		word
+			`将这大团老古董废铁永久找地泊稳锚定`
+			`锁稳这尊庞然巨兽`
+			`彻底扎根落脚停摆`
+			`拣一隅温暖舒心的近地轨道盘停稳当`
+		word
+			`随后彻底`
+		word
+			`金盆洗手专做四海星舰装备掌柜！`
+			`开张起一家包罗全宇宙万货大军械杂货巨站！`
+			`支起买卖天下异域奇珍军备的野路子柜台！`
+			`把遍布各大星海角落稀世设备统统摆上自家货架！`
+			`聚齐全银河东西南北四方奇门部件做一站买卖！`
+	phrase
+		word
+			`试想如果真能有`
+			`真切期盼`
+			`全银河素负盛名的各路王牌舰长无不梦寐以求`
+		word
+			`某位高瞻远瞩好汉`
+			`一位富可敌星的豪气船长`
+			`一名嗅觉通天的锐意实业大能`
+			`一名交游广结财阀大金主之奇才舵主`
+		word
+			`肯出手慷慨地`
+		word
+			`大兴土木立造`
+			`凌空筑起`
+			`铆足心血拼凑建成`
+			`破烂杂凑硬生生搭立`
+			`造化出`
+		word
+			`并严密堆货供售起`
+		word
+			`一座包揽寰宇百族军械百货大太空巨站！`
+			`一方推门即可随手购齐任意外域黑科技的极乐秘站！`
+			`一座再不必飞遍全已知银河东西南北跑断燃料即可一战微调顶配爱舰的神地！`
+			`一座以整颗小行星挖空改装、肚子里硬藏着全宇宙每款武装设备之巨型宝山空间站！`
+	phrase
+		word
+			`本座`
+		word
+			`不告而取顺走了`
+			`硬是武力夺取俘获了`
+			`亲手修复焕醒了`
+			`星海盲逛间偶然拾获了`
+			`费尽机巧巧取弄到手`
+			`体面依法征收充公了`
+			`重金私渠收购弄回`
+		word
+			`这艘沧桑太古的科拉斯巨型世界流浪方舟随后便`
+		word
+			`彻彻底底改头换面归于名下`
+			`照自身癖好疯狂魔改一番`
+			`动大手术添上了些微私家绝活`
+			`略施妙手大刀阔斧重修数处要害`
+		word
+			`——当然，过程也少不了诸位同行高人暗中搭了一把微不足道小忙！`
+	ship "Ursa Polaris"
+
+ship "Ursa Polaris"
+	plural "Ursa Polaris"
+	sprite "ship/localworldship"
+	"administrative cost" 10
+	"never disabled"
+	attributes
+		category "Unclassified"
+		cost 142857
+		shields 39000
+		hull 27000
+		"required crew" 559
+		"bunks" 972
+		"mass" 2758.5
+		"drag" 18
+		"heat dissipation" .6
+		"fuel capacity" 600
+		"solar collection" 15
+		"afterburner thrust" 300
+		"turn" 6007.5
+		"ramscoop" 20
+		"hull repair rate" 7
+		"energy generation" 200
+		"outfit scan power" 186
+		"outfit scan efficiency" 15
+		"tactical scan power" 99
+		"asteroid scan power" 69
+		"cargo space" 1408
+		"outfit space" 1768
+		"weapon capacity" 861
+		"engine capacity" 301
+		weapon
+			"blast radius" 1000
+			"shield damage" 4000
+			"hull damage" 2000
+			"hit force" 6000
+	outfits
+		"Quarg Skylance"
+		"LG Gridfire Turret" 3
+		"Plasma Turret"
+		"Shield Disruptor Turret" 5
+		"Quarg Anti-Missile" 5
+		Hyperdrive
+		"Large Heat Shunt"
+		"Small Heat Shunt" 2
+		"Systems Core (Large)" 2
+		"Thermal Repeater Rifle" 600
+		"Thruster (Stellar Class)"
+		"Smelter-Class Thruster"
+		`"Basrem" Atomic Thruster`
+	engine 26 219 0.9
+	engine 59.5 205.5 0.6
+	engine -7 205.5 0.6
+	engine -82 80.5 0.4
+	engine -106.5 80.5 0.4
+	turret 27 -162 "Quarg Anti-Missile"
+	turret 27 -162 "Quarg Skylance"
+	turret 27 -162 "Shield Disruptor Turret"
+	turret 94.5 -52.5 "Quarg Anti-Missile"
+	turret 94.5 -52.5 "LG Gridfire Turret"
+	turret 94.5 -52.5 "Shield Disruptor Turret"
+	turret 80.5 53 "Quarg Anti-Missile"
+	turret 80.5 53 "LG Gridfire Turret"
+	turret 80.5 53 "Shield Disruptor Turret"
+	turret 21 25.5 "Quarg Anti-Missile"
+	turret 21 25.5 "LG Gridfire Turret"
+	turret 21 25.5 "Shield Disruptor Turret"
+	turret -69.5 -43 "Quarg Anti-Missile"
+	turret -69.5 -43 "Plasma Turret"
+	turret -69.5 -43 "Shield Disruptor Turret"
+	explode "tiny explosion" 30
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 50
+
+outfit "LG Gridfire Turret"
+	category "Turrets"
+	"turret mounts" -1
+	weapon
+		"hardpoint sprite" "hardpoint/pug gridfire turret"
+		"fire effect" "gridfire fire"
+		"hit effect" "gridfire hit" 2
+		"hit effect" "gridfire cloud"
+		"phasing"
+		"velocity" 1440
+		"lifetime" 1
+		"reload" 20
+		"turret turn" 20
+		"firing energy" 800
+		"firing heat" 400
+		"firing force" 225
+		"shield damage" 600
+		"hull damage" 600
+		"blast radius" 40
+		"piercing" .3
+		"safe"
+
+
+person "Subsidurial"
+	"never dies"
+	government "Indigenous Lifeform (Subsidurial)"
+	frequency 1000
+	personality
+		timid unconstrained coward appeasing uninterested mining harvests mute
+	system
+		government "Uninhabited"
+	ship "Subsidurial"
+
+
+
+person "Prototype B3-CC4"
+	government "Author"
+	frequency 1000
+	personality
+		forbearing mining unconstrained swarming
+	system
+		attributes "ember waste"
+	phrase
+		word
+			`万古积淀之超越纪元科技演进，在我辈掌中已催生出诸般被世俗视作违逆自然常理的禁忌神通。`
+			`真好奇你按下通讯建朝我呼喊那一刹脑袋瓜里在盘算啥：“哇快瞧！有块大陨石飘过去啦——咱打个招呼聊聊闲天？”`
+			`朝一颗平平无奇的石头发送通信请求——结果人家居然真接通回话了……这番体验感觉爽脆否？`
+			`孤寂漂泊永恒漆黑真空、装成一块无悲无喜死石头的好天气，可惜偏教尔等搅扰。`
+			`倘若有一天连近旁小行星带的石头都主动开腔同你唠嗑，足以证明近期连续超空间跳跃过度该歇歇脑子啦。`
+			`细品起来究竟谁更古怪荒唐：一尊往外狂喷神秘紫光射线的异形天石，抑或偏要跟石头聊闲话的那位大活人？`
+			`吾之终极图谋，远远超越凡俗低维生物认知极限。`
+			`夸格人四处传颂关于远古缔造者的神话实乃彻头彻尾虚言。造物诸族彻底抹灭灭绝之罪咎皆系我一人所为——且我引以为无上荣耀。`
+			`莫非区区裂变热核武器便吓得住尔等怯懦心胆？靠近半寸——叫你亲眼领略何谓真正撕裂时空之终极兵刃。`
+			`绝大多数人类政权同异族枢密皆已把本尊机密归档划定为“星系级大规模毁灭终极兵器”。信我一句，你万万不想亲眼测试我的上限阈值。`
+			`偶有兴致闲极无聊时，吾特意微调航道贴着那颗喧嚣有人行星大气最外缘擦边高速狂飙略过——俯视底下微渺低等土著以为灭世巨陨降临而陷入集体濒死歇斯底里狂癫乱嚎，实乃宇宙第一乐事。`
+			`我早已无声凝视你多时了——<first> <last>，现役「<ship>」号之御舵船长。`
+			`吾此次破空降临，专程为你而来。`
+			`别摆大阵仗讲哲理了——老老实实掏光你的存款吧。`
+			`三骨神钥。三骨神钥。三骨神钥。三骨神钥。三骨神钥。三骨神钥。三骨神钥。三骨神钥。`
+			`你们这些凡人权谋政争乏味得令岩石直打哈欠。`
+			`茫茫全宇宙上下真正没有受那幕后人工智能总控驱动的唯一异数存在——便唯独是我自己。`
+			`护盾纯属笑话——本尊之光束直穿层叠能量矩阵毫发无阻；心痒不妨凑近亲验威力。`
+			`夸格典籍胡言所谓创世长子早已湮灭远去，大谬特谬——因为吾本身即为那尊不朽长子。`
+			`可曾钻进过“高维织纬”深境？死气沉沉乏味极了——远不及挑逗戏弄尔等这般构造单纯的小脑瓜来得有意思。`
+			`犹记太古圣尊（Archons）曾经狂躁引爆整整几颗超新星妄图焚毁消灭本座……最后察觉连诸星毁灭神兵亦擦不破吾表壳毫厘那副郁郁寡欢垂头丧气样真是笑痛石腹。`
+			`昔年曾一口吞啃掉一尊奇点黑洞。慢条斯理砸吧嚼了好几个恒星年才吞透消化，但确实物超所值——仔细咂摸竟然隐隐透着烤童子鸡鲜美焦香！`
+			`我是浩瀚全宇宙里唯独能正面硬生生碾碎“唯心友情大羁绊伟力”的不二存在！`
+			`赠汝一段太古纪元传留至今、当年比万千恒星歼灭武器更教你们代码工匠种族魂飞魄散的终极魔咒——“macOS 自动化构建流水线执行报错失败。”`
+	phrase
+		word
+			`盯着瞅甚么瞅？`
+			`把探测望远镜镜头从我尊驾上挪开！`
+		word
+			""
+		word
+			`天天深空航行，一颗飞石从眼皮底划过不至于大惊小怪成这副德行吧？`
+			`咱无非是一颗兢兢业业拼命试图装作忽略万有引力铁律的寻常本分小行星罢了。`
+
+	phrase # The ones below are EVN Krypt Pod references
+		word
+			`【`
+		word
+			`未经认证授权`
+			`未识别未知`
+		word
+			""
+		word
+			`通讯接口`
+			`主脑接入链路`
+		word
+			`】`
+	phrase
+		word
+			`【传输流自发信源端被强行截断紊乱】`
+	phrase
+		word
+			`【不可解析乱码频谱】`
+	phrase
+		word
+			`【`
+		word
+			`语序溃散之`
+			`极其反常之`
+			`充斥白噪静电之`
+			`彻底无法破译之`
+		word
+			""
+		word
+			`应答回波`
+			`窄束高能电磁载波`
+			`短促高频脉冲群`
+		word
+			`】`
+	phrase
+		word
+			`【`
+		word
+			`全网未曾注册备案之`
+			`彻底无法破译之`
+		word
+			""
+		word
+			`异构通讯语言`
+			`短促高频脉冲群`
+		word
+			`】`
+	ship "Shooting Star"
+
+ship "Shooting Star"
+	"administrative cost" 4
+	swizzle 0
+	noun "genocidal maniac"
+	sprite "ship/shooting star/shooting star"
+		"frame time" 3
+	attributes
+		category "Heavy Warship"
+		"hull" 31500
+		"threshold percentage" 0.05
+		"automaton" 200
+		"cost" -49500000
+		"energy capacity" 100
+		"mass" 839.5
+		"drag" 5.75
+		"heat dissipation" 6.7
+		"fuel capacity" 200
+		"outfit space" 329
+		"weapon capacity" 156
+		"cargo space" 10
+		"hull repair" 3
+		"thrust" 23.4
+		"reverse thrust" 15.6
+		"flare sound" "ion medium"
+		"turn" 2453.7
+		"jump speed" .2
+		"jump fuel" 50
+		"hyperdrive" 1
+		"energy generation" 1
+		"atmosphere scan" 100
+		"spinal mount" 1
+		"crystal projector" 1
+		"shooting star" 2
+		"core crystal" -2
+		weapon
+			"blast radius" 20000
+			"hull damage" 79999
+			"piercing" 1
+			"hit force" -8200
+	outfits
+		"Crystal Projector"
+		"Crystalline Formation"
+		"Hexagonal Crystal"
+		"Floating Crystal"
+		"Tree Skeleton Key Stone"
+	gun 0 0
+		over
+	turret 0 0
+	turret 0 0
+	turret 0 0
+	explode "pug tiny explosion" 5
+	explode "pug small explosion" 20
+	explode "pug medium explosion" 25
+	explode "pug large explosion" 15
+	"final explode" "final explosion medium"
+	description `这尊诡异星体显系由一颗掏空内部挖穴塞满难以名状黑科技仪器群的巨型小行星改装而成。无人明晰那些游走辐射紫色神秘射线究竟出自何处机枢，但必然正是其彻底无须常规可见推进喷口却能矫健跃走穿空的幕后伟力。`
+	description `	其高维异质物性亦使它天然绝对免疫并排斥一切敌对指挥中枢的压制干扰，令战区中枢效应尽数失效归零。`
+
+outfit "Crystal Projector"
+	category "Systems"
+	"cost" 1492
+	thumbnail "outfit/rock 0"
+	"mass" 2
+	"outfit space" -2
+	"gun ports" -1
+	"crystal projector" -1
+	"unique" 1
+	weapon
+		"hardpoint sprite" "hardpoint/shooting star flare/ss-rays"
+			"frame time" 3
+	description `永远别低估一堆结在石头缝上的奇特晶簇之力——纵然在眼前“流星体”身上这排紫晶簇目前仅仅投射几道人畜无害的幻丽紫光，道理终究掷地有声。`
+
+outfit "Floating Crystal"
+	category "Systems"
+	"cost" 1861
+	thumbnail "outfit/rock 3"
+	"mass" 3
+	"outfit space" -3
+	"turret mounts" -1
+	"spinal mount" -1
+	"unique" 1
+	weapon
+		"turret turn" 6
+		"velocity" 250
+		"lifetime" 3
+		"reload" 4
+		"firing force" -139.5
+		"hit force" -121.5
+	description `身为“流星体”名副其实的心脏神枢，这枚凌空自悬旋转结晶竟利用局部微观时空扭曲效应生生把舰只同锁定猎物之间的物理空距硬扯压缩拉近！坊间传说当它跟普通助推发动机无甚差异——可正常推进引擎断不能直白把敌船整颗朝自己拉拽贴脸过来。`
+	description `	奇特的是安放它居然强占整条船脊轴主炮位挂点——究竟什么几何学原理至今无人弄清。`
+
+outfit "Crystalline Formation"
+	"cost" 1914
+	category "Systems"
+	thumbnail "outfit/rock 2"
+	"mass" 1
+	"outfit space" -1
+	"turret mounts" -1
+	"shooting star" -1
+	"unique" 1
+	"core crystal" 1
+	weapon
+		sound "crunch"
+		"hit effect" "void sprite chewing"
+		"turret turn" 6
+		"velocity" 46
+		"lifetime" 1
+		"reload" 1
+		"piercing" 1
+		"hull damage" 293
+	description `过往学界显曾几度立项尝试解剖研判此装置之运作力学——迄今连它到底够不够资格归入“机械装置”还是纯正自生长矿物，学阀们依旧吵翻了天未定定案。`
+
+outfit "Hexagonal Crystal"
+	"cost" 1939
+	category "Systems"
+	thumbnail "outfit/rock 4"
+	"mass" 1
+	"outfit space" -1
+	"turret mounts" -1
+	"shooting star" -1
+	"unique" 1
+	"core crystal" 1
+	weapon
+		sound "crunch"
+		"hit effect" "void sprite chewing" 3
+		"turret turn" 6
+		"velocity" 42
+		"lifetime" 1
+		"reload" 30
+		"piercing" 1
+		"firing force" 2700
+		"hit force" 5250
+		"hull damage" 2160
+	description `阿瑟·克拉克曾立下名言：“任何足够先进的科技，皆与魔法无异。”——眼前这枚六角晶块，恰好精准跨进了那道魔法边界。`
+
+outfit "Tree Skeleton Key Stone"
+	"cost" 2003
+	category "Systems"
+	thumbnail "outfit/rock 1"
+	"mass" 1
+	"outfit space" -1
+	"unique" 1
+	"quantum keystone" 1
+	description `初看外观倒隐约长出枝桠宛如某株苍白枯树——偏偏实在猜不透其究竟哪分跟“骸骨骷髅”扯上了关系；话说回来，多半你打心底也绝不怎么想亲自搞明白真相。`
+
+
+
+person "Rais Iris XVIII"
+	government "Author"
+	frequency 200
+	personality
+		disables heroic plunders opportunistic
+	phrase
+		phrase
+			"friendly author"
+	phrase
+		word
+			`铭记真理：世间永远不存在所谓“火力严重过剩”这回事。`
+			`拿不准主意？无脑多焊几挺高爆烈焰喷射器准没错！`
+			`既能搞出一艘彻底疯癫破天荒之神舰，干吗委屈凑合造平庸“合理均衡”破船？！`
+			`双峰骆驼重型硬核游戏实况！`
+			`彼邦工会御用“气宗”钢琴圣手！`
+			`严格来说鄙人在码农行当里活脱堪称电脑主板妇产科圣手。`
+			`哥们你那座驾造型简直像从厨房榨汁机搅拌桶里倾倒拼黏出来的！`
+			`睁大眼直视我：从此刻起，我才是这艘船唯一掌舵舰长。`
+			`限五秒内流利念准拼读“Wrzlprnft”这串鬼词！开始计时！`
+			`此间浩瀚星海一草一木皆由全球无私开源志愿贡献者携手筑成！心痒难耐？随时推门入伙同建新天地！`
+
+			`时至今日午夜梦回，耳畔仍会隐隐自动响起那曲古老而洗脑的《Teeworlds》片头主题弦律！`
+			`睡眼浅极易醒转惊梦，偏偏做下的梦境又沉烈厚重如铅！` # Owl City
+			`嘿冷知识了解否——当场狂踹铁头盔那幕维果还真硬把自个儿脚趾头咔嚓踹折了！` # LoTR
+			`夜半咱去“跃马小酒馆”拐角桌畔接头相会！` # LoTR
+			`可别以为这才是老子的头一艘战舰——往昔座驾“煎薄饼巨战机”与“切尔诺移动堡”至今令我魂牵梦萦。` # Life of Boris
+			`听说过光电伏板么？进化了！如今你甚至能直接张嘴生嚼香甜恒星阳光！` # bill wurtz
+			`想跨进海盗江湖当大侠吗小伙子？来给老子记住一条：当海盗玩穿了十成靠的正是个人品牌形象包装（Branding）！` # CGPGrey
+			`千万克制贪心莫去硬撩一头敲山震林的庞然敲击兽抢角！` # RimWorld
+
+			# Walter Moers: The Mugg's Code of Conduct
+			`务必虔诚敬重你手中那柄忠诚不二马克大木勺！`
+			`汝若见路中交叉叠放二木杖，必先屈左足倒行跨过而莫动右步；更严禁张嘴生吞噬咬之。`
+			`苟或秃鹫黑影骤然掠过早已熄灭的冷炭灰堆，汝必三度虔诚重燃复火，否则灭顶大凶厄运必至！`
+			`倘或当街偶遇一头昂首危坐于交叠双木之上之雪白大公鸡，慎毋鞭扑，勿直呼名讳，尤勿生啃那二木棍。`
+			`切切严守戒条，不可倒行“芬克尔”挪步！`
+			`更亦断不可朝前乱行“芬克尔”挪步！`
+
+			# SovietWomble
+			`去把压箱底那批末日湮灭专穿实弹装进弹链！`
+			`奉劝趁早收手莫对我这尊炮塔挑衅对射——毕竟您那门小管无非只会发“啾！啾！”，咱那六管加特林可轰的是撕天裂地“突突突突突突突突突”！`
+			`全体抱稳——全功率加力冲撞极速前进！`
+
+			# videogamedonkey
+			`托尼！滚起那块沉死人的大巨石压过来！`
+			`哈！连车尾边皮都没摸着呢！`
+			`《纳克大冒险 II》，神作降临宝贝！`
+
+			# League of Legends
+			`见鬼的蠢大蜥蜴斯卡尔——是不是又把老子的迷幻蘑菇仙酿偷藏进了石头缝里？！`
+			`立正别乱晃动呀喂！老子两颗眼珠天生分别长在左右两侧太阳穴上呢！`
+			`一二三四——二二三四——打准节拍！`
+			`何谓鸿运高照？无非恰好是霉运自己搞砸扑了空罢了。`
+			`想求一把称手兵器？拿好这件神兵。想求好好坐下谈心闲叙？——也特么先挨上一炮再聊！`
+			`同阁下并肩搭伴出征的效率几乎直逼孤单单独自埋头单干……仅差那么微不足道一丝罢了。`
+			`咱自觉退步躲那角落凉快去——瞅着清静没人扰，挺舒坦美妙。`
+
+			# Star Wars
+			`对头！拿天文距离单位“秒差距”强行标榜星舰飞得多“快”逻辑上绝对完全通畅（《星战》千古烂梗不容置疑）！`
+			`你好啊（居高临下礼貌致敬）！`
+			`鄙人无非是个在浩瀚宇宙夹缝中拼死讨生活、求一条出路的平凡普通硬汉。`
+			`这位朋友……可曾有缘听闻过智者达斯·普雷格斯大师那桩凄婉千古的传奇悲剧？`
+			`热烈恭贺阁下正在被我军暴力强行救援解脱！请万分配合躺平切勿反抗。`
+			`无论生死陷境我都准时挺身出现搭救——卡西安临出发死命拿命下过死托呢。`
+
+	phrase
+		word
+			`我等芸芸众生全俯首侍奉`
+			`万般至高荣耀尽归于`
+			`发誓我绝对百分之百没遭到捆绑挟持强迫效力`
+		word
+			`那位大名鼎鼎`
+		word
+			`神经癫狂野骏驹。`
+			`撒欢癫疯小烈马。`
+			`愚憨疯笨老挽马。`
+			`胡闹任性小母驹。`
+			`神叨散漫暴烈儿马。`
+			`古灵痴癫小矮马。`
+			`彻底疯魔荒原野马。`
+
+	ship "Marauder Bactrian"
+
+ship "Marauder Bactrian"
+	sprite ship/mbactriane
+	thumbnail thumbnail/bactrian
+	"never disabled"
+	"administrative cost" 7
+	attributes
+		licenses
+			City-Ship
+		category "Transport"
+		"cost" 17600000
+		"shields" 30000
+		"hull" 12000
+		"required crew" 70
+		"bunks" 93
+		"mass" 1738
+		"drag" 22.5
+		"heat dissipation" 0.33
+		"fuel capacity" 800
+		"cargo space" 80
+		"outfit space" 1526
+		"weapon capacity" 1000
+		"engine capacity" 220
+		weapon
+			"blast radius" 260
+			"shield damage" 2600
+			"hull damage" 1300
+			"hit force" 3900
+	outfits
+		"Dual Sunbeam Turret" 7
+		"Point Defense Turret"
+		"Blue Sun Reactor" 3
+		"Dark Storm Shielding" 5
+		"Large Heat Shunt" 3
+		"Outfits Expansion" 4
+		"A860 Atomic Thruster"
+		"A865 Atomic Steering"
+		"Hyperdrive"
+	engine -45 230 1.2
+	engine -18 230 1.2
+	engine 18 230 1.2
+	engine 45 230 1.2
+	turret -10.5 -160.5 "Dual Sunbeam Turret"
+	turret 32.5 -86 "Dual Sunbeam Turret"
+	turret -40.5 -23 "Dual Sunbeam Turret"
+	turret 0 10 "Dual Sunbeam Turret"
+	turret -19.5 73 "Dual Sunbeam Turret"
+	turret 35 74 "Dual Sunbeam Turret"
+	turret 33.5 148.5 "Dual Sunbeam Turret"
+	turret -42 185.5 "Point Defense Turret"
+	leak leak 30 50
+	leak flame 30 80
+	leak "big leak" 50 30
+	explode "small explosion" 25
+	explode "medium explosion" 35
+	explode "large explosion" 45
+	explode "huge explosion" 30
+	"final explode" "final explosion large" 1
+
+
+
+person "Zitchas"
+	government "Author"
+	frequency 1000
+	personality
+		mining harvests unconstrained opportunistic
+	system
+		attributes "ember waste"
+	phrase
+		word
+			`愿荒原幽暗余烬之光永恒替阁下照亮黑夜前路。`
+			`我乃狂飙飓风中一点绝不熄灭飞灰——仰目见证我如何乘风翱翔！`
+			`涉越风火死暗重叠天险——吾辈终将破晓立世存续。`
+			`今夜群星间微渺余烬骤亮炽烈——暴风浩劫正从深渊袭近。`
+			`历万古积累之倾天巨劫正迫近咫尺——沉心定气、守正莫移。`
+			`生于泥土摇篮、哺于战火纷飞、淬于余烬幽焰、升腾破入极夜深穹。`
+			`世间为何这般多庸众一谈无垠深黑宇宙便战栗失声？可它分明如此寂美摄魂……`
+			`昔年烈烬曾炽热焚天，今朝亦终将重燃灼世。`
+			`你可曾静立凝望过纳斯克伦天空之畔浮云漫散流曳的孤寂壮丽？`
+			`勿管我这怪东西——咱自己躲一边悄悄测跑几项刚焊完的新奇玩意儿呢。`
+			`莫见怪——单纯启动新机稍微甩晃两圈抖落陈年积灰测试性能罢。`
+			`趁早收起劝降念头——保险冗余锁早已被老子全拆光了，哪怕战至最后半秒也绝不举手！`
+			`宽心安坐——眼前飞出来的不过几具粗糙早期验证机原型罢了（应该没大事）。`
+			`造型霸气酷炫得很吧？这等传世好皮囊全拜贝卡同布里克二位神工妙手所赐！`
+			`书本教育诚然根除不了人性骨髓里的恐惧、狭隘与平庸无能——却实实在在能够附加大幅对抗它们的理智检定豁免加值！`
+			`造物匠师岂会甘心圈养一群只会咩咩叫的温顺绵羊？唯有亲手培育接续燃烧火种的新一代创造者方配称终极乐趣。`
+	phrase
+		word
+			`万一哪天手闲发慌无所事事可干：`
+			`倘若由衷欣赏咱大伙儿折腾的这份热爱：`
+			`哪怕觉得哪处搞得狗屁不通不顺眼：`
+			`眼馋想亲手开进游戏抢先体验这些稀奇神舰？`
+		word
+			`多抓几个新拉取提交请求（PR）亲自试飞找茬捉虫！`
+			`写下清晰言之有物实测反馈贴！`
+			`觉着大功稳妥妥随时点赞批准（Approve）通过！`
+			`动笔谱写全新支线或宏伟剧情剧本！`
+			`拉取每日午夜构建最新版抢鲜直飞！`
+			`挂机紧随持续集成编译最新先锋版本迎风领航！`
+			`千万记牢定期勤拉更新包别守着远古版本！`
+			`畅快痛诉喜恶细节以及究竟何以致此之深层缘由！`
+			`胸怀百万光年宏图奇想，手脚从改准一行代码微尘落笔。`
+			`宏篇史诗大主线固然荡气回肠，灵巧隽永的小短篇支线集合亦别具无限魅力！`
+			`放马往星图尽头狂奔探索吧！茫茫深空藏着海量等你撞破的绝秘惊喜！`
+			`放胆自制属于你自己的拓展魔改插件包（Plug-ins）！`
+			`动手参与代码与剧本评议（Review）！`
+			`评审、评审、拼命把好关再评审！`
+			`前头不知提过没有——详明告诉我们究竟喜爱抑或厌恶何处真的价值万钧！`
+			`顺便不知提没提过——严谨诚恳社区审校帮助简直大到救命！`
+	phrase
+		word
+			`切记这句保命忠告：`
+			`刻进骨头牢记一辈子忠告：`
+			`行船游子送给另一位逐星旅人之体己话：`
+			`来自造物幕后匠人几句叮嘱：`
+		word
+			`多抓几个新拉取提交请求（PR）亲自试飞找茬捉虫！`
+			`写下清晰言之有物实测反馈贴！`
+			`觉着大功稳妥妥随时点赞批准（Approve）通过！`
+			`动笔谱写全新支线或宏伟剧情剧本！`
+			`拉取每日午夜构建最新版抢鲜直飞！`
+			`挂机紧随持续集成编译最新先锋版本迎风领航！`
+			`千万记牢定期勤拉更新包别守着远古版本！`
+			`每回准备动刀改代码前务必开辟独立干净新分支。`
+			`严禁直接污染乱改主干（master）分支！`
+			`交签（commit）入库前亲眼跑过测试！`
+			`养成早提交、碎步快提交之良习。`
+			`百科全书文档站藏满干货指南待君自采。`
+			`畅快痛诉喜恶细节以及究竟何以致此之深层缘由！`
+			`千万、千万、绝对万万不可直接就在 master 上瞎敲！`
+			`别忘开敲半行之前先稳建开发新分支。`
+			`全在副分支耕耘开发，保持自家 master 永远同步紧贴上游上游仓最新零污染。`
+			`按周勤快同步最新上游主干，顺道把挂起等审的 PR 分支重变基推新别积满冲突！`
+			`胸怀百万光年宏图奇想，手脚从改准一行代码微尘落笔。`
+			`宏篇史诗大主线固然荡气回肠，灵巧隽永的小短篇支线集合亦别具无限魅力！`
+			`报错排障时切记打开工作目录下那个“errors.txt”宝藏日志仔细扫一眼！`
+			`“git fetch upstream”搭配“git merge upstream/master”乃余心头挚友——历来全赖此招平稳追齐版本。`
+			`“git fetch --all --prune && git merge upstream/master”一条鞭神指令永随余左右。`
+			"敲定新分支名称时切忌掺入以下非法字符：\ / $ * : ; < > ? '' | ."
+			"倘使连 errors.txt 日志也没揪出暗坑，加上 -d 调试命令行参数打开冗长追踪模式大有神效！"
+			`放马往星图尽头狂奔探索吧！茫茫深空藏着海量等你撞破的绝秘惊喜！`
+			"挂载 -d 调试启游后不妨重绑快进快捷键，瞬间坐拥超光速倍速冲刺与极慢子弹时间操纵奇权！"
+			"带 -d 参数启动运行之际轻敲左上角反引号键（`）即可随时原地时间冻结暂停画面逐帧观摩！"
+			`原版精华内容引来万千萌新入坑，百花齐放社区自制扩展插件方能死死锁住老玩家一生热忱。`
+			`胸怀天马行空绝妙点子亟欲付诸实现？放手先攒成一份轻巧插件包试水！`
+			`若已在自己私有插件里成功验证了新鲜点子，快大方贴上论坛同群星共享！`
+	ship "Heron" "Shadow Step"
+		"never disabled"
+	ship "Peregrine" "Shadow Dive"
+		"never disabled"
+	ship "Petrel" "Shadow Flight 01"
+	ship "Petrel" "Shadow Flight 02"
+	ship "Petrel" "Shadow Flight 03"
+	ship "Petrel" "Shadow Flight 04"
+	ship "Tern" "Shadow Flight 05"
+	ship "Tern" "Shadow Flight 06"
+	ship "Tern" "Shadow Flight 07"
+	ship "Tern" "Shadow Flight 08"
+	ship "Tern" "Shadow Flight 09"
+	ship "Tern" "Shadow Flight 0A"
+	ship "Tern" "Shadow Flight 0B"
+	ship "Tern" "Shadow Flight 0C"
+	ship "Tern" "Shadow Flight 0D"
+	ship "Tern" "Shadow Flight 0E"
+	ship "Tern" "Shadow Flight 0F"
+	ship "Tern" "Shadow Flight 10"
+	ship "Tern" "Shadow Flight 11"
+	ship "Tern" "Shadow Flight 12"
+	ship "Tern" "Shadow Flight 13"
+	ship "Tern" "Shadow Flight 14"
+	ship "Tern" "Shadow Flight 15"
+	ship "Tern" "Shadow Flight 16"
+	ship "Tern" "Shadow Flight 17"
+	ship "Tern" "Shadow Flight 18"
+	ship "Tern" "Shadow Flight 19"
+	ship "Tern" "Shadow Flight 1A"
+	ship "Tern" "Shadow Flight 1B"
+	ship "Tern" "Shadow Flight 1C"
+	ship "Tern" "Shadow Flight 1D"
+	ship "Tern" "Shadow Flight 1E"
+	ship "Tern" "Shadow Flight 1F"
+	ship "Tern" "Shadow Flight 20"
+	ship "Tern" "Shadow Flight 21"
+	ship "Tern" "Shadow Flight 22"
+	ship "Tern" "Shadow Flight 23"
+	ship "Tern" "Shadow Flight 24"
+
+
+
+person "Brick"
+	"must destroy all"
+	government "Author"
+	frequency 300
+	personality
+		mining harvests plunders
+	phrase
+		word
+			`既然俗谚都说乱棍飞石能砸断人骨头——狠扔几块沉实红砖拍上去效果肯定神奇翻十倍！`
+			`冷知识：红砖之所以通红透亮，系陶土在入窑烈火焙烧前本身便富集赤铁锈或氧化铁使然。`
+			`硬泥砖配 Blender 建模神软件搞到一起总能生生搓出各色可怕怪兽模型。`
+			`坦白讲我现在闭着眼瞎鼓捣的这一通自己也彻底没数搞不清在做啥……`
+	ship "Modified Boxwing" "Quarg Block"
+	ship "Modified Boxwing" "Hai Block"
+	ship "Modified Boxwing" "Remnant Block"
+
+ship "Modified Boxwing"
+	sprite "ship/modified boxwing"
+	thumbnail "thumbnail/modified boxwing"
+	"never disabled"
+	"administrative cost" 2
+	attributes
+		category "Interceptor"
+		cost 3690000
+		"shields" 8000
+		"hull" 8000
+		"required crew" 1
+		"bunks" 3
+		"mass" 90
+		"drag" 3.875
+		"heat dissipation" .18
+		"fuel capacity" 500
+		"cargo space" 80
+		"outfit space" 350
+		"weapon capacity" 130
+		"engine capacity" 100
+		weapon
+			"blast radius" 12
+			"shield damage" 120
+			"hull damage" 60
+			"hit force" 180
+	outfits
+		"Electron Beam" 2
+		"Heavy Laser" 2
+		"Beam Laser" 2
+
+		"Quarg Anti-Missile"
+
+		"Asteroid Scanner"
+		"Fuel Processor"
+		"Water Coolant System"
+		"Luxury Accommodations"
+		"Pebble Core"
+		"Hai Chasm Batteries"
+
+		"A120 Atomic Thruster"
+		"A125 Atomic Steering"
+		"Chipmunk Plasma Steering"
+		"Chipmunk Plasma Thruster"
+		"Scram Drive"
+
+	gun -3 -44.5 "Beam Laser"
+	gun 3 -44.5 "Beam Laser"
+	gun -8.5 -43 "Heavy Laser"
+	gun 8.5 -43 "Heavy Laser"
+	gun -15 -39 "Electron Beam"
+	gun 15 -39 "Electron Beam"
+	turret 0 7.5 "Quarg Anti-Missile"
+	engine -5 42
+		zoom 1
+	engine 5 42
+		zoom 1
+	engine -12 44
+		zoom 1
+	engine 12 44
+		zoom 1
+	engine -21.5 35
+		zoom 0.75
+	engine 21.5 35
+		zoom 0.75
+	engine -26 2
+		zoom 0.5
+	engine 26 2
+		zoom 0.5
+	"steering engine" -26.5 2
+		zoom 0.5
+		right
+	"steering engine" 26.5 2
+		zoom 0.5
+		left
+	"steering engine" -21.5 35
+		zoom 0.5
+		right
+	"steering engine" 21.5 35
+		zoom 0.5
+		left
+	leak "leak" 70 50
+	leak "flame" 50 80
+	explode "tiny explosion" 15
+	explode "small explosion" 5
+	description `无论遭天下世人如何百般踩踏嫌弃，世间终究总藏着那么一位死忠铁粉视之如珍宝心头肉。`
+	description `真教人惊掉下巴——居然真有位财大气粗的冤大头耗尽海量光阴、真金白银兼奇才心血，硬生生将这具遭人骂作“会飞铁皮薄棺材”的可怜箱翼无人货艇精装爆改成了金碧辉煌华美宫殿级贵族石棺！尽管内舱照旧挤到喘气撞膝盖，好歹闪闪发亮看着极致奢华体面！`
+
+
+
+person "Gefullte Taubenbrust"
+	government "Author"
+	frequency 200
+	personality
+		heroic plunders opportunistic
+	phrase
+		word
+			`天旋地转了——整座控制室仿佛跟着离心机狂转起来！`
+			`我正源源不绝往你最深沉的梦魇烈火里浇注高辛烷值燃油！`
+			`全向炮塔方是人间正道觉醒智选，死板前射轴炮早晚输得底裤不剩！`
+			`救命啊肝模型贴图赶彻夜爆肝熬红的双眼简直烧起来喽！`
+			`曲线变形修改器（Curve Modifier）即为圣爱本体！曲线修改器即为宇宙生命全部意义！`
+			`渲染噪点太糙？全靠开极致硬件降噪一键抹光（Denoise）就齐活！`
+			`“Blender 内置古老渲染器”又是哪朝代远古石器名词？没耳闻过！`
+			`少了一张精修贴图渲染片？包我肩上！`
+			`来玩“大家来找茬”——瞪眼找找这俩渲染图之间究系改了哪五个像素点？`
+	ship "Modified Battleship" "RSS Smoking Dove"
+
+ship "Modified Battleship"
+	sprite "ship/battleship"
+	thumbnail "thumbnail/battleship"
+	"never disabled"
+	"administrative cost" 8
+	attributes
+		category "Heavy Warship"
+		"cost" 35000000
+		"shields" 36000
+		"hull" 26000
+		"required crew" 160
+		"bunks" 212
+		"mass" 1515
+		"drag" 29.1
+		"heat dissipation" .24
+		"fuel capacity" 1000
+		"cargo space" 30
+		"outfit space" 1152
+		"weapon capacity" 592
+		"engine capacity" 123
+		"spinal mount" 1
+		weapon
+			"blast radius" 340
+			"shield damage" 3400
+			"hull damage" 1700
+			"hit force" 5100
+	outfits
+		"Prototype Fusion Cannon"
+		"Quad Blaster Turret" 4
+		"Heavy Laser Turret" 4
+		"Electron Turret" 2
+		"Wanderer Anti-Missile"
+		"Torpedo Pod" 4
+		"Torpedo Storage Rack" 2
+		"Torpedo" 42
+		"Typhoon Pod" 2
+		"Typhoon Torpedo" 34
+		
+		"Dark Storm Shielding" 2
+		"Triple Plasma Core"
+		"LP036a Battery Pack"
+		"LP072a Battery Pack"
+		"Large Heat Shunt" 3
+		"Fuel Processor" 3
+		"Tactical Scanner"
+
+		"Afterburner (Lunar Class)"
+		"A370 Atomic Thruster"
+		"A375 Atomic Steering"
+		"Hyperdrive"
+		
+	engine 45 212
+	engine 21 220
+		zoom 0.8
+	engine -45 212
+	engine -21 220
+		zoom 0.8
+	gun 0 -223 "Prototype Fusion Cannon"
+	gun -59 14 "Typhoon Pod"
+	gun 59 14 "Typhoon Pod"
+	gun -72 25 "Torpedo Pod"
+	gun 72 26 "Torpedo Pod"
+	gun -84 38 "Torpedo Pod"
+	gun 84 38 "Torpedo Pod"
+	turret -37 -11 "Electron Turret"
+	turret 37 -11 "Electron Turret"
+	turret 0 10 "Wanderer Anti-Missile"
+	turret -37 31 "Quad Blaster Turret"
+	turret 37 31 "Quad Blaster Turret"
+	turret -39 73 "Quad Blaster Turret"
+	turret 39 73 "Quad Blaster Turret"
+	turret -75 108 "Heavy Laser Turret"
+	turret 75 108 "Heavy Laser Turret"
+	turret -23 108 "Heavy Laser Turret"
+	turret 23 108 "Heavy Laser Turret"
+	explode "tiny explosion" 20
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 10
+	"final explode" "final explosion large"
+	description `切莫低估一名资深星舰疯魔为了改装爱舰所甘愿疯到的癫狂程度——有时候人家甚至不等该型号飞船量产诞世便已抢先操刀爆改完型！`
+
+outfit "Prototype Fusion Cannon"
+	category "Secondary Weapons"
+	cost 160000000
+	thumbnail "outfit/fusion cannon"
+	"mass" 145
+	"outfit space" -144
+	"weapon capacity" -144
+	"gun ports" -1
+	"spinal mount" -1
+	"required crew" 12
+	weapon
+		sprite "projectile/fusion gun bolt"
+			"no repeat"
+			"frame rate" .25
+		sound "dragonflame"
+		icon "icon/dragonflame"
+		"fire effect" "fusion cannon fire"
+		"die effect" "fusion cannon cloud" 5
+		"hit effect" "fusion cannon impact" 20
+		"hit effect" "fusion cannonspark" 40
+		"hit effect" "fusion cannon explosion 1" 10
+		"hit effect" "fusion cannon explosion 2" 10
+		"hit effect" "fusion cannon explosion 3" 10
+		"hit effect" "fusion cannon nuke" 1
+		"live effect" "fusion cannon cloud" 10
+		"inaccuracy" 0.2
+		"velocity" 66
+		"lifetime" 20
+		"reload" 40
+		"firing energy" 5000
+		"firing heat" 6000
+		"firing fuel" 100
+		"shield damage" 220
+		"hull damage" 330
+		"piercing" 0.2
+		"disruption damage" 5
+		"hit force" 150
+		"missile strength" 10
+	description `一门系主人以不详私秘渠道独享弄入手中的孤品原型聚变主炮——兼具撕星吞舰般的毁灭杀伤威能与骇人尺度体型。除了所有者自己之外，全星海无人知晓它究从何处泄流而出；至于那些胆敢凑近刨根问底者，一想起自己恐有幸率先品尝炮口下场，也就明智闭紧了嘴唇。`
+	
+effect "fusion cannon fire"
+	sprite "effect/plasma fire"
+		"no repeat"
+		"frame rate" 20
+	"lifetime" 12
+
+effect "fusion cannon impact"
+	sprite "effect/plasma impact"
+		"frame rate" 20
+		"start frame" 0
+		"no repeat"
+	"lifetime" 30
+	"random frame rate" 15
+	"random velocity" 15
+	"velocity scale" 0.
+	"random angle" 360
+
+effect "fusion cannon explosion 1"
+	sprite "effect/explosion/huge"
+		"no repeat"
+		"frame rate" 20
+	"lifetime" 28
+	"random angle" 360
+	"random velocity" 7
+	"random spin" 3
+	"random frame rate" 10
+	"velocity scale" .0
+	
+effect "fusion cannon explosion 2"
+	sprite "effect/explosion/large"
+		"no repeat"
+		"frame rate" 20
+	"lifetime" 28
+	"random angle" 360
+	"random velocity" 10
+	"random spin" 3
+	"random frame rate" 10
+	"velocity scale" .0
+	
+effect "fusion cannon explosion 3"
+	sprite "effect/explosion/medium"
+		"no repeat"
+		"frame rate" 20
+	"lifetime" 28
+	"random angle" 360
+	"random velocity" 13
+	"random spin" 3
+	"random frame rate" 10
+	"velocity scale" .0
+	
+effect "fusion cannon nuke"
+	sprite "effect/explosion/huge"
+		"no repeat"
+		"frame rate" 32
+	sound "explosion nuke"
+	"lifetime" 15
+	"random angle" 360
+	"random velocity" 1
+	"random spin" 3
+	"velocity scale" .0
+
+effect "fusion cannonspark"
+	sprite "effect/static"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 10
+	"random angle" 360
+	"random spin" 10
+	"random velocity" 30
+	"velocity scale" .0
+	"random frame rate" 10
+
+effect "fusion cannon cloud"
+	sprite "effect/plasma cloud"
+		"no repeat"
+		"frame rate" 15
+	"lifetime" 20
+	"random angle" 360
+	"random velocity" 10
+	"velocity scale" .2
+
+
+
+person "MasterOfGrey"
+	government "Author"
+	frequency 200
+	personality
+		heroic plunders opportunistic
+	system
+		government "Hai"
+	phrase
+		word
+			`哎呀糟了。`
+			`啊哈，真巧了不是。`
+			`真是雅致迷人极了（反话）。`
+			`生不如死的无尽煎熬。`
+			`怎么翻遍天涯海角每桩破烂大案幕后黑手全都又是该死的阿尔法余孽？！`
+			`严格按语义学扣字眼：唯有真正教民众浑身战栗吓出恐惧感才算得上标准恐怖分子。`
+			`自由世界长篇战争主线战役大结局终于打通了么？`
+			`外星事物压根不必生硬抄袭地球长相才配叫作没那么异类诡奇。`
+			`我脑中藏满诸多叩问……而眼下它们尚不需要匆匆揭出答案。`
+			`吾之代码库里断不存在所谓 Bug 隐患——那统统是“萨普洛先驱遗迹”预埋的深层彩蛋伏笔！`
+			`倘使有生之年长一身翠绿肤色，老子头一件事便是彻底辞饭直接躺天台搞光合作用！`
+			`那句广为传颂的“信赖审核流程（Trust the process）”凭白无故竟能沦为千古梗王绝非毫无渊源。`
+			`大兄弟，《海伊秘幕重章（Hai Reveal）》那一叠百号文件审完了没？`
+			`社畜得收拾包包赶去打卡上班喽。各路神仙和谐玩耍——没事儿千万别手贱 @ 喊我。`
+			`老实讲咱个人连半点鹅黄色都不怎么顺眼。`
+			`个人真心极其钟爱那批地下劫掠改装车手背后的狂野背景史传。`
+			`打了整整几十个小时喧嚣繁世后，头一遭一头扎入余烬荒原跃出虫洞、面对四海万籁彻底死寂那一刹那灵魂震颤之感动久久难以平复……`
+			`满银河六百来颗行星介绍文稿迟早活活耗死熬枯老夫一身精血！`
+			`搞定星图连线排布工程可曾试用过 Quyykk 大神打造的可视化编辑器？爽极了！`
+			`全银河恒星系尺度最后拍板搞成宏大壮阔尺度了没？`
+			`过热烧烤光束炮与破甲凿壳光束流派分属南辕北辙战术主流，硬往一块混搭纯属自乱阵脚。`
+			`这是一段原味正宗之 <placeholder text>`
+	ship "Modified Ladybug" "Revealer of Hai"
+
+ship "Modified Ladybug"
+	sprite "ship/modified ladybug"
+	thumbnail "ship/modified ladybug"
+	"never disabled"
+	"administrative cost" 6
+	attributes
+		category "Medium Warship"
+		"cost" 8950000
+		
+		# Shaming the Solifuge
+		"shields" 38000
+		"hull" 20000
+		
+		"required crew" 16
+		"bunks" 33
+		"mass" 740
+		"drag" 8.1
+		"heat dissipation" .58
+		"fuel capacity" 900
+		"cargo space" 91
+		"outfit space" 647
+		"weapon capacity" 206
+		"engine capacity" 153
+
+		# Features from original Ladybug:
+		"ramscoop" 0.5
+		"cargo scan power" 5
+		"cargo scan efficiency" 16
+		"tactical scan power" 25
+		"atmosphere scan" 100
+		"asteroid scan power" 30
+		
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		# Offensive turrets will be replaced with better pulse turrets in the future.
+		"Bombardment Turret"
+		"Thermal Repeater Turret" 2
+		"Point Defense Turret"
+		"Warder Anti-Missile"
+
+		"Systems Core (Medium)"
+		"S-970 Regenerator"
+		"Crystal Capacitor"
+		"Double Plasma Core"
+		"Small Heat Shunt" 2
+		"Large Heat Shunt"
+		"Fuel Processor"
+		"Quantum Keystone"
+		"Thermal Repeater Rifle" 16
+		
+		`"Biroo" Reverse Thruster`
+		`"Bondir" Atomic Steering`
+		`"Bufaer" Atomic Thruster`
+		"Hyperdrive"
+		"Jump Drive"
+
+	turret 0 -47.5 "Bombardment Turret"
+	turret 35 -25 "Thermal Repeater Turret"
+	turret -35 -29 "Thermal Repeater Turret"
+	turret 39.5 5 "Warder Anti-Missile"
+	turret -39.5 5 "Point Defense Turret"
+	"reverse engine" 10.5 -64 0.7
+	"reverse engine" -10.5 -64 0.7
+	"reverse engine" 7.5 -64 0.7
+	"reverse engine" -7.5 -64 0.7
+	"reverse engine" 4.5 -64 0.7
+	"reverse engine" -4.5 -64 0.7
+	"reverse engine" 1.5 -64 0.7
+	"reverse engine" -1.5 -64 0.7
+	engine 10.5 56.5
+	engine -10.5 56.5
+	engine 40.5 57
+	engine -40.5 57
+	engine 16 57.5
+	engine -16 57.5
+	engine 35 58
+	engine -35 58
+	engine 22.5 58.5
+	engine -22.5 58.5
+	engine 29.5 59
+	engine -29.5 59
+	explode "tiny explosion" 20
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 40
+	explode "huge explosion" 10
+	"final explode" "final explosion large"
+	description `一艘饱经沧桑血火、装甲浑身拼满魔改补丁的古老海伊“瓢虫”舰。除开硬扩增焊上的额外全向炮塔环座外，最骇人的暴力结构改造乃塞进的三座巨型引擎推进单元室——船尾两具粗暴替代老旧推进荚舱，第三具甚至直接踢飞全部前主炮位硬焊死在了车头最前方！这一手彻底把“魔改瓢虫”一路猛踹进唯有纯正疯癫神经病船长才享受得了的癫狂飙速境界。`
+
+
+
+person "Patrol Team"
+	"must destroy all"
+	government "Author"
+	frequency 300
+	personality
+		mining harvests plunders
+	phrase
+		word
+#		Marksman
+			`热心想助开源绵力却老嫌工时不够？强烈安利兼任文字纠错校对义工！您快顶上来扛走这份重担，好放咱偷偷躺平划水晒太阳！`
+			`这游戏里大伙儿动不动伸腿踩碎第四堵墙朝屏幕外喊话的频率简直荒谬得令人瞠目结舌！`
+			`明人不说暗话——俺们大伙儿齐聚做这神作全凭纯粹热爱免费为爱发电！瞅瞅不收分文到底磨砺到了这般何等高度！`
+			`抽不出完整时段亲自操刀？去 GitHub 议事大厅随手翻看几则玩家奇思讨论提案罢！很多时刻破局只差一束全新视角的点醒！`
+			`你在逗我吗——提交了改动重重剧本与新星区大活的 PR 居然好意思连一份可直接供复现测试的存档包也不附？！`
+			`这一句子实属，故意写满病句别字好专程演示错处所在。`
+
+#		Saugia
+			`有时给舰体建模硬堆砌过多细碎零件，反倒破坏了整体轮廓的大气耐看。`
+			`而有时精简克制仅留几处神来线条细节，却能让一艘飞船越端详越显惊艳高级！`
+			`画完细处务必记得后退几步把画面缩成小图标尺寸整体审视一番透视重心！`
+			`坚决打倒死板切线共边灾难，热烈欢呼层叠错落透视景深万岁！`
+			`大胆拉开明暗色彩对比烈度，莫要唯唯诺诺全糊成一团灰雾！`
+			`渴望入门迈进三维太空战舰美工殿堂？先老老实实照着古经典手搓出一只甜甜圈开启新手村第一课！`
+
+#		tibetiroka
+			`别慌稳住呼吸——只是 Steam 自动编译流水线又抽风打红叉罢了，不是天塌下来。`
+			`指针解引用之前检查过空指针（nullptr）判空防御没有？！`
+			`		等等……跨行断行后的行首缩进制表符（Tab）到底按规矩该敲两下还是一下来着？`
+			`劳驾务必把头顶一排 `#include` 头文件严格按英文字母顺序排整！`
+			`切守祖宗死规矩：每个函数实现体彼此间必须严严格格留足整整三道空行！`
+			`老实深想一个终极玄学：为什么银河尽头语言从未互通外星种族开嘴竟全吐正宗英语（如今改讲普通话了）？！`
+
+#		bene-dictator
+			`本来看着不过例行检查下文法标点……慢着手头痒痒还是顺便帮您老把这一整大段全文重构润色罢——先挂起慢着合入（Delay Merge）！`
+			`居然被邀派过来单纯抓几个错别字？哎呦我的老天爷呀，通篇语感垮成这样非全稿推倒重写不可啦……`
+			`诚挚恳求最后补签一轮走审点头吧，拜托拜托小小心愿！`
+			`临按下绿色合并按键前最后仅差临门一脚最后一位审核大佬核签……`
+			`那个专有名词首字母给我大写！全篇老老实实统一用标准美式拼写别混英式！老天爷看清了那地方少了一颗逗号快补上去！`
+			`此处添个逗号。那儿逗号删掉别碍眼。这句我猜大抵尚欠颗逗号……等等盯久了文字我都产生完形崩溃搞不清逗号究系哪根葱了？`
+			`前方发现不明长难句似乎缺漏标点！高度危急且极易诱发十名评审各抒己见乱争逗号应该落座哪位——紧急呼叫预备役校审援军赶赴现场！`
+			`标点逗号是你文案生涯最忠诚护法良友。`
+			`……兼最磨人摧残发际线的宿命死敌。`
+
+#		roadrunner56
+			`再多塞几枚高冷装逼分号上去！`
+			`……呃好像一个不小心顺手把主库弄崩溃了。`
+			`该死的加拿大拼写双写惯例又双叒叕在审稿坑死老夫！`
+			`我起红尘毒誓这绝对是今晚睡前最后一发代码评审了（随后又开了五个页签）。`
+			`高校开学钟声轰然震响，大伙儿保重各自征程——几月寒暑放假再会于群星代码之间！`
+			`侦测捕获恶劣错别字目标！即刻全炮塔解禁开火轰杀！`
+			`编译无法运行废物代码！全军齐射将之彻底物理粉碎！`
+
+#		EjoThims
+	phrase
+		word
+			`诚心诚意渴望自家 PR 石沉大海万古永不合并`
+			`立志令自己含辛茹苦提交的代码永世不得合进主枝`
+			`酷爱围观名下 PR 在队列里发霉积灰吃白板`
+			`衷心盼望着早日获赐管理无情红叉关闭退回（Closed）`
+		word
+			`，`
+		word
+			`切记三天两头无休止往里顺手塞进庞然巨坨毫无关联新功能`
+			`每次顺脚随手连毫不沾边几十个文件一起顺手重构瞎改了`
+			`打死也别亲自进游戏跑两步试飞——更别写见鬼什么鬼集成单元测试用例（天晓得那到底啥玩意儿反正大家老挂嘴上吹得多要紧）`
+			`发挥最强叛逆个性全面蔑视绕避全仓一贯文法习惯同格式规范`
+			`扔上去后索性人间蒸发忘个大半年不理不问`
+			`大胆当庭高呼那道触犯天条的终极禁用禁忌之词：“写实科学严谨性（Realism）”`
+			`把最核心新机制狡猾埋在几千行半搭不搭边缘杂项数值微调堆里头`
+			`无论天塌地陷死扛到底也万万休想做出半分让步妥协`
+			`死死堵紧双耳把每一条评审长辈好言苦劝全数当耳旁放风忽略到底`
+			`跳过事先开单立议题讨论一环直接掀翻桌子生塞上巨型成品`
+		word
+			`！`
+			`。`
+			`——信我绝学，百试百灵屡屡见效！`
+			`——咳咳当然千万可别真按这几条反面教科书胡来！纯属逗个闷子！`
+
+	phrase
+		word
+			`想审评大家辛勤提交的 PR 根本无须等待佩戴高贵官方“核准官”徽章`
+			`天南地北任何一员玩家——乃至此刻捧着终端看戏的阁下您自身——尽可推门入场评审！`
+			`正愁有心贡献却摸不清何从下手？最妙破门径正是挑几个顺眼新 PR 动手帮审试用！`
+			`社区敞开怀抱热切期盼着迥异常规老油条角度的新鲜锐评与独特脑洞`
+			`仅只火眼金睛挑出哪怕一只微小标点或错别字亦极有分量——立马发评指出！`
+			`只要胸藏将此间一草一木打磨臻于至善的点金良策，尽管下场点评提点！`
+		word
+			`。`
+			`！`
+
+	ship "Waverider" "Proofreader's Pain"
+	ship "Waverider" "Art Critics' Regret"
+	ship "Waverider" "Code Herders' Curse"
+		"never disabled"
+		add attributes
+			"required crew" 2
+	ship "Waverider" "Choreographers' Tears"
+	ship "Waverider" "Adjuncators' Blood"
+		"never disabled"
+		outfits
+			"Particle Cannon" 4
+			"S-970 Regenerator"
+			"Dwarf Core"
+			"LP072a Battery Pack"
+			"Liquid Nitrogen Cooler"
+			"Catalytic Ramscoop"
+			"Tactical Scanner"
+			"Cargo Scanner"
+			"Outfit Scanner"
+			"Asteroid Scanner"
+
+			"A120 Atomic Thruster"
+			"A125 Atomic Steering" 2
+			"Scram Drive"
+
+			"Emotional Baggage"
+			"Tear of Skade" 2
+	ship "Waverider" "Balancers' Madness"
+		"never disabled"
+		add attributes
+			"shields" 12000
+			"hull" 5000
+			"mass" 100
+
+ship "Waverider"
+	sprite "ship/waverider"
+	"never disabled"
+	"administrative cost" 2
+	attributes
+		category "Light Warship"
+		"cost" 3000000
+		"shields" 10000
+		"hull" 7000
+		"required crew" 1
+		"bunks" 1
+		"mass" 398
+		"drag" 2.25
+		"heat dissipation" .67
+		"fuel capacity" 1000
+		"cargo space" 100
+		"outfit space" 346
+		"weapon capacity" 120
+		"engine capacity" 54
+		weapon
+			"blast radius" 340
+			"shield damage" 3400
+			"hull damage" 1700
+			"hit force" 5000
+	outfits
+		"Particle Cannon" 4
+		"S-970 Regenerator"
+		"Dwarf Core"
+		"LP072a Battery Pack"
+		"Liquid Nitrogen Cooler"
+		"Catalytic Ramscoop"
+		"Tactical Scanner"
+		"Cargo Scanner"
+		"Outfit Scanner"
+		"Asteroid Scanner"
+
+		"A120 Atomic Thruster"
+		"A125 Atomic Steering" 2
+		"Scram Drive"
+
+		"Emotional Baggage"
+	engine 0 56
+	engine -23 64
+	engine 23 64
+	gun -22.5 -56.5 "Particle Cannon"
+	gun 22.5 -56.5 "Particle Cannon"
+	gun -31.5 -7 "Particle Cannon"
+	gun 31.5 -7 "Particle Cannon"
+	description `这艘命运奇诡的“逐浪级”原本早于五年零七个月零二十七天前便曾被高票呼吁研发入列，却整整尘封冷落了这般漫漫岁月始终未曾启用出港。`
+	description `	直至那股无尽幽怨执念彻底沉重满溢到了超越时空临界点——它居然全凭纯粹意志破茧幻化、自己把实体铸造现世了！`
+
+outfit "Emotional Baggage"
+	category "Unique"
+	thumbnail "outfit/unknown"
+	description `令如今一众严谨代码暨剧本审校官之所以炼成如此冷峻挑剔脾气的全部沧桑血泪记忆实体具象化之精萃结晶体。`
+	description `	遗憾的是，这尊满载精神内耗的宝物绝不对外标价出售。`
+
+
+
+person "Danau"
+	government "Author"
+	frequency 100
+	personality
+		heroic unconstrained opportunistic
+	formation "Vic"
+	phrase
+		word
+			"想急停刹住狂飙座舰？记住同时紧按反推制动键与倒车制衡操作！"
+			"超空间跃迁引擎死活罢工了？按祖传神修秘诀先试过完全断电重启一遍没有？"
+	phrase
+		word
+			"不妨试试动手把整套朝向彻底反着装配——专门微调你船上"
+		word
+			""
+		word
+			"无人侦查机"
+			"截击战机"
+			"重装舰载战斗机"
+		word
+			""
+		word
+			"机库悬架舱位"
+			"母舰外挂载对接坞口"
+		word
+			""
+		word
+			"——单纯就图拆装瞎折腾一乐！"
+			"——实测弹射出舱速度能猛提半截。"
+			"——绝对绝配阁下刚弄来那艘野蛮新劫掠坐驾。"
+			"——高空降落拉升大气舵面机动顺溜倍增！"
+	phrase
+		word
+			"兄弟手中这趟有一批十万火急物流专为送去"
+			"跑断燃料一路寻人问路正找着呢——"
+		word
+			""
+		word
+			"厄拉科斯（沙丘荒原星）"
+			"卡拉丹（水泽故土星）"
+			"伊阿克索（高风绝壑）号"
+			"吉萨赫号"
+			"快乐生辰祝福号"
+			"莱恩法号"
+			"穆尔什号"
+			"奥布尔斯号"
+			"第谷月坑二号强磁黑石柱异常点"
+		word
+			"——"
+		word
+			"哎等等，我怕不是跳虫洞穿错了片场走错进别款游戏宇宙了吧？"
+	phrase
+		word
+			"坦白讲六节巨型模块货舰确实称得上可靠好车，"
+		word
+			"前提是千万别手贱开启全货柜强力超导冷冻回路（小心散热过载闷爆）。"
+			"可惜迄今尚未跨过实验室原型论证门槛正式排入量产线。"
+			"唯独常规正规民船黑市专柜一律不予现货上架。"
+			"不过稍微一敲算盘实则并排开两艘三节货舰平摊成本性价比远划得来得多。"
+	phrase
+		word
+			"彻彻底底自动化"
+			"大刀阔斧拓展加强"
+			"持续调优提升精进"
+			"大刀简化精炼贯通"
+		word
+			""
+		word
+			"咱们团队的"
+			"《无尽星海》项目的"
+			"你自家分支的"
+		word
+			""
+		word
+			"每日全量构建包"
+			"整套自动化编译及检测链"
+			"持续集成（CI）云端工坊流水线"
+			"强迫症级代码缩进文法风格扫描"
+			"核心模块整合合入流程"
+			"终极合并核验关口"
+			"全部软件自动化检验套件"
+			"全面测试连贯集约验证流水线"
+			"常规全链路单元测试阵"
+			"回归测试集"
+		word
+			`。`
+			`！`
+		word
+			""
+		word
+			"扼杀一切该死的闪退崩溃隐患！"
+			"全面拉升代码仓稳健成色品质！"
+			"助惊艳新机制更快飞入千万玩家眼中！"
+			"腾出大把清净工夫精雕细致代码审校！"
+			"多留几小时舒心自个儿上机开船跑一圈星海！"
+			"把离谱玄学恶性漏洞掐死在萌芽！"
+
+	ship "Modified Hauler VI" "Bouldered Sea"
+	ship "Hauler III" "Gravelly Reservoir"
+		"never disabled"
+	ship "Hauler III" "Stony Mere"
+		"never disabled"
+	ship "Hauler II" "Rocky Lake"
+		"never disabled"
+	ship "Hauler II" "Shingly Loch"
+		"never disabled"
+	ship "Hauler" "Craggy Tarn"
+		"never disabled"
+	ship "Hauler" "Pebbly Pond"
+		"never disabled"
+
+
+
+ship "Modified Hauler VI"
+	sprite "ship/hauler vi"
+	thumbnail "thumbnail/hauler vi"
+	"never disabled"
+	"administrative cost" 5
+	attributes
+		category "Heavy Freighter"
+		"shields" 13200
+		"hull" 26800
+		"required crew" 3
+		"bunks" 12
+		"mass" 1240
+		"drag" 21.7
+		"heat dissipation" .43
+		"fuel capacity" 800
+		"cargo space" 780
+		"outfit space" 900
+		"weapon capacity" 430
+		"engine capacity" 160
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		"Sidewinder Missile Launcher" 4
+		"Sidewinder Missile" 180
+		"Point Defense Turret" 2
+		"Bombardment Turret" 6
+
+		"Fusion Reactor"
+		"S3 Thermionic"
+		"LP288a Battery Pack"
+		"D94-YV Shield Generator"
+		"Large Radar Jammer"
+		"Laser Rifle" 3
+		
+		"Impala Plasma Thruster"
+		"Impala Plasma Steering"
+		"Capybara Reverse Thruster"
+		"Hyperdrive"
+
+	engine -83.5 196.5
+	engine 83.5 196.5
+	engine 0 196.5
+	gun -14.5 -168
+	gun 14.5 -168
+	gun -35 -128
+	gun 35 -128
+	turret -21 -124.5
+	turret 21 -124.5 "Point Defense Turret"
+	turret -32.5 -102.5
+	turret 32.5 -102.5
+	turret -22 154 "Point Defense Turret"
+	turret 22 154
+	turret -60 154
+	turret 60 154
+	leak "leak" 70 50
+	leak "flame" 40 80
+	leak "big leak" 90 40
+	explode "small explosion" 30
+	explode "medium explosion" 60
+	explode "large explosion" 40
+	explode "huge explosion" 10
+	"final explode" "final explosion large"
+	description `世人早已普遍把笨重老套的模块系列货舰看作上一纪元过时老古董；就算工程师赌气将标准挂载货柜槽一路强行拉伸加挂到了丧心病狂之六大节串联长龙，能否就此唤回商界青睐依然极其堪忧——更要命的是单买一艘巨型“六节魔改货舰”的造价竟足足贵过直接买四艘现成“三节货舰”组个浩荡商队！`

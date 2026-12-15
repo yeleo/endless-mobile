@@ -264,3 +264,40 @@ tip "display name: ship: Vanguard"
 
 tip "display name: ship: Wasp"
 	"黄蜂截击舰"
+
+# --- Easter-Egg & Special Ships (persons.txt) ---
+tip "display name: ship: Lampyrid-Class Transport"
+	"萤火虫级运输舰"
+
+tip "display name: ship: Marauder Bactrian"
+	"劫掠型·双峰驼"
+
+tip "display name: ship: Marauder Fury"
+	"劫掠型·怒火"
+
+tip "display name: ship: Modified Battleship"
+	"改装无畏战列舰"
+
+tip "display name: ship: Modified Boxwing"
+	"改装箱翼货运机"
+
+tip "display name: ship: Modified Hauler VI"
+	"改装拖运货舰 VI 型"
+
+tip "display name: ship: Modified Ladybug"
+	"改装瓢虫战舰"
+
+tip "display name: ship: Modified Osprey"
+	"改装鹗鹫"
+
+tip "display name: ship: Shooting Star"
+	"流星级竞速艇"
+
+tip "display name: ship: Ursa Polaris"
+	"北极熊星浮城"
+
+tip "display name: ship: Wardragon"
+	"战龙古舰"
+
+tip "display name: ship: Waverider"
+	"逐浪级原型舰"

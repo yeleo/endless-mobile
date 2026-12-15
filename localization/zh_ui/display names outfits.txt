@@ -569,3 +569,31 @@ tip "display name: outfit: Typhoon Torpedo"
 
 tip "display name: outfit: gbullet"
 	"机炮弹丸"
+
+# --- Remaining Human & Easter-Egg Outfits ---
+tip "display name: outfit: Scram Drive"
+	"快切超空间引擎"
+
+tip "display name: outfit: Crystal Projector"
+	"紫晶射线投射簇"
+
+tip "display name: outfit: Crystalline Formation"
+	"异质晶簇阵列"
+
+tip "display name: outfit: Emotional Baggage"
+	"精神内耗实体包袱"
+
+tip "display name: outfit: Floating Crystal"
+	"悬浮跃迁晶核"
+
+tip "display name: outfit: Hexagonal Crystal"
+	"六方黑科技晶块"
+
+tip "display name: outfit: LG Gridfire Turret"
+	"LG 格火聚能炮塔"
+
+tip "display name: outfit: Prototype Fusion Cannon"
+	"原型聚变主炮"
+
+tip "display name: outfit: Tree Skeleton Key Stone"
+	"枯枝骸骨秘钥石"
