@@ -1,0 +1,4628 @@
+# Copyright (c) 2014 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Escort (Tiny, Northern, Dangerous Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长虽知你尚属资历浅薄的新晋船长，却仍愿掏出<payment>，请你在危机四伏的凶险星域保驾护航，于<date>前共同安全进抵<destination>。`
+	repeat
+	job
+	deadline 8
+	to offer
+		random < 40
+		"combat rating" < 6
+		or
+			"combat rating" > 0
+			has "ships: Interceptor"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "deep" "paradise" "near earth"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "north"
+		distance 2 4
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet
+			names "pirate"
+			variant
+				"Sparrow"
+			variant
+				"Fury"
+			variant
+				"Berserker"
+			variant
+				"Scrapper"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet
+			names "pirate"
+			variant
+				"Sparrow"
+			variant
+				"Fury"
+			variant
+				"Berserker"
+			variant
+				"Scrapper"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Shuttle"
+			variant
+				"Star Barge"
+	on complete
+		payment 15000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Tiny, Northern, Dangerous Origin)"
+	name `武装护航至<planet>`
+	description `尽管你才刚刚在星海崭露头角，“<npc>”号船长仍愿斥资<payment>，恳请你护送其座舰逃出这片虎狼环伺的危机星域，于<date>前安全抵达<destination>。`
+	repeat
+	job
+	deadline 8
+	to offer
+		random < 40
+		"combat rating" < 6
+		or
+			"combat rating" > 0
+			has "ships: Interceptor"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "north"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "deep" "paradise" "near earth" "core"
+		distance 2 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet
+			names "pirate"
+			variant
+				"Sparrow"
+			variant
+				"Fury"
+			variant
+				"Berserker"
+			variant
+				"Scrapper"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1
+		fleet
+			names "pirate"
+			variant
+				"Sparrow"
+			variant
+				"Fury"
+			variant
+				"Berserker"
+			variant
+				"Scrapper"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Shuttle"
+			variant
+				"Star Barge"
+	on complete
+		payment 15000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Small, Northern, Dangerous Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长愿付给你<payment>，聘请你的舰船稳妥护送其穿入前方凶险重重的未知危域，务必于<date>前安全抵达<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 70
+		"combat rating" > 5
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "deep" "paradise" "near earth"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "north"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis entering harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Freighter"
+	on complete
+		payment 60000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Small, Northern, Dangerous Origin)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长重金开价<payment>，雇你全神戒备护航撤离这片暗藏杀机的凶险空域，务必在<date>前安全落港<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 40
+		"combat rating" > 5
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "north"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "deep" "paradise" "near earth" "core"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1
+		fleet "Small Northern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Freighter"
+	on complete
+		payment 60000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Medium, Northern, Dangerous Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长愿付给你<payment>，聘请你的舰船稳妥护送其穿入前方凶险重重的未知危域，务必于<date>前安全抵达<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 40
+		"combat rating" > 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "deep" "paradise" "near earth"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "north"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis entering harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Northern Pirates" 2
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Freighter"
+	on complete
+		payment 90000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Medium, Northern, Dangerous Origin)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长重金开价<payment>，雇你全神戒备护航撤离这片暗藏杀机的凶险空域，务必在<date>前安全落港<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 40
+		"combat rating" > 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "north"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "deep" "paradise" "near earth" "core"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Small Northern Pirates" 2
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1 2
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Freighter"
+	on complete
+		payment 90000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Large, Northern, Dangerous Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长愿付给你<payment>，聘请你的舰船稳妥护送其穿入前方凶险重重的未知危域，务必于<date>前安全抵达<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 30
+		"combat rating" > 60
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "deep" "paradise" "near earth"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "north"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Large Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis entering harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Large Northern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Behemoth"
+	on complete
+		payment 120000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Large, Northern, Dangerous Origin)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长重金开价<payment>，雇你全神戒备护航撤离这片暗藏杀机的凶险空域，务必在<date>前安全落港<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 30
+		"combat rating" > 60
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "north"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "deep" "paradise" "near earth" "core"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Large Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1
+		fleet "Large Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1 2
+		fleet "Small Northern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Behemoth"
+	on complete
+		payment 120000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Extra Large, Northern, Dangerous Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长愿付给你<payment>，聘请你的舰船稳妥护送其穿入前方凶险重重的未知危域，务必于<date>前安全抵达<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 15
+		"combat rating" > 100
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "deep" "paradise" "near earth"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "north"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+		fleet "Large Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis entering harvests plunders
+		system destination
+		fleet "Large Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+		fleet "Large Northern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Behemoth"
+	on complete
+		payment 150000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Extra Large, Northern, Dangerous Origin)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长重金开价<payment>，雇你全神戒备护航撤离这片暗藏杀机的凶险空域，务必在<date>前安全落港<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 15
+		"combat rating" > 100
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "north"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "deep" "paradise" "near earth" "core"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Small Northern Pirates"
+		fleet "Large Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1 2
+		fleet "Small Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1 1
+		fleet "Large Northern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Large Northern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Behemoth"
+	on complete
+		payment 150000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+
+mission "Escort (Tiny, Core, Dangerous Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长虽知你尚属资历浅薄的新晋船长，却仍愿掏出<payment>，请你在危机四伏的凶险星域保驾护航，于<date>前共同安全进抵<destination>。`
+	repeat
+	job
+	deadline 8
+	to offer
+		random < 40
+		"combat rating" < 6
+		or
+			"combat rating" > 0
+			has "ships: Interceptor"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "core" "near earth"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "core" "north" "frontier" "dirt belt"
+		distance 2 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet
+			names "pirate"
+			variant
+				"Sparrow"
+			variant
+				"Fury"
+			variant
+				"Berserker"
+			variant
+				"Scrapper"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet
+			names "pirate"
+			variant
+				"Sparrow"
+			variant
+				"Fury"
+			variant
+				"Berserker"
+			variant
+				"Scrapper"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Shuttle"
+			variant
+				"Star Barge"
+	on complete
+		payment 20000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Tiny, Core, Dangerous Origin)"
+	name `武装护航至<planet>`
+	description `尽管你才刚刚在星海崭露头角，“<npc>”号船长仍愿斥资<payment>，恳请你护送其座舰逃出这片虎狼环伺的危机星域，于<date>前安全抵达<destination>。`
+	repeat
+	job
+	deadline 8
+	to offer
+		random < 40
+		"combat rating" < 6
+		or
+			"combat rating" > 0
+			has "ships: Interceptor"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "core" "north" "frontier"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "paradise" "near earth"
+		distance 2 5
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 2 2
+		fleet
+			names "pirate"
+			variant
+				"Sparrow"
+			variant
+				"Fury"
+			variant
+				"Berserker"
+			variant
+				"Scrapper"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet
+			names "pirate"
+			variant
+				"Sparrow"
+			variant
+				"Fury"
+			variant
+				"Berserker"
+			variant
+				"Scrapper"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Shuttle"
+			variant
+				"Star Barge"
+	on complete
+		payment 20000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Small, Core, Dangerous Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长愿付给你<payment>，聘请你的舰船稳妥护送其穿入前方凶险重重的未知危域，务必于<date>前安全抵达<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 70
+		"combat rating" > 5
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "paradise" "near earth"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "core" "north" "frontier" "dirt belt"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis entering harvests plunders
+		system destination
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Core Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Freighter"
+	on complete
+		payment 60000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Small, Core, Dangerous Origin)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长重金开价<payment>，雇你全神戒备护航撤离这片暗藏杀机的凶险空域，务必在<date>前安全落港<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 70
+		"combat rating" > 5
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "core" "north" "frontier"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "paradise" "near earth"
+		distance 3 5
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1 2
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Small Core Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Freighter"
+	on complete
+		payment 60000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Medium, Core, Dangerous Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长愿付给你<payment>，聘请你的舰船稳妥护送其穿入前方凶险重重的未知危域，务必于<date>前安全抵达<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 40
+		"combat rating" > 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "paradise" "near earth"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "core" "north" "frontier" "dirt belt"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Small Core Pirates" 2
+	npc
+		government "Pirate"
+		personality nemesis entering harvests plunders
+		system destination
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Core Pirates" 2
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Freighter"
+	on complete
+		payment 90000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Medium, Core, Dangerous Origin)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长重金开价<payment>，雇你全神戒备护航撤离这片暗藏杀机的凶险空域，务必在<date>前安全落港<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 40
+		"combat rating" > 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "core" "north" "frontier"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "paradise" "near earth"
+		distance 3 5
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1 2
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Small Core Pirates" 2
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Freighter"
+	on complete
+		payment 90000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Large, Core, Dangerous Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长愿付给你<payment>，聘请你的舰船稳妥护送其穿入前方凶险重重的未知危域，务必于<date>前安全抵达<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 50
+		"combat rating" > 60
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "paradise" "near earth"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "core" "north" "frontier" "dirt belt"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Large Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis entering harvests plunders
+		system destination
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Large Core Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Container Transport"
+	on complete
+		payment 120000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Large, Core, Dangerous Origin)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长重金开价<payment>，雇你全神戒备护航撤离这片暗藏杀机的凶险空域，务必在<date>前安全落港<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 50
+		"combat rating" > 60
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "core" "north" "frontier"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "paradise" "near earth"
+		distance 3 5
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1
+		fleet "Large Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1 2
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Large Core Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Container Transport"
+	on complete
+		payment 120000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Extra Large, Core, Dangerous Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长愿付给你<payment>，聘请你的舰船稳妥护送其穿入前方凶险重重的未知危域，务必于<date>前安全抵达<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 20
+		"combat rating" > 100
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "paradise" "near earth"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "core" "north" "frontier" "dirt belt"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system destination
+		fleet "Large Core Pirates"
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis entering harvests plunders
+		system destination
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Large Core Pirates"
+		fleet "Small Core Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Container Transport"
+	on complete
+		payment 150000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Extra Large, Core, Dangerous Origin)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长重金开价<payment>，雇你全神戒备护航撤离这片暗藏杀机的凶险空域，务必在<date>前安全落港<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 20
+		"combat rating" > 100
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "core" "north" "frontier"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "paradise" "near earth"
+		distance 3 5
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1
+		fleet "Large Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		system
+			distance 1 2
+		fleet "Small Core Pirates"
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Small Core Pirates"
+		fleet "Large Core Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Container Transport"
+	on complete
+		payment 150000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+
+mission "Escort (Tiny, Southern, Dangerous Origin or Destination)"
+	name `武装护航至<planet>`
+	description `哪怕你在航道圈名声未响，“<npc>”号船长仍愿拿<payment>一搏，邀你协同护航穿越这片危机四伏的动荡空域，于<date>前赶抵<destination>。`
+	repeat
+	job
+	deadline 8
+	to offer
+		random < 50
+		"combat rating" < 6
+		or
+			"combat rating" > 0
+			has "ships: Interceptor"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "south" "rim" "dirt belt"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "south" "rim" "dirt belt"
+		distance 2 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet
+			names "pirate"
+			variant
+				"Sparrow"
+			variant
+				"Fury"
+			variant
+				"Hawk"
+			variant
+				"Scrapper"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet
+			names "pirate"
+			variant
+				"Sparrow"
+			variant
+				"Fury"
+			variant
+				"Hawk"
+			variant
+				"Scrapper"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Shuttle"
+			variant
+				"Star Barge"
+	on complete
+		payment 15000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Small, Southern, Dangerous Origin or Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长出资<payment>聘你并舰护航穿越这片盗匪横行的凶险星带，需于<date>前安抵<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 70
+		"combat rating" > 5
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "south" "rim" "dirt belt"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "south" "rim" "dirt belt"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Small Southern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Southern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Freighter"
+	on complete
+		payment 60000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Medium, Southern, Dangerous Origin or Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长出资<payment>聘你并舰护航穿越这片盗匪横行的凶险星带，需于<date>前安抵<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 40
+		"combat rating" > 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "south" "rim" "dirt belt"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "south" "rim" "dirt belt"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Small Southern Pirates" 2
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Southern Pirates" 2
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Freighter"
+	on complete
+		payment 90000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Large, Southern, Dangerous Origin or Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长出资<payment>聘你并舰护航穿越这片盗匪横行的凶险星带，需于<date>前安抵<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 50
+		"combat rating" > 60
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "south" "rim" "dirt belt"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "south" "rim" "dirt belt"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Large Southern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Large Southern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Bulk Freighter"
+	on complete
+		payment 120000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort (Extra Large, Southern, Dangerous Origin or Destination)"
+	name `武装护航至<planet>`
+	description `“<npc>”号船长出资<payment>聘你并舰护航穿越这片盗匪横行的凶险星带，需于<date>前安抵<destination>。`
+	repeat
+	job
+	deadline 10
+	to offer
+		random < 20
+		"combat rating" > 100
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "south" "rim" "dirt belt"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "south" "rim" "dirt belt"
+		distance 3 4
+	npc
+		government "Pirate"
+		personality nemesis harvests plunders
+		fleet "Large Southern Pirates"
+		fleet "Small Southern Pirates"
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Large Southern Pirates"
+		fleet "Small Southern Pirates"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		fleet
+			names "civilian"
+			variant
+				"Behemoth"
+	on complete
+		payment 150000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+
+
+mission "Southern Pirate Attack"
+	name `血战保卫<planet>`
+	description `升空拦截并击溃进犯<destination>的海盗掠夺编队。`
+	minor
+	repeat
+	to offer
+		"combat rating" > 100
+		random < 10
+	source
+		not government "Pirate"
+		attributes "frontier"
+		attributes "rim" "south" "dirt belt"
+	npc evade
+		government "Pirate"
+		personality heroic staying target harvests plunders
+		fleet "Small Southern Pirates"
+		fleet "Large Southern Pirates" 2
+	npc
+		government "Militia"
+		personality heroic staying
+		fleet "Small Militia" 2
+	on offer
+		conversation
+			`舱外猛然炸响凄厉警笛与人群惊呼：“敌袭！大批海盗正在猛攻<planet>！所有可战之舰火速起飞支援保卫战！”若肯出手解围，官方事后想必出手极为阔绰——只是此去枪林弹雨，同样可能葬送小命。`
+			choice
+				`	（紧闭舱门龟缩港内，等战火过去再说。）`
+					decline
+				`	（升空迎战，加入保卫阵线！）`
+			`寥寥几名地方民兵飞行员早已集结在停机坪整装待发，准备硬撼海盗攻势。你驱动主引擎并入编队之中，轰然冲入轨道战场……`
+				launch
+	on visit
+		dialog phrase "generic pirate fleet battle on visit"
+	on complete
+		payment 150000
+		dialog phrase "generic pirate attack payment dialog"
+
+mission "Northern Pirate Attack"
+	name `血战保卫<planet>`
+	description `升空拦截并击溃进犯<destination>的海盗掠夺编队。`
+	minor
+	repeat
+	to offer
+		"combat rating" > 100
+		random < 10
+	source
+		not government "Pirate"
+		attributes "frontier"
+		attributes "north" "paradise" "deep"
+	npc evade
+		government "Pirate"
+		personality heroic staying target harvests plunders
+		fleet "Small Northern Pirates"
+		fleet "Large Northern Pirates" 2
+	npc
+		government "Republic"
+		personality heroic staying
+		fleet "Small Republic" 2
+	on offer
+		conversation
+			`舱外猛然炸响凄厉警笛与人群惊呼：“敌袭！大批海盗正在猛攻<planet>！所有可战之舰火速起飞支援保卫战！”若肯出手解围，官方事后想必出手极为阔绰——只是此去枪林弹雨，同样可能葬送小命。`
+			choice
+				`	（紧闭舱门龟缩港内，等战火过去再说。）`
+					decline
+				`	（升空迎战，加入保卫阵线！）`
+			`当地驻防的共和国海军分队正在拉响战斗警报准备升空御敌。你立即紧随钢铁编队起飞迎击……`
+				launch
+	on visit
+		dialog phrase "generic pirate fleet battle on visit"
+	on complete
+		payment 250000
+		dialog phrase "generic pirate attack payment dialog"
+
+mission "Core Pirate Attack"
+	name `血战保卫<planet>`
+	description `升空拦截并击溃进犯<destination>的海盗掠夺编队。`
+	minor
+	repeat
+	to offer
+		"combat rating" > 100
+		random < 10
+	source
+		not government "Pirate"
+		attributes "frontier"
+		attributes "core" "near earth"
+	npc evade
+		government "Pirate"
+		personality heroic staying target harvests plunders
+		fleet "Small Core Pirates"
+		fleet "Large Core Pirates" 2
+	npc
+		government "Syndicate"
+		personality heroic staying
+		fleet "Small Syndicate" 2
+	on offer
+		conversation
+			`舱外猛然炸响凄厉警笛与人群惊呼：“敌袭！大批海盗正在猛攻<planet>！所有可战之舰火速起飞支援保卫战！”若肯出手解围，官方事后想必出手极为阔绰——只是此去枪林弹雨，同样可能葬送小命。`
+			choice
+				`	（紧闭舱门龟缩港内，等战火过去再说。）`
+					decline
+				`	（升空迎战，加入保卫阵线！）`
+			`辛迪加当地防卫治安舰队正迅速切换战斗序列准备迎头痛击海盗。你加入友军编队一同呼啸升空……`
+				launch
+	on visit
+		dialog phrase "generic pirate fleet battle on visit"
+	on complete
+		payment 200000
+		dialog phrase "generic pirate attack payment dialog"
+
+mission "Raider Attack 1"
+	name `血战保卫<planet>`
+	description `抗击并彻底驱逐突袭<destination>的异星掠夺舰队。`
+	minor
+	repeat
+	to offer
+		"combat rating" > 550
+		random < 7
+		has "main plot completed"
+	source
+		planet "Sundive"
+		planet "Shangri-La"
+		planet "Nimbus"
+	npc evade
+		government "Korath"
+		personality target timid unconstrained uninterested harvests plunders
+		fleet "Korath Raid" 2
+	npc
+		government "Syndicate"
+		personality heroic staying vindictive
+		fleet "Large Syndicate"
+		fleet "Small Syndicate"
+	on offer
+		conversation
+			`突然间空港外警铃凄啸、呼号四起：“外敌入侵！<planet>正遭到诡异异星战舰袭击！请一切具备战斗力的舰船马上起飞参战协防！”当局事后定然重重悬赏英雄，但也极可能让你直接血洒茫茫天际。`
+			choice
+				`	（紧闭舱门龟缩港内，等战火过去再说。）`
+					decline
+				`	（升空迎战，加入保卫阵线！）`
+			`辛迪加当地守备舰群正硬着头皮点火升空迎战那支诡秘异星编队。你推下加力手柄并肩冲进黑夜长空……`
+				launch
+	on visit
+		dialog `你虽先行降落回<planet>，然而科拉斯异星战舰此刻依然盘旋在近地轨道上空虎视眈眈！速速再度升空彻底将它们驱逐歼灭吧。`
+	on complete
+		payment 550000
+		dialog `<planet>政府感念你的英勇驰援，郑重颁下<payment>战时协防嘉奖赏金。`
+
+mission "Raider Attack 2"
+	name `血战保卫<planet>`
+	description `抗击并彻底驱逐突袭<destination>的异星掠夺舰队。`
+	minor
+	repeat
+	to offer
+		"combat rating" > 750
+		random < 5
+		has "main plot completed"
+	source
+		planet "Sundive"
+		planet "Shangri-La"
+		planet "Nimbus"
+	npc evade
+		government "Korath"
+		personality target timid unconstrained uninterested harvests plunders
+		fleet "Korath Raid" 3
+		
+	npc
+		government "Syndicate"
+		personality heroic staying vindictive
+		fleet "Large Syndicate" 2
+	on offer
+		conversation
+			`突然间空港外警铃凄啸、呼号四起：“外敌入侵！<planet>正遭到诡异异星战舰袭击！请一切具备战斗力的舰船马上起飞参战协防！”当局事后定然重重悬赏英雄，但也极可能让你直接血洒茫茫天际。`
+			choice
+				`	（紧闭舱门龟缩港内，等战火过去再说。）`
+					decline
+				`	（升空迎战，加入保卫阵线！）`
+			`辛迪加当地守备舰群正硬着头皮点火升空迎战那支诡秘异星编队。你推下加力手柄并肩冲进黑夜长空……`
+				launch
+	on visit
+		dialog `你虽先行降落回<planet>，然而科拉斯异星战舰此刻依然盘旋在近地轨道上空虎视眈眈！速速再度升空彻底将它们驱逐歼灭吧。`
+	on complete
+		payment 750000
+		dialog `<planet>政府感念你的英勇驰援，郑重颁下<payment>战时协防嘉奖赏金。`
+
+
+
+mission "Cargo [0]"
+	name `货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 5 2 .1
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 8
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		dialog phrase "generic cargo delivery payment"
+
+mission "Cargo [1]"
+	name `货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 5 2 .1
+	to offer
+		random < 90
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		dialog phrase "generic cargo delivery payment"
+
+mission "Cargo [2]"
+	name `货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 5 2 .1
+	to offer
+		random < 80
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		dialog phrase "generic cargo delivery payment"
+
+mission "Cargo [3]"
+	name `货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 5 2 .1
+	to offer
+		random < 70
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 3 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 2000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Cargo [4]"
+	name `货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 5 2 .1
+	to offer
+		random < 60
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 4 16
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 4000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Cargo [5]"
+	name `货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 5 2 .1
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 1 3
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		dialog phrase "generic cargo delivery payment"
+
+mission "Bulk Delivery [0]"
+	name `大宗货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 25 2 .05
+	to offer
+		random < 70
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 8
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		dialog phrase "generic cargo delivery payment"
+
+mission "Bulk Delivery [1]"
+	name `大宗货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 25 2 .05
+	to offer
+		random < 60
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 3 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 2000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Bulk Delivery [2]"
+	name `大宗货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 25 2 .05
+	to offer
+		random < 50
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 4 16
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 4000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Bulk Delivery [3]"
+	name `大宗货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 25 2 .05
+	to offer
+		random < 70
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 1 3
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		dialog phrase "generic cargo delivery payment"
+
+mission "Rush Delivery [0]"
+	name `加急专送至<planet>`
+	job
+	repeat
+	deadline
+	description `请务必在<date>前将<cargo>加急送达<destination>。报酬为<payment>。`
+	cargo random 5 2 .1
+	to offer
+		random < 90
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 4 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 16000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Rush Delivery [1]"
+	name `加急专送至<planet>`
+	job
+	repeat
+	deadline
+	description `请务必在<date>前将<cargo>加急送达<destination>。报酬为<payment>。`
+	cargo random 5 2 .1
+	to offer
+		random < 80
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 5 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 18000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Rush Delivery [2]"
+	name `加急专送至<planet>`
+	job
+	repeat
+	deadline
+	description `请务必在<date>前将<cargo>加急送达<destination>。报酬为<payment>。`
+	cargo random 5 2 .1
+	to offer
+		random < 70
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 6 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 20000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Rush Delivery [3]"
+	name `加急专送至<planet>`
+	job
+	repeat
+	deadline
+	description `请务必在<date>前将<cargo>加急送达<destination>。报酬为<payment>。`
+	cargo random 5 2 .1
+	to offer
+		random < 60
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 7 16
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 22000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Rush Delivery [4]"
+	name `加急专送至<planet>`
+	job
+	repeat
+	deadline
+	description `请务必在<date>前将<cargo>加急送达<destination>。报酬为<payment>。`
+	cargo random 5 2 .1
+	to offer
+		random < 90
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 1 3
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 10000
+		dialog phrase "generic cargo delivery payment"
+
+
+
+mission "Passengers [0]"
+	name `客运至<planet>`
+	job
+	repeat
+	description `搭载这批<fare>平安前往<destination>。报酬为<payment>。`
+	passengers 1 10 .9
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Passengers [1]"
+	name `客运至<planet>`
+	job
+	repeat
+	description `搭载这批<fare>平安前往<destination>。报酬为<payment>。`
+	passengers 1 10 .9
+	to offer
+		random < 75
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Passengers [2]"
+	name `客运至<planet>`
+	job
+	repeat
+	description `搭载这批<fare>平安前往<destination>。报酬为<payment>。`
+	passengers 1 10 .9
+	to offer
+		random < 50
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Passengers [3]"
+	name `客运至<planet>`
+	job
+	repeat
+	description `搭载这批<fare>平安前往<destination>。报酬为<payment>。`
+	passengers 1 10 .9
+	to offer
+		random < 25
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Passengers [4]"
+	name `客运至<planet>`
+	job
+	repeat
+	description `这批共计 <bunks> 名的乘客忍无可忍<origin>的恶浊空气与治安混乱，渴望远渡<destination>重启安宁新生。报酬为<payment>。`
+	passengers 2 10 .9
+	to offer
+		random < 50
+	source
+		attributes "urban"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Passengers [5]"
+	name `客运至<planet>`
+	job
+	repeat
+	description `搭载这批<fare>平安前往<destination>。报酬为<payment>。`
+	passengers 1 10 .9
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 1 3
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 500
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Passengers to Quarg [1]"
+	name `客运至<planet>`
+	description `护送<fare>前往神秘而高等的夸格人治下世界<destination>。报酬为<payment>。`
+	job
+	repeat
+	passengers 1 10 .9
+	to offer
+		random < 10
+		has "landing access: Humanika"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination "Humanika"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 10000
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Passengers to Quarg [2]"
+	name `客运至<planet>`
+	description `护送<fare>前往神秘而高等的夸格人治下世界<destination>。报酬为<payment>。`
+	job
+	repeat
+	passengers 1 10 .9
+	to offer
+		random < 10
+		has "landing access: Humanika"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination "Humanika"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 10000
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Transport miners to <planet>"
+	job
+	repeat
+	description `这户共 <bunks> 口人的矿工家庭盼望着前去<destination>的新矿区讨生活，愿支付<payment>搭船远行。`
+	passengers 2 2 .8
+	to offer
+		random < 50
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "mining"
+		distance 3 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		dialog `你向这户纯朴矿工一家送上诚挚祝福，收下了前往<planet>的<payment>船费。`
+
+mission "Transport farmers to <planet>"
+	job
+	repeat
+	description `这一家 <bunks> 口质朴农人带着行囊准备投奔<destination>开垦农田，他们愿付给你<payment>船费。`
+	passengers 2 2 .8
+	to offer
+		random < 50
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "farming"
+		distance 3 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		dialog `你衷心祝愿这一家农人在<planet>落地顺遂、丰年有余，随后结收<payment>路费。`
+
+mission "Transport mill workers to <planet>"
+	job
+	repeat
+	description `这一户 <bunks> 口磨坊纺工盼望赴<destination>工坊谋个稳定岗位，凑出<payment>请你摆渡远行。`
+	passengers 2 2 .8
+	to offer
+		random < 50
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "textiles"
+		distance 3 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		dialog `你祝愿这群踏实肯干的工人在<planet>一切顺意，随即收下了<payment>酬金。`
+
+mission "Transport workers to <planet>"
+	job
+	repeat
+	description `这户共计 <bunks> 口的工厂技工全家决定迁往<destination>新工业区打工糊口，愿付<payment>船费。`
+	passengers 2 2 .8
+	to offer
+		random < 80
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "factory"
+		distance 3 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 2000
+		dialog `你祝愿这群踏实肯干的工人在<planet>一切顺意，随即收下了<payment>酬金。`
+
+mission "Tourists out [0]"
+	name `载送观光客游览<planet>`
+	job
+	repeat
+	description `这名独行旅客兴致勃勃想亲眼见识一下<destination>的风光奇景，愿付船费<payment>。`
+	passengers 1
+	to offer
+		random < 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "tourism"
+		distance 6 35
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 6000
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Tourists out [1]"
+	name `载送观光客团前往<planet>`
+	job
+	repeat
+	description `这批共计 <bunks> 名的游客慕名结伴前往<destination>巡游观光，共愿付船资<payment>。`
+	passengers 2 10 .9
+	to offer
+		random < 50
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "tourism"
+		distance 2 25
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 4000
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Wealthy tourists out"
+	name `高端富豪专程游览<planet>`
+	job
+	repeat
+	description `这 <bunks> 位挥金如土的阔绰贵宾想去<destination>开开眼界，且指定须下榻在装潢极尽奢华的星际座舱中。旅费为<payment>。`
+	passengers 2 10 .9
+	to offer
+		random < 75
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		attributes "wealthy" "urban"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "tourism"
+		distance 4 30
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 200
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Wealthy tourist group out [0]"
+	name `高端贵族游团前往<planet>`
+	job
+	repeat
+	description `一支规模达 <bunks> 人的顶级豪门观光团指名游览<destination>，要求全程务必配属头等奢华客舱方肯屈尊。报酬为<payment>。`
+	passengers 15 5 .09
+	to offer
+		random < 75
+		random < ( "passenger space" - 35 ) * 2
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		attributes "wealthy" "urban"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "tourism"
+		distance 4 30
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 210000 135
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Wealthy tourist group out [1]"
+	name `高端贵族游团前往<planet>`
+	job
+	repeat
+	description `一支规模达 <bunks> 人的顶级豪门观光团指名游览<destination>，要求全程务必配属头等奢华客舱方肯屈尊。报酬为<payment>。`
+	passengers 15 5 .09
+	to offer
+		random < 75
+		random < ( "passenger space" - 35 ) * 2
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		attributes "wealthy" "urban"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "tourism"
+		distance 4 30
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 210000 135
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Tourists back [0]"
+	name `送观光客归乡<planet>`
+	job
+	repeat
+	description `这名逛倦了异域风光的旅客正打算打道回府返回<destination>，报酬为<payment>。`
+	passengers 1
+	to offer
+		random < 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "tourism"
+	destination
+		distance 6 35
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 6000
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Tourists back [1]"
+	name `送返观光客归家<planet>`
+	job
+	repeat
+	description `这 <bunks> 名游毕归心似箭的旅人亟待启程返回故乡<destination>，愿共同支付<payment>归程费。`
+	passengers 2 10 .9
+	to offer
+		random < 50
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "tourism"
+	destination
+		distance 2 25
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 4000
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Wealthy tourists back"
+	name `护送豪门贵客返归<planet>`
+	job
+	repeat
+	description `这 <bunks> 位尽兴而归的富贾名流准备返归<destination>豪宅，沿途依旧坚持下榻豪华客舱以享尊崇。车马酬金<payment>。`
+	passengers 2 10 .9
+	to offer
+		random < 75
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		attributes "tourism"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "wealthy" "urban"
+		distance 4 30
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 200
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Wealthy tourist group back [0]"
+	name `护送豪门贵客返归<planet>`
+	job
+	repeat
+	description `这支人数高达 <bunks> 名的奢华名流旅团行期圆满正欲返回<destination>，坚持全团仅搭配置顶奢华舱室的星舰。旅资<payment>。`
+	passengers 15 5 .09
+	to offer
+		random < 75
+		random < ( "passenger space" - 35 ) * 2
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		attributes "tourism"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "wealthy" "urban"
+		distance 4 30
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 210000 135
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Wealthy tourist group back [1]"
+	name `护送豪门贵客返归<planet>`
+	job
+	repeat
+	description `这支人数高达 <bunks> 名的奢华名流旅团行期圆满正欲返回<destination>，坚持全团仅搭配置顶奢华舱室的星舰。旅资<payment>。`
+	passengers 15 5 .09
+	to offer
+		random < 75
+		random < ( "passenger space" - 35 ) * 2
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		attributes "tourism"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "wealthy" "urban"
+		distance 4 30
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 210000 135
+		dialog phrase "generic passenger dropoff payment"
+
+mission "Family [0]"
+	name `载送移民全家迁居<planet>`
+	job
+	repeat
+	description `这户总共 <bunks> 口人决定举家告别故土搬往<destination>扎根安家，报酬为<payment>。`
+	passengers 2 4 .5
+	to offer
+		random < 60
+		"passenger space" >= 5
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 4 16
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 4000
+		dialog `这家人临走前同你一一握手告别，爽快付清了全部<payment>路费便步入了新天地。`
+
+mission "Family [1]"
+	name `载送移民全家迁居<planet>`
+	job
+	repeat
+	description `这户总共 <bunks> 口人决定举家告别故土搬往<destination>扎根安家，报酬为<payment>。`
+	passengers 2 4 .5
+	to offer
+		random < 50
+		"passenger space" >= 5
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 5 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 6000
+		dialog `这家人临走前同你一一握手告别，爽快付清了全部<payment>路费便步入了新天地。`
+
+mission "Family [2]"
+	name `载送移民全家迁居<planet>`
+	job
+	repeat
+	description `这户总共 <bunks> 口人决定举家告别故土搬往<destination>扎根安家，报酬为<payment>。`
+	passengers 2 4 .5
+	to offer
+		random < 40
+		"passenger space" >= 5
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 6 24
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 8000
+		dialog `这家人临走前同你一一握手告别，爽快付清了全部<payment>路费便步入了新天地。`
+
+mission "Family [3]"
+	name `载送移民全家迁居<planet>`
+	job
+	repeat
+	description `这户总共 <bunks> 口人决定举家告别故土搬往<destination>扎根安家，报酬为<payment>。`
+	passengers 2 4 .5
+	to offer
+		random < 30
+		"passenger space" >= 5
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 8 32
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 10000
+		dialog `这家人临走前同你一一握手告别，爽快付清了全部<payment>路费便步入了新天地。`
+
+mission "Strike Breakers [mining]"
+	name `运送复工替工团前往<planet>`
+	job
+	repeat
+	description `公司方出资<payment>，雇你秘密将这 <bunks> 名外聘工匠运至<destination>，直接顶替正举行全矿罢工的矿工班组。`
+	passengers 5 5 .2
+	to offer
+		random < 10
+		"passenger space" > 15
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "mining"
+		distance 2 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 10000
+		dialog `停机坪外围被成排防暴警察死死挡住的怒吼抗议人群声浪如雷，你顶着无数憎恨的眼神让这批“工贼替工”迅速下船。刚一撤回主舱，便见矿企早已把说好的<payment>赏格一分不少打入账户。`
+
+mission "Strike Breakers [large mining]"
+	name `运送复工替工团前往<planet>`
+	job
+	repeat
+	description `公司方出资<payment>，雇你秘密将这 <bunks> 名外聘工匠运至<destination>，直接顶替正举行全矿罢工的矿工班组。`
+	passengers 40 4 .08
+	to offer
+		random < "passenger space" - 45
+		random < 10
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "mining"
+		distance 2 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 130000 100
+		dialog `停机坪外围被成排防暴警察死死挡住的怒吼抗议人群声浪如雷，你顶着无数憎恨的眼神让这批“工贼替工”迅速下船。刚一撤回主舱，便见矿企早已把说好的<payment>赏格一分不少打入账户。`
+
+mission "Strike Breakers [textile]"
+	name `运送复工替工团前往<planet>`
+	job
+	repeat
+	description `资方愿出价<payment>，请你急运这 <bunks> 名临时雇工赴<destination>，全线接管停摆罢工的纺织厂产线。`
+	passengers 5 5 .2
+	to offer
+		random < 10
+		"passenger space" > 15
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "textiles"
+		distance 2 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 10000
+		dialog `停机坪外围被成排防暴警察死死挡住的怒吼抗议人群声浪如雷，你顶着无数憎恨的眼神让这批“工贼替工”迅速下船。刚一撤回主舱，便见矿企早已把说好的<payment>赏格一分不少打入账户。`
+
+mission "Strike Breakers [large textile]"
+	name `运送复工替工团前往<planet>`
+	job
+	repeat
+	description `资方愿出价<payment>，请你急运这 <bunks> 名临时雇工赴<destination>，全线接管停摆罢工的纺织厂产线。`
+	passengers 40 4 .08
+	to offer
+		random < "passenger space" - 45
+		random < 10
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "textiles"
+		distance 2 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 130000 100
+		dialog `停机坪外围被成排防暴警察死死挡住的怒吼抗议人群声浪如雷，你顶着无数憎恨的眼神让这批“工贼替工”迅速下船。刚一撤回主舱，便见矿企早已把说好的<payment>赏格一分不少打入账户。`
+
+mission "Strike Breakers [factory]"
+	name `运送复工替工团前往<planet>`
+	job
+	repeat
+	description `企业高管重金委托你以<payment>运价将这 <bunks> 名替代工友送到<destination>，好压垮正发起大规模罢工的工人阵线。`
+	passengers 5 5 .2
+	to offer
+		random < 10
+		"passenger space" > 15
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "factory"
+		distance 2 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment
+		payment 10000
+		dialog `停机坪外围被成排防暴警察死死挡住的怒吼抗议人群声浪如雷，你顶着无数憎恨的眼神让这批“工贼替工”迅速下船。刚一撤回主舱，便见矿企早已把说好的<payment>赏格一分不少打入账户。`
+
+mission "Strike Breakers [large factory]"
+	name `运送复工替工团前往<planet>`
+	job
+	repeat
+	description `企业高管重金委托你以<payment>运价将这 <bunks> 名替代工友送到<destination>，好压垮正发起大规模罢工的工人阵线。`
+	passengers 40 4 .08
+	to offer
+		random < "passenger space" - 45
+		random < 10
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "factory"
+		distance 2 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 130000 100
+		dialog `停机坪外围被成排防暴警察死死挡住的怒吼抗议人群声浪如雷，你顶着无数憎恨的眼神让这批“工贼替工”迅速下船。刚一撤回主舱，便见矿企早已把说好的<payment>赏格一分不少打入账户。`
+
+mission "Colonists [0]"
+	name `运送拓荒殖民者前往<planet>`
+	job
+	repeat
+	description `这 <bunks> 名怀抱拓荒热血的拓殖先驱正盼望奔赴<destination>新兴殖民地开疆立业，报酬为<payment>。`
+	passengers 10 4 .1
+	to offer
+		random < ( "passenger space" - 20 ) / 2
+	source
+		attributes "urban" "near earth" "core" "factory"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "frontier" "dirt belt" "south" "farming" "mining" "rim" "forest"
+		not attributes "station" "urban"
+		distance 2 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 70000 100
+		dialog `拓荒者们眼神闪烁着对新世界的炽热憧憬，走下舷梯前如数付清了<payment>，迫不及待踏上<planet>大地。`
+
+mission "Colonists [1]"
+	name `运送拓荒殖民者前往<planet>`
+	job
+	repeat
+	description `这 <bunks> 名怀抱拓荒热血的拓殖先驱正盼望奔赴<destination>新兴殖民地开疆立业，报酬为<payment>。`
+	passengers 10 4 .1
+	to offer
+		random < ( "passenger space" - 20 ) / 2
+	source
+		attributes "urban" "near earth" "core" "factory"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "frontier" "dirt belt" "south" "farming" "mining" "rim" "forest"
+		not attributes "station" "urban"
+		distance 4 30
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 80000 100
+		dialog `拓荒者们眼神闪烁着对新世界的炽热憧憬，走下舷梯前如数付清了<payment>，迫不及待踏上<planet>大地。`
+
+mission "Colonists [2]"
+	name `运送拓荒殖民者前往<planet>`
+	job
+	repeat
+	description `这 <bunks> 名怀抱拓荒热血的拓殖先驱正盼望奔赴<destination>新兴殖民地开疆立业，报酬为<payment>。`
+	passengers 10 4 .1
+	to offer
+		random < ( "passenger space" - 20 ) / 2
+	source
+		attributes "urban" "near earth" "core" "factory"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "frontier" "dirt belt" "south" "farming" "mining" "rim" "forest"
+		not attributes "station" "urban"
+		distance 2 20
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 90000 100
+		dialog `拓荒者们眼神闪烁着对新世界的炽热憧憬，走下舷梯前如数付清了<payment>，迫不及待踏上<planet>大地。`
+
+mission "Colonists [3]"
+	name `运送拓荒殖民者前往<planet>`
+	job
+	repeat
+	description `这 <bunks> 名怀抱拓荒热血的拓殖先驱正盼望奔赴<destination>新兴殖民地开疆立业，报酬为<payment>。`
+	passengers 10 4 .1
+	to offer
+		random < ( "passenger space" - 20 ) / 2
+	source
+		attributes "urban" "near earth" "core" "factory"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "frontier" "dirt belt" "south" "farming" "mining" "rim" "forest"
+		not attributes "station" "urban"
+		distance 4 30
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 100000 100
+		dialog `拓荒者们眼神闪烁着对新世界的炽热憧憬，走下舷梯前如数付清了<payment>，迫不及待踏上<planet>大地。`
+
+mission "Stranded Field Trip"
+	name `救援受困研学班归返<planet>`
+	job
+	repeat
+	description `原本承运的包船商突然倒闭跑路，令这支 <bunks> 名外游学生的研学队伍进退两难流落港头。若能将师生连同这批重达 <tons> 的大件行李悉数安然接回故乡<destination>，校方愿重酬<payment>。`
+	passengers 20 4 .1
+	cargo "科教研学器材与行李" 2 10 .6
+	to offer
+		random < ( "passenger space" - 30 ) / 2
+		random < 10
+	source
+		attributes "near earth" "deep" "paradise" "tourism"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		attributes "education" "near earth" "deep" "paradise" "urban"
+		not attributes "station" "urban"
+		distance 4 16
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 100000 150
+		dialog `孩子们叽叽喳喳欢呼着冲下舷梯，一头扎进早已望眼欲穿的父母怀中——这场星海奇遇固然新奇刺激，兜兜转转这许久终能安全返家仍教人人松了一大口气。校方随后如数将<payment>划进你的账簿。`
+
+mission "Prisoners [0]"
+	name `押送囚犯至<planet>`
+	job
+	repeat
+	description `将这 <bunks> 名轻罪犯人押送前往<destination>矿山服苦役折抵刑期。船上须配置合标羁押监牢以防暴动越狱。酬金为<payment>。`
+	passengers 2 10 .9
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "mining"
+		attributes "north" "south" "rim" "frontier" "core"
+	to offer
+		random < 15
+	to accept
+		has "outfit (installed): Brig"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 5000 165
+		dialog `在几名荷枪实弹押解狱警凶神恶煞的盯梢押送下，这群垂头丧气的犯人戴着脚镣挨个挪步下船，准备去<planet>漆黑矿井深处挥汗赎罪。你清点收下了<payment>押解费。`
+
+mission "Prisoners [1]"
+	name `押送囚犯至<planet>`
+	job
+	repeat
+	description `将这 <bunks> 名微罪囚犯押往<destination>工厂服劳役刑期。沿途须使用专用囚犯防逃羁押仓。酬金为<payment>。`
+	passengers 2 10 .9
+	to offer
+		random < 15
+	to accept
+		has "outfit (installed): Brig"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+		attributes "north" "south" "rim" "frontier" "core"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 5000 165
+		dialog `犯人们拖着沉重步履在枪口监视下木然步下舰梯，即将在<planet>轰鸣作响的代工车间开始没日没夜的劳役生涯。你拿到了<payment>运酬。`
+
+mission "Prisoners [2]"
+	name `押送囚犯至<planet>`
+	job
+	repeat
+	description `将这 <bunks> 名轻罪犯押往<destination>权贵宅邸充当强制仆役抵刑。须配备合标专业押解牢舱。酬金为<payment>。`
+	passengers 2 10 .9
+	to offer
+		random < 15
+	to accept
+		has "outfit (installed): Brig"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "paradise"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 5000 165
+		dialog `一干重罚劳役人在持械护卫喝骂声中黯然出舱，准备步入<planet>顶流豪门的庄园深院低头听差。你结算领取了<payment>酬金。`
+
+mission "Prisoners [3]"
+	name `押送囚犯至<planet>`
+	job
+	repeat
+	description `将这 <bunks> 名流放囚犯押送前往位于<destination>的偏僻流放监区服刑。必须保证牢笼设施坚固合规。酬金为<payment>。`
+	passengers 2 15 .9
+	to offer
+		random < 15
+	to accept
+		has "outfit (installed): Brig"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "moon" "military"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 5000 165
+		dialog `犯人在雪亮电击警棍和武装枪口盯防下鱼贯踏上这颗寂寥放逐星的冰冷大地，开启无尽苦狱。你领走了应得的<payment>。`
+
+mission "Prisoners [4]"
+	name `押送囚犯至<planet>`
+	job
+	repeat
+	description `将这 <bunks> 名穷凶极恶的重刑暴力要犯押往设于<destination>的绝境重刑监区。船只必须配有严密重甲押犯囚仓！报酬为<payment>。`
+	passengers 2 10 .9
+	to offer
+		random < 10
+		"combat rating" > 50
+	to accept
+		has "outfit (installed): Brig"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "moon" "military"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 25000 175
+		dialog `浑身锁满合金重铐的悍匪嘶哑诅咒谩骂，几名身材魁梧、全副防暴装甲的狱卒几乎是一路拿枪托敲砸着把他们硬生生赶下舷梯、推向这颗天涯放逐星上的黑牢方向。你默默收好<payment>佣金。`
+	npc
+		government "Pirate"
+		personality nemesis plunders
+		system
+			distance 3 4
+		fleet "pirate raid"
+
+mission "Released Prisoners [0]"
+	name `送返刑满假释犯归乡<planet>`
+	job
+	repeat
+	description `将这 <bunks> 名终于咬牙熬完漫长苦役刑期的获释犯人送返回家。报酬为<payment>。`
+	passengers 2 10 .9
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "mining" "factory"
+		attributes "north" "south" "rim" "frontier" "core"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		random < 15
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 3000 150
+		dialog `刑满获释的人员攥着皱巴巴的释放文书和可怜巴巴几件私物，脚步迟疑却终于踏出了太空港大门。你领收了<payment>费用。`
+
+mission "Released Prisoners [1]"
+	name `送返刑满假释犯归乡<planet>`
+	job
+	repeat
+	description `送别这 <bunks> 名在豪门忍气吞声服满劳役刑期的获释人员踏上归途。报酬为<payment>。`
+	passengers 2 10 .9
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "paradise"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		random < 15
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 3000 150
+		dialog `刑满获释的人员攥着皱巴巴的释放文书和可怜巴巴几件私物，脚步迟疑却终于踏出了太空港大门。你领收了<payment>费用。`
+
+mission "Released Prisoners [2]"
+	name `送返刑满假释犯归乡<planet>`
+	job
+	repeat
+	description `把这 <bunks> 名熬出放逐监区的释放犯人摆渡回家乡世界。报酬为<payment>。`
+	passengers 2 10 .9
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "frontier" "moon" "military"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		random < 15
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 3000 150
+		dialog `除了一身单薄旧衣和一张释放通行证外两手空空的人们默然踏入太空港人潮，终于盼回迟到已久的自由。你收取了<payment>路费。`
+
+mission "Passenger Runoff [0]"
+	name `客运至<planet>`
+	description `搭载一位从头到脚严实裹在深帽兜长袍里的神秘人物前往<destination>。报酬为<payment>。`
+	job
+	repeat
+	passengers 1
+	"apparent payment" 12000
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 8
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		random < 1
+		random < 10
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog `起落架刚在地面砸出轻微震动，控制台上一盏紧急红灯忽然刺眼闪烁——有人拉动了货舱应急逃生解锁！你冲到舷窗前，正赶上那抹鬼魅帽兜身影一闪没入港口迷宫般的人海之中，分毫没结便跑得没了影。`
+
+mission "Passenger Runoff [1]"
+	name `客运至<planet>`
+	description `送一名孤身赶路的半大少年前往<destination>。报酬为<payment>。`
+	job
+	repeat
+	passengers 1
+	"apparent payment" 12000
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 8
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		random < 1
+		random < 10
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog `平安着陆停稳后，你踱步走向客舱敲门打算提醒下船顺便结清船钱。你抬起手刚要敲响门板，门扉倏地从内猛拉开，一个敏捷得像泥鳅般的少年猛擦着你的衣角夺路冲刺狂奔！待你惊愕转过身时，人家早钻进太空港茫茫人海跑得无影无踪——白坐霸王船了。`
+
+mission "Passenger Runoff With Payment [0]"
+	name `客运至<planet>`
+	description `搭载一位从头到脚严实裹在深帽兜长袍里的神秘人物前往<destination>。报酬为<payment>。`
+	job
+	repeat
+	passengers 1
+	"apparent payment" 12000
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 8
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		random < 1
+		random < 40
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000
+		dialog `着陆支架甫一接地，主控台警报红灯蓦然跳闪提示货舱应急门刚从内部手动强行拉响解锁。你赶紧冲下甲板检视，只见钢箱上端端正正压着一份足额<payment>——而那抹神秘身影早已飘然闪出机场通道消逝不见。`
+
+mission "Passenger Runoff With Payment [1]"
+	name `客运至<planet>`
+	description `送一名孤身赶路的半大少年前往<destination>。报酬为<payment>。`
+	job
+	repeat
+	passengers 1
+	"apparent payment" 12000
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 8
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		random < 1
+		random < 40
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000
+		dialog `着陆支架甫一接地，主控台警报红灯蓦然跳闪提示货舱应急门刚从内部手动强行拉响解锁。你赶紧冲下甲板检视，只见钢箱上端端正正压着一份足额<payment>——而那抹神秘身影早已飘然闪出机场通道消逝不见。`
+
+mission "Large Bulk Delivery [0]"
+	name `特大宗货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 40 2 .02
+	to offer
+		random < 70
+		"cargo space" > 100
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 2 8
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 4000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Large Bulk Delivery [1]"
+	name `特大宗货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 40 2 .02
+	to offer
+		random < 60
+		"cargo space" > 100
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 3 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 6000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Large Bulk Delivery [2]"
+	name `特大宗货运至<planet>`
+	job
+	repeat
+	description `将<cargo>安全送抵<destination>。报酬为<payment>。`
+	cargo random 40 2 .02
+	to offer
+		random < 50
+		"cargo space" > 100
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 4 16
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 8000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Large Rush Delivery [0]"
+	name `特大型加急快运至<planet>`
+	job
+	repeat
+	deadline
+	description `请务必在<date>前将<cargo>加急送达<destination>。报酬为<payment>。`
+	cargo random 20 6 .1
+	to offer
+		random < 90
+		"cargo space" >= 50
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 4 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 36000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Large Rush Delivery [1]"
+	name `特大型加急快运至<planet>`
+	job
+	repeat
+	deadline
+	description `请务必在<date>前将<cargo>加急送达<destination>。报酬为<payment>。`
+	cargo random 20 6 .1
+	to offer
+		random < 80
+		"cargo space" >= 50
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 5 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 38000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Large Rush Delivery [2]"
+	name `特大型加急快运至<planet>`
+	job
+	repeat
+	deadline
+	description `请务必在<date>前将<cargo>加急送达<destination>。报酬为<payment>。`
+	cargo random 20 6 .1
+	to offer
+		random < 70
+		"cargo space" >= 50
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 6 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 40000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Large Rush Delivery [3]"
+	name `特大型加急快运至<planet>`
+	job
+	repeat
+	deadline
+	description `请务必在<date>前将<cargo>加急送达<destination>。报酬为<payment>。`
+	cargo random 20 6 .1
+	to offer
+		random < 60
+		"cargo space" >= 50
+	source
+		attributes "mining" "textiles" "factory" "farming" "fishing" "oil"
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	destination
+		distance 7 16
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 42000
+		dialog phrase "generic cargo delivery payment"
+
+mission "Recycle garbage"
+	name `工业废料转运回收`
+	description `<origin>日常产出海量生活与工程垃圾，绝非本地小型炉能消纳完备，迫切需要将这批<cargo>运往<destination>的重型工业固废再生厂处置。报酬为<payment>。`
+	job
+	repeat
+	to offer
+		random < 70
+	cargo "Garbage" 15 100
+	source
+		attributes station
+	destination
+		attributes "factory" "mining" "dirt belt"
+		distance 9 12
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		dialog `你在那座弥漫着翻江倒海酸臭恶气的大型固废处理塔站卸光满舱<commodity>，忍着反胃结清了<payment>。`
+		payment
+		payment 20000
+
+mission "FW Wildfire Aid [1]"
+	job
+	repeat
+	name `驰援<planet>抗击烈焰山火`
+	substitutions
+		"<problem>" "森林大火"
+		"<problem>" "灌木野火"
+			"random" < 60
+		"<problem>" "特大荒原山火"
+			"random" < 30
+	description `<destination>突发严重<problem>，多个村镇社区身陷火海炙烤！请务必于<date>前将这批亟需的<cargo>火速抢运至<planet>投入抢险，补贴酬劳<payment>。`
+	cargo "flames aid" 25 2 .05
+	deadline
+	to offer
+		random < 5
+	source
+		government "Free Worlds"
+	destination
+		government "Free Worlds"
+		distance 2 8
+		attributes "forest"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment 8500 80
+		dialog `你飞速配合地勤卸下整批<commodity>救援物资并签收了<payment>补贴；一群守候在港边的<planet>居民眼里含着劫后感念向你鞠躬致敬并挥手作别。`
+
+mission "FW Wildfire Aid [2]"
+	job
+	repeat
+	name `空运消防队员驰援<planet>`
+	substitutions
+		"<problem>" "森林大火"
+		"<problem>" "灌木野火"
+			"random" < 60
+		"<problem>" "特大荒原山火"
+			"random" < 30
+	description `<destination>燃起吞噬一切的<problem>，沿途诸多定居区面临沦陷危局！请立即将这支共 <bunks> 人的抗火消防救援分队抢运至<planet>投身一线火场，务必于<date>前到达，补贴酬金<payment>。`
+	passengers 5 10
+	deadline
+	to offer
+		random < 5
+	source
+		government "Free Worlds"
+	destination
+		government "Free Worlds"
+		distance 2 8
+		attributes "forest"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10500 80
+		dialog `你目送全副防火战袍的消防队员跑步出舱，衷心祝愿他们百战平安，随后签收了<payment>任务补贴。几位<planet>市民第一时间上前引路带队员直扑前线指挥帐篷，转身向你连连道谢。`
+
+mission "FW Cold Aid [1]"
+	name `急运防寒物资救灾<planet>`
+	description `<destination>骤遭极罕见严重<problem>侵袭，多处殖民据点在冰雪封冻中急待援手！请火速于<date>前将<cargo>抢运送抵<planet>赈灾，补贴报酬为<payment>。`
+	job
+	repeat
+	deadline
+	source
+		government "Free Worlds"
+	destination
+		government "Free Worlds"
+		distance 2 8
+		attributes "frozen"
+	substitutions
+		"<problem>" "极寒骤降寒潮"
+		"<problem>" "超级冰封严霜"
+			"random" < 60
+		"<problem>" "特大白毛暴风雪"
+			"random" < 30
+		"<problem>" "毁灭性酷寒暴雪"
+			"random" < 10
+	cargo "防寒保暖救灾物资" 10 15 0.5
+	to offer
+		random < 1
+	on complete
+		payment 8500 80
+		dialog `你将满船防寒救命的<cargo>亲自移交至翘首期盼的受灾社区手中，并收妥了<payment>飞行补贴。`
+
+mission "FW Cold Aid [2]"
+	name `急运防寒物资救灾<planet>`
+	description `<destination>骤遭极罕见严重<problem>侵袭，多处殖民据点在冰雪封冻中急待援手！请火速于<date>前将<cargo>抢运送抵<planet>赈灾，补贴报酬为<payment>。`
+	job
+	repeat
+	deadline
+	source
+		government "Free Worlds"
+	destination
+		government "Free Worlds"
+		distance 2 8
+		attributes "frozen"
+	substitutions
+		"<problem>" "极寒骤降寒潮"
+		"<problem>" "超级冰封严霜"
+			"random" < 60
+		"<problem>" "特大白毛暴风雪"
+			"random" < 30
+		"<problem>" "毁灭性酷寒暴雪"
+			"random" < 10
+	cargo "防寒保暖救灾物资" 10 15 0.5
+	to offer
+		random < 1
+	on complete
+		payment 8500 80
+		dialog `你将满船防寒救命的<cargo>亲自移交至翘首期盼的受灾社区手中，并收妥了<payment>飞行补贴。`
+
+
+
+mission "Bounty Hunting (Very Tiny)"
+	name `通缉海盗战机（<system>周边）`
+	description `一架名为“<npc>”的小型海盗轻型战机屡屡在<system>星系近旁潜伏袭击过路货船。请于<day>前将其击落毁灭，悬赏为<payment>。`
+	repeat
+	job
+	deadline 14
+	"apparent payment" 25000
+	to offer
+		or
+			"combat rating" > 2
+			has "ships: Interceptor"
+			has "ships: Light Warship"
+		or
+			and
+				"combat rating" < 80
+				random < 55
+			and
+				"combat rating" < 54
+				random < 50
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 1 3
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule"
+		fleet "Bounty (Very Tiny)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 25000
+			fail
+
+mission "Bounty Hunting (Very Tiny, Local)"
+	name `通缉正逼近<system>的海盗战机`
+	description `那架在周边多座星系袭商作恶的小型海盗战机“<npc>”，现据侦报正跃迁突入本星系。请在<day>前将其就地歼灭，悬赏金额<payment>。`
+	repeat
+	job
+	deadline 3
+	"apparent payment" 25000
+	to offer
+		or
+			"combat rating" > 2
+			has "ships: Interceptor"
+			has "ships: Light Warship"
+		"combat rating" < 80
+		random < 10
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+	npc kill
+		government "Bounty"
+		personality heroic entering staying marked target
+		fleet "Bounty (Very Tiny)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 25000
+			fail
+
+
+
+mission "Bounty Hunting (Tiny)"
+	name `通缉海盗截击舰（<system>周边）`
+	description `一艘火力颇为凶悍的海盗截击舰“<npc>”号近日盘桓于<system>星系周边屡下黑手。务于<day>前将其送入永恒死寂，悬赏<payment>。`
+	repeat
+	job
+	deadline 14
+	"apparent payment" 50000
+	to offer
+		or
+			"combat rating" > 7
+			has "ships: Interceptor"
+			has "ships: Light Warship"
+		or
+			and
+				"combat rating" < 125
+				random < 55
+			and
+				"combat rating" < 54
+				random < 50
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 2 3
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule"
+		fleet "Bounty (Tiny)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 50000
+			fail
+
+mission "Bounty Hunting (Tiny, Local)"
+	name `通缉正逼近<system>的截击舰`
+	description `在邻近诸星系凶名恶著、改装重炮的“<npc>”号海盗截击舰正跃迁闯入本星系航道。请于<day>前迎击将其彻底击毁，悬赏<payment>。`
+	repeat
+	job
+	deadline 3
+	"apparent payment" 50000
+	to offer
+		or
+			"combat rating" > 7
+			has "ships: Interceptor"
+			has "ships: Light Warship"
+		"combat rating" < 54
+		random < 10
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+	npc kill
+		government "Bounty"
+		personality heroic entering staying marked target
+		fleet "Bounty (Tiny)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 50000
+			fail
+
+mission "Bounty Hunting (Very Small)"
+	name `通缉小型贼船（<system>周边）`
+	description `一艘名为“<npc>”号的小型海盗袭商艇长期在<system>星系近域伏击过路货艇。请于<day>前彻底歼灭，奖金<payment>。`
+	repeat
+	job
+	deadline 14
+	"apparent payment" 95000
+	to offer
+		or
+			"combat rating" > 54
+			has "ships: Light Warship"
+			has "ships: Medium Warship"
+		or
+			and
+				"combat rating" < 220
+				random < 45
+			and
+				"combat rating" < 80
+				random < 35
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 2 3
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule"
+		fleet "Bounty (Very Small)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 95000
+			fail
+
+mission "Bounty Hunting (Very Small, Local)"
+	name `通缉正闯入<system>的小型海盗船`
+	description `近来横行周边多系劫道的小型海盗船“<npc>”正跃迁突入本空域。请在<day>前痛击将其炸成碎片，赏额<payment>。`
+	repeat
+	job
+	deadline 3
+	"apparent payment" 95000
+	to offer
+		or
+			"combat rating" > 54
+			has "ships: Light Warship"
+			has "ships: Medium Warship"
+		"combat rating" < 80
+		random < 10
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+	npc kill
+		government "Bounty"
+		personality heroic entering staying marked target
+		fleet "Bounty (Very Small)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 95000
+			fail
+
+mission "Bounty Hunting (Small)"
+	name `通缉轻型盗舰（<system>周边）`
+	description `一艘名为“<npc>”号的轻型海盗主力战舰连日在<system>星系附近大肆洗劫商旅。请在<day>前彻底除之而后快，赏金<payment>。`
+	repeat
+	job
+	deadline 14
+	"apparent payment" 180000
+	to offer
+		or
+			"combat rating" > 80
+			has "ships: Light Warship"
+			has "ships: Medium Warship"
+			has "ships: Heavy Warship"
+		or
+			and
+				"combat rating" < 403
+				random < 40
+			and
+				"combat rating" < 350
+				random < 30
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 2 3
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule"
+		fleet "Bounty (Small)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 180000
+			fail
+
+mission "Bounty Hunting (Small, Local)"
+	name `通缉正逼近<system>的轻型盗舰`
+	description `恶贯满盈的轻型海盗战舰“<npc>”号已由近邻星系跃迁迫近本星系航道。请于<day>前拦截将其彻底摧毁，赏额<payment>。`
+	repeat
+	job
+	deadline 3
+	"apparent payment" 180000
+	to offer
+		or
+			"combat rating" > 80
+			has "ships: Light Warship"
+			has "ships: Medium Warship"
+			has "ships: Heavy Warship"
+		"combat rating" < 350
+		random < 10
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+	npc kill
+		government "Bounty"
+		personality heroic entering staying marked target
+		fleet "Bounty (Small)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 180000
+			fail
+
+mission "Bounty Hunting (Medium)"
+	name `通缉中型盗舰（<system>周边）`
+	description `一艘凶悍异常的中型海盗战舰“<npc>”号近日盘踞<system>星系近空疯狂截杀商船队。请于<day>前将其送入残骸坟场，赏格<payment>。`
+	repeat
+	job
+	deadline 16
+	"apparent payment" 240000
+	to offer
+		"combat rating" > 125
+		or
+			random < 30
+			and
+				"combat rating" < 650
+				random < 30
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 2 4
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule"
+		fleet "Bounty (Medium)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 240000
+			fail
+
+mission "Bounty Hunting (Medium, Local)"
+	name `通缉正闯入<system>的中型盗舰`
+	description `凶残掠商的中型海盗主力舰“<npc>”号据信正跃迁逼近当前星系。请于<day>前拦截消灭以清航道，赏金<payment>。`
+	repeat
+	job
+	deadline 3
+	"apparent payment" 240000
+	to offer
+		"combat rating" > 125
+		or
+			random < 5
+			and
+				"combat rating" < 1300
+				random < 5
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+	npc kill
+		government "Bounty"
+		personality heroic entering staying marked target
+		fleet "Bounty (Medium)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 240000
+			fail
+
+mission "Bounty Hunting (Big)"
+	name `通缉重型战舰（<system>周边）`
+	description `一艘重装甲重火力战舰“<npc>”号公然在<system>星系外围横行霸道，令过往船只闻风丧胆。务必于<day>前将该主力狠茬彻底击沉，重赏<payment>！`
+	repeat
+	job
+	deadline 16
+	"apparent payment" 300000
+	to offer
+		"combat rating" > 403
+		or
+			random < 35
+			and
+				"combat rating" < 2000
+				random < 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 3 4
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule"
+		fleet "Bounty (Big)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 300000
+			fail
+
+mission "Bounty Hunting (Big, Local)"
+	name `通缉正逼近<system>的重型战舰`
+	description `在邻近星域掀起血雨腥风的重型海盗主力战舰“<npc>”正跃迁开进本星系！请于<day>前全炮齐射将其就地轰爆，重赏<payment>！`
+	repeat
+	job
+	deadline 3
+	"apparent payment" 300000
+	to offer
+		"combat rating" > 403
+		or
+			random < 5
+			and
+				"combat rating" < 2000
+				random < 5
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+	npc kill
+		government "Bounty"
+		personality heroic entering staying marked target
+		fleet "Bounty (Big)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 300000
+			fail
+
+mission "Bounty Hunting (Small, Hidden)"
+	name `排查伪装轻战舰（<system>周边）`
+	description `狡猾的轻型海盗战舰“<npc>”号正伪装成民商船混迹于<system>星系一跳半径以内的航线中！逐一甄别锁定并彻底摧毁那艘同名的披羊皮恶狼，期限至<day>，酬金<payment>。`
+	repeat
+	job
+	deadline 30
+	"apparent payment" 360000
+	to offer
+		"combat rating" > 80
+		or
+			random < 2
+			and
+				"combat rating" < 403
+				random < 7
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+	npc kill
+		government "Bounty (Disguised)"
+		personality heroic marked staying
+		system
+			distance 1 1
+		fleet "Bounty (Small)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 360000
+			fail
+
+mission "Bounty Hunting (Medium, Hidden)"
+	name `排查伪装中战舰（<system>周边）`
+	description `一艘中型海盗战舰披着“<npc>”号无害民商船识别码，在<system>星系一跳半径以内蹲点阴杀旅船！务于<day>前将其识别锁定并彻底粉碎，赏金<payment>。`
+	repeat
+	job
+	deadline 30
+	"apparent payment" 480000
+	to offer
+		"combat rating" > 125
+		or
+			random < 2
+			and
+				"combat rating" < 1300
+				random < 7
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+	npc kill
+		government "Bounty (Disguised)"
+		personality heroic marked staying
+		system
+			distance 1 1
+		fleet "Bounty (Medium)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 480000
+			fail
+
+mission "Bounty Hunting (Big, Hidden)"
+	name `排查伪装重战舰（<system>周边）`
+	description `重型海盗战舰“<npc>”号居然公然假冒商船呼号潜伏于<system>星系一跳辐射圈之内伺机夺命！于<day>前拨开伪装将其轰成铁渣，赏格<payment>。`
+	repeat
+	job
+	deadline 30
+	"apparent payment" 600000
+	to offer
+		"combat rating" > 403
+		or
+			random < 2
+			and
+				"combat rating" < 2000
+				random < 7
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+	npc kill
+		government "Bounty (Disguised)"
+		personality heroic marked staying
+		system
+			distance 1 1
+		fleet "Bounty (Big)"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 600000
+			fail
+
+mission "Bounty Hunting (Small, Boarding, Entering)"
+	name `缉拿被劫失窃船（<system>周边）`
+	description `一名通缉逃犯盗窃了一艘名为“<npc>”的星舰企图仓惶遁出本空域。请在将其击瘫后登舰突入擒获该名重犯并锁入你船上的禁闭囚室，务必在<date>前押解送交<destination>归案！缉拿重赏：<payment>。`
+	passengers 1
+	deadline 14
+	repeat
+	job
+	to offer
+		"combat rating" > 20
+		random < 15
+	to accept
+		has "outfit (installed): Brig"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+		distance 2 6
+	npc board
+		government "Bounty"
+		personality timid fleeing marked uninterested entering target
+		fleet
+			names "civilian"
+			variant
+				"Flivver (Racing)"
+			variant
+				"Arrow"
+			variant
+				"Scout (Speedy)"
+			variant
+				"Clipper (Speedy)"
+		dialog `你火力压制强行炸开气闸跳帮制服了那名拼命逃窜的盗船重犯，并麻利锁入禁闭舱室。是时候返航<planet>送他去吃牢饭了！`
+	on visit
+		dialog phrase "generic bounty hunting boarding on visit"
+	on complete
+		payment 175000
+		dialog `<planet>执法当局欣喜验明正身收监，立即照价奉上<payment>缉拿悬赏。`
+
+mission "Bounty Hunting (Medium, Boarding, Entering)"
+	name `围捕盗舰匪帮（<system>周边）`
+	description `数名在逃狂徒合力抢劫了一艘名为“<npc>”的战舰，正全速突入本星系航道！迎头击瘫并强行跳帮，将整群暴徒悉数锁进你船上押犯禁闭舱，并于<date>前押赴<destination>归案受审！活捉重赏：<payment>。`
+	passengers 4
+	deadline 14
+	repeat
+	job
+	to offer
+		"combat rating" > 148
+		random < 15
+	to accept
+		has "outfit (installed): Brig"
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+	destination
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+		distance 2 6
+	npc board
+		government "Bounty"
+		personality timid fleeing marked uninterested entering target
+		fleet
+			names "civilian"
+			variant
+				"Corvette (Speedy)"
+			variant
+				"Osprey (Missile)"
+			variant
+				"Argosy (Missile)"
+			variant
+				"Modified Argosy (Heavy)"
+			variant
+				"Raven (Heavy)"
+		dialog `你领队攻破内舱防线强行缴械整伙逃犯，随即一股脑儿关进了加固禁闭室。立即动身前往<planet>领赏交案！`
+	on visit
+		dialog phrase "generic bounty hunting boarding on visit"
+	on complete
+		payment 350000
+		dialog `<planet>政府官署高度嘉奖这桩大快人心的追凶壮举，当即划出<payment>全额悬赏。`
+
+mission "Bounty Hunting (Solo Marauder I)"
+	name `通缉劫掠型截击舰（<system>周边）`
+	description `一艘经过地下暴力爆改的劫掠型截击舰“<npc>”号近日在<system>星系周边频频伏杀民船。于<day>前将其击碎毁灭，报酬<payment>。`
+	repeat
+	job
+	deadline 16
+	"apparent payment" 130000
+	to offer
+		or
+			"combat rating" > 54
+			has "ships: Interceptor"
+			has "ships: Light Warship"
+		"combat rating" > 20
+		"combat rating" < 220
+		random < 3
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 2 3
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder I"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 130000
+			fail
+
+mission "Bounty Hunting (Solo Marauder II)"
+	name `通缉小型劫掠舰（<system>周边）`
+	description `一艘强改装小型劫掠舰“<npc>”号正在<system>星系外围肆无忌惮劫掠航线。请于<day>前将其送入火花葬礼，悬赏<payment>。`
+	repeat
+	job
+	deadline 16
+	"apparent payment" 200000
+	to offer
+		or
+			"combat rating" > 80
+			has "ships: Light Warship"
+			has "ships: Medium Warship"
+		"combat rating" > 54
+		"combat rating" < 220
+		random < 3
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 2 3
+			government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder II"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 200000
+			fail
+
+mission "Bounty Hunting (Solo Marauder III)"
+	name `通缉劫掠主力舰（<system>周边）`
+	description `一艘全副非标重武器的暴改劫掠战舰“<npc>”号屡次在<system>星系近空虐杀过境货船。请于<day>前彻底歼灭，酬金<payment>。`
+	repeat
+	job
+	deadline 16
+	"apparent payment" 310000
+	to offer
+		"combat rating" > 125
+		"combat rating" < 650
+		random < 3
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 2 4
+			government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder III"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 310000
+			fail
+
+mission "Bounty Hunting (Solo Marauder IV)"
+	name `通缉重型劫掠巨舰（<system>周边）`
+	description `一艘凶残到近乎移动堡垒的暴力魔改大型劫掠巨舰“<npc>”号横行<system>星系周边阻断商路。请于<day>前将其夷为宇宙尘末，赏格<payment>！`
+	repeat
+	job
+	deadline 18
+	"apparent payment" 500000
+	to offer
+		"combat rating" > 403
+		"combat rating" < 1300
+		random < 3
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 3 4
+			government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder IV"
+		dialog phrase "generic hunted bounty eliminated and payment dialog"
+		on kill
+			payment 500000
+			fail
+
+mission "Bounty Hunting (Marauder I)"
+	name `清剿小型劫掠编队（<system>周边）`
+	description `一支以“<npc>”号为旗舰的小型爆改劫掠狼群编队连日袭击<system>周边船队。请于<day>前将其整队全歼一船不留，报酬<payment>。`
+	repeat
+	job
+	deadline 16
+	"apparent payment" 360000
+	to offer
+		"combat rating" > 220
+		or
+			and
+				"combat rating" < 500
+				random < 30
+			and
+				"combat rating" < 350
+				random < 30
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 3 4
+			government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder fleet I"
+		dialog phrase "generic hunted bounty fleet eliminated and payment dialog"
+		on kill
+			payment 360000
+			fail
+
+mission "Bounty Hunting (Marauder II)"
+	name `清剿小型劫掠编队（<system>周边）`
+	description `一支以“<npc>”号为旗舰的小型爆改劫掠狼群编队连日袭击<system>周边船队。请于<day>前将其整队全歼一船不留，报酬<payment>。`
+	repeat
+	job
+	deadline 16
+	"apparent payment" 410000
+	to offer
+		"combat rating" > 350
+		or
+			and
+				"combat rating" < 1600
+				random < 30
+			and
+				"combat rating" < 403
+				random < 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 3 4
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder fleet II"
+		dialog phrase "generic hunted bounty fleet eliminated and payment dialog"
+		on kill
+			payment 410000
+			fail
+
+mission "Bounty Hunting (Marauder III)"
+	name `清剿小型劫掠编队（<system>周边）`
+	description `一支以“<npc>”号为旗舰的小型爆改劫掠狼群编队连日袭击<system>周边船队。请于<day>前将其整队全歼一船不留，报酬<payment>。`
+	repeat
+	job
+	deadline 16
+	"apparent payment" 450000
+	to offer
+		"combat rating" > 500
+		or
+			random < 20
+			and
+				"combat rating" < 650
+				random < 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 3 4
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder fleet III"
+		dialog phrase "generic hunted bounty fleet eliminated and payment dialog"
+		on kill
+			payment 450000
+			fail
+
+mission "Bounty Hunting (Marauder IV)"
+	name `清剿劫掠战舰编队（<system>周边）`
+	description `以狠戾旗舰“<npc>”号为首的劫掠改装舰队已彻底搅乱<system>周边空域治安。请于<day>前将全编队连锅端掉，赏格<payment>！`
+	repeat
+	job
+	deadline 18
+	"apparent payment" 510000
+	to offer
+		"combat rating" > 650
+		or
+			random < 20
+			and
+				"combat rating" < 800
+				random < 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 3 5
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder fleet IV"
+		dialog phrase "generic hunted bounty fleet eliminated and payment dialog"
+		on kill
+			payment 510000
+			fail
+
+mission "Bounty Hunting (Marauder V)"
+	name `清剿劫掠战舰编队（<system>周边）`
+	description `以狠戾旗舰“<npc>”号为首的劫掠改装舰队已彻底搅乱<system>周边空域治安。请于<day>前将全编队连锅端掉，赏格<payment>！`
+	repeat
+	job
+	deadline 18
+	"apparent payment" 550000
+	to offer
+		"combat rating" > 800
+		or
+			random < 20
+			and
+				"combat rating" < 1000
+				random < 10
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 3 5
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder fleet V"
+		dialog phrase "generic hunted bounty fleet eliminated and payment dialog"
+		on kill
+			payment 550000
+			fail
+
+
+mission "Bounty Hunting (Marauder VI)"
+	name `清剿劫掠战舰编队（<system>周边）`
+	description `以狠戾旗舰“<npc>”号为首的劫掠改装舰队已彻底搅乱<system>周边空域治安。请于<day>前将全编队连锅端掉，赏格<payment>！`
+	repeat
+	job
+	deadline 18
+	"apparent payment" 590000
+	to offer
+		"combat rating" > 1000
+		or
+			random < 20
+			and
+				"combat rating" < 1300
+				random < 5
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 3 5
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder fleet VI"
+		dialog phrase "generic hunted bounty fleet eliminated and payment dialog"
+		on kill
+			payment 590000
+			fail
+
+mission "Bounty Hunting (Marauder VII)"
+	name `清剿重装劫掠舰群（<system>周边）`
+	description `由声名狼藉的旗舰“<npc>”号统率的一支恐怖重装劫掠巨舰集团正在<system>星系外围肆意屠戮！请于<day>前歼灭整支敌方主力舰队，重赏<payment>！`
+	repeat
+	job
+	deadline 18
+	"apparent payment" 680000
+	to offer
+		"combat rating" > 1300
+		random < 25
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 4 5
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder fleet VII"
+		dialog phrase "generic hunted bounty fleet eliminated and payment dialog"
+		on kill
+			payment 680000
+			fail
+
+mission "Bounty Hunting (Marauder VIII)"
+	name `清剿重装劫掠舰群（<system>周边）`
+	description `由声名狼藉的旗舰“<npc>”号统率的一支恐怖重装劫掠巨舰集团正在<system>星系外围肆意屠戮！请于<day>前歼灭整支敌方主力舰队，重赏<payment>！`
+	repeat
+	job
+	deadline 18
+	"apparent payment" 740000
+	to offer
+		"combat rating" > 1600
+		random < 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic staying marked target tracked
+		system
+			distance 4 5
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder fleet VIII"
+		dialog phrase "generic hunted bounty fleet eliminated and payment dialog"
+		on kill
+			payment 740000
+			fail
+
+mission "Bounty Hunting (Marauder IX)"
+	name `清剿重装劫掠舰群（<system>周边）`
+	description `由声名狼藉的旗舰“<npc>”号统率的一支恐怖重装劫掠巨舰集团正在<system>星系外围肆意屠戮！请于<day>前歼灭整支敌方主力舰队，重赏<payment>！`
+	repeat
+	job
+	deadline 18
+	"apparent payment" 800000
+	to offer
+		"combat rating" > 2000
+		random < 20
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not attributes "deep" "near earth" "paradise"
+	npc kill
+		government "Bounty"
+		personality heroic unconstrained staying marked target tracked
+		system
+			distance 4 5
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder fleet IX"
+		dialog phrase "generic hunted bounty fleet eliminated and payment dialog"
+		on kill
+			payment 800000
+			fail
+
+mission "Bounty Hunting (Marauder X)"
+	name `诛灭传奇劫掠贼首（<system>周边）`
+	description `那艘令整片星海商队与执法舰都闻之色变的传奇凶舰“<npc>”率旗下魔改恶煞编队在此片空域犯下累累血案！不限日夜期限，只要能将该全编队连根拔起即颁最高通缉巨赏<payment>——万分谨记，“<npc>”号向以反伏击前去围猎自己的赏金猎手著称！`
+	repeat
+	job
+	"apparent payment" 10000000
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		"combat rating" > 8103
+		random < 5
+	npc kill
+		government "Bounty"
+		personality heroic unconstrained marked target tracked
+		system
+			distance 7 9
+			attributes "rim" "south" "north" "dirt belt" "core" "frontier"
+			not system "Ultima Thule" "Tarazed" "Enif" "Sadalmelik" "Sadalsuud"
+		fleet "Marauder fleet X"
+		dialog phrase "generic hunted bounty fleet eliminated and payment dialog"
+		on kill
+			payment 10000000
+			fail
+
+
+
+mission "Republic Navy Advisory System [frozen]"
+	name `急运防寒物资救灾<planet>`
+	description `极度酷寒寒流席卷当地，请务必在<date>前向<destination>紧急空投<cargo>人道救援物资。航油及勤务补贴：<payment>。`
+	minor
+	repeat
+	deadline
+	source
+		government "Republic" "Syndicate"
+	destination
+		government "Republic" "Syndicate" "Independent" "Neutral"
+		distance 1 8
+		attributes "frozen"
+	substitutions
+		"<problem>" "极寒骤降寒潮"
+		"<problem>" "超级冰封严霜"
+			"random" < 60
+		"<problem>" "特大白毛暴风雪"
+			"random" < 30
+		"<problem>" "毁灭性酷寒暴雪"
+			"random" < 10
+	cargo "防寒保暖救灾物资" 10 15 0.5
+	to offer
+		random < 1
+	on offer
+		dialog `太空港高音广播忽然回荡起洪亮肃穆的通告声：“这里是共和国海军救灾联动预警系统。<planet>眼下正突发惨烈<problem>。诚恳招募志愿民间船长于<date>前火速调运<cargo>驰援<planet>！官府将核发<payment>补贴，用做弥补超空间燃料、船员津贴及沿途杂项开销。”`
+	on complete
+		payment 8500 80
+		dialog `冻得浑身打颤、眼里却满怀热忱的志愿者快步迎上来抢卸物质；望着这批<cargo>即将送达最急需救命的老百姓手中，你心头掠过一阵踏实的宽慰。返舱后终端跳出提示：<payment>救灾补贴已到账。`
+
+mission "Republic Navy Advisory System [volcanic]"
+	name `驰援<planet>火山爆发`
+	description `特大火山灾变刚刚撕裂地表，请务必于<date>前向<destination>急运送达<cargo>人道救灾物资。行船补贴为<payment>。`
+	minor
+	repeat
+	deadline
+	source
+		government "Republic" "Syndicate"
+	destination
+		government "Republic" "Syndicate" "Independent" "Neutral"
+		distance 1 8
+		attributes "volcanic" "lava"
+	substitutions
+		"<problem>" "特大地质火山异动"
+		"<problem>" "超级火山猛烈喷发"
+			"random" < 60
+		"<problem>" "剧毒火山毒气暴喷"
+			"random" < 30
+	cargo "flames aid" 10 15 0.5
+	to offer
+		random < 1
+	on offer
+		dialog `太空港高音广播忽然回荡起洪亮肃穆的通告声：“这里是共和国海军救灾联动预警系统。<planet>眼下正突发惨烈<problem>。诚恳招募志愿民间船长于<date>前火速调运<cargo>驰援<planet>！官府将核发<payment>补贴，用做弥补超空间燃料、船员津贴及沿途杂项开销。”`
+	on complete
+		payment 8500 80
+		dialog `紧绷着神经守在停机坪上的救灾义工见你落船顿时如释重负；眼见这整批<cargo>即将挽救无数受难灾民，内心一片坦然宁静。登舰返座后系统传回提示：<payment>救灾补助已兑付。`
+
+mission "Republic Navy Advisory System [wildfire cargo]"
+	name `驰援<planet>烈火救灾`
+	description `毁灭性大野火正在四下蔓延，请务于<date>前将<cargo>人道救援物资运抵<destination>救急。经费补贴<payment>。`
+	minor
+	repeat
+	deadline
+	source
+		government "Republic"
+	destination
+		government "Republic" "Syndicate" "Independent" "Neutral"
+		distance 1 8
+		attributes "forest"
+	substitutions
+		"<problem>" "森林大火"
+		"<problem>" "灌木野火"
+			"random" < 60
+		"<problem>" "特大荒原山火"
+			"random" < 30
+	cargo "flames aid" 10 15 0.5
+	to offer
+		random < 1
+	on offer
+		dialog `太空港高音广播忽然回荡起洪亮肃穆的通告声：“这里是共和国海军救灾联动预警系统。<planet>眼下正突发惨烈<problem>。诚恳招募志愿民间船长于<date>前火速调运<cargo>驰援<planet>！官府将核发<payment>补贴，用做弥补超空间燃料、船员津贴及沿途杂项开销。”`
+	on complete
+		payment 8500 80
+		dialog `浑身沾满焦黑灰烬的救援义工抹了把汗迎上前抢收货箱；看着整批<cargo>顺利落进赈灾分发渠道，你觉得这趟冒险远值票价。回舱后通讯终端提示已收到<payment>助航补贴。`
+
+mission "Republic Navy Advisory System [wildfire firefighters]"
+	name `专机运送灭火义士`
+	description `请于<date>前紧急将 <bunks> 名抢险消防队员运抵<planet>扑救火情。航费补助：<payment>。`
+	minor
+	repeat
+	deadline
+	source
+		government "Republic" "Syndicate"
+	destination
+		government "Republic" "Syndicate" "Independent" "Neutral"
+		distance 1 8
+		attributes "forest"
+	substitutions
+		"<problem>" "森林大火"
+		"<problem>" "灌木野火"
+			"random" < 60
+		"<problem>" "特大荒原山火"
+			"random" < 30
+	passengers 5 15
+	to offer
+		random < 1
+	on offer
+		dialog `空港广播喇叭响起紧迫而厚重的军方呼叫：“这里是共和国海军应急通告网。<planet>正遭受灾难级<problem>席卷！诚邀志愿星舰于<date>前抢运 <bunks> 名消防官兵赴<planet>扑救！补贴<payment>以充船只油费及人员损耗开支。”`
+	on complete
+		payment 9000 85
+		dialog `你在距离漫天火海仅数分钟大气飞行航程的临时荒坡平整坪触地停稳。待消防员扳开减压舱门奔出时，一股辛辣呛人的滚滚浓烟瞬间灌满舱内，辣得眼鼻一阵酸痒。望着他们毫无退缩迈向火场前沿的坚定背影，你心里不由肃然起敬。系统轻响提示<payment>燃料补贴已经入账，你随即拨舵爬升返航<planet>主太空港。`
+
+mission "Mineral Shortages (Silicon)"
+	name `采矿供货<planet>（晶体硅）`
+	job
+	repeat
+	deadline 7
+	description `<planet>的工业炼厂正因原矿断顿苦不堪言。请于小行星带开采提纯 <amount> 吨<mineral>，并在<date>前及时返送交付<destination>。收购总价<payment>。`
+	substitutions
+		"<mineral>" "高纯晶体硅"
+		"<amount>" "120"
+	to offer
+		random < 5
+		"outfit (all): Silicon" < 30
+	to accept
+		"cargo space" >= 120
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+	on visit
+		dialog phrase "generic mineral on visit"
+	on complete
+		payment 55200
+		outfit "Silicon" -120
+		dialog phrase "generic mineral delivery payment"
+
+mission "Mineral Shortages (Lead)"
+	name `采矿供货<planet>（铅）`
+	job
+	repeat
+	deadline 7
+	description `<planet>的工业炼厂正因原矿断顿苦不堪言。请于小行星带开采提纯 <amount> 吨<mineral>，并在<date>前及时返送交付<destination>。收购总价<payment>。`
+	substitutions
+		"<mineral>" "高密铅锭"
+		"<amount>" "120"
+	to offer
+		random < 5
+		"outfit (all): Lead" < 30
+	to accept
+		"cargo space" >= 120
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+	on visit
+		dialog phrase "generic mineral on visit"
+	on complete
+		payment 124200
+		outfit "Lead" -120
+		dialog phrase "generic mineral delivery payment"
+
+mission "Mineral Shortages (Iron)"
+	name `采矿供货<planet>（铁）`
+	job
+	repeat
+	deadline 7
+	description `<planet>的工业炼厂正因原矿断顿苦不堪言。请于小行星带开采提纯 <amount> 吨<mineral>，并在<date>前及时返送交付<destination>。收购总价<payment>。`
+	substitutions
+		"<mineral>" "精炼铁锭"
+		"<amount>" "120"
+	to offer
+		random < 5
+		"outfit (all): Iron" < 30
+	to accept
+		"cargo space" >= 120
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+	on visit
+		dialog phrase "generic mineral on visit"
+	on complete
+		payment 165600
+		outfit "Iron" -120
+		dialog phrase "generic mineral delivery payment"
+
+mission "Mineral Shortages (Aluminum)"
+	name `采矿供货<planet>（铝）`
+	job
+	repeat
+	deadline 7
+	description `<planet>的工业炼厂正因原矿断顿苦不堪言。请于小行星带开采提纯 <amount> 吨<mineral>，并在<date>前及时返送交付<destination>。收购总价<payment>。`
+	substitutions
+		"<mineral>" "精炼铝锭"
+		"<amount>" "90"
+	to offer
+		random < 5
+		"outfit (all): Aluminum" < 20
+	to accept
+		"cargo space" >= 90
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+	on visit
+		dialog phrase "generic mineral on visit"
+	on complete
+		payment 186300
+		outfit "Aluminum" -90
+		dialog phrase "generic mineral delivery payment"
+
+mission "Mineral Shortages (Titanium)"
+	name `采矿供货<planet>（钛）`
+	job
+	repeat
+	deadline 7
+	description `<planet>的工业炼厂正因原矿断顿苦不堪言。请于小行星带开采提纯 <amount> 吨<mineral>，并在<date>前及时返送交付<destination>。收购总价<payment>。`
+	substitutions
+		"<mineral>" "钛合金锭"
+		"<amount>" "90"
+	to offer
+		random < 5
+		"outfit (all): Titanium" < 20
+	to accept
+		"cargo space" >= 90
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+	on visit
+		dialog phrase "generic mineral on visit"
+	on complete
+		payment 258750
+		outfit "Titanium" -90
+		dialog phrase "generic mineral delivery payment"
+
+mission "Mineral Shortages (Copper)"
+	name `采矿供货<planet>（铜）`
+	job
+	repeat
+	deadline 7
+	description `<planet>的工业炼厂正因原矿断顿苦不堪言。请于小行星带开采提纯 <amount> 吨<mineral>，并在<date>前及时返送交付<destination>。收购总价<payment>。`
+	substitutions
+		"<mineral>" "高纯铜锭"
+		"<amount>" "90"
+	to offer
+		random < 5
+		"outfit (all): Copper" < 20
+	to accept
+		"cargo space" >= 90
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+	on visit
+		dialog phrase "generic mineral on visit"
+	on complete
+		payment 310500
+		outfit "Copper" -90
+		dialog phrase "generic mineral delivery payment"
+
+mission "Mineral Shortages (Neodymium)"
+	name `采矿供货<planet>（钕）`
+	job
+	repeat
+	deadline 14
+	description `<planet>的工业炼厂正因原矿断顿苦不堪言。请于小行星带开采提纯 <amount> 吨<mineral>，并在<date>前及时返送交付<destination>。收购总价<payment>。`
+	substitutions
+		"<mineral>" "稀土钕矿"
+		"<amount>" "60"
+	to offer
+		random < 5
+		"outfit (all): Neodymium" < 10
+	to accept
+		"cargo space" >= 60
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+	on visit
+		dialog phrase "generic mineral on visit"
+	on complete
+		payment 262200
+		outfit "Neodymium" -60
+		dialog phrase "generic mineral delivery payment"
+
+mission "Mineral Shortages (Tungsten)"
+	name `采矿供货<planet>（钨）`
+	job
+	repeat
+	deadline 14
+	description `<planet>的工业炼厂正因原矿断顿苦不堪言。请于小行星带开采提纯 <amount> 吨<mineral>，并在<date>前及时返送交付<destination>。收购总价<payment>。`
+	substitutions
+		"<mineral>" "高温钨锭"
+		"<amount>" "60"
+	to offer
+		random < 5
+		"outfit (all): Tungsten" < 10
+	to accept
+		"cargo space" >= 60
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+	on visit
+		dialog phrase "generic mineral on visit"
+	on complete
+		payment 310500
+		outfit "Tungsten" -60
+		dialog phrase "generic mineral delivery payment"
+
+mission "Mineral Shortages (Uranium)"
+	name `采矿供货<planet>（铀）`
+	job
+	repeat
+	deadline 14
+	description `<planet>的工业炼厂正因原矿断顿苦不堪言。请于小行星带开采提纯 <amount> 吨<mineral>，并在<date>前及时返送交付<destination>。收购总价<payment>。`
+	substitutions
+		"<mineral>" "浓缩铀矿"
+		"<amount>" "60"
+	to offer
+		random < 5
+		"outfit (all): Uranium" < 10
+	to accept
+		"cargo space" >= 60
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+	on visit
+		dialog phrase "generic mineral on visit"
+	on complete
+		payment 345000
+		outfit "Uranium" -60
+		dialog phrase "generic mineral delivery payment"
+
+mission "Mineral Shortages (Silver)"
+	name `采矿供货<planet>（银）`
+	job
+	repeat
+	deadline 28
+	description `<planet>的工业炼厂正因原矿断顿苦不堪言。请于小行星带开采提纯 <amount> 吨<mineral>，并在<date>前及时返送交付<destination>。收购总价<payment>。`
+	substitutions
+		"<mineral>" "高纯白银"
+		"<amount>" "30"
+	to offer
+		random < 5
+		"outfit (all): Silver" < 5
+	to accept
+		"cargo space" >= 30
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+	on visit
+		dialog phrase "generic mineral on visit"
+	on complete
+		payment 207000
+		outfit "Silver" -30
+		dialog phrase "generic mineral delivery payment"
+
+mission "Mineral Shortages (Gold)"
+	name `采矿供货<planet>（金）`
+	job
+	repeat
+	deadline 28
+	description `<planet>的工业炼厂正因原矿断顿苦不堪言。请于小行星带开采提纯 <amount> 吨<mineral>，并在<date>前及时返送交付<destination>。收购总价<payment>。`
+	substitutions
+		"<mineral>" "黄金矿块"
+		"<amount>" "30"
+	to offer
+		random < 5
+		"outfit (all): Gold" < 5
+	to accept
+		"cargo space" >= 30
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+	on visit
+		dialog phrase "generic mineral on visit"
+	on complete
+		payment 276000
+		outfit "Gold" -30
+		dialog phrase "generic mineral delivery payment"
+
+mission "Mineral Shortages (Platinum)"
+	name `采矿供货<planet>（铂）`
+	job
+	repeat
+	deadline 28
+	description `<planet>的工业炼厂正因原矿断顿苦不堪言。请于小行星带开采提纯 <amount> 吨<mineral>，并在<date>前及时返送交付<destination>。收购总价<payment>。`
+	substitutions
+		"<mineral>" "高纯铂金"
+		"<amount>" "30"
+	to offer
+		random < 5
+		"outfit (all): Platinum" < 5
+	to accept
+		"cargo space" >= 30
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "factory"
+	on visit
+		dialog phrase "generic mineral on visit"
+	on complete
+		payment 345000
+		outfit "Platinum" -30
+		dialog phrase "generic mineral delivery payment"
+
+mission "Student transport"
+	job
+	repeat
+	name `摆渡学子前往<planet>求学`
+	description `这名寒窗苦读的学子急需在<date>前赶抵<destination>，入读<planet>的一所高等学府，随行愿付船票<payment>。`
+	deadline
+	to offer
+		random < 20
+	source
+		government "Free Worlds" "Independent" "Neutral" "Republic" "Syndicate"
+	passengers 1
+	destination
+		attributes "education"
+		distance 2 20
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment
+		payment 4000
+
+mission "Rich student transport"
+	job
+	repeat
+	name `贵宾专送学子入读<planet>名校`
+	description `一名家境殷实的贵胄子弟急需赶赴<destination>，前往<planet>顶尖贵族名校深造，要求务于<date>前舒适抵达，出手阔绰愿付<payment>。`
+	deadline
+	passengers 1
+	to offer
+		random < 10
+	to accept
+		has "outfit (installed): Luxury Accommodations"
+	source
+		government "Free Worlds" "Independent" "Neutral" "Republic" "Syndicate"
+	destination
+		attributes "education"
+		distance 2 20
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment
+		payment 10000
+
+mission "Student field research (farming)"
+	job
+	repeat
+	name `摆渡学子前往<planet>求学`
+	description `这名研究学子须前往<destination>，在<planet>实地开展有关“<student research>”课题的科考调研，愿支付你<payment>船资。`
+	to offer
+		random < 5
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Independent" "Neutral"
+		attributes "education"
+	passengers 1
+	substitutions
+		"<student research>" "当地农耕垦殖体系"
+		"<student research>" "地表土壤肥力构成"
+			random < 80
+		"<student research>" "内陆水系水质理化分布"
+			random < 60
+		"<student research>" "大农业机械与农牧业结构"
+			random < 40
+	destination
+		government "Republic" "Syndicate" "Free Worlds" "Independent" "Neutral"
+		attributes farming
+		distance 2 10
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment
+		payment 4000
+
+mission "Student field research (mining / oil)"
+	job
+	repeat
+	name `摆渡学子前往<planet>求学`
+	description `这名研究学子须前往<destination>，在<planet>实地开展有关“<student research>”课题的科考调研，愿支付你<payment>船资。`
+	to offer
+		random < 5
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Independent" "Neutral"
+		attributes "education"
+	passengers 1
+	substitutions
+		"<student research>" "星壳地质岩层演化"
+		"<student research>" "基层矿业劳动环境"
+			random < 80
+		"<student research>" "深部地壳板块构造活动"
+			random < 60
+		"<student research>" "重矿采掘产业实态"
+			random < 40
+		"<student research>" "化石能源石化钻采业"
+			random < 20
+	destination
+		government "Republic" "Syndicate" "Free Worlds" "Independent" "Neutral"
+		attributes mining oil
+		distance 2 10
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment
+		payment 4000
+
+mission "Student field research (forest)"
+	job
+	repeat
+	name `摆渡学子前往<planet>求学`
+	description `这名研究学子须前往<destination>，在<planet>实地开展有关“<student research>”课题的科考调研，愿支付你<payment>船资。`
+	to offer
+		random < 5
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Independent" "Neutral"
+		attributes "education"
+	passengers 1
+	substitutions
+		"<student research>" "整体原始生物圈共生网络"
+		"<student research>" "地表土壤肥力构成"
+			random < 83
+		"<student research>" "原生乔木树种演替谱系"
+			random < 67
+		"<student research>" "原始林海垂直生态结构"
+			random < 50
+		"<student research>" "星际木材开发与林业经济"
+			random < 33
+		"<student research>" "野生原生动物习性调查"
+			random < 17
+	destination
+		government "Republic" "Syndicate" "Free Worlds" "Independent" "Neutral"
+		attributes forest
+		distance 2 10
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment
+		payment 4000
+
+mission "Student field research (urban / factory)"
+	job
+	repeat
+	name `摆渡学子前往<planet>求学`
+	description `这名研究学子须前往<destination>，在<planet>实地开展有关“<student research>”课题的科考调研，愿支付你<payment>船资。`
+	to offer
+		random < 5
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Independent" "Neutral"
+		attributes "education"
+	passengers 1
+	substitutions
+		"<student research>" "城镇居民生活指数与福祉"
+		"<student research>" "星际大都会空间规划形态"
+			random < 80
+		"<student research>" "工业化制造集群与生产力"
+			random < 60
+		"<student research>" "近地面工业城市大气环境"
+			random < 40
+		"<student research>" "厂矿产业工人实际劳作境遇"
+			random < 20
+	destination
+		government "Republic" "Syndicate" "Free Worlds" "Independent" "Neutral"
+		attributes urban factory
+		not planet "New Sahara"
+		distance 2 10
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment
+		payment 4000
+
+mission "Student field research (fishing)"
+	job
+	repeat
+	name `摆渡学子前往<planet>求学`
+	description `这名研究学子须前往<destination>，在<planet>实地开展有关“<student research>”课题的科考调研，愿支付你<payment>船资。`
+	to offer
+		random < 5
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Independent" "Neutral"
+		attributes "education"
+	passengers 1
+	substitutions
+		"<student research>" "整体原始生物圈共生网络"
+		"<student research>" "深海大洋环流与物理生态"
+			random < 83
+		"<student research>" "原生水生鱼类分类与演化"
+			random < 67
+		"<student research>" "近海表层海水理化水质"
+			random < 50
+		"<student research>" "深远海捕捞业经济体系"
+			random < 33
+		"<student research>" "海产养殖与海上牧场体系"
+			random < 17
+	destination
+		government "Republic" "Syndicate" "Free Worlds" "Independent" "Neutral"
+		attributes fishing
+		distance 2 10
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment
+		payment 4000
+
+mission "Student field research (volcanic)"
+	job
+	repeat
+	name `摆渡学子前往<planet>求学`
+	description `这名研究学子须前往<destination>，在<planet>实地开展有关“<student research>”课题的科考调研，愿支付你<payment>船资。`
+	to offer
+		random < 5
+	source
+		government "Republic" "Syndicate" "Free Worlds" "Independent" "Neutral"
+		attributes "education"
+	passengers 1
+	substitutions
+		"<student research>" "活断层板块震动规律"
+		"<student research>" "岩浆涌动及火山活动周期"
+			random < 75
+		"<student research>" "活跃大型活火山地质构造"
+			random < 50
+		"<student research>" "高密度极端行星大气动力学"
+			random < 25
+	destination
+		government "Republic" "Syndicate" "Free Worlds" "Independent" "Neutral"
+		attributes volcanic
+		distance 2 10
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		dialog phrase "generic passenger dropoff payment"
+		payment
+		payment 4000

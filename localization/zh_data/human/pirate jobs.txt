@@ -1,0 +1,3709 @@
+# Copyright (c) 2014 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+color "illegal job: selected" .875 .5 .5 0.
+color "illegal job: unselected" .75 .25 .25 0.
+color "illegal job: unavailable" .625 .125 .125 0.
+
+
+mission "Cargo Smuggling [0]"
+	name `偷运违禁品前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `避开星际巡检扫描与星球治安机关缉查，将<cargo>暗中偷运至<destination>。报酬为<payment>。`
+	cargo "Illegal Cargo" 5 2 .1
+	illegal 40000 `除罚没钱款外，违禁私货也被当场悉数查抄。地下海盗团伙得知此事后必定大为光火。`
+	stealth
+	to offer
+		or
+			"reputation: Pirate" > -100
+			"combat rating" > 150
+	source
+		government "Pirate"
+	destination
+		distance 4 6
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 4000 300
+		dialog phrase "generic completed pirate cargo mission"
+
+mission "Cargo Smuggling [1]"
+	name `偷运违禁品前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `避开星际巡检扫描与星球治安机关缉查，将<cargo>暗中偷运至<destination>。报酬为<payment>。`
+	cargo "Illegal Cargo" 5 2 .1
+	illegal 50000 `除罚没钱款外，违禁私货也被当场悉数查抄。地下海盗团伙得知此事后必定大为光火。`
+	stealth
+	to offer
+		random < 90
+		or
+			"reputation: Pirate" > -100
+			"combat rating" > 150
+	source
+		government "Pirate"
+	destination
+		distance 4 8
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 4000 300
+		dialog phrase "generic completed pirate cargo mission"
+
+mission "Cargo Smuggling [2]"
+	name `偷运违禁品前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `避开星际巡检扫描与星球治安机关缉查，将<cargo>暗中偷运至<destination>。报酬为<payment>。`
+	cargo "Illegal Cargo" 5 2 .1
+	illegal 64000 `除罚没钱款外，违禁私货也被当场悉数查抄。地下海盗团伙得知此事后必定大为光火。`
+	stealth
+	to offer
+		random < 70
+		or
+			"reputation: Pirate" > -100
+			"combat rating" > 150
+	source
+		government "Pirate"
+	destination
+		distance 4 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 5000 300
+		dialog phrase "generic completed pirate cargo mission"
+
+mission "Cargo Smuggling [3]"
+	name `偷运违禁品前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `避开星际巡检扫描与星球治安机关缉查，将<cargo>暗中偷运至<destination>。报酬为<payment>。`
+	cargo "Illegal Cargo" 5 2 .1
+	illegal 80000 `除罚没钱款外，违禁私货也被当场悉数查抄。地下海盗团伙得知此事后必定大为光火。`
+	stealth
+	to offer
+		random < 60
+		or
+			"reputation: Pirate" > -100
+			"combat rating" > 150
+	source
+		government "Pirate"
+	destination
+		distance 5 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 6000 300
+		dialog phrase "generic completed pirate cargo mission"
+
+
+
+mission "Drug Running [0]"
+	name `偷运违禁药剂前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `瞒天过海躲过轨道安检，将这批<cargo>稳稳送达<destination>地下黑市。酬金为<payment>。`
+	cargo "Illegal Substances" 5 2 .1
+	illegal 75000 `除罚没钱款外，违禁药剂也被当场悉数充公。海盗联络人闻讯必然震怒。`
+	to offer
+		random < 80
+		or
+			"reputation: Pirate" > -50
+			"combat rating" > 400
+	source
+		government "Pirate"
+	destination
+		distance 4 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 5000 375
+		dialog phrase "generic completed pirate cargo mission"
+
+mission "Drug Running [1]"
+	name `偷运违禁药剂前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>火速转运至<destination>。若不幸栽在执法舰手里，当场将被重罚四万六千信用点。酬金为<payment>。`
+	cargo "Illegal Substances" 5 2 .1
+	illegal 92000 `除重罚之外，船上违禁货物也被一并收缴。地下海盗帮派不会善罢甘休。`
+	stealth
+	to offer
+		random < 70
+		or
+			"reputation: Pirate" > -50
+			"combat rating" > 400
+	source
+		government "Pirate"
+	destination
+		distance 4 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 5000 375
+		dialog phrase "generic completed pirate cargo mission"
+
+mission "Drug Running [2]"
+	name `偷运违禁药剂前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `瞒天过海躲过轨道安检，将这批<cargo>稳稳送达<destination>地下黑市。酬金为<payment>。`
+	cargo "Illegal Substances" 5 2 .1
+	illegal 110000 `除重罚之外，船上违禁货物也被一并收缴。地下海盗帮派不会善罢甘休。`
+	stealth
+	to offer
+		random < 60
+		or
+			"reputation: Pirate" > -50
+			"combat rating" > 400
+	source
+		government "Pirate"
+	destination
+		distance 5 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 7000 375
+		dialog phrase "generic completed pirate cargo mission"
+
+mission "Drug Running [3]"
+	name `偷运违禁药剂前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `瞒天过海躲过轨道安检，将这批<cargo>稳稳送达<destination>地下黑市。酬金为<payment>。`
+	cargo "Illegal Substances" 5 2 .1
+	illegal 130000 `除重罚之外，船上违禁货物也被一并收缴。地下海盗帮派不会善罢甘休。`
+	stealth
+	to offer
+		random < 50
+		or
+			"reputation: Pirate" > -50
+			"combat rating" > 400
+	source
+		government "Pirate"
+	destination
+		distance 6 16
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 9000 375
+		dialog phrase "generic completed pirate cargo mission"
+
+
+
+mission "Bulk Cargo Smuggling [0]"
+	name `大宗暗货偷运至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `避开星际巡检扫描与星球治安机关缉查，将<cargo>暗中偷运至<destination>。报酬为<payment>。`
+	cargo "Illegal Cargo" 25 2 .1
+	illegal 47000 `除重罚之外，违禁私货也被连箱充公。委托方的海盗头目闻讯定然恼羞成怒。`
+	stealth
+	to offer
+		random < 70
+		or
+			"reputation: Pirate" > -50
+			"combat rating" > 400
+	source
+		government "Pirate"
+	destination
+		distance 4 8
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 7000 300
+		dialog phrase "generic completed pirate cargo mission"
+
+mission "Bulk Cargo Smuggling [1]"
+	name `大宗暗货偷运至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `避开星际巡检扫描与星球治安机关缉查，将<cargo>暗中偷运至<destination>。报酬为<payment>。`
+	cargo "Illegal Cargo" 25 2 .1
+	illegal 130000 `除重罚之外，船上违禁货物也被一并收缴。地下海盗帮派不会善罢甘休。`
+	stealth
+	to offer
+		random < 60
+		or
+			"reputation: Pirate" > -50
+			"combat rating" > 400
+	source
+		government "Pirate"
+	destination
+		distance 4 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 10000 300
+		dialog phrase "generic completed pirate cargo mission"
+
+mission "Bulk Cargo Smuggling [2]"
+	name `大宗暗货偷运至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `避开星际巡检扫描与星球治安机关缉查，将<cargo>暗中偷运至<destination>。报酬为<payment>。`
+	cargo "Illegal Cargo" 25 2 .1
+	illegal 172000 `除巨额罚款之外，整舱私货也被查没。海盗买家绝对不会高兴听到这消息。`
+	stealth
+	to offer
+		random < 40
+		or
+			"reputation: Pirate" > -50
+			"combat rating" > 400
+	source
+		government "Pirate"
+	destination
+		distance 4 16
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 15000 300
+		dialog phrase "generic completed pirate cargo mission"
+
+
+
+mission "Bulk Drug Running [0]"
+	name `大宗违禁药剂偷运至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `瞒天过海躲过轨道安检，将这批<cargo>稳稳送达<destination>地下黑市。酬金为<payment>。`
+	cargo "Illegal Substances" 25 2 .1
+	illegal 172000 `除巨额罚款之外，整舱私货也被查没。海盗买家绝对不会高兴听到这消息。`
+	stealth
+	to offer
+		random < 50
+		or
+			"reputation: Pirate" > -25
+			"combat rating" > 1100
+	source
+		government "Pirate"
+	destination
+		distance 4 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 10000 375
+		dialog phrase "generic completed pirate cargo mission"
+
+mission "Bulk Drug Running [1]"
+	name `大宗违禁药剂偷运至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `瞒天过海躲过轨道安检，将这批<cargo>稳稳送达<destination>地下黑市。酬金为<payment>。`
+	cargo "Illegal Substances" 25 2 .1
+	illegal 200000 `除天价罚金外，全部药剂货品均被强行充公。黑道供货商绝不会轻易罢休。`
+	stealth
+	to offer
+		random < 40
+		or
+			"reputation: Pirate" > -25
+			"combat rating" > 1100
+	source
+		government "Pirate"
+	destination
+		distance 5 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 15000 375
+		dialog phrase "generic completed pirate cargo mission"
+
+mission "Bulk Drug Running [2]"
+	name `大宗违禁药剂偷运至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `瞒天过海躲过轨道安检，将这批<cargo>稳稳送达<destination>地下黑市。酬金为<payment>。`
+	cargo "Illegal Substances" 25 2 .1
+	illegal 240000 `除天价罚金外，全部药剂货品均被强行充公。黑道供货商绝不会轻易罢休。`
+	stealth
+	to offer
+		random < 30
+		or
+			"reputation: Pirate" > -25
+			"combat rating" > 1100
+	source
+		government "Pirate"
+	destination
+		distance 6 16
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 20000 375
+		dialog phrase "generic completed pirate cargo mission"
+
+
+
+mission "Stealth Cargo Smuggling (North) [0]"
+	name `高危严禁品潜行至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>暗渡至<destination>。一旦遭巡检舰扫描暴露或被守卫截获，后果极度凶险。酬金为<payment>。`
+	cargo "Highly Illegal Cargo" 5 2 .1
+	illegal 260000 `除重金罚没外，极度危险的高危违禁品全数遭扣押充公。海盗黑市必将记住这笔账。`
+	stealth
+	to offer
+		random < 40
+		"reputation: Pirate" > -10
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "north pirate"
+	destination
+		distance 3 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Republic
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting
+		system destination
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic staying
+		system destination
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 1
+		"reputation: Republic" -= 5
+		"reputation: Navy (Oathkeeper)" -= 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"pirate jobs" ++
+		payment 50000 300
+		"reputation: Pirate" += 5
+		dialog phrase "generic completed highly illegal pirate cargo mission"
+
+mission "Stealth Cargo Smuggling (North) [1]"
+	name `高危严禁品潜行至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>暗渡至<destination>。一旦遭巡检舰扫描暴露或被守卫截获，后果极度凶险。酬金为<payment>。`
+	cargo "Highly Illegal Cargo" 5 2 .1
+	illegal 350000 `除巨额罚金外，所有极危违禁品尽遭当局扣留。海盗接头人绝不会轻饶此事。`
+	stealth
+	to offer
+		random < 20
+		"reputation: Pirate" > -10
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "north pirate"
+	destination
+		distance 4 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Republic
+		personality heroic waiting
+		system
+			distance 3 5
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting
+		system
+			distance 2 4
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting
+		system destination
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting entering
+		system destination
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		system destination
+		personality heroic staying
+		government Republic
+		fleet "Navy Surveillance"
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Republic" -= 5
+		"reputation: Navy (Oathkeeper)" -= 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"pirate jobs" ++
+		payment 75000 450
+		"reputation: Pirate" += 5
+		dialog phrase "generic completed highly illegal pirate cargo mission"
+
+mission "Stealth Cargo Smuggling (Core) [0]"
+	name `高危严禁品潜行至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>暗渡至<destination>。一旦遭巡检舰扫描暴露或被守卫截获，后果极度凶险。酬金为<payment>。`
+	cargo "Highly Illegal Cargo" 5 2 .1
+	illegal 260000 `除重金罚没外，极度危险的高危违禁品全数遭扣押充公。海盗黑市必将记住这笔账。`
+	stealth
+	to offer
+		random < 40
+		"reputation: Pirate" > -10
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "core pirate"
+	destination
+		distance 3 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic staying
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Syndicate" -= 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"pirate jobs" ++
+		payment 50000 450
+		"reputation: Pirate" += 5
+		dialog phrase "generic completed highly illegal pirate cargo mission"
+
+mission "Stealth Cargo Smuggling (Core) [1]"
+	name `高危严禁品潜行至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>暗渡至<destination>。一旦遭巡检舰扫描暴露或被守卫截获，后果极度凶险。酬金为<payment>。`
+	cargo "Highly Illegal Cargo" 5 2 .1
+	illegal 350000 `除巨额罚金外，所有极危违禁品尽遭当局扣留。海盗接头人绝不会轻饶此事。`
+	stealth
+	to offer
+		random < 20
+		"reputation: Pirate" > -10
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "core pirate"
+	destination
+		distance 4 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system
+			distance 3 5
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system
+			distance 2 4
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting entering
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic staying
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)" 2
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Syndicate" -= 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"pirate jobs" ++
+		payment 75000 450
+		"reputation: Pirate" += 5
+		dialog phrase "generic completed highly illegal pirate cargo mission"
+
+mission "Stealth Cargo Smuggling (South) [0]"
+	name `高危严禁品潜行至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>暗渡至<destination>。一旦遭巡检舰扫描暴露或被守卫截获，后果极度凶险。酬金为<payment>。`
+	cargo "Highly Illegal Cargo" 5 2 .1
+	illegal 260000 `除重金罚没外，极度危险的高危违禁品全数遭扣押充公。海盗黑市必将记住这笔账。`
+	stealth
+	to offer
+		random < 40
+		"reputation: Pirate" > -10
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "south pirate"
+	destination
+		distance 4 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Militia
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic staying
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Free Worlds" -= 5
+		"reputation: Militia" -= 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"pirate jobs" ++
+		payment 50000 450
+		"reputation: Pirate" += 5
+		dialog phrase "generic completed highly illegal pirate cargo mission"
+
+mission "Stealth Cargo Smuggling (South) [1]"
+	name `高危严禁品潜行至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>秘密偷运至<destination>。一旦被货舱扫描识破或被港警逮住，下场极其惨烈；务必远离主太空港悄悄降落，切莫自投罗网。酬金为<payment>。`
+	cargo "Highly Illegal Cargo" 5 2 .1
+	illegal 350000 `除巨额罚金外，所有极危违禁品尽遭当局扣留。海盗接头人绝不会轻饶此事。`
+	stealth
+	to offer
+		random < 20
+		"reputation: Pirate" > -10
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "south pirate"
+	destination
+		distance 4 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Militia
+		personality heroic waiting
+		system
+			distance 3 5
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting
+		system
+			distance 2 4
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting entering
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic staying
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)" 2
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Free Worlds" -= 5
+		"reputation: Militia" -= 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"pirate jobs" ++
+		payment 75000 450
+		"reputation: Pirate" += 5
+		dialog phrase "generic completed highly illegal pirate cargo mission"
+
+
+
+mission "Stealth Drug Running (North) [0]"
+	name `高度违禁烈药潜行至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>暗渡至<destination>。一旦遭巡检舰扫描暴露或被守卫截获，后果极度凶险。酬金为<payment>。`
+	cargo "Highly Illegal Substances" 5 2 .1
+	illegal 350000 `除巨额罚金外，所有极危违禁品尽遭当局扣留。海盗接头人绝不会轻饶此事。`
+	stealth
+	to offer
+		random < 30
+		"reputation: Pirate" > 0
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "north pirate"
+	destination
+		distance 3 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Republic
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting
+		system destination
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic staying
+		system destination
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Republic" -= 5
+		"reputation: Navy (Oathkeeper)" -= 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"pirate jobs" ++
+		payment 75000 550
+		"reputation: Pirate" += 5
+		dialog phrase "generic completed highly illegal pirate cargo mission"
+
+mission "Stealth Drug Running (North) [1]"
+	name `高度违禁烈药潜行至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>暗渡至<destination>。一旦遭巡检舰扫描暴露或被守卫截获，后果极度凶险。酬金为<payment>。`
+	cargo "Highly Illegal Substances" 5 2 .1
+	illegal 500000 `除令人倾家荡产的罚单外，整批高度违禁药剂也遭到彻查充公。暗网货主暴怒可期。`
+	stealth
+	to offer
+		random < 15
+		"reputation: Pirate" > 0
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "north pirate"
+	destination
+		distance 4 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Republic
+		personality heroic waiting
+		system
+			distance 3 5
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting
+		system
+			distance 2 4
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting
+		system destination
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting entering
+		system destination
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic staying
+		system destination
+		fleet "Navy Surveillance"
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Republic" -= 5
+		"reputation: Navy (Oathkeeper)" -= 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"pirate jobs" ++
+		payment 100000 550
+		"reputation: Pirate" += 5
+		dialog phrase "generic completed highly illegal pirate cargo mission"
+
+mission "Stealth Drug Running (Core) [0]"
+	name `高度违禁烈药潜行至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>暗渡至<destination>。一旦遭巡检舰扫描暴露或被守卫截获，后果极度凶险。酬金为<payment>。`
+	cargo "Highly Illegal Substances" 5 2 .1
+	illegal 350000 `除巨额罚金外，所有极危违禁品尽遭当局扣留。海盗接头人绝不会轻饶此事。`
+	stealth
+	to offer
+		random < 30
+		"reputation: Pirate" > 0
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "core pirate"
+	destination
+		distance 3 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic staying
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Syndicate" -= 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"pirate jobs" ++
+		payment 75000 550
+		"reputation: Pirate" += 5
+		dialog phrase "generic completed highly illegal pirate cargo mission"
+
+mission "Stealth Drug Running (Core) [1]"
+	name `高度违禁烈药潜行至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>暗渡至<destination>。一旦遭巡检舰扫描暴露或被守卫截获，后果极度凶险。酬金为<payment>。`
+	cargo "Highly Illegal Substances" 5 2 .1
+	illegal 500000 `除令人倾家荡产的罚单外，整批高度违禁药剂也遭到彻查充公。暗网货主暴怒可期。`
+	stealth
+	to offer
+		random < 15
+		"reputation: Pirate" > 0
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "core pirate"
+	destination
+		distance 4 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system
+			distance 3 5
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system
+			distance 2 4
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting entering
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic staying
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)" 2
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Syndicate" -= 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"pirate jobs" ++
+		payment 100000 550
+		"reputation: Pirate" += 5
+		dialog phrase "generic completed highly illegal pirate cargo mission"
+
+mission "Stealth Drug Running (South) [0]"
+	name `高度违禁烈药潜行至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>暗渡至<destination>。一旦遭巡检舰扫描暴露或被守卫截获，后果极度凶险。酬金为<payment>。`
+	cargo "Highly Illegal Substances" 5 2 .1
+	illegal 350000 `除巨额罚金外，所有极危违禁品尽遭当局扣留。海盗接头人绝不会轻饶此事。`
+	stealth
+	to offer
+		random < 30
+		"reputation: Pirate" > 0
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "south pirate"
+	destination
+		distance 4 12
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Militia
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic staying
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Free Worlds" -= 5
+		"reputation: Militia" -= 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"pirate jobs" ++
+		payment 75000 550
+		"reputation: Pirate" += 5
+		dialog phrase "generic completed highly illegal pirate cargo mission"
+
+mission "Stealth Drug Running (South) [1]"
+	name `高度违禁烈药潜行至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `将<cargo>暗渡至<destination>。一旦遭巡检舰扫描暴露或被守卫截获，后果极度凶险。酬金为<payment>。`
+	cargo "Highly Illegal Substances" 5 2 .1
+	illegal 500000 `除令人倾家荡产的罚单外，整批高度违禁药剂也遭到彻查充公。暗网货主暴怒可期。`
+	stealth
+	to offer
+		random < 15
+		"reputation: Pirate" > 0
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "south pirate"
+	destination
+		distance 4 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Militia
+		personality heroic waiting
+		system
+			distance 3 5
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting
+		system
+			distance 2 4
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting entering
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic staying
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)" 2
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate cargo mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Free Worlds" -= 5
+		"reputation: Militia" -= 5
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		"pirate jobs" ++
+		payment 100000 550
+		"reputation: Pirate" += 5
+		dialog phrase "generic completed highly illegal pirate cargo mission"
+
+
+
+mission "Wanted Passenger [0]"
+	name `偷渡通缉要犯至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `这名通缉在逃要犯急欲避开星区执法机关耳目逃往<destination>，并坚持要求随身携行<cargo>。酬金为<payment>。`
+	passengers 1
+	cargo "染血战利品纪念物" 1
+	illegal 50000 `执法舰一轮穿透扫描立刻揪出了你藏在舱里的通缉犯！全副武装的治安队破舱冲入，发现那家伙缩在舱室墙角死死抱住战利品歇斯底里狂吼“休想从我手里抢走！”。一阵短暂对峙后，警察押走了犯人并顺手甩给你一张小额罚单——这对你在黑道中“绝不多问、包运到底”的名声实在算不上好广告。`
+	stealth
+	to offer
+		or
+			"reputation: Pirate" > -100
+			"combat rating" > 400
+	source
+		government "Pirate"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate passenger mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 30000 300
+		dialog `这位<passengers>坚持要求你降落在太空港最僻静的边缘荒坪以防行踪暴露。飞船刚刚停稳，对方便塞给你<payment>，火速揽起行囊隐入夜色之中。`
+
+mission "Wanted Passengers [1]"
+	name `偷渡通缉团伙至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `这群共 <bunks> 名的通缉重犯亟待避开星区官府天网潜逃至<destination>，且坚称必须随船带上<cargo>。酬金为<payment>。`
+	passengers 2 10 .9
+	cargo "赃款信用点筹码" 1
+	illegal 75000 `执法人员扫描穿舱即刻锁定了你搭载的通缉团伙！警队破门登舰时，这群悍匪正发狂般把成箱信用点筹码往气闸舱口胡乱铲倒，妄图谁也别想落得半分赃款。警员迅雷不及掩耳将人犯按倒连同余下筹码一锅端走，临走还不忘留下一笔不轻的罚单——这无疑砸了你在江湖上绝不翻车的金字招牌。`
+	stealth
+	to offer
+		random < 75
+		"reputation: Pirate" > -50
+		"combat rating" > 1100
+	source
+		government "Pirate"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate passenger mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 20000 300
+		dialog `这批<passengers>死活叮嘱把船停在太空港最偏远的铁丝网角落躲避摄像头。着陆瞬间他们麻利付给你<payment>，随后拎着家伙闪身消失在黑暗中。`
+	
+mission "Wanted Passengers [2]"
+	name `偷渡通缉团伙至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `这群共 <bunks> 名的通缉重犯亟待避开星区官府天网潜逃至<destination>，且坚称必须随船带上<cargo>。酬金为<payment>。`
+	passengers 2 10 .9
+	cargo "私改凶悍军火" 1
+	illegal 75000 `执法巡逻舰扫描仪当场捕获了藏匿船舱内的要犯身影！警员刚强行开闸涌入，囚犯便拎起私改枪械沿着舱道疯狂扫射；然而几枚催泪弹立刻打断了顽抗，匪徒很快窒息投降。治安警押着人犯撤离，给你留下了中额罚单、一走廊焦黑的激光烧痕，以及一声对黑市声誉的沉重叹息。`
+	stealth
+	to offer
+		random < 50
+		"reputation: Pirate" > -50
+		"combat rating" > 1100
+	source
+		government "Pirate"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate passenger mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 20000 300
+		dialog `这批<passengers>死活叮嘱把船停在太空港最偏远的铁丝网角落躲避摄像头。着陆瞬间他们麻利付给你<payment>，随后拎着家伙闪身消失在黑暗中。`
+
+mission "Wanted Passengers [3]"
+	name `偷渡通缉团伙至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `这群共 <bunks> 名的通缉重犯亟待避开星区官府天网潜逃至<destination>，且坚称必须随船带上<cargo>。酬金为<payment>。`
+	passengers 2 10 .9
+	cargo "稀世年份陈酿" 1
+	illegal 75000 `扫描波束很快在执法终端亮起了红灯！冲进登舰抓捕的警员踢开舱门后哭笑不得——这群重犯竟早已把自己带船的佳酿喝了个底朝天，此刻全在卧铺里烂醉如泥不省人事。警察像拖死狗般将人犯扛走并留下一张不菲的罚单，你的江湖偷渡信誉也跟着蒙上污点。`
+	stealth
+	to offer
+		random < 25
+		"reputation: Pirate" > -50
+		"combat rating" > 1100
+	source
+		government "Pirate"
+	destination
+		distance 2 10
+		government "Republic" "Free Worlds" "Syndicate" "Neutral"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on abort
+		"reputation: Pirate" -= 1
+		dialog phrase "generic aborted pirate passenger mission"
+	on fail
+		"reputation: Pirate" -= 1
+	on complete
+		"pirate jobs" ++
+		payment 20000 300
+		dialog `这批<passengers>死活叮嘱把船停在太空港最偏远的铁丝网角落躲避摄像头。着陆瞬间他们麻利付给你<payment>，随后拎着家伙闪身消失在黑暗中。`
+
+
+
+mission "Highly Wanted Passenger (North)"
+	name `偷渡银河巨枭至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `这名遭到全银河各大政权执法机构连环通缉的头号巨枭急需潜渡前往<destination>，随行附带<cargo>。虽然开出的价码高达惊人的<payment>，可替这种人物接单无异于火中取栗。`
+	passengers 1
+	cargo "窃密海军绝密档案" 1
+	illegal 300000 `重装突击队员从气闸鱼贯破舱而入，清一色浑身披挂厚实单兵重甲、武装到了牙齿！你的贵宾迅速缴械戴上磁力手铐被架走。带队军官一度盯着你想把你也一并收监问讯，权衡了半晌嫌写不完抓捕报告，终究决定直接赏你一笔天价罚款了事——你在暗网承运圈里的金字口碑可谓一夜扫地。`
+	stealth
+	to offer
+		random < 15
+		"reputation: Pirate" > 10
+		"combat rating" > 3000
+	source
+		government "Pirate"
+		attributes "north pirate"
+	destination
+		distance 4 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Republic
+		personality heroic waiting
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting
+		system
+			distance 3 5
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting
+		system
+			distance 2 4
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting
+		system destination
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic waiting entering
+		system destination
+		fleet
+			names "republic small"
+			variant
+				"Gunboat"
+	npc
+		government Republic
+		personality heroic staying
+		system destination
+		fleet "Navy Surveillance"
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate passenger mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Republic" -= 5
+		"reputation: Navy (Oathkeeper)" -= 5
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		"pirate jobs" ++
+		payment 200000 1000
+		"reputation: Pirate" += 5
+		dialog `为彻底避开主城监控天网，你在城外荒野择地悄然触陆。这位要犯干脆利落地给你划拨了<payment>，拎起箱子迅疾掠入黑暗之中。`
+
+mission "Highly Wanted Passenger (Core)"
+	name `偷渡银河巨枭至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `这名遭到全银河各大政权执法机构连环通缉的头号巨枭急需潜渡前往<destination>，随行附带<cargo>。虽然开出的价码高达惊人的<payment>，可替这种人物接单无异于火中取栗。`
+	passengers 1
+	cargo "窃密银行秘档" 1
+	illegal 300000 `重装突击队员从气闸鱼贯破舱而入，清一色浑身披挂厚实单兵重甲、武装到了牙齿！你的贵宾迅速缴械戴上磁力手铐被架走。带队军官一度盯着你想把你也一并收监问讯，权衡了半晌嫌写不完抓捕报告，终究决定直接赏你一笔天价罚款了事——你在暗网承运圈里的金字口碑可谓一夜扫地。`
+	stealth
+	to offer
+		random < 15
+		"reputation: Pirate" > 10
+		"combat rating" > 3000
+	source
+		government "Pirate"
+		attributes "core pirate"
+	destination
+		distance 4 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Syndicate
+		personality heroic waiting
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system
+			distance 3 5
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system
+			distance 2 4
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic waiting entering
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)"
+	npc
+		government Syndicate
+		personality heroic staying
+		system destination
+		fleet
+			names "syndicate small"
+			variant
+				"Quicksilver (Scanner)" 2
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate passenger mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Syndicate" -= 5
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		"pirate jobs" ++
+		payment 200000 1000
+		"reputation: Pirate" += 5
+		dialog `为彻底避开主城监控天网，你在城外荒野择地悄然触陆。这位要犯干脆利落地给你划拨了<payment>，拎起箱子迅疾掠入黑暗之中。`
+
+mission "Highly Wanted Passenger (South)"
+	name `偷渡银河巨枭至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `这名遭到全银河各大政权执法机构连环通缉的头号巨枭急需潜渡前往<destination>，随行附带<cargo>。虽然开出的价码高达惊人的<payment>，可替这种人物接单无异于火中取栗。`
+	passengers 1
+	cargo "绝密原型科技样本" 1
+	illegal 300000 `重装突击队员从气闸鱼贯破舱而入，清一色浑身披挂厚实单兵重甲、武装到了牙齿！你的贵宾迅速缴械戴上磁力手铐被架走。带队军官一度盯着你想把你也一并收监问讯，权衡了半晌嫌写不完抓捕报告，终究决定直接赏你一笔天价罚款了事——你在暗网承运圈里的金字口碑可谓一夜扫地。`
+	stealth
+	to offer
+		random < 15
+		"reputation: Pirate" > 10
+		"combat rating" > 3000
+	source
+		government "Pirate"
+		attributes "south pirate"
+	destination
+		distance 4 14
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Pirate"
+	npc
+		government Militia
+		personality heroic waiting
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting
+		system
+			distance 3 5
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting
+		system
+			distance 2 4
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting
+		system
+			distance 3
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic waiting entering
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)"
+	npc
+		government Militia
+		personality heroic staying
+		system destination
+		fleet
+			names "militia capital"
+			variant
+				"Bastion (Scanner)" 2
+	on abort
+		"reputation: Pirate" -= 3
+		dialog phrase "generic aborted pirate passenger mission"
+	on fail
+		"reputation: Pirate" -= 3
+		"reputation: Free Worlds" -= 5
+		"reputation: Militia" -= 5
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		"pirate jobs" ++
+		payment 200000 1000
+		"reputation: Pirate" += 5
+		dialog `为彻底避开主城监控天网，你在城外荒野择地悄然触陆。这位要犯干脆利落地给你划拨了<payment>，拎起箱子迅疾掠入黑暗之中。`
+
+
+
+mission "Slave Transport [0]"
+	name `转运奴隶至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `盘踞<planet>的一名海盗头目刚从地方军阀手中买下这批 <bunks> 名奴隶，雇你使用严密防逃囚舱将其转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对贩奴处以极刑，接下这单交易无疑是在刀尖上行走。`
+	passengers 2 10 .9
+	illegal -1
+	to offer
+		random < 25
+		"reputation: Pirate" > 0
+		"combat rating" > 1100
+	to accept
+		has "outfit (installed): Brig"
+	source
+		government "Pirate"
+	destination
+		distance 4 30
+		government "Pirate"
+	on abort
+		"reputation: Pirate" -= 9
+		dialog phrase "generic aborted pirate slave mission"
+	on fail
+		"reputation: Pirate" -= 9
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		"pirate jobs" ++
+		payment 75000 800
+		dialog phrase "generic completed pirate slave mission"
+
+mission "Slave Transport [1]"
+	name `转运奴隶至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `盘踞<planet>的一名海盗头目刚从地方军阀手中买下这批 <bunks> 名奴隶，雇你使用严密防逃囚舱将其转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对贩奴处以极刑，接下这单交易无疑是在刀尖上行走。`
+	passengers 2 10 .9
+	illegal -1
+	to offer
+		random < 25
+		"reputation: Pirate" > 0
+		"combat rating" > 1100
+	to accept
+		has "outfit (installed): Brig"
+	source
+		government "Pirate"
+	destination
+		distance 4 30
+		government "Pirate"
+	on abort
+		"reputation: Pirate" -= 9
+		dialog phrase "generic aborted pirate slave mission"
+	on fail
+		"reputation: Pirate" -= 9
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		"pirate jobs" ++
+		payment 75000 800
+		dialog phrase "generic completed pirate slave mission"
+
+mission "Slave Transport [2]"
+	name `转运奴隶至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `盘踞<planet>的一名海盗头目刚从地方军阀手中买下这批 <bunks> 名奴隶，雇你使用严密防逃囚舱将其转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对贩奴处以极刑，接下这单交易无疑是在刀尖上行走。`
+	passengers 2 10 .9
+	illegal -1
+	to offer
+		random < 25
+		"reputation: Pirate" > 0
+		"combat rating" > 1100
+	to accept
+		has "outfit (installed): Brig"
+	source
+		government "Pirate"
+	destination
+		distance 4 30
+		government "Pirate"
+	on abort
+		"reputation: Pirate" -= 9
+		dialog phrase "generic aborted pirate slave mission"
+	on fail
+		"reputation: Pirate" -= 9
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		"pirate jobs" ++
+		payment 75000 800
+		dialog phrase "generic completed pirate slave mission"
+
+
+
+mission "Bulk Slave Transport [0]"
+	name `转运奴隶至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `盘踞<planet>的一名海盗头目刚从地方军阀手中买下这批 <bunks> 名奴隶，雇你使用严密防逃囚舱将其转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对贩奴处以极刑，接下这单交易无疑是在刀尖上行走。`
+	passengers 10 4 .1
+	illegal -1
+	to offer
+		random < 15
+		"reputation: Pirate" > 0
+		"combat rating" > 3000
+	to accept
+		has "outfit (installed): Brig"
+	source
+		government "Pirate"
+	destination
+		distance 4 30
+		government "Pirate"
+	on abort
+		"reputation: Pirate" -= 9
+		dialog phrase "generic aborted pirate slave mission"
+	on fail
+		"reputation: Pirate" -= 9
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		"pirate jobs" ++
+		payment 100000 800
+		dialog phrase "generic completed pirate slave mission"
+
+mission "Bulk Slave Transport [1]"
+	name `转运奴隶至<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	infiltrating
+	description `盘踞<planet>的一名海盗头目刚从地方军阀手中买下这批 <bunks> 名奴隶，雇你使用严密防逃囚舱将其转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对贩奴处以极刑，接下这单交易无疑是在刀尖上行走。`
+	passengers 10 4 .1
+	illegal -1
+	to offer
+		random < 15
+		"reputation: Pirate" > 0
+		"combat rating" > 3000
+	to accept
+		has "outfit (installed): Brig"
+	source
+		government "Pirate"
+	destination
+		distance 4 30
+		government "Pirate"
+	on abort
+		"reputation: Pirate" -= 9
+		dialog phrase "generic aborted pirate slave mission"
+	on fail
+		"reputation: Pirate" -= 9
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		"pirate jobs" ++
+		payment 100000 800
+		dialog phrase "generic completed pirate slave mission"
+
+
+
+mission "Mercenary Job (Medium, North, Dangerous Origin)"
+	name `武力护航叛逃舰前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	description `“<npc>”号船长愿以<payment>高薪雇你武力护卫突围，助其甩脱当地星区巡逻舰围堵，于<date>前杀出重围抵达<destination>。`
+	deadline 10
+	to offer
+		random < 40
+		"combat rating" > 400
+		"reputation: Pirate" > 0
+	source
+		government Republic "Free Worlds" Syndicate Neutral
+		attributes frontier north
+	destination
+		government "Pirate"
+		attributes "north pirate"
+		distance 3 4
+	npc
+		government Republic
+		personality waiting
+		fleet "Small Republic"
+	npc
+		government Republic
+		personality waiting entering
+		system destination
+		fleet "Small Republic"
+	
+	npc accompany save
+		government Pirate
+		personality escort
+		fleet
+			names "pirate"
+			variant
+				"Headhunter"
+			variant
+				"Headhunter (Particle)"
+			variant
+				"Raven (Afterburner)"
+			variant
+				"Raven (Heavy)"
+			variant
+				"Corvette"
+			variant
+				"Corvette (Missile)"
+			variant
+				"Corvette (Speedy)"
+	on complete
+		"pirate jobs" ++
+		payment 180000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort Illegal Cargo (Large, North, Dangerous Path)"
+	name `护送盗货黑船前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	description `“<npc>”号船长开出<payment>重赏，邀你护送满舱违禁黑货的座舰突破执法航道严密封锁，并于<date>前稳抵<destination>。`
+	deadline 12
+	to offer
+		random < 30
+		"combat rating" > 1100
+		"reputation: Pirate" > 0
+	source
+		government Republic "Free Worlds" Syndicate Neutral Pirate
+		attributes frontier north "north pirate"
+	destination
+		government "Pirate"
+		attributes "north pirate"
+		distance 3 6
+	npc
+		government Republic
+		personality staying
+		system destination
+		fleet "Large Republic"
+	
+	npc accompany save
+		government Pirate
+		personality escort
+		fleet
+			names "pirate"
+			variant 3
+				"Corvette"
+			variant 3
+				"Corvette (Missile)"
+			variant 3
+				"Corvette (Speedy)"
+			variant 2
+				"Firebird"
+			variant 2
+				"Firebird (Missile)"
+			variant 2
+				"Firebird (Plasma)"
+			variant 1
+				"Leviathan"
+	on complete
+		"pirate jobs" ++
+		payment 240000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort Stolen Vessel (Extra Large, North, Dangerous Path)"
+	name `护送贼赃战舰前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	description `“<npc>”号贼首愿支付<payment>，雇你全副武装贴身护卫这艘刚抢来的赃船闯过重重官府盘查星域，务必在<date>前停靠<destination>。`
+	deadline 12
+	to offer
+		random < 15
+		"combat rating" > 3000
+		"reputation: Pirate" > 0
+	source
+		government Republic "Free Worlds" Syndicate Neutral Pirate
+		attributes frontier north "north pirate"
+	destination
+		government "Pirate"
+		attributes "north pirate"
+		distance 3 6
+	npc
+		government Republic
+		personality staying
+		system destination
+		fleet "Small Republic"
+		fleet "Large Republic"
+	
+	npc accompany save
+		government Pirate
+		personality escort
+		fleet
+			names "pirate"
+			variant 6
+				"Leviathan"
+				"Hauler II"
+			variant 4
+				"Leviathan (Laser)"
+				"Hauler"
+			variant 4
+				"Leviathan (Heavy)"
+				"Freighter"
+
+	on complete
+		"pirate jobs" ++
+		payment 375000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Mercenary Job (Medium, Core, Dangerous Origin)"
+	name `武力护航叛逃舰前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	description `“<npc>”号船长愿以<payment>高薪雇你武力护卫突围，助其甩脱当地星区巡逻舰围堵，于<date>前杀出重围抵达<destination>。`
+	deadline 10
+	to offer
+		random < 40
+		"combat rating" > 400
+		"reputation: Pirate" > 0
+	source
+		government Republic "Free Worlds" Syndicate Neutral
+		attributes core
+	destination
+		government "Pirate"
+		attributes "core pirate"
+		distance 3 4
+	npc
+		government Syndicate
+		personality waiting
+		fleet "Small Syndicate"
+	npc
+		government Syndicate
+		personality waiting entering
+		system destination
+		fleet "Small Syndicate"
+	
+	npc accompany save
+		government Pirate
+		personality escort
+		fleet
+			names "pirate"
+			variant 1
+				"Headhunter"
+			variant 1
+				"Headhunter (Particle)"
+			variant 1
+				"Quicksilver"
+			variant 1
+				"Quicksilver (Proton)"
+	on complete
+		"pirate jobs" ++
+		payment 180000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort Illegal Cargo (Large, Core, Dangerous Path)"
+	name `护送盗货黑船前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	description `“<npc>”号船长开出<payment>重赏，邀你护送满舱违禁黑货的座舰突破执法航道严密封锁，并于<date>前稳抵<destination>。`
+	deadline 12
+	to offer
+		random < 30
+		"combat rating" > 1100
+		"reputation: Pirate" > 0
+	source
+		government Republic "Free Worlds" Syndicate Neutral Pirate
+		attributes core "core pirate"
+	destination
+		government "Pirate"
+		attributes "core pirate"
+		distance 3 6
+	npc
+		government Syndicate
+		personality staying
+		system destination
+		fleet "Large Syndicate"
+	
+	npc accompany save
+		government Pirate
+		personality escort
+		fleet
+			names "pirate"
+			variant 3
+				"Quicksilver (Proton)" 3
+			variant 2
+				"Manta (Proton)"
+			variant 2
+				"Manta"
+			variant 1
+				"Splinter" 2
+			variant 1
+				"Splinter (Laser)" 2
+	on complete
+		"pirate jobs" ++
+		payment 240000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort Stolen Vessel (Extra Large, Core, Dangerous Path)"
+	name `护送贼赃战舰前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	description `“<npc>”号贼首愿支付<payment>，雇你全副武装贴身护卫这艘刚抢来的赃船闯过重重官府盘查星域，务必在<date>前停靠<destination>。`
+	deadline 12
+	to offer
+		random < 15
+		"combat rating" > 3000
+		"reputation: Pirate" > 0
+	source
+		government Republic "Free Worlds" Syndicate Neutral Pirate
+		attributes core "core pirate"
+	destination
+		government "Pirate"
+		attributes "core pirate"
+		distance 3 6
+	npc
+		government Syndicate
+		personality staying
+		system destination
+		fleet "Small Syndicate"
+		fleet "Large Syndicate"
+	
+	npc accompany save
+		government Pirate
+		personality escort
+		fleet
+			names "pirate"
+			variant 4
+				"Firebird"
+				"Argosy"
+			variant 4
+				"Firebird (Plasma)"
+				"Bounder"
+			variant 4
+				"Firebird (Missile)"
+				"Quicksilver"
+			variant 2
+				"Falcon"
+				"Freighter"
+			variant 2
+				"Falcon (Laser)"
+				"Freighter"
+			variant 1
+				"Falcon (Heavy)"
+				"Heavy Shuttle"
+	on complete
+		"pirate jobs" ++
+		payment 375000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Mercenary Job (Medium, South, Dangerous Origin)"
+	name `武力护航叛逃舰前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	description `“<npc>”号船长愿以<payment>高薪雇你武力护卫突围，助其甩脱当地星区巡逻舰围堵，于<date>前杀出重围抵达<destination>。`
+	deadline 10
+	to offer
+		random < 40
+		"combat rating" > 400
+		"reputation: Pirate" > 0
+	source
+		government Republic "Free Worlds" Syndicate Neutral
+		attributes south
+	destination
+		government "Pirate"
+		attributes "south pirate"
+		distance 3 4
+	npc
+		government Militia
+		personality waiting
+		fleet "Small Militia"
+	npc
+		government Militia
+		personality waiting entering
+		system destination
+		fleet "Small Militia"
+	
+	npc accompany save
+		government Pirate
+		personality escort
+		fleet
+			names "pirate"
+			variant 1
+				"Clipper"
+			variant 1
+				"Clipper (Speedy)"
+			variant 1
+				"Clipper (Heavy)"
+			variant 1
+				"Modified Argosy"
+	on complete
+		"pirate jobs" ++
+		payment 180000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort Illegal Cargo (Large, South, Dangerous Path)"
+	name `护送盗货黑船前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	description `“<npc>”号船长开出<payment>重赏，邀你护送满舱违禁黑货的座舰突破执法航道严密封锁，并于<date>前稳抵<destination>。`
+	deadline 12
+	to offer
+		random < 30
+		"combat rating" > 1100
+		"reputation: Pirate" > 0
+	source
+		government Republic "Free Worlds" Syndicate Neutral Pirate
+		attributes south "south pirate"
+	destination
+		government "Pirate"
+		attributes "south pirate"
+		neighbor
+			not government "Pirate"
+		distance 4 6
+	npc
+		government Militia
+		personality staying
+		system destination
+		fleet "Large Militia"
+	
+	npc accompany save
+		government Pirate
+		personality escort
+		fleet
+			names "pirate"
+			variant 2
+				"Modified Argosy"
+			variant 2
+				"Modified Argosy (Heavy)"
+			variant 2
+				"Modified Argosy (Blaster)"
+			variant 1
+				"Bastion"
+			variant 1
+				"Bastion (Laser)"
+			variant 1
+				"Bastion (Heavy)"
+	on complete
+		"pirate jobs" ++
+		payment 240000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+mission "Escort Stolen Vessel (Extra Large, South, Dangerous Path)"
+	name `护送贼赃战舰前往<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	description `“<npc>”号贼首愿支付<payment>，雇你全副武装贴身护卫这艘刚抢来的赃船闯过重重官府盘查星域，务必在<date>前停靠<destination>。`
+	deadline 12
+	to offer
+		random < 15
+		"combat rating" > 3000
+		"reputation: Pirate" > 0
+	source
+		government Republic "Free Worlds" Syndicate Neutral Pirate
+		attributes south "south pirate"
+	destination
+		government "Pirate"
+		attributes "south pirate"
+		neighbor
+			not government "Pirate"
+		distance 4 6
+	npc
+		government Militia
+		personality staying
+		system destination
+		fleet "Small Militia"
+		fleet "Large Militia"
+	
+	npc accompany save
+		government Pirate
+		personality escort
+		fleet
+			names "pirate"
+			variant 4
+				"Bastion"
+				"Blackbird"
+			variant 4
+				"Bastion (Laser)"
+				"Clipper"
+			variant 4
+				"Bastion (Heavy)"
+				"Bounder"
+			variant 2
+				"Falcon"
+				"Hauler"
+			variant 2
+				"Falcon (Laser)"
+				"Freighter"
+			variant 1
+				"Falcon (Heavy)"
+				"Heavy Shuttle"
+	on complete
+		"pirate jobs" ++
+		payment 375000
+		dialog phrase "generic safe escort completion dialog"
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+
+
+
+mission "Eliminating Law Enforcement (North, Small)"
+	name `猎杀<system>周边的海军巡逻队`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	job
+	description `一支共和国海军舰队近来在距<system>星系四跳以内空域设卡巡航，彻底堵死了我们的劫掠财路。于<day>前将其全歼并返航<planet>报捷，可得暗红赏金<payment>。`
+	deadline 20
+	to offer
+		random < 25
+		"combat rating" > 650
+	source
+		government "Pirate"
+		attributes "north pirate"
+	npc kill
+		government "Republic"
+		personality heroic marked staying target tracked
+		system
+			distance 1 4
+		fleet "Small Republic" 2
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on complete
+		"pirate jobs" ++
+		payment 360000
+		"reputation: Pirate" += 5
+		dialog `<planet>的海盗帮众兴高采烈地举杯相迎，当场为你清除了海军绊脚石兑付了<payment>悬赏。`
+
+mission "Eliminating Law Enforcement (North, Large)"
+	name `猎杀<system>周边的海军巡逻队`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	job
+	description `一支阵容庞大的共和国海军主力编队横亘<system>星系周边扼住了我方咽喉。于<day>前将这支硬茬彻底砸碎并返航<planet>领赏，酬金为<payment>。`
+	deadline 20
+	to offer
+		random < 15
+		"combat rating" > 2000
+	source
+		government "Pirate"
+		attributes "north pirate"
+	npc kill
+		government "Republic"
+		personality heroic marked staying target tracked
+		system
+			distance 1 4
+		fleet "Large Republic"
+		fleet "Small Republic" 2
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on complete
+		"pirate jobs" ++
+		payment 600000
+		"reputation: Pirate" += 10
+		dialog `<planet>的海盗帮众兴高采烈地举杯相迎，当场为你清除了海军绊脚石兑付了<payment>悬赏。`
+
+mission "Eliminating Law Enforcement (Core, Small)"
+	name `猎杀<system>周边的辛迪加治安舰队`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	job
+	description `一支辛迪加武装护卫编队挡在<system>星系近旁断了我方财路。于<day>前将其彻底粉碎并返归<planet>领钱，酬金为<payment>。`
+	deadline 25
+	to offer
+		random < 25
+		"combat rating" > 650
+	source
+		government "Pirate"
+		attributes "core pirate"
+	npc kill
+		government "Syndicate"
+		personality heroic marked staying target tracked
+		system
+			distance 1 3
+			neighbor
+				not government "Pirate"
+		fleet "Small Syndicate" 2
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on complete
+		"pirate jobs" ++
+		payment 360000
+		"reputation: Pirate" += 5
+		dialog `<planet>的匪众拍案叫绝，重重拍出<payment>赏格谢你扫平辛迪加走狗舰队。`
+
+mission "Eliminating Law Enforcement (Core, Large)"
+	name `猎杀<system>周边的辛迪加治安舰队`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	job
+	description `一支规模惊人的辛迪加主力护航舰队驻守在<system>星系外围封锁了航线。于<day>前将其全数击毁并回航<planet>，即可入账<payment>重赏。`
+	deadline 25
+	to offer
+		random < 15
+		"combat rating" > 2000
+	source
+		government "Pirate"
+		attributes "core pirate"
+	npc kill
+		government "Syndicate"
+		personality heroic marked staying target tracked
+		system
+			distance 1 3
+			neighbor
+				not government "Pirate"
+		fleet "Large Syndicate"
+		fleet "Small Syndicate" 2
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on complete
+		"pirate jobs" ++
+		payment 600000
+		"reputation: Pirate" += 10
+		dialog `<planet>的匪众拍案叫绝，重重拍出<payment>赏格谢你扫平辛迪加走狗舰队。`
+
+mission "Eliminating Law Enforcement (South, Small)"
+	name `猎杀<system>周边的民兵编队`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	job
+	description `一支自由世界地方民兵护航队长期逡巡在<system>星系附近令弟兄们动弹不得。请于<day>前将其送入星空葬身之地并返归<planet>，酬金为<payment>。`
+	deadline 14
+	to offer
+		random < 25
+		"combat rating" > 220
+	source
+		government "Pirate"
+		attributes "south pirate"
+		neighbor
+			not government "Pirate"
+	npc kill
+		government "Militia"
+		personality heroic marked staying target tracked
+		system
+			distance 1 3
+			neighbor
+				not government "Pirate"
+		fleet "Small Militia" 2
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on complete
+		"pirate jobs" ++
+		payment 320000
+		"reputation: Pirate" += 5
+		dialog `<planet>的各路海盗爽快迎候，为你痛击地方民兵编队送上<payment>赏金。`
+
+mission "Eliminating Law Enforcement (South, Large)"
+	name `猎杀<system>周边的民兵编队`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	job
+	description `一支装备精良的自由世界大型民兵舰队正盘踞<system>星系附近护商扫匪。请于<day>前将其碾成金属废渣并返抵<planet>领取<payment>酬金。`
+	deadline 14
+	to offer
+		random < 15
+		"combat rating" > 1600
+	source
+		government "Pirate"
+		attributes "south pirate"
+		neighbor
+			not government "Pirate"
+	npc kill
+		government "Militia"
+		personality heroic marked staying target tracked
+		system
+			distance 1 3
+			neighbor
+				not government "Pirate"
+		fleet "Large Militia"
+		fleet "Small Militia" 2
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on complete
+		"pirate jobs" ++
+		payment 520000
+		"reputation: Pirate" += 10
+		dialog `<planet>的各路海盗爽快迎候，为你痛击地方民兵编队送上<payment>赏金。`
+
+
+
+mission "Eliminating Competition (North, Small)"
+	name `铲除<system>周边的敌对帮派`
+	description `一伙不知天高地厚的敌对小帮派竟敢跑来<system>星系近旁抢地盘惹事。于<day>前替这帮蠢货物理销号并返抵<planet>，领赏<payment>。`
+	repeat
+	job
+	deadline 20
+	to offer
+		random < 20
+		"combat rating" > 400
+	source
+		government "Pirate"
+		attributes "north pirate"
+	npc kill
+		government "Pirate (Rival)"
+		personality heroic marked staying target tracked
+		system
+			distance 1 2
+		fleet "Small Northern Pirates" 4
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on accept
+		"reputation: Pirate (Rival)" = "reputation: Pirate"
+	on complete
+		"pirate jobs" ++
+		payment 500000
+		dialog `<planet>本地群盗眉飞色舞地付给你<payment>谢礼，彻底拔除了那根碍眼的竞争钉子。`
+
+mission "Eliminating Competition (North, Large)"
+	name `铲除<system>周边的敌对帮派`
+	description `那支敌对强盗大帮近来势头嚣张得过了头，其帮主座舰眼下正出没于<system>星系一带。于<day>前连同敌酋与其护卫全数送回星尘，返归<planet>领赏<payment>。`
+	repeat
+	job
+	deadline 20
+	to offer
+		random < 10
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "north pirate"
+	npc kill
+		government "Pirate (Rival)"
+		personality heroic marked staying target tracked
+		system
+			distance 1 2
+		fleet "Large Northern Pirates" 2
+		fleet "Small Northern Pirates" 2
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on accept
+		"reputation: Pirate (Rival)" = "reputation: Pirate"
+	on complete
+		"pirate jobs" ++
+		payment 750000
+		dialog `<planet>本地群盗眉飞色舞地付给你<payment>谢礼，彻底拔除了那根碍眼的竞争钉子。`
+
+mission "Eliminating Competition (Core, Small)"
+	name `铲除<system>周边的敌对帮派`
+	description `一伙不知天高地厚的敌对小帮派竟敢跑来<system>星系近旁抢地盘惹事。于<day>前替这帮蠢货物理销号并返抵<planet>，领赏<payment>。`
+	repeat
+	job
+	deadline 20
+	to offer
+		random < 20
+		"combat rating" > 400
+	source
+		government "Pirate"
+		attributes "core pirate"
+	npc kill
+		government "Pirate (Rival)"
+		personality heroic marked staying target tracked
+		system
+			distance 1 2
+		fleet "Small Core Pirates" 4
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on accept
+		"reputation: Pirate (Rival)" = "reputation: Pirate"
+	on complete
+		"pirate jobs" ++
+		payment 500000
+		dialog `<planet>本地群盗眉飞色舞地付给你<payment>谢礼，彻底拔除了那根碍眼的竞争钉子。`
+
+mission "Eliminating Competition (Core, Large)"
+	name `铲除<system>周边的敌对帮派`
+	description `那支敌对强盗大帮近来势头嚣张得过了头，其帮主座舰眼下正出没于<system>星系一带。于<day>前连同敌酋与其护卫全数送回星尘，返归<planet>领赏<payment>。`
+	repeat
+	job
+	deadline 20
+	to offer
+		random < 10
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "core pirate"
+	npc kill
+		government "Pirate (Rival)"
+		personality heroic marked staying target tracked
+		system
+			distance 1 2
+		fleet "Large Core Pirates" 2
+		fleet "Small Core Pirates" 2
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on accept
+		"reputation: Pirate (Rival)" = "reputation: Pirate"
+	on complete
+		"pirate jobs" ++
+		payment 750000
+		dialog `<planet>本地群盗眉飞色舞地付给你<payment>谢礼，彻底拔除了那根碍眼的竞争钉子。`
+
+mission "Eliminating Competition (South, Small)"
+	name `铲除<system>周边的敌对帮派`
+	description `一伙不知天高地厚的敌对小帮派竟敢跑来<system>星系近旁抢地盘惹事。于<day>前替这帮蠢货物理销号并返抵<planet>，领赏<payment>。`
+	repeat
+	job
+	deadline 14
+	to offer
+		random < 20
+		"combat rating" > 400
+	source
+		government "Pirate"
+		attributes "south pirate"
+	npc kill
+		government "Pirate (Rival)"
+		personality heroic marked staying target tracked
+		system
+			distance 1 2
+		fleet "Small Southern Pirates" 4
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on accept
+		"reputation: Pirate (Rival)" = "reputation: Pirate"
+	on complete
+		"pirate jobs" ++
+		payment 500000
+		dialog `<planet>本地群盗眉飞色舞地付给你<payment>谢礼，彻底拔除了那根碍眼的竞争钉子。`
+
+mission "Eliminating Competition (South, Large)"
+	name `铲除<system>周边的敌对帮派`
+	description `那支敌对强盗大帮近来势头嚣张得过了头，其帮主座舰眼下正出没于<system>星系一带。于<day>前连同敌酋与其护卫全数送回星尘，返归<planet>领赏<payment>。`
+	repeat
+	job
+	deadline 14
+	to offer
+		random < 10
+		"combat rating" > 1100
+	source
+		government "Pirate"
+		attributes "south pirate"
+	npc kill
+		government "Pirate (Rival)"
+		personality heroic marked staying target tracked
+		system
+			distance 1 2
+		fleet "Large Southern Pirates" 2
+		fleet "Small Southern Pirates" 2
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on accept
+		"reputation: Pirate (Rival)" = "reputation: Pirate"
+	on complete
+		"pirate jobs" ++
+		payment 750000
+		dialog `<planet>本地群盗眉飞色舞地付给你<payment>谢礼，彻底拔除了那根碍眼的竞争钉子。`
+
+mission "Eliminating Competition (Marauders, Small)"
+	name `铲除<system>周边的敌对帮派`
+	description `一小股劫掠帮匪船正绕着<system>星系一带四下生事扰民……确切说是抢我们的生意。请于<day>前彻底抹掉他们并返回<planet>领走<payment>。`
+	repeat
+	job
+	deadline 20
+	to offer
+		random < 5
+		"combat rating" > 600
+	source
+		government "Pirate"
+	npc kill
+		government "Pirate (Rival)"
+		personality heroic marked staying target tracked
+		system
+			distance 1 2
+		fleet "Marauder fleet VI"
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on accept
+		"reputation: Pirate (Rival)" = "reputation: Pirate"
+	on complete
+		"pirate jobs" ++
+		payment 500000
+		dialog `<planet>本地群盗眉飞色舞地付给你<payment>谢礼，彻底拔除了那根碍眼的竞争钉子。`
+
+mission "Eliminating Competition (Marauders, Medium)"
+	name `铲除<system>周边的敌对帮派`
+	description `那支凶戾劫掠团伙羽毛渐丰已成心腹大患，其头目座驾目前就在<system>星系周边游弋。于<day>前将首领及众护卫艇全数拔除并返航<planet>兑领<payment>。`
+	repeat
+	job
+	deadline 20
+	to offer
+		random < 5
+		"combat rating" > 1100
+	source
+		government "Pirate"
+	npc kill
+		government "Pirate (Rival)"
+		personality heroic marked staying target tracked
+		system
+			distance 1 2
+		fleet "Marauder fleet VIII"
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on accept
+		"reputation: Pirate (Rival)" = "reputation: Pirate"
+	on complete
+		"pirate jobs" ++
+		payment 750000
+		dialog `<planet>本地群盗眉飞色舞地付给你<payment>谢礼，彻底拔除了那根碍眼的竞争钉子。`
+
+mission "Eliminating Competition (Marauders, Large)"
+	name `颠覆劫掠帮主`
+	description `<system>星系的各家大小海盗近来对骑在头顶欺压掠夺的劫掠团霸主忍无可忍，暗中攒出<payment>血酬，请你于<day>前掀翻那帮家伙并返抵<planet>分红。`
+	repeat
+	job
+	deadline 20
+	to offer
+		random < 5
+		"combat rating" > 2100
+	source
+		government "Pirate"
+	npc kill
+		government "Pirate (Rival)"
+		personality heroic marked staying target tracked
+		system
+			distance 1 2
+		fleet "Marauder fleet X"
+		dialog `敌方巡航舰队已在火海中化为宇宙尘埃。即刻返抵<destination>领取血红赏金吧！`
+	on accept
+		"reputation: Pirate (Rival)" = "reputation: Pirate"
+	on complete
+		"pirate jobs" ++
+		payment 900000
+		dialog `<planet>的众匪头目喜气洋洋掏出<payment>重酬——眼下这片星域的天终于换新主人了。`
+
+
+
+mission "Raid on Merchants (North)"
+	name `围猎<system>周边肥羊商队`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	job
+	description `线报称共和国空域发现一队油水丰厚的商船！即刻出战围歼肥羊，并于<day>前返抵<system>星系的<planet>销赃分红，你的份子约为<payment>。`
+	to offer
+		random < 50
+		"combat rating" > 150
+		"reputation: Pirate" > 0
+	source
+		government "Pirate"
+		attributes "north pirate"
+	npc
+		government "Pirate"
+		personality plunders harvests escort
+		fleet "Small Northern Pirates"
+	
+	npc kill
+		government "Merchant"
+		personality heroic staying target tracked
+		system
+			distance 1 5
+			government "Republic"
+		fleet "Small Northern Merchants" 2
+		fleet "Large Northern Merchants"
+		dialog `整支商队已全数沉入星火废墟。火速返航<destination>清点你应得的那份赃银！`
+	on complete
+		"pirate jobs" ++
+		payment 150000
+		dialog `瓜分完这趟劫掠所得后，头领爽快划出了你的血酬份额：<payment>`
+
+mission "Raid on Merchants (Core)"
+	name `围猎<system>周边肥羊商队`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	job
+	description `眼线盯上了辛迪加星域内行踪暴露的一队大商队！动身参战痛击肥羊，并于<day>前返回<system>星系的<planet>分赃，估计折银<payment>。`
+	to offer
+		random < 50
+		"combat rating" > 150
+		"reputation: Pirate" > 0
+	source
+		government "Pirate"
+		attributes "core pirate"
+	npc
+		government "Pirate"
+		personality plunders harvests escort
+		fleet "Small Core Pirates"
+	
+	npc kill
+		personality heroic staying target tracked
+		government "Merchant"
+		system
+			distance 1 3
+			government "Syndicate"
+		fleet "Small Core Merchants" 2
+		fleet "Large Core Merchants"
+		dialog `整支商队已全数沉入星火废墟。火速返航<destination>清点你应得的那份赃银！`
+	on complete
+		"pirate jobs" ++
+		payment 150000
+		dialog `瓜分完这趟劫掠所得后，头领爽快划出了你的血酬份额：<payment>`
+
+mission "Raid on Merchants (South)"
+	name `围猎<system>周边肥羊商队`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	job
+	description `南方星海发现一支满载奇货的大商船队伍！立即协同围剿并在<day>前撤回<system>星系的<planet>领赏，折合<payment>。`
+	to offer
+		random < 50
+		"combat rating" > 150
+		"reputation: Pirate" > 0
+	source
+		government "Pirate"
+		attributes "south pirate"
+	npc
+		government "Pirate"
+		personality plunders harvests escort
+		fleet "Small Southern Pirates"
+	npc kill
+		personality heroic staying target tracked
+		government "Merchant"
+		system
+			distance 1 3
+			neighbor
+				not government "Pirate"
+		fleet "Small Southern Merchants" 2
+		fleet "Large Southern Merchants"
+		dialog `整支商队已全数沉入星火废墟。火速返航<destination>清点你应得的那份赃银！`
+	on complete
+		"pirate jobs" ++
+		payment 150000
+		dialog `瓜分完这趟劫掠所得后，头领爽快划出了你的血酬份额：<payment>`
+
+
+
+mission "Northern Pirate Defense"
+	name `血战保卫<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	minor
+	description `共和国海军驻军正大举压境扑向<destination>！拼死击退蓝衣正规军，誓死捍卫法外自由乐土！`
+	to offer
+		random < 15
+		"reputation: Pirate" >= 0
+	source
+		government "Pirate"
+		attributes "north pirate"
+	npc evade
+		government "Republic"
+		personality heroic staying waiting
+		fleet "Large Republic" 2
+		dialog `狂傲的海军进攻编队已被迎头痛击溃散。凯旋返航<destination>吧！`
+	npc
+		government "Pirate"
+		personality plunders staying
+		fleet "Large Northern Pirates"
+		fleet "Small Northern Pirates"
+	on offer
+		conversation "northern pirate defense"
+	on complete
+		"pirate jobs" ++
+		payment 200000
+		dialog `劫后余生的<planet>居民欢声雷动，凑出<payment>作为浴血驱敌酬谢。`
+
+mission "Northern Pirate Defense [Unpaid]"
+	name `血战保卫<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	minor
+	description `共和国海军驻军正大举压境扑向<destination>！拼死击退蓝衣正规军，誓死捍卫法外自由乐土！`
+	to offer
+		random < 5
+		"reputation: Pirate" >= 0
+	source
+		government "Pirate"
+		attributes "north pirate"
+	npc evade
+		government "Republic"
+		personality heroic staying waiting
+		fleet "Large Republic"
+		fleet "Small Republic"
+		dialog `狂傲的海军进攻编队已被迎头痛击溃散。凯旋返航<destination>吧！`
+	npc
+		government "Pirate"
+		personality plunders staying
+		fleet "Large Northern Pirates"
+		fleet "Small Northern Pirates"
+	on offer
+		conversation "northern pirate defense"
+	on complete
+		"pirate jobs" ++
+		dialog `<planet>上的居民纷纷举拳向你致意，感恩你拼死出手打退了共和国海军铁蹄。`
+
+conversation "northern pirate defense"
+	`太空港外陡然炸开震耳欲聋的警报与人群嘶吼：“敌袭！共和国海军杀进<planet>轨道了！急需一切能开火的武装舰艇立刻升空拼命！”这无疑是一条随时送命的黄泉死路——更何况打完了都未必有人认账发赏钱。`
+	choice
+		`	（紧闭舱门龟缩港内，等战火过去再说。）`
+			decline
+		`	（升空迎战，加入保卫阵线！）`
+	`	本土海盗主力正紧急集结编队升空决战。你果断并入编队队列，齐齐撕裂云层拔地而起……`
+		launch
+
+
+mission "Core Pirate Defense"
+	name `血战保卫<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	minor
+	description `辛迪加企业讨伐舰队正全面进攻<destination>！击碎这帮财阀走狗，保卫无政府法外之地！`
+	to offer
+		random < 15
+		"reputation: Pirate" >= 0
+	source
+		government "Pirate"
+		attributes "core pirate"
+	npc evade
+		government "Syndicate"
+		personality heroic staying waiting
+		fleet "Small Syndicate"
+		fleet "Large Syndicate" 2
+		dialog `辛迪加来犯舰群已被轰碎溃逃。胜利降落<destination>！`
+	npc
+		government "Pirate"
+		personality plunders staying
+		fleet "Small Core Pirates" 2
+	on offer
+		conversation "core pirate defense"
+	on complete
+		"pirate jobs" ++
+		payment 200000
+		dialog `<planet>的一众居民奔走欢呼，共同众筹了<payment>答谢你击退辛迪加清剿军。`
+
+mission "Core Pirate Defense [Unpaid]"
+	name `血战保卫<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	minor
+	description `辛迪加企业讨伐舰队正全面进攻<destination>！击碎这帮财阀走狗，保卫无政府法外之地！`
+	to offer
+		random < 5
+		"reputation: Pirate" >= 0
+	source
+		government "Pirate"
+		attributes "core pirate"
+	npc evade
+		government "Syndicate"
+		personality heroic staying waiting
+		fleet "Small Syndicate" 2
+		fleet "Large Syndicate"
+		dialog `辛迪加来犯舰群已被轰碎溃逃。胜利降落<destination>！`
+	npc
+		government "Pirate"
+		personality plunders staying
+		fleet "Small Core Pirates" 2
+	on offer
+		conversation "core pirate defense"
+	on complete
+		"pirate jobs" ++
+		dialog `<planet>居民自发涌上空港通道，感谢你挺身血战把辛迪加炮艇赶回老家。`
+
+conversation "core pirate defense"
+	`忽然港外警铃大作伴着破音呐喊：“大事不好！辛迪加舰队压境围攻<planet>啦！所有还能开炮的船只火速起飞死守！”上阵九死一生且胜败未知，连事后是否真能收到分毫赏钱都没准头。`
+	choice
+		`	（紧闭舱门龟缩港内，等战火过去再说。）`
+			decline
+		`	（升空迎战，加入保卫阵线！）`
+	`	当地海盗帮派舰艇纷纷点火升空迎敌。你推动节流阀紧随其后，一齐杀上高空战场……`
+		launch
+
+
+mission "Southern Pirate Defense"
+	name `血战保卫<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	minor
+	description `地方民兵舰队正强攻进犯<destination>！消灭这群维持秩序的伪君子，守护海盗的天堂！`
+	to offer
+		random < 15
+		"reputation: Pirate" >= 0
+	source
+		government "Pirate"
+		attributes "south pirate"
+		neighbor
+			not government "Pirate"
+	npc evade
+		government "Militia"
+		personality heroic staying waiting
+		fleet "Small Militia"
+		fleet "Large Militia" 2
+		dialog `来袭的地方民兵舰队已被痛击溃逃。速速返港<destination>吧！`
+	npc
+		government "Pirate"
+		personality plunders staying
+		fleet "Small Southern Pirates" 2
+	on offer
+		conversation "southern pirate defense"
+	on complete
+		"pirate jobs" ++
+		payment 200000
+		dialog `<planet>上的众乡亲由衷致敬，大伙儿合资奉上<payment>感谢你驱离了民兵攻势。`
+
+mission "Southern Pirate Defense [Unpaid]"
+	name `血战保卫<planet>`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	repeat
+	minor
+	description `地方民兵舰队正强攻进犯<destination>！消灭这群维持秩序的伪君子，守护海盗的天堂！`
+	to offer
+		random < 5
+		"reputation: Pirate" >= 0
+	source
+		government "Pirate"
+		attributes "south pirate"
+		neighbor
+			not government "Pirate"
+	npc evade
+		government "Militia"
+		personality heroic staying waiting
+		fleet "Small Militia" 2
+		fleet "Large Militia"
+		dialog `来袭的地方民兵舰队已被痛击溃逃。速速返港<destination>吧！`
+	npc
+		government "Pirate"
+		personality plunders staying
+		fleet "Small Southern Pirates" 2
+	on offer
+		conversation "southern pirate defense"
+	on complete
+		"pirate jobs" ++
+		dialog `<planet>民众对你的勇武纷纷竖起大拇指，感念你力挽狂澜赶走民兵。`
+
+conversation "southern pirate defense"
+	`刺耳的防空啸叫忽然伴着嘈杂大喊掀翻酒馆顶棚：“全员迎战！自由民兵杀到<planet>头顶啦！只要船上有炮的都赶紧起飞！”豁出命硬刚未必占得半分便宜，甚至大概率是一场分文不取的白干买卖。`
+	choice
+		`	（紧闭舱门龟缩港内，等战火过去再说。）`
+			decline
+		`	（升空迎战，加入保卫阵线！）`
+	`	当地海盗武装舰只迅速起锚迎击民兵大军。你毫不犹豫紧跟出港，并翼扑向轨道火海……`
+		launch
+
+
+
+outfit "Secret Cargo"
+	category "Special"
+	cost 0
+	thumbnail "outfit/unknown"
+	"mass" 1
+	description `从商船货舱洗劫而来的神秘暗箱，惹得那位大名鼎鼎的海盗军阀不惜花大价钱指名追索。`
+
+mission "Cargo Theft (North)"
+	name `截掠<system>周边货船队`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	description `线人探得一队商船正途经共和国领空靠近<system>星系。地方大军阀指名要“<npc>”号腹中密货！务必于<day>前登舰强夺货物并带回<planet>，酬金为<payment>。`
+	to offer
+		random < 15
+		"combat rating" > 500
+	deadline 20
+	source
+		government Pirate
+		attributes "north pirate"
+	npc
+		government "Merchant"
+		personality staying heroic target tracked
+		system
+			distance 1 4
+			government "Republic"
+		fleet
+			names "civilian"
+			variant
+				"Corvette" 2
+				"Freighter (Secret Cargo)"
+			variant
+				"Firebird" 2
+				"Freighter (Secret Cargo)"
+			variant
+				"Leviathan"
+				"Freighter (Secret Cargo)"
+	on visit
+		dialog `你虽落回<planet>，可货舱里根本空空如也！快去截住“<npc>”号登船夺出那件机密暗货并带回<planet>交差。`
+	on complete
+		"pirate jobs" ++
+		outfit "Secret Cargo" -1
+		payment 1500000
+		dialog `<planet>的海盗验货心花怒放，立即拖走机密暗箱并向你兑付了<payment>。`
+
+mission "Cargo Theft (Core)"
+	name `截掠<system>周边货船队`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	description `一队肥沃商船正穿过辛迪加领空接近<system>星系。一位大军阀急欲把“<npc>”号船上的暗货运入囊中！请在<day>前将其击瘫洗劫并携赃返航<planet>，赏格<payment>。`
+	to offer
+		random < 15
+		"combat rating" > 500
+	deadline 20
+	source
+		government Pirate
+		attributes "core pirate"
+	npc
+		government "Merchant"
+		personality staying heroic target tracked
+		system
+			distance 1 3
+			government "Syndicate"
+		fleet
+			names "civilian"
+			variant
+				"Quicksilver" 2
+				"Freighter (Secret Cargo)"
+			variant
+				"Splinter" 2
+				"Freighter (Secret Cargo)"
+			variant
+				"Vanguard"
+				"Freighter (Secret Cargo)"
+	on visit
+		dialog `你虽落回<planet>，可货舱里根本空空如也！快去截住“<npc>”号登船夺出那件机密暗货并带回<planet>交差。`
+	on complete
+		"pirate jobs" ++
+		outfit "Secret Cargo" -1
+		payment 1500000
+		dialog `<planet>的海盗验货心花怒放，立即拖走机密暗箱并向你兑付了<payment>。`
+
+mission "Cargo Theft (South)"
+	name `截掠<system>周边货船队`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	job
+	repeat
+	description `探马回报南方空域一队货船正迫近<system>星系。“<npc>”号肚里装着一方极受海盗军阀觊觎的神秘货物！请于<day>前跳帮夺赃并返抵<planet>领取<payment>。`
+	to offer
+		random < 15
+		"combat rating" > 500
+	deadline 14
+	source
+		government Pirate
+		attributes "south pirate"
+		neighbor
+			not government "Pirate"
+	npc
+		government "Merchant"
+		personality staying heroic target tracked
+		system
+			distance 1 3
+			not government "Pirate"
+		fleet
+			names "civilian"
+			variant
+				"Bastion" 2
+				"Freighter (Secret Cargo)"
+			variant
+				"Blackbird" 2
+				"Freighter (Secret Cargo)"
+			variant
+				"Falcon"
+				"Freighter (Secret Cargo)"
+	on visit
+		dialog `你虽落回<planet>，可货舱里根本空空如也！快去截住“<npc>”号登船夺出那件机密暗货并带回<planet>交差。`
+	on complete
+		"pirate jobs" ++
+		outfit "Secret Cargo" -1
+		payment 1500000
+		dialog `<planet>的海盗验货心花怒放，立即拖走机密暗箱并向你兑付了<payment>。`
+
+
+
+mission "FW Assassination [1]"
+	name `暗杀政要人物`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	description `一名触动奴隶贩核心利益的自由世界政客正乘座舰“<npc>”号驶经<system>星系周边自由空域。于<day>前就地将其精准轰杀以儆效尤！报酬为<payment>。警告：目标身侧恐有护航舰艇贴身戒备。`
+	repeat
+	job
+	deadline 14
+	to offer
+		"combat rating" > 125
+		random < 5
+		"reputation: Pirate" > -100
+		has "event: war begins"
+	source
+		government "Pirate"
+		attributes "south pirate"
+		neighbor
+			not government "Pirate"
+	npc kill
+		government "Free Worlds"
+		personality staying target tracked
+		system
+			government "Free Worlds"
+			distance 1 3
+		fleet
+			names civilian
+			variant 10
+				"Blackbird"
+			variant 2
+				"Sparrow"
+				"Blackbird"
+			variant 4
+				"Fury" 2
+				"Blackbird"
+			variant 3
+				"Hawk" 3
+				"Blackbird"
+			variant 1
+				"Osprey"
+				"Blackbird"
+		dialog `目标要员已在冰冷真空中化作烟云。即刻返航<destination>领取染血赏金。`
+	on complete
+		"pirate jobs" ++
+		payment 460000
+		dialog `几名阴险狡诈的奴贩头子冷笑着向你致意，随后兑现了买命钱<payment>。`
+		"reputation: Free Worlds" -= 10
+		"reputation: Pirate" += 3
+		
+mission "FW Assassination [2]"
+	name `暗杀政要人物`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	description `一名屡次激怒大军阀的自由世界政坛人物已乘座驾“<npc>”号进入<system>星系周边自由空域。于<day>前就地绝杀灭口，以向自由世界当局敲响血色警钟！赏金<payment>，但对方周围极可能护卫森严。`
+	repeat
+	job
+	deadline 14
+	to offer
+		"combat rating" > 400
+		random < 5
+		"reputation: Pirate" > -50
+		has "event: war begins"
+	source
+		government "Pirate"
+		attributes "south pirate"
+		neighbor
+			not government "Pirate"
+	npc kill
+		government "Free Worlds"
+		personality staying target tracked
+		system
+			government "Free Worlds"
+			distance 1 3
+		fleet
+			names civilian
+			variant 3
+				"Blackbird"
+			variant 2
+				"Falcon"
+				"Blackbird"
+			variant 3
+				"Osprey" 2
+				"Blackbird"
+			variant 3
+				"Bastion"
+				"Osprey"
+				"Blackbird"
+			variant 2
+				"Bastion"
+				"Sparrow" 4
+				"Blackbird"
+			variant 1
+				"Fury" 5
+				"Hawk" 4
+				"Blackbird"
+		dialog `目标要员已在冰冷真空中化作烟云。即刻返航<destination>领取染血赏金。`
+	on complete
+		"pirate jobs" ++
+		payment 800000
+		dialog `那位阴鸷的海盗军阀对你毫不留情抹杀眼中钉大加赞赏，挥手划出<payment>报酬。`
+		"reputation: Free Worlds" -= 15
+		"reputation: Pirate" += 5
+		
+mission "Syndicate Assassination [1]"
+	name `暗杀政要人物`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	description `一名辛迪加高层官僚刚乘“<npc>”号驶近<system>星系辖区。请于<day>前将其公然蒸发在轨道之上以震慑辛迪加财团！报酬为<payment>，需提防其随行保镖护舰。`
+	repeat
+	job
+	deadline 25
+	to offer
+		"combat rating" > 125
+		random < 5
+		"reputation: Pirate" > -100
+	source
+		government "Pirate"
+		attributes "core pirate"
+	npc kill
+		government "Syndicate"
+		personality staying target tracked
+		system
+			government "Syndicate"
+			distance 1 3
+		fleet
+			names civilian
+			variant 6
+				"Arrow"
+			variant 6
+				"Bounder"
+			variant 2
+				"Quicksilver" 2
+				"Arrow"
+			variant 2
+				"Manta"
+				"Bounder"
+			variant 3
+				"Wasp" 3
+				"Arrow"
+			variant 3
+				"Quicksilver"
+				"Wasp" 2
+				"Bounder"
+			variant 1
+				"Splinter"
+				"Arrow"
+			variant 1
+				"Splinter"
+				"Bounder"
+		dialog `目标要员已在冰冷真空中化作烟云。即刻返航<destination>领取染血赏金。`
+	on complete
+		"pirate jobs" ++
+		payment 460000
+		dialog `那位暗中下令的海盗军阀向你点头致谢，付清了刺杀悬赏<payment>。`
+		"reputation: Syndicate" -= 10
+		"reputation: Pirate" += 3
+		
+mission "Syndicate Assassination [2]"
+	name `暗杀政要人物`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	description `一名正在推动严打海盗方案的辛迪加高官乘座驾“<npc>”号途经<system>星系周边疆域。于<day>前将其轰沉绝命以让辛迪加记痛长心！报酬<payment>，对方大概率随行重兵护卫。`
+	repeat
+	job
+	deadline 25
+	to offer
+		"combat rating" > 400
+		random < 5
+		"reputation: Pirate" > -50
+	source
+		government "Pirate"
+		attributes "core pirate"
+	npc kill
+		government "Syndicate"
+		personality staying target tracked
+		system
+			government "Syndicate"
+			distance 1 3
+		fleet
+			names civilian
+			variant 2
+				"Arrow"
+			variant 3
+				"Bounder"
+			variant 2
+				"Vanguard"
+				"Arrow"
+			variant 2
+				"Protector"
+				"Bounder"
+			variant 4
+				"Quicksilver" 4
+				"Arrow"
+			variant 2
+				"Manta" 2
+				"Bounder"
+			variant 2
+				"Manta"
+				"Quicksilver" 2
+				"Arrow"
+			variant 4
+				"Splinter"
+				"Wasp" 3
+				"Bounder"
+			variant 2
+				"Manta"
+				"Splinter"
+				"Arrow"
+			variant 2
+				"Splinter" 2
+				"Bounder"
+			variant 1
+				"Arrow" 20
+		dialog `暗杀目标已确证灰飞烟灭。即刻返抵<destination>结账。`
+	on complete
+		"pirate jobs" ++
+		payment 800000
+		dialog `一帮肆无忌惮的海盗头目欢喜接过捷报，痛快兑付<payment>暗杀尾款。`
+		"reputation: Syndicate" -= 15
+		"reputation: Pirate" += 5
+		
+mission "Republic Assassination [1]"
+	name `暗杀政要人物`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	description `一名反复呼吁严剿海盗巢穴的共和国政要正乘“<npc>”号横穿<system>星系周边有人防区。务必于<day>前伏击将其彻底蒸发，替共和国当局敲一记重响警钟！赏银<payment>，目标身旁或许配有护航战舰。`
+	repeat
+	job
+	deadline 20
+	to offer
+		"combat rating" > 125
+		random < 5
+		"reputation: Pirate" > -100
+	source
+		government "Pirate"
+		attributes "north pirate"
+	npc kill
+		government "Republic"
+		personality staying target tracked
+		system
+			government "Republic"
+			distance 6
+			not near "Sumar" 1
+			not near "Gorvi" 1
+			not system "Ultima Thule"
+		fleet
+			names civilian
+			variant 7
+				"Flivver"
+			variant 7
+				"Scout"
+			variant 3
+				"Raven"
+				"Berserker"
+				"Flivver"
+			variant 2
+				"Aerie"
+				"Dagger" 4
+				"Scout"
+			variant 2
+				"Firebird"
+				"Flivver"
+			variant 3
+				"Headhunter" 2
+				"Scout"
+			variant 1
+				"Gunboat" 2
+				"Flivver"
+			variant 1
+				"Frigate"
+				"Scout"
+			variant 1
+				"Dagger"
+				"Mule"
+			variant 1
+				"Star Queen"
+		dialog `目标要员已在冰冷真空中化作烟云。即刻返航<destination>领取染血赏金。`
+	on complete
+		"pirate jobs" ++
+		payment 460000
+		dialog `幕后坐镇的海盗大枭对这票干脆利落的刺杀十分满意，随手掷出<payment>赏钱。`
+		"reputation: Republic" -= 10
+		"reputation: Navy (Oathkeeper)" -= 10
+		"reputation: Pirate" += 3
+		
+mission "Republic Assassination [2]"
+	name `暗杀政要人物`
+	color selected "illegal job: selected"
+	color unselected "illegal job: unselected"
+	color unavailable "illegal job: unavailable"
+	description `一名企图断绝黑市毒枭命脉的共和国高官正乘“<npc>”号途经<system>星系邻近共和国腹地。务于<day>前予以无情截杀以示警告！酬金<payment>，但务必做足恶战重兵护卫编队的心理准备。`
+	repeat
+	job
+	deadline 20
+	to offer
+		"combat rating" > 400
+		random < 5
+		"reputation: Pirate" > -50
+	source
+		government "Pirate"
+		attributes "north pirate"
+	npc kill
+		government "Republic"
+		personality staying target tracked
+		system
+			government "Republic"
+			distance 6
+			not near "Sumar" 1
+			not near "Gorvi" 1
+			not system "Ultima Thule"
+		fleet
+			names civilian
+			variant 1
+				"Flivver"
+			variant 1
+				"Scout"
+			variant 2
+				"Dagger"
+				"Mule"
+			variant 2
+				"Star Queen"
+			variant 2
+				"Aerie"
+				"Dagger" 4
+				"Frigate"
+				"Flivver"
+			variant 4
+				"Headhunter" 4
+				"Scout"
+			variant 3
+				"Raven" 2
+				"Dagger"
+				"Mule"
+			variant 2
+				"Corvette"
+				"Firebird"
+				"Star Queen"
+			variant 2
+				"Leviathan"
+				"Flivver"
+			variant 2
+				"Corvette"
+				"Mule"
+				"Dagger"
+				"Scout"
+			variant 1
+				"Cruiser"
+				"Combat Drone" 4
+				"Dagger"
+				"Mule"
+			variant 1
+				"Carrier"
+				"Lance" 8
+				"Combat Drone" 6
+				"Star Queen"
+		dialog `暗杀目标已确证灰飞烟灭。即刻返抵<destination>结账。`
+	on complete
+		"pirate jobs" ++
+		payment 800000
+		dialog `几名眼露狠光的毒贩大佬向你举杯示意，如数付清了<payment>买命黑款。`
+		"reputation: Republic" -= 15
+		"reputation: Navy (Oathkeeper)" -= 15
+		"reputation: Pirate" += 5
