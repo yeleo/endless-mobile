@@ -51,7 +51,7 @@
     {
       "file": "source/ShipInfoPanel.cpp",
       "line": "\t\tstring name = outfit ? outfit->DisplayName() : \"[empty]\";",
-      "zh": "\t\tstring name = outfit ? outfit->DisplayName() : \"[空置]\";"
+      "zh": "\t\tstring name = outfit ? CjkDisplay::ObjectLabel(\"outfit\", outfit->DisplayName()) : \"[空置]\";"
     },
     {
       "file": "source/ShipInfoPanel.cpp",
@@ -342,12 +342,12 @@
     {
       "file": "source/ShipyardPanel.cpp",
       "line": "\t\tmessage += selectedShip->DisplayModelName() + \"! (Or leave it blank to use a randomly chosen name.)\";",
-      "zh": "\t\tmessage += selectedShip->DisplayModelName() + \" 命名！（留空则由星港自动指派舷号舰名。）\";"
+      "zh": "\t\tmessage += CjkDisplay::ObjectLabel(\"ship\", selectedShip->DisplayModelName()) + \" 命名！（留空则由星港自动指派舷号舰名。）\";"
     },
     {
       "file": "source/ShipyardPanel.cpp",
       "line": "\t\tmessage += selectedShip->PluralModelName() + \"! (Or leave it blank to use randomly chosen names.)\";",
-      "zh": "\t\tmessage += selectedShip->PluralModelName() + \" 批量命名！（留空则自动生成舰名。）\";"
+      "zh": "\t\tmessage += CjkDisplay::ObjectLabel(\"ship\", selectedShip->DisplayModelName(), selectedShip->PluralModelName()) + \" 批量命名！（留空则自动生成舰名。）\";"
     },
     {
       "file": "source/ShipyardPanel.cpp",
@@ -568,7 +568,7 @@
     {
       "file": "source/HailPanel.cpp",
       "line": "\t\t\t\t\tMessages::Add({\"You bribed a \" + bribed->DisplayName() + \" ship \"",
-      "zh": "\t\t\t\t\tMessages::Add({\"你向一艘 \" + bribed->DisplayName() + \" 舰船支付了 \""
+      "zh": "\t\t\t\t\tMessages::Add({\"你向一艘 \" + CjkDisplay::ObjectLabel(\"government\", bribed->DisplayName()) + \" 舰船支付了 \""
     },
     {
       "file": "source/HailPanel.cpp",
@@ -578,7 +578,7 @@
     {
       "file": "source/HailPanel.cpp",
       "line": "\t\t\t\tMessages::Add({\"You bribed the authorities on \" + planet->DisplayName() + \" \"",
-      "zh": "\t\t\t\tMessages::Add({\"你向 \" + planet->DisplayName() + \" 当局贿赂了 \""
+      "zh": "\t\t\t\tMessages::Add({\"你向 \" + CjkDisplay::ObjectLabel(\"planet\", planet->DisplayName()) + \" 当局贿赂了 \""
     },
     {
       "file": "source/HailPanel.cpp",
@@ -1019,7 +1019,7 @@
     {
       "file": "source/Engine.cpp",
       "line": "\tMessages::Add({\"Entering the \" + system->DisplayName() + \" system on \"",
-      "zh": "\tMessages::Add({\"飞船进入 \" + system->DisplayName() + \" 星系，星历 \""
+      "zh": "\tMessages::Add({\"飞船进入 \" + CjkDisplay::ObjectLabel(\"system\", system->DisplayName()) + \" 星系，星历 \""
     },
     {
       "file": "source/Engine.cpp",
@@ -1034,12 +1034,12 @@
     {
       "file": "source/Engine.cpp",
       "line": "\t\t\t\t\t\t\t+ raidFleet.GetFleet()->GetGovernment()->DisplayName() + \" raiding party.\",",
-      "zh": "\t\t\t\t\t\t\t+ raidFleet.GetFleet()->GetGovernment()->DisplayName() + \" 劫掠编队的觊觎。\","
+      "zh": "\t\t\t\t\t\t\t+ CjkDisplay::ObjectLabel(\"government\", raidFleet.GetFleet()->GetGovernment()->DisplayName()) + \" 劫掠编队的觊觎。\","
     },
     {
       "file": "source/Engine.cpp",
       "line": "\t\t\t\t\t\t\tMessages::Add({\"The authorities on \" + planet->DisplayName()",
-      "zh": "\t\t\t\t\t\t\tMessages::Add({planet->DisplayName()"
+      "zh": "\t\t\t\t\t\t\tMessages::Add({CjkDisplay::ObjectLabel(\"planet\", planet->DisplayName())"
     },
     {
       "file": "source/Engine.cpp",
@@ -1229,17 +1229,17 @@
     {
       "file": "source/AI.cpp",
       "line": "\tdescription += player.GetSystem() == moveToSystem ? \".\" : (\" in the \" + moveToSystem->DisplayName() + \" system.\");",
-      "zh": "\tdescription += player.GetSystem() == moveToSystem ? \"。\" : (\"（位于 \" + moveToSystem->DisplayName() + \" 星系）。\");"
+      "zh": "\tdescription += player.GetSystem() == moveToSystem ? \"。\" : (\"（位于 \" + CjkDisplay::ObjectLabel(\"system\", moveToSystem->DisplayName()) + \" 星系）。\");"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\t\t+ player.TravelPlan().back()->DisplayName() + \" system.\",",
-      "zh": "\t\t\t\t\t+ player.TravelPlan().back()->DisplayName() + \" 星系。\","
+      "zh": "\t\t\t\t\t+ CjkDisplay::ObjectLabel(\"system\", player.TravelPlan().back()->DisplayName()) + \" 星系。\","
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\tMessages::Add({\"Autopilot: landing on \" + planet->DisplayName() + \".\",",
-      "zh": "\t\t\tMessages::Add({\"自动进近：正着陆于 \" + planet->DisplayName() + \"。\","
+      "zh": "\t\t\tMessages::Add({\"自动进近：正着陆于 \" + CjkDisplay::ObjectLabel(\"planet\", planet->DisplayName()) + \"。\","
     },
     {
       "file": "source/AI.cpp",
@@ -1560,7 +1560,7 @@
     {
       "file": "source/ShipInfoPanel.cpp",
       "line": "\t\t\t\t\"How many tons of \" + Format::LowerCase(selectedPlunder->DisplayName())",
-      "zh": "\t\t\t\t\"拟向太空抛弃多少吨 \" + Format::LowerCase(selectedPlunder->DisplayName())"
+      "zh": "\t\t\t\t\"拟向太空抛弃多少吨 \" + Format::LowerCase(CjkDisplay::ObjectLabel(\"outfit\", selectedPlunder->DisplayName()))"
     },
     {
       "file": "source/ShipInfoPanel.cpp",
@@ -1575,22 +1575,22 @@
     {
       "file": "source/ShipInfoPanel.cpp",
       "line": "\t\t\t\tAddUniqueMessage(\"How many \" + selectedPlunder->PluralName() + \" do you want to jettison?\",",
-      "zh": "\t\t\t\tAddUniqueMessage(\"拟抛弃多少件 \" + selectedPlunder->PluralName() + \"？\","
+      "zh": "\t\t\t\tAddUniqueMessage(\"拟抛弃多少件 \" + CjkDisplay::ObjectLabel(\"outfit\", selectedPlunder->DisplayName(), selectedPlunder->PluralName()) + \"？\","
     },
     {
       "file": "source/ShipInfoPanel.cpp",
       "line": "\t\t\t\tAddUniqueMessage(\"How many \" + selectedOutfit->PluralName() + \" do you want to jettison?\",",
-      "zh": "\t\t\t\tAddUniqueMessage(\"拟抛弃多少件 \" + selectedOutfit->PluralName() + \"？\","
+      "zh": "\t\t\t\tAddUniqueMessage(\"拟抛弃多少件 \" + CjkDisplay::ObjectLabel(\"outfit\", selectedOutfit->DisplayName(), selectedOutfit->PluralName()) + \"？\","
     },
     {
       "file": "source/ShipInfoPanel.cpp",
       "line": "\t\t\t\tAddUniqueMessage(\"Are you sure you want to jettison a \" + selectedPlunder->DisplayName() + \"?\",",
-      "zh": "\t\t\t\tAddUniqueMessage(\"确定要抛弃 1 件 \" + selectedPlunder->DisplayName() + \"？\","
+      "zh": "\t\t\t\tAddUniqueMessage(\"确定要抛弃 1 件 \" + CjkDisplay::ObjectLabel(\"outfit\", selectedPlunder->DisplayName()) + \"？\","
     },
     {
       "file": "source/ShipInfoPanel.cpp",
       "line": "\t\t\t\tAddUniqueMessage(\"Are you sure you want to jettison a \" + selectedOutfit->DisplayName() + \"?\",",
-      "zh": "\t\t\t\tAddUniqueMessage(\"确定要抛弃 1 件 \" + selectedOutfit->DisplayName() + \"？\","
+      "zh": "\t\t\t\tAddUniqueMessage(\"确定要抛弃 1 件 \" + CjkDisplay::ObjectLabel(\"outfit\", selectedOutfit->DisplayName()) + \"？\","
     },
     {
       "file": "source/ShipInfoPanel.cpp",
@@ -1801,7 +1801,7 @@
     {
       "file": "source/HailPanel.cpp",
       "line": "\t\t\t\tmessage += \"This act may hurt your reputation severely with the \" + gov->DisplayName() + \" government. \";",
-      "zh": "\t\t\t\tmessage += \"此举将导致你在 \" + gov->DisplayName() + \" 势力中的声望遭到重创。\";"
+      "zh": "\t\t\t\tmessage += \"此举将导致你在 \" + CjkDisplay::ObjectLabel(\"government\", gov->DisplayName()) + \" 势力中的声望遭到重创。\";"
     },
     {
       "file": "source/HailPanel.cpp",
@@ -2307,17 +2307,17 @@
     {
       "file": "source/OutfitterPanel.cpp",
       "line": "\t\t\t\t\t\"You don't have any \" + selectedOutfit->PluralName() + \" to \" + actionName + \".\"};",
-      "zh": "\t\t\t\t\t\"名下并无可用于\" + actionName + \"的 \" + selectedOutfit->PluralName() + \"。\"};"
+      "zh": "\t\t\t\t\t\"名下并无可用于\" + actionName + \"的 \" + CjkDisplay::ObjectLabel(\"outfit\", selectedOutfit->DisplayName(), selectedOutfit->PluralName()) + \"。\"};"
     },
     {
       "file": "source/OutfitterPanel.cpp",
       "line": "\t\t\t\t\t\"You don't have any \" + selectedOutfit->PluralName() + \" in cargo to \" + actionName + \".\"};",
-      "zh": "\t\t\t\t\t\"货舱中并无可用于\" + actionName + \"的 \" + selectedOutfit->PluralName() + \"。\"};"
+      "zh": "\t\t\t\t\t\"货舱中并无可用于\" + actionName + \"的 \" + CjkDisplay::ObjectLabel(\"outfit\", selectedOutfit->DisplayName(), selectedOutfit->PluralName()) + \"。\"};"
     },
     {
       "file": "source/OutfitterPanel.cpp",
       "line": "\t\t\t\t\t\"You don't have any \" + selectedOutfit->PluralName() + \" in storage to \" + actionName + \".\"};",
-      "zh": "\t\t\t\t\t\"整备库仓储中并无可用于\" + actionName + \"的 \" + selectedOutfit->PluralName() + \"。\"};"
+      "zh": "\t\t\t\t\t\"整备库仓储中并无可用于\" + actionName + \"的 \" + CjkDisplay::ObjectLabel(\"outfit\", selectedOutfit->DisplayName(), selectedOutfit->PluralName()) + \"。\"};"
     },
     {
       "file": "source/OutfitterPanel.cpp",
@@ -2522,32 +2522,27 @@
     {
       "file": "source/OutfitterPanel.cpp",
       "line": "\t\t\t\treturn \"ship\";",
-      "zh": "\t\t\t\treturn \"现役舰船\";",
-      "count": 1
+      "zh": "\t\t\t\treturn \"现役舰船\";"
     },
     {
       "file": "source/OutfitterPanel.cpp",
       "line": "\t\t\t\treturn \"shop\";",
-      "zh": "\t\t\t\treturn \"整备库货架\";",
-      "count": 1
+      "zh": "\t\t\t\treturn \"整备库货架\";"
     },
     {
       "file": "source/OutfitterPanel.cpp",
       "line": "\t\t\t\treturn \"cargo\";",
-      "zh": "\t\t\t\treturn \"舰队货舱\";",
-      "count": 1
+      "zh": "\t\t\t\treturn \"舰队货舱\";"
     },
     {
       "file": "source/OutfitterPanel.cpp",
       "line": "\t\t\t\treturn \"storage\";",
-      "zh": "\t\t\t\treturn \"星港仓储\";",
-      "count": 1
+      "zh": "\t\t\t\treturn \"星港仓储\";"
     },
     {
       "file": "source/GamerulesPanel.cpp",
       "line": "\t\tstring message = \"Set the minimum system arrival distance when the arrival distance is based on the \"",
-      "zh": "\t\tstring message = \"当按星系宜居带推算跃迁落点时，设置最小抵达\"",
-      "count": 1
+      "zh": "\t\tstring message = \"当按星系宜居带推算跃迁落点时，设置最小抵达\""
     },
     {
       "file": "source/GamerulesPanel.cpp",
@@ -2558,218 +2553,182 @@
     {
       "file": "source/GamerulesPanel.cpp",
       "line": "\t\tstring message = \"Set the maximum system arrival distance when the arrival distance is based on the \"",
-      "zh": "\t\tstring message = \"当按星系宜居带推算跃迁落点时，设置最大抵达\"",
-      "count": 1
+      "zh": "\t\tstring message = \"当按星系宜居带推算跃迁落点时，设置最大抵达\""
     },
     {
       "file": "source/Planet.cpp",
       "line": "\t\treturn \"Somehow, this planet does not have a government.\";",
-      "zh": "\t\treturn \"奇怪……这颗行星竟然处于无政府治理状态。\";",
-      "count": 1
+      "zh": "\t\treturn \"奇怪……这颗行星竟然处于无政府治理状态。\";"
     },
     {
       "file": "source/Planet.cpp",
       "line": "\t\treturn \"We are already paying you as much as we can afford.\";",
-      "zh": "\t\treturn \"我方财政已竭尽所能，每分贡金都在按期交付。\";",
-      "count": 1
+      "zh": "\t\treturn \"我方财政已竭尽所能，每分贡金都在按期交付。\";"
     },
     {
       "file": "source/Planet.cpp",
       "line": "\t\treturn \"Please don't joke about that sort of thing.\";",
-      "zh": "\t\treturn \"阁下莫拿这种事消遣了。\";",
-      "count": 1
+      "zh": "\t\treturn \"阁下莫拿这种事消遣了。\";"
     },
     {
       "file": "source/Planet.cpp",
       "line": "\t\treturn \"You're not worthy of our time.\";",
-      "zh": "\t\treturn \"就凭这点实力，还不配与我们议和谈贡。\";",
-      "count": 1
+      "zh": "\t\treturn \"就凭这点实力，还不配与我们议和谈贡。\";"
     },
     {
       "file": "source/Planet.cpp",
       "line": "\t\treturn \"Our defense fleet will make short work of you.\";",
-      "zh": "\t\treturn \"我方本土防御舰队很快就会让你灰飞烟灭！\";",
-      "count": 1
+      "zh": "\t\treturn \"我方本土防御舰队很快就会让你灰飞烟灭！\";"
     },
     {
       "file": "source/Planet.cpp",
       "line": "\t\treturn \"We're not ready to surrender yet.\";",
-      "zh": "\t\treturn \"我们绝不屈服——战斗远未结束。\";",
-      "count": 1
+      "zh": "\t\treturn \"我们绝不屈服——战斗远未结束。\";"
     },
     {
       "file": "source/text/Format.cpp",
       "line": "\t\treturn \"1 credit\";",
-      "zh": "\t\treturn \"1 信用点\";",
-      "count": 1
+      "zh": "\t\treturn \"1 信用点\";"
     },
     {
       "file": "source/text/Format.cpp",
       "line": "\treturn (abbreviated ? AbbreviatedNumber(value) : Number(value)) + \" credits\";",
-      "zh": "\treturn (abbreviated ? AbbreviatedNumber(value) : Number(value)) + \" 信用点\";",
-      "count": 1
+      "zh": "\treturn (abbreviated ? AbbreviatedNumber(value) : Number(value)) + \" 信用点\";"
     },
     {
       "file": "source/ShipyardPanel.cpp",
       "line": "\t\t\tmessage += \" and \";",
-      "zh": "\t\t\tmessage += \" 与 \";",
-      "count": 1
+      "zh": "\t\t\tmessage += \" 与 \";"
     },
     {
       "file": "source/ShipyardPanel.cpp",
       "line": "\t\tmessage += \"and \" + to_string(count - (MAX_LIST - 1)) + \" other ships\";",
-      "zh": "\t\tmessage += \"以及另外 \" + to_string(count - (MAX_LIST - 1)) + \" 艘舰船\";",
-      "count": 1
+      "zh": "\t\tmessage += \"以及另外 \" + to_string(count - (MAX_LIST - 1)) + \" 艘舰船\";"
     },
     {
       "file": "source/GameAction.cpp",
       "line": "\t\t\tmessage = (isVowel ? \"An \" : \"A \");",
-      "zh": "\t\t\tmessage = (isVowel ? \"\" : \"\");",
-      "count": 1
+      "zh": "\t\t\tmessage = (isVowel ? \"\" : \"\");"
     },
     {
       "file": "source/GameAction.cpp",
       "line": "\t\t\tmessage += \" added to your \";",
-      "zh": "\t\t\tmessage += \" 已配发至你的\";",
-      "count": 1
+      "zh": "\t\t\tmessage += \" 已配发至你的\";"
     },
     {
       "file": "source/GameAction.cpp",
       "line": "\t\t\tmessage += \" removed from your \";",
-      "zh": "\t\t\tmessage += \" 已移出你的\";",
-      "count": 1
+      "zh": "\t\t\tmessage += \" 已移出你的\";"
     },
     {
       "file": "source/GameAction.cpp",
       "line": "\t\t\t\tstring special = \"The \" + nameWas;",
-      "zh": "\t\t\t\tstring special = nameWas;",
-      "count": 1
+      "zh": "\t\t\t\tstring special = nameWas;"
     },
     {
       "file": "source/GameAction.cpp",
       "line": "\t\t\t\tspecial += \" put in your cargo hold because there is not enough space to install \";",
-      "zh": "\t\t\t\tspecial += \" 因旗舰装备空间不足，已转入你的货舱暂存\";",
-      "count": 1
+      "zh": "\t\t\t\tspecial += \" 因旗舰装备空间不足，已转入你的货舱暂存\";"
     },
     {
       "file": "source/GameAction.cpp",
       "line": "\t\t\t\tspecial += (isSingle ? \"it\" : \"them\");",
-      "zh": "\t\t\t\tspecial += (isSingle ? \"\" : \"\");",
-      "count": 1
+      "zh": "\t\t\t\tspecial += (isSingle ? \"\" : \"\");"
     },
     {
       "file": "source/GameAction.cpp",
       "line": "\t\t\t\tspecial += \" in your ship.\";",
-      "zh": "\t\t\t\tspecial += \"。\";",
-      "count": 1
+      "zh": "\t\t\t\tspecial += \"。\";"
     },
     {
       "file": "source/GameAction.cpp",
       "line": "\t\t\tmessage += \"cargo hold and your flagship.\";",
-      "zh": "\t\t\tmessage += \"货舱及旗舰。\";",
-      "count": 1
+      "zh": "\t\t\tmessage += \"货舱及旗舰。\";"
     },
     {
       "file": "source/GameAction.cpp",
       "line": "\t\t\tmessage += \"cargo hold.\";",
-      "zh": "\t\t\tmessage += \"货舱。\";",
-      "count": 1
+      "zh": "\t\t\tmessage += \"货舱。\";"
     },
     {
       "file": "source/GameAction.cpp",
       "line": "\t\t\tmessage += \"flagship.\";",
-      "zh": "\t\t\tmessage += \"旗舰。\";",
-      "count": 1
+      "zh": "\t\t\tmessage += \"旗舰。\";"
     },
     {
       "file": "source/Engine.cpp",
       "line": "\t\tmessage += (target->GetPersonality().Disables() ? \"disabling \" : \"destroying \");",
-      "zh": "\t\tmessage += (target->GetPersonality().Disables() ? \"瘫痪\" : \"击毁\");",
-      "count": 1
+      "zh": "\t\tmessage += (target->GetPersonality().Disables() ? \"瘫痪\" : \"击毁\");"
     },
     {
       "file": "source/Engine.cpp",
       "line": "\t\tmessage += (attackerCount == 1 ? \"this \" : \"these \");",
-      "zh": "\t\tmessage += (attackerCount == 1 ? \"这艘 \" : \"这些 \");",
-      "count": 1
+      "zh": "\t\tmessage += (attackerCount == 1 ? \"这艘 \" : \"这些 \");"
     },
     {
       "file": "source/Engine.cpp",
       "line": "\t\t\tmessage += \"a \";",
-      "zh": "\t\t\tmessage += \"\";",
-      "count": 1
+      "zh": "\t\t\tmessage += \"\";"
     },
     {
       "file": "source/Engine.cpp",
       "line": "\t\tmessage += (attackerCount == 1 ? \" ship\" : \" ships\");",
-      "zh": "\t\tmessage += (attackerCount == 1 ? \" 舰船\" : \" 编队\");",
-      "count": 1
+      "zh": "\t\tmessage += (attackerCount == 1 ? \" 舰船\" : \" 编队\");"
     },
     {
       "file": "source/Engine.cpp",
       "line": "\t\tmessage += \". Please assist us!\";",
-      "zh": "\t\tmessage += \" 袭击！请火速支援！\";",
-      "count": 1
+      "zh": "\t\tmessage += \" 袭击！请火速支援！\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\t\t\tmessage += \" \" + to_string(badlyDamaged) + \" badly damaged \"",
-      "zh": "\t\t\t\t\t\tmessage += \" 另有 \" + to_string(badlyDamaged) + \" 架重创\"",
-      "count": 1
+      "zh": "\t\t\t\t\t\tmessage += \" 另有 \" + to_string(badlyDamaged) + \" 架重创\""
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\t\t\t\t+ (badlyDamaged == 1 ? \"ship has\" : \"ships have\") + \" been forced to deploy.\";",
-      "zh": "\t\t\t\t\t\t\t+ (badlyDamaged == 1 ? \"舰载机\" : \"舰载机\") + \"已被强令升空作战。\";",
-      "count": 1
+      "zh": "\t\t\t\t\t\t\t+ (badlyDamaged == 1 ? \"舰载机\" : \"舰载机\") + \"已被强令升空作战。\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\t\tmessage += \" Deployed ships will remain in combat until manually recalled.\";",
-      "zh": "\t\t\t\t\tmessage += \" 升空舰载机将持续参战，直至收到人工召回指令。\";",
-      "count": 1
+      "zh": "\t\t\t\t\tmessage += \" 升空舰载机将持续参战，直至收到人工召回指令。\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\t\tmessage += \" \" + to_string(badlyDamaged) + \" badly damaged \"",
-      "zh": "\t\t\t\t\tmessage += \" 另有 \" + to_string(badlyDamaged) + \" 架重创\"",
-      "count": 1
+      "zh": "\t\t\t\t\tmessage += \" 另有 \" + to_string(badlyDamaged) + \" 架重创\""
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\t\t\t+ (badlyDamaged == 1 ? \"ship\" : \"ships\") + \" will remain docked until repaired.\";",
-      "zh": "\t\t\t\t\t\t+ (badlyDamaged == 1 ? \"舰载机\" : \"舰载机\") + \"留坞检修，暂不出舱。\";",
-      "count": 1
+      "zh": "\t\t\t\t\t\t+ (badlyDamaged == 1 ? \"舰载机\" : \"舰载机\") + \"留坞检修，暂不出舱。\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\tstring message = \"Note: you have \";",
-      "zh": "\t\t\tstring message = \"航线提示：你有\";",
-      "count": 1
+      "zh": "\t\t\tstring message = \"航线提示：你有\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\tmessage += (missions == 1 ? \"a mission that requires\" : \"missions that require\");",
-      "zh": "\t\t\tmessage += (missions == 1 ? \"一项任务须在\" : \"多项任务须在\");",
-      "count": 1
+      "zh": "\t\t\tmessage += (missions == 1 ? \"一项任务须在\" : \"多项任务须在\");"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\tmessage += \" landing on \";",
-      "zh": "\t\t\tmessage += \" \";",
-      "count": 1
+      "zh": "\t\t\tmessage += \" \";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\tmessage += \" in the system you are jumping to.\";",
-      "zh": "\t\t\t\tmessage += \" 着陆——该天体即位于本次跃迁目标星系内。\";",
-      "count": 1
+      "zh": "\t\t\t\tmessage += \" 着陆——该天体即位于本次跃迁目标星系内。\";"
     },
     {
       "file": "source/PlayerInfo.cpp",
       "line": "\t\t\tstring message = \"These active missions or jobs were deactivated due to a missing definition\"",
-      "zh": "\t\t\tstring message = \"以下在途任务或委托因缺少数据定义已自动挂起\" ",
-      "count": 1
+      "zh": "\t\t\tstring message = \"以下在途任务或委托因缺少数据定义已自动挂起\" "
     },
     {
       "file": "source/PlayerInfo.cpp",
@@ -2780,80 +2739,68 @@
     {
       "file": "source/PlayerInfo.cpp",
       "line": "\t\t\tmessage += \"They will be reactivated when the necessary plugin is reinstalled.\";",
-      "zh": "\t\t\tmessage += \"重新装回对应插件后，相关任务即会自动恢复激活。\";",
-      "count": 1
+      "zh": "\t\t\tmessage += \"重新装回对应插件后，相关任务即会自动恢复激活。\";"
     },
     {
       "file": "source/PlayerInfo.cpp",
       "line": "\t\t\tstring message = \"These scheduled or past events are undefined or contain undefined data\"",
-      "zh": "\t\t\tstring message = \"以下已排期或历史大事件缺少定义或引用了未定义条目\" ",
-      "count": 1
+      "zh": "\t\t\tstring message = \"以下已排期或历史大事件缺少定义或引用了未定义条目\" "
     },
     {
       "file": "source/PlayerInfo.cpp",
       "line": "\t\t\tmessage += \"The universe may not be in the proper state until the necessary plugin is reinstalled.\";",
-      "zh": "\t\t\tmessage += \"在补回对应插件前，当前宇宙历史演化状态可能存在偏差。\";",
-      "count": 1
+      "zh": "\t\t\tmessage += \"在补回对应插件前，当前宇宙历史演化状态可能存在偏差。\";"
     },
     {
       "file": "source/Ship.cpp",
       "line": "\t\tMessages::Add({\"The \" + government->DisplayName() + \" \" + Noun() + \" \\\"\"",
-      "zh": "\t\tMessages::Add({government->DisplayName() + \" \" + Noun() + \"「\"",
-      "count": 1
+      "zh": "\t\tMessages::Add({CjkDisplay::ObjectLabel(\"government\", government->DisplayName()) + \" \" + Noun() + \"「\""
     },
     {
       "file": "source/Ship.cpp",
       "line": "\t\t\t+ GivenName() + \"\\\" is attempting to scan your ship \\\"\" + target->GivenName() + \"\\\".\",",
-      "zh": "\t\t\t+ GivenName() + \"」正在扫描我方舰船「\" + target->GivenName() + \"」。\",",
-      "count": 1
+      "zh": "\t\t\t+ GivenName() + \"」正在扫描我方舰船「\" + target->GivenName() + \"」。\","
     },
     {
       "file": "source/Ship.cpp",
       "line": "\t\t\tMessages::Add({\"The \" + government->DisplayName() + \" \" + Noun() + \" \\\"\"",
-      "zh": "\t\t\tMessages::Add({government->DisplayName() + \" \" + Noun() + \"「\"",
+      "zh": "\t\t\tMessages::Add({CjkDisplay::ObjectLabel(\"government\", government->DisplayName()) + \" \" + Noun() + \"「\"",
       "count": 2
     },
     {
       "file": "source/Ship.cpp",
       "line": "\t\t\t\t+ GivenName() + \"\\\" completed its cargo scan of your ship \\\"\" + target->GivenName() + \"\\\".\",",
-      "zh": "\t\t\t\t+ GivenName() + \"」已完成对我方舰船「\" + target->GivenName() + \"」的货舱扫描。\",",
-      "count": 1
+      "zh": "\t\t\t\t+ GivenName() + \"」已完成对我方舰船「\" + target->GivenName() + \"」的货舱扫描。\","
     },
     {
       "file": "source/Ship.cpp",
       "line": "\t\t\t\t+ GivenName() + \"\\\" completed its outfit scan of your ship \\\"\" + target->GivenName()",
-      "zh": "\t\t\t\t+ GivenName() + \"」已完成对我方舰船「\" + target->GivenName()",
-      "count": 1
+      "zh": "\t\t\t\t+ GivenName() + \"」已完成对我方舰船「\" + target->GivenName()"
     },
     {
       "file": "source/Ship.cpp",
       "line": "\t\t\t\t+ (target->cache.inscrutable ? \"\\\" with no useful results.\" : \"\\\".\"),",
-      "zh": "\t\t\t\t+ (target->cache.inscrutable ? \"」的舰装扫描，但未获任何有效情报。\" : \"」的舰装扫描。\"),",
-      "count": 1
+      "zh": "\t\t\t\t+ (target->cache.inscrutable ? \"」的舰装扫描，但未获任何有效情报。\" : \"」的舰装扫描。\"),"
     },
     {
       "file": "source/Ship.cpp",
       "line": "\t\t\tMessages::Add({\"Your \" + DisplayModelName()",
-      "zh": "\t\t\tMessages::Add({\"我方 \" + DisplayModelName()",
-      "count": 1
+      "zh": "\t\t\tMessages::Add({\"我方 \" + CjkDisplay::ObjectLabel(\"ship\", DisplayModelName())"
     },
     {
       "file": "source/Ship.cpp",
       "line": "\t\t\t\t\t\tMessages::Add({\"The \" + target->DisplayModelName() + \" \\\"\" + target->GivenName()",
-      "zh": "\t\t\t\t\t\tMessages::Add({\"目标 \" + target->DisplayModelName() + \"「\" + target->GivenName()",
-      "count": 1
+      "zh": "\t\t\t\t\t\tMessages::Add({\"目标 \" + CjkDisplay::ObjectLabel(\"ship\", target->DisplayModelName()) + \"「\" + target->GivenName()"
     },
     {
       "file": "source/Mission.cpp",
       "line": "\t\t\t\tmessage = \"Your \" + event.Target()->DisplayModelName() +",
-      "zh": "\t\t\t\tmessage = \"我方 \" + event.Target()->DisplayModelName() +",
-      "count": 1
+      "zh": "\t\t\t\tmessage = \"我方 \" + CjkDisplay::ObjectLabel(\"ship\", event.Target()->DisplayModelName()) +"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\tmessage = \"The authorities on this \" + next->GetPlanet()->Noun() +",
-      "zh": "\t\t\t\tmessage = \"该 \" + next->GetPlanet()->Noun() +",
-      "count": 1
+      "zh": "\t\t\t\tmessage = \"该 \" + next->GetPlanet()->Noun() +"
     },
     {
       "file": "source/AI.cpp",
@@ -2864,116 +2811,97 @@
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\tmessage = \"Switching landing targets. Now landing on \" + next->DisplayName() + \".\";",
-      "zh": "\t\t\t\tmessage = \"正在改航切入替代着陆点——即将进近 \" + next->DisplayName() + \"。\";",
-      "count": 1
+      "zh": "\t\t\t\tmessage = \"正在改航切入替代着陆点——即将进近 \" + CjkDisplay::ObjectLabel(\"planet\", next->DisplayName()) + \"。\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\tmessage = \"The authorities on this \" + target->GetPlanet()->Noun() +",
-      "zh": "\t\t\t\tmessage = \"该 \" + target->GetPlanet()->Noun() +",
-      "count": 1
+      "zh": "\t\t\t\tmessage = \"该 \" + target->GetPlanet()->Noun() +"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\tmessage = \"You can land on more than one \";",
-      "zh": "\t\t\t\tmessage = \"星系内同时存在多处可着陆\";",
-      "count": 1
+      "zh": "\t\t\t\tmessage = \"星系内同时存在多处可着陆\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\t\tmessage += \" or \" + *it;",
-      "zh": "\t\t\t\t\tmessage += \" 或 \" + *it;",
-      "count": 1
+      "zh": "\t\t\t\t\tmessage += \" 或 \" + *it;"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\tmessage += \" in this system. Landing on \" + target->DisplayName() + \".\";",
-      "zh": "\t\t\t\tmessage += \"，现自动进近 \" + target->DisplayName() + \"。\";",
-      "count": 1
+      "zh": "\t\t\t\tmessage += \"，现自动进近 \" + CjkDisplay::ObjectLabel(\"planet\", target->DisplayName()) + \"。\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t\tmessage = \"Landing on \" + target->DisplayName() + \".\";",
-      "zh": "\t\t\t\tmessage = \"正在进近着陆：\" + target->DisplayName() + \"。\";",
-      "count": 1
+      "zh": "\t\t\t\tmessage = \"正在进近着陆：\" + CjkDisplay::ObjectLabel(\"planet\", target->DisplayName()) + \"。\";"
     },
     {
       "file": "source/PlayerInfo.cpp",
       "line": "\t\t\t\tmessage = \"You have lost reputation with \"",
-      "zh": "\t\t\t\tmessage = \"你在以下势力中的声望已悄然下滑：\"",
-      "count": 1
+      "zh": "\t\t\t\tmessage = \"你在以下势力中的声望已悄然下滑：\""
     },
     {
       "file": "source/PlayerInfo.cpp",
       "line": "\t\t\t\t\t+ Format::List(governments, [](const Government *gov){ return \"the \" + gov->DisplayName(); })",
-      "zh": "\t\t\t\t\t+ Format::List(governments, [](const Government *gov){ return gov->DisplayName(); })",
-      "count": 1
+      "zh": "\t\t\t\t\t+ Format::List(governments, [](const Government *gov){ return CjkDisplay::ObjectLabel(\"government\", gov->DisplayName()); })"
     },
     {
       "file": "source/PlayerInfo.cpp",
       "line": "\t\t\t\t\t+ \" due to active tributes.\";",
-      "zh": "\t\t\t\t\t+ \"（源自你仍向上述目标强征纳贡）。\";",
-      "count": 1
+      "zh": "\t\t\t\t\t+ \"（源自你仍向上述目标强征纳贡）。\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\tstring message = to_string(count) + (count == 1 ? \" ship\" : \" ships\") + \" will \";",
-      "zh": "\tstring message = to_string(count) + \" 艘舰船即将\";",
-      "count": 1
+      "zh": "\tstring message = to_string(count) + \" 艘舰船即将\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t(isEnemy ? \"focusing fire on\" : \"following\") + (\" \\\"\" + target->GivenName() + \"\\\".\"));",
-      "zh": "\t\t(isEnemy ? \"集火锁定\" : \"编队护随\") + (\"「\" + target->GivenName() + \"」。\"));",
-      "count": 1
+      "zh": "\t\t(isEnemy ? \"集火锁定\" : \"编队护随\") + (\"「\" + target->GivenName() + \"」。\"));"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\"focusing fire on \" + targetAsteroid->DisplayName() + \" \" + targetAsteroid->Noun() + \".\");",
-      "zh": "\t\t\"集火采掘 \" + targetAsteroid->DisplayName() + \"。\");",
-      "count": 1
+      "zh": "\t\t\"集火采掘 \" + CjkDisplay::ObjectLabel(\"outfit\", targetAsteroid->DisplayName()) + \"。\");"
     },
     {
       "file": "source/AI.cpp",
       "line": "\tstring description = \"moving to the given location\";",
-      "zh": "\tstring description = \"前往指定空域\";",
-      "count": 1
+      "zh": "\tstring description = \"前往指定空域\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\tIssueOrder(newOrder, \"focusing fire on \\\"\" + target->GivenName() + \"\\\".\");",
-      "zh": "\t\tIssueOrder(newOrder, \"集火目标「\" + target->GivenName() + \"」。\");",
-      "count": 1
+      "zh": "\t\tIssueOrder(newOrder, \"集火目标「\" + target->GivenName() + \"」。\");"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\tIssueOrder(newOrder, \"scanning \\\"\" + target->GivenName() + \"\\\".\");",
-      "zh": "\t\tIssueOrder(newOrder, \"扫描侦察「\" + target->GivenName() + \"」。\");",
-      "count": 1
+      "zh": "\t\tIssueOrder(newOrder, \"扫描侦察「\" + target->GivenName() + \"」。\");"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\tIssueOrder(newOrder, \"preparing to harvest.\");",
-      "zh": "\t\tIssueOrder(newOrder, \"准备采掘矿石。\");",
-      "count": 1
+      "zh": "\t\tIssueOrder(newOrder, \"准备采掘矿石。\");"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t? \"Your fleet is \" : includeFlagship ? \"Your flagship is \" : \"Your escort is \";",
-      "zh": "\t\t\t? \"整支舰队\" : includeFlagship ? \"旗舰\" : \"护航舰\";",
-      "count": 1
+      "zh": "\t\t\t? \"整支舰队\" : includeFlagship ? \"旗舰\" : \"护航舰\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\t? \"The selected escorts are \" : \"The selected escort is \";",
-      "zh": "\t\t\t? \"所选各护航舰\" : \"所选护航舰\";",
-      "count": 1
+      "zh": "\t\t\t? \"所选各护航舰\" : \"所选护航舰\";"
     },
     {
       "file": "source/AI.cpp",
       "line": "\t\t\tMessages::Add({who + \"unable to and no longer \" + description,",
-      "zh": "\t\t\tMessages::Add({who + \"因条件所限，已无法继续\" + description,",
-      "count": 1
+      "zh": "\t\t\tMessages::Add({who + \"因条件所限，已无法继续\" + description,"
     },
     {
       "file": "source/Mission.cpp",
@@ -3018,19 +2946,49 @@
     {
       "file": "source/ShipManager.cpp",
       "line": "\tMessages::Add({(count == 1 ? \"The \" + model->DisplayModelName() + \" \\\"\" + shipName + \"\\\" was \" :",
-      "zh": "\tMessages::Add({(count == 1 ? model->DisplayModelName() + \"「\" + shipName + \"」\" :",
+      "zh": "\tMessages::Add({(count == 1 ? CjkDisplay::ObjectLabel(\"ship\", model->DisplayModelName()) + \"「\" + shipName + \"」\" :",
       "count": 1
     },
     {
       "file": "source/ShipManager.cpp",
       "line": "\t\tto_string(count) + \" \" + model->PluralModelName() + \" were \") +",
-      "zh": "\t\tto_string(count) + \" 艘 \" + model->PluralModelName() + \" \") +",
+      "zh": "\t\tto_string(count) + \" 艘 \" + CjkDisplay::ObjectLabel(\"ship\", model->DisplayModelName(), model->PluralModelName()) + \" \") +",
       "count": 1
     },
     {
       "file": "source/Engine.cpp",
       "line": "\t\tmessage += \".)\";",
       "zh": "\t\tmessage += \"。）\";",
+      "count": 1
+    },
+    {
+      "file": "source/AI.cpp",
+      "line": "\t\t\tstring name = \"selected star\";",
+      "zh": "\t\t\tstring name = \"已选恒星\";",
+      "count": 1
+    },
+    {
+      "file": "source/MapOutfitterPanel.cpp",
+      "line": "\t\t\t\t? \"1 unit in storage\"",
+      "zh": "\t\t\t\t? \"1 件封存\"",
+      "count": 1
+    },
+    {
+      "file": "source/MapOutfitterPanel.cpp",
+      "line": "\t\t\t\t: Format::Number(storedInSystem) + \" units in storage\";",
+      "zh": "\t\t\t\t: Format::Number(storedInSystem) + \" 件封存\";",
+      "count": 1
+    },
+    {
+      "file": "source/MapShipyardPanel.cpp",
+      "line": "\t\t\t\t? \"1 ship parked\"",
+      "zh": "\t\t\t\t? \"1 艘封存\"",
+      "count": 1
+    },
+    {
+      "file": "source/MapShipyardPanel.cpp",
+      "line": "\t\t\t\t: Format::Number(parkedInSystem) + \" ships parked\";",
+      "zh": "\t\t\t\t: Format::Number(parkedInSystem) + \" 艘封存\";",
       "count": 1
     }
   ]

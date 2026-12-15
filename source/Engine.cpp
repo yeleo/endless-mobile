@@ -30,6 +30,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Fleet.h"
 #include "Flotsam.h"
 #include "TouchScreen.h"
+#include "text/DisplayLabel.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
@@ -126,11 +127,11 @@ namespace {
 
 		// If this ship has no name, show its model name instead.
 		string tag;
-		const string &gov = ship->GetGovernment()->DisplayName();
+		const string gov = CjkDisplay::ObjectLabel("government", ship->GetGovernment()->DisplayName());
 		if(!ship->GivenName().empty())
 			tag = gov + " " + ship->Noun() + " \"" + ship->GivenName() + "\": ";
 		else
-			tag = ship->DisplayModelName() + " (" + gov + "): ";
+			tag = CjkDisplay::ObjectLabel("ship", ship->DisplayModelName()) + " (" + gov + "): ";
 
 		Messages::Add({tag + message, GameData::MessageCategories().Get("normal")});
 	}
@@ -730,7 +731,7 @@ void Engine::Step(bool isActive)
 			flagship->GetSwizzle());
 	}
 	if(currentSystem)
-		info.SetString("location", currentSystem->DisplayName());
+		info.SetString("location", CjkDisplay::ObjectLabel("system", currentSystem->DisplayName()));
 	info.SetString("date", player.GetDate().ToString());
 	if(flagship)
 	{
@@ -782,7 +783,7 @@ void Engine::Step(bool isActive)
 	if(object)
 	{
 		info.SetString("navigation mode", "Landed on:");
-		info.SetString("destination", object->DisplayName());
+		info.SetString("destination", CjkDisplay::ObjectLabel("planet", object->DisplayName()));
 	}
 	else if(flagship && flagship->GetTargetStellar() && !isJumping)
 	{
@@ -791,7 +792,7 @@ void Engine::Step(bool isActive)
 			object->GetPlanet() && object->GetPlanet()->CanLand(*flagship) ? "Can land on:" :
 			"Cannot land on:";
 		info.SetString("navigation mode", navigationMode);
-		const string &name = object->DisplayName();
+		const string name = CjkDisplay::ObjectLabel("planet", object->DisplayName());
 		info.SetString("destination", name);
 
 		targets.push_back({
@@ -805,7 +806,7 @@ void Engine::Step(bool isActive)
 	{
 		info.SetString("navigation mode", "Hyperspace:");
 		if(player.CanView(*flagship->GetTargetSystem()))
-			info.SetString("destination", flagship->GetTargetSystem()->DisplayName());
+			info.SetString("destination", CjkDisplay::ObjectLabel("system", flagship->GetTargetSystem()->DisplayName()));
 		else
 			info.SetString("destination", "unexplored system");
 	}
@@ -839,7 +840,7 @@ void Engine::Step(bool isActive)
 			targetAsteroid->Facing().Unit(),
 			targetAsteroid->GetFrame(step),
 			nullptr);
-		info.SetString("target name", targetAsteroid->DisplayName() + " " + targetAsteroid->Noun());
+		info.SetString("target name", CjkDisplay::ObjectLabel("outfit", targetAsteroid->DisplayName()) + " " + targetAsteroid->Noun());
 
 		targetVector = targetAsteroid->Position() - camera.Center();
 
@@ -860,11 +861,11 @@ void Engine::Step(bool isActive)
 		targetSwizzle = target->GetSwizzle();
 		info.SetSprite("target sprite", target->GetSprite(), targetUnit, target->GetFrame(step), targetSwizzle);
 		info.SetString("target name", target->GivenName());
-		info.SetString("target type", target->DisplayModelName());
+		info.SetString("target type", CjkDisplay::ObjectLabel("ship", target->DisplayModelName()));
 		if(!target->GetGovernment())
 			info.SetString("target government", "No Government");
 		else
-			info.SetString("target government", target->GetGovernment()->DisplayName());
+			info.SetString("target government", CjkDisplay::ObjectLabel("government", target->GetGovernment()->DisplayName()));
 		info.SetString("mission target", target->GetPersonality().IsTarget() ? "(mission target)" : "");
 
 		// Only update the "active" state shown for the target if it is
@@ -3048,12 +3049,13 @@ void Engine::DoCollection(Flotsam &flotsam)
 		const Outfit *outfit = flotsam.OutfitType();
 		if(outfit->Get("minable") > 0.)
 		{
-			commodity = outfit->DisplayName();
+			commodity = CjkDisplay::ObjectLabel("outfit", outfit->DisplayName());
 			player.Harvest(outfit);
 		}
 		else
 			message = name + to_string(amount) + " "
-				+ (amount == 1 ? outfit->DisplayName() : outfit->PluralName()) + ".";
+				+ (amount == 1 ? CjkDisplay::ObjectLabel("outfit", outfit->DisplayName())
+					: CjkDisplay::ObjectLabel("outfit", outfit->DisplayName(), outfit->PluralName())) + ".";
 	}
 	else
 		commodity = flotsam.CommodityType();
@@ -3258,7 +3260,7 @@ void Engine::DoGrudge(const shared_ptr<Ship> &target, const Government *attacker
 		message = "Please assist us in ";
 		message += (target->GetPersonality().Disables() ? "disabling " : "destroying ");
 		message += (attackerCount == 1 ? "this " : "these ");
-		message += attacker->DisplayName();
+		message += CjkDisplay::ObjectLabel("government", attacker->DisplayName());
 		message += (attackerCount == 1 ? " ship." : " ships.");
 	}
 	else
@@ -3266,7 +3268,7 @@ void Engine::DoGrudge(const shared_ptr<Ship> &target, const Government *attacker
 		message = "We are under attack by ";
 		if(attackerCount == 1)
 			message += "a ";
-		message += attacker->DisplayName();
+		message += CjkDisplay::ObjectLabel("government", attacker->DisplayName());
 		message += (attackerCount == 1 ? " ship" : " ships");
 		message += ". Please assist us!";
 	}

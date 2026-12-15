@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "DataWriter.h"
 #include "Date.h"
 #include "Files.h"
+#include "text/DisplayLabel.h"
 #include "text/Format.h"
 #include "GameData.h"
 #include "Information.h"
@@ -283,9 +284,9 @@ void SavedGame::PopulateInfo(Information &info) const
 		info.SetString("ship", shipName);
 	}
 	if(!system.empty())
-		info.SetString("system", system);
+		info.SetString("system", CjkDisplay::ObjectLabel("system", system));
 	if(!planet.empty())
-		info.SetString("planet", planet);
+		info.SetString("planet", CjkDisplay::ObjectLabel("planet", planet));
 	info.SetString("credits", credits);
 	info.SetString("date", date);
 	info.SetString("playtime", playTime);

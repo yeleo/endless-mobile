@@ -24,6 +24,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Rectangle.h"
 #include "Ship.h"
 #include "image/Sprite.h"
+#include "text/DisplayLabel.h"
 #include "System.h"
 
 #include <algorithm>
@@ -182,7 +183,7 @@ EscortDisplay::Icon::Icon(const shared_ptr<Ship> &ship, bool isHere, bool system
 	cannotJump(fleetIsJumping && !ship->IsHyperspacing() && !ship->JumpsRemaining()),
 	isSelected(isSelected),
 	cost(ship->Cost()),
-	system((!isHere && ship->GetSystem()) ? (systemNameKnown ? ship->GetSystem()->DisplayName() : "???") : ""),
+	system((!isHere && ship->GetSystem()) ? (systemNameKnown ? CjkDisplay::ObjectLabel("system", ship->GetSystem()->DisplayName()) : "???") : ""),
 	low({ship->ShieldFraction(), ship->HullFraction(), ship->EnergyFraction(), min(ship->HeatFraction(), 1.),
 		ship->FuelFraction()}),
 	high(low),

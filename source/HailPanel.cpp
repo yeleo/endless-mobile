@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "audio/Audio.h"
 #include "DialogPanel.h"
 #include "shader/DrawList.h"
+#include "text/DisplayLabel.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
@@ -55,9 +56,9 @@ HailPanel::HailPanel(PlayerInfo &player, const shared_ptr<Ship> &ship, function<
 
 	const Government *gov = ship->GetGovernment();
 	if(!ship->GivenName().empty())
-		header = gov->DisplayName() + " " + ship->Noun() + " \"" + ship->GivenName() + "\":";
+		header = CjkDisplay::ObjectLabel("government", gov->DisplayName()) + " " + ship->Noun() + " \"" + ship->GivenName() + "\":";
 	else
-		header = ship->DisplayModelName() + " (" + gov->DisplayName() + "):";
+		header = CjkDisplay::ObjectLabel("ship", ship->DisplayModelName()) + " (" + CjkDisplay::ObjectLabel("government", gov->DisplayName()) + "):";
 	// Drones are always unpiloted, so they never respond to hails.
 	bool isMute = ship->GetPersonality().IsMute() || (ship->Attributes().Category() == "Drone");
 	hasLanguage = !isMute && (gov->Language().empty() || player.Conditions().Get("language: " + gov->Language()));
@@ -150,7 +151,8 @@ HailPanel::HailPanel(PlayerInfo &player, const StellarObject *object)
 
 	const Government *gov = planet ? planet->GetGovernment() : player.GetSystem()->GetGovernment();
 	if(planet)
-		header = gov->DisplayName() + " " + planet->Noun() + " \"" + planet->DisplayName() + "\":";
+		header = CjkDisplay::ObjectLabel("government", gov->DisplayName()) + " " + planet->Noun() + " \""
+			+ CjkDisplay::ObjectLabel("planet", planet->DisplayName()) + "\":";
 	hasLanguage = (gov->Language().empty() || player.Conditions().Get("language: " + gov->Language()));
 
 	// If the player is hailing a planet, determine if a mission grants them clearance before checking

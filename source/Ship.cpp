@@ -24,6 +24,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "shader/DrawList.h"
 #include "Effect.h"
 #include "Flotsam.h"
+#include "text/DisplayLabel.h"
 #include "text/Format.h"
 #include "FormationPattern.h"
 #include "GameData.h"
@@ -2642,11 +2643,11 @@ int Ship::Scan(const PlayerInfo &player)
 		{
 			// If this ship has no name, show its model name instead.
 			string tag;
-			const string &gov = target->GetGovernment()->DisplayName();
+			const string gov = CjkDisplay::ObjectLabel("government", target->GetGovernment()->DisplayName());
 			if(!target->GivenName().empty())
 				tag = gov + " " + target->Noun() + " \"" + target->GivenName() + "\": ";
 			else
-				tag = target->DisplayModelName() + " (" + gov + "): ";
+				tag = CjkDisplay::ObjectLabel("ship", target->DisplayModelName()) + " (" + gov + "): ";
 			Messages::Add({tag + "Please refrain from scanning us or we will be forced to take action.",
 				GameData::MessageCategories().Get("high")});
 		}

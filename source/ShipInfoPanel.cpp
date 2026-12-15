@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "CategoryType.h"
 #include "Command.h"
 #include "DialogPanel.h"
+#include "text/DisplayLabel.h"
 #include "text/DisplayText.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
@@ -213,7 +214,8 @@ bool ShipInfoPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command,
 				for(int i = 0; i < detailedOutfitSize; ++i)
 				{
 					message += "\n" + to_string(it->second) + " "
-						+ (it->second == 1 ? it->first->DisplayName() : it->first->PluralName());
+						+ (it->second == 1 ? CjkDisplay::ObjectLabel("outfit", it->first->DisplayName())
+							: CjkDisplay::ObjectLabel("outfit", it->first->DisplayName(), it->first->PluralName()));
 					++it;
 				}
 				if(it != uniqueOutfits.end())
@@ -492,7 +494,7 @@ void ShipInfoPanel::DrawOutfits(const Rectangle &bounds, Rectangle &cargoBounds)
 				table.DrawHighlight(backColor);
 
 			// Draw the outfit name and count.
-			table.DrawTruncatedPair(outfit->DisplayName(), dim,
+			table.DrawTruncatedPair(CjkDisplay::ObjectLabel("outfit", outfit->DisplayName()), dim,
 				to_string(ship.OutfitCount(outfit)), bright, Truncate::BACK, false);
 		}
 		// Add an extra gap in between categories.
@@ -581,7 +583,7 @@ void ShipInfoPanel::DrawWeapons(const Rectangle &bounds)
 	{
 		string name = "[empty]";
 		if(hardpoint.GetOutfit())
-			name = hardpoint.GetOutfit()->DisplayName();
+			name = CjkDisplay::ObjectLabel("outfit", hardpoint.GetOutfit()->DisplayName());
 
 		bool isRight = (hardpoint.GetPoint().X() >= 0.);
 		bool isTurret = hardpoint.IsTurret();
@@ -695,7 +697,8 @@ void ShipInfoPanel::DrawCargo(const Rectangle &bounds)
 
 			// For outfits, show how many of them you have and their total mass.
 			bool isSingular = (it.second == 1 || it.first->Get("installable") < 0.);
-			string name = (isSingular ? it.first->DisplayName() : it.first->PluralName());
+			string name = (isSingular ? CjkDisplay::ObjectLabel("outfit", it.first->DisplayName())
+				: CjkDisplay::ObjectLabel("outfit", it.first->DisplayName(), it.first->PluralName()));
 			if(!isSingular)
 				name += " (" + to_string(it.second) + "x)";
 			table.Draw(name, dim);
@@ -836,7 +839,8 @@ void ShipInfoPanel::Dump()
 	{
 		(*shipIt)->JettisonInstalled(selectedOutfit, outfitAmount);
 		Messages::Add({"You jettisoned " + to_string(outfitAmount) + " "
-				+ (outfitAmount == 1 ? selectedOutfit->DisplayName() : selectedOutfit->PluralName()),
+				+ (outfitAmount == 1 ? CjkDisplay::ObjectLabel("outfit", selectedOutfit->DisplayName())
+					: CjkDisplay::ObjectLabel("outfit", selectedOutfit->DisplayName(), selectedOutfit->PluralName())),
 			GameData::MessageCategories().Get("normal")});
 	}
 	else if(commodities)
@@ -916,7 +920,8 @@ void ShipInfoPanel::DumpInstalled(int count)
 		UpdateInfo();
 
 		Messages::Add({"You jettisoned " + to_string(count) + " "
-				+ (count == 1 ? selectedOutfit->DisplayName() : selectedOutfit->PluralName()),
+				+ (count == 1 ? CjkDisplay::ObjectLabel("outfit", selectedOutfit->DisplayName())
+					: CjkDisplay::ObjectLabel("outfit", selectedOutfit->DisplayName(), selectedOutfit->PluralName())),
 			GameData::MessageCategories().Get("normal")});
 	}
 }

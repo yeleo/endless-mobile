@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "DistanceMap.h"
 #include "FighterHitHelper.h"
 #include "Flotsam.h"
+#include "text/DisplayLabel.h"
 #include "text/Format.h"
 #include "FormationPattern.h"
 #include "FormationPositioner.h"
@@ -4547,7 +4548,7 @@ void AI::MovePlayer(Ship &ship, Command &activeCommands)
 			message += Format::List<set, const Planet *>(destinations,
 				[](const Planet *const &planet)
 				{
-					return planet->DisplayName();
+					return CjkDisplay::ObjectLabel("planet", planet->DisplayName());
 				});
 			if(isJumping)
 				message += " in the system you are jumping to.";
@@ -4912,7 +4913,7 @@ void AI::MovePlayer(Ship &ship, Command &activeCommands)
 		{
 			string name = "selected star";
 			if(player.KnowsName(*ship.GetTargetSystem()))
-				name = ship.GetTargetSystem()->DisplayName();
+				name = CjkDisplay::ObjectLabel("system", ship.GetTargetSystem()->DisplayName());
 
 			if(activeCommands.Has(Command::FLEET_JUMP))
 			{

@@ -16,6 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "PlanetLabel.h"
 
 #include "Angle.h"
+#include "text/DisplayLabel.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "Government.h"
@@ -137,14 +138,15 @@ void PlanetLabel::UpdateData(const vector<PlanetLabel> &labels, const System &sy
 {
 	bool reposition = false;
 	const Planet &planet = *object->GetPlanet();
-	if(planet.DisplayName() != name)
+	const string displayName = CjkDisplay::ObjectLabel("planet", planet.DisplayName());
+	if(displayName != name)
 		reposition = true;
-	name = planet.DisplayName();
+	name = displayName;
 	if(planet.IsWormhole())
 		color = *planet.GetWormhole()->GetLinkColor();
 	else if(planet.GetGovernment())
 	{
-		string newGovernment = "(" + planet.GetGovernment()->DisplayName() + ")";
+		string newGovernment = "(" + CjkDisplay::ObjectLabel("government", planet.GetGovernment()->DisplayName()) + ")";
 		if(newGovernment != government)
 			reposition = true;
 		government = newGovernment;

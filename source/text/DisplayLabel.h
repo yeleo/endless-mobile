@@ -27,6 +27,16 @@ namespace CjkDisplay {
 		return translated.empty() ? text : translated;
 	}
 
+	inline std::string ObjectLabel(const char *kind, const std::string &singular, const std::string &plural)
+	{
+		if(singular.empty())
+			return plural;
+		std::string translated = GameData::Tooltip(std::string("display name: ") + kind + ": " + singular);
+		if(!translated.empty() && translated.back() == '\n')
+			translated.pop_back();
+		return translated.empty() ? plural : translated;
+	}
+
 	inline std::string Label(const std::string &text)
 	{
 		if(text.empty())

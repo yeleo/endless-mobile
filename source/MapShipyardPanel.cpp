@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "comparators/BySeriesAndIndex.h"
 #include "CategoryList.h"
 #include "CoreStartData.h"
+#include "text/DisplayLabel.h"
 #include "text/Format.h"
 #include "GameData.h"
 #include "Gamerules.h"
@@ -260,7 +261,7 @@ void MapShipyardPanel::DrawItems()
 				? "1 ship parked"
 				: Format::Number(parkedInSystem) + " ships parked";
 			Draw(corner, ship->Thumbnail(), ship->CustomSwizzle(), isForSale, ship == selected,
-					ship->DisplayModelName(), ship->VariantMapShopName(), price, info, parking_details);
+					CjkDisplay::ObjectLabel("ship", ship->DisplayModelName()), ship->VariantMapShopName(), price, info, parking_details);
 			list.push_back(ship);
 		}
 	}

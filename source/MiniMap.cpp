@@ -17,6 +17,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "Color.h"
 #include "Command.h"
+#include "text/DisplayLabel.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "GameData.h"
@@ -179,7 +180,7 @@ void MiniMap::Draw(int step) const
 		static const string UNKNOWN_SYSTEM = "Unexplored System";
 		const Government *gov = system.GetGovernment();
 		Point from = system.Position() - center + drawPos;
-		const string &name = player.KnowsName(system) ? system.DisplayName() : UNKNOWN_SYSTEM;
+		const string name = player.KnowsName(system) ? CjkDisplay::ObjectLabel("system", system.DisplayName()) : UNKNOWN_SYSTEM;
 		font.Draw(name, from + Point(MapPanel::OUTER, -.5 * font.Height()), lineColor);
 
 		// Draw the origin and destination systems, since they

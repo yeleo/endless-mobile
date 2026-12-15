@@ -19,6 +19,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Command.h"
 #include "DialogPanel.h"
 #include "shader/FillShader.h"
+#include "text/DisplayLabel.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
@@ -444,11 +445,13 @@ string TradingPanel::OutfitSalesMessage(bool sellMinables) const
 		// Store a description of the count & item, followed by its value.
 		outfitValue.push_back({{}, count, value});
 		if(sellMinables)
-			outfitValue.back().name = Format::SimplePluralization(count, "unit") + " of " + outfit->DisplayName();
+			outfitValue.back().name = Format::SimplePluralization(count, "unit") + " of "
+				+ CjkDisplay::ObjectLabel("outfit", outfit->DisplayName());
 		else if(count == 1)
-			outfitValue.back().name = outfit->DisplayName();
+			outfitValue.back().name = CjkDisplay::ObjectLabel("outfit", outfit->DisplayName());
 		else
-			outfitValue.back().name = Format::Number(count) + " " + outfit->PluralName();
+			outfitValue.back().name = Format::Number(count) + " "
+				+ CjkDisplay::ObjectLabel("outfit", outfit->DisplayName(), outfit->PluralName());
 	}
 	if(outfitValue.size() == 1)
 		return "Sell " + outfitValue[0].name + " for " + Format::CreditString(profit) + "?";

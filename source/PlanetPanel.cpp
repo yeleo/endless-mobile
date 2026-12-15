@@ -24,6 +24,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Conversation.h"
 #include "ConversationPanel.h"
 #include "DialogPanel.h"
+#include "text/DisplayLabel.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
 #include "GameData.h"
@@ -224,7 +225,7 @@ void PlanetPanel::Draw()
 		if(planet.HasNamedPort())
 		{
 			info.SetCondition("has port");
-			info.SetString("port name", port.DisplayName());
+			info.SetString("port name", CjkDisplay::ObjectLabel("planet", port.DisplayName()));
 		}
 
 		if(hasShipyard)
@@ -500,7 +501,8 @@ void PlanetPanel::CheckWarningsAndTakeOff()
 			for(int i = 0; i < detailedSize; ++i)
 			{
 				out << "\n" + to_string(it->second) + " "
-					+ (it->second == 1 ? it->first->DisplayName() : it->first->PluralName());
+					+ (it->second == 1 ? CjkDisplay::ObjectLabel("outfit", it->first->DisplayName())
+						: CjkDisplay::ObjectLabel("outfit", it->first->DisplayName(), it->first->PluralName()));
 				++it;
 			}
 			int otherUniquesCount = 0;

@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "comparators/BySeriesAndIndex.h"
 #include "CategoryList.h"
 #include "CoreStartData.h"
+#include "text/DisplayLabel.h"
 #include "text/Format.h"
 #include "GameData.h"
 #include "Information.h"
@@ -268,7 +269,7 @@ void MapOutfitterPanel::DrawItems()
 				? "1 unit in storage"
 				: Format::Number(storedInSystem) + " units in storage";
 			Draw(corner, outfit->Thumbnail(), Swizzle::None(), isForSale, outfit == selected,
-				outfit->DisplayName(), "", price, info, storage_details);
+				CjkDisplay::ObjectLabel("outfit", outfit->DisplayName()), "", price, info, storage_details);
 			list.push_back(outfit);
 		}
 	}

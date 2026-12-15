@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Alignment.h"
 #include "audio/Audio.h"
 #include "Command.h"
+#include "text/DisplayLabel.h"
 #include "text/DisplayText.h"
 #include "shader/FillShader.h"
 #include "text/Font.h"
@@ -810,10 +811,10 @@ void PlayerInfoPanel::DrawFleet(const Rectangle &bounds)
 
 		// Indent the ship name if it is a fighter or drone.
 		table.Draw(ship.CanBeCarried() ? "    " + ship.GivenName() : ship.GivenName());
-		table.Draw(ship.DisplayModelName());
+		table.Draw(CjkDisplay::ObjectLabel("ship", ship.DisplayModelName()));
 
 		const System *system = ship.GetSystem();
-		table.Draw(system ? (player.KnowsName(*system) ? system->DisplayName() : "???") : "");
+		table.Draw(system ? (player.KnowsName(*system) ? CjkDisplay::ObjectLabel("system", system->DisplayName()) : "???") : "");
 
 		table.Draw(Format::Percentage(max(0., ship.ShieldFraction()), 0));
 
