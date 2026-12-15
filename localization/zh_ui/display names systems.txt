@@ -1,0 +1,2084 @@
+# Display-name translations for all galaxy star systems (C++ retains English IDs & save keys).
+# Total mapped systems: 694
+
+tip "display name: system: 1 Axis"
+	"1号轴心"
+
+tip "display name: system: 10 Pole"
+	"10号极点"
+
+tip "display name: system: 11 Autumn Above"
+	"上秋-11"
+
+tip "display name: system: 11 Spring Below"
+	"下春-11"
+
+tip "display name: system: 12 Autumn Above"
+	"上秋-12"
+
+tip "display name: system: 14 Pole"
+	"14号极点"
+
+tip "display name: system: 14 Summer Above"
+	"上夏-14"
+
+tip "display name: system: 14 Winter Below"
+	"下冬-14"
+
+tip "display name: system: 16 Autumn Rising"
+	"升秋-16"
+
+tip "display name: system: 3 Axis"
+	"3号轴心"
+
+tip "display name: system: 3 Pole"
+	"3号极点"
+
+tip "display name: system: 3 Spring Rising"
+	"升春-3"
+
+tip "display name: system: 4 Axis"
+	"4号轴心"
+
+tip "display name: system: 4 Spring Rising"
+	"升春-4"
+
+tip "display name: system: 4 Summer Rising"
+	"升夏-4"
+
+tip "display name: system: 4 Winter Rising"
+	"升冬-4"
+
+tip "display name: system: 5 Axis"
+	"5号轴心"
+
+tip "display name: system: 5 Spring Below"
+	"下春-5"
+
+tip "display name: system: 5 Summer Above"
+	"上夏-5"
+
+tip "display name: system: 5 Winter Above"
+	"上冬-5"
+
+tip "display name: system: 7 Autumn Rising"
+	"升秋-7"
+
+tip "display name: system: 8 Winter Below"
+	"下冬-8"
+
+tip "display name: system: 9 Spring Above"
+	"上春-9"
+
+tip "display name: system: Aaura-Kaska"
+	"奥拉-卡斯卡"
+
+tip "display name: system: Ablodab"
+	"阿布洛达布"
+
+tip "display name: system: Ablub"
+	"阿布卢布"
+
+tip "display name: system: Acamar"
+	"天园六"
+
+tip "display name: system: Acapella"
+	"无伴奏合唱"
+
+tip "display name: system: Achernar"
+	"水委一"
+
+tip "display name: system: Acnanjo"
+	"阿克南乔"
+
+tip "display name: system: Acrux"
+	"十字架二"
+
+tip "display name: system: Actannka"
+	"阿克坦卡"
+
+tip "display name: system: Adhara"
+	"弧矢七"
+
+tip "display name: system: Ae Ce L-332"
+	"Ae Ce L-332"
+
+tip "display name: system: Ae Ce Q-761"
+	"Ae Ce Q-761"
+
+tip "display name: system: Ae Il A-3"
+	"Ae Il A-3"
+
+tip "display name: system: Ae Il B-11"
+	"Ae Il B-11"
+
+tip "display name: system: Ae Il F-46"
+	"Ae Il F-46"
+
+tip "display name: system: Ae Il G-66"
+	"Ae Il G-66"
+
+tip "display name: system: Ae Il H-24"
+	"Ae Il H-24"
+
+tip "display name: system: Ae Il I-99"
+	"Ae Il I-99"
+
+tip "display name: system: Ae Il M-77"
+	"Ae Il M-77"
+
+tip "display name: system: Ae Il O-96"
+	"Ae Il O-96"
+
+tip "display name: system: Aescolanus"
+	"艾斯科拉努斯"
+
+tip "display name: system: Aierena"
+	"艾埃雷纳"
+
+tip "display name: system: Aik Kamgatake"
+	"艾克卡姆加塔克"
+
+tip "display name: system: Aileron"
+	"副翼"
+
+tip "display name: system: Aki'il"
+	"阿基伊尔"
+
+tip "display name: system: Aksek"
+	"阿克塞克"
+
+tip "display name: system: Al Dhanab"
+	"鹤座丹纳布"
+
+tip "display name: system: Albaldah"
+	"建三"
+
+tip "display name: system: Albireo"
+	"辇道增七"
+
+tip "display name: system: Alcyone"
+	"昴宿六"
+
+tip "display name: system: Aldebaran"
+	"毕宿五"
+
+tip "display name: system: Alderamin"
+	"天钩五"
+
+tip "display name: system: Aldhibain"
+	"紫微左垣上宰"
+
+tip "display name: system: Aleit"
+	"阿莱特"
+
+tip "display name: system: Algenib"
+	"壁宿一"
+
+tip "display name: system: Algieba"
+	"轩辕十二"
+
+tip "display name: system: Algol"
+	"大陵五"
+
+tip "display name: system: Algorel"
+	"轸宿二"
+
+tip "display name: system: Alheka"
+	"天关"
+
+tip "display name: system: Alhena"
+	"井宿三"
+
+tip "display name: system: Alioth"
+	"玉衡"
+
+tip "display name: system: Alkaid"
+	"摇光"
+
+tip "display name: system: Almaaz"
+	"柱一"
+
+tip "display name: system: Almach"
+	"天大将军一"
+
+tip "display name: system: Alnair"
+	"鹤一"
+
+tip "display name: system: Alnasl"
+	"箕宿一"
+
+tip "display name: system: Alnilam"
+	"参宿二"
+
+tip "display name: system: Alnitak"
+	"参宿一"
+
+tip "display name: system: Alniyat"
+	"心宿一"
+
+tip "display name: system: Alpha Arae"
+	"天坛座α"
+
+tip "display name: system: Alpha Centauri"
+	"南门二"
+
+tip "display name: system: Alpha Hydri"
+	"水蛇座α"
+
+tip "display name: system: Alphard"
+	"星宿一"
+
+tip "display name: system: Alphecca"
+	"贯索四"
+
+tip "display name: system: Alpheratz"
+	"壁宿二"
+
+tip "display name: system: Alpherg"
+	"外屏七"
+
+tip "display name: system: Altair"
+	"河鼓二"
+
+tip "display name: system: Aludra"
+	"弧矢二"
+
+tip "display name: system: Anax"
+	"阿纳克斯"
+
+tip "display name: system: Anbrim"
+	"安布里姆"
+
+tip "display name: system: Ancient Hope"
+	"远古希望"
+
+tip "display name: system: Ankaa"
+	"火鸟六"
+
+tip "display name: system: Answer"
+	"答复"
+
+tip "display name: system: Antares"
+	"心宿二"
+
+tip "display name: system: Antevorta"
+	"安特沃塔"
+
+tip "display name: system: Anthem"
+	"圣颂"
+
+tip "display name: system: Ap'arak"
+	"阿帕拉克"
+
+tip "display name: system: Apeiron"
+	"阿派朗"
+
+tip "display name: system: Ar-40"
+	"Ar-40（氩）"
+
+tip "display name: system: Arche"
+	"阿耳刻"
+
+tip "display name: system: Arcturus"
+	"大角星"
+
+tip "display name: system: Arculus"
+	"阿库卢斯"
+
+tip "display name: system: Arneb"
+	"厕一"
+
+tip "display name: system: As-75"
+	"As-75（砷）"
+
+tip "display name: system: Ascella"
+	"斗宿四"
+
+tip "display name: system: Asikafarnut"
+	"阿西卡法努特"
+
+tip "display name: system: Asio"
+	"阿西奥"
+
+tip "display name: system: Aspidiske"
+	"海石二"
+
+tip "display name: system: Athiri"
+	"阿西里"
+
+tip "display name: system: Atik"
+	"卷舌三"
+
+tip "display name: system: Atria"
+	"南三角座α"
+
+tip "display name: system: Auhru"
+	"奥赫鲁"
+
+tip "display name: system: Avasaa-Novaa"
+	"阿瓦萨-诺瓦"
+
+tip "display name: system: Avior"
+	"海石一"
+
+tip "display name: system: Avo Chigo"
+	"阿沃奇戈"
+
+tip "display name: system: Axiom"
+	"公理"
+
+tip "display name: system: Aya'k'k"
+	"阿亚克克"
+
+tip "display name: system: B-11"
+	"B-11（硼）"
+
+tip "display name: system: Ballad"
+	"叙事曲"
+
+tip "display name: system: Balnii"
+	"巴尔尼"
+
+tip "display name: system: Be-9"
+	"Be-9（铍）"
+
+tip "display name: system: Beginning"
+	"初端"
+
+tip "display name: system: Belenos"
+	"贝莱诺斯"
+
+tip "display name: system: Bellatrix"
+	"参宿五"
+
+tip "display name: system: Belonging"
+	"归属"
+
+tip "display name: system: Belug"
+	"贝鲁格"
+
+tip "display name: system: Belugt"
+	"贝鲁格特"
+
+tip "display name: system: Beta Lupi"
+	"豺狼座β"
+
+tip "display name: system: Betelgeuse"
+	"参宿四"
+
+tip "display name: system: Billow"
+	"巨浪"
+
+tip "display name: system: Bloptab"
+	"布洛普塔布"
+
+tip "display name: system: Blubipad"
+	"布卢比帕德"
+
+tip "display name: system: Blugtad"
+	"布卢格塔德"
+
+tip "display name: system: Boral"
+	"天炉座博拉尔"
+
+tip "display name: system: Bore Fah"
+	"博尔法"
+
+tip "display name: system: Bosuno Le"
+	"博苏诺勒"
+
+tip "display name: system: Bote Asu"
+	"博特阿苏"
+
+tip "display name: system: Br-80"
+	"Br-80（溴）"
+
+tip "display name: system: Bright Void"
+	"光耀虚空"
+
+tip "display name: system: Broken Bowl"
+	"残碗"
+
+tip "display name: system: Bunri Lemeta"
+	"本里莱梅塔"
+
+tip "display name: system: C-12"
+	"C-12（碳）"
+
+tip "display name: system: Ca-40"
+	"Ca-40（钙）"
+
+tip "display name: system: Caeculus"
+	"卡库卢斯"
+
+tip "display name: system: Caesura"
+	"休止"
+
+tip "display name: system: Canopus"
+	"老人星"
+
+tip "display name: system: Cantata"
+	"康塔塔"
+
+tip "display name: system: Capella"
+	"五车二"
+
+tip "display name: system: Caph"
+	"王良一"
+
+tip "display name: system: Cardax"
+	"卡达克斯"
+
+tip "display name: system: Cardea"
+	"卡迪亚"
+
+tip "display name: system: Castor"
+	"北河二"
+
+tip "display name: system: Cebalrai"
+	"宗正一"
+
+tip "display name: system: Celeborim"
+	"塞莱博里姆"
+
+tip "display name: system: Chanai"
+	"查奈"
+
+tip "display name: system: Chikatip"
+	"奇卡蒂普"
+
+tip "display name: system: Chimitarp"
+	"奇米塔普"
+
+tip "display name: system: Chirr'ay'akai"
+	"奇拉阿凯"
+
+tip "display name: system: Chorale"
+	"众赞歌"
+
+tip "display name: system: Chornifath"
+	"乔尼法斯"
+
+tip "display name: system: Chy'chra"
+	"奇克拉"
+
+tip "display name: system: Chyyra-Osolaa"
+	"奇拉-奥索拉"
+
+tip "display name: system: Cinxia"
+	"辛克西亚"
+
+tip "display name: system: Citadelle"
+	"西塔代尔"
+
+tip "display name: system: Cl-35"
+	"Cl-35（氯）"
+
+tip "display name: system: Clepsydra"
+	"水钟"
+
+tip "display name: system: Clip"
+	"急掠"
+
+tip "display name: system: Coluber"
+	"科卢贝尔"
+
+tip "display name: system: Companion"
+	"伴星"
+
+tip "display name: system: Concerto"
+	"协奏曲"
+
+tip "display name: system: Convector"
+	"对流门"
+
+tip "display name: system: Cor Caroli"
+	"常陈一"
+
+tip "display name: system: Corporeal"
+	"具象"
+
+tip "display name: system: Cotpoxi"
+	"科特波克西"
+
+tip "display name: system: Cshudlye"
+	"克舒德莱"
+
+tip "display name: system: Cura Dic"
+	"库拉迪克"
+
+tip "display name: system: Current"
+	"暗流"
+
+tip "display name: system: Currus"
+	"战车轮"
+
+tip "display name: system: Cusp"
+	"尖端"
+
+tip "display name: system: Da Ent"
+	"达恩特"
+
+tip "display name: system: Da Lest"
+	"达莱斯特"
+
+tip "display name: system: Dabih"
+	"牛宿二"
+
+tip "display name: system: Danoa"
+	"达诺阿"
+
+tip "display name: system: Dark Hills"
+	"幽暗群峦"
+
+tip "display name: system: Debrugt"
+	"德布鲁格特"
+
+tip "display name: system: Decet"
+	"德塞特"
+
+tip "display name: system: Delia"
+	"德利亚"
+
+tip "display name: system: Delta Capricorni"
+	"垒壁阵四"
+
+tip "display name: system: Delta Sagittarii"
+	"箕宿二"
+
+tip "display name: system: Delta Velorum"
+	"天社三"
+
+tip "display name: system: Demilude"
+	"间奏曲"
+
+tip "display name: system: Deneb"
+	"天津四"
+
+tip "display name: system: Denebola"
+	"五帝座一"
+
+tip "display name: system: Diespiter"
+	"迪埃斯皮特"
+
+tip "display name: system: Diphda"
+	"土司空"
+
+tip "display name: system: Dixere"
+	"迪克塞雷"
+
+tip "display name: system: Dokdobaru"
+	"多克多巴鲁"
+
+tip "display name: system: Dom'us"
+	"多姆斯"
+
+tip "display name: system: Dschubba"
+	"房宿三"
+
+tip "display name: system: Dubhe"
+	"天枢"
+
+tip "display name: system: Due Yoot"
+	"杜尤特"
+
+tip "display name: system: Duet"
+	"二重奏"
+
+tip "display name: system: Durax"
+	"杜拉克斯"
+
+tip "display name: system: E-4183"
+	"E-4183"
+
+tip "display name: system: E-9182"
+	"E-9182"
+
+tip "display name: system: Eber"
+	"埃贝尔"
+
+tip "display name: system: Eblumab"
+	"埃布卢马布"
+
+tip "display name: system: Edusa"
+	"埃杜萨"
+
+tip "display name: system: Eebu"
+	"埃布"
+
+tip "display name: system: Egeria"
+	"埃格里亚"
+
+tip "display name: system: Ehma Ti"
+	"埃玛蒂"
+
+tip "display name: system: Ek'kek'ru"
+	"埃克克鲁"
+
+tip "display name: system: Ekuarik"
+	"埃夸里克"
+
+tip "display name: system: Elabi Choati"
+	"埃拉比乔蒂"
+
+tip "display name: system: Elifennka"
+	"埃利芬卡"
+
+tip "display name: system: Elnath"
+	"五车五"
+
+tip "display name: system: Elo Chigo"
+	"埃洛奇戈"
+
+tip "display name: system: Eltanin"
+	"天棓四"
+
+tip "display name: system: Empeles"
+	"恩佩莱斯"
+
+tip "display name: system: Empyrean"
+	"苍穹极境"
+
+tip "display name: system: Eneremprukt"
+	"埃内伦普鲁克特"
+
+tip "display name: system: Eneva Katta"
+	"埃内瓦卡塔"
+
+tip "display name: system: Enif"
+	"危宿三"
+
+tip "display name: system: Ensemble"
+	"合奏"
+
+tip "display name: system: Eogho"
+	"埃奥格霍"
+
+tip "display name: system: Epsilon Leonis"
+	"轩辕九"
+
+tip "display name: system: Equus"
+	"天马"
+
+tip "display name: system: Era Natta"
+	"埃拉纳塔"
+
+tip "display name: system: Erabu Lemeta"
+	"埃拉布莱梅塔"
+
+tip "display name: system: Eragaru Le"
+	"埃拉加鲁勒"
+
+tip "display name: system: Erba Yle"
+	"埃尔巴伊莱"
+
+tip "display name: system: Es'sprak'ai"
+	"埃斯普拉凯"
+
+tip "display name: system: Eshkoshtar"
+	"埃什科什塔尔"
+
+tip "display name: system: Esix"
+	"埃西克斯"
+
+tip "display name: system: Eta Carinae"
+	"海山二"
+
+tip "display name: system: Eteron"
+	"埃特隆"
+
+tip "display name: system: Evanescence"
+	"消逝"
+
+tip "display name: system: Evrae"
+	"埃夫莱"
+
+tip "display name: system: F-19"
+	"F-19（氟）"
+
+tip "display name: system: Fah Root"
+	"法鲁特"
+
+tip "display name: system: Fah Soom"
+	"法苏姆"
+
+tip "display name: system: Fala"
+	"法拉"
+
+tip "display name: system: Fallen Leaf"
+	"落叶"
+
+tip "display name: system: Far Horizon"
+	"远境天际"
+
+tip "display name: system: Farbutero"
+	"法布特罗"
+
+tip "display name: system: Farinus"
+	"法里努斯"
+
+tip "display name: system: Faronektu"
+	"法罗内克图"
+
+tip "display name: system: Fasitopfar"
+	"法西托普法尔"
+
+tip "display name: system: Fearis"
+	"菲尔里斯"
+
+tip "display name: system: Fell Omen"
+	"凶兆"
+
+tip "display name: system: Feraticus"
+	"费拉蒂库斯"
+
+tip "display name: system: Fereti"
+	"费雷蒂"
+
+tip "display name: system: Feroteri"
+	"费罗特里"
+
+tip "display name: system: Ferukistek"
+	"费鲁基斯特克"
+
+tip "display name: system: Fingol"
+	"芬戈尔"
+
+tip "display name: system: Firmament"
+	"穹苍"
+
+tip "display name: system: Flugbu"
+	"弗卢格布"
+
+tip "display name: system: Flutter"
+	"颤振"
+
+tip "display name: system: Fomalhaut"
+	"北落师门"
+
+tip "display name: system: Fornarep"
+	"福纳雷普"
+
+tip "display name: system: Four Pillars"
+	"四柱"
+
+tip "display name: system: Frenzy"
+	"狂澜"
+
+tip "display name: system: Fscher"
+	"夫舍尔"
+
+tip "display name: system: Fumalsamakah"
+	"霹雳二"
+
+tip "display name: system: Furmeliki"
+	"弗梅利基"
+
+tip "display name: system: G-3191"
+	"G-3191"
+
+tip "display name: system: G-6183"
+	"G-6183"
+
+tip "display name: system: G-719"
+	"G-719"
+
+tip "display name: system: G-819"
+	"G-819"
+
+tip "display name: system: Gacrux"
+	"十字架一"
+
+tip "display name: system: Gale"
+	"烈风"
+
+tip "display name: system: Gamma Cassiopeiae"
+	"策"
+
+tip "display name: system: Gamma Corvi"
+	"轸宿一"
+
+tip "display name: system: Gaungu"
+	"高恩古"
+
+tip "display name: system: Ge-73"
+	"Ge-73（锗）"
+
+tip "display name: system: Genta Bo"
+	"根塔博"
+
+tip "display name: system: Gento Ah"
+	"根托阿"
+
+tip "display name: system: Gerenus"
+	"格雷努斯"
+
+tip "display name: system: Ghhil"
+	"格希尔"
+
+tip "display name: system: Ghila"
+	"吉拉"
+
+tip "display name: system: Gienah"
+	"轸宿四"
+
+tip "display name: system: Giribea"
+	"吉利贝亚"
+
+tip "display name: system: Girtab"
+	"尾宿六"
+
+tip "display name: system: Glide"
+	"滑翔"
+
+tip "display name: system: Glubatub"
+	"格卢巴图布"
+
+tip "display name: system: Gomeisa"
+	"南河二"
+
+tip "display name: system: Good Omen"
+	"吉兆"
+
+tip "display name: system: Gorvi"
+	"戈尔维"
+
+tip "display name: system: Gossamer"
+	"游丝"
+
+tip "display name: system: Graffias"
+	"房宿四"
+
+tip "display name: system: Gualetri"
+	"瓜莱特里"
+
+tip "display name: system: Gupta"
+	"古普塔"
+
+tip "display name: system: Gust"
+	"骤风"
+
+tip "display name: system: H-1"
+	"H-1（氕）"
+
+tip "display name: system: H-8188"
+	"H-8188"
+
+tip "display name: system: H-9187"
+	"H-9187"
+
+tip "display name: system: Hadar"
+	"马腹一"
+
+tip "display name: system: Hamal"
+	"娄宿三"
+
+tip "display name: system: Han"
+	"韩星"
+
+tip "display name: system: Hassaleh"
+	"五车一"
+
+tip "display name: system: Hatysa"
+	"伐三"
+
+tip "display name: system: He-4"
+	"He-4（氦）"
+
+tip "display name: system: Headwind"
+	"逆风"
+
+tip "display name: system: Heia Due"
+	"海亚杜"
+
+tip "display name: system: Hesselpost"
+	"赫塞尔波斯特"
+
+tip "display name: system: Heutesl"
+	"休特斯尔"
+
+tip "display name: system: Hevru Hai"
+	"赫夫鲁海伊"
+
+tip "display name: system: Hi Yahr"
+	"希亚尔"
+
+tip "display name: system: Hintar"
+	"欣塔尔"
+
+tip "display name: system: Holeb"
+	"霍勒布"
+
+tip "display name: system: Homeward"
+	"归途"
+
+tip "display name: system: Host"
+	"宿主"
+
+tip "display name: system: Hui'uc"
+	"惠乌克"
+
+tip "display name: system: Hunter"
+	"猎手"
+
+tip "display name: system: Huud"
+	"胡德"
+
+tip "display name: system: Ianua"
+	"伊阿努阿"
+
+tip "display name: system: Iigen"
+	"伊根"
+
+tip "display name: system: Iinjma"
+	"因杰马"
+
+tip "display name: system: Iise"
+	"伊塞"
+
+tip "display name: system: Ik'kara'ka"
+	"伊卡拉卡"
+
+tip "display name: system: Il'le"
+	"伊勒"
+
+tip "display name: system: Ildaria"
+	"伊尔达里亚"
+
+tip "display name: system: Iliniza"
+	"伊利尼萨"
+
+tip "display name: system: Ilirco"
+	"伊利尔科"
+
+tip "display name: system: Imo Dep"
+	"伊莫德普"
+
+tip "display name: system: Insitor"
+	"因西托尔"
+
+tip "display name: system: Interlude"
+	"间章"
+
+tip "display name: system: Io Lowe"
+	"伊奥洛"
+
+tip "display name: system: Io Mann"
+	"伊奥曼"
+
+tip "display name: system: Ipsing"
+	"伊普辛"
+
+tip "display name: system: Is Ce B-139"
+	"Is Ce B-139"
+
+tip "display name: system: Is Ce F-422"
+	"Is Ce F-422"
+
+tip "display name: system: Is Ce G-460"
+	"Is Ce G-460"
+
+tip "display name: system: Is Ce J-591"
+	"Is Ce J-591"
+
+tip "display name: system: Is Il T-127"
+	"Is Il T-127"
+
+tip "display name: system: Is Il T-94"
+	"Is Il T-94"
+
+tip "display name: system: Is Il V-263"
+	"Is Il V-263"
+
+tip "display name: system: Is Il X-626"
+	"Is Il X-626"
+
+tip "display name: system: Is Il Z-59"
+	"Is Il Z-59"
+
+tip "display name: system: Is Il Z-814"
+	"Is Il Z-814"
+
+tip "display name: system: Iyech'yek"
+	"伊耶切克"
+
+tip "display name: system: Izar"
+	"梗河一"
+
+tip "display name: system: Jentu Centi"
+	"延图森蒂"
+
+tip "display name: system: Jentu Le"
+	"延图勒"
+
+tip "display name: system: Jied"
+	"吉德"
+
+tip "display name: system: Jyeg Pvu"
+	"杰格普武"
+
+tip "display name: system: Jyelio"
+	"杰利奥"
+
+tip "display name: system: K-39"
+	"K-39（钾）"
+
+tip "display name: system: Ka'ch'chrai"
+	"卡奇克莱"
+
+tip "display name: system: Ka'pru"
+	"卡普鲁"
+
+tip "display name: system: Kaliptari"
+	"卡利普塔里"
+
+tip "display name: system: Kanguwa"
+	"坎古瓦"
+
+tip "display name: system: Kappa Centauri"
+	"骑官十"
+
+tip "display name: system: Karhio"
+	"卡尔希奥"
+
+tip "display name: system: Kashikt"
+	"卡希克特"
+
+tip "display name: system: Kasi-Vasa-Novaa"
+	"卡西-瓦萨-诺瓦"
+
+tip "display name: system: Kasii-Cavaasa"
+	"卡西-卡瓦萨"
+
+tip "display name: system: Kasii-Sola"
+	"卡西-索拉"
+
+tip "display name: system: Kasikfar"
+	"卡西克法尔"
+
+tip "display name: system: Kaus Australis"
+	"箕宿三"
+
+tip "display name: system: Kaus Borealis"
+	"斗宿二"
+
+tip "display name: system: Kella-Uoasa"
+	"凯拉-乌阿萨"
+
+tip "display name: system: Khasola-Ryuit"
+	"卡索拉-留伊特"
+
+tip "display name: system: Khosa-Kaska"
+	"科萨-卡斯卡"
+
+tip "display name: system: Ki War Ek"
+	"基瓦埃克"
+
+tip "display name: system: Kifrana Terberah"
+	"基弗拉纳特贝拉"
+
+tip "display name: system: Kiiraj-Luue"
+	"基拉杰-卢埃"
+
+tip "display name: system: Kilema"
+	"基莱马"
+
+tip "display name: system: Kiluit"
+	"基卢伊特"
+
+tip "display name: system: Kiro'ku"
+	"基罗库"
+
+tip "display name: system: Kiru'kichi"
+	"基鲁基奇"
+
+tip "display name: system: Kneirc"
+	"克内尔克"
+
+tip "display name: system: Kochab"
+	"北极二"
+
+tip "display name: system: Kor Ak'Mari"
+	"科尔阿克马里"
+
+tip "display name: system: Kor En'lakfar"
+	"科尔恩拉克法尔"
+
+tip "display name: system: Kor Fel'tar"
+	"科尔费尔塔尔"
+
+tip "display name: system: Kor Men"
+	"科尔门"
+
+tip "display name: system: Kor Nor'peli"
+	"科尔诺佩利"
+
+tip "display name: system: Kor Tar'bei"
+	"科尔塔贝"
+
+tip "display name: system: Kor Zena'i"
+	"科尔泽奈"
+
+tip "display name: system: Kornephoros"
+	"天市右垣河中"
+
+tip "display name: system: Korsmanath"
+	"科斯马纳斯"
+
+tip "display name: system: Kr-84"
+	"Kr-84（氪）"
+
+tip "display name: system: Kraz"
+	"轸宿三"
+
+tip "display name: system: Kugel"
+	"库格尔"
+
+tip "display name: system: Kursa"
+	"玉井三"
+
+tip "display name: system: L-118"
+	"L-118"
+
+tip "display name: system: L-6181"
+	"L-6181"
+
+tip "display name: system: Last Word"
+	"绝响之语"
+
+tip "display name: system: Lathia"
+	"拉西亚"
+
+tip "display name: system: Lesath"
+	"尾宿九"
+
+tip "display name: system: Levana"
+	"莱瓦纳"
+
+tip "display name: system: Li-7"
+	"Li-7（锂）"
+
+tip "display name: system: Lift"
+	"升力"
+
+tip "display name: system: Limen"
+	"利门"
+
+tip "display name: system: Lire"
+	"里雷"
+
+tip "display name: system: Lloloi"
+	"洛洛伊"
+
+tip "display name: system: Lolami"
+	"洛拉米"
+
+tip "display name: system: Lom Tahr"
+	"洛姆塔尔"
+
+tip "display name: system: Lone Cloud"
+	"孤云"
+
+tip "display name: system: Lucina"
+	"卢西纳"
+
+tip "display name: system: Lumine"
+	"流明"
+
+tip "display name: system: Lurata"
+	"卢拉塔"
+
+tip "display name: system: Luue-Saqru"
+	"卢埃-萨克鲁"
+
+tip "display name: system: M-1188"
+	"M-1188"
+
+tip "display name: system: MC-42"
+	"MC-42"
+
+tip "display name: system: MS-219"
+	"MS-219"
+
+tip "display name: system: Madrigal"
+	"牧歌"
+
+tip "display name: system: Maithi"
+	"迈西"
+
+tip "display name: system: Makferuti"
+	"马克费鲁蒂"
+
+tip "display name: system: Maoni"
+	"马奥尼"
+
+tip "display name: system: Markab"
+	"室宿一"
+
+tip "display name: system: Markeb"
+	"天社五"
+
+tip "display name: system: Maspa-Cavaasa"
+	"马斯帕-卡瓦萨"
+
+tip "display name: system: Maspa-Mavra"
+	"马斯帕-马夫拉"
+
+tip "display name: system: Maspa-Raaqa"
+	"马斯帕-拉卡"
+
+tip "display name: system: Matar"
+	"离宫四"
+
+tip "display name: system: Mavra-Ijsola"
+	"马夫拉-伊索拉"
+
+tip "display name: system: Mebla"
+	"梅布拉"
+
+tip "display name: system: Meblumem"
+	"梅布卢梅姆"
+
+tip "display name: system: Mebsuta"
+	"井宿五"
+
+tip "display name: system: Meftarkata"
+	"梅夫塔卡塔"
+
+tip "display name: system: Mego Faro"
+	"梅戈法罗"
+
+tip "display name: system: Mego Inito"
+	"梅戈伊尼托"
+
+tip "display name: system: Mego Seo"
+	"梅戈塞奥"
+
+tip "display name: system: Mei Yohn"
+	"梅永"
+
+tip "display name: system: Mekislepti"
+	"梅基斯莱普蒂"
+
+tip "display name: system: Mellow"
+	"醇音"
+
+tip "display name: system: Men"
+	"门星"
+
+tip "display name: system: Menkalinan"
+	"五车三"
+
+tip "display name: system: Menkar"
+	"天困一"
+
+tip "display name: system: Menkent"
+	"库楼三"
+
+tip "display name: system: Merak"
+	"天璇"
+
+tip "display name: system: Mesuket"
+	"梅苏克特"
+
+tip "display name: system: Mg-24"
+	"Mg-24（镁）"
+
+tip "display name: system: Miaplacidus"
+	"南船五"
+
+tip "display name: system: Miblulub"
+	"米布卢卢布"
+
+tip "display name: system: Mimosa"
+	"十字架三"
+
+tip "display name: system: Minkar"
+	"轸宿增一"
+
+tip "display name: system: Mintaka"
+	"参宿三"
+
+tip "display name: system: Mirach"
+	"奎宿九"
+
+tip "display name: system: Mirfak"
+	"天船三"
+
+tip "display name: system: Mirzam"
+	"军市一"
+
+tip "display name: system: Misam"
+	"大陵六"
+
+tip "display name: system: Mitera"
+	"米特拉"
+
+tip "display name: system: Mizar"
+	"开阳"
+
+tip "display name: system: Mnashyu"
+	"姆纳舒"
+
+tip "display name: system: Mohuwo"
+	"莫胡沃"
+
+tip "display name: system: Moktar"
+	"莫克塔尔"
+
+tip "display name: system: Mora"
+	"莫拉"
+
+tip "display name: system: Mosaa-Iyra"
+	"莫萨-伊拉"
+
+tip "display name: system: Mote"
+	"微尘"
+
+tip "display name: system: Msalbit"
+	"姆萨尔比特"
+
+tip "display name: system: Muhlifain"
+	"库楼七"
+
+tip "display name: system: Muphrid"
+	"右摄提一"
+
+tip "display name: system: Myiara-Nnesa"
+	"米亚拉-内萨"
+
+tip "display name: system: Myruet-Kvelq"
+	"米鲁埃特-克韦尔克"
+
+tip "display name: system: N-14"
+	"N-14（氮）"
+
+tip "display name: system: Na-23"
+	"Na-23（钠）"
+
+tip "display name: system: Naos"
+	"弧矢增七"
+
+tip "display name: system: Naper"
+	"内珀"
+
+tip "display name: system: Ne-20"
+	"Ne-20（氖）"
+
+tip "display name: system: Nenia"
+	"内尼亚"
+
+tip "display name: system: Nihal"
+	"厕四"
+
+tip "display name: system: Nnatai"
+	"纳泰"
+
+tip "display name: system: Nnaug"
+	"瑙格"
+
+tip "display name: system: Nocte"
+	"诺克特"
+
+tip "display name: system: Nona"
+	"诺娜"
+
+tip "display name: system: Nonet"
+	"九重奏"
+
+tip "display name: system: Nssryos"
+	"恩斯里奥斯"
+
+tip "display name: system: Nunki"
+	"斗宿六"
+
+tip "display name: system: O-16"
+	"O-16（氧）"
+
+tip "display name: system: O-3184"
+	"O-3184"
+
+tip "display name: system: Oblate"
+	"扁球星"
+
+tip "display name: system: Octet"
+	"八重奏"
+
+tip "display name: system: Oihaug"
+	"奥伊豪格"
+
+tip "display name: system: Ojstaan-Sola"
+	"奥伊斯塔安-索拉"
+
+tip "display name: system: Ookmya"
+	"乌克米亚"
+
+tip "display name: system: Oosuoro"
+	"乌苏奥罗"
+
+tip "display name: system: Opera"
+	"歌剧"
+
+tip "display name: system: Orbona"
+	"奥尔博纳"
+
+tip "display name: system: Orvala"
+	"奥瓦拉"
+
+tip "display name: system: Osolaa-Uuoru"
+	"奥索拉-乌奥鲁"
+
+tip "display name: system: Ossipago"
+	"奥西帕戈"
+
+tip "display name: system: Oublaa-Khora"
+	"乌布拉-科拉"
+
+tip "display name: system: Over the Rainbow"
+	"彩虹彼端"
+
+tip "display name: system: P-31"
+	"P-31（磷）"
+
+tip "display name: system: Paeli"
+	"帕埃利"
+
+tip "display name: system: Pantica"
+	"潘提卡"
+
+tip "display name: system: Parca"
+	"帕尔卡"
+
+tip "display name: system: Paru Paru"
+	"帕鲁帕鲁"
+
+tip "display name: system: Patir"
+	"帕提尔"
+
+tip "display name: system: Pbelnep"
+	"普贝尔内普"
+
+tip "display name: system: Peacock"
+	"孔雀十一"
+
+tip "display name: system: Peak"
+	"峰巅"
+
+tip "display name: system: Pearl"
+	"珍珠星"
+
+tip "display name: system: Pedita Pri"
+	"佩迪塔主星"
+
+tip "display name: system: Pedita Sec"
+	"佩迪塔伴星"
+
+tip "display name: system: Pelaa-Muora"
+	"佩拉-穆奥拉"
+
+tip "display name: system: Pelubta"
+	"佩卢布塔"
+
+tip "display name: system: Peragenor"
+	"佩拉格诺尔"
+
+tip "display name: system: Peresedersi"
+	"佩雷塞德尔西"
+
+tip "display name: system: Perfica"
+	"佩菲卡"
+
+tip "display name: system: Persian"
+	"波斯星"
+
+tip "display name: system: Persitar"
+	"佩尔西塔尔"
+
+tip "display name: system: Phact"
+	"丈人一"
+
+tip "display name: system: Phecda"
+	"天玑"
+
+tip "display name: system: Pherkad"
+	"北极一"
+
+tip "display name: system: Phurad"
+	"富拉德"
+
+tip "display name: system: Piadenli"
+	"皮亚登利"
+
+tip "display name: system: Pik'ro'iyak"
+	"皮克罗伊亚克"
+
+tip "display name: system: Pinnacle"
+	"尖塔"
+
+tip "display name: system: Plort"
+	"普洛特"
+
+tip "display name: system: Polaris"
+	"北极星"
+
+tip "display name: system: Polerius"
+	"波勒里乌斯"
+
+tip "display name: system: Pollux"
+	"北河三"
+
+tip "display name: system: Porrima"
+	"太微左垣二"
+
+tip "display name: system: Porta Terra"
+	"大地之门"
+
+tip "display name: system: Postlude"
+	"尾奏"
+
+tip "display name: system: Postverta"
+	"波斯特维塔"
+
+tip "display name: system: Prakacha'a"
+	"普拉卡查阿"
+
+tip "display name: system: Prelude"
+	"前奏曲"
+
+tip "display name: system: Procyon"
+	"南河三"
+
+tip "display name: system: Prosa"
+	"散文"
+
+tip "display name: system: Ptetubo"
+	"普特图博"
+
+tip "display name: system: Ptobeh"
+	"普托贝赫"
+
+tip "display name: system: Pug Iyik"
+	"帕格伊克"
+
+tip "display name: system: Pukako"
+	"普卡科"
+
+tip "display name: system: Quartet"
+	"四重奏"
+
+tip "display name: system: Quaru"
+	"夸鲁"
+
+tip "display name: system: Queri"
+	"奎里"
+
+tip "display name: system: Quintessence"
+	"第五元素"
+
+tip "display name: system: Quintet"
+	"五重奏"
+
+tip "display name: system: Raaqa-Ryuit"
+	"拉卡-留伊特"
+
+tip "display name: system: Rajak"
+	"拉贾克"
+
+tip "display name: system: Rasalhague"
+	"候星"
+
+tip "display name: system: Rastaban"
+	"天棓三"
+
+tip "display name: system: Rati Cal"
+	"拉蒂卡尔"
+
+tip "display name: system: Ravu Kon"
+	"拉武孔"
+
+tip "display name: system: Regor"
+	"天社一"
+
+tip "display name: system: Regulus"
+	"轩辕十四"
+
+tip "display name: system: Relifer"
+	"雷利弗"
+
+tip "display name: system: Remembrance"
+	"追忆"
+
+tip "display name: system: Rhapsody"
+	"狂想曲"
+
+tip "display name: system: Rigel"
+	"参宿七"
+
+tip "display name: system: Ritilas"
+	"里蒂拉斯"
+
+tip "display name: system: Rivulet"
+	"细流"
+
+tip "display name: system: Rota"
+	"罗塔"
+
+tip "display name: system: Rouseu"
+	"鲁瑟"
+
+tip "display name: system: Ruchbah"
+	"阁道三"
+
+tip "display name: system: Rutilicus"
+	"天市左垣二"
+
+tip "display name: system: S-32"
+	"S-32（硫）"
+
+tip "display name: system: Sabik"
+	"宋星"
+
+tip "display name: system: Sabriset"
+	"萨布里塞特"
+
+tip "display name: system: Sadalmelik"
+	"危宿一"
+
+tip "display name: system: Sadalsuud"
+	"虚宿一"
+
+tip "display name: system: Sadr"
+	"天津一"
+
+tip "display name: system: Sagittarius A*"
+	"人马座A*"
+
+tip "display name: system: Sail"
+	"扬帆"
+
+tip "display name: system: Saiph"
+	"参宿六"
+
+tip "display name: system: Salipastart"
+	"萨利帕斯塔特"
+
+tip "display name: system: Saquergen"
+	"萨奎根"
+
+tip "display name: system: Sargas"
+	"尾宿五"
+
+tip "display name: system: Sarifa"
+	"萨里法"
+
+tip "display name: system: Sarin"
+	"天棓二"
+
+tip "display name: system: Sayaiban"
+	"萨亚班"
+
+tip "display name: system: Scheat"
+	"室宿二"
+
+tip "display name: system: Schedar"
+	"王良四"
+
+tip "display name: system: Scija"
+	"西贾"
+
+tip "display name: system: Sedes"
+	"塞德斯"
+
+tip "display name: system: Segesta"
+	"塞格斯塔"
+
+tip "display name: system: Seginus"
+	"招摇"
+
+tip "display name: system: Seketra"
+	"塞克特拉"
+
+tip "display name: system: Sepetrosk"
+	"塞佩特罗斯克"
+
+tip "display name: system: Sepriaptu"
+	"塞普里亚普图"
+
+tip "display name: system: Septet"
+	"七重奏"
+
+tip "display name: system: Sera Natta"
+	"塞拉纳塔"
+
+tip "display name: system: Serenade"
+	"小夜曲"
+
+tip "display name: system: Sevrelect"
+	"塞夫雷莱克特"
+
+tip "display name: system: Sextet"
+	"六重奏"
+
+tip "display name: system: Shaula"
+	"尾宿八"
+
+tip "display name: system: Sheratan"
+	"娄宿一"
+
+tip "display name: system: Shini Bori"
+	"希尼博里"
+
+tip "display name: system: Si'yak'ku"
+	"西亚库"
+
+tip "display name: system: Si-28"
+	"Si-28（硅）"
+
+tip "display name: system: Sich'ka'ara"
+	"西奇卡拉"
+
+tip "display name: system: Silikatakfar"
+	"西利卡塔克法尔"
+
+tip "display name: system: Silver Bell"
+	"银铃"
+
+tip "display name: system: Silver String"
+	"银弦"
+
+tip "display name: system: Similisti"
+	"西米利斯蒂"
+
+tip "display name: system: Sirius"
+	"天狼星"
+
+tip "display name: system: Skeruto"
+	"斯凯鲁托"
+
+tip "display name: system: Sko'karak"
+	"斯科卡拉克"
+
+tip "display name: system: Soar"
+	"翱翔"
+
+tip "display name: system: Sobarati"
+	"索巴拉蒂"
+
+tip "display name: system: Sol"
+	"太阳"
+
+tip "display name: system: Sol Arach"
+	"阿拉克祖星"
+
+tip "display name: system: Sol Kimek"
+	"基梅克祖星"
+
+tip "display name: system: Sol Saryd"
+	"萨里德祖星"
+
+tip "display name: system: Solifar"
+	"索利法尔"
+
+tip "display name: system: Sonata"
+	"奏鸣曲"
+
+tip "display name: system: Sospi"
+	"索斯皮"
+
+tip "display name: system: Span"
+	"跨度"
+
+tip "display name: system: Speloog"
+	"斯佩卢格"
+
+tip "display name: system: Spica"
+	"角宿一"
+
+tip "display name: system: Statina"
+	"斯塔蒂纳"
+
+tip "display name: system: Steep Roof"
+	"峻脊"
+
+tip "display name: system: Stercutus"
+	"斯泰尔库图斯"
+
+tip "display name: system: Stiidej-Nnesa"
+	"斯蒂德杰-内萨"
+
+tip "display name: system: Stream"
+	"溪流"
+
+tip "display name: system: Suhail"
+	"天记"
+
+tip "display name: system: Sumar"
+	"苏马尔"
+
+tip "display name: system: Sumprast"
+	"松普拉斯特"
+
+tip "display name: system: Supra"
+	"超然"
+
+tip "display name: system: Symphony"
+	"交响曲"
+
+tip "display name: system: Tailwind"
+	"顺风"
+
+tip "display name: system: Tais"
+	"泰斯"
+
+tip "display name: system: Talita"
+	"三师三"
+
+tip "display name: system: Tania Australis"
+	"中台二"
+
+tip "display name: system: Tap"
+	"轻叩"
+
+tip "display name: system: Tarazed"
+	"河鼓三"
+
+tip "display name: system: Tebuteb"
+	"特布特布"
+
+tip "display name: system: Tectum"
+	"顶盖"
+
+tip "display name: system: Tejat"
+	"井宿一"
+
+tip "display name: system: Terminus"
+	"终境"
+
+tip "display name: system: Terra Incognita"
+	"未知绝境"
+
+tip "display name: system: Thepa"
+	"塞帕"
+
+tip "display name: system: Thread"
+	"丝缕"
+
+tip "display name: system: Thshybo Le"
+	"特希博勒"
+
+tip "display name: system: Thuban"
+	"右枢"
+
+tip "display name: system: Tide"
+	"潮汐"
+
+tip "display name: system: Torbab"
+	"托尔巴布"
+
+tip "display name: system: Torrent"
+	"激流"
+
+tip "display name: system: Tortor"
+	"托尔托"
+
+tip "display name: system: Trio"
+	"三重奏"
+
+tip "display name: system: Tscera"
+	"采拉"
+
+tip "display name: system: Tumble"
+	"翻滚"
+
+tip "display name: system: Turais"
+	"弧矢增二"
+
+tip "display name: system: Tuur-Kella"
+	"图尔-凯拉"
+
+tip "display name: system: Twirl"
+	"旋舞"
+
+tip "display name: system: U-5188"
+	"U-5188"
+
+tip "display name: system: Uelawan"
+	"乌埃拉万"
+
+tip "display name: system: Uhebe"
+	"乌赫贝"
+
+tip "display name: system: Ula Mon"
+	"乌拉蒙"
+
+tip "display name: system: Ultima Thule"
+	"天涯极星"
+
+tip "display name: system: Umbral"
+	"幽影试炼域"
+
+tip "display name: system: Unagi"
+	"鳗星"
+
+tip "display name: system: Unukalhai"
+	"天市右垣蜀"
+
+tip "display name: system: Urba Pest"
+	"乌尔巴佩斯特"
+
+tip "display name: system: Uttna"
+	"乌特纳"
+
+tip "display name: system: Uuoru-Kella"
+	"乌奥鲁-凯拉"
+
+tip "display name: system: Uuoru-Sossa"
+	"乌奥鲁-索萨"
+
+tip "display name: system: Uwa Fahn"
+	"乌瓦凡"
+
+tip "display name: system: Uwo Seija"
+	"乌沃塞贾"
+
+tip "display name: system: V-2189"
+	"V-2189"
+
+tip "display name: system: Vade-Staja"
+	"瓦德-斯塔贾"
+
+tip "display name: system: Vaiov"
+	"瓦伊奥夫"
+
+tip "display name: system: Valkraa-Uuoru"
+	"瓦尔克拉-乌奥鲁"
+
+tip "display name: system: Vanguwo"
+	"万古沃"
+
+tip "display name: system: Vasa-Oorua"
+	"瓦萨-奥鲁阿"
+
+tip "display name: system: Vaticanus"
+	"梵蒂冈努斯"
+
+tip "display name: system: Vega"
+	"织女星"
+
+tip "display name: system: Vesvii"
+	"韦斯维"
+
+tip "display name: system: Vilacira"
+	"维拉西拉"
+
+tip "display name: system: Vindemiatrix"
+	"东次将"
+
+tip "display name: system: Vivace"
+	"快板"
+
+tip "display name: system: Volax"
+	"沃拉克斯"
+
+tip "display name: system: Vorpal"
+	"佛帕尔"
+
+tip "display name: system: Vorsuke"
+	"沃尔苏克"
+
+tip "display name: system: Vulcuja"
+	"武尔库贾"
+
+tip "display name: system: W-3197"
+	"W-3197"
+
+tip "display name: system: Wah Ki"
+	"瓦基"
+
+tip "display name: system: Wah Oh"
+	"瓦奥"
+
+tip "display name: system: Wah Yoot"
+	"瓦尤特"
+
+tip "display name: system: Wake"
+	"尾迹"
+
+tip "display name: system: Wave"
+	"波涛"
+
+tip "display name: system: Waypoint"
+	"航路点"
+
+tip "display name: system: Wazn"
+	"天鸽座β"
+
+tip "display name: system: Wei"
+	"尾宿一"
+
+tip "display name: system: Wezen"
+	"弧矢一"
+
+tip "display name: system: Whirlwind"
+	"旋风"
+
+tip "display name: system: World's End"
+	"世界尽头"
+
+tip "display name: system: Wreoul"
+	"雷奥尔"
+
+tip "display name: system: Xutluno Fali"
+	"苏特卢诺法利"
+
+tip "display name: system: Xutluno Rees"
+	"苏特卢诺里斯"
+
+tip "display name: system: Ya Hai"
+	"亚海伊"
+
+tip "display name: system: Yed Prior"
+	"梁星"
+
+tip "display name: system: Yerser"
+	"耶尔瑟"
+
+tip "display name: system: Yli"
+	"伊利"
+
+tip "display name: system: Yllke"
+	"伊尔克"
+
+tip "display name: system: Yranjiu"
+	"伊兰久"
+
+tip "display name: system: Zaurak"
+	"天苑五"
+
+tip "display name: system: Zeinar"
+	"泽纳尔"
+
+tip "display name: system: Zeta Aquilae"
+	"天市左垣吴越"
+
+tip "display name: system: Zeta Centauri"
+	"库楼二"
+
+tip "display name: system: Zolpulti"
+	"佐尔普尔蒂"
+
+tip "display name: system: Zosma"
+	"西上相"
+
+tip "display name: system: Zuba Zub"
+	"祖巴祖布"
+
+tip "display name: system: Zubenelgenubi"
+	"氐宿一"
+
+tip "display name: system: Zubenelhakrabi"
+	"氐宿增七"
+
+tip "display name: system: Zubeneschamali"
+	"氐宿四"
