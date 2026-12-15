@@ -1,0 +1,2419 @@
+# Copyright (c) 2014 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "FW Diplomacy 1"
+	landing
+	name "自由世界星际外交使命"
+	description "即刻航抵<planet>与阿隆多会面——一切机密细节彼将当面详陈。"
+	source
+		near "Sabik" 1 100
+	destination "Longjump"
+	to offer
+		has "event: navy occupying the south"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		event "catalytic ramscoop available"
+		event "joined the free worlds"
+		event "fw abandoned Greenrock" 60
+		event "Greenrock recovered" 420
+		conversation
+			`方降港坪之际，通联端收到JJ谨代最高理事会签发之加密电函，正文开呈：`
+			branch suspended
+				or
+					has "FW Pirates 4.1: offered"
+					has "event: fw stripped of service"
+			`	“致<last>船长：前时久疏通候实乃事出无奈，祈谅！目下吾盟急需阁下再度出马助护一桩攸关千万人命之绝密外交使节重任。请务尽速驰抵<planet>同阿隆多接头，后续方略由其详述。”`
+				goto end
+			
+			label suspended
+			`	“<last>船长：参议院针对阁下之停职军惩限期今日甫告届满。诸公对前番违纪抗命余怒犹未尽消，故暂尚未复发俸禄——然已准许复起重新听调效力！唯切记慎守法度莫再生事，届时军俸自当官复原额。请即刻直奔<planet>同阿隆多会首面受机宜。”`
+			label end
+			`			谨礼致意，`
+			`				让-雅克 暨 芙蕾雅`
+				accept
+	
+	on complete
+		dialog `才触港坪，阿隆多密信即已飞入——嘱你但凡舱内腾齐妥贴客铺，立时赴太空港内碰头议事。`
+
+
+
+mission "FW Diplomacy 1B"
+	name "自由世界星际外交使命"
+	description "亲护阿隆多直飞共和国心脏<planet>当殿陈词议和——特批之全境免攻安全通行证将于<day>准时作废！" 
+	autosave
+	source "Longjump"
+	destination "Earth"
+	deadline 24
+	to offer
+		has "FW Diplomacy 1: done"
+	passengers 1
+	blocked "眼下船舱尚无半张余床可供阿隆多下榻！务必先理匀空闲客位后再行返港起程。"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`才晤面阿隆多便神情紧肃咬死半字不露，直等双脚跨回你自家飞船反锁起气密舱门方才压声低吐：“听清底细：近时参议院密使往邻疆暗线四出周旋……赫然已有四颗举足轻重星邦密签投盟状：和谐星、新波特兰、舞者星暨新印度！”`
+			choice
+				`	“四星齐投——天降大捷惊喜呀！”`
+				`	“这等震天巨喜……何以军港半点风声未尝透出？”`
+					goto heard
+			`	“确足令三军痛饮狂庆！”阿隆多叹完脸色骤冷，“更紧要者——四星恰正扼死通往河鼓主航线之咽喉要津！握住那串星门，咱整条补给命脉便从此安稳如铁！”`
+			`	“既如此风光……为何秘而不宣直藏至今？”`
+			label heard
+			`	“症结正出在此处！”阿隆多苦笑叹，“哪料议院文士嘴巴根本锁不紧风……四星暗叛绝密走漏进北朝耳底！帝国一支遮天蔽日重型海军大阵连夜压境死占了彼片星域——眼看数日内又必掀成一场尸横星海大血战！”`
+			choice
+				`	“来则拼他个天翻地覆——必叫那群皇军有来无回！”`
+					goto defeat
+				`	“千万生灵涂炭……当真半丝免战转圜余地俱无？”`
+					goto avoid
+			label defeat
+			`	“硬碰硬固然未必不胜……唯双方百万子弟白骨山积绝非苍生之福！”阿隆多深凝双眸，“眼下正少不了阁下压阵搭这最后一线天梯！”`
+				goto plan
+			label avoid
+			`	“众人倾全力所搏恰恰正是这一线止戈生路——是以非阁下亲往不可！”`
+				goto plan
+			label plan
+			`	“区区一介舰长……究能如何斡旋此局？”`
+			`	“外务渠系耗尽心力替本舰讨得一纸全联邦境内三周通行免战金券——足堪单骑直扑古母星地球踩殿面君再疾驰折返！只要能跨入共和国最高议会堂当面摊开诚意苦劝……或许尚赶得及从鬼门关硬拉回百万命！”`
+			choice
+				`	“单刀闯帝京——直奔太阳系地球便是！”`
+					accept
+				`	“万一纸券背后藏死杀机——老哥当真肯豁出一条性命陪那群天国老爷赌诚意？”`
+			`	“若赌赢这一局能从鬼火炮灰里抢救成千上万冤命……区区一把老骨头何足惜！”阿隆多毫不迟疑催声，“分秒流逝！务于金券作废最后一息前安全重跨我南域星门！”`
+				accept
+	
+	on accept
+		event "fw safe passage starts"
+		event "fw safe passage ends" 24
+	on visit
+		dialog `刚落定<planet>泊道却惊觉载着阿隆多的随行伴舰尚滞于星域外未跳入！速复起飞迎接汇合。`
+
+
+
+mission "FW Diplomacy 1C"
+	landing
+	name "自由世界星际外交使命"
+	description "护载阿隆多径赴海军枢纽<planet>面会最高军将团——通行限期日逼，切取最近捷径飞驰！"
+	source "Earth"
+	destination "New Wales"
+	clearance
+	to offer
+		has "FW Diplomacy 1B: done"
+	passengers 1
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		log "冒死载送阿隆多直入母星地球面呈和平斡旋恳言——惜乎高居九重之共和国议会冷漠狂傲、断然拒绝半步妥协。"
+		conversation
+			`目送阿隆多整冠昂步跨入戒备森严的大理石殿门，枯熬漫长几小时直忧心其已遭暗锁乃至灭口；终究盼得老人踽踽踉跄退回舷梯，满脸死灰绝望连声喟叹：“彻底没指望喽……那四颗贫瘠边星上缴的那点微末税款压根填不平皇军驻守军费一个零头——照算盘本该巴不得趁早甩包袱松手！何苦死硬到底……”`
+			choice
+				`	“……这帮天国硕鼠果真宁打烂整片南天也不肯退半步？”`
+					goto fight
+				`	“莫非天朝真正惊惧者乃是开了妥协先例——怕四方诸省蜂拥效尤分裂塌天？”`
+					goto precedent
+			label fight
+			`	“一针刺穿！”阿隆多悲愤冷笑，“好一群安坐地球暖阁绒椅上、动动手指便轻描淡写签送百万寒士赴火葬场却半分不疼不痒的权贵大人！”`
+				goto next
+			label precedent
+			`	“确然死死死掐在这根面子龙骨上……可大势雪崩早已写在壁上！这帮人冷酷至此——居然连自己手底宣誓死忠之海军官兵死活都毫不在意当成草芥烧！”`
+			label next
+			`	“……这番奔命折腾，果真只好灰溜溜空手打道归巢？”`
+			`	“犹剩最后一线微烛！”阿隆多双目骤闪决绝锐光，“既然朝廷文官没了心肺……趁通行金券未废，老夫定要亲去同真正前线握刀拿炮的帝国皇家海军大将面谈！直扑新奥地利绝密老巢过于招摇引疑，已另约妥彼辈东路重镇<planet>总港秘密接见！”`
+			choice
+				`	“只要尚存万分之一止戈之望……哪怕直踩龙潭虎穴，咱便送您走这遭！”`
+					accept
+				`	“老哥疯了不成？！直愣愣把一艘南军战船开进敌阵全战区头号大基地虎口送食？”`
+			`	“宽心，”阿隆多笃定沉吟，“联邦海军重若性命者莫过于骑士军誉——只要金口立过保单，通行限内必无敢放半炮暗箭者！当然——过点之后便另作别论。”满腹疑云沉重如铅，亦唯有握紧舵杆破风前驱。`
+				accept
+	on visit
+		dialog `刚落定<planet>泊道却惊觉载着阿隆多的随行伴舰尚滞于星域外未跳入！速复起飞迎接汇合。`
+
+
+
+mission "FW Diplomacy 1D"
+	landing
+	name "自由世界星际外交使命"
+	description "即刻载同阿隆多直驰凯返<destination>——通行限秒表如焚，务走绝短航程切莫耽延！"
+	source "New Wales"
+	destination Longjump
+	to offer
+		has "FW Diplomacy 1C: done"
+	passengers 1
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`才稳落<origin>帝国森严铁幕港坪，阿隆多便侧首邀约：“这趟秘密堂会你同我一齐入内旁听——或许会彻改你平生对这身敌军海服的半壁成见。”`
+			`	堂上端坐的四名皇家海军上将令人大出所料：其中一人祖籍竟正是尘土带贫乡，另一人更生于南边陲土、当场坦承若非身着海军金锚制服今日定然正扛枪站在自由阵线一侧！四员大将无不真切同情南方民众苦境，言语之间不仅沉痛哀悼袍泽折损，更对自由民兵每一条鲜血性命抱以深重遗憾悲悯……`
+			`	唯紧接一刻——四位上将却眼神如铁、毫不游移半丝斩钉截铁共声明誓：但凡共和国最高议会正令未撤、勒兵令下，全军便必挥舰血战至最后一兵一弹彻底灰飞烟灭绝不背约溃逃！`
+			`	阿隆多郑重向四名宿敌行礼敬谢其剖心赤诚，随返船叹了一声低语：“该走的路终算一步没漏走绝……眼下惟一所求乃是趁金券未尽平安闯回南界。”`
+				accept
+	
+	on visit
+		dialog `刚落定<planet>泊道却惊觉载着阿隆多的随行伴舰尚滞于星域外未跳入！速复起飞迎接汇合。`
+	on complete
+		dialog `稳停南界港坪仍觉仿若恍隔一世——此生居然真凭单骑闯进地球母巢又全身逃回！阿隆多拱手厚谢随赴议院呈报凶信，临别约定：“不出几小时容我同JJ拍定决战新章，即去港区酒馆与君碰面共图大事！”`
+		event "navy using mark ii ships"
+
+
+
+mission "FW Southern Recon 1"
+	name "潜探东线敌情虚实"
+	description "火速穿掠<waypoints>各关键星区探清帝国驻防大军虚实布阵，随驰抵<destination>向芙蕾雅呈卷汇报。"
+	autosave
+	source "Longjump"
+	waypoint "Rastaban"
+	waypoint "Delta Sagittarii"
+	waypoint "Albaldah"
+	destination "Trinket"
+	to offer
+		has "FW Diplomacy 1D: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		event "fw safe passage ends"
+		conversation
+			`迈入酒吧只见阿隆多同JJ相对闷坐、神色阴沉压抑；触目空出一张座位竟蓦然令人想起往昔每次绝密商策从不缺席的托梅克——自其叛院失宠后……今番将要迎战之血海大战注定彻底少去那位老谋深算战术狂才指点阵图。`
+			`	JJ长舒一口浊气定音：“天意人力皆尽于此……为护四星子民终究避无可避得同皇家主力一决生死！先着一棋即劳烦<first>兄飞掠诸涉变星域摸清敌舰布署虚实——芙蕾雅早已移镇饰品星连夜汇军，探清即径往该星找她汇卷！”`
+				accept
+	on visit
+		dialog phrase "generic waypoint on visit"
+
+
+
+mission "FW Southern Recon 1B"
+	landing
+	name "奇袭盗夺敌军新式电子束"
+	description "设伏击瘫一艘落单海军炮艇强掳拆下一具敌军最新锐高能电子束炮送回<planet>交芙蕾雅逆向拆研！据析最易截获孤舟之海域多半锁定尾宿一或箕宿一。"
+	autosave
+	source "Trinket"
+	destination "Trinket"
+	mark "Alnasl"
+	mark "Wei"
+	to offer
+		has "FW Southern Recon 1: done"
+	
+	on offer
+		log "前沿侦报惊现帝国海军全面列装威能远压重激光的新型高能束炮并增效鱼雷！奉芙蕾雅重托深入敌边狩猎并强拆一门原装实物缴回剖析。"
+		conversation
+			`将全部冒险扫回航行电子全录双手奉呈芙蕾雅，她刚接入主屏速览没过十行便霎时蛾眉紧凝停在半空：“果真出凶物了——联邦舰群竟然大批量列装新一代毁伤兵器！既有当量飙升的重装鱼雷，更有射束炽烈远远凌驾普通重型激光以上的高能陌生光刃……尤其那组激光奇刃，简直教人脊背泛凉！”`
+			choice
+				`	“这岂非狠狠砸平了咱引以为傲、才刚费劲磨出来那手等离子体炮塔之压制筹码？”`
+				`	“……难道眼瞅强敌手握新神兵，这一仗便打消不攻退避啦？”`
+					goto attack
+			`	“话别扯泄气，”芙蕾雅冷哼昂首，“等离子体炮塔远非我军口袋里唯独那张底牌……可老实说叫天国铁甲一直凭数代代差高科技摁着咱们头皮殴打，委实叫人窝火死！”`
+			`	“依军师之谋……眼下先从哪颗螺钉破开局？”`
+			label attack
+			`	“决战横竖绕不开——开火前却必须剥清摸透这套鬼武器的每根底线！我要你专盯敌军装上最新高能电子束的巡逻炮艇下黑手、硬拆剥下一整套鲜活主件拉回本厂解剖！估摸重不过二十到三十吨上下，贵舱怎么也挪腾得出位子——敢领这口虎口拔牙单吗？”`
+			choice
+				`	“海军炮艇平时向来像群狼贴着航母护队成群呼啸——茫茫星海哪头撞得上一条孤悬落单肥鱼？”`
+				`	“巧了！早先暗线缴获战利舱里正压着一具拆妥的帝国新电子束主炮——眼下立即可献予研拆！”`
+					goto gun
+					to display
+						has "outfit (removable): Electron Beam"
+				`	“何须再去苦寻！早先战利堆里现成屯着一套双联新式电子炮塔——即刻搬出来直交工程师剖析！”`
+					goto turret
+					to display
+						has "outfit (removable): Electron Turret"
+				`	“小意思——不出一阵定给您拆根完完整整鲜热原厂炮管扛回来！”`
+					to display
+						or
+							has "outfit (all): Electron Beam"
+							has "outfit (all): Electron Turret"
+					accept
+			
+			`	芙蕾雅低头略加推演盘算点手指：“大股皇军主力母舰全往南边新叛四星压防去了……北疆几处旁支哨道兵力必然捉襟见肘空虚无比！专往尾宿一或者箕宿一那类冷僻星廊蹲伏，绝不难撞上孤身跑讯炮艇。祈祝武运昌隆，船长！”`
+				accept
+			
+			label gun
+			action
+				outfit "Electron Beam" -1
+				set "FW Southern Recon 1B: done"
+			branch end
+			
+			label turret
+			action
+				outfit "Electron Turret" -1
+				set "FW Southern Recon 1B (Turret): done"
+			
+			label end
+			`	“天哪！居然早现成收着原物？真是神兵自天降！立时唤工程老伙计上来卸货！”`
+			`	目送芙蕾雅麾下技师群宛若看见稀世瑰宝般眉飞色舞抬走重炮拆解；芙蕾雅约定待她亲自摸清这台机械每根脉冲线圈底细，便在港区转角小咖啡室邀君叙话决战机宜。`
+				decline
+	on accept
+		event "gunboats in Alnasl"
+	npc
+		government "Republic"
+		system "Alnasl"
+		personality heroic opportunistic staying
+		fleet
+			names "republic small"
+			variant
+				"Gunboat (Mark II)"
+	on enter "Alnasl"
+		unmark "Alnasl"
+	on enter "Wei"
+		unmark "Wei"
+	to complete
+		not "FW Southern Recon 1B (Turret): done"
+	to fail
+		has "FW Southern Recon 1B (Turret): done"
+	on visit
+		dialog `虽已返停<planet>，货仓之中却未见缴回敌方“高能电子束炮”实物！须往尾宿一或箕宿一猎截孤舰击瘫拆取再返。`
+	on complete
+		fail "FW Southern Recon 1B (Turret)"
+		outfit "Electron Beam" -1
+		event "normal in Alnasl"
+		dialog `将辛苦夺归的“高能电子束炮”稳交与芙蕾雅专研小组；技术人员随即转传约信：女军师早候驾于港区小咖啡座深谈。`
+
+
+
+mission "FW Southern Recon 1B (Turret)"
+	landing
+	invisible
+	non-blocking
+	source Trinket
+	destination Trinket
+	to offer
+		has "FW Southern Recon 1: done"
+	to complete
+		not "FW Southern Recon 1B: done"
+	to fail
+		has "FW Southern Recon 1B: done"
+	on complete
+		fail "FW Southern Recon 1B"
+		outfit "Electron Turret" -1
+		event "normal in Alnasl"
+		dialog `将双联“双联电子束炮塔”妥妥交付芙蕾雅研析团队，技师们顺代口传芙蕾雅早已先去港区小咖啡店恭候商议下一步阵策。`
+
+
+
+mission "FW Southern Recon 1B: Alnasl Hint 1"
+	landing
+	source
+		government "Free Worlds"
+		near "Wei" 2
+	to offer
+		has "FW Southern Recon 1B: active"
+	on offer
+		conversation
+			`正驻停<planet>加注跃迁燃料之际，一名面容机警的自由友舰船长悄然走近压声问候：“敢问眼前这位便是正满星空蹲猎联邦新激光奇炮之<last>船长？”`
+			choice
+				`	“正是鄙人——阁下有何密风？”`
+				`	“听您口气莫非恰好攥着彼等巡踪底牌？”`
+					goto information
+			`	“那可恰巧撞上热乎救急线报喽！`
+			label information
+			`	“皆因敌军这套新光束炮实在太过致命凶悍，咱所有潜入北域侦哨小组悉数被迫撤退成了睁眼盲人……天佑自由，幸得尘土带几处地下义友暗传密讯：大批配齐新炮的皇军锐舰正死蹲玉衡同招摇重兵磨刀，且动辄成群大摇大摆穿掠尾宿一！`
+			`	“唯这群铁甲始终未曾跨入天市右垣河中半步——摆明纯系威慑巡防镇住我辈莫乱出爪！是以照今往来大队密度看去尾宿一截单猎炮恐九死一生太嫌凶险；而据闻过尾宿九那边一样防得针插不进……只恨自家手头条条破船皆死钉前防抽不出一艘帮您搭把手！万事保重！”`
+			`	重重致谢这名义气船长金贵急报，对方含笑祝福一番悄身隐入港市人潮。`
+				decline
+
+
+
+mission "FW Southern Recon 1B: Alnasl Hint 2"
+	landing
+	source "Hope"
+	to offer
+		has "FW Southern Recon 1B: active"
+	on offer
+		conversation
+			`灵机一动秘密连回昔日助芙蕾雅埋下隐蔽侦测信标网，静窥出没敌舰谱图——赫然瞥见漫天联邦航船多已列装高能电子束，却个个成编成群呼啸过境根本无从下手；仔细筛剔轨迹规律陡现绝妙空当：主力重编尽往返玉衡与招摇之间……唯独箕宿一方向不时唯有单艘孤零零炮艇往返跑汛！或许潜伏箕宿一恰正天赐截杀孤鱼之猎场！`
+				decline
+
+
+
+mission "FW Southern Battle 1"
+	name "护押全新秘战主力出厂"
+	description "火速飞往<planet>秘密船坞接出尚未公开亮剑之全新实验重主力战舰编队，全程铁腕护航拉回饰品星集结！" 
+	source Trinket
+	destination Zug
+	to offer
+		has "FW Southern Recon 1: done"
+	to accept
+		or
+			has "FW Southern Recon 1B: done"
+			has "FW Southern Recon 1B (Turret): done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`此星素以绝美风光名动寰宇，空港内外林立着数不尽格调高雅观光咖啡雅座；于巷深一间静谧小店碰见早已等候多时的芙蕾雅。“实在万谢冒死替咱们抓活一只稀世标本归来！”女军师放下热杯微叹感慨，“典型天国巅峰精工造物——能效转换比远甩开咱们自造破铜烂铁好几道街区、内构严谨精巧到实验室那批老工匠一边拆解一边由衷惊叹哑口无言。”`
+			choice
+				`	“敢问军师——面对挂上这等神炮之敌舰，实战操舵可有半着克敌窍门？”`
+					goto advice
+				`	“咱自家造船厂可有几分指望照葫芦硬仿拆出批量自主电子束量产？”`
+					goto reverse
+			label advice
+			`	“妙处恰好留着一线死门！”芙蕾雅唇角泛起一丝精准算计的笑痕，“它有效光刃射程恰好比我军‘双联等离子体炮塔’短出极微一截！只需操舰大师死死卡准距离边界玩弄风筝拉扯——白白拿灼热等离子球烫死对方而敌光刃愣是舔不着你甲板半分！即将引爆的大血战里这招保准顶大用！”`
+				goto battle
+			label reverse
+			`	“远水难救近火哩，”女工程师苦摇首，“咱连普通重激光最起码之精密聚光镜片工艺都尚未尽数啃透呢……开战钟声敲响之前妄想仿造这跨代奇械，纯属痴人说梦。”`
+			label battle
+			`	“由此观之……朝野上下当真铁心准备发兵强撼联邦大海军？”`
+			`	“已是背崖无路可退！”芙蕾雅面色斩铁般冰硬，“和平请愿门敲破依然吃了一鼻子灰……此刻若显半毫畏缩拿不出铁血护佑新投四星之气魄战力，莫说后来者寒心止步，连旧日盟友都要动摇倒戈复投帝阙！”`
+			choice
+				`	“既已破釜沉舟——此躯此舰早磨锋拭甲待命开杀！”`
+				`	“平生绝不愿再闻骨肉相残炮火……唯大势既绝最后微光，为守万民微诺，咱便豁命奉陪！”`
+			`	“深谢这股脊梁铁气！”芙蕾雅深深点头，“启战之前尚须抓回咱真正压箱底的那手奇谋镇场！早先提过咱军中另攥着一张绝密底牌：乃‘南境造船厂’呕心沥血赶造之破天荒庞大决战舰级——专以正面抗衡帝国‘海军巡洋舰’而生！无奈时紧至今厂内仅仅下水完工区区三艘原型巨舰……须劳驾亲赴楚格护接这三头猛兽凯返本阵，一待入列即举旗出征！”`
+				accept
+
+
+
+mission "FW Southern Battle 1B"
+	landing
+	name "护押全新秘战主力出厂"
+	description "全程戒严押护这一支南境秘密赶造出炉的试验级新锐重舰群安抵<destination>前线。"
+	autosave
+	source Zug
+	destination Trinket
+	to offer
+		has "FW Southern Battle 1: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		event "flamethrower available" 10
+		conversation
+			`才停妥<origin>，南境造船厂总督办亲自赶来迎请并引领径闯入最深处一座特密遮蔽巨型总装机库——整座号称南境最大龙门船坞居然明显显得过于逼仄狭窄！一尊庞然巨铁兽几乎顶满天棚四壁，四周龙门巨臂焊架暨维修栈道竟连勉强侧身的缝隙都要硬挤出来！`
+			`	“倾见我南境造舰史上空前庞然巨无霸——‘无畏战列舰’！”督办傲然昂首，“苦熬日夜全系才仅仅堪堪造就区区这三只原型铁兽！”凑近瞻仰果觉摄魄惊魂：吨位阔度几乎与海军巡洋舰等齐、浑身形制则宛似刚健堡垒护航战舰融合重装商舰般厚实凌厉！待君惊叹过足眼瘾后又被领至外坪，但见三尊并排蹲伏的无畏巨舰脚下居然还紧伴排立着五只衬托得犹如蚂蚁般渺小的“怒火战机”。你奇道：“这五条轻量小家伙……竟亦编入决战主力去啃皇家铁甲？”`
+			branch untested
+				not "FW Flamethrower 2: done"
+			`	“岂止混数——浑身皆挂着喀拉兹控制论那位大狂才‘巴米’老兄得意口夸您老亲身替他试射开光过的魔改怪炮呢！”总办失笑，“实话咱厂老家伙谁也没敢亲眼见它实战开胃过，唯狂人拍胸脯担保这玩意绝对叫那帮帝国大铁船吃尽苦头！”`
+				goto end
+			label untested
+			`	“确然精锐奇兵！”总办忍不住乐笑摇头，“每一架鼻尖全焊着喀拉兹狂才爱德华前些日疯魔捣腾出来的怪杀器——那老疯子自吹量产不远，居然给宇宙战机强塞进‘燃料喷火器’！虽未尝亲睹真在虚空点起火龙何等壮烈……疯老头赌死它绝逼烤爆帝国船！”`
+			label end
+			`	郑重谢辞督办随即集合起这支寄托着整邦孤注一掷希望的奇兵各船长，立阵起帆护带三巨头五火娃凯返饰品星大本营！`
+				accept
+	
+	npc accompany save
+		government "Free Worlds"
+		personality timid escort
+		ship "Dreadnought" "F.S. Sequoia"
+		ship "Dreadnought" "F.S. Sitka"
+		ship "Dreadnought" "F.S. Rosewood"
+		ship "Fury (Flamethrower)" "F.S. Montag"
+		ship "Fury (Flamethrower)" "F.S. Faber"
+		ship "Fury (Flamethrower)" "F.S. Beatty"
+		ship "Fury (Flamethrower)" "F.S. Mildred"
+		ship "Fury (Flamethrower)" "F.S. Clarisse"
+	
+	on visit
+		dialog "虽抵<planet>落地，身后护航决战编队尚有伴船落单滞外！即刻复飞迎集全数归阵后再行降落。"
+	
+	on complete
+		dialog `统率整编奇袭新舰巨阵完美安降<planet>停坪！立步港区会晤军师芙蕾雅部署总攻奇谋。`
+
+
+
+event "battle for Rastaban"
+	"reputation: Republic" = -1000
+	system Rastaban
+		fleet "Small Free Worlds" 10000
+	system Lesath
+		fleet "Small Southern Merchants" 800
+		fleet "Large Southern Merchants" 1600
+		fleet "Small Free Worlds" 800
+		fleet "Large Free Worlds" 1100
+	system Sargas
+		fleet "Small Southern Merchants" 600
+		fleet "Large Southern Merchants" 2500
+		fleet "Small Free Worlds" 1000
+		fleet "Large Free Worlds" 1500
+
+mission "FW Southern Battle 2"
+	name "强突天棓三决死击敌"
+	description "毫厘不误直奔<system>恒星系务必于<day>大限当口合阵参战！务必全歼或瘫伏星系内所有抵挡联邦舰船。"
+	source Trinket
+	destination Dancer
+	clearance
+	to offer
+		has "FW Southern Battle 1B: done"
+	deadline 3
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		log "大战箭在弦上！本军即将倾力扑攻新近请盟却遭重军死锁之天棓三星系——南境初试锋芒之新锐重舰‘无畏战列舰’亦将此战首现锋镝、剑指皇家主力！"
+		event "battle for Rastaban"
+		conversation
+			`再入小咖啡室只见芙蕾雅眼眶乌青憔悴、分明已苦熬连日几未合眼。“实在难以相信……转眼又一脚踏进一场血浪涛天的会战死局，”她握紧温杯沙哑低叹，“私心直盼最后一秒天国军令退兵让我辈免遭相残——终归是一场虚梦。”`
+			choice
+				`	“那班地球议院老爷怎可能容前线放枪而退、自抽脸皮？”`
+				`	“皇家将士那股死守骑士军誉的倔劲……平日看似铮铮铁骨令人钦敬，摆在此刻死局前却实在恼人得紧。”`
+			`	“确系如此，”芙蕾雅振起精神沉声吩咐，“惟据阿隆多先时带回口风，若咱们亮出绝大碾压威势使彼等自明大势无挽，皇军倒也顺理成章得以保全军誉全师择机退撤……因此一朝发现敌舰显出鸣金跃逃意象，千万手下留情放条归路莫赶尽杀绝！虽则看这架势——这一仗必系极其难啃硬仗。”`
+			`	“决战合围之计究作何排定？”`
+			`	“南境刚下水的三头巨兽战阵直归君一手率领发难，”芙蕾雅点指全息星海合击箭矢，“各部别路分舰正由其他诸将分别潜跃包抄，务求同分同刻准时齐啸合围天棓三！千万半息莫绕远迟滞——自此拔锚全速直扑！大胜而归，船长！”`
+				accept
+	
+	npc
+		government "Free Worlds"
+		personality heroic disables escort
+		ship "Dreadnought" "F.S. Sequoia"
+		ship "Dreadnought" "F.S. Sitka"
+		ship "Dreadnought" "F.S. Rosewood"
+		ship "Fury (Flamethrower)" "F.S. Montag"
+		ship "Fury (Flamethrower)" "F.S. Faber"
+		ship "Fury (Flamethrower)" "F.S. Beatty"
+		ship "Fury (Flamethrower)" "F.S. Mildred"
+		ship "Fury (Flamethrower)" "F.S. Clarisse"
+	
+	npc
+		system Rastaban
+		personality heroic uninterested staying disables
+		government "Free Worlds"
+		fleet
+			names "free worlds capital"
+			variant
+				"Falcon (Plasma)"
+				"Osprey" 2
+		fleet
+			names "free worlds capital"
+			variant
+				"Falcon (Plasma)"
+				"Osprey (Missile)" 2
+		fleet
+			names "free worlds capital"
+			variant
+				"Falcon (Heavy)"
+				"Osprey (Laser)" 2
+		fleet
+			names "free worlds capital"
+			variant
+				"Falcon (Plasma)"
+		fleet
+			names "free worlds capital"
+			variant
+				"Bastion" 2
+		fleet
+			names "free worlds capital"
+			fighters
+				names "free worlds fighters"
+			variant
+				"Skein" 2
+				"Finch" 12
+		fleet
+			names "free worlds capital"
+			variant
+				"Falcon" 2
+	
+	npc evade
+		system Rastaban
+		personality heroic uninterested staying
+		government "Republic"
+		fleet
+			names "republic capital"
+			fighters
+				names "republic fighter"
+			variant
+				"Carrier (Mark II)"
+				"Lance" 8
+				"Combat Drone" 6
+		fleet 3
+			names "republic capital"
+			fighters
+				names "republic fighter"
+			variant
+				"Cruiser (Mark II)"
+				"Combat Drone" 4
+		fleet 3
+			names "republic small"
+			variant
+				"Rainmaker (Mark II)" 2
+		fleet 2
+			names "republic small"
+			variant
+				"Gunboat (Mark II)" 3
+		fleet 2
+			names "republic small"
+			variant
+				"Gunboat (Mark II)" 2
+	
+	on visit
+		dialog `才降<planet>却见外空战圈仍悬巡未溃帝国海军战船！岂能独苟于下——立刻起飞决扫敌寇！`
+	on complete
+		event "fw southern expansion"
+
+
+
+mission "FW Southern Battle 3"
+	landing
+	name "扫清天棓三毗邻残敌"
+	description "迅捷清扫毗邻天棓三周边星门，确证此前占防军残余悉数退回北界；若逢溃逃敌舟，遵令予放勿追。"
+	autosave
+	source "Dancer"
+	to offer
+		has "FW Southern Battle 2: done"
+	waypoint Girtab
+	waypoint Albaldah
+	waypoint "Delta Sagittarii"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		log "历经血火狂战终于一举将帝国海军主力驱逐出天棓三！和谐星、舞者星、新波特兰暨新印度自此扫尽铁枷正式并入自由世界宏图！"
+		conversation
+			`方刚胜利凯落<origin>，立刻加密电报芙蕾雅：天棓三己方全胜克定！“振奋千古！”女军师隔频欣声旋即传下追击指令，“然斩草除根务须察明周边星廊确亦尽数撤防空净——抽点几条轻快巡船横掠箕宿二同建三一巡到底，大队战舰尽留舞者星整修清伤并看押大批俘虏。”`
+			choice
+				`	“巡掠途中万一复撞上残留帝国舰影，当斩抑或放？”`
+					goto patrol
+				`	“这回俘获如此海量大群皇军官兵……朝廷究欲作何妥处？”`
+					goto prisoners
+			label patrol
+			`	“但凡见其夹尾狼狈向北溃逃即绝勿追打，”芙蕾雅吩咐，“若撞上竟犹留蹲强悍硬茬主力便迅报舞者星汇大阵合击！与此同时我已急请阿隆多秘密再通联邦上将线——看看能否拿这满舱帝国俘虏一口气赎换卡佳平安生归！”`
+				goto katya
+			label prisoners
+			`	“实在祈望拿这一把重筹码彻底赎回战起迄今我军所有受拘将士……”女军师眼里透出罕见软意，“——首当其冲自然正是卡佳！”`
+				goto katya
+			label katya
+			`	“……陷落深监数月杳绝音信——卡佳当真尚存人间？”`
+			`	“必无疑问！手中攥稳这几百条皇家官佐之命岂非最铁硬的谈换底牌？快去扫清周边回师——盼待君凯旋之际好音早先落停！”`
+				accept
+	
+	npc
+		government "Republic"
+		personality fleeing uninterested
+		system "Delta Sagittarii"
+		fleet "Large Republic" 2
+	npc
+		government "Republic"
+		personality fleeing uninterested
+		system "Girtab"
+		fleet "Large Republic" 2
+	npc
+		government "Republic"
+		personality fleeing uninterested
+		system "Albaldah"
+		fleet "Large Republic" 2
+	
+	on visit
+		dialog phrase "generic waypoint on visit"
+	on complete
+		dialog `箕宿二、建三两翼星域已稳妥巡察尽净——即刻返聚舞者星港区晤见芙蕾雅！唯盼耳际迎入卡佳赎归捷讯……`
+
+
+
+mission "FW Southern Prisoners - Release"
+	name "全释敌俘以换信义"
+	description "谨秉信义主动解俘遣还这一大队海军俘虏安返<destination>而非打入丁当牢城，冀换卡佳释返暨休兵微光——通行金券将于<day>作废！" 
+	source Dancer
+	clearance
+	destination "New Iceland"
+	to offer
+		has "FW Southern Battle 3: done"
+	to fail
+		has "FW Southern Prisoners - Keep: done"
+	deadline 7
+	
+	on offer
+		conversation
+			`寻见芙蕾雅暨阿隆多正默立于一座严加看守巨大停机库外：库内密密匝匝坐押着数百名面色苍白之帝国海军落魄官佐及工兵。阿隆多见面先沉声吐实：“早先联络海军上将群确获覆音——卡佳竟然根本不在皇家军权麾下，而死锁在帝国情报秘署深监！跨衙捞人调卷手尾冗烦恐耗数礼拜……唯诸大将拍胸金口毒誓：但凡我方此刻先行释归这群全舰俘众，彼辈倾尽将权亦必在短日内担保完好赎出卡佳送归！”`
+			choice
+				`	“白白放虎归山万一口头翻脸赖账——咱们岂非鸡飞蛋打？”`
+				`	“一手交人一手交货方是铁则——何不牢扣俘营直至卡佳双脚稳踩南土为止？”`
+			`	芙蕾雅疲倦长叹：“阿隆多赌信那群上将拿海军荣誉比头颅更重、绝不食言；我却心里直打鼓——即便上将有心守信，万一冷酷嗜血的情报黑署死咬门户绝不放人，岂不叫咱满盘空欢喜？”`
+			`	阿隆多不退寸步恳切辩言：“可换翻半面棋看：倘然我等慷慨先行按约立誓释放满营官兵展现天阔信义，绝对一举狠推近了整场战争和平休兵门槛——总比再眼看成万健儿在火海化灰强过百倍罢！”`
+			`	“偏巧老帅JJ此刻正秘赴绝密暗线无从连线请断……”芙蕾雅望向一侧无奈耸肩，“偏偏事急此刻非马上落锤决断不可！”`
+			`	“二票僵死难下，”阿隆多转眸郑重望定你，“此局最终一锤乾坤之决断一票，兹交全由阁下裁定！”`
+			choice
+				`	“……竟把全邦兴衰筹码掷落我一肩裁夺？”`
+			`	“押俘整支护舰阵悉托付你掌舵领飞，同时早先讨妥一礼拜免攻安全券！”阿隆多点指星图一侧，“若深信应当坦荡放归立信以搏一线止戈求和之光，径把船队护还<planet>交人！”`
+			`	“而倘若君宁信死拿重质护命要紧——非见卡佳安然生还决不撒手放虎，”芙蕾雅冷指出另一方暗星，“便直接把这批硬筹码押锁进‘丁当牢城’去！此意明彻否？”`
+			`	千钧重担沉然坠落双肩——世道两难岂有任何轻巧圣手定解！肃然致谢二人托付信重后，默默步赴停坪整备押俘大舰启航。`
+				accept
+	
+	on accept
+		event "fw safe passage starts"
+		event "fw safe passage ends" 7
+	
+	npc accompany save
+		government "Escort"
+		personality timid escort
+		ship "Blackbird (Prisoner Transport)" "F.S. Charity"
+		ship "Blackbird (Prisoner Transport)" "F.S. Good Hope"
+		ship "Blackbird (Prisoner Transport)" "F.S. Stoutheart"
+		ship "Blackbird (Prisoner Transport)" "F.S. Nightingale"
+		ship "Blackbird (Prisoner Transport)" "F.S. Turtledove"
+	npc
+		government Republic
+		personality staying uninterested
+		system "Kaus Borealis"
+		fleet "Large Republic" 4
+	
+	on visit
+		dialog "虽抵<planet>落地，身后护航决战编队尚有伴船落单滞外！即刻复飞迎集全数归阵后再行降落。"
+	
+	on complete
+		karma ++
+		log "手握天棓三百余皇军俘兵生杀决断之权，权衡良久毅然择了依誓先释返归——惟盼这份坦荡骑士信义足能在血海尽头唤回丝缕和平曙色。"
+
+
+
+mission "FW Southern Prisoners - Keep"
+	name "死押皇军重质入牢待赎"
+	description "严拒空口许诺！押锁这一大队海军官俘直投丁当牢城深矿铁狱——一天未见卡佳归返，绝不放松半分！" 
+	source Dancer
+	destination Clink
+	to offer
+		has "FW Southern Battle 3: done"
+	to fail
+		has "FW Southern Prisoners - Release: done"
+	
+	on complete
+		karma --
+		event "fw prison on Clink"
+		log "就天棓三战俘去留独排信义软议，毅然择定严锁丁当牢城矿狱作筹码抵命——惟愿卡佳安然且能趁势稍削帝国锐兵锋气。"
+
+
+
+mission "FW Southern Prisoners - Released"
+	landing
+	name "凯返舞者星复命议局"
+	description "飞返舞者星面呈芙蕾雅与阿隆多——明告吾已决断放还全体皇军战俘换取后义。"
+	source "New Iceland"
+	destination Dancer
+	to offer
+		has "FW Southern Prisoners - Release: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`仅仅隔夜之间<origin>竟已骤蜕作遮天蔽日的帝国海军前沿总大营——铺天盖地巨船铁流涌塞天门令人喘不过气。你依誓妥交归全数已发誓永不再开火对抗自由世界的皇军获释官佐；正值搬卸之际，早先有过一面剖心之缘的四员海军上将之一亲自踏出队列微喟赞道：“瞧瞧这一队列崭新‘守誓者’义弟兄们呵……实在不小一片风潮！”`
+			choice
+				`	“……何谓‘守誓者’？”`
+			`	“正是数月前蒙阁下仁义发誓纵归那首批降卒！皇军照章绝不令彼辈违誓上南线相杀，统统转派北荒巡辑海盗防线去了。”`
+			`	“……皇军上下竟然真个如斯铁骨板正、死守口头上向敌军立过的不战清誓？”`
+			`	“军无戏言——当年铁口掷地立下大誓岂容反悔儿戏！”诚然隐隐知觉政海旋涡岂能真这般干净单纯，亦懒得当场拆破点破这位老将坦率胸襟。临返辞升船之前上将郑重承诺：“静候佳音足矣！雷诺兹小姐近一两周内必由专舰完好接抵移交还贵邦。”`
+			`	唯愿老天保佑这句军誉千金不碎……该返航向芙蕾雅与阿隆多汇报此行并共议下步奇筹矣！`
+				launch
+	
+	npc accompany save
+		government "Escort"
+		personality timid escort
+		ship "Blackbird" "F.S. Charity"
+		ship "Blackbird" "F.S. Good Hope"
+		ship "Blackbird" "F.S. Stoutheart"
+		ship "Blackbird" "F.S. Nightingale"
+		ship "Blackbird" "F.S. Turtledove"
+	npc
+		government Republic
+		personality staying uninterested
+		system "Kaus Borealis"
+		fleet "Large Republic" 4
+	
+	on visit
+		dialog "虽抵<planet>落地，身后护航决战编队尚有伴船落单滞外！即刻复飞迎集全数归阵后再行降落。"
+	on complete
+		set "fw delivered prisoners"
+
+
+
+mission "FW Southern Prisoners - Kept"
+	landing
+	name "凯返舞者星复命议局"
+	description "返抵舞者星面向芙蕾雅与阿隆多呈覆：全批皇军俘众已押入丁当牢城严加看管！" 
+	source Clink
+	destination Dancer
+	to offer
+		has "FW Southern Prisoners - Keep: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`亲督守卫将满舱海军官俘锁送进幽暗森冷的丁当牢城星际矿狱严控候赎——一日未见卡佳生影，一日休想妄动！旋即收舵返舞者星复命共商战局。`
+				accept
+	on complete
+		set "fw delivered prisoners"
+
+
+
+mission "FW Southern Break"
+	landing
+	source Dancer
+	autosave
+	to offer
+		has "fw delivered prisoners"
+	
+	on offer
+		log "激烈战潮又告一段落暂入休整冷期——正合适趁这难得清暇跑商攒些厚实本钱换造铁甲巨舰预备下一场更大风浪！"
+		event "fw occupying the north" 50
+		event "Deep memorial expansion 1"
+		"salary: Free Worlds" >?= 2100
+		conversation
+			`落定舞者星将押交处置经过详报阿隆多与芙蕾雅。“目下防局初稳，咱们下一步欲朝何方进发？”`
+			`	芙蕾雅伸展了一下久僵肩膀吐了口长气：“实在期盼这漫天炮烟暂先消停个一阵半载罢！我辈须死死坐镇此处防死天国发狠扑袭反扑——一面照旧苦盼地球那群议士总算睁眼开窍点、顺水答应和平罢兵。您呢——大可趁这久违空挡撒欢飞出去老老实实重操旧业跑跑客货运、砍砍散盗多攒些银库家底！风起局变之日咱自发急电宣唤。”`
+			choice
+				`	“如此极好——正好趁空休整修甲攒银，静候捷音再会！”`
+					goto salary
+				`	“当真全军上下半件急须效劳之军差亦寻不出来？”`
+			`	阿隆多微笑按住你肩头：“旁个角落兴许仍有各色需要搭手帮衬的民间熟人寻上门……至于最高理事会，眼下唯一奇策恰恰就是‘沉心熬等’。千万别妄想咱丝毫淡忘阁下盖世血勋！大伙真心唯盼至少这几个平安月色里人人总算能暂且放下刀枪……像个活生生寻常人般踏踏实实过几日安生岁月。”`
+			
+			label salary
+			branch end
+				not "FW Pirates 4.1: offered"
+				not "event: fw stripped of service"
+			`	“动身前尚有一桩好事告慰！”芙蕾雅莞尔含笑补呈，“经此连场忠烈血功，参议院已下旨彻底抹销前罚恢复您原阶全部薪俸——即日起日领军俸仍归原数 2,100 信用点分文无短！”`
+			
+			label end
+			`	阿隆多颔首挥别：“但凡世道重新闹出风云大戏……头一位即唤君重披征甲！”`
+				decline
+
+
+
+mission "FW Southern Break Ends"
+	name "星夜急归<planet>归建主力"
+	description "火急全速飞抵<destination>归建自由世界主力总阵——战机稍纵即逝！"
+	landing
+	source
+		near Rastaban 1 100
+	destination Dancer
+	to offer
+		has "event: fw occupying the north"
+		not "FW Northern 1: offered"
+	
+	on offer
+		conversation
+			`才平稳降抵<origin>停坪，加密机即急吼一声亮起芙蕾雅紧急密谕：“问安，<last>船长！祈盼阁下前段闲暇妥善整装养锐尽足——盖因咱们转眼便要再度一头扎入滚烫风云眼心矣！事急万分绝密，请务必火急飞赴舞者星主力大阵合会！”`
+				accept
+
+
+
+mission "FW Northern 1"
+	landing
+	name "挥师北拓连纳三国归盟"
+	description "亲统重舰护驾阿隆多挥师北掠，依序穿扫<waypoints>直压进<destination>，务趁皇军未及封锁前抢定三星正式易帜归盟！"
+	autosave
+	source "Dancer"
+	destination "New Tibet"
+	waypoint "Alphecca"
+	waypoint "Seginus"
+	clearance
+	to offer
+		has "event: fw occupying the north"
+	passengers 1
+	blocked `芙蕾雅飞信催命般传来：“船长，舱内但凡匀出给阿隆多先生的一席下榻客床，便立时起驾来会！”此刻全舰满铺无余，须先清出空铺方得启行。`
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		log "北境风云剧变——克拉克星、新西藏暨新荷兰三颗举足轻重星界相继密决脱离帝国并投入自由世界大旗！"
+		conversation
+			`方降舞者星只见全港杀气震霄：一箱箱沉重实弹导弹鱼雷正源源推进各大主力战舰发射槽，地勤机师急奔如梭！好不容易在指挥塔下觅见神色匆遽的芙蕾雅暨阿隆多急问大故。`
+			`	“又有三颗重量级星邦秘密遣使来誓归投！”阿隆多眉目振奋紧锁，“前次教天国嗅到风声先堵死了天棓三吃尽苦头——今番咱务必闪电抢先赶在皇家重舰压顶前先把旗子稳插进港！”`
+			`	芙蕾雅接指沙盘定阵：“现集齐全盘最锐战船尽拨阁下领飞——带同阿隆多横扫穿贯<waypoints>诸星关、一步直下抢降<destination>！若赶在北廷来得及抽兵援堵前先降<planet>落笔成定，则北境大门洞开！途中凡逢拦截共和舰船一律轰退不留！”`
+				accept
+	
+	npc
+		government "Free Worlds"
+		personality heroic escort
+		fleet "Large Free Worlds" 3
+	npc
+		government "Republic"
+		personality fleeing uninterested
+		system "Wei"
+		fleet "Large Republic" 2
+	npc
+		government "Republic"
+		personality fleeing uninterested
+		system "Seginus"
+		fleet "Large Republic" 2
+	npc
+		government "Republic"
+		personality fleeing uninterested
+		system "Alphecca"
+		fleet "Large Republic" 2
+	
+	on visit
+		dialog phrase "generic waypoint on visit"
+	on complete
+		event "fw northern expansion"
+		dialog
+			`才稳降地面阿隆多便箭一般飞步窜下舷梯急奔<planet>总督官邸“趁那群文官没翻悔变卦前把归盟铁契死死画押锁牢！”临别嘱你一小时后回港区酒肆碰面细聊。`
+
+
+
+mission "FW Northern 2"
+	name "清扫北疆潜谍重会芙蕾雅"
+	description "北拓三国既安归旗号下，立即驰返<planet>迎回芙蕾雅，共同掘毁帝国海军早已暗嵌于尾宿一暨周边各星的密谍听风眼！"
+	source "New Tibet"
+	destination "Dancer"
+	to offer
+		has "FW Northern 1: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`独坐港区酒廊小酌候归，身上那套青绿徽章自由军制服早已暗暗吸聚了全堂四方炽热打探目光——几位汉子趁路过悄悄朝你眨眼竖指暗赞，然终归无半个人真敢凑坐同桌共饮：毕竟若来日自由军守不住这颗边境新附星，谁也不想在联邦复辟黑账上挂名当“第一批迎贼逆民”。`
+			`	良久阿隆多风尘仆仆步入却一把轻拍你肩：“走，站外面凉风里清净深谈。”虽满眼熬红疲倦，眉宇犹稳健沉着。`
+			choice
+				`	“内堂交涉可还顺手妥当？”`
+				`	“几张盟书总算稳稳落了印？”`
+			`	“悉数稳妥拍死啦，”阿隆多迎风长叹，“唯独一口气陡吞六颗新版图星邦……私心隐隐惧怕咱这点兵力摊得太薄吞撑爆肚！待皇家主力从天棓三那记狠创缓过血气反手重砸过来时，防线牵长百倍，更难料其第一记霹雳究会劈落何星！”`
+			`	“防既重若泰山……下一步先行抓哪端稳脚？”`
+			`	“必须急调主力主力压北布防！”阿隆多深皱眉，“然而我拿老命打包票：昔日皇军退走之前必定早已在希望星连同这片星区诸要星地下埋了大把远程秘密监测暗耳！若调大军过来岂非光溜溜脱光了在人家望远镜底下列队排演？欲把全境暗桩斩草掘根一个不漏，天字第一号专家唯有精研波段传感之芙蕾雅！即刻驰返舞者星接她北上扫雷！”`
+			choice
+				`	“包在我身！待迎回女军师一并拔光敌人耳目便是。”`
+					accept
+				`	“……咱单飞往返这遭，不怕北边皇军趁我抽走主力先猛扑咬死舞者防线之外的新防？”`
+			`	“岂有不惧？”阿隆多苦笑，“唯刚刚同JJ深核战损报——彼辈大创未愈、近期难轻动大军；更况只要一举踹瞎天国在北域所有的远程侦耳使敌变成彻头彻尾瞎子，这股威慑慑服之力绝对远胜把贵舰多摁在这里守十天！”`
+			`	“主意既稳若磐石——鄙人立刻动身迎接芙蕾雅北来！”`
+				accept
+
+
+
+mission "FW Northern 2A"
+	landing
+	name "巡清希望星敌谍暗桩"
+	description "接引芙蕾雅亲至<planet>细筛频谱波段，捣碎一切隐藏皇军秘密侦测基地！" 
+	source "Dancer"
+	destination "Hope"
+	to offer
+		has "FW Northern 2: done"
+	passengers 1
+	blocked "继续此番北上扫雷必先挪出一张空余铺位供芙蕾雅随行——快去清理好舱铺再回来起航。"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`才稳泊港坪，芙蕾雅早拎一只紧凑小衣箱步上舷梯：“军情燃眉休辞烦文——立刻升帆！首站铁钉死盯<planet>，前番早抓现行敌军确曾于彼星冰原鬼祟埋桩！”`
+				accept
+	on visit
+		dialog `落地<planet>始觉护带芙蕾雅的随行伴舰尚滞于星系外未跳入！速复起飞候迎入阵。`
+
+
+
+mission "FW Northern 2B"
+	landing
+	name "清剿克拉克星敌侦耳"
+	description "护载芙蕾雅最后细巡<planet>巍峨群山，确证敌人从未布设监听黑眼。"
+	source "Hope"
+	destination "Clark"
+	to offer
+		has "FW Northern 2A: done"
+	passengers 1
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`战船刚切近轨道，芙蕾雅便娴熟抢占舰桥传感主台一通快如飞弦拨调——连你这个老舰长竟都从未识破那堆隐蔽底层的频段滤波秘钮究竟有啥门道！全神贯注间浑身散发着纯粹顶尖工程学者之冷静光辉，蓦地教人猛然记起她原本不过一名埋首线路板的工科研究员……今朝却能临危受命在最高理事会顶起半壁钢铁风云，实令人生出由衷肃然钦敬。`
+			`	“全揪出来了——整整八只潜暗鬼桩！”女工程师长出一气停指主屏，“内里甚至藏着只险些瞒过本座、深深冰冻在十米积冰厚层之下专当隐秘中继核心的死桩！”随指点坐标划亮在航图之上，你驾船依序抵近逐一轰成焦灰。“最犯愁一处硬坎算彻底拔尽！稳妥见长，另几颗新归附星系同样须遍犁一遍才放心——下一站直指<planet>！”`
+				accept
+	on visit
+		dialog `落地<planet>始觉护带芙蕾雅的随行伴舰尚滞于星系外未跳入！速复起飞候迎入阵。`
+
+
+
+mission "FW Northern 2C"
+	landing
+	name "扫毁新荷兰城中秘讯桩"
+	description "护载芙蕾雅最后细巡<planet>巍峨群山，确证敌人从未布设监听黑眼。"
+	source "Clark"
+	destination "New Holland"
+	to offer
+		has "FW Northern 2B: done"
+	passengers 1
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`又是如法施展开一番出神入化传感黑技，芙蕾雅果然又硬生生从喧沸人波噪声里捞出一根暗线发射源：“居然堂而皇之藏死在繁华主城中心区！”女军师拔键叹笑，“空中丢炮非炸塌半条街不可——唯有靠两条腿拎枪潜进去亲手拧熄。”`
+			choice
+				`	“藏城央深穴……怕不怕蹲着重兵暗哨埋伏？”`
+					goto guard
+				`	“既能真刀实枪大闹城巷——容小弟顺手拎齐最顺手老步枪兼大捆烈性雷！”`
+					goto guns
+			label guard
+			`	“确防万一不敢大意，”她微微颔首，“挂好轻械护身总归妥当。唯热成像屏里整座仓房半分活人体温红斑俱无……以帝国军方护犊旧性子，想来断不至于蠢到丢几条活口孤军困在这儿送我方活抓。”`
+				goto destroy
+			label guns
+			`	“慢着疯汉收手！”芙蕾雅急忙喝止哭笑不得，“前脚刚费九牛二虎哄妥这颗星球和平入盟，莫一转身先把人家整片工业区轰上天放焰火呀！眼下全房半点活人热源俱无，拎着随身佩枪防防黑狗足矣。”`
+			label destroy
+			`	戒备十足摸近这座早荒芜多年老旧铁皮仓库，一脚飞踹掀碎朽门冲入——果然如女师料定空无鬼影！芙蕾雅熟练切熄发讯器随即欣然邀你动手一道拆卸打包成摞精密仪匣扛返战船：“天下头等快乐之事无非白白拆解摸遍皇家军工黑盒……全扫毕矣！直飞最后一站<planet>！”`
+				accept
+	on visit
+		dialog `落地<planet>始觉护带芙蕾雅的随行伴舰尚滞于星系外未跳入！速复起飞候迎入阵。`
+
+
+
+mission "FW Northern 2D"
+	landing
+	name "遍历新西藏山峦验空敌讯"
+	description "护载芙蕾雅最后细巡<planet>巍峨群山，确证敌人从未布设监听黑眼。"
+	source "New Holland"
+	destination "New Tibet"
+	to offer
+		has "FW Northern 2C: done"
+	passengers 1
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`贴着<origin>云海山脉反反复复低空盘旋耙梳良久，芙蕾雅直瞪频谱仪愣是未捕捉半丝联邦人为发波痕迹，终于关停叹服收手：“这偏僻荒村远离中枢——敌军欲扑这头早先便必由玉衡或招摇两扇前门闯过，难怪懒得白耗人力在此埋耳！扫荡彻底大功告成，回转新西藏跟阿隆多交差合兵！”`
+				accept
+	on visit
+		dialog `落地<planet>始觉护带芙蕾雅的随行伴舰尚滞于星系外未跳入！速复起飞候迎入阵。`
+
+
+
+mission "FW Northern 3"
+	landing
+	name "送芙蕾雅抵楚格督产巨舰"
+	description "直护女军师芙蕾雅凯返<destination>大型船坞亲自坐镇督导工艺，加速无畏战列舰批量出坞！" 
+	source "New Tibet"
+	destination "Zug"
+	to offer
+		has "FW Northern 2D: done"
+	passengers 1
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		log "楚格重造船厂产线竭尽全速却仍深陷扩能瓶颈——迄今区区寥寥数艘无畏战列舰下水，芙蕾雅专程赴任总管调度力求翻倍产能！"
+		conversation
+			`方刚贴近<origin>高空，芙蕾雅已迅如闪电顺路再揪出两只遗留海军潜听桩，即刻传信召派当地民兵去砸了个稀巴烂；落地之后阿隆多快步登舰落座密商整局后续大谋。`
+			`	“十有八九这半壁战区的敌暗耳已经尽数拔清挖干净了，”芙蕾雅松口大气微笑报告，“自此我大军纵横腾挪绝不必再提心吊胆走漏行踪！尤有大喜：刚刚接获南境造船厂密报——另两尊全新‘无畏战列舰’已妥善系泊出坞待命成军！”`
+			choice
+				`	“苦熬多日才区区生出两尊？咱还巴望着啥时候能自掏荷包定造一艘过足旗舰巨炮瘾哩！”`
+					goto two
+				`	“东边天棓三并其余诸多新降要冲如今岂非一样捉襟见肘急待重舰镇边？”`
+					goto east
+			label two
+			`	“耐住急性子，船长！”芙蕾雅莞尔敲台，“手搓三架试验样品同撑起整条百尺流水线大批量产完全两码天差地别呢！”`
+				goto zug
+			label east
+			`	“正刺中眼下最疼软肋！”芙蕾雅面色凝重，“防区猛撑宽一倍而重舰稀若星辰……非火速帮船坞彻底翻升无畏产量绝无退路！”`
+			label zug
+			`	阿隆多倏然亮目转向女军师：“若请妹子亲下船坞去压住供应链总枢呢？当年南约老防御公约那阵全军物资大动脉可是靠您一个人调拨得滴水不漏呐！”`
+			`	“若此处北翼稳如盘石不劳分神，便尽管把那片铁砧烂摊砸给我试敲打！”`
+			`	“这头稳担得住，”阿隆多安心摆手，“何况JJ亲镇天棓三把守另半面侧翼大关——正巧让您暂脱前线风沙去厂区施展神算！”，话完昂然下舱辞出；随即启航载赴芙蕾雅往<planet>船坞上任。`
+				accept
+	
+	on visit
+		dialog `落地<planet>始觉护带芙蕾雅的随行伴舰尚滞于星系外未跳入！速复起飞候迎入阵。`
+	on complete
+		log "获参议院批可暨最高理事会全员敬推，正式接替落马之托梅克入阁成为‘自由世界最高理事会’终极核心四巨头之一！"
+		"salary: Free Worlds" = 6800
+		conversation
+			`正平稳盘降入<planet>大气云层之际，芙蕾雅罕见望窗喃喃微喟：“越往大局深处越是想念卡佳姐啊……孤单单一位女子天天硬扛进全员老汉子的理事殿堂……实在是累人。”`
+			choice
+				`	“别太挂心……帝国上将曾立军誉誓书尽力清查，说不定过几天便已护归！”`
+				`	“……难道竟怀疑联邦皇军狠心食言吞了昔约不放人？”`
+			`	“世乱风云，天晓得明天谁还攥得住诺言，”她深吐闷气继而忽展真诚柔笑，“唯眼下三人死撑理事会实在捉襟见肘且失衡票局……此前未得参议院密批不敢先露口风——如今全院已过，我等一致保举由阁下补缺顶上托梅克遗座正式入任最高理事！敢问意下何如？”`
+			choice
+				`	“承蒙并肩知己信任推重至此——诚惶诚恐却之不恭，唯愿竭股肱肝胆死赴此职！”`
+			`	芙蕾雅开怀俏笑：“何必过谦生分！打从萌芽微火一战至今阁下历历血汗皆刻人心，朝野无一不服公忠远见！原本照理非替新理事大人设盛大国宴贺杯不可……惜战火如烹实抽不出半分清闲——好在阿隆多同JJ老汉专托捎句话：能与尔共执牛耳乃自由生民大幸！对了，月俸官饷也蹭蹭往高翻涨啰——临升船走前不趁热请本姑娘进港吧小酌几大杯像话吗？成不成？”`
+			choice
+				`	“一诺千金——数小时后港区酒廊小桌不见不散、管够痛饮！”`
+			`	“一言为定！”她嫣然摆手，拎起沉沉小衣箱步履如飞快步冲往龙门嘈杂的南境总船坞上岗去了。`
+
+
+
+mission "FW Northern 3B"
+	name "押送新生双无畏驰援<planet>"
+	description "全程严护新落水成军的两艘‘无畏战列舰’驰抵<destination>增固前沿硬防阵！" 
+	autosave
+	source "Zug"
+	destination "Clark"
+	to offer
+		has "FW Northern 3: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`落座未久方才晓得——这位平时冷清严肃女理事居然是个偏爱刚烈威士忌的行家酒客！才第一大杯下肚，话匣子顿时像决堤星河刹都刹不住，眉飞色舞神侃起全套舰船架构大论：什么船壳受力载荷平衡线、抗压应龙脊应力分布、多层护盾能量谐振矩阵乃至超算神经总线冗余协议……酒精丝毫未曾醉垮她的智商半分，反倒把她好不容易克制着的‘用常人听得懂话解释深奥物理’滤网彻底烧溶光光！听得满脑门直冒星星，忙不迭找隙儿狠狠一把扯开这滔天硬件讲坛……`
+			choice
+				`	“……聊点接地气人话罢——当初究竟哪根灵弦动了念、叫您毅然跳进这摊政治军事苦窑接手理事重担？”`
+					goto council
+				`	“闲聊聊私底——女军师平生故土生于哪颗星界风貌？”`
+					goto home
+				`	“讲句掏心窝估准话——楚格厂究竟还得熬几时方才算真打通无畏巨舰大流水线量产？”`
+					goto dreadnoughts
+			label council
+			`	“嘻——你是懂那帮满脑宏观豪言大略老革命家脾气的！”芙蕾雅轻抿一口琥珀烈酒笑叹，“个个大笔挥舞蓝图天马行空，偏偏谁来弯腰死抠真钉实铆零碎干活？从远早南疆‘防盗防御公约’尚未扯旗分裂那会子，咱便靠死算推演‘千眼’反盗哨网全海大数链、拧紧供应链每根丝扣撑起前阵；加之早年同JJ并肩拼过几茬……他老一拍肩膀喊我干把大事业，便糊里糊涂跟来一直死撑至今啰。”`
+				goto leave
+			label home
+			`	“老娘竟然生在古老地球母星黑底巢穴里——”芙蕾雅眼神微暖泛柔，“挤在摩天巨城底舱暗巷缝里从小厌烦透顶那颗肮脏挤死古摇篮，打七岁便铆死一条心：惟有拼死读透别人念不懂的硬算书，方有资格挣脱重力井飞奔外宇自由海！直到多年后腰包略丰、历遍繁星再返母星游赏几处尚存碧海青林净土……方惊醒人类那颗蓝摇篮实在美艳珍贵无比。”`
+			`	触景牵情下你亦掏心吐露自己少时飘泊故乡大地苦乐过往——相笑一拍掌竟惊奇凑巧：二人双双皆自古北美大陆破壳长成，一者听太平洋巨涛啸歌、一者望大西洋彼岸天际初启星航梦！`
+				to display
+					has "start: syndicate"
+				goto leave
+			label dreadnoughts
+			`	“打住打住！！好端端偷闲喝大酒谁许你张口闭口扯工单催工期呀！”她促狭佯怒摆爪抗议——你只好强憋死笑把刚才那十来分钟满桌护盾矩阵力学演讲其实半点不比催产单轻松半分的吐槽咽回酒杯。`
+				goto leave
+			label leave
+			`	微醺欢叙近一小时后芙蕾雅忽拍台朝酒保豪爽喝来：“拎两整支原装香槟打包外带！”小伙古怪斜眼打量了女长官一下，终慑于最高理事威望不敢啰唆半字乖乖奉上。`
+			`	携手借着微微酒意趁星夜步至船坞巨坪——正见两尊刚刷好暗哑战漆、森严并峙之新锐‘无畏战列舰’矗立星光底下！女军师潇洒递过一支冰凉香槟笑眼眨烁：“是时候给两头铁宝贝砸礼启航命名祭礼啰！”各握酒颈甩臂狠朝巨船艏甲飞砸脱手同声狂啸……`
+			choice
+				`	“——唯祝旗开得胜！！”`
+				`	“——唯祝海宇清平！！”`
+				`	“——唯祝万代公义！！”`
+			`	“——愿天佑吾言早日真成！！”脆裂炸开的香槟泡沫在探照灯光中闪亮迸飞；女军师轻拭嘴笑言，“明晨满配精卒新船组尽齐登舰，便劳新科理事先生亲护这双巨头驰抵<planet>镇海！老娘留蹲此厂督产紧跟究竟——今夕好眠，明日一路顺风！”`
+				accept
+	
+	npc accompany save
+		government "Free Worlds"
+		personality timid escort
+		ship Dreadnought "F.S. Bartlett"
+		ship Dreadnought "F.S. Magnolia"
+	
+	on visit
+		dialog "虽抵<planet>落地，奉命押护的两艘‘无畏战列舰’尚缺未入此星域！即刻复升空候齐双巨头共降。"
+
+
+
+mission "FW Northern 4"
+	landing
+	name "迎护南下医药物资重船队"
+	description "疾奔北境边界<destination>接应被吓阻停泊之紧缺救命医药物资商队，全神戒备帝国突袭偷袭！"
+	autosave
+	source "Clark"
+	destination "New Kansas"
+	to offer
+		has "FW Northern 3B: done"
+	clearance
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`落地<origin>终端早跳出一封阿隆多十万火急短笺：“急事召护，船长！近时边城药库几近见底——原定一支北商救命医药运输大车队恰遭联邦巡舰狠声威胁但凡跨线入南即轰成碎片！全队吓得死蹲帝国界内最后边点<planet>寸步不敢挪。速单骑切入边界把这队保命药船全须全尾护带返归新西藏！”`
+				accept
+
+
+
+mission "FW Northern 4.1A"
+	landing
+	name "铁壁护送医疗船队归港"
+	description "全程严护这支满载救死医品商船安返<planet>！抵港轨道若见帝国‘守誓者’战舰切记万不可轻开一炮！" 
+	autosave
+	source "New Kansas"
+	destination "New Tibet"
+	to offer
+		has "FW Northern 4: done"
+		not "FW Northern 4.2A: offered"
+		karma >= 2
+		"reputation: Navy (Oathkeeper)" >= 0
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`刚落定<origin>汇拢惊魂未定的药商车队数分钟，阿隆多急红了眼的绝密密电破空劈来：“十万万火急突变生鬼！！一刻莫停立带着满船药品火速猛飞返新西藏！临港高空正蹲停着一艘皇家‘守誓者’主力船——切死命按住炮手绝莫发半炮挑衅！全力压护药队优先着陆！”满肚惊疑滚沸：这群曾立大誓绝不再踏进南疆打仗的皇帝旧将……到底闯来<planet>干嘛勾当？！`
+				accept
+	
+	npc accompany save
+		personality escort timid
+		government Merchant
+		fleet
+			names "civilian"
+			cargo 4
+			variant
+				Freighter 4
+	
+	on visit
+		dialog "虽抵<planet>落地，身后护航决战编队尚有伴船落单滞外！即刻复飞迎集全数归阵后再行降落。"
+	
+	npc save
+		government "Navy (Oathkeeper)"
+		personality heroic staying uninterested
+			confusion "elite"
+		system Alioth
+		ship "Cruiser (Mark II)" "N.S. Peacemaker"
+
+
+
+mission "FW Northern 4.2A"
+	landing
+	name "铁壁护送医疗船队归港"
+	description "火急严护整队装载紧缺医疗补给的商船群避开伏袭安达<planet>。"
+	autosave
+	source "New Kansas"
+	destination "New Tibet"
+	to offer
+		has "FW Northern 4: done"
+		not "FW Northern 4.1A: offered"
+		or
+			karma < 2
+			"reputation: Navy (Oathkeeper)" < 0
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`才于<origin>接汇商队尚未寒暄半句，终端猛跳阿隆多罕见急促短喝：“全境天翻陡生巨变！！半秒莫拖即刻率药船群急奔新西藏！”电文斩钉截铁竟吝惜多吐半个解释字眼——愈教人预感大灾迫睫！`
+				accept
+	
+	npc accompany save
+		personality escort timid
+		government Merchant
+		fleet
+			names "civilian"
+			cargo 4
+			variant
+				Freighter 4
+	npc
+		government Republic
+		personality heroic
+		system Sarin
+		fleet "Small Republic"
+	
+	on visit
+		dialog "虽抵<planet>落地，身后护航医运船队尚有伴船落单滞外！即刻复飞迎集全数归阵后再行降落。"
+
+
+
+mission "FW Alphas 1.1"
+	landing
+	name "火速反攻光复毒木林星"
+	description "暂且抛却新仇携手帝国‘守誓者’战船一齐涤荡清剿盘踞<system>空域的海贼暴舟，随压降地面协同精锐海军陆战队绞尽狂魔阿尔法余孽！" 
+	autosave
+	source "New Tibet"
+	destination Poisonwood
+	clearance
+	to offer
+		has "FW Northern 4.1A: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		log "噩耗震惊四宇——虽地处南腹仍死忠北朝之毒木林星居然已遭千年恶梦‘阿尔法超人类’率匪攻陷！因兹事体大危及全种存亡，联邦守誓者竟不计两国仇隙断然前来携手并肩克敌拯救苍生！"
+		event "alphas capture Poisonwood"
+		conversation
+			`稳妥将救命药队带落<origin>却发觉满港上下乱成热锅蚂蚁——半个人手也没抽出接卸货柜，所有军兵都似被一场突发惊天巨灾抽光心魂！几番奔寻终于一把拽住阿隆多急问底细兼为何高天居然安稳浮停着一艘中立联邦大舰？“天塌大祸！”老人脸白如纸哑声道，“大伙正拼力死盯北疆边境当口，深腹‘毒木林星’居然猝不及防遭大帮悍匪硬生生破门夺下！！”你想起该星历来固忠不顺自由盟，此刻却正悬死在南域肚心。`
+			choice
+				`	“……咱若替人家抢回江山，该星可会感激涕零倒头改旗投我自由阵线？”`
+					goto loyalty
+				`	“非亲非故又固死抱紧帝国大腿的硬骨敌星……凭什么耗尽宝贵将血去替北庭看家抢院？”`
+					goto help
+			label loyalty
+			`	“或有可能，”阿隆多沉重摇首直指绝顶核心，“唯江山谁坐此刻早成九霄云外废话！在全城沦陷前一刻……一名濒死遗民偷按下镜头抢拍到统兵那伙盗枭真容！”`
+				goto photo
+			label help
+			`	“正因沦陷最后微秒——当地一名逃难拓民抢拍下破门那批贼首真颜！”阿隆多声音微抖。`
+				goto photo
+			label photo
+			`	老人手抖着递过一幅小小模糊热敏照片：残破沙尘小镇荒街上狂奔过一群端枪暴徒——瞬息间刺入眼帘、令全身血液瞬间凝固成冰块者，赫然乃冲在最前几头海贼浑身隐约闪着诡异鬼青的‘绿皮肤’！！那是史书千秋血墨染就、五百年前几近将全人类踩作蝼蚁奴隶蹂躏大乱之恐怖恶魔标识——基因疯狂调制超级人类叛徒：‘阿尔法’！！`
+			choice
+				`	“鬼扯唬人妖术！大清洗绝灭五百年了上哪冒活阿尔法……怕不是哪窝蠢匪涂一身绿漆瞎吓唬乡巴佬！”`
+				`	“灭种五百春……人间真可能还苟活潜伏着这种史前灭世狂魔活种？！”`
+			`	“纵然万一真是戏法，整个人类族类皆赌不起半分麻痹闪失！”阿隆多双目森冷，“那曾是几令文明断种灭绝的终极梦魇……临向咱求援前一刹，毒木林先已发急电求救于帝国海军！”语声未绝，头顶云层骤然压下一道遮天蔽日冰冷巨影——仰望天际竟乃一艘全宇唯独象征帝国威压之‘海军巡洋舰’缓缓放下起落架直稳停进我自由世界坪场！！`
+			choice
+				`	“简直荒天下大谬！！你们竟敢开门揖盗直接请来联邦大巡洋舰登停军港？”`
+				`	“前脚天棓三尸血犹湿未干——后脚便竟同皇家舰队肩并肩一起踏阵厮杀？！”`
+			`	阿隆多冷静按住众人燥火：“仅仅这一艘单舰——乃曾发重誓永不掺入南北内战的‘守誓者’特部巡洋舰！诸位心里雪亮：咱民兵向来苦练空战，全盟几乎凑不出一支真正精通巷战肃清恶魔之陆战重装师！缺了帝国正规铁甲陆战队撑腰，单靠咱们十死无生绝清不净地上的阿尔法！”`
+			`	巡洋舰巨闸隆然垂开，当先步下一名雄姿伟岸苍发老将——天下间何人不知此公名讳：横跨银河万民崇敬之平民英雄、执掌整个守誓者劲旅总帅之威廉·丹福思上将！！紧随身侧的是一名气宇温和书卷气的中年军官，上将引荐其乃‘海军人道救援兵团’指挥官阿伦·阮中校。双方伸掌紧握一刹你甚至微震恍惚：面前分明站着死敌兵官，那双清亮眸底却半星杀戾敌意俱无——唯有充盈温煦澄澈到动人心魄的同袍悲悯之光。`
+			`	“人间兴亡绝不容留丝毫闪失余地！”丹福思上将言简意赅声若沉钟，“这群魔怪必当在彼土尽数伏诛绝不许走脱半头余孽——至少在这桩底线前，南北万军同此铁心！”`
+			`	阿隆多伸指稳重定帅：“由<last>理事统领全队抢先锋突击！”随招手命出两位南邦猛将：“马科、艾米丽各驾游隼紧伴护阵！扑进轨道彻碾一切逆匪护船，立时着陆配合海军特种部队死封厂区！此令明白？”凛然颔首领命，昂步返舰拔锚直劈<system>杀去！`
+				accept
+	
+	npc accompany save
+		government "Navy (Oathkeeper)"
+		personality escort heroic
+			confusion "elite"
+		ship "Cruiser (Mark II)" "N.S. Peacemaker"
+	npc
+		government "Free Worlds"
+		personality heroic escort
+		ship "Falcon (Plasma)" "F.S. Alder"
+		ship "Falcon" "F.S. Starry Warrior"
+	npc kill
+		government "Alpha"
+		personality heroic staying target
+			confusion "pirate"
+		system Graffias
+		ship "Leviathan (Heavy)" "Dread Lord"
+		ship "Leviathan" "Dominator"
+		ship "Firebird (Plasma)" "Vengeance"
+		ship "Firebird (Missile)" "Revenant"
+		ship "Firebird" "Draugbreath"
+	
+	on visit
+		dialog "虽降停<planet>之上，这场恶战尚远未落定——若非外空漏杀一二贼舰未尽，便乃另有同行伴舟拖留在前途星域未归！火急飞起了结！" 
+
+	on complete
+		event "liberation of Poisonwood"
+		conversation
+			`轨域所有盗船顷刻轰成漫空碎火……然真正蛰伏城下嗜血张爪的阿尔法怪物及其仆从犹待陆战涤除！丹福思母舰腹门骤降，一整连全副披挂强动力外骨骼陆战重兵踏甲冲锋——那般冷酷高效、如同一台精密齿轮般无声分进合击之铁血军纪，叫人见了简直叹为观止、绝非平日松散民兵勉强操演所能望其项背！`
+			`	大兵如水银泻地瞬时横扫全巷，很快将这伙异种死锁困在城郊一座废旧大工棚内！铁甲连队层层围死后骤然破门强突——霎时楼宇深处爆炸连响伴着炽烈交火乱飙炸翻！你同赤手空拳守候在对街暗巷观察的阮中校并肩立望；中校略带几分自嘲微笑解释：“鄙人效力救援救生队——开枪夺命这桩活计历来不在小弟考勤职责内。”`
+			`	猛然二楼玻璃轰然震碎——一条诡异人影矫健翻身坠滚而落旋即似离弦疾箭狂蹿飞扑正面向你冲逃过来！下一秒这东西做出彻彻底底违逆地球生物极限法则骇人之举：身躯全速狂奔之际竟如同失重灵猿踩着左右狭巷砖壁接连飞踏腾空步步蹬高、转瞬就要从二人头顶两三米高空跃翻绝尘窜走！！身后紧追出的几名帝国突击大兵正巧顾忌误伤你们二人而死死收枪不敢倾射！！`
+			choice
+				`	（瞬间拔枪抢射阻截这头诡怪！）`
+					goto shoot
+				`	（纵步飞身抢扑试图生擒死拽这怪物！）`
+					goto grab
+			label shoot
+			`	慌急拔枪连扣扳机——怎奈那非人怪物在双墙间左右折弹速度鬼魅如电，枪火全劈碎高墙空泥！绝望瞬间但见原本温和宛如书生之阿伦·阮中校竟然如猎豹般猛踏街角大铁垃圾箱凌空冲天豹跃而起，电光火石间居然双手如铁钳死死一把锁抠住那逃跑怪物的脚踝！！`
+				goto pin
+			label grab
+			`	无奈怪物腾飞身形高过常人数尺、你一跃扑了个空……千钧一发际却见向来儒雅稳沉之阮中校竟骤如雄狮飞蹿蹬踩旁侧铁圾箱一跃而上，迎面精准铁螯一把狠拽锁住半空鬼怪右腿！！`
+				goto pin
+			label pin
+			`	一人一怪重重狠摔泥地翻滚撕打成团！你与追来的海军士兵急步冲上前却因二人绞死在一处投鼠忌器半分不敢随便开火——谁料这位自称绝不动杀机的人道文官竟然凭一身高绝格斗神技反手夺得上风：铁臂从后死死穿腋反锁死扣住怪头背脊、双腿更死绞如钢藤箍紧对方腰躯使之寸毫挣扎不得！随后竟嘶破喉咙震吼：“快毙了它！！！”`
+			choice
+				`	（毫不迟疑跨近冰冷举枪直抵怪脑爆头了结！）`
+					goto kill
+				`	（退步让开火线交由海军冷血突击手直接行刑处决。）`
+					goto navy
+			label kill
+			`	乘着阮中校拼死压稳此妖之隙，你几大步掠近死死抵住怪兽天灵冷冰冰扣下击锤！任凭基因调制多么惊世变态，这一颗实打实抵颅黑洞洞穿出后依旧彻底软塌成一滩死肉……俯身定睛细审：那一张逐渐失温青灰面皮下……果真是透着阴凄鬼绿之活生生‘阿尔法’魔种无疑！！`
+				goto end
+			label navy
+			`	趁阮中校浑身筋暴死死锁定怪躯片刻，一名反应极快的海军突击兵冷漠跨上一步，黑枪稳顶天灵一发爆开——任你是超世阿尔法怪物照样瞬间瘫软断气。蹲下身剥开乱发仔细审察其惨绿怪皮肤色……史前人类噩梦竟真真切切重现眼前！`
+				goto end
+			label end
+			`	阮中校扶膝颤抖爬起身躯，满脸惊魂未定雪白失血、喃喃只吐了声：“谢……谢谢。”此时工厂内激烈爆枪声也渐渐归于彻底死寂。“军队必须继续拉网遍梳满城……严防漏网藏匿怪崽，”中校略定心神疲声道，“肃清妥当便赴港口和阁下再叙。”说着拖着沉重身影独自步回战灰烟巷。`
+
+
+
+mission "FW Alphas 1.2"
+	landing
+	name "火速反攻光复毒木林星"
+	description "急扫绕<planet>盘踞的所有盗船并降临地面彻歼企图复辟的‘阿尔法’魔头及其全部叛奴爪牙！"
+	autosave
+	source "New Tibet"
+	destination Poisonwood
+	clearance
+	to offer
+		has "FW Northern 4.2A: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		log "震惊人域噩耗传来——孤悬南域忠属帝国之毒木林星竟突遭史前超级人类叛首‘阿尔法’残余率盗袭占！唯愿自由远征军迅破其垒尽歼此千年大祸。"
+		event "alphas capture Poisonwood"
+		conversation
+			`稳稳将医药物资药船队停入<origin>，却见整座基地宛如遭遇世界末日般手忙脚乱无人前来接卸货舱！东寻西撞终于抓见阿隆多追问究竟出了何事。“刚刚传到十万火急灾报：咱全部精锐恰好重兵外调当口，后方腹心之毒木林星竟被一大窝悍匪狠咬吞占！！”你想起来那正是深插我腹内却至死拥忠联邦的那座岛星。`
+			choice
+				`	“……咱若替人家抢回江山，该星可会感激涕零倒头改旗投我自由阵线？”`
+					goto loyalty
+				`	“非亲非故又固死抱紧帝国大腿的硬骨敌星……凭什么耗尽宝贵将血去替北庭看家抢院？”`
+					goto help
+			label loyalty
+			`	“或有可能，”阿隆多沉重摇首直指绝顶核心，“唯江山谁坐此刻早成九霄云外废话！在全城沦陷前一刻……一名濒死遗民偷按下镜头抢拍到统兵那伙盗枭真容！”`
+				goto photo
+			label help
+			`	“正因沦陷最后微秒——当地一名逃难拓民抢拍下破门那批贼首真颜！”阿隆多声音微抖。`
+				goto photo
+			label photo
+			`	老人手抖着递过一幅小小模糊热敏照片：残破沙尘小镇荒街上狂奔过一群端枪暴徒——瞬息间刺入眼帘、令全身血液瞬间凝固成冰块者，赫然乃冲在最前几头海贼浑身隐约闪着诡异鬼青的‘绿皮肤’！！那是史书千秋血墨染就、五百年前几近将全人类踩作蝼蚁奴隶蹂躏大乱之恐怖恶魔标识——基因疯狂调制超级人类叛徒：‘阿尔法’！！`
+			choice
+				`	“鬼扯唬人妖术！大清洗绝灭五百年了上哪冒活阿尔法……怕不是哪窝蠢匪涂一身绿漆瞎吓唬乡巴佬！”`
+				`	“灭种五百春……人间真可能还苟活潜伏着这种史前灭世狂魔活种？！”`
+			`	阿隆多眉紧若死结：“即便千分之一概率乃是圈套，全人类亦赔不起放任它蔓延的灭世死账！当年阿尔法差点屠绝整个蓝星宗种……惜乎自由阵一向疏于地面特种陆攻、我只得火急抽拢本邦百里挑一最锐陆攻精干尽数塞上伴随飞船！杀穿<system>高空剿清贼船即刻着地清扫黑窝！切死保住护队运兵舰半艘莫毁——里面塞的全是待会儿近战肉搏命根子！”咬牙重重颔首，扭身返船全速杀往该星域！`
+				accept
+	
+	npc accompany save
+		government "Free Worlds"
+		personality heroic escort
+		ship "Falcon (Plasma)" "F.S. Oak"
+		ship "Falcon (Plasma)" "F.S. Alder"
+		ship "Falcon" "F.S. Starry Warrior"
+	npc kill
+		government "Alpha"
+		personality heroic staying target
+			confusion "pirate"
+		system Graffias
+		ship "Leviathan (Heavy)" "Dread Lord"
+		ship "Leviathan" "Dominator"
+		ship "Firebird (Plasma)" "Vengeance"
+		ship "Firebird (Missile)" "Revenant"
+		ship "Firebird" "Draugbreath"
+	
+	on visit
+		dialog "虽降停<planet>之上，这场恶战尚远未落定——若非外空漏杀一二贼舰未尽，便乃另有同行伴舟拖留在前途星域未归！火急飞起了结！" 
+
+
+
+mission "FW Alphas 1.1A"
+	name "护送丹福思大将安归<planet>"
+	description "严加护佑守誓者主帅丹福思上将坐舰安穿我疆抵至<destination>出境，严防遭不懂原委的民兵乱炮误伤！" 
+	autosave
+	source Poisonwood
+	destination "New Tibet"
+	to offer
+		has "FW Alphas 1.1: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	npc accompany save
+		government "Navy (Oathkeeper)"
+		personality escort heroic
+			confusion "elite"
+		ship "Cruiser (Mark II)" "N.S. Peacemaker"
+	
+	on visit
+		dialog phrase "generic arrived-without-npc dialog"
+	
+	on offer
+		log "破天荒携手帝国‘守誓者’精锐肩并肩殊死血拼，终将潜图死灰复燃的毒木林星阿尔法怪物悉数彻底剿清！"
+		event "death of nguyen" 35
+		conversation
+			`待与港区再遇阮中校，对方眉心却比此前战阵更紧绞愁结：“目下清点尸骸恐算勉强诛尽……天知道可漏下鬼种！况且打黑工棚地窖里搜获整排基因改组操作仪器——盖因这群怪种原本基因锁即扭曲极不稳定、寻常胎孕大多连流产保胎活成一息俱难，勉强降世亦尽失神魔异能……全凭冷库体外配授邪术拼造妖种延续香火。”`
+			choice
+				`	“既一把抄端了制妖黑炉器皿，岂不恰恰算斩绝香火大喜讯？”`
+			`	“理当喜……却绝不忍卒听这桩酷烈恶实！”中校眼眶泛起沉痛红潮，“黑窖里头抢救出来那几十名被掳惨辱做奴的苦女……腹中竟……竟早已强行受孕成形！！为免祸世魔胎降生吞杀苍生，不得不忍心狠催这批苦人强堕打胎……除此绝无半点安全活路，可教我良心怎生落得下去……”他仰首悲叹，“船长有所不知……小弟乃笃信慈悲之佛家弟子，毕生戒律首严‘不杀一切活生之物’！当年恰正图那句一诺绝不沾半点人命血债才选入人道救援队啊！”`
+			choice
+				`	“……怪不得巷头明明早已将那魔怪锁在掌底，中校自己却死不拔枪毙它而嘶声交手他人？”`
+					goto street
+				`	“莫拿妇人之仁当糊涂枷锁——明知肚里怀的乃是来日屠戮亿万生灵之恶胎绝种，早除方算救生大功！”`
+					goto kill
+				`	“若果诸女苦母哀求存产呢……先准诞育待长大观色，万一显露狂魔异症再行收监困死岂非略留一线仁慈？”`
+					goto live
+			label street
+			`	“可笑极了是么……”他苦瑟揉眉低声自嘲，“罢了——这桩滴血苦果自归本僧一肩背负忏悔；大局要事正候，您快赴港口拜会丹福思老帅罢。”`
+				goto end
+			label kill
+			`	“真羡君心地生在黑白分明如此爽俐轻松之宇宙呵……”中校神情萧索微喟，“唯独摆在鄙僧心口……每一刀皆割肉痛彻骨髓。行了，这份孽障由小弟自己收殓——且快移步去找丹福思元帅罢！”`
+				goto end
+			label live
+			`	“难道阁下竟未悟透当年阿尔法为何破世而出？”中校眼中骤渗彻骨寒惧，“其根本打头便是专替专制铁腕枭雄强造出来驯使的绝世屠夫兵犬！！虽不忍狠揭自家丑疮……帝国暗处如今正不知有几个黑心秘署垂涎欲滴发狂想凑一窝容易洗脑驯服之幼年阿尔法怪娃捏成暗军哩！！宁叫它们在黑暗母腹早死归空，亦绝胜落进这等魔王手心涂炭天地！！话尽此矣——且请自赴丹福思上将驾前听叙！”`
+				goto end
+			label end
+			`	目送这名身负千斤悲痛之佛家军人缓缓转隐入暮色，乃折回巡洋舰坪旁。丹福思上将迎步肃立微展爽笑：“别后无恙，昔时殊敌兼今日临时义友！这短短几日同袍死战风采……实在教老夫毕生无悔无憾！”`
+			choice
+				`	“彼此彼此——苟非造化弄人，何愿再同君等真豪杰互拼高下！”`
+				`	“但教朝堂诸公肯放手由南土自立生休，天宇之间你我岂须永持刀剑相向？”`
+			`	“世道无情非你我言止可平啊，”老将悠长一声浩叹，“此刻我亦须驾孤舰归统北师！还劳阁下亲自护我这艘挂帝国旗帜老船穿出自由防疆免遭沿途不知情民兵猛炮误轰……对了！顺途可否稍绕飞一程‘新西藏’？阮中校方才历此炼狱心境破碎……定然渴望趁这片佛山古刹尚未对吾朝彻关山门前再步入深山焚一炷清香净魂啊。”慨然一口应允，双舰随同起风升霄。`
+				accept
+	
+	on complete
+		set "fw alphas done"
+
+
+
+mission "FW Death of Nguyen"
+	landing
+	source
+		near Sol 100
+	to offer
+		has "event: death of nguyen"
+	
+	on offer
+		conversation
+			`方刚返落<origin>未几，加密频道突然震入守誓者总帅丹福思上将沉重哀绝亲签黑电：“致<last>船长暨南邦义友：前番毒木林同心伏魔深义永感铭肺腑；然兹降一桩恐攸关尊驾安危之惨毒恶耗——曾于街巷亲身配合君等锁擒活阿尔法怪首之救援部阿伦·阮中校，日昨竟已惨遭冷血刺客于贴近零距离暴击脑颅身死！！凶犯遁灭无痕。全军惊惧疑定此系潜伏黑暗之阿尔法余孽疯狂血仇报复——切死命戒备严防！万请您及全舰弟兄枕戈保重！丹福思痛涕谨书。”`
+				decline
+
+
+
+mission "FW Alphas 1.2A"
+	landing
+	name "携重伤愧意急归前防阵"
+	description "忍悲起锚飞奔<destination>会合阿隆多增固防翼。"
+	source Poisonwood
+	destination "New Tibet"
+	to offer
+		has "FW Alphas 1.2: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		log "历经惨绝人寰悲抉终于肃清毒木林阿尔法黑窝……迫不得已采行炮火覆盖式强洗连同厂内人质无辜平民皆化飞烟！虽光复此星，万民心中愧裂血痕永难消抹。"
+		event "Poisonwood reverts to Republic"
+		conversation
+			`绕轨盗船很快清扫焚尽，然而真正毒害全城之阿尔法妖魔暨狂热仆党仍深盘地面！随舰民兵陆战锐队迅速展开全城拉网搜剿并据乡老惊泣急报锁定全数暴徒正踞死城郊一座宏巨工场之内……尤为令心悬吊者，几十名无辜市民人质正遭扣死厂中当做活盾！`
+			`	正当焦头烂额排阵谋划破门硬救人质刹那，伴飞随队中一艘“星辰战士号”竟然骤然失控般拉起喷口狂飙升空！你厉喝传呼却仅听那舰长声音冷得毫无半丝温度：“万般罪责莫怪末将抗命——实奉绝密最高密谕！阿隆多早就料死船长软不下这份心肝！”语落满舱脉冲火炮并重鱼雷骤如狂瀑轰倾直下，一口气把那片工厂连带方圆好几条平民街坊轰烧成铺天黑灰，直打到全城这一角尽化青烟废墟焦砾方休！！`
+			`	阿尔法暴种大概确实死绝骨化无形了……随之灰飞烟灭一同殉葬的，还有厂里数十无辜良民暨凡倒霉住得挨近厂区几步的街坊老幼！！毒木林星总督浑身震颤咬碎银牙强抑冲天狂怒，一指大门喝逐尔等立即拔走满星兵船永不再见！`
+			`	呆木麻木地发电请示理事会发落，得覆唯有冷令即刻撤军奔赴<planet>汇入阿隆多防线增防……黯然起锚逃离死气弥漫之<origin>大气，内心五味绝望纠痛难言：固欣这千年怪物终于消绝世间，却死恨<origin>那场血债何以竟须这般惨毒收场……`
+				launch
+	
+	on complete
+		set "fw alphas done"
+
+
+
+mission "FW Bloodsea 1"
+	landing
+	name "护送阿隆多密往<planet>议降"
+	description "接载阿隆多赴往边隅盗窟<planet>，竭尽三寸外交铁舌招抚其摒恶投明融入自由世界。"
+	source "New Tibet"
+	destination "Bloodsea"
+	clearance `Alondo manages to convince the spaceport to let you land "free of charge."`
+	to offer
+		has "fw alphas done"
+	passengers 1
+	blocked `阿隆多发来急问：“可已挪顺一席床位接老夫同行？”此刻客舱挤满无余，还须腾清空铺方能续走。`
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`入厅沉重详禀毒木林死战前后曲折，阿隆多默默垂首半晌方抬起铅沉灰脸：“这远绝非完局……仿佛无论刀砍火焚杀光几百个窝点，幽暗地平线下永冒出下一群这等恶怪！唯近火暂灭总算喘回全人类半口大命。”`
+			choice
+				`	“……难道全星河广网侦技居然寻不出半毫追踪剩下阿尔法残窝之线索？”`
+				`	“前事既尽——眼下军枢又拟动向何处开展大棋？”`
+					goto next
+			`	“绝难找尽根底，”老人疲倦长叹，“满星域四海旮旯乃至化外无人黑暗带怕都散布着一撮撮隐匿宗团……眼下咱力所能及唯有一寸寸剪碎他们的生存缝隙使之再难死灰啸聚！”`
+			`	“如斯空茫恶海，又当作何实步剪其羽翼？”`
+			label next
+			`	“参议院终算拍定了直入‘血海星’外交招抚密案！”阿隆多正身亮牌，“那是几座海贼割据星当中人烟最罕、体量最小孤岛——定居百姓不过区区几千户！只要看清彼辈究竟图索几分实利甜头，断不难劝服其弃暗投明安归自由版图！”`
+			choice
+				`	“既仅几千人小村岛，直闯一谈倒是新鲜快意美差！”`
+					accept
+				`	“且慢——上回直扑贼窝玩什么温情和谈不也是差半步就撕成满台血花烂收场么？”`
+			`	阿隆多狡黠眯眼一哂：“昔非今比啰！如今自由军兵强舰盛声威十倍当时，那窝野盗首心里跟明镜似的晓得迟早逃不掉王化并网大限……尤其毒木林恶变猛敲醒全邦警钟——绝不可再叫腹心背脊同遭两面火烤！彻底清断盗源唯有怀柔善交方能换来长治久安——事不宜迟，扬帆起航！”`
+				accept
+	on visit
+		dialog `刚落定<planet>泊道却惊觉载着阿隆多的随行伴舰尚滞于星域外未跳入！速复起飞迎接汇合。`
+
+
+
+mission "FW Bloodsea 1.1"
+	landing
+	name "赴<planet>接押重装建港巨货阵"
+	description "为求顺遂落定血海星停盗入盟条约，径赴<planet>汇拢一支重甲密炮武装建港大货船队。"
+	autosave
+	source Bloodsea
+	destination Zug
+	to offer
+		has "FW Bloodsea 1: done"
+	to fail
+		has "FW Bloodsea 1.2: done"
+	passengers 1
+	
+	on offer
+		log "法外之地血海星土著头目开出直白价码：但凡自由世界帮其筑起一座现代化宏伟海港太空港，便愿洗手上岸誓止接应盗帮。唯怀壁其罪——怕只怕这帮盗徒骨子里纯粹图谋半路抢劫物资工材！究竟仁义帮筑，抑或干脆铁血兵压攻夺彻底一劳永逸？"
+		conversation
+			`群盗土豪铁疑心不肯跨登你战船一步，阿隆多亦死防深陷虎口伏击不肯远离泊坪半里——双方僵持之下干脆就在你战舰停坪旁侧急急撑起顶帆布大雨棚对坐摊牌！棚外狂风骤雨如鞭嘶吼，海风狂掀近岸那片诡异暗红血海滔天腥咸浪沫四处横飞。`
+			branch peaceful
+				not "FW Pirates: Attack 2: done"
+			`	棚内大半本地头领甫瞥见你踏步进来顿时齐齐变色咬牙切齿：“那当年趁火强侵绿岩之屠夫反倒大摇大摆来咱门前逛啥子？！”一汉拍案怒叱问向阿隆多。`
+			`	“<last>船长当日仅系严守上级帅令——而擅自发那道抗命错令的总魁早就受到最高参议院应得剥职严罚！”阿隆多不卑不亢沉声解围，“今日此行彻头彻尾纯为携礼求好！”众酋面面相觑冷哼虽然信不过三分，终究还是压怒坐回继续听价。`
+			label peaceful
+			`	越谈深聊方逐渐看清底色：原来看似嚣狂的血海星群民心底竟深自羞愧厌恶自家星球如此破败荒芜！内中早有几位头目曾有幸乘船仰望‘深邃之星’巍峨海岛太空大港风华，绕来绕去支吾试探了半盏茶后终算羞愤摊出正价：只要自由世界真心愿替彼岸筑成一座真正堂堂正正现代化海上空港，全星即愿缴械纳款正式并归自由邦！`
+			`	领头一老者唰地抖出一卷密密麻麻基建刚需明细单：深水钢筋防波巨堤、高架旱坪泊台、大型海上浮坞、加固机库重仓连带一整套重炮防空岸防阵列——“防备周围邻近贼帮听闻咱洗手招安后气红眼扑来抄家屠港！”末尾更恶狠狠加死一条：若敢挂一排“瞧着更像灭国攻城远征军而非搬砖运钢工程船队”之凶船压上轨空，免谈一拍两散！`
+			`	礼谢接下这页烫手基建重单撤返战舰；刚关严舱门阿隆多便皱眉问计：“新科理事高见若何？”`
+			choice
+				`	“扳指算算成本……盖座水泥钢港口总归远比砸沉几支主力拼死破城廉价划算。”`
+					goto port
+				`	“这帮强盗狮子大开口胃口大得吓死人——何不索性直接调大军硬锤踢平完事？”`
+					goto invade
+			label port
+			`	“话全占理，”老人苦笑着直点致命死结，“唯我十拿九稳敢赌上这只老脑袋——待到咱真浩浩荡荡装齐了全套金贵建材钢骨精机送上家门，半路或岛岸铁定杀出哪路贪狂悍霸狠砸夺船、抢尽建材拐光苦工顺势自筑成座铜墙铁壁私家贼堡称霸南海！”`
+			`	“照先生此断……横竖免不了大炮敲门？”`
+			label invade
+			branch hostile
+				not "FW Pirates: Attack 2: done"
+			`	“前番绿岩一记硬棍早就令您惹来满海骂声连参院都险遭掀桌……唯今日局面终有异处——”老人忽一凝顿。`
+			label hostile
+			`	“直劈硬攻固属斩乱麻快着，”老人深眸翻涌盘算，“托梅克昔日犯上吃罚盖因兵微擅自而行……今时咱凭连克重城兵精舰多、且手中早握定无畏战列舰大杀器！真欲调重镇押降血海星，军力早绰绰宽裕有余！”`
+			`	“现今阁下已贵位参决国政最高理事，”阿隆多退半步全权相交，“一切定夺尽凭君择！第一着：老实按契走和平商途运输建材工匠，然改用浑身暗嵌绝顶重炮之武装商巨船严阵防诈；第二着：干脆直飞舞者星找JJ借批攻坚战舰，一面上表说服参院批允天兵直取荡平！”`
+				accept
+	on visit
+		dialog `刚落定<planet>泊道却惊觉载着阿隆多的随行伴舰尚滞于星域外未跳入！速复起飞迎接汇合。`
+
+
+
+mission "FW Bloodsea 1.1A"
+	landing
+	name "护运双巨兽商舰过<planet>集材"
+	description "先押护这两条重装武装巨货驶入<planet>加载齐余批基建工料劳力，随即直渡血海星动土建港！" 
+	autosave
+	source Zug
+	destination Deep
+	to offer
+		has "FW Bloodsea 1.1: done"
+	passengers 1
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`早早泊候在<origin>空港上的赫然竟是两头体魄浩壮的“巨兽重型货舰”——此回专任直载全批建材机械兼筑港匠队奔赴血海之重荷！绕舰轻巡一圈不禁暗暗失笑：哪是什么手无寸铁商船？近三分之一原货腹已被硬生生改劈作武器装备扩展仓——双肩各自巍然耸立着一双炙热双联等离子体炮塔，船首甚至隐隐塞满货真价实重装鱼雷发射器！`
+			`	趁途经楚格整补之间同阿隆多顺脚去船厂探慰芙蕾雅追问无畏舰量产究竟有何突破。“九步九登绝顶！”女总监抹把油污露出笑意，“仅余最后两道焊接卡点！刚又硬拔出两艘试验正舰下水，惜尚远未及供大伙私买！看穿老兄口水早馋穿甲板咯——信姑娘一句话，大伙已把螺丝拧冒火星在狂赶啦！”`
+			`	下程目标定在<destination>，接载齐剩下筑港匠兵兼建材重钢后即刻闯往狂贼盘踞之彼岸！`
+				accept
+	
+	npc accompany save
+		government Merchant
+		personality escort heroic
+		ship "Behemoth (Heavy)" "F.S. Bungles"
+		ship "Behemoth (Heavy)" "F.S. Humble"
+	
+	on visit
+		dialog "虽先行落停<planet>，押护的两艘武装巨型货船却丢在星空后尚未入阵！速复起飞候全齐聚！" 
+
+
+
+mission "FW Bloodsea 1.1B"
+	landing
+	name "严护基建商船队进献<planet>"
+	description "稳阵押护这两条重武巨商进<destination>帮建大港——谨记提防海盗趁火借名猛扑劫掠！" 
+	autosave
+	source Deep
+	destination Bloodsea
+	clearance
+	to offer
+		has "FW Bloodsea 1.1A: done"
+	passengers 1
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`停泊<origin>耐心督看成吨钢筋水泥及机械工班相继填塞进两条重装巨兽腹中；最后一程险境正是<planet>！阿隆多早就冷测外环必然跳出贪心贼寇拦道设卡欲夺重财，唯但凡能护守两条巨商寸伤未劫完好触陆即可立刻破土动工、彻底坐实<planet>入盟之约！`
+				accept
+	
+	npc accompany save
+		government Merchant
+		personality escort heroic
+		ship "Behemoth (Heavy)" "F.S. Bungles"
+		ship "Behemoth (Heavy)" "F.S. Humble"
+	
+	on visit
+		dialog "虽先行落停<planet>，押护的两艘武装巨型货船却丢在星空后尚未入阵！速复起飞候全齐聚！" 
+	
+	npc
+		government Pirate
+		personality plunders staying disables
+		system Antares
+		fleet
+			names pirate
+			variant
+				"Raven (Afterburner)" 2
+				Hawk 2
+				"Fury (Flamethrower)" 3
+				Sparrow 5
+	
+	on complete
+		set "fw bloodsea done"
+		event "dreadnoughts for sale"
+		event "dreadnought deployment" 40
+		event "bloodsea joins free worlds"
+		event "bloodsea spaceport completed" 100
+		log "历经重重凶劫终将满舱重材工匠完好押进血海星兑现盟约！当地酋民大服我信义正式归投自由世界。"
+		conversation
+			`几名老道酋豪迎步看着那两艘一箱不短安然卸货的重商时惊得几乎合不拢下巴——压根未料南邦大员竟真个宁冒血险也要履约建港！随即欣然面见阿隆多当场咬手印立誓践诺：自今日起，血海星永为自由世界一员、享全盟权利并忠守一切秩序铁律——首条便是从此严封港湾绝再不肯半毫庇护通缉狂徒贼舟！`
+			`	阿隆多爽朗摆手称他趁返航货船顺风撤归便是：“唯猜您这位坐不住猛汉怕早先一刻迫不及待飞走了——”老人眨眼抛出天降巨糖，“刚收芙蕾雅喜报：楚格无畏舰全流水大关终告彻底劈通！！厂方准对绝少数核心栋梁率先开闸放售此舰……首号大单主正是您！这也意味女军师在楚格大任完美收官，正候大驾顺程过接她重上阵！”`
+				accept
+
+
+
+mission "Ijs catches another ride"
+	landing
+	to offer
+		has "fw bloodsea done"
+		has "FW Conservatory 1: active"
+	on offer
+		payment 10000
+		event "fw conservatory founded" 30
+		conversation
+			`才步下<ship>舷梯，却见艾斯早就拎好鼓囊行李袋迎候在坡侧打招呼。`
+			`	“多谢好汉辛苦搭顺风载送到半程——奈何小弟实万火急赶赴凛冬星报到立院！不敢奢劳久等已擅自另搭早班运舟先走一步，万望莫怪无礼！这一包<payment>酬资谨敬呈上——愿他日风云再聚重逢，<last>船长！”`
+				decline
+		fail "FW Conservatory 1"
+
+
+
+mission "FW Bloodsea 1.2"
+	landing
+	name "调兵直集攻克血海贼窟"
+	description "彻底弃绝漫长怀柔虚谈！直奔<planet>晤见老帅JJ点拨强劲攻坚远征铁军，发誓强攻踏平血海星！"
+	source Bloodsea
+	destination Dancer
+	to offer
+		has "FW Bloodsea 1: done"
+	to fail
+		has "FW Bloodsea 1.1: done"
+
+
+
+mission "FW Bloodsea 1.2A"
+	landing
+	name "强突击平扫荡血海星"
+	description "统领自由主力铁军直压进<system>星系粉碎一切负隅盗匪，踏降<planet>建立永安防驻！" 
+	source "Dancer"
+	destination "Bloodsea"
+	clearance
+	to offer
+		has "FW Bloodsea 1.2: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		event "battle for bloodsea"
+		karma --
+		conversation
+			`及见JJ老帅，阿隆多忙直吐缘由求借重兵攻克血海。JJ闻言顿时惊锁双眉满眼惑怒：“糊涂透顶！！先时说的怀柔和约呢？！参院明明批下的是一趟和平招安使差——岂忘托梅克前天正因硬耍这一套先斩后奏强打蛮横才刚刚革冠锁在宅里吗？！”`
+			choice
+				`	“……阿隆多透底点破那群盗酋全藏着抢船掠材反咬黑心——断无半分真降诚意！”`
+				`	“对付这窝满身铜臭黑血豺狼，除了碾压级铁火巨炮……天下再无任何辞令听得进耳！”`
+			`	“……说话这副冷戾神气简直同当日托梅克如出一辙呵！”JJ深深沉凝长叹。`
+			`	“途中早先急电呈禀参议院全情，”阿隆多忙摊批令，“老成诸公权衡大势终已放行攻讨令！今日兵强炮厚远胜绿岩旧日，顺势拿下一城早稳操胜算！”`
+			`	“罢了……既出议院公准我亦无多废辩，”JJ神情索然摆手，“船可调拔——唯我打心底深深痛恨这一步！大半主力仍得死死钉牢于此挡死皇家大舰队反扑，且择出几艘压阵猛船随你扑血海。切死护每一艘完好生还！皇军下波铁拳砸落之日少一条船便少十分活气——一路小心！”`
+				accept
+	
+	npc
+		government "Free Worlds"
+		personality heroic escort
+		ship "Dreadnought" "F.S. Bombastic"
+		ship "Falcon (Plasma)" "F.S. Equalizer"
+		ship "Falcon (Plasma)" "F.S. Enforcer"
+	
+	npc evade
+		personality heroic staying
+		government "Pirate"
+		system "Antares"
+		fleet
+			names pirate
+			variant
+				"Firebird (Plasma)"
+				"Raven (Afterburner)" 2
+				"Hawk (Rocket)" 2
+				"Fury (Flamethrower)" 3
+				Sparrow 5
+		ship "Leviathan" "Freedom"
+		ship "Manta" "Lucifer"
+		ship "Bastion (Heavy)" "Punisher"
+	
+	on visit
+		dialog `虽先切停<planet>地上，天宇尚有拼命抵抗的残匪贼舟横飞交火！必须起帆悉数扫尽空域强盗，方得宣克<planet>！`
+	on complete
+		log "重炮威压下生生强夺下暴戾血海星并归自由秩序！此后有常驻精锐巡军常巡外宇，这群狡徒当长足记性不敢再萌打劫旧念。"
+		set "fw bloodsea done"
+		event "dreadnoughts for sale"
+		event "dreadnought deployment" 40
+		event "bloodsea independent"
+		conversation
+			`重军铁鸟威慑盘旋于血海星主港低空炮口森严直指全城，但凡露半毫异动立即粉碎洗地——如此剑拔弩张窒息气压下你慢步踏上港面！一众黑面土豪咬紧牙齿憋着满腔恨愤乖乖签下开门容驻、誓止勾结盗匪顺文。江山诚然已然铁靴踢下……然街巷四周投来那一道道阴郁冰冷目光，绝知民心半分未收。`
+			`	未久即接到阿隆多密传喜谕：“另有天大美讯相贺！芙蕾雅刚急电通报——楚格厂无畏战列舰大批量产终于攻关尽通！！首批选售名单首名恰正是您！亦意味女师那头督产任务完美告竣，专待大驾去楚格亲接回朝共谋！”`
+				accept
+
+
+
+
+mission "Pirates Use Cutthroats"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "fw bloodsea done"
+	on offer
+		event "pirates use cutthroat"
+		fail
+
+event "pirates use cutthroat"
+	fleet "Large Southern Pirates"
+		add variant 2
+			"Cutthroat" 3
+		add variant 1
+			"Modified Argosy (Blaster)"
+			"Fury (Gatling)"
+			"Cutthroat"
+
+# For save files which have the "Pirate Use Jousting Cutthroat" mission active prior to its removal in v0.10.14.
+event "pirate use jousting cutthroat"
+
+
+
+mission "FW Dreadnoughts Ready"
+	landing
+	name "赴<planet>船坞迎回大功臣芙蕾雅"
+	description "芙蕾雅已圆满竣督楚格首批‘无畏战列舰’产线投产重任——即赴当地晤接女军师奔赴新筹！"
+	source Bloodsea
+	destination Zug
+	to offer
+		has "fw bloodsea done"
+	on fail
+		dialog phrase "free worlds failed"
+	on offer
+		log "振奋全宇大吉！芙蕾雅宣告楚格总厂‘无畏战列舰’正式对外择优放售——自由世界终算握紧能与帝国航母主力分庭抗礼之超级巨兽！"
+
+
+
+mission "FW Albatross 1"
+	landing
+	name "送芙蕾雅赴<planet>接替外务"
+	description "护载芙蕾雅至<planet>会齐JJ老帅共商招抚最倔强狂巢‘信天翁号’弃盗归盟妙策。"
+	autosave
+	source "Zug"
+	destination "Dancer"
+	to offer
+		has "FW Dreadnoughts Ready: done"
+	passengers 1
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`方刚停稳战船芙蕾雅即春风满面迎步登梯——这是数月战火以来头一回见她眉宇轻松舒展如斯！“南境总厂流水线真个嗡嗡轰转不停开始‘下饺子’量产无畏巨舰啰！”她眉飞色舞喜道，“眼下虽仍一星期约摸仅出一条，对这般体魄深海巨鲸已堪称震古奇迹！如今手头钱囊殷实阁下自己便能去提一尊当旗舰——便是囊中尚怯，好歹也定要走一趟船坞过眼瘾欣赏！”那份身为工匠总师的骄傲光采几乎透脸溢出。`
+			choice
+				`	“功在千秋，芙蕾雅！能有绝世工程神师坐镇最高理事会掌实干大事，实乃苍生洪福！”`
+				`	“战神保佑！不知下步又瞄向南边哪头盗贼山头开展动作？”`
+					goto pirates
+			`	女工程师嫣然展颜：“谢啦！实话说能逃开那堆泥潭似没完没了的政治扯皮、埋首扎扎实实解决几道拧螺丝算公式的真难题……简直教人浑身爽透重活一回！言归正传：下着必先飞赴与JJ碰面——彼将亲身出使往‘信天翁号’搞定招抚交涉！”`
+				goto alondo
+			label pirates
+			`	“收心收心，重新扯起拉纤苦工！”她略整脸色转正色，“当务之急正劳驾大船先护送我至<planet>接手代JJ镇防——腾空令他亲身远走信天翁号做招降密使！”`
+				goto alondo
+			label alondo
+			`	“且怪……历来风雅口舌交际跑断腿不是全归外交大师阿隆多独挑大梁么？”`
+			`	“照例确实，”芙蕾雅微微一叹，“偏偏信天翁号土民点名死要见JJ老帅！彼星素来极端顽固守旧笃信传统家伦——而JJ恰正是人人钦仰的一代沙场百战忠夫孝父典范！至于老搭档阿隆多么……咳，他偏生就活成了阿隆多那副率性样……”`
+			choice
+				`	“既系东道点将……咱便速奔<planet>换防了账！”`
+					accept
+				`	“……咱怎么倒蒙在鼓里——那群守旧顽老究嫌恶温柔稳妥阿隆多哪门子？”`
+			`	芙蕾雅一脸纯然诧异挑眉盯住你：“搞了半天老兄竟至今没察觉？阿隆多天生性好男色啊——放眼广袤南域几十颗开明大星绝没几家闲人嚼这口无聊舌根……独独撞在信天翁号这方老古董窟偏拿这个当铁板忌讳！是故索性放阿隆多回伯恩参院顺便偷闲调喘，由老古董JJ亲自出面顺着毛哄！”`
+			choice
+				`	“哎呀原委如此！真教人尴尬得多此一问——快启程找JJ去！”`
+					accept
+				`	“……讲真莫笑，其实在下同样心系同袍之情。”`
+					goto "me too"
+				`	“喔——怪不得前时风言零碎早透出几丝端倪。”`
+				`	“都星际大航天几千纪年喽……竟真还存有拿私房枕边事苛挑贤能的荒唐顽窟！”`
+			`	“大千星海无奇不有哇，”她轻摇摇头笑道，“管他几百年老顽石……快走动身迎JJ要紧！”`
+				accept
+			label "me too"
+			action
+				set "gay"
+			`	芙蕾雅微微一挑眉显出略意外神色：“此前未尝听闻……惟战事催紧再抽不出第二名熟手驾此绝密接送，只好权委阁下照旧护送老帅过关！凡事多长个心眼保重！”`
+				accept
+	on visit
+		dialog `落地<planet>始觉护带芙蕾雅的随行伴舰尚滞于星系外未跳入！速复起飞候迎入阵。`
+
+
+mission "FW Albatross 2"
+	landing
+	name "护送JJ单闯信天翁号破顽巢"
+	description "陪护老帅JJ飞进信天翁号秘密接触岛内长老团，力谋招降这颗孤立蛮城摒贼从正！"
+	autosave
+	source Dancer
+	destination Albatross
+	clearance
+	to offer
+		has "FW Albatross 1: done"
+	passengers 1
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			`再碰面只见老将JJ双鬓愈发斑白疲竭：“前方侦报早查明帝国正在短短几跳之隔的‘新冰岛’疯狂扩建遮天蔽日超大型前进大军堡！这几个月日日晨昏仰看苍穹……每时每刻都在揪心猜测究竟今宵几更那支铁甲天军便破空杀到眼前……”`
+			`	深谈良久彼此皆笃定共识：哪怕头顶压着皇军泰山重危，背后盗祸黑窝依旧绝不容留！JJ细叙秘辛：信天翁号祖辈原系一群追求孤洁自治的纯朴耕农公社，原本洁身自好毫不染黑道；奈何后世屡遭周边巨贼踏破威逼、城头走马灯般轮流坐进了一代接一代暴虐海盗魔王……算来满城良民内心原当对咱自由保护伞盼望已久！`
+			`	乘你同JJ出发奔往彼岸之机，芙蕾雅亦甘愿留守于此日夜架设升级精敏预警哨网——务保皇家主力但凡蠢动越疆，舞者防阵提前十步抢知警铃！`
+				accept
+	on visit
+		dialog `才落<planet>却觉护载JJ老帅之伴随护舟尚悬在星外未跳入！速复起飞迎护汇合！`
+	
+	npc
+		system Nunki
+		government Pirate
+		personality staying disables plunders
+		fleet "Small Southern Pirates" 2
+
+
+
+mission "FW Albatross 2A"
+	landing
+	name "斩杀横行盗王赖克·巴特利特"
+	description "纵舟天市左垣吴越周围空域，追猎击毁暴虐贼霸赖克·巴特利特之专驾旗舰‘恐惧’号——仅歼其坐驾即算克定！旋返航信天翁号。"
+	autosave
+	source "Albatross"
+	clearance
+	to offer
+		has "FW Albatross 2: done"
+	passengers 1
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		conversation
+			branch meeting
+				not "gay"
+			action
+				clear "gay"
+			`临迈出船舱涉险赴会之前，JJ老帅忽然沉手按住你肩低语一句：“芙蕾雅悄托带明关照啦……纯为防备那帮顽老多生无端猜忌起见：若君心里微觉不便或有顾忌，权留船上镇阵亦无妨碍。”`
+			choice
+				`	“无所畏忌——理当紧随主帅左右共同进退护驾！”`
+				`	“多谢将军体恤微私——那鄙人便留守甲板守住退路接应。”`
+					goto alt
+			label meeting
+			`接洽信天翁号诸位族老之秘会深藏在黑漆漆子夜暗窟内——几名白发老人瑟缩着生怕现任头顶太岁盗霸“赖克·巴特利特”嗅到半星风声降下血洗惨屠！JJ开门见山坦然抛出盟约诚意：凡共同防御铁盾庇护诸利悉数奉送，所易者唯有贵星废除奴掠奉行律法公权、兼缴微额盟防军税。`
+			`	“恕老朽老迈多嘴逆耳，”席上一位老丈抖着嘴唇冷声发诘，“按您开出这笔‘缴税买安宁’价单……跟外面一茬茬滚进屋强索‘保护费’之狼群贼帮究竟差出几厘几毫？！”`
+			choice
+				`	（暗敛呼吸让位主谈老帅JJ亲口开释。）`
+					goto jj
+				`	（上前一步主动现身亮明联盟宪纲政理破疑。）`
+			`	“天差地别！”你昂然朗声答辩，“吾盟乃全民公选之代议法治政体——分文公账全天下亮堂公开可查，更有铁写人权条约一诺护底！”`
+				goto unconvinced
+			label jj
+			`	JJ老成稳重细拆民选参议院之制：凡入盟星邦皆派公使据案审定分毫财赋去向！末了嗓音沉肃字字千钧：“更要紧一条——咱们绝不抓你们儿女去打黑工卖作牲奴，更绝不持枪逼迫全村老幼蹲厂熬制毒品！”`
+			label unconvinced
+			`	最初诘问那老头依然死翘嘴冷哂：“依咱乡野愚眼瞧去……还不就是你们几个自称‘最高理事’之大头头暗握生死剑把、把啥鸟‘参议院’摆成泥胎看戏？那号空招牌配叫真民主么？”`
+			`	“哼——纵使这新朝廷也未必真圣洁到天上，”旁坐另一老耆骤拍大腿咬牙接声，“总比头顶如今骑着脖拉屎之吸血狂魔巴特利特强出九条街！我讲铁话：但凡自由世界真能一炮轰散巴特利特狗头还咱清净，俺们大伙试上一试这新世道亦无不可！”余下几位村老缓缓纷纷颔首应声。`
+			`	诸老低声倾囊献出贼首底细：据闻那恶棍巴特利特常年蹲掠天市左垣吴越周围要津，专抢劫兰德星与遗忘星运出重金属的过境商船！苟能阵斩恶魔并将其坐镇旗舰“恐惧”号轰成碎铁灰，底下乌合妖众必立即群龙无首作鸟兽散。`
+				accept
+			label alt
+			`	黑沉深夜里秘密开展之族老会晤格外险紧——全岛长老战战兢兢惧遭土霸赖克·巴特利特闻风灭门；你独自坐守暖舱护舟静候整整几小时终于迎来略带喜色返舰之JJ老将。`
+			`	“成了七分！”JJ踏入舱便直言破题，“这群老成顽民已被欺凌苦透大有归附之心——开出唯一硬前提即要咱们先替其除杀眼下横霸城头那恶贼头！”`
+			`	诸长老掏尽底细：据悉大贼赖克·巴特利特近时日夜盘蹲在天市左垣吴越星廊周围啸聚抢劫来自兰德同遗忘二星重金属货队！但教能一炮轰碎该贼所乘旗舰“恐惧”号使其暴死星野，整支恶党便当场土崩瓦解！`
+				accept
+	on visit
+		dialog `落地<planet>察觉功亏一篑——若非恶贼巴特利特旗舰“恐惧”号尚未轰毙落空，便是接载JJ老帅之伴舟尚落于星外未入阵！速复起飞彻查了结使命再行降落。`
+	
+	npc kill
+		personality staying plunders disables heroic marked target
+		system "Orvala"
+		government "Pirate"
+		ship "Bulwark (Heavy)" "Dread"
+		dialog "横行恶霸赖克·巴特利特坐驾彻底化火焚亡！速返信天翁号凭贼首碎灰迎看诸位长老践诺入盟！" 
+	
+	npc
+		personality staying plunders disables marked
+		system "Orvala"
+		government "Pirate"
+		fleet
+			names "pirate"
+			variant
+				"Modified Argosy (Gatling)"
+				"Hawk (Plasma)"
+				"Hawk"
+				"Sparrow" 3
+	npc
+		personality timid staying plunders coward disables marked
+		system "Orvala"
+		government "Pirate"
+		"cargo settings"
+			commodities "Heavy Metals"
+		fleet
+			names "pirate"
+			variant
+				"Argosy (Proton)"
+
+
+
+mission "FW Albatross 2B"
+	landing
+	name "携JJ直归舞者星复命议新局"
+	description "陪护老帅JJ胜利安返舞者星与芙蕾雅会首共定后续军机。"
+	autosave
+	source Albatross
+	destination Dancer
+	clearance
+	to offer
+		has "FW Albatross 2A: done"
+	passengers 1
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		log "历经艰险斩毙长期盘剥压榨信天翁号之恶霸赖克·巴特利特，这颗顽倔法外岛星群民终因感德正式签约并入自由世界！"
+		event "albatross joins free worlds"
+		conversation
+			`当诸位长老确信魔头赖克·巴特利特真个死灭灰冷、百年恶枷轰然碎裂一刻，老丈们终究犹带几分嘴硬却真诚松口应许加盟自由世界——“权且算试运行几载观察！”唯祈吾辈果能永守今日许下之光洁宪诺无负苍天。`
+			`	一返舰舱JJ老将顿时舒展腰骨报告喜讯：“芙蕾雅刚发平安报——此际舞者防区风平浪静半艘敌影未惊！尤妙者她早顺手在天坛座α架稳了一批绝密新监听群星实时瞄死皇军风吹草动。且凯返会师共画下着妙步罢！”`
+				accept
+	on visit
+		dialog `才落<planet>却觉护载JJ老帅之伴随护舟尚悬在星外未跳入！速复起飞迎护汇合！`
+
+
+
+event "battle for zeta aquilae"
+	"reputation: Republic" = -1000
+	system "Zeta Aquilae"
+		fleet "Small Southern Merchants" 5000
+
+mission "FW Rand 1"
+	landing
+	name "强突天市左垣吴越揽兰德入盟"
+	description "率自由远征精舰突进天市左垣吴越轰走留防皇军，随即直降请降归盟之兰德星完成签契！"
+	autosave
+	source "Dancer"
+	destination "Rand"
+	clearance
+	passengers 2
+	blocked "除老帅JJ所占铺位之外，此行更须额外挪留一张空闲客床供给芙蕾雅乘舰——请先清出客位方准起征！"
+	to offer
+		has "FW Albatross 2B: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		log "兰德星暨遗忘星感德讨贼除霸之义双双秘函恳请入盟！唯两星孤悬东北、反与自由本体遥隔敌人要冲，令JJ深忧兵势分散陷于绝地难救。"
+		event "battle for zeta aquilae"
+		conversation
+			`刚降回舞者星便见芙蕾雅手捧新报难抑兴奋红颊迎报：“这一炮轰杀巴特利特竟然还意外震落了满天鸿运喜果！！那贼畜横扫掠夺尘土带东北边陲多年、早已惹起四方滔天血仇——今日兰德同遗忘两星政府感激涕零竟主动专使请降申请并入咱自由版图！连周边好几颗旁星也齐齐蠢蠢动心望归呢！”`
+			`	老将JJ却陡然锁死一双历战鹰眉：“这天降喜糖挑的偏生是鬼撞墙般毒辣时机！一口气把阵势甩出老远拉成孤悬外飞地，反让帝国重兵堂而皇之横梗卡死咱肚腰当心……”`
+			choice
+				`	“……难道将军竟意闭门拒降、硬推开诚心热望自由之亿万同胞？”`
+				`	“但凡百姓倾心求投便绝无冷推出门之理！今日寒了人家铁心，他日若再盼这等满境拥归热潮岂还寻得回来？”`
+			`	JJ沉吟片晌终于缓缓松开眉头权衡大棋：“也罢……既蒙归附实难相拒！仅这意味着紧接着便须发重兵强攻赶走蹲踞‘新冰岛’之联邦大营——可反过来一算，但凡拔除新冰岛大患，全军阵形顿时由危棋骤翻作东西连成铁壁之绝妙大势！芙蕾雅，侦探可报朝廷那边是否早已嗅到此风声？”`
+			`	“兰德轨道外确实已悬进几艘皇家航空母舰巡弋……八成疑心生暗鬼已略起防范，然大股绝对主力尚仍蹲稳在东北海域未大举动身。”`
+			`	JJ骤然断然拍案定谋：“照斯布定，船长！主力重编尽留此地镇守舞者暨新波特兰不失，只拣几条最硬尖锋随驾抢杀入天市左垣吴越冲溃敌舰！我与芙蕾雅双双亲登贵舰随行压阵——如此四理事三员齐至前线、凡逢大事当场立决无需远传掣肘！意下何如？”`
+			choice
+				`	“奇兵闪电抢先破局，堪称绝妙稳着——立即拔锚出征！”`
+					accept
+				`	“倾尽主力分心外奔孤城……仍不免死心担忧咱步子迈太宽反露空门！”`
+			`	“贤弟所忧并非多虑，”JJ沉吟转询，“芙蕾雅高裁若何？”`
+			`	“千载难逢战机纵然险中藏锋亦万不可白白放过！”女军师咬牙拍定，“见谅这回咱跟JJ老哥站定同边！”话毕两大巨头相继跨登舰舱，全阵啸起狂飙杀向天市左垣吴越！`
+				accept
+	
+	npc
+		government "Free Worlds"
+		personality heroic disables escort
+		ship "Dreadnought" "F.S. Jean Bart"
+		ship "Dreadnought" "F.S. Elder"
+		ship "Falcon (Plasma)" "F.S. Reliant"
+		ship "Falcon (Heavy)" "F.S. Bismark"
+		ship "Skein" "F.S. Lapwing"
+		ship "Finch" "Bravo 8-4"
+		ship "Finch" "Bravo 0-9"
+		ship "Finch" "Bravo 6-2"
+		ship "Finch" "Bravo 3-1"
+		ship "Finch" "Bravo 1-5"
+		ship "Finch" "Bravo 9-1"
+		ship "Hawk (Rocket)" "F.S. Echo"
+		ship "Hawk" "F.S. Shadow"
+	npc
+		government "Free Worlds"
+		personality heroic disables
+		system "Kochab"
+		ship "Dreadnought" "F.S. Linden"
+	
+	npc evade
+		government "Republic"
+		system "Zeta Aquilae"
+		personality staying heroic
+		fleet 2
+			names "republic capital"
+			fighters
+				names "republic fighter"
+			variant
+				"Carrier (Mark II)"
+				"Lance" 8
+				"Combat Drone" 6
+				"Gunboat (Mark II)"
+	
+	on visit
+		dialog `才降<planet>却见外空战圈仍悬巡未溃帝国海军战船！岂能独苟于下——立刻起飞决扫敌寇！`
+	on complete
+		event "fw expanded and cut"
+
+
+
+mission "FW Rand 1B"
+	landing
+	name "疆土腰斩急赴旅者星重聚残师"
+	description "天坍噩变！联邦主力横刀腰斩南疆切溃大阵！立即奔往<destination>汇拢溃逃东侧的友军商定生路！" 
+	autosave
+	source Rand
+	destination Wayfarer
+	passengers 2
+	to offer
+		has "FW Rand 1: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		log "惊天奇袭！帝国海军铁拳骤然横扫天棓三暨箕宿二——硬生生把自由世界疆界一刀腰斩折半，将最高理事会与核心舰队生生截隔东西！"
+		conversation
+			`如入无人之境轻取航道顺利面见兰德女总督签妥入盟铁书；周围相邻各矿星居然毫无一兵抵抗放行由我连下数城——倒教人暗暗犯疑是否朝廷原本压根不在意丢掉几颗偏荒矿块，唯在乎西头养命良田。`
+			`	刚庆签毕席间芙蕾雅借故起身查核侦测预警星图，谁料不消两分钟竟面色死青冲撞破门扑返大堂！JJ仅瞥她失魂铁青眉色半眼霎时明白大事塌天，急辞众宾陪你拉其直闯门外冷僻廊道低喝：“天崩地裂出什么祸事了？！”`
+			`	“死计中了调虎毒谋！！”芙蕾雅咽喉几乎挤血颤抖嘶喊，“帝国倾巢雷霆总扑天棓三同箕宿二！！自由领土被一剑从肚腰硬砍劈成两断！咱留防舰队众寡悬殊十倍惨遭撕碎……大批好船沉成焦灰、活下来那点零星残部各自惨惶奔逃回外环老家或死逃避入河鼓星港！！”`
+			`	“最怕之事……到底狠狠劈落天灵！”JJ身躯微晃面色陡沉，“却死未料其行兵竟快绝至此！敢情这北疆几颗请降矿星打根儿便是那帮狡狐故意抛出来钓咱精锐主力出海、好腾手空堂斩断我心腹之绝毒诱饵？！”`
+			choice
+				`	“前断归路、后无稳援——三军隔绝当下如之奈何？！”`
+			`	老帅强定崩溃心跳疾追一句：“刚讲尚有溃聚逃入河鼓一线之残编？”`
+			`	“确逃收彼处，”女军师嗓声灰涩，“然残存破船凑齐恐连硬冲敌阵半脚之威俱绝！”`
+			`	“无论何等残汤冷饭，先把散卒收拢攥紧成团再筹反攻或绕途杀归外环母阵保本！”老将咬死牙槽转向舵手，“<last>船长——敢抢冲封隙直扑<destination>聚拢义军余部否？！”`
+			choice
+				`	“刀山火海在所不辞——全速冲往聚将！”`
+					accept
+				`	“万一皇军追尾顺藤杀入旅者星合围瓮捉……堂堂四席最高理事正三巨头同坐一仓岂非遭一网成擒绝种？！”`
+			`	仅瞥JJ双目骤凛燃起的那团铁雪怒意便知老人甚至不屑耗口舌同此怯念理论！“我等三具老骨哪怕今日齐碎成灰，百万自由苍生志火万代长存！！决无临阵扔下一整截血战残师独自苟活鼠逃之理——直闯旅者星！！”`
+				accept
+	on visit
+		dialog `落地<planet>却见载同JJ老帅暨芙蕾雅之随伴舰仍滞星外未入阵！速复升飞迎护汇合！`
+	
+	npc
+		government "Free Worlds"
+		personality staying timid
+		system Tarazed
+		ship "Dreadnought" "F.S. Holly"
+		ship "Falcon (Plasma)" "F.S. Nebula"
+		ship "Skein" "F.S. Larkspur"
+		ship "Finch" "Charlie 6-2"
+		ship "Finch" "Charlie 0-9"
+		ship "Finch" "Charlie 3-1"
+		ship "Finch" "Charlie 9-1"
+		ship "Finch" "Charlie 1-5"
+		ship "Finch" "Charlie 8-4"
+		ship "Skein" "F.S. Ironwood"
+		ship "Finch" "Echo 5-3"
+		ship "Finch" "Echo 4-1"
+		ship "Finch" "Echo 2-3"
+		ship "Finch" "Echo 5-8"
+		ship "Finch" "Echo 2-4"
+		ship "Finch" "Echo 6-9"
+		ship "Argosy" "F.S. Nightingale"
+
+
+
+event "battle of alioth"
+	system Rutilicus
+		fleet "Small Southern Merchants" 600
+		fleet "Large Southern Merchants" 2000
+		fleet "Small Southern Pirates" 8000
+		fleet "Small Republic" 1000
+	system Cebalrai
+		fleet "Small Southern Merchants" 600
+		fleet "Large Southern Merchants" 2000
+		fleet "Small Southern Pirates" 4000
+		fleet "Small Republic" 1000
+	system Alioth
+		fleet "Small Southern Merchants" 400
+		fleet "Large Northern Merchants" 600
+		fleet "Small Southern Pirates" 1200
+		fleet "Large Southern Pirates" 2400
+		fleet "Small Republic" 3000
+		
+event "end battle of alioth"
+	system Rutilicus
+		fleet "Small Southern Merchants" 600
+		fleet "Large Southern Merchants" 2000
+		fleet "Small Southern Pirates" 8000
+		fleet "Small Republic" 1000
+		fleet "Large Republic" 2000
+		fleet "Navy Surveillance" 1600
+	system Cebalrai
+		fleet "Small Southern Merchants" 600
+		fleet "Large Southern Merchants" 2000
+		fleet "Small Southern Pirates" 4000
+		fleet "Small Republic" 1000
+		fleet "Large Republic" 2000
+		fleet "Navy Surveillance" 1600
+	system Alioth
+		fleet "Small Southern Merchants" 400
+		fleet "Large Northern Merchants" 600
+		fleet "Small Southern Pirates" 1200
+		fleet "Large Southern Pirates" 2400
+		fleet "Small Republic" 3000
+		fleet "Large Republic" 4000
+		fleet "Navy Surveillance" 1600
+
+
+
+government "Syndicate (Hostile)"
+	swizzle 4
+	color 0 .41 .71
+	"display name" "Syndicate"
+	"player reputation" -1000
+	"attitude toward"
+		"Free Worlds" -.3
+		"Pirate" -.01
+		"Korath" -.01
+	"friendly hail" "friendly syndicate"
+	"hostile hail" "hostile syndicate"
+
+mission "FW Defend New Tibet"
+	landing
+	name "惊天叛徒索耶与审心真相"
+	description "孤军突往新西藏截对辛迪加暴师！亲身详审逃入佛刹、自称掌握炸毁双子与马提尼两星真正凶手罪证之绝密变节高士！"
+	source Wayfarer
+	destination "New Tibet"
+	passengers 2
+	to offer
+		has "FW Rand 1B: done"
+	on fail
+		dialog phrase "free worlds failed"
+	
+	on offer
+		log "身居最高理事要席骤逢千秋最险恶一票大抉断：一名逃自辛迪加财团之叛者声言手攥铁证足揭昔日炸惨双子暨马提尼两星恐怖核案元凶真身正乃财阀幕手！若属实或足一举逼和帝国彻底息战；然倘决然庇护死抗交人，自由盟立即腹背添死一位最强巨商死敌！"
+		conversation
+			`悬停旅者星高空那点三三两两灰头土脸零星败舟惨不忍睹——真叫皇军拉两艘主力航母过来怕都不够一口吞净！JJ强撑振作急令讯号兵设法劈过封锁连线伯恩本部！熬过窒息十分钟，讯务佐神色剧骇飞跑呈报：“帅座大事不好！！半小时前来自‘新西藏’的最高急求呼电刚刚闯透……非请诸位大人亲耳听看不可！”`
+			`	“莫非主力撤散另半截竟然聚蹲在新西藏？”`
+			`	“岂是自家义兵——来者赫然乃辛迪加！！财团竟骤然派出一整支满装战舰突袭封死玉衡全空！！”`
+			`	“辛迪加？！那群生意财神提大炮去玉衡发啥神经疯？！”JJ骤震飞脚跨步冲进总电讯室，你同芙蕾雅慌紧随脚跟后。“火速重播原画！”屏面雪花闪开，赫然现出一尊披着绛红袈裟满脸悲惶老僧——身后往来惊逃寺僧个个神态失措跑乱成团，往常千年雪峰之上那股幽深禅静荡然无存！！`
+			`	红袍僧急合双掌哀诉天庭：“谨祈佛陀保佑此电穿铁到达自由最高理事殿前！！昨夜突有一架辛迪加小舟急坠古寺雪坪——机中逃客匍匐哭求保命护身！此人声言手握死证足破天惊实相：当年骇人听闻惨毁双子星暨马提尼两界核暴真凶……竟彻头彻尾正是辛迪加内部某支为贪求军工利市疯涨十倍不惜刻意挑燃全人类战火的疯狂嗜血财系所为！！”`
+			`	“无稽狂妄疯言……那绝无半毫天理！”芙蕾雅面色骤僵低叱。`
+			`	“天底下唯独利欲熏心……绝不能说半毫全无道理呀！”JJ老眼却迸射惊怖锐光！`
+			choice
+				`	（紧咬呼吸继续屏息追看后续影像。）`
+			`	画中老僧喘息哀泣继陈：“彼客仓惶之中尚未来得及掏现物证，唯泣誓手中携藏绝密核子裂弹蓝图原卷！方才推船隐入后山深窟不久，头顶天空霎时黑压压布满辛迪加保安战阵！敌军不知叛徒确落何谷，竟疯狂顺村逐镇挨家翻抄甚至……眼下铁兵正肆无忌惮砸庙踢殿血搜我圣刹啊！！”`
+			`	影像暂歇满室死静两秒，JJ霍然挺脊振声：“设若彼客所言一毫成真——但凡抓定这铁案还我自由世界百年千载万民血泪之无辜清白……哪怕傲慢如地球联邦亦再找不出半句借口继续灭族征讨、和谈停火指日可望！！本座坚决投一票：拼尽老命亦必救护这叛徒闻尽其词！”`
+			`	“然万一此人纯系贼口编瞎呢？！”芙蕾雅紧咬唇瓣尖声硬顶寸步不退，“一旦跟辛迪加彻底翻脸，咱们便彻底断了宇内唯一明暗供货强援！！断水缺粮硬扛皇军重锤会有多少百万自由平民多丢了性命？！岂可用真金白银换全命之稳固老友去赌一段八字没一撇的空画饼？！公义诚可贵——算尽冷血亏本大账，我票交出此人平财阀之怒！”`
+			choice
+				`	（紧咬呼吸继续屏息追看后续影像。）`
+			`	复转盯主屏只见白衣僧早已遭粗暴推开，镜头冷冰冰挤进一名笔挺黑服辛迪加特保安官冷淡致礼：“遥向诸位自由最高理事致意！烦乱诸公视听万分惶愧，切鉴详情：本公司全阵出动纯粹缉拿一名滔天极端爆恐巨凶！！彼徒反诬本财团主谋爆炸实乃倒打贼赃——该凶恰正系当年勾联贪财暴盗秘造核弹、蓄意屠炸平民震乱发财的狂徒真魁！目下天网将收正值成擒前一刹那……竟图狡狯嫁祸倾脏诬攀我良商！务请行个方便放手交拿此罪……”`
+			`	未等保安官道出后半尾诺画面猛然‘滋’地卡断归黑。“断线即至此处……”讯官垂首低报；满室陷入堪窒人魂的铁般沉默。`
+			`	JJ最先撕破压抑僵局：“我死仍信必须硬捞！辛迪加老狐狸嘴皮向来不以仁义贞洁传世……岂有真信财神爷自证清白之蠢道理？”`
+			`	“凭何独疑财阀骗人而不疑这头躲进深窟的独狼贼首满嘴跑火车？！”芙蕾雅死死直视大将，“放财团自行拿办这所谓元凶、咱腾手专全力熬顶皇家炮阵！苟或辛迪加果抓对正主呈案翻盘，有巨头大财东在北面议会替咱作证雪冤……地球那班顽固贵爵亦不能再装聋作哑！”`
+			`	二巨头平票僵死——身为在场唯三最高理事会员，这一票千秋生死决断一瞬间尽系于你指掌之落！！整条人类战局乃至千万生灵未来命运尽在一念倾翻之间。`
+			choice
+				`	“纵然彻底同辛迪加兵戈开裂成死敌——必当赴汤救护这叛客闻明天地大实相！”`
+					goto rescue
+				`	“切莫自断强臂另开第二死战线——权且放归辛迪加缉凶，聚全部死命硬扛联邦皇家重兵！”`
+					goto surrender
+			label rescue
+			`	“当真拍铁不悔？！”芙蕾雅最后焦灼急追一句，“回顾开国至今……辛迪加背地明处搭过咱们多少生死手哇！”`
+			choice
+				`	“铁心早定！万难不改——出帆保救那名叛者！”`
+					goto "definitely rescue"
+				`	“罢了……照大局妥协算计交人便是——虽然违心总觉绝大不妥。”`
+					goto "definitely surrender"
+			label surrender
+			`	“试想若是今日卡佳犹坐在此椅……”JJ微闭苍老泪眼沉叹，“以那位女中豪杰肝胆，她宁碎瓦片绝不肯拿无辜公义去易半寸政治便宜！”`
+			choice
+				`	“可惜今日她偏恰正陷落牢笼不在座中——作为担命总管，咱实在赔不起甩失辛迪加后盾！”`
+					goto "definitely surrender"
+				`	“良心终不忍屈于势利权衡……好汉一言既正：速点齐残卒破阵劫人！”`
+					goto "definitely rescue"
+			
+			label "definitely surrender"
+			action
+				set "fw did not rescue defector"
+			`	“既已公议压定，便无多言，”JJ颓然长吁微颔，“速传召余下各阵船长聚议强顶海军反扑方案——一小时后港区酒馆面授！”`
+				decline
+			
+			label "definitely rescue"
+			`	见君终顺良知铁定一票，老帅浑身蓦然卸去万钧沉石长出一口气：“天道人心总归未负苍生！船长择定至正无愧之大义！且领咱眼前这撮仅存残队特意绕由北方大弧避开皇军拦腰最厚重阵群，神兵斜刺切入新西藏——当面质问那批辛迪加保安舰究作何居心！”`
+				accept
+	
+	on accept
+		event "battle of alioth"
+	
+	on enter "Alioth"
+		"reputation: Syndicate" = -1000
+		event "fw at war with Syndicate"
+		dialog "才跳进新西藏外空星域即赫然撞见那群冷酷的辛迪加保安战阵——未容开启半分通联讲理，对方竟然骤然亮起主炮火控雷达凶狠死死咬定咱船狂轰过来！显见半分无意当面辩白，铁心欲先将尔等就地灭口！" 
+	
+	npc evade
+		government "Syndicate (Hostile)"
+		personality heroic staying
+		system Alioth
+		fleet
+			names "syndicate capital"
+			variant
+				"Splinter (Mark II)" 2
+				"Manta (Mark II)" 3
+				"Quicksilver (Mark II)" 5
+	npc
+		government "Free Worlds"
+		personality heroic escort disables
+		ship "Dreadnought" "F.S. Holly"
+		ship "Falcon (Plasma)" "F.S. Nebula"
+		ship "Skein" "F.S. Larkspur"
+		ship "Finch" "Charlie 6-2"
+		ship "Finch" "Charlie 0-9"
+		ship "Finch" "Charlie 3-1"
+		ship "Finch" "Charlie 9-1"
+		ship "Finch" "Charlie 1-5"
+		ship "Finch" "Charlie 8-4"
+		ship "Skein" "F.S. Ironwood"
+		ship "Finch" "Echo 5-3"
+		ship "Finch" "Echo 4-1"
+		ship "Finch" "Echo 2-3"
+		ship "Finch" "Echo 5-8"
+		ship "Finch" "Echo 2-4"
+		ship "Finch" "Echo 6-9"
+		ship "Argosy" "F.S. Nightingale"
+	
+	on visit
+		dialog `虽先切停<planet>地上，天顶尚盘旋巡噬未亡之辛迪加护舰！立速飞升天宇涤清敌寇！`
+	on complete
+		"reputation: Republic" = 1
+		event "fw armistice"
+		event "fw tarazed republic"
+		event "end battle of alioth"
+		log "People" "Sawyer" `毅然背叛冷酷巨企辛迪加、不惜赌上一条孤命挟绝密核案真凭实据欲彻底喊停全人类战火的孤胆物理学者“索耶”。`
+		conversation
+			`毫不费力便顺着雪岭黑烟寻到了早先发出求救密电那座深山古寺……眼前唯余一片熏焦坍塌的断垣残骸！心沉谷底急着地跳入焦墟四下遍搜生还者：只见满雪阶横陈着几具被热能武器焦灼得几难辨形的绛红袈裟苦僧遗骸……既未觅得求生老僧，更全无半星叛客去踪。`
+			choice
+				`	（既已扫灭轨上暴兵，且原地耐心少待山窟里兴许有劫后逃生者敢探身现形。）`
+				`	（焦瓦死灭无望再逢生息……正欲放弃传召主力另图他计。）`
+					goto leave
+			`	枯坐寒风废墟之中眼看周围雪谷死绝无声、几乎快彻彻底底心灰放弃时，芙蕾雅骤然敏锐伸手一指苍茫雪坡——远处陡峭岩脊竟缓缓蠕动下几十道披着破袈裟颤巍蹒跚小黑点！！`
+				goto gunboat
+			label leave
+			`	方才返步欲起锚离去刹那，芙蕾雅忽然凝神一惊手扬远山：“且慢！崖脊那头有人影往下赶呢！”放眼极望果真乃是几十名穿着破旧红僧袍之劫余僧侣正从深藏崖隙顺坡艰难淌雪下来。`
+			label gunboat
+			`	正静伫等候远方僧群走近，老帅JJ腕上终端骤然急响起高空戒哨民兵惊吼：“急报长官！！雷达网突窜进一架涂满共和国徽标的高速轻型侦察单船——似乎彻彻底底未挂任何主炮！请裁下令是否立即迎拦轰下？！”`
+			`	“是那伙讲义气守誓者？抑或正牌皇家主力铁兵？底牌看清谁家飞舟没有？！”`
+			`	电那头声线诡异僵了整整两秒方才压低字句回吐：“皆非——识别码直挂‘联邦海军情报秘署’！！”`
+			`	JJ仅蹙眉决断一秒即传寒令：“准降！派死阵伴随贴尾押进地坪——但凡侦见对方能源核心有半分充能欲开火征兆，立刻凌空轰个灰飞烟灭绝不眨眼！明否？”那头轰然遵令。`
+			`	正逢幸存僧群步抵废院边缘同时，那架轻捷绝密联邦黑侦舟划破冷风刮着泥雪呼啸急停在几十米外荒土坪！机舱无声开启步下一位极其神秘孤绝女子：肤色深黝、通体一身冷紧夜行纯黑装；更教人不寒而栗震魂者，乃其眼白之中竟赫然连半分眼白亦无、尽皆晦沉如墨——直待走近数步方骇然看清那竟系以极端痛楚绝技将精细繁复凯尔特古纹密密纹满了全枚眼球巩膜之上！！发觉你直直震骇盯视她那双黑洞怪瞳时，对方竟毫不在意反而俏皮地眯眼冲你咧嘴友善一笑！`
+			choice
+				`	“鄙人自由世界最高理事兼舰长<last>！阁下何人、敢只身闯入吾领深山有何勾当？！”`
+				`	“报出鬼底名号！帝国情报狗贼凭什么猖狂降踩咱自由新星圣土？”`
+					goto hostile
+			`	“唤我‘乌鸦’便是，”黑衣女淡漠吐字却带着令人战栗之冷酷魔力，“千里赶来仅审问贵处那名叛客一句真假：若彼言毫不掺谎……你我南北苦战今日即告彻底收火落幕。”微顿半息，漆黑瞳仁骤沉如深渊又补一声冷语，“……唯另一场更天翻地覆大决战，亦将于今日第一秒点燃！”`
+				goto questioning
+			label hostile
+			`	黑瞳女子微微敛眉冷然回敬：“代号‘乌鸦’！此行唯有审问彼名变节叛徒真伪；倘然诸位尚敢面对全宇宙真正天日真相，便立刻让开步子令本官验魂！”`
+			label questioning
+			`	僧众走拢开道，正见众袈裟中心严密搀护着一名身穿寻常便装颤抖发灰中年男子——绝无旁人必是那叛客无疑！“且退开，”乌鸦干脆冷命，“须带此人单独上吾黑舟密审。”`
+			choice
+				`	“岂有此理——必须当面紧盯并听你全程审讯半步不许挪进黑盒！”`
+					goto present
+				`	“若果真还我公道——谨遵安排我等守门在外恭候实证。”`
+			`	“万万休想带进黑舟！！”JJ断然大喝堵截，“就在此地晒在天日众目下公然审问！！”`
+			label present
+			`	乌鸦立停雪地深沉权衡整整几大息——这绝非帝国情报死律规程准许之法度……到底叹了口长气冷声妥协：“好……便由大伙看着！”红袍僧众默契散开圈篱；那黑纹瞳女子步近叛客身前竟缓缓伸出十指微凉双掌相向摊开……男人犹疑战抖半晌也只得交手相握！霎时之间天地间仿佛定格成一幅奇异得诡秘甚至透着几分莫名亲昵静谧画面——二人竟在冰天雪地瓦砾堆中双掌握合、四目死锁直望进彼此灵魂底处……简直全无半丝寻常刑讯室血腥骇人之象。“开始罢……”乌鸦轻柔冷吐，“一字莫欺，尽吐你那段藏命苦戏。”`
+			`	“在下真名‘索耶’……”男子喉头紧哽沙哑吐白，“原任辛迪加核心工研院在职物理学家……企业密设绝密工程点于一处盗帮星系内的‘叛变星’地底……全班密研组装毁灭性核武！”说到此处略微一虚偏目躲避黑瞳：“上峰骗言一切纯系替保安队制造扫荡外宇巨盗自卫防器……直至那天我才悚然惊觉……”`
+			`	“你在撒谎。”乌鸦唇线未动半分，嗓声冷得仿佛在读一条冰冷公理。`
+			`	索耶登时大惊失措满面涨紫狼狈改词：“好、好！！全招……上级压根半句不透那核弹究竟丢往何方——我自己贪高薪也装瞎从不敢多问一句！”`
+			choice
+				`	“辛迪加堂堂万星第一财主——哪来狗胆疯了竟敢抛核炸毁共和国重地？”`
+				`	“核暴早已过去多日！何以苟藏深窟直熬到今日才想起来出逃揭盖？”`
+					goto wait
+			`	正全神锁死心神之二人竟然双双被你突口发问扯了一怔！索耶忙急口自白：“漫天兵灾岂非天下第一暴富财神？！尤为军工造炮财阀更是发透血财——自打南北撕破枪开第一战至今，辛迪加总帐盈余已然狂飙暴翻出一倍有余啊！！”`
+			`	“然则究系何物刺醒了你那早埋进财薪堆里的良心肯拼死逃报？”乌鸦轻逼下一刃。`
+			label wait
+			`	“正值听到南宇又爆起一场百万火海死拼会战那天！”物理学家悔恨涕零垂首痛诉，“此前日夜自欺麻痹只道既炸之死灰再难返，大局自当凑合收稳……那战一起方猛然打透麻木灵盖：若不撕开黑幕，眼见成千万活生生苍生皆将被吾等亲手燃起的毒火焚成白骨——而天底下恰唯我手里攥得住灭这盆妖火的铁水瓢！”`
+			`	乌鸦紧接如水银泻地般追问百项苛刻细节：经手主官名录、黑窟如何避扫屏蔽、铀钚核料出自何矿私脉……盘问隙间JJ轻拽过你闪出几步低啧惊叹：“她绝对正牌传说中帝国终极‘心审官’无疑！历来人域把彼辈审人禁术捂死若天机密宗……老夫原本闭眼竟胡猜多半仍是吊在铁架拔指甲烧烙铁那路古酷刑哩！哪料……”`
+			`	良久乌鸦终松开相扣十指缓缓后撤半步——那双纯黑魔眸深处罕见掠过一线惊涛寒光，立即举起腕端电麦接通黑侦舟冷传：“此人所陈字字真金毫无半分虚谎！！刻不容缓急报四方海军总上将署！——并立启内舱释出那号秘密羁押囚徒！！”`
+			`	黑舟舱壁悄无声息向侧滑开——门槛内颤巍巍探步跨出一个瘦削苍白身影：她怯生生举手遮挡着久别重逢的雪山耀眼白日光芒，晃了几秒方叫人惊喜失声颤喊出名——天佑苍天，正是历经数月囚苦九死归来的卡佳！！`
+			`	正当众人欣喜狂奔上前紧紧簇拥接住颤抖的卡佳一刻，那名黑瞳女审官悄悄轻拍你肩在耳畔留下一丝低冰微言：“几小时后赴新西藏总空港碰头共画翻盘下一章。”语落翩然转身悄跃登舟闭门。`
+
+
+
+mission "FW Liberate Delta Sagittarii"
+	name "强兵直克箕宿二会师解围"
+	description "统领尖兵奋突箕宿二轰走堵封帝国重兵！另一支大队恰好同时从外环老家挥戈扑上夹击！"
+	source Wayfarer
+	destination "New Portland"
+	clearance
+	passengers 2
+	to offer
+		has "FW Rand 1B: done"
+		not "FW Defend New Tibet: done"
+	to accept
+		has "fw did not rescue defector"
+	
+	on offer
+		event "fwc southern battle"
+		conversation
+			`方同芙蕾雅踏入港区酒肆，恰撞见JJ正背对人潮握着暗线通话器低声厉叮：“行动总暗号即‘浩劫’！——没错万分铁定！实已是孤城尽头最后一张绝牌。千万顺手重伤敌军！”`
+			`	“老将深更半夜又在同哪路神鬼下秘诏呢？”芙蕾雅纳闷挑眉问。`
+			`	“趁黑唤救兵呢，”JJ沉容坦供，“是一帮不愿受参议院或军政公文管束、甘做亡命孤侠却誓死抱护咱自由阵线的前民兵猛汉加铁血赏金猎人！圈外暗号自称曰‘狼群’……这路怪侠可曾耳闻几分？”`
+			branch know
+				has "FW Wolf Pack 2: offered"
+			choice
+				`	“素所未闻——竟还暗伏这般一支不受招安的化外奇军？”`
+			`	“可惜可惜，”JJ叹息道，“听说这伙凶神甚至不知打哪个隐秘深坑弄到手一门咱军中梦寐以求的奇巧绝密尖端装备！废话暂搁：彼辈已满口应承先打一记猛猛咬一口就甩尾逃窜之绝狠偷袭——提前砸残削软敌主力外壳好迎咱们正兵总压！”`
+				goto plan
+			label know
+			choice
+				`	“岂止识得！当年深空之行小弟正曾亲手搭线帮他们从深渊财库顺出过顶尖催化式星际冲压采集黑技呢！”`
+					goto yes
+				`	“生平绝不曾同那帮蒙头无名草莽有过半分暗通勾连。”`
+			`	“这就奇了，”JJ古怪盯来一眼，“先时那伙人明明托话赞您帮忙捣鼓来几套奇绝催化式星际冲压采集器哩……也罢罢！总归此回彼辈允准先发一记闪电猛扑耗软皇家铁盾，好趁机开路接迎咱主力过关。”`
+				goto plan
+			label yes
+			`	“哈哈果真君手杰作！”JJ露出一丝赞叹微哂，“手段固然走偏几分鬼祟暗道、正牌官方军部不便明沾手，是以才全盘托付‘狼群’专管这等暗箭偷肉绝活！目下正借其闪电抢啃一口之威给咱们大军抢开突围生门。”`
+			
+			label plan
+			`	“面对那堵铁血无畏航母墙……区区游击骚扰恐须拼出翻天惊地般狠爪方撼得动半分哩！”芙蕾雅心存疑虑。`
+			`	“放心拭目瞧好吧！”老帅却对这群亡命孤狼极具底气，“那群悍汉早已憋狠了几个月正愁没硬靶子放血开荤！<last>船长即刻率残师压近，专待‘狼群’咬烂撕出豁口便全阵直扑箕宿二肃清收尾！随即抢降新波特兰重汇外环本土大军共谋决战！芙蕾雅同老夫且随乘贵舰！”`
+				accept
+	
+	on visit
+		dialog `才降<planet>却见外空战圈仍悬巡未溃帝国海军战船！岂能独苟于下——立刻起飞决扫敌寇！`
+	on complete
+		event "fwc southern liberation"
+	
+	npc
+		government "Free Worlds"
+		personality heroic escort
+		fleet
+			names "free worlds capital"
+			variant
+				"Falcon (Plasma)"
+				"Osprey"
+		fleet
+			names "free worlds capital"
+			variant
+				"Falcon (Heavy)"
+		fleet
+			names "free worlds capital"
+			fighters
+				names "free worlds fighters"
+			variant
+				"Skein" 2
+				"Finch" 12
+		fleet
+			names "free worlds capital"
+			variant
+				"Dreadnought"
+	
+	npc evade
+		personality staying heroic
+		system "Delta Sagittarii"
+		government "Republic"
+		fleet
+			names "republic capital"
+			fighters
+				names "republic fighter"
+			variant
+				"Carrier (Mark II)"
+				"Lance" 8
+				"Combat Drone" 6
+				"Gunboat (Mark II)" 3
+		fleet
+			names "republic capital"
+			fighters
+				names "republic fighter"
+			variant
+				"Cruiser (Mark II)"
+				"Combat Drone" 4
+				"Rainmaker (Mark II)" 2
+	
+	npc
+		personality staying derelict
+		system "Delta Sagittarii"
+		government "Republic"
+		fleet
+			names "republic capital"
+			fighters
+				names "republic fighter"
+			variant
+				"Carrier (Mark II)"
+				"Frigate" 2
+		fleet
+			names "republic capital"
+			fighters
+				names "republic fighter"
+			variant
+				"Cruiser (Mark II)"
+				"Frigate" 4
+	
+	npc
+		personality staying heroic
+		system "Rastaban"
+		government "Free Worlds"
+		fleet "Large Free Worlds" 4
+	npc
+		personality staying derelict
+		system "Rastaban"
+		government "Republic"
+		fleet "Large Republic" 2
+	npc
+		personality staying heroic
+		system "Rastaban"
+		government "Republic"
+		fleet "Large Republic" 2

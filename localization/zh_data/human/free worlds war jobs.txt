@@ -13,41 +13,41 @@
 
 phrase "free worlds scanner payment"
 	word
-		`你刚刚触地停稳，一名早已守候在泊位的自由世界舰长便走上前拷走了你的全套扫描日志副本，当场支付给你<payment>佣金。`
+		`方一着陆停稳，早有一位自由世界舰长在停机坪边恭候多时，麻利拷贝完你舰载扫描器原始侦察记录并当场兑清<payment>酬劳。`
 
 trade
 	commodity "Free Worlds Outfits"
-		"离子推进引擎"
-		"等离子推进引擎"
-		"高效冷却系统"
-		"裂变反应堆"
-		"热离子反应堆"
-		"高容蓄电池组"
-		"氢氧燃料电池"
-		"重型火箭发射器"
-		"流星导弹发射器"
-		"标枪火箭发射器"
-		"能量疾射炮"
-		"能量疾射炮塔"
-		"鱼雷发射器"
-		"光束激光炮"
-		"光束激光炮塔"
-		"重型激光炮"
-		"重型激光炮塔"
-		"等离子加农炮"
-		"等离子炮塔"
-		"主动雷达干扰器"
-		"战术火控扫描仪"
-		"近防反导炮塔"
-		"质子炮"
-		"质子炮塔"
-		"舰用护盾发生器"
+		"离子推进引擎部件"
+		"等离子推进引擎部件"
+		"高效热控冷却组件"
+		"裂变核心反应堆组"
+		"热电子发射反应堆"
+		"高密军用储能电组"
+		"重氢燃料电池单元"
+		"重型火箭发射模组"
+		"流星导弹发射模组"
+		"标枪齐射火箭模块"
+		"标准高能爆能炮组"
+		"旋转爆能炮塔总成"
+		"重型鱼雷发射装置"
+		"高能聚束激光器"
+		"双联激光防空炮塔"
+		"重型激光加农炮管"
+		"重型激光旋转炮塔"
+		"重型等离子体加农炮"
+		"重型等离子防卫炮塔"
+		"高频雷达电子干扰仪"
+		"全频战术侦察扫描仪"
+		"近防反导拦截炮塔"
+		"质子聚能束主炮组"
+		"质子重炮旋转炮塔"
+		"高能偏导护盾发生器"
 
 mission "FW Scout Run [0]"
 	job
 	repeat
-	name `敌情侦察巡航`
-	description `单舰突入<waypoints>星系侦察共和国海军动向。随后务必于<date>前返回<destination>上交全套航迹扫描日志供情报室研判，报酬为<payment>。`
+	name `深空侦察巡哨`
+	description `穿入<waypoints>星系抵近侦测共和国海军动向与部署，并务必赶在<date>前安全返抵<destination>将深空扫描数据交予军情部解析。酬金<payment>。`
 	deadline
 	to offer
 		random < 30
@@ -62,7 +62,7 @@ mission "FW Scout Run [0]"
 		government "Republic"
 		not system "Graffias"
 	on visit
-		dialog `你虽已降落<planet>，却尚未飞遍所有标定侦察星系！请务必依次掠过星图所标全部目标后再行返港交令。`
+		dialog `你虽已降落于<planet>，星图所标侦察空域却尚未遍历齐全！请先升空飞越全部标记目标星系后再行返港缴令。`
 	on complete
 		payment 10000 180
 		dialog phrase "free worlds scanner payment"
@@ -70,8 +70,8 @@ mission "FW Scout Run [0]"
 mission "FW Scout Run [1]"
 	job
 	repeat
-	name `敌情侦察巡航`
-	description `巡航穿行<waypoints>诸星系侦察共和国海军主力调动迹象。随后于<date>前返抵<destination>交付舰载扫描日志进行战情解析，报酬为<payment>。`
+	name `深空侦察巡哨`
+	description `逐一穿航侦测<waypoints>各目标星域之共和国海军活动迹象，并限于<date>前赶返<destination>移交舰载扫描记录解密分析。酬金<payment>。`
 	deadline
 	to offer
 		random < 25
@@ -90,7 +90,7 @@ mission "FW Scout Run [1]"
 		government "Republic"
 		not system "Graffias"
 	on visit
-		dialog `你虽已降落<planet>，却尚未飞遍所有标定侦察星系！请务必依次掠过星图所标全部目标后再行返港交令。`
+		dialog `你虽已降落于<planet>，星图所标侦察空域却尚未遍历齐全！请先升空飞越全部标记目标星系后再行返港缴令。`
 	on complete
 		payment 20000 180
 		dialog phrase "free worlds scanner payment"
@@ -98,8 +98,8 @@ mission "FW Scout Run [1]"
 mission "FW Scout Run [2]"
 	job
 	repeat
-	name `敌情侦察巡航`
-	description `巡航穿行<waypoints>诸星系侦察共和国海军主力调动迹象。随后于<date>前返抵<destination>交付舰载扫描日志进行战情解析，报酬为<payment>。`
+	name `深空侦察巡哨`
+	description `逐一穿航侦测<waypoints>各目标星域之共和国海军活动迹象，并限于<date>前赶返<destination>移交舰载扫描记录解密分析。酬金<payment>。`
 	deadline
 	to offer
 		random < 20
@@ -118,7 +118,7 @@ mission "FW Scout Run [2]"
 		government "Republic"
 		not system "Graffias"
 	on visit
-		dialog `你虽已降落<planet>，却尚未飞遍所有标定侦察星系！请务必依次掠过星图所标全部目标后再行返港交令。`
+		dialog `你虽已降落于<planet>，星图所标侦察空域却尚未遍历齐全！请先升空飞越全部标记目标星系后再行返港缴令。`
 	on complete
 		payment 30000 180
 		dialog phrase "free worlds scanner payment"
@@ -127,13 +127,13 @@ mission "FW Scout Run [2]"
 
 phrase "free worlds convoy supplies payment"
 	word
-		`“<npc>”号领航舰长真诚感谢你一路保驾护航，船坞方随即结清了这笔护运军资的<payment>报酬。`
+		`<npc>号船长连声诚谢一路铁血护航周全，船坞总办亦爽快拨清<payment>重酬以嘉勉此趟关键资材交付之功。`
 
 mission "FW Convoy Defense [0]"
 	job
 	repeat
-	name `护航<planet>物资船队`
-	description `<planet>战舰船坞急缺后续龙骨建材以维持战舰赶工。请立即护送运输编队于<date>前火速抵港<destination>，酬金为<payment>。`
+	name `护航补给船队赴<planet>`
+	description `<planet>大船坞亟需补充主力战舰铸造资材，刻不容缓！即刻全程护航这支满载运输编队于<date>限期前安抵<destination>交卸。酬金<payment>。`
 	deadline 1 1
 	to offer
 		random < 30
@@ -191,13 +191,13 @@ mission "FW Convoy Defense [0]"
 		payment 270000
 		dialog phrase "free worlds convoy supplies payment"
 	on visit
-		dialog `你虽先行抵达<planet>，可受护航的运输编队却还有半数甚至整队落在了后头！还是尽快重新起航迎候全部友舰汇合进星系吧。`
+		dialog `你已独自飞抵<planet>，但受护航商船队仍有部属掉队落后尚未进港！先起飞离坪于恒星系轨外守候全队汇合后再同降。`
 
 mission "FW Convoy Defense [1]"
 	job
 	repeat
-	name `护航<planet>物资船队`
-	description `<planet>战舰船坞急缺后续龙骨建材以维持战舰赶工。请立即护送运输编队于<date>前火速抵港<destination>，酬金为<payment>。`
+	name `护航补给船队赴<planet>`
+	description `<planet>大船坞亟需补充主力战舰铸造资材，刻不容缓！即刻全程护航这支满载运输编队于<date>限期前安抵<destination>交卸。酬金<payment>。`
 	deadline 1 1
 	to offer
 		random < 20
@@ -255,13 +255,13 @@ mission "FW Convoy Defense [1]"
 		payment 270000
 		dialog phrase "free worlds convoy supplies payment"
 	on visit
-		dialog `你虽先行抵达<planet>，可受护航的运输编队却还有半数甚至整队落在了后头！还是尽快重新起航迎候全部友舰汇合进星系吧。`
+		dialog `你已独自飞抵<planet>，但受护航商船队仍有部属掉队落后尚未进港！先起飞离坪于恒星系轨外守候全队汇合后再同降。`
 
 mission "FW Convoy Defense [2]"
 	job
 	repeat
-	name `护航<planet>物资船队`
-	description `<planet>战舰船坞急缺后续龙骨建材以维持战舰赶工。请立即护送运输编队于<date>前火速抵港<destination>，酬金为<payment>。`
+	name `护航补给船队赴<planet>`
+	description `<planet>大船坞亟需补充主力战舰铸造资材，刻不容缓！即刻全程护航这支满载运输编队于<date>限期前安抵<destination>交卸。酬金<payment>。`
 	deadline 1 1
 	to offer
 		random < 10
@@ -319,15 +319,15 @@ mission "FW Convoy Defense [2]"
 		payment 270000
 		dialog phrase "free worlds convoy supplies payment"
 	on visit
-		dialog `你虽先行抵达<planet>，可受护航的运输编队却还有半数甚至整队落在了后头！还是尽快重新起航迎候全部友舰汇合进星系吧。`
+		dialog `你已独自飞抵<planet>，但受护航商船队仍有部属掉队落后尚未进港！先起飞离坪于恒星系轨外守候全队汇合后再同降。`
 
 
 
 mission "FW Reinforcements [0]"
 	job
 	repeat
-	name `增援兵力运抵<planet>`
-	description `这 <bunks> 名自由世界战士军情十万火急，须在<date>前赶赴<destination>增援吃紧前沿阵线。报酬为<payment>。`
+	name `紧急运兵驰援<planet>`
+	description `急征客舱：这批<bunks>名自由世界整装陆战官兵亟需火速投送增援前线，务请于<date>死限前驰抵<destination>。酬金<payment>。`
 	deadline 2 1
 	passengers 5 5 .2
 	to offer
@@ -350,13 +350,13 @@ mission "FW Reinforcements [0]"
 		dialog phrase "generic passenger on visit"
 	on complete
 		payment 10000 180
-		dialog `你将这批全副武装的自由世界士兵送入戒备喧嚣的<planet>军港，如数收下了<payment>军饷运补费。`
+		dialog `将整批肃立待战的自由世界战士悉数卸载至硝烟紧绷、人潮沸腾的<planet>太空港登机区，随即便从调度官手中结领<payment>运兵赏金。`
 
 mission "FW Reinforcements [1]"
 	job
 	repeat
-	name `增援兵力运抵<planet>`
-	description `这 <bunks> 名自由世界战士军情十万火急，须在<date>前赶赴<destination>增援吃紧前沿阵线。报酬为<payment>。`
+	name `紧急运兵驰援<planet>`
+	description `急征客舱：这批<bunks>名自由世界整装陆战官兵亟需火速投送增援前线，务请于<date>死限前驰抵<destination>。酬金<payment>。`
 	deadline 2 1
 	passengers 5 5 .2
 	to offer
@@ -379,23 +379,23 @@ mission "FW Reinforcements [1]"
 		dialog phrase "generic passenger on visit"
 	on complete
 		payment 10000 180
-		dialog `你将这批全副武装的自由世界士兵送入戒备喧嚣的<planet>军港，如数收下了<payment>军饷运补费。`
+		dialog `将整批肃立待战的自由世界战士悉数卸载至硝烟紧绷、人潮沸腾的<planet>太空港登机区，随即便从调度官手中结领<payment>运兵赏金。`
 
 
 phrase "free worlds thanked resupply payment"
 	phrase
 		"generic cargo delivery payment"
 	word
-		` `
+		``
 	word
-		`驻扎<planet>的一名自由世界舰长赶来，向你及时抢运雪中送炭的战备器材表示感谢。`
-		`驻扎<planet>的多位自由世界舰长列队向你及时抢运救命军械深致谢忱。`
+		`驻防<planet>的一位自由世界前线指挥舰长紧紧握住你的手，由衷感谢你冒死抢送来这一批雪中送炭的战备给养。`
+		`分驻<planet>防区的几位自由世界值守舰长连声致谢你穿火越险及时运抵这宗攸关存亡的前线硬货。`
 
 mission "FW Outfitter Resupply [0]"
 	job
 	repeat
-	name `补给<planet>`
-	description `<planet>装备整备库库存告罄急待补货。请务必于<date>前将这批重达 <tons> 的已拆解<commodity>送抵<destination>，报酬为<payment>。`
+	name `火速补给<planet>`
+	description `<planet>战舰整备库库存已然拉响枯竭红灯亟需紧急补血！请立即抢运<tons>拆解封装之“<commodity>”在<date>前赶至<destination>入仓。酬金<payment>。`
 	deadline 2 1
 	cargo "Free Worlds Outfits" 5 2 .1
 	to offer
@@ -417,8 +417,8 @@ mission "FW Outfitter Resupply [0]"
 mission "FW Outfitter Resupply [1]"
 	job
 	repeat
-	name `补给<planet>`
-	description `<planet>装备整备库库容耗尽急盼救急。请立即将这批重达 <tons> 的拆解封装<commodity>于<date>前运送入港，报酬为<payment>。`
+	name `火速补给<planet>`
+	description `<planet>星港装备库物料几近告罄十万火急！请于<date>死限之前抢载<tons>拆装密封“<commodity>”按时投送入库。酬金<payment>。`
 	deadline 2 1
 	cargo "Free Worlds Outfits" 5 2 .1
 	to offer
@@ -440,8 +440,8 @@ mission "FW Outfitter Resupply [1]"
 mission "FW Outfitter Resupply [2]"
 	job
 	repeat
-	name `补给<planet>`
-	description `<planet>装备整备库库存告罄急待补货。请务必于<date>前将这批重达 <tons> 的已拆解<commodity>送抵<destination>，报酬为<payment>。`
+	name `火速补给<planet>`
+	description `<planet>战舰整备库库存已然拉响枯竭红灯亟需紧急补血！请立即抢运<tons>拆解封装之“<commodity>”在<date>前赶至<destination>入仓。酬金<payment>。`
 	deadline 2 1
 	cargo "Free Worlds Outfits" 5 2 .1
 	to offer
@@ -463,8 +463,8 @@ mission "FW Outfitter Resupply [2]"
 mission "FW Bulk Outfitter Resupply [0]"
 	job
 	repeat
-	name `补给<planet>`
-	description `<planet>装备整备库库存告罄急待补货。请务必于<date>前将这批重达 <tons> 的已拆解<commodity>送抵<destination>，报酬为<payment>。`
+	name `火速补给<planet>`
+	description `<planet>战舰整备库库存已然拉响枯竭红灯亟需紧急补血！请立即抢运<tons>拆解封装之“<commodity>”在<date>前赶至<destination>入仓。酬金<payment>。`
 	deadline 2 1
 	cargo "Free Worlds Outfits" 25 2 .05
 	to offer
@@ -486,8 +486,8 @@ mission "FW Bulk Outfitter Resupply [0]"
 mission "FW Bulk Outfitter Resupply [1]"
 	job
 	repeat
-	name `补给<planet>`
-	description `<planet>装备整备库库存告罄急待补货。请务必于<date>前将这批重达 <tons> 的已拆解<commodity>送抵<destination>，报酬为<payment>。`
+	name `火速补给<planet>`
+	description `<planet>战舰整备库库存已然拉响枯竭红灯亟需紧急补血！请立即抢运<tons>拆解封装之“<commodity>”在<date>前赶至<destination>入仓。酬金<payment>。`
 	deadline 2 1
 	cargo "Free Worlds Outfits" 25 2 .05
 	to offer
@@ -509,8 +509,8 @@ mission "FW Bulk Outfitter Resupply [1]"
 mission "FW Bulk Outfitter Resupply [2]"
 	job
 	repeat
-	name `补给<planet>`
-	description `<planet>装备整备库库存告罄急待补货。请务必于<date>前将这批重达 <tons> 的已拆解<commodity>送抵<destination>，报酬为<payment>。`
+	name `火速补给<planet>`
+	description `<planet>战舰整备库库存已然拉响枯竭红灯亟需紧急补血！请立即抢运<tons>拆解封装之“<commodity>”在<date>前赶至<destination>入仓。酬金<payment>。`
 	deadline 2 1
 	cargo "Free Worlds Outfits" 25 2 .05
 	to offer
@@ -532,8 +532,8 @@ mission "FW Bulk Outfitter Resupply [2]"
 mission "FW Frontline Resupply [0]"
 	job
 	repeat
-	name `补给<planet>`
-	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	name `火速补给<planet>`
+	description `战火前沿兵站补给链告急断炊！限你在<date>死限前即刻装运<cargo>抢送抵达<destination>解围。酬金<payment>。`
 	deadline 2 1
 	cargo "Food" 5 2 .1
 	to offer
@@ -561,8 +561,8 @@ mission "FW Frontline Resupply [0]"
 mission "FW Frontline Resupply [1]"
 	job
 	repeat
-	name `补给<planet>`
-	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	name `火速补给<planet>`
+	description `战火前沿兵站补给链告急断炊！限你在<date>死限前即刻装运<cargo>抢送抵达<destination>解围。酬金<payment>。`
 	deadline 2 1
 	cargo "Medical" 5 2 .1
 	to offer
@@ -590,8 +590,8 @@ mission "FW Frontline Resupply [1]"
 mission "FW Frontline Resupply [2]"
 	job
 	repeat
-	name `补给<planet>`
-	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	name `火速补给<planet>`
+	description `战火前沿兵站补给链告急断炊！限你在<date>死限前即刻装运<cargo>抢送抵达<destination>解围。酬金<payment>。`
 	deadline 2 1
 	cargo "Heavy Metals" 5 2 .1
 	to offer
@@ -619,8 +619,8 @@ mission "FW Frontline Resupply [2]"
 mission "FW Frontline Resupply [3]"
 	job
 	repeat
-	name `补给<planet>`
-	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	name `火速补给<planet>`
+	description `战火前沿兵站补给链告急断炊！限你在<date>死限前即刻装运<cargo>抢送抵达<destination>解围。酬金<payment>。`
 	deadline 2 1
 	cargo "Military" 5 2 .1
 	to offer
@@ -649,8 +649,8 @@ mission "FW Frontline Resupply [3]"
 mission "FW Bulk Frontline Resupply [0]"
 	job
 	repeat
-	name `补给<planet>`
-	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	name `火速补给<planet>`
+	description `战火前沿兵站补给链告急断炊！限你在<date>死限前即刻装运<cargo>抢送抵达<destination>解围。酬金<payment>。`
 	deadline 2 1
 	cargo "Food" 25 2 .95
 	to offer
@@ -678,8 +678,8 @@ mission "FW Bulk Frontline Resupply [0]"
 mission "FW Bulk Frontline Resupply [1]"
 	job
 	repeat
-	name `补给<planet>`
-	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	name `火速补给<planet>`
+	description `战火前沿兵站补给链告急断炊！限你在<date>死限前即刻装运<cargo>抢送抵达<destination>解围。酬金<payment>。`
 	deadline 2 1
 	cargo "Medical" 25 2 .95
 	to offer
@@ -707,8 +707,8 @@ mission "FW Bulk Frontline Resupply [1]"
 mission "FW Bulk Frontline Resupply [2]"
 	job
 	repeat
-	name `补给<planet>`
-	description `前沿战线火药兵械极度匮乏！请立即火速起航，于<date>前将<cargo>抢运送达<destination>，酬金为<payment>。`
+	name `火速补给<planet>`
+	description `战火前沿兵站补给链告急断炊！限你在<date>死限前即刻装运<cargo>抢送抵达<destination>解围。酬金<payment>。`
 	deadline 2 1
 	cargo "Military" 25 2 .95
 	to offer
@@ -737,13 +737,13 @@ mission "FW Bulk Frontline Resupply [2]"
 
 phrase "free worlds thanked care package"
 	word
-		`你按密址将装满<commodity>的亲情慰问包裹亲自送上门并道明千里寄托来源；收件家人们泪光闪烁连声道谢，随即结付了你<payment>路费。`
+		`依址小心投递这件盛满牵挂的“<commodity>”跨线慰问邮包并细言寄主安康近况。收件人眼眶泛湿连声致谢不绝，你随后照约核收<payment>急递津贴。`
 
 mission "FW Care Package to Republic [0]"
 	job
 	repeat
-	name `家书慰问包裹：送往<planet>`
-	description `一名自由世界普通市民日夜悬念滞留共和国境内的亲眷安危，请务必于<date>前代为将这箱满载挂念的<cargo>送抵<destination>，报酬为<payment>。`
+	name `急递战区亲情包裹至<planet>`
+	description `一名自由世界普通百姓彻夜忧心身陷共和国境内的骨肉亲眷。请不避险阻于<date>前火速递送这份<cargo>亲情包裹安抵<destination>。酬金<payment>。`
 	deadline 1 1
 	cargo random 1 3
 	to offer
@@ -764,8 +764,8 @@ mission "FW Care Package to Republic [0]"
 mission "FW Care Package to Republic [1]"
 	job
 	repeat
-	name `家书慰问包裹：送往<planet>`
-	description `一名自由世界普通市民日夜悬念滞留共和国境内的亲眷安危，请务必于<date>前代为将这箱满载挂念的<cargo>送抵<destination>，报酬为<payment>。`
+	name `急递战区亲情包裹至<planet>`
+	description `一名自由世界普通百姓彻夜忧心身陷共和国境内的骨肉亲眷。请不避险阻于<date>前火速递送这份<cargo>亲情包裹安抵<destination>。酬金<payment>。`
 	deadline 1 1
 	cargo random 1 3
 	to offer
@@ -786,8 +786,8 @@ mission "FW Care Package to Republic [1]"
 mission "FW Care Package from Republic [0]"
 	job
 	repeat
-	name `家书慰问包裹：送往<planet>`
-	description `一名共和国境内普通市民心忧身陷自由世界交战区的亲人冷暖，恳请于<date>前将这箱<cargo>慰问包裹平安送达<destination>，报酬为<payment>。`
+	name `急递战区亲情包裹至<planet>`
+	description `一名身居共和国辖境平民悬心割断音讯于自由世界故园的家人安危。乞请于<date>限期之前穿越防线将此包<cargo>寄情邮递至<destination>。酬金<payment>。`
 	deadline 1 1
 	cargo random 1 3
 	to offer
@@ -808,8 +808,8 @@ mission "FW Care Package from Republic [0]"
 mission "FW Care Package from Republic [1]"
 	job
 	repeat
-	name `家书慰问包裹：送往<planet>`
-	description `一名共和国境内普通市民心忧身陷自由世界交战区的亲人冷暖，恳请于<date>前将这箱<cargo>慰问包裹平安送达<destination>，报酬为<payment>。`
+	name `急递战区亲情包裹至<planet>`
+	description `一名身居共和国辖境平民悬心割断音讯于自由世界故园的家人安危。乞请于<date>限期之前穿越防线将此包<cargo>寄情邮递至<destination>。酬金<payment>。`
 	deadline 1 1
 	cargo random 1 3
 	to offer
@@ -831,13 +831,13 @@ mission "FW Care Package from Republic [1]"
 
 phrase "free worlds thanked refugee transport"
 	word
-		`经历战火惊魂的旅客们连声向你致以肺腑感激，谢过你救他们逃离炼狱前线。你祝愿他们于<planet>平安开启新生，并收妥了<payment>船费。`
+		`仓皇逃出炮火阴影的旅客们涕泪零零纷纷俯首拜谢你冒死相载脱困！祝祷众人能在<planet>重启平安生活后，你接过结算的<payment>船费。`
 
 mission "FW Refugees [0]"
 	job
 	repeat
-	name `战火难民撤离至<planet>`
-	description `这 <bunks> 名平头百姓恳求躲开兵燹肆虐的交战前沿，希望在<date>前乘船一路西行前往<destination>另立安身之家。酬金为<payment>。`
+	name `抢救战地难民撤赴<planet>`
+	description `这群合计<bunks>位被逼近战线的无辜民众祈盼立刻撤离血肉磨坊，限于<date>死限前护送前往安宁的<destination>避难落脚。酬金<payment>。`
 	deadline 2 1
 	passengers 2 10 .9
 	to offer
@@ -865,8 +865,8 @@ mission "FW Refugees [0]"
 mission "FW Refugees [1]"
 	job
 	repeat
-	name `战火难民撤离至<planet>`
-	description `这 <bunks> 名平头百姓恳求躲开兵燹肆虐的交战前沿，希望在<date>前乘船一路西行前往<destination>另立安身之家。酬金为<payment>。`
+	name `抢救战地难民撤赴<planet>`
+	description `这群合计<bunks>位被逼近战线的无辜民众祈盼立刻撤离血肉磨坊，限于<date>死限前护送前往安宁的<destination>避难落脚。酬金<payment>。`
 	deadline 2 1
 	passengers 2 10 .9
 	to offer
@@ -894,8 +894,8 @@ mission "FW Refugees [1]"
 mission "FW Refugees [2]"
 	job
 	repeat
-	name `战火难民撤离至<planet>`
-	description `这 <bunks> 名平头百姓恳求躲开兵燹肆虐的交战前沿，希望在<date>前乘船一路西行前往<destination>另立安身之家。酬金为<payment>。`
+	name `抢救战地难民撤赴<planet>`
+	description `这群合计<bunks>位被逼近战线的无辜民众祈盼立刻撤离血肉磨坊，限于<date>死限前护送前往安宁的<destination>避难落脚。酬金<payment>。`
 	deadline 2 1
 	passengers 2 10 .9
 	to offer
@@ -923,8 +923,8 @@ mission "FW Refugees [2]"
 mission "FW Bulk Refugees [0]"
 	job
 	repeat
-	name `战火难民撤离至<planet>`
-	description `这 <bunks> 名平头百姓恳求躲开兵燹肆虐的交战前沿，希望在<date>前乘船一路西行前往<destination>另立安身之家。酬金为<payment>。`
+	name `抢救战地难民撤赴<planet>`
+	description `这群合计<bunks>位被逼近战线的无辜民众祈盼立刻撤离血肉磨坊，限于<date>死限前护送前往安宁的<destination>避难落脚。酬金<payment>。`
 	deadline 2 1
 	passengers 5 5 .5
 	to offer

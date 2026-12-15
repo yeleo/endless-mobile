@@ -1,0 +1,889 @@
+# Copyright (c) 2014 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+
+mission "FW Zug Expansion: Assisted"
+	minor
+	name "护航重工运输船队赴楚格"
+	description "护卫一支重要基建货运编队安抵<destination>，沿途极可能爆发大规模盗匪突袭截杀。"
+	source
+		government "Free Worlds"
+		near Zubeneschamali 2 4
+	destination "Zug"
+	to offer
+		has "event: tarazed assistance"
+		not "FW Diplomacy 1: done"
+	on offer
+		conversation
+			`从<origin>港区散步转回泊位时，忽瞥见基地军需总管正蹲在舱舷旁仰头反复打量你座舰外观。见你现身他眼睛微亮迎近致意。`
+			`	“阁下正是<first> <last>船长对吧？军部亟需一艘过硬战船全程护送眼前几条货船飞往<planet>。”说完抬手指去对面泊坪——赫然停着五艘披涂自由世界青红徽装的辛迪加制式货舰，其中数条舰壳弹痕累累损毁颇重，眼下正焊花四溅紧锣密鼓抢修之中。`
+			`	“上批派去护航的兵艇才刚在星途遭海盗联军全歼挫败——咱们非得寻位久历恶战、既悍勇杀得出围又滑溜甩得开强寇的老练船主才敢押注。见我军几名哨舰舰长早已一眼识出您威名，定属可靠猛将！此趟干系着<planet>一宗绝顶重工要案，成事直付<payment>丰酬。”`
+			choice
+				`	“这五艘重舰载了甚么了不起物件？瞅着排场不小嘛。”`
+				`	“大张旗鼓拉五条肥羊赶远路——莫非半途还将招引更大股狼群扑咬？”`
+					goto pirates
+				`	“恕难从命，鄙舰近日航向完全相反无暇绕行。”`
+					decline
+			`	“整船实打实装的皆乃重型船坞基建钢材暨精密巨舰制造流水线核心机床——专供扩修楚格‘新港’那项延宕多年超大舰坞扩建方案！一旦落地成局必大幅拉拔自由世界造舰战力。想必盗帮同样垂涎三尺才这般死咬不放：半道抢下这批器械拿回贼窝拼卖皆是泼天暴利横财。”`
+				goto meet
+			label pirates
+			`	“十有八九必遭更凶猛贼船迎面截杀——一字长蛇摆开这么大宗重货编队在太虚晃荡宛如黑夜里亮晃晃招贼灯牌，加之肚里捂着军工建舰特密机具。真遇匪群还是能甩脱便绝不恋战纠缠为妙：在这般艰窘血战时日里再折半条运输家底……局面可就太难堪了。”`
+			label meet
+			`	“情况尽明于此——船长可愿挺身担起这趟护航重担？”`
+			choice
+				`	“义不容辞！保准将这五艘宝船毫发无伤送至<planet>。”`
+				`	“实在抽不出这番力气，抱歉。”`
+					decline
+			`	“太痛快了！此番资材定能给自由世界整军大局铸入奇勋！”说罢他大步流星走开，径直安排你前往接洽各货舰舵手协调起飞航表。`
+				accept
+	npc accompany save
+		government "Free Worlds"
+		personality escort timid
+		ship "Freighter" "F.S. Pohutukawa"
+		ship "Freighter" "F.S. Totara"
+		ship "Freighter" "F.S. Kauri"
+		ship "Freighter" "F.S. Rimu"
+		ship "Freighter" "F.S. Kanuka"
+	npc
+		government "Pirate"
+		personality plunders staying
+		system "Zubenelgenubi"
+		fleet "Large Southern Pirates" 3
+	npc
+		government "Pirate"
+		personality plunders staying
+		system "Sabik"
+		fleet "Large Southern Pirates" 2
+	npc
+		government "Pirate"
+		personality plunders staying
+		system "Hadar"
+		fleet "Large Southern Pirates" 3
+	npc
+		government "Pirate"
+		personality plunders staying
+		system "Zeta Centauri"
+		fleet "Large Southern Pirates" 2
+	npc
+		government "Pirate"
+		personality plunders staying
+		system "Izar"
+		fleet "Large Southern Pirates" 2
+	on visit
+		dialog `你已着陆<planet>，可受护卫的运输船队仍有部属散落星外尚在跃迁赶路！请立即拔锚升空在轨道守汇全队后共降。`
+	on complete
+		payment 600000
+		event "fw zug expansion underway"
+		event "fw zug expansion complete" 120
+		conversation
+			`五条巨货船果真完好无缺全须全尾穿降着陆，按调度指引一齐停入楚格久盼之“新港二期工程”宽阔预留重工滩地。不消片刻楚格港务管理局电汇账单即闪亮入账<payment>。`
+			`	这趟倾注巨资重运果真物超所值：整套增建工程不单替南境造船厂猛力拉拔拓宽出足可铸造媲美河鼓造船集团“游隼重战舰”级巨型战列舰之超重型船台……暗暗扫眼这批卸下巨型高精度工业母机阵列规格之凶悍，甚至充裕到连共和国主力“海军巡洋舰”级别的超级大壳子都能硬生生照样搓造出来！`
+
+
+
+mission "FW Zug Expansion: Unassisted"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "FW Diplomacy 1: done"
+		not "FW Zug Expansion: Assisted: done"
+	on offer
+		event "fw zug expansion underway"
+		event "fw zug expansion complete" 120
+		fail
+
+
+
+mission "FW Pirates: Harmony"
+	landing
+	source "Harmony"
+	to offer
+		has "FW Pirates 1: active"
+	
+	on offer
+		conversation
+			`飞船落定<planet>坪面刹那，你骤然记起栖居山野那批清修禅僧平素专责深入帮教收容那些惨沦盗船童工打手的可怜少年！面对星野猖獗寇患兴许彼等洞见着旁人所未察的另类破局门道——可要顺步登院讨教一二？`
+			choice
+				`	（接单吧，整装出发护航。）`
+				`	（各行其道无须多问。）`
+					decline
+			`	离港不远徒步数分即入翠谷禅院；才穿门篱便撞见位蹲身圃地除草摆弄蔬叶的修士。抬头瞄定你面容，他旋即认人露笑招呼：“又回访寒舍啦！若未记岔……阁下乃卡佳小姐旧友对么？贫僧大卫，一时健忘倒漏记尊驾贵姓。”`
+			`	“叫我<first>便好。”你报出名讳。`
+			`	大卫拍净指掌泥灰亲切握了握手：“近来万安否？卡佳与艾斯近况可顺？”待你简扼述明自己如今已然正式入列效命自由世界、而卡佳惊传突陷共和国军法牢狱噩耗，僧人容色瞬间大骇悲怆追问尽每一毫细节，末了收起忧怀柔声转问：“此回什么风将老朋友吹来和谐星这寂静之隅？”`
+			choice
+				`	“自由世界意决彻底肃清此星带百年盗患——特来请教修士阁下真知灼见，究竟合该挑定哪几处祸巢优先猛攻？”`
+				`	“自由世界正紧锣密鼓谋划挥师进剿贼星；然脑际挥之不去昔年格雷格修士叹言‘半数贼船劳力竟全系童工’旧言，顿生极大迟疑。”`
+					goto kids
+			`	“倘你专求兵法方略嘛，”僧人微敛面色沉吟开言，“贫僧倒赠一句逆耳铁理：以血暴绝造不出真正长治久安太平。所谓‘海盗行星’居民十有八九皆非亡命暴徒——无非不幸降生于绝土、或于全银河正统秩序容身无门被迫流落此处的寻常苦命人耳。”`
+				goto advice
+			label kids
+			`	“确凿如铁，”他沉痛颔首，“但凡举炮强攻各处寇巢，血肉横飞中惨死炮火下绝大多数皆系无辜贱民。”`
+			label advice
+			`	“依高僧睿见，我方究竟合该使出何等方略善治此疾？”`
+			`	“不妨耐耳重听一句老调：所谓‘海盗星域’栖民本非嗜血匪徒——实乃不愿屈膝帝国枷锁的无政府自由派罢了！论心迹同源，我等隐修僧团骨子里反与彼等莫名有着几分血脉相亲。”`
+			choice
+				`	“愿闻其详——此二者何处相通？”`
+				`	“确实如此，实乃常理。”`
+					goto continue
+			`	“一则嘛——没瞅见咱教派修士和黑旗船客一样终年从头罩到脚裹着一身深黑装束吗！”大卫咧嘴促狭打趣，“归根结底论核心精神：咱们双方皆在妄图于严苛世俗权威高墙外照着自己本心理想另筑一片自治净土！放眼宗史追溯本源，早年修道院思潮原本简直就堪称一类乌托邦式的‘只敬天帝、不拜王权’无政府主义公社呀！”`
+			choice
+				`	“高论透彻，恰如其理。”`
+				`	“荒唐胡说八道一通——阁下莫非专挑此刻消遣寻开心不成？”`
+			label continue
+			`	大卫俏皮哂然收笑转回沉凝正经：“玩笑扯远打住，真话实策唯此一言：深究清楚各贼港百姓真切渴望何等生机并设法亲手奉与！譬如‘免遭官僚插手政令干涉之自由’便乃极佳破冰第一步——前提自由世界绝不可贪地强占吞并彼等星球疆土！恰恰相反，大可拟呈一份互不侵犯互惠公契：只要本地居民彻底断绝给海盗战舰供水补粮放泊庇护，自由世界即庄严立约永不犯境保其自主安宁！”`
+			choice
+				`	“感谢金玉直谏！我定即呈报议会酌情磋商这番息兵怀柔条约。”`
+				`	“痴人说梦！对付野狼唯独使出他们唯一听得懂之语言——碾碎一切的绝对炮火碾压！”`
+					goto force
+			`	大卫衷心合掌祝祷你大业顺遂，你亦告别绿谷禅舍踱返港区。`
+				decline
+			label force
+			`	“战火断无休止之日！”大卫面露微哀却并未强阻，“除非尔等铁了心拿火炮把那几颗星球上一草一木连最末一名孩童悉数屠尽灭绝。然非吾力所能强掣君之抉择——珍重吧。”言毕他悄然复蹲回泥菜畦间抓锄，你亦沉默步离院落返回港坪。`
+				decline
+
+
+
+mission "FW Conservatory 1"
+	name "护送艾斯赴<planet>"
+	description "护载“眼睛”先生（艾斯）偕安德森夫妇飞往<destination>，彼将在该地着手筹创一所开放型公立星际大学。"
+	source "Bourne"
+	destination "Winter"
+	passengers 3
+	blocked "于港站大厅寻见艾斯，岂料他摇头摊手称连同同行友伴总共得挪齐三个空余铺位！待清扩好舰舱客位再来找我等起飞。"
+	to offer
+		has "FW Senate 1B: done"
+		not "fw conservatory founded"
+		not "fw bloodsea done"
+	
+	on offer
+		conversation
+			branch introduce
+				not "FW Katya 1: done"
+			
+			`步入候客大厅与艾斯汇合，赫然发觉身畔随行者正是当年尚投自由世界门前那趟从荣耀星护运而来的卡佳旧交——林恩暨亨利·安德森夫妇！向来冷寂沉静的艾斯难得满面春光洋溢——显见刚敲定的秘会极尽完满：“大好喜讯猜一猜吧，船长！筹建高等研究院的落地院址终于拍死落地啦！寒冬星当局慨允拨给咱们整座市民文娱中心大楼作为创校祖舍！”`
+				goto continue
+			
+			label introduce
+			`在港口同艾斯碰面时他身旁伴随一男一女——经介绍乃自由世界初立后不久即毅然弃暗投诚的前联邦海军情报干员亨利·安德森暨其妻、顶尖行星生态泰斗林恩·安德森教授！一贯神情幽沉的艾斯罕见欢喜雀跃满面春风：“天大吉讯！研究院终于有家啦！寒冬星本地议会慷慨拨出一幢现成市政公共活动馆舍供咱兴学开院！”`
+			
+			label continue
+			`	“确切点讲——是一座年久失修漏风掉灰的老旧社区馆，”亨利忍笑直白补刀。`
+			`	艾斯莞尔颔首不以为忤：“倒也没说错。闲话少扯，我等正指望能借搭阁下顺风便船安落过去——顺便兴许还待仰仗您帮忙跑几趟抢运几批关键实验器械。”`
+			choice
+				`	“百年树人盛举岂容缺席！顺道便携诸公走一程成就此善业！”`
+					accept
+				`	“实在抱歉，眼前手头尽是燃眉军务耽搁不得。”`
+			`	艾斯顿时垂肩大露颓然失落神情：“当真决绝否？创学立研对自由世界千秋社稷绝不亚于前线打赢一两场百万舰战之伟业！实在没法直飞的话，咱们三人先悄然跟顺你去跑完手头‘紧要公差’再就便甩放下港何如？”`
+			choice
+				`	“既诚挚至此……妥了，携你们一同登舱罢。”`
+					accept
+				`	“抱歉，确实全无兴致插手这档琐事。”`
+					decline
+	
+	on visit
+		dialog `虽已降停<planet>，旋即猛省“眼睛”先生偕安德森夫妇乘驻在尚滞留星外未至的护航编队分舰内！请速再升空于星系守齐随舰同抵再泊。`
+	on complete
+		payment 50000
+		dialog `艾斯万分感荷此程贴心接送，递上一枚存入<payment>之信用芯片：“紧接着还急须赴河鼓造船集团调配运回一批核心研究器材——倘若还抽得开身兼职押镖，太空港老地儿静候大驾再议！”`
+
+
+
+mission "FW Conservatory 2"
+	name "护送学院运输队赴<planet>"
+	description "护卫这支自由世界贸易编队飞赴<destination>，交割置换河鼓集团连同辛迪加协造供给之全套生态改造机械。"
+	source "Winter"
+	destination "Wayfarer"
+	to offer
+		has "FW Conservatory 1: done"
+		not "fw bloodsea done"
+	
+	on offer
+		conversation
+			branch deferred
+				has "FW Conservatory 2: deferred"
+			`没绕几步便在港边货场寻见忙碌清点的艾斯——他正亲自监工一众挑夫往三艘涂着自由世界标志舰只抢装大宗换货货箱。“好风把你吹来正好，<first>！”他朗声招手，“眼前这三条货船亟须安安全全飞抵河鼓三再原路兜返——万望别半道被盗帮或共和国铁舰撕碎成渣！返程舱腹将满载河鼓集团暨——你敢信？竟连辛迪加也掺手供货的大批行星气候改造重机具！我心里亮堂透顶那群巨头早嗅出这摊买卖背后有我坐庄，兴许暗藏顺水推舟把老子早早支去高校养老、战后省得再去戳破他们烂锅底的算盘……然既肯雪中送碳白奉实惠，俺岂有嫌弃推拒之理？”`
+			`	“可有空闲全程贴身保驾这趟来回运宝之行？”`
+			choice
+				`	“没二话！立刻起锚随行护航！”`
+					accept
+				`	“手头卡着死催军单暂时分身乏术——容我转完单再回来接手可好？”`
+			`	“那自当迁就，”他稍带焦急点头，“只是越早一天搬回器械，高等研究院就早一天亮灯开课——速办完正事尽早回转便是！”`
+				defer
+			
+			label deferred
+			`远望货坪只见艾斯仍孤零零守着未发船队的背影——正苦寻敢死护航专往<planet>替研究院拖运设备回<origin>呢！要现在过去接手护航么？`
+			choice
+				`	（接单吧，整装出发护航。）`
+				`	（尚有琐事在身，先不揽这茬。）`
+					defer
+			
+			`	你即刻接通内线告知艾斯护航战船已整备就位；他爽快指点出由三艘厚皮阿尔戈西武装商船组成的货阵编队并预祝一路全胜凯旋。`
+				accept
+	
+	on defer
+		set "FW Conservatory 2: deferred"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		ship "Argosy" "F.S. Daybreak"
+		ship "Argosy" "F.S. Monsoon"
+		ship "Argosy" "F.S. Summer"
+	npc
+		government "Pirate"
+		personality plunders
+		system Tarazed
+		fleet "Small Southern Pirates"
+		fleet "Large Southern Pirates"
+	
+	on visit
+		dialog "虽先行落泊<planet>，押运的船队部属尚悬在星外滞航！快拔起升空在轨道守齐全队后同行稳降。"
+	on complete
+		dialog `受托护卫之三艘商舰丝毫无损安降河鼓三星港，易货货箱迅速卸载腾空并迅即换装妥研究院千呼万唤的全套行星改造成套核心机械！`
+
+
+
+mission "FW Conservatory 2B"
+	landing
+	name "护送学院运输队赴<planet>"
+	description "火速返航贴身护送这支满载行星环境改造核心器件之运输编队安返<destination>交卸。"
+	source "Wayfarer"
+	destination "Winter"
+	to offer
+		has "FW Conservatory 2: done"
+		not "fw bloodsea done"
+	
+	npc accompany save
+		government "Merchant"
+		personality escort timid
+		ship "Argosy" "F.S. Daybreak"
+		ship "Argosy" "F.S. Monsoon"
+		ship "Argosy" "F.S. Summer"
+	npc
+		government "Pirate"
+		personality plunders
+		system "Yed Prior"
+		fleet "Small Southern Pirates" 2
+		fleet "Large Southern Pirates" 2
+	npc
+		government "Pirate"
+		personality plunders
+		system "Pherkad"
+		fleet "Small Southern Pirates" 2
+		fleet "Large Southern Pirates" 2
+	
+	on visit
+		dialog "虽先行落泊<planet>，押运的船队部属尚悬在星外滞航！快拔起升空在轨道守齐全队后同行稳降。"
+	on complete
+		payment 300000
+		event "fw conservatory founded" 30
+		log "跨星护运了大批珍贵建材及设备以在寒冬星兴立一所面向全民之公立高等学府暨行星气候科研重地；艾斯·斯普林伯恩即将留任讲席教授。耐人寻味的是，冷血逐利的辛迪加竟然亦暗渡陈仓赞助了颇丰高精机械！" 
+		conversation
+			`护队稳稳着陆寒冬星，艾斯早抱块电子清点板亲守卸货坪边逐箱打钩核收；林恩教授亦紧贴在旁细致验机确保精密仪件历经颠簸照常运作无损。“一程波折总没添太多大乱吧？”艾斯微笑递进<payment>支票。`
+			choice
+				`	“全无阻滞——风平浪静畅通无阻。”`
+				`	“路遇几条毛贼伺机打劫，三两下早炮轰清理干脆了。”`
+				`	“险象环生——真堪称把命挂腰带上才九死拼着抢运回来的！”`
+					goto lucky
+			`	“太平顺遂便最好不过啦！”他颔首快慰。`
+				goto next
+			label lucky
+			`	“实在凶险教人心寒！”他凝眉一叹，“乱世战火早就把这整条尘土带搅得愈加狂乱沸腾不堪……惟愿咱们早日有筹力彻扭乾坤安顿苍生吧。”`
+			label next
+			`	“院务起步之际可尚余下什么跑腿差使缺人手照应？”`
+			`	“眼下一切尽备妥当啦！”他致谢一躬，“后续缺助自发星讯传请大驾——另外倘打听着半星半点卡佳下落喜忧，务必第一秒顺风传递于我！”`
+
+
+
+mission "FW Deep Memorial"
+	landing
+	source "Deep"
+	to offer
+		has "event: memorial on Deep"
+		not "event: navy occupying the south"
+	on offer
+		conversation
+			`踏出气闸便闻<planet>空港外沿频频传出大型工程车警告蜂鸣与重型铺地压路机械闷响。循声踱近几百步即豁然入目：数台硕大铲土巨兽正把濒海悬崖畔一大片荒坡拓平铺设花岗岩广场；场地正央巍然耸立起九面密密麻麻阴刻满密微名姓的玄黑石墙，且侧旁空余预留基座赫然又划好了另十四面待筑大碑之地！居中最宽广雄碑正额高铸金文大字：“自由世界阵亡将士永垂忠烈纪念碑”。碑林前早已零星肃立着许多低声啜泣献花的亡者亲友，追奠着这份仍在日日骤暴激增之血书长单。`
+			branch "brower death" end
+				has "FW Pirates: Attack 2: done"
+				has "Care Package to South 1: done"
+			label "brower death"
+			`	顺着那道冰冷石面上百万细密阴刻名录缓缓扫目上移，猛然一行再熟悉不过的刻痕狠狠撞入瞳孔：`
+			``
+			`		三级军士长　艾琳·布劳尔`
+			`			光荣捐躯于绿岩海盗港强攻之役`
+			``
+			label end
+			`	轰鸣刺耳的水泥挖掘重锤撞击声依旧一阵紧过一阵不休叩敲着大地，伴你沉重沉默转身步回港厅。`
+				decline
+
+
+
+
+mission "FW Flamethrower 1"
+	landing
+	name "新型试验兵器实弹评测"
+	description "若行程充裕抽暇往赴<destination>，巴米·爱德华正搓手期盼君亲测他刚琢磨出来另款离奇狂暴新火器。"
+	source
+		near "Kraz" 1 100
+	destination "Rust"
+	to offer
+		has "plasma turret available: offered"
+		random < 15
+	
+	on offer
+		conversation
+			`落地才定神终端机便跳亮自“克拉兹控制论”兵器奇才巴米·爱德华发来的短笺：“哈啰老友船长阁下！近日小可闭门拼命鼓捣出一件新狠活——不知闹哪般邪门竟没半个人胆敢应募试驾飞打！若您有兴致亲爪攥一把绝对滚烫爆棚前沿火辣黑科技嘛，快顺便拐降铁锈星大厂房找俺耍两招呀！”`
+				accept
+
+
+
+mission "FW Flamethrower 2"
+	landing
+	name "新型试验兵器实弹评测"
+	description "<planet>近地高轨停悬一艘搭载秘密新作重火之靶试战舰。升空接战并打瘫敌艇（死律切忌：绝不准接舷掠夺亦不许击爆摧毁！）随即落坪向巴米·爱德华禀明一线实战反馈。"
+	source "Rust"
+	to offer
+		has "FW Flamethrower 1: done"
+	
+	on offer
+		conversation
+			`想起前日收到过巴米·爱德华相约往克拉兹控制论厂区协测新式武器密件——可要借此降落趁便拜厂试枪去？`
+			choice
+				`	（接单吧，整装出发护航。）`
+				`	（各行其道无须多问。）`
+					defer
+			scene "scene/loc5"
+			`	向门厅值班接待女员通名后顺廊拐进兵器科研原研密库，巴米·爱德华热忱满面伸手大摇寒暄：“废话直入主题：咱手下这批刚搓出件反常规新法宝——图谋最主要正是拿来替死啃各处盗船帮凶扒层油皮呢！敢否搭把老手助咱实飞一把？”`
+			`	“理所应当，天知地知足矣。”`
+			`	“赞极！”他神秘眨眨眼，“事先绝不剧透半点儿性能参数，誓要教您在真空实打吃尽百分百新鲜震撼！近地轨道悬着艘我等买回改装好的靶船‘末日蝠’号，壳底挂好全套这新宝贝——您唯一职分便是升空接战狠揍瘫它（切记不准轰碎），下来再当面品评这玩意吓人之处！”`
+			`	末了他举指正经摇点你眉前再三警告：“听准死条：仅许把‘末日蝠’击瘫迫停绝莫打成宇宙渣滓！！老伙计原本系按秤废铁坑扒回来的破烂老爷船、半身散架刚堪堪出大气而已——咱还指望它下轮再撑几波挨打实验呢！听真确了吧？”`
+			choice
+				`	“放心，铁定绝不手滑击毁，亦不顺手窃夺半颗铆钉。”`
+				`	“听着太冒邪门大险，这等玩命试验靶活恕不参合。”`
+					decline
+			`	“神极！”巴米乐滋滋搓着双满掌油垢、满面绽开狂喜迫切神采——显见早就望眼欲穿盼着你试挨几发亲评新心血杰作了！`
+				accept
+	
+	npc disable save
+		personality disables heroic staying
+		government "Test Dummy"
+		ship "Doombat" "Doombat"
+	
+	on visit
+		dialog `你虽已降返<planet>，外高空靶船<npc>号尚自在畅飞未瘫呢！务必要求先行开火击瘫它而后返坪禀报。`
+	on complete
+		event "flamethrower available" 30
+		log "协理狂人巴米·爱德华实弹验收又一套离奇新式武装——其名为‘燃料喷火器’，打法诡谲专借极高温灼浪强迫敌舰热容超载逼停痪机而绝非硬砸穿透装甲伤害！实战临阵究属神器抑或华而不实鸡肋尚有待沙场定评。"
+		conversation
+			scene "outfit/flamethrower"
+			`迈回试验库棚，只见巴米·爱德华正趴在一具从没见过的粗口黑沉巨型炮具边敲敲打打——不用猜，正必是刚刚轨上猛喷炙浪袭击你座舰的‘燃料喷火器’真容！“整套居然直接烧耗超空间跃迁燃料作工质呢，”工程师抬头笑问，“亲尝一遍过后观感若何？”`
+			choice
+				`	“实乃教人不寒而栗之可怖高温大杀器！”`
+					goto terrifying
+				`	“视觉喷火骇人听闻，可惜实打实抠装甲伤害倒是微乎其微。”`
+					goto damage
+				`	“老实说这破喷火管子实在算不得什么灵光好货呀。”`
+					goto bad
+			label terrifying
+			`	“岂非奇诡惊艳？”巴米大赞点头，“最拿手专烤中小轻艇——抑或本身热能散排早已飙踩红线边的狂飙船！虽射程极短几近得脸贴敌舰尾舵撞脸开火方凑尽奇效……然而连对方强护盾毫发不击破就能活活焖蒸迫令其热崩溃当场死火停机！此等绝技摆进几类特殊战术局内实在大有奇效可挖哩！”`
+			`	“大概何时能正式量产上市供装？”`
+				goto available
+			label damage
+			`	“恰恰抓歪玄机啦——直接轰烂护盾原非设计本念！”巴米正经解释奥义，“核心杀招在于疯狂灌输狂热逼破对手内控冷却阀限彻底触发紧急过热自动熔断宕机！说白了简直堪比‘无需磨碎满格护盾就能把整条船瞬间焖瘫熄火’之点穴法门！诚然巨舰大肚能盛吃进海啸级热量才略显微温，专克小型盗舟倒准一发一个准——惟恨射距太近几乎得抢撞在敌人脸贴射、若硬贴海军铁墙巨舰确实凶多吉少啦！”`
+			`	“奇兵巧思颇具匠心！商店货架如今可见得了么？”`
+				goto available
+			label bad
+			`	“噢……”老发明家脸皮微垂漏出几分小小憋屈，“若您开的是条娇小轻船、抑或座驾散热片压得不宽裕……又或者那艘老爷末日蝠压根没抢靠近您射距三尺内呢？原本俺一门心思想专挑贼帮那群爱私改高发热爆能炮狂轰烂炸自烧冒烟的匪艇狠灌一把大火焖熟它们呢！”`
+			`	“听懂了——只是实在犯怵酣战紧头不小心把自己宝贵超空间跃迁返航燃料喷个底朝天失陷死域！以后这狂件可真打算铺开市场开卖？”`
+				goto available
+			label available
+			`	“快则个把月就能甩出头一批初代量产款上架开张！”他爽快拍肩作别，“俺倒是翘首拭目看看如君等星际诡才到底能捣鼓着它拼出啥骚套路来！有劳大驾忙这一遭！”言毕相互致别返回舰内。`
+
+ship "Fury" "Doombat"
+	add attributes
+		"self destruct" 1
+	outfits
+		"Flamethrower" 4
+		"nGVF-BB Fuel Cell"
+		"Supercapacitor"
+		"D14-RN Shield Generator"
+		"Ramscoop"
+		"X2700 Ion Thruster"
+		"X2200 Ion Steering"
+		"Hyperdrive"
+
+
+
+mission "FW Wolf Pack 1"
+	minor
+	name "秘潜窃取星际冲压奇技"
+	description "孤身潜越穿进深邃之星腹地之<planet>——自由世界秘线同道将在彼处递交一套颠覆性新型高效冲压收集装置秘图！（沿途穿行敌控疆域或须暗砸信用点打点贿买泊停充能许可。）"
+	source
+		government "Free Worlds"
+	destination "Memory"
+	clearance
+	to offer
+		has "event: catalytic ramscoop available"
+		random < 30
+		not "event: fw armistice"
+	to fail
+		has "event: fw armistice"
+	
+	on offer
+		conversation
+			`刚踏入港边微醺酒吧歇脚，一位面生却着笔挺自由世界军便服军官遥遥招手延请入席：“<last>船长！恳请赏脸容在下敬您一杯薄酒！”`
+			choice
+				`	“既蒙盛意，欣然叨扰一盏！”`
+					goto drink
+				`	“抱歉，跑船当值素不沾半滴酒水。”`
+			`	“不喝烈酒那上酒馆里来闲坐甚么？”对方忍俊一笑，“罢了无须费神作答——全当大驾正翘盼一桩能耐与酬金均堪匹配的重磅军任务！果真如是，正缺君这等绝顶虎胆奇才搭一把险手。”`
+				goto mission
+			label drink
+			`	点罢两盏烈饮对坐闲话几句前沿战局，他旋即收笑凑前低声正道：“话归正题：我方亟盼借重尊驾孤身效劳一件机密重差。”`
+			label mission
+			`	“无妨直陈——究为何等任务？”`
+			`	对方悄然压低噪门：“想来您也早略有耳闻：敝盟暗桩心腹之交早已密布遍共和国诸大疆域乃至远北方！日前深邃之星一处内应急传密报称当地正秘售一项足以逆改我等远征窘境的革新前沿器材——偏生彼辈完全没法直接跨海越线运进南境来！是非需一名敢独驾轻舰北穿万里深入敌后将它硬摸取归来的绝世奇才。”`
+			choice
+				`	“半途沿路暗网同情者可备妥了能容我顺路泊停补充燃料的秘密歇脚点？”`
+				`	“深邃之星高悬极北——这点航箱燃料一口气绝飞不到终点！”`
+			`	“去程沿途穿行尘土带时恐怕免不了花些小银钞行贿打通几家贪婪守港官许您紧急泊降添油——抑或大可死守捱到下轮全疆停火协议窗隙！然而真正妙绝透顶的是回程：但凡到手即发财！咱盯上窃购的恰正是一门超级高能催化式冲压燃料收集奇器，回程任尔横跨空虚死域再无须低头行贿受窝囊气！敢问意下若何？”`
+			choice
+				`	“够胆气！这单走一遭又何妨！”`
+					accept
+				`	“直闯敌腹太九死一生，暂不敢轻接这等绝险密差。”`
+					decline
+
+
+
+mission "FW Wolf Pack 1B"
+	landing
+	name "秘潜窃取星际冲压奇技"
+	description "携此枚蕴含超强新型冲压采能技术秘档之数据晶卡火速潜返自由疆土，亲手递交至<destination>三角洲动力总部专人手中。"
+	destination "Solace"
+	cargo "冲压采集器机密数据卡" 0
+	to offer
+		has "FW Wolf Pack 1: done"
+		not "event: fw armistice"
+	to fail
+		has "event: fw armistice"
+	
+	on offer
+		conversation
+			`趁着浓夜掩护悄然沉降至<origin>一座外观看似属本星深居豪族私宅的幽密机库内。接头那厮甚至严严实实戴了一顶漆黑全脸罩头面具——落在久经风浪的你眼里着实滑稽多余透顶，想来人家八成纯正痴醉体验把身涉大案那股秘密刺激瘾过到足！黑衣人装腔作势郑重递过来一片数据晶卡：“内封全部铸造‘催化式星际冲压采集器’所需全盘图纸密参！临跃前大可就便步入本门私家整备房先亲买一具装舰开飞！”`
+			choice
+				`	“多谢赠宝！就此领命。”`
+					goto leave
+				`	“冒昧借问足下究竟居何高位——身处豪境缘何甘冒大不韪倾心助我南邦？”`
+			`	“叫我……‘隼鹰特工’便是！至于鄙人真身姓字嘛——阁下英明自当知晓绝对无由轻泄半分！”`
+			`	“理所应当，天知地知足矣。”`
+			label leave
+			`	“祝愿君等直面罪恶暴敛财阀寡头之死战连战必胜！”他豁然挥拳亢声背出一串排场，“愿我辈终能活见证全宇宙苍生共沐繁华自在朝阳闪耀降世那一天！一路珍重啊，英武烈士仁兄！”那股过度戏剧腔的咏叹调简直像是昨晚对镜背稿熟排了十来遍——你竭力绷正嘴角敬了个自忖体面优雅的标准军礼，方见那位中二奇人踏风而去。`
+				accept
+	
+	on complete
+		payment 250000
+		event "fw gets catalytic ramscoop" 24
+		log "历经艰险协力助自由世界窃得深邃之星最新研发成功之高效冲压采燃料尖端科技——此后南军战船远奔敌后长途孤征不再受缺油枷锁寸步制肘！" 
+		dialog `将密封着催化式星际冲压采集器全套秘档的芯片交妥三角洲动力集团指定总师手中。“无价之宝！”女工程师欢呼雀跃接定手心，“厂里埋头死磕逆向仿造他们这玩意啃了整整好几个月没出活，有此原图简直迎刃破竹！”随手刷划递上一笔足额<payment>厚酬并嘱道：“不日破产上线量产之际必传讯相告！望它真在前方大战为你辈杀出几回奇迹航道！”`
+
+
+
+mission "FW Wolf Pack 2"
+	landing
+	name `神秘“狼群”密召问津`
+	description `一个自称“自由世界狼群”的隐秘别动组发函密邀你若有意另辟奇策狠击共和国，请即刻秘密飞降<planet>暗地接头一谈。`
+	source
+		government "Free Worlds"
+	destination "Solace"
+	to offer
+		has "FW Wolf Pack 1B: done"
+		has "event: fw gets catalytic ramscoop"
+		not "event: fw armistice"
+	to fail
+		has "event: fw armistice"
+	
+	on offer
+		conversation
+			`才在<origin>降稳下机，通联加密信箱忽然弹进一封无署源匿名密函，内文言简意赅：`
+			``
+			`敬启者　<last>船长尊鉴：`
+			`	深荷大义护送原图之勋，三角洲动力技师群现已全盘破译成功并稳步复刻出深空巨头所创高能冲压采集器！然区区采能神器尚仅乃一盘旨在扭转整场战局乾坤、令胜利提前砸落自由世界之手且迅即平息杀伐之宏观奇谋中极微关键一环！倘若船长有志闻悉究竟、亲入大局筹谋一二，万请拨冗密赴<planet>，敝部代表即刻现身面呈详情。`
+			`	谨拜呈上，`
+			`		自由世界“狼群”行动组`
+			``
+			`平生从没在正统军册听过这号神秘编制；但跑惯星海之人尽悉，“狼群”本乃星际流寇黑话行语——意即几伙平日各霸山头的匪船为活吞掉一单单凭独狼绝对啃不动之肥大猎物而临时拼凑起的高危猎杀同盟！`
+				accept
+
+
+
+mission "FW Wolf Pack 2A"
+	landing
+	name "猎杀敌境粮运重船"
+	description "潜赴<waypoints>星域狠下杀手炸沉三艘满载运粮驰援核心区之共和国货轮，得手后迅速潜回<planet>交令结赏。"
+	source "Solace"
+	waypoint "Sarin"
+	to offer
+		has "FW Wolf Pack 2: done"
+		not "event: fw armistice"
+	to fail
+		has "event: fw armistice"
+	
+	on offer
+		conversation
+			`才平稳泊船走下扶梯，两条身穿着整洁地方民兵制服的彪形汉子迎步近来，暗报字号正是“狼群”派系来使！自称名曰“雷克斯”同“菲多”——光看那副浑如大黄狗般顺嘴胡诌的鬼代号，闭眼也断定非真户名。`
+			`	邀进舱内隔音密室落坐才掩严舱门，面相尚带几分年轻锋锐之雷克斯旋即破题：“既已掌握高阶冲压采油神技，我方单舰如今畅快游弋奔袭入尘土带纵深绝地如履平川！问您一句切中七寸的话，船长——在您看，共和国政府明明清算出那点微薄税收压根填不平驻防庞大军费账窟，因何偏生还要流干血拼命死揪着尘土带不肯松手呢？”`
+			choice
+				`	“兴许单纯碍于帝国铁律颜面——岂能未战先怯拱手弃土于人？”`
+				`	“多半觊觎搜刮整条尘土带出产源源不断海量大宗原材产区？”`
+					goto resources
+				`	“无非死死隔住一条缓冲区地带——防止战火直接燃贴至地球连同天国诸娇星核心命门之前！”`
+			`	“此念虽沾了些边，”雷克斯缓摇一首，“然真叫他们不敢撤守死咬不放的命根尚远胜此百倍！”`
+				goto map
+			label resources
+			`	“针见血之极！”雷克斯拍膝赞道，“尤为关键者——恰正是此中某一项战略资源，其斤两远远凌驾余下诸般矿金产值总和之上！”`
+			label map
+			`	一旁留满浓厚络腮大胡子之年长使者菲多沉默摊铺开一张厚实星域图铺平桌面——定睛细认竟然绘遍人族诸疆实时谷粮菜肉市价走势！“粮食！”雷克斯一指压死全图正中，“整个尘土带恰正是供给全银河人类活命喘气的最大粮仓大动脉！而标榜高贵的共和国腹里尽是人口爆炸、寸土只栽奇花不产半分谷粒之豪华拥挤巨城球，离了外运餐食一天也填不饱肚皮！只消从动脉根部生生掐断这套补粮血管网……高傲共和国议会立时便会被活活憋逼上桌磕头求停战缔和！”`
+			`	菲多阴沉紧接阐明方略：“我等筹划集中突击、死绞重创甚至全盘粉碎专程向共和国最奢豪爆满核心星区输送口粮之各路商运船队！待高楼琼阁之内千万市民连一口果腹粗面饼都要排队抢破头那一日——城下呼求立即停火议和的怒涛自然掀翻那帮老爷宝座！”`
+			choice
+				`	“好狠毒快刀斩乱麻绝策——愿入伙同行！比参议院与主席团现今磨洋工消耗打法可利落强出百倍！”`
+					goto join
+				`	“你们竟妄图拿活活饿死千万平民平民逼敌城下投降？！莫非嫌这场早已流尽亿万鲜血的残杀尚不够野蛮惨烈吗？”`
+			`	“短期看似冰冷惨酷罢了，”雷克斯丝毫不退寸步直视你的眼眸，“然反过来算过账否？若借一记绝断斩粮重锤生生迫敌半年撤军停火、而非任由战线年复一年如绞肉机般拖绵五载十秋……此举反倒能在漫长无妄血火里硬生生捞存下多少万万条无辜壮士性命！”`
+			choice
+				`	“休想用强盗算术蒙哄良心！若咱自由世界起家建政靠的竟是这等不齿反人类暴行——哪怕真拼赢下明日天下，最终筑成的不过又一座沾满无辜饿殍血泥的腐朽暴政！”`
+				`	“罢了……你这笔宏观算盘到底说服了我。直点第一波截杀路线目标在何方！”`
+					goto join
+			`	“既道不同，便恕不奉陪——万望担待耽搁宝贵工夫。”言罢二人毫不纠缠起身离舱。`
+				decline
+			label join
+			`	“第一条准则：若船肚尚未备挂冲压采燃料器赶紧趁本地配装停当！”雷克斯沉步下令，“头一票绝杀猎物锁定天棓二星域阔空星不日启航之一队三条满舱粮船！许随一二护卫舰只，然无需恋战厮杀——单挑那三条胖商船一举炸绝沉毁即算彻头彻尾大功！”`
+				accept
+	
+	npc kill
+		government "Republic"
+		system "Sarin"
+		personality timid staying target
+		"cargo settings"
+			commodities "Food"
+		ship "Freighter" "Horn of Plenty"
+		ship "Freighter" "Autumn Twilight"
+		ship "Freighter" "Bounty Harvest"
+		dialog "目标三艘敌境运粮重船悉数化作废铁碎片！火速跃返慰藉星向“狼群”缴令请赏。"
+	npc
+		government "Republic"
+		system "Sarin"
+		personality heroic staying
+		ship "Gunboat (Mark II)" "R.N.S. Atherstone"
+		ship "Gunboat (Mark II)" "R.N.S. Tyndale"
+	
+	on visit
+		dialog `你虽落地返泊<planet>，天棓二星域那几条敌运粮货舰尚且安稳在空航驰！务必升回天棓二追尽歼绝方归复命。`
+	on complete
+		karma --
+		event "wolf pack 3 ready" 10
+		payment 200000
+		log "悍然突袭歼毁一支自尘土带向核心区运输食粮之共和国货船编队。天国世界诸娇星原缺产自养耕地、百万人命尽系外输供应——死掐断这条大粮动脉实正足以重施铁压迫使议会早归谈判席。"
+		dialog `早先接头那名“狼群”成员雷克斯悄然现身港坪面交一枚存入<payment>之通用芯片：“干得干净彻底绝妙！下一处肥大靶标选定之日，我等自会密电通知再聚。”`
+
+
+
+event "wolf pack 3 ready"
+
+event "wolf pack gacrux start"
+	system "Gacrux"
+		fleet "Small Southern Merchants" 2000
+		fleet "Large Southern Merchants" 5000
+		fleet "Small Southern Pirates" 2000
+		fleet "Large Southern Pirates" 4000
+		fleet "Small Republic" 8000
+
+event "wolf pack gacrux end"
+	system "Gacrux"
+		fleet "Small Southern Merchants" 2000
+		fleet "Large Southern Merchants" 5000
+		fleet "Small Southern Pirates" 2000
+		fleet "Large Southern Pirates" 4000
+		fleet "Small Republic" 2000
+		fleet "Large Republic" 3000
+		fleet "Navy Surveillance" 1600
+
+
+
+mission "FW Wolf Pack 3"
+	landing
+	name "猎杀敌境粮运重船"
+	description "潜赴十字架一星系伏击摧毁两条满载民食谷粮之共和国巨型货轮，大功告成后迅速飞返<planet>核结赏银。"
+	source
+		government "Free Worlds"
+	destination "Solace"
+	waypoint "Gacrux"
+	to offer
+		has "FW Wolf Pack 2A: done"
+		has "event: wolf pack 3 ready"
+		not "event: fw armistice"
+	to fail
+		has "event: fw armistice"
+	
+	on offer
+		dialog
+			`暗号终端又震响一条发自神秘“狼群”密电：“头一单轰得实在漂亮惊人，船长！眼下另已咬定一笔更重油水大单：一双体型更硕之共和国重型大货轮不日必经无人荒星系‘十字架一’穿航！因地处毫无驻防之空白孤域，预计海军巡缉大队绝鞭长莫及！照旧铁规：毋庸分心杂鱼，唯只彻底炸沉这两只笨重运粮鲸兽即大功告成！”`
+			`	每多干下一票这般扼喉绝杀断粮狠活，共和国朝野与自由世界百姓间刻骨血仇便再深裂一寸……然另方面细忖，兴许这帮冷血鬼才当真猜对了：唯有快准痛死咬命门方能尽早摁熄整场拖绵血火。`
+	
+	on accept
+		event "wolf pack gacrux start"
+	on fail
+		event "wolf pack gacrux end"
+
+	npc kill
+		government "Republic"
+		system "Gacrux"
+		personality timid staying target
+		"cargo settings"
+			commodities "Food"
+		ship "Bulk Freighter" "Dew of the Morning"
+		ship "Bulk Freighter" "Heaven's Blessing"
+		dialog "那对超巨型共和国运粮货船均已爆化碎片！速抽身返航慰藉星。"
+	npc
+		government "Republic"
+		system "Gacrux"
+		personality heroic staying
+		ship "Protector (Laser)" "R.N.S. Bulwark"
+		ship "Protector" "R.N.S. Citadel"
+		ship "Protector" "R.N.S. Rampart"
+	
+	on visit
+		dialog `虽已着陆<planet>，十字架一航区那两条庞大敌运粮巨船竟仍大摇大摆在逃！速杀返十字架一猎沉后再复归报功。`
+	on complete
+		karma --
+		event "wolf pack gacrux end"
+		event "wolf pack 4 ready" 20
+		payment 300000
+		log "再度重手覆灭了一支体量愈加庞巨之敌军粮道巨轮队。显而易见共和国朝野腹胃已经阵阵绞痛——已有确凿迹象显示军方被迫打前线抽拆紧缺护卫兵船回护这批饭碗命线！" 
+		dialog `落地不久，狼群干将雷克斯再次如约现身泊道边递付整整<payment>重酬：“那几条胖货总算没教您多耗几粒弹片罢？容再拣准下趟肥目标再行呼应。”`
+
+
+
+event "wolf pack 4 ready"
+
+event "wolf pack mizar start"
+	system "Mizar"
+		fleet "Small Southern Merchants" 1400
+		fleet "Large Southern Merchants" 4500
+		fleet "Small Republic" 5000
+		fleet "Small Southern Pirates" 9000
+
+event "wolf pack mizar end"
+	system "Mizar"
+		fleet "Small Southern Merchants" 1400
+		fleet "Large Southern Merchants" 4500
+		fleet "Small Republic" 1000
+		fleet "Large Republic" 1400
+		fleet "Small Southern Pirates" 9000
+		fleet "Navy Surveillance" 2000
+
+
+
+mission "FW Wolf Pack 4"
+	landing
+	name "猎杀敌境粮运重船"
+	description "孤军突进<waypoints>深空域伏击击毁一艘充运军民食粮之共和国特大军辅巨船，得手后撤回<planet>交令请赏。"
+	source
+		government "Free Worlds"
+	destination "Solace"
+	waypoint "Mizar"
+	to offer
+		has "FW Wolf Pack 3: done"
+		has "event: wolf pack 4 ready"
+		not "event: fw armistice"
+	to fail
+		has "event: fw armistice"
+	
+	on offer
+		dialog `加密频道又亮起“狼群”简信：“近安，无畏船长！无论战史日后如何议论是非——咱这一手釜底抽薪总算实打实把不少正规海军主力编舰从锋线狠拽回大后方当护镖保姆啰！接下来这一单倘您有胆识接下可堪称硬核啃骨头了：一艘装满粮包且大概率重兵密卫簇拥之海军大型辅助补给母舰正择机穿掠<waypoints>星系！可愿再搏一把绝险？”`
+	
+	on accept
+		event "wolf pack mizar start"
+	on fail
+		event "wolf pack mizar end"
+
+	npc kill
+		government "Republic"
+		system "Mizar"
+		personality timid staying target
+		"cargo settings"
+			commodities "Food"
+		ship "Auxiliary (Cargo Mark II)" "R.N.S. Golden Fleece"
+		dialog "那艘向共和国心脏输血的巨大军辅运粮舰已经彻底爆炸瓦解！迅速潜回慰藉星找“狼群”领赏归档。"
+	npc
+		government "Republic"
+		system "Mizar"
+		personality heroic staying
+		fleet
+			names "republic capital"
+			fighters
+				names "republic fighter"
+			cargo 0
+			variant
+				"Carrier"
+				"Lance" 8
+				"Combat Drone" 6
+	
+	on visit
+		dialog `你虽返抵<planet>，开阳星域那艘巨型军辅运粮巨舰尚在完好遁航！速回师开阳将其彻底击碎后再归港报捷。`
+	on complete
+		karma --
+		event "wolf pack mizar end"
+		log "接连第三次硬生生粉碎共和国供粮船阵！此番狠辣破交作战显见已彻底打疼中枢神经——竟然迫使帝国海军咬牙割肉动用赫赫主力航母护驾送菜保粮！"
+		payment 400000
+		dialog
+			`雷克斯悄然现身握住你双手连连敬服致谢你为自由世界大业做下的无言狠功：“假使军中能聚足十打如您一般胆大包天兼心手如铁之悍将，明早大限前整场战火早熄灭啦！”说完将存入<payment>芯片稳塞你手并飒然转身隐没。迄此始终无人挑破他真名实姓亦不知“狼群”幕后真主系何方圣神，然心底倒也因替胜局另辟一条出奇制胜奇径而顿觉舒畅。`
+
+
+
+mission "FW Stack Core 1"
+	landing
+	name "赴兰德星秘密押运重料船队"
+	description "芙蕾雅相托倘航程得空切请转降兰德星搭把手护航一队载满铸制绝密惊艳尖端核心配件原材之重货编队。"
+	destination "Rand"
+	to offer
+		has "FW Reconciliation Break: offered"
+	to fail
+		has "event: pug invasion"
+	
+	on offer
+		conversation
+			`信箱跃出一封芙蕾雅急传过来的简短加密军讯：“近来可好，船长！若这几日航线恰巧贴着<planet>擦过，烦否抽空降落顺带捎着护送一支货运小队一程？研造室眼下正全力憋干一桩极其教人血脉偾张之划时代新式装备——那批商船里恰堵着全组临门封顶必赖的紧要基料呢！”`
+				accept
+
+
+
+mission "FWC Stack Core 1"
+	landing
+	name "赴兰德星秘密押运重料船队"
+	description "芙蕾雅相托倘航程得空切请转降兰德星搭把手护航一队载满铸制绝密惊艳尖端核心配件原材之重货编队。"
+	destination "Rand"
+	to offer
+		has "FW Liberate Delta Sagittarii: done"
+	to fail
+		has "event: fwc pug invasion"
+	
+	on complete
+		set "FW Stack Core 1: done"
+
+
+
+mission "FW Stack Core 1B"
+	landing
+	name "赴兰德星秘密押运重料船队"
+	description "受芙蕾雅所托贴身保护此行装运着足以彻底革新研发某项激动人心大威力装备关键基料之编队飞赴<destination>。"
+	source "Rand"
+	destination "Solace"
+	to offer
+		has "FW Stack Core 1: done"
+	
+	on offer
+		conversation
+			`依循芙蕾雅密函指路降落<origin>后径自寻着太空港军需长官亮明奉指押送车队飞奔<planet>。“正候着呢！”总管颔首一笑，“末一批装箱特货昨儿刚封严焊口！”随即引你步往几处停满重担的三艘硕大巨型货舰坪台，“近来星路海盗虽显着老实了不少……偏因里头捂着的宝贝干系过巨，上头死活坚持定请高阶武护押车走这一趟！”甚至不待你凑嘴细盘船腹到底密塞了何方宝贝，那管事早已告退消失在铁门外。`
+				accept
+	
+	npc accompany save
+		government "Free Worlds"
+		personality escort disables
+		fleet
+			names "civilian"
+			cargo 3
+			variant
+				"Bulk Freighter" 3
+	npc
+		government "Republic"
+		system "Menkent"
+		personality surveillance
+		fleet
+			names "republic capital"
+			cargo 0
+			variant
+				"Gunboat" 2
+	
+	on visit
+		dialog "虽先行落泊<planet>，押运的船队部属尚悬在星外滞航！快拔起升空在轨道守齐全队后同行稳降。"
+	on complete
+		event "stack core for sale" 25
+		payment 200000
+		dialog `护航重队安安稳稳全员落地交割！吊臂机轰鸣抓卸下一口口沉重惊人之合金大箱，其中一名货船船长欢然走近奉上<payment>赏金并谢这一路保驾周全。`
+
+
+
+mission "FW Stack Core 1C"
+	minor
+	landing
+	source
+		near "Pherkad" 100
+	to offer
+		not "main plot completed"
+		has "event: stack core for sale"
+	
+	on offer
+		log "自由世界终于成功试产并向军民上架销售自主研创之全新高功率反应堆核心——堪称专为解放无畏战列舰澎湃凶猛供能胃口量身锻就！" 
+		conversation
+			`芙蕾雅后续欢跃讯报恰准时抵达：“好兄弟船长再叙！感谢千里保驾护那批命脉材质安抵慰藉星。自打咱自主铸造‘无畏战列舰’下水之日起，各舰总工便日夜抓狂哀嚎缺个真正能撑满巨兽凶猛全功率胃口的怪兽级巨电芯——三角洲动力苦熬多时憋出的正牌强心针今朝终竟炼成出山！下回飞转慰藉星或其麾下几大重工生产基地务请步进武器备库大开眼界一眼！原先憋得神神秘秘没直明装船清单还望勿怪——实打实整三巨轮满满装满高浓裂变核原料浩荡开往自由世界……这等惊天动地货单咱可断不敢敞开公频敲锣宣扬呀！”`
+				decline
+
+mission "FW Greenrock Lost Announcement"
+	invisible
+	landing
+	source
+		government "Free Worlds"
+	to offer
+		has "event: fw abandoned Greenrock"
+	on offer
+		conversation
+			`趁驻泊<planet>加注聚变燃料候机空档，港壁隐蔽高音喇叭陡然爆鸣一通广播告示：“全港各舰主切勿轻忽！自由世界官兵已正式自绿岩海盗港全员撤守收防！特此公告警示：此际往后贸然涉入尾宿八星域航程均将直接面对高危猖獗海盗武装截杀之生死极险！”告示猛然截断静音，不消两分钟复冷漠滚动重复。`
+			`	旁边也立着位恰停脚听完通告的地方民兵老舰长痛惜微摇其首，旋即定睛认出你的身形：“唉……真是叫人憋屈寒心窝囊到极点了，是不是啊同僚？”`
+			choice
+				`	“可不？昔年我险些把全条贱命带毕生官声砸死在强夺绿岩那场硬仗里。”`
+					goto risked
+					to display
+						has "FW Pirates: Attack 3: done"
+				`	“兵力铺死捉襟见肘，吐出去迟早原就在所难免。”`
+				`	“打一开始就不该往那无底黑贼洞盲砸半吨精锐兵力！”`
+			`	“虽讲形势所逼……然骨子里总该绝不能闹成今日这般狼狈收场！自由世界乃至当年早起之《南部公约》本心立誓岂非正为彻荡南境百年寇患？昔日我真心坚信拔平贼巢乃千秋义举！”`
+			choice
+				`	“显而易见真正架在自由世界脖颈上之索命刀锋乃是联邦正规海军主力！早些年挥兵啃绿岩丝毫没助抵挡半艘铁甲驱逐舰。”`
+					goto challenge
+				`	“况且托梅克当初如意算盘彻底落了空——绿岩易主插旗之日余下群匪星巢压根连半片白旗未升，全然不像他幻想中吓破胆自动望风而降！”`
+			`	“算账倒确实在理。然万万切忌忘背建军立帮本来大义初衷啊！百年悍盗堪称挂在南疆边缘脊梁上洗不掉之溃烂血痂——今日伯恩星政客同地球老顽固隔空打这场无休内耗火并每炸沉我方一艘巡防战舰，慰藉星与远跃前哨万千平民妻儿便平白少去一道挡住海盗烧杀淫掠的钢铁长城呐！”`
+			`	“唯恨眼前看去往后长远岁年咱们手脚早已被死死捆牢在这泥潭之中——那帮恶狼贼寇必定狂喜趁机大啖其利吃到嘴流满油！只祈盼早一日彻彻底底把这场该死战争碾平结束方休！”`
+				goto end
+
+			label risked
+			`	“当年尾宿八总攻那天老子也赫然就在炮阵里！纵彼时掌舵并非小可本人——心里由衷认定当年我那位老舰长铁血果断全系千秋正途！偏偏参议院政棍瞎插一杠问责替罪羊把所有黑锅狠扣他头顶顶罪！即便后来伯恩中枢也总算憋屈自悟当年强行推翻前线最悍战将命令实乃极其荒唐误判……结果转过背竟照旧把咱们弟兄在尾宿八抛洒之血汗尸骸当作破鞋一脚踢弃，活生生将绿岩重甩回饿狼豺狗血盆大口！”`
+			choice
+				`	“或许这遭参议院断腕撤军反算清醒明智呢？横竖托梅克当年构图全盘押注绿岩陷落后余下各贼邦即刻崩溃递降书——实证显然全未奏效。”`
+				`	“覆水难收非兵士所能勉强了！眼下死敌乃是如狼似虎之联邦海军舰海，顾不上陪几群草寇消耗精力。”`
+					goto challenge
+				`	（默然叹息半字未吐。）`
+					goto silent
+			`	“倒亦算成一套自洽说法……论当时孤注困局，掀平绿岩原本实有机会卸落咱肩头半副重枷。奈何不论如是，打尾宿一战后战局稍现缓息那一档期——俺始终死信参议院对绿岩善后本来绝能处筹得万倍高明体面得多！”`
+				goto end
+
+			label challenge
+			`	“兴许此言确系实情——然我骨子里至今痛惜其为平白放跑之千载奇机！打尾宿八拿城之后摆在桌前那许多空暇岁月本来尽够整肃稳控局势，而参议院老爷们愣坐看双手垂袖半步不理——纯粹只为暗地憋出铁证证明当年占领绿岩纯系盲目耗财之废举好拿捏军权罢了！”`
+
+			label silent
+			`	民兵舰长末了犹不住痛心叹惜：“实在造化弄人哪！昔日直捅心窝那狠手分明已经逼得全南疆盗首抖若筛糠走上绝索！只是今后看去咱们只怕久困前敌难以抽身——贼伙借着这档绝佳天赐破窗机会断必趁火打劫狂捞一票大横财！”`
+			label end
+			`	话至此节意兴萧索，二人互敬一礼随即各自收敛心神重返本职战备岗位。`
+				decline
