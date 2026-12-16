@@ -1,0 +1,1338 @@
+# Copyright (c) 2024 by Daeridanii
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+
+ship "Aaulqra"
+	plural "Aaulqran"
+	sprite "ship/aaulqra"
+	thumbnail "thumbnail/aaulqra"
+	"administrative cost" 6
+	attributes
+		licenses
+			"High Houses"
+		category "Medium Warship"
+		"cost" 26000000
+		"shields" 10000
+		"hull" 55000
+		"required crew" 18
+		"bunks" 25
+		"mass" 650
+		"drag" 8.75
+		"heat dissipation" 0.49
+		"fuel capacity" 600
+		"cargo space" 25
+		"outfit space" 550
+		"weapon capacity" 240
+		"engine capacity" 120
+		"multimodal armor" 1
+		"hull repair rate" 2.75
+		# 0.0005 * max hull
+		"hull energy" 3.025
+		# 1.1 * hull repair rate
+		"hull heat" 3.025
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		`"Ojet" Bimodal Coilgun` 6
+
+		`"Nnesa" Fusion Core`
+		`"Uoret" Fusion Core`
+		"Primary Power Reserve"
+
+		`"Jorv" Shield Cortex`
+
+		"Successor Cooling" 2
+		"Multimodal Armor: Regen"
+		"Kinetic Rail Rifle" 7
+
+		`"Chyyra" Inductive Thruster`
+		`"Veusa" Inductive Steering`
+		`"Chyyra" Inductive Reverser`
+		"Hyperdrive"
+
+	gun 0 -116 `"Ojet" Bimodal Coilgun`
+	gun 0 -109 `"Ojet" Bimodal Coilgun`
+	gun -14 -74 `"Ojet" Bimodal Coilgun`
+	gun 14 -74 `"Ojet" Bimodal Coilgun`
+	gun -12 -83 `"Ojet" Bimodal Coilgun`
+	gun 12 -83 `"Ojet" Bimodal Coilgun`
+	turret -17 4
+	turret 17 4
+	engine -17 50
+	engine 17 50
+	"reverse engine" -36 -20
+		zoom .8
+	"reverse engine" 36 -20
+		zoom .8
+	"steering engine" -41 55
+		zoom .5
+		angle 90
+		left
+	"steering engine" 41 55
+		zoom .5
+		angle 270
+		right
+	"steering engine" -9 -94
+		zoom .5
+		angle 90
+		right
+	"steering engine" 9 -94
+		zoom .5
+		angle 270
+		left
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "奥尔克拉级是高贵门阀目前仍在量产的诸多战舰中历史最悠久的一型，其清晰脉络可一直上溯数千年前古帝国早期。它结构紧凑、航速迅捷、抗击打能力在同级中名列前茅，唯独内部容积有限，既无像样货舱也难载客。驾驶此舰的多半是雄心勃勃的年轻门阀军官，指望靠驾驭此舰立下功业赢得赏识；虽说多数人终难遂愿，此舰的泛用性与高保有量仍使它成为理想起点。"
+
+
+ship "Aaulqra" "Aaulqra (Naive)"
+	description "这型中型战舰是继业者各高贵门阀最常列装的制式舰型之一。它在同级中兼具紧实身段、优异航速与强韧耐久，只是有限的内部空间与燃料存量限制其多承担近程巡逻警戒勤务。"
+
+
+
+ship "Ejniisde"
+	plural "Ejniisden"
+	sprite "ship/ejniisde"
+	thumbnail "thumbnail/ejniisde"
+	"administrative cost" 3
+	attributes
+		licenses
+			"Successor"
+		category "Space Liner"
+		"cost" 4100000
+		"shields" 2000
+		"hull" 9500
+		"required crew" 12
+		"bunks" 64
+		"mass" 350
+		"drag" 4.6
+		"heat dissipation" 0.67
+		"fuel capacity" 700
+		"cargo space" 50
+		"outfit space" 265
+		"weapon capacity" 85
+		"engine capacity" 100
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		`6-"Ruuv" Betavoltaic Cell`
+		`"Ej" Shield Cortex`
+
+		"Successor Cooling"
+		"Successor Fuel Sail"
+
+		`"Veusa" Inductive Thruster`
+		`"Chyyra" Inductive Steering`
+		`"Chyyra" Inductive Reverser`
+		"Hyperdrive"
+
+	gun 0 -106
+	turret 22 10
+	turret -22 10
+	engine 25 67
+		zoom .8
+	engine -25 67
+		zoom .8
+	"steering engine" 7 -83
+		zoom .5
+		over
+		left
+		angle 270
+	"steering engine" -7 -83
+		zoom .5
+		over
+		right
+		angle 90
+	"steering engine" -6 99
+		zoom .5
+		left
+		angle 90
+	"steering engine" 6 99
+		zoom .5
+		right
+		angle 270
+	"reverse engine" 26 -22
+		zoom .8
+	"reverse engine" -26 -22
+		zoom .8
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "继业者人口总规模相对不大，因此本无迫切的大型客运需求；然而单靠穿梭艇承载长途旅客未免有失体面与安稳，于是继业者专门设计了这型客运专舰供远途往来。虽然出厂默认不装武装，其敏捷航速仍足以甩脱绝大多数意图不轨的追兵。"
+
+
+
+ship "Ejniisde-Khora"
+	plural "Ejniisden-Khora"
+	sprite "ship/ejniisde-khora"
+	thumbnail "thumbnail/ejniisde-khora"
+	"administrative cost" 5
+	attributes
+		licenses
+			"Successor"
+		category "Medium Warship"
+		"cost" 4100000
+		"shields" 4240
+		"hull" 28650
+		"required crew" 29
+		"bunks" 44
+		"mass" 612
+		"drag" 4.9
+		"heat dissipation" 0.6
+		"fuel capacity" 700
+		"cargo space" 40
+		"outfit space" 355
+		"weapon capacity" 146
+		"engine capacity" 100
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		"Overcharged Pulse Laser" 5
+		"Overcharged Laser Turret" 3
+
+		`1-"Uurau" Betavoltaic Cell`
+		`OC-"Mavra" Betavoltaic Cell` 3
+		"Auxiliary Power Reserve"
+		"Primary Power Reserve"
+		`"Ej" Shield Cortex`
+
+		`"Veldt" Combat Scanner`
+		"Successor Cooling"
+
+		`"Veusa" Inductive Thruster`
+		`"Chyyra" Inductive Steering`
+		"Hyperdrive"
+
+		"Outfits Expansion"
+
+		"Kinetic Rail Rifle" 15
+
+	gun 0 -106
+	gun 18 -35
+	gun -18 -35
+	gun 22 -30
+	gun -18 -35
+	turret 0 24
+		over
+	turret 22 10
+		over
+	turret -22 10
+		over
+	engine 25 67
+		zoom .8
+	engine -25 67
+		zoom .8
+	"steering engine" 7 -83
+		zoom .5
+		over
+		left
+		angle 270
+	"steering engine" -7 -83
+		zoom .5
+		over
+		right
+		angle 90
+	"steering engine" -6 99
+		zoom .5
+		left
+		angle 90
+	"steering engine" 6 99
+		zoom .5
+		right
+		angle 270
+	"reverse engine" 26 -22
+		zoom .8
+	"reverse engine" -26 -22
+		zoom .8
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "放眼普遍贫寒的平民议会，唯有极少数人手握充足财力去支撑如此大动干戈的彻底改装：原本舒适的客舱被尽数拆换成拥挤兵员舱，轻薄流畅的班轮船体更被焊满厚重的多层装甲，以护卫大幅扩容的武器阵位。"
+	description "	平民议会私下造就此类违禁武装改装舰的动向，早已成为近年高贵门阀数次议会上的焦点隐忧，直接促使各大门阀纷纷扩编并炫耀自家正规战舰舰队。"
+
+
+
+ship "Kaskhorade"
+	plural "Kaskhoraden"
+	sprite "ship/kaskhorade"
+	thumbnail "thumbnail/kaskhorade"
+	"administrative cost" 6
+	attributes
+		licenses
+			"High Houses"
+		category "Utility"
+		"cost" 45250000
+		"shields" 7000
+		"hull" 44500
+		"required crew" 34
+		"bunks" 130
+		"mass" 990
+		"drag" 13.6
+		"heat dissipation" .5
+		"fuel capacity" 600
+		"cargo space" 240
+		"outfit space" 570
+		"weapon capacity" 280
+		"engine capacity" 110
+		"multimodal armor" 1
+		"hull repair rate" 2.225
+		"hull energy" 2.4475
+		"hull heat" 2.4475
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		`"Ojet" Bimodal Coilgun` 2
+		`"Sjeja" Kinetic Lance` 2
+		"High-Velocity Spike" 40
+		"Bimodal Coilgun Turret"
+
+		`"Uoret" Fusion Core`
+		"Auxiliary Power Reserve"
+		`"Jaase" Shield Cortex`
+
+		"Successor Cooling"
+		"Multimodal Armor: Light"
+		"Kinetic Rail Rifle" 25
+
+		`"Veusa" Inductive Thruster`
+		`"Veusa" Inductive Steering`
+		`"Veusa" Inductive Reverser`
+		"Hyperdrive"
+
+	gun -3 -120 `"Sjeja" Kinetic Lance`
+	gun 3 -120 `"Sjeja" Kinetic Lance`
+	gun -19 -74 `"Ojet" Bimodal Coilgun`
+	gun 19 -74 `"Ojet" Bimodal Coilgun`
+	turret -31 6
+	turret 31 6
+	turret 0 -15 "Bimodal Coilgun Turret"
+	turret 0 30
+	engine -8 80
+		zoom .8
+	engine 8 80
+		zoom .8
+	"reverse engine" -40 -13
+		zoom .8
+	"reverse engine" 40 -13
+		zoom .8
+	"steering engine" -30 55
+		zoom .5
+		angle 90
+		left
+		over
+	"steering engine" 30 55
+		zoom .5
+		angle 270
+		right
+		over
+	"steering engine" -16 -90
+		zoom .5
+		angle 90
+		right
+		over
+	"steering engine" 16 -90
+		zoom .5
+		angle 270
+		left
+		over
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "作为各大高贵门阀舰队里的重型多用途中坚，卡斯科拉德级以牺牲少量小型舰的灵巧机动性换取了更阔绰的统筹弹性：不仅是一艘不俗的重战舰，还保有相当充裕的空余货舱与乘员舱位，足以胜任五花八门的使命。除了护航商队与正面交战外，也常被高贵门阀显贵用来充当兼顾防护与奢华迅捷的私人座舰。"
+
+
+
+ship "Kvelqde"
+	plural "Kvelqden"
+	sprite "ship/kvelqde"
+	thumbnail "thumbnail/kvelqde"
+	"administrative cost" 1
+	attributes
+		licenses
+			"Successor"
+		category "Transport"
+		"cost" 185000
+		"shields" 350
+		"hull" 2400
+		"required crew" 1
+		"bunks" 9
+		"mass" 110
+		"drag" 2.25
+		"heat dissipation" 0.82
+		"fuel capacity" 500
+		"cargo space" 25
+		"outfit space" 160
+		"weapon capacity" 55
+		"engine capacity" 45
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		`1-"Uurau" Betavoltaic Cell` 2
+		`"Ej" Shield Cortex`
+
+		`"Aqra" Inductive Thruster`
+		`"Aqra" Inductive Steering`
+		`"Aqra" Inductive Reverser`
+		"Hyperdrive"
+
+	gun 0 -32
+	turret 0 0
+	engine -8 28
+	engine 8 28
+	"steering engine" 9 -20.5
+		zoom .5
+		over
+		left
+		angle 270
+	"steering engine" -9 -20.5
+		zoom .5
+		over
+		right
+		angle 90
+	"steering engine" 6.5 29
+		zoom .5
+		over
+		right
+		angle 270
+	"steering engine" -6.5 29
+		zoom .5
+		over
+		left
+		angle 90
+	"reverse engine" 12.5 -5
+		zoom .5
+		over
+	"reverse engine" -12.5 -5
+		zoom .5
+		over
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "这艘小巧穿梭艇是继业者星域中活动着的体量最小舰型，亦是继业者新手飞行员最先掌舵飞向星空的第一条船。别看体积迷你，麻雀虽小五脏俱全——常被用来短途客货捎带与近距离科学考察。"
+	description "	恰如多数继业者飞船，克维尔克德级的血脉同样可追溯至先驱时代原典构型。尽管当代量产型在技术水准上已远逊祖先，但在受限资源下历经数代改良迭代，反而造就了它极高的性价比与亲民操控体验。"
+
+
+ship "Kvelqde" "Kvelqde (Naive)"
+	description "作为继业者星域体量最小的穿梭艇，它的职责几乎与你所熟知的人类穿梭机如出一辙：在诸星之间穿行运送零散旅客与小宗货物。虽勉强腾得出武器挂载孔位，但局促的内仓容积与低能密民用发电机使其只适合从事温和采矿而非搏杀。"
+
+
+
+ship "Kvelqde-Khora"
+	plural "Kvelqden-Khora"
+	sprite "ship/kvelqde-khora"
+	thumbnail "thumbnail/kvelqde-khora"
+	"administrative cost" 1
+	attributes
+		licenses
+			"Successor"
+		category "Interceptor"
+		"cost" 240000
+		"shields" 785
+		"hull" 4625
+		"required crew" 1
+		"bunks" 6
+		"mass" 158
+		"drag" 2.95
+		"heat dissipation" 0.78
+		"fuel capacity" 500
+		"cargo space" 10
+		"outfit space" 197
+		"weapon capacity" 63
+		"engine capacity" 45
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		"Overcharged Pulse Laser" 2
+		"Overcharged Laser Turret"
+
+		`3-"Kaska" Betavoltaic Cell`
+		"Auxiliary Power Reserve" 3
+		`"Ej" Shield Cortex`
+
+		`"Aqra" Inductive Thruster`
+		`"Aqra" Inductive Steering`
+		`"Aqra" Inductive Reverser`
+		"Hyperdrive"
+
+	gun -4 -30
+	gun 4 -30
+	turret 0 0
+	engine -8 28
+	engine 8 28
+	"steering engine" 9 -20.5
+		zoom .5
+		over
+		left
+		angle 270
+	"steering engine" -9 -20.5
+		zoom .5
+		over
+		right
+		angle 90
+	"steering engine" 6.5 29
+		zoom .5
+		over
+		right
+		angle 270
+	"steering engine" -6.5 29
+		zoom .5
+		over
+		left
+		angle 90
+	"reverse engine" 12.5 -5
+		zoom .5
+		over
+	"reverse engine" -12.5 -5
+		zoom .5
+		over
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "某位手巧勤勉的平民议会成员竭尽全力加固了这艘穿梭艇：大部分外露船壳覆以增厚护甲、艇腹多开了一座副炮位、护盾容量亦被成倍扩充。虽然依旧万万无法同高贵门阀正规截击艇正面抗衡，已足够充当轻型劫掠工具；在西南边境那些腐朽废站与险恶世界间穿梭时，多出几分耐打身板总归令人安心得多。"
+
+
+
+ship "Myaede"
+	plural "Myaeden"
+	sprite "ship/myaede"
+	thumbnail "thumbnail/myaede"
+	"administrative cost" 3
+	attributes
+		licenses
+			"Successor"
+		category "Light Freighter"
+		"cost" 3250000
+		"shields" 1500
+		"hull" 13000
+		"required crew" 6
+		"bunks" 20
+		"mass" 500
+		"drag" 7.1
+		"heat dissipation" 0.62
+		"fuel capacity" 500
+		"cargo space" 125
+		"outfit space" 275
+		"weapon capacity" 125
+		"engine capacity" 130
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		"Pulse Laser Turret" 2
+
+		`3-"Kaska" Betavoltaic Cell` 2
+		`1-"Uurau" Betavoltaic Cell`
+		`"Ej" Shield Cortex`
+
+		`"Chyyra" Inductive Thruster`
+		`"Chyyra" Inductive Steering`
+		`"Aqra" Inductive Reverser`
+		"Hyperdrive"
+
+	gun -3 -60
+	gun 3 -60
+	turret -33 -11 "Pulse Laser Turret"
+	turret 33 -11 "Pulse Laser Turret"
+	engine -40 10
+	engine 40 10
+	"steering engine" 20 -50
+		zoom .5
+		over
+		left
+		angle 270
+	"steering engine" -20 -50
+		zoom .5
+		over
+		right
+		angle 90
+	"steering engine" 13 54
+		zoom .5
+		over
+		right
+		angle 270
+	"steering engine" -13 54
+		zoom .5
+		over
+		left
+		angle 90
+	"reverse engine" -40 -28
+		over
+	"reverse engine" 40 -28
+		over
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "米亚埃德级既说不上优雅也谈不上迅捷，却自千年前旧帝国尚未崩塌前起便一直是继业者商业航运的脊梁：宽绰货舱、厚重护甲、加以危急时足以还击的灵活火力布局。宛若高贵门阀代代相传的秘藏战舰，一艘祖传米亚埃德货船也常在出身寒微的航海家族中祖孙相承——许多老练舰长童年第一次触摸舵轮，便是在祖辈注视之下。"
+
+
+ship "Myaede" "Myaede (Naive)"
+	description "米亚埃德级谈不上轻盈迅捷，但凭借硕大货舱、可靠装甲以及在关键时刻足以自卫还击的武备构型，稳稳坐实了继业者星际商运的砥柱地位。其结构极度结实可靠——许多在太空港见到的老舰纵使外壳沧桑斑驳，起降运作照样像新船一样稳健。"
+
+
+
+ship "Nnaatej"
+	plural "Nnaatejen"
+	sprite "ship/nnaatej"
+	thumbnail "thumbnail/nnaatej"
+	"administrative cost" 3
+	attributes
+		licenses
+			"Successor"
+		category "Transport"
+		"cost" 3825000
+		"shields" 3000
+		"hull" 15500
+		"required crew" 5
+		"bunks" 26
+		"mass" 570
+		"drag" 5.6
+		"heat dissipation" 0.61
+		"fuel capacity" 500
+		"cargo space" 35
+		"outfit space" 220
+		"weapon capacity" 54
+		"engine capacity" 82
+		"waterlining" 1
+		"corrosion resistance" 0.6
+		"slowing resistance" 0.6
+		"hull repair rate" 0.1
+		"hull heat" 0.11
+		"hull energy" 0.11
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		`6-"Ruuv" Betavoltaic Cell`
+		`"Ej" Shield Cortex`
+
+		"Successor Fuel Sail"
+
+		`"Chyyra" Inductive Thruster`
+		`"Chyyra" Inductive Steering`
+		`"Aqra" Inductive Reverser`
+		"Hyperdrive"
+
+	turret 0 -10
+	engine 0 62
+	"steering engine" 5 -75
+		zoom .5
+		over
+		left
+		angle 270
+	"steering engine" -5 -75
+		zoom .5
+		over
+		right
+		angle 90
+	"steering engine" 8 49
+		zoom .5
+		over
+		right
+		angle 270
+	"steering engine" -8 49
+		zoom .5
+		over
+		left
+		angle 90
+	"reverse engine" -9 -56
+		zoom .6
+		over
+	"reverse engine" 9 -56
+		zoom .6
+		over
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "因应两栖天性，相当一部分继业者人口长居水下城市；大多数继业者星舰在设计之初便兼顾了某种程度的水下作业能力，唯独纳阿泰吉级是专攻此道的特化载具——专为将乘客自万米深海直接渡运入浩瀚深空、再安然送返海底。高密度耐压船体、全内置维保架构以及卓越的抗腐防阻设计固然令它在同尺寸船型中显得沉重而造价不菲，但为确保旅客与货物全程稳妥舒适，这笔投入历来被视作理所当然。"
+
+
+
+ship "Nnesaarau"
+	plural "Nnesaaraun"
+	sprite "ship/nnesaarau"
+	thumbnail "thumbnail/nnesaarau"
+	"administrative cost" 1
+	attributes
+		licenses
+			"Successor"
+		category "Transport"
+		"cost" 1225000
+		"shields" 1800
+		"hull" 2200
+		"required crew" 1
+		"bunks" 4
+		"mass" 90
+		"drag" 2.1
+		"heat dissipation" 0.86
+		"fuel capacity" 600
+		"cargo space" 8
+		"outfit space" 175
+		"weapon capacity" 30
+		"engine capacity" 60
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		`3-"Kaska" Betavoltaic Cell`
+		`1-"Uurau" Betavoltaic Cell`
+		"Auxiliary Power Reserve"
+		`"Ej" Shield Cortex`
+
+		`"Chyyra" Inductive Thruster`
+		`"Aqra" Inductive Steering`
+		`"Aqra" Inductive Reverser`
+		"Scram Drive"
+
+	gun -7.5 -38
+	gun 0 -34
+	gun 7.5 -38
+	engine 0 34
+	"steering engine" -10 -29
+		zoom .5
+		right
+		over
+		angle 270
+	"steering engine" 10 -29
+		zoom .5
+		over
+		left
+		angle 90
+	"reverse engine" -20 -14
+		zoom .6
+		over
+	"reverse engine" 20 -14
+		zoom .6
+		over
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "敏捷而舒适，内萨阿拉乌级堪称继业者现役最新的舰型之一——由奇迪伊家族船坞推出现世迄今不过二十年。不过因种种缘故，它在民间其实并不热门：昂贵的售价与极度局促的内部扩展空间限制了它在豪华专机以外的用途；即便如此，不少追求刺激的王牌飞行员仍对它的竞速与极速送信表现推崇备至。"
+
+
+ship "Nnesaarau" "Nnesaarau (Naive)"
+	description "这些极尽轻盈的快艇既装不下多少货物也坐不进几位旅客，却能在继业者星空划出流丽迅捷的航迹。结合其惊人售价与稀少保有量来看，它们多半只是专为极少数贵族定制的奢华玩具，于普通大众未免太过曲高和寡。"
+
+
+
+ship "Ojde"
+	plural "Ojden"
+	sprite "ship/ojde"
+	thumbnail "thumbnail/ojde"
+	"administrative cost" 5
+	attributes
+		licenses
+			"Successor"
+		category "Heavy Freighter"
+		"cost" 8250000
+		"shields" 3000
+		"hull" 31500
+		"required crew" 8
+		"bunks" 24
+		"mass" 1190
+		"drag" 15.5
+		"heat dissipation" 0.5
+		"fuel capacity" 500
+		"cargo space" 450
+		"outfit space" 330
+		"weapon capacity" 180
+		"engine capacity" 150
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		"Pulse Laser Turret" 2
+
+		`6-"Ruuv" Betavoltaic Cell`
+		"Auxiliary Power Reserve" 3
+		`"Ej" Shield Cortex`
+		"Successor Cooling"
+
+		`"Veusa" Inductive Thruster`
+		`"Veusa" Inductive Steering`
+		`"Chyyra" Inductive Reverser`
+		"Hyperdrive"
+
+	gun 28 -110
+	gun -28 -110
+	turret 34 37
+	turret -34 37
+	turret 0 32
+	engine 15 93
+	engine -15 93
+	"reverse engine" -19 -117
+		zoom .8
+	"reverse engine" 19 -117
+		zoom .8
+	"steering engine" 33 -99
+		zoom .5
+		angle 270
+		left
+	"steering engine" -33 -99
+		zoom .5
+		angle 90
+		right
+	"steering engine" 43 63
+		zoom .5
+		angle 270
+		right
+	"steering engine" -43 63
+		zoom .5
+		angle 90
+		left
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "尽管已是继业者麾下体量最庞大的制式货舰，“奥杰德级”比起人类疆域的巨型散货舰与巨兽重型货舰仍旧袖珍不少。这虽限制了单艘运力上限，却赋予它惊人的航速与敏捷操控性，也大幅拓宽了有能力接待它的港口范围。"
+	description "	在保守老派商贾眼里或许不如久经考验的米亚埃德级亲切，可一旦有人意欲组建大规模跨星货运编队，奥杰德级充沛的装载容积几乎使其成了无可替代的必选主力。"
+
+
+ship "Ojde" "Ojde (Naive)"
+	description "尽管贵为继业者所能造出的最大制式商船，奥杰德级在巨型散货舰与巨兽重型货舰这类人类海上巨无霸面前依旧体格苗条。单次载量虽较逊一筹，换来的却是迥异于蠢笨巨轮的轻灵身手，几乎遍地小型船坞均可从容停靠补给。"
+
+
+
+ship "Seiitej"
+	plural "Seiitejen"
+	sprite "ship/seiitej"
+	thumbnail "thumbnail/seiitej"
+	"administrative cost" 4
+	attributes
+		licenses
+			"High Houses"
+		category "Utility"
+		"cost" 9250000
+		"shields" 8000
+		"hull" 19000
+		"required crew" 8
+		"bunks" 36
+		"mass" 320
+		"drag" 5.2
+		"heat dissipation" .60
+		"fuel capacity" 800
+		"cargo space" 130
+		"outfit space" 370
+		"weapon capacity" 90
+		"engine capacity" 110
+		"multimodal armor" 1
+		"hull repair rate" 0.95
+		"hull energy" 1.045
+		"hull heat" 1.045
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		`"Ojet" Bimodal Coilgun` 4
+
+		`"Ryuit" Fusion Core`
+		"Auxiliary Power Reserve" 3
+		`"Jaase" Shield Cortex`
+		"Successor Cooling"
+		"Multimodal Armor: Light"
+		"Kinetic Rail Rifle" 15
+
+		`"Veusa" Inductive Thruster`
+		`"Veusa" Inductive Steering`
+		"Hyperdrive"
+
+	gun -10 -78
+	gun -5 -86
+	gun 5 -86
+	gun 10 -78
+	turret 0 -29
+	engine -25 44
+	engine 25 44
+	"reverse engine" -25 -35
+		zoom .7
+	"reverse engine" 25 -35
+		zoom .7
+	"steering engine" -44 34
+		left
+		angle 90
+		zoom .5
+		over
+	"steering engine" 44 34
+		right
+		angle 270
+		zoom .5
+		over
+	"steering engine" -5 -89
+		right
+		angle 90
+		zoom .4
+	"steering engine" 5 -89
+		left
+		angle 270
+		zoom .4
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "塞伊泰吉载机重舰是高贵门阀调运小宗高价物资与贵宾穿梭星域时的首选座驾。虽内部空间不如专用民用货轮宽敞，耐打程度却高出数筹，且依然不失灵动快捷。虽以门阀尺度论其武装偏于轻巧，优良的航速与灵活内构仍使其频繁客串巡逻执法任务。"
+	description "	更精简的装甲厚度与紧凑的作战系统也大幅拉低了制造成本，令它相比各家门阀重金打造的专职战舰更具经济性，由此愈发普及。"
+
+
+
+ship "Stolsaqra"
+	plural "Stolsaqran"
+	sprite "ship/stolsaqra"
+	thumbnail "thumbnail/stolsaqra"
+	"administrative cost" 1
+	attributes
+		licenses
+			"Successor"
+		category "Interceptor"
+		"cost" 450000
+		"shields" 850
+		"hull" 6100
+		"required crew" 1
+		"bunks" 2
+		"mass" 120
+		"drag" 2.75
+		"heat dissipation" 0.79
+		"fuel capacity" 300
+		"cargo space" 5
+		"outfit space" 212
+		"weapon capacity" 90
+		"engine capacity" 80
+		"multimodal armor" 1
+		"hull repair rate" 0.3
+		"hull energy" 0.33
+		"hull heat" 0.33
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		"Successor Pulse Laser" 3
+
+		`3-"Kaska" Betavoltaic Cell`
+		`1-"Uurau" Betavoltaic Cell` 2
+		"Auxiliary Power Reserve" 2
+		`"Byiaa" Shield Cortex`
+
+		`"Aqra" Inductive Thruster` 2
+		`"Aqra" Inductive Steering`
+		`"Aqra" Inductive Reverser`
+		"Hyperdrive"
+
+	gun 0 -40 "Successor Pulse Laser"
+	gun -10.5 -20 "Successor Pulse Laser"
+	gun 10.5 -20 "Successor Pulse Laser"
+	engine -8 35
+	engine 8 35
+	"steering engine" 4 -41
+		zoom .4
+		over
+		left
+		angle 270
+	"steering engine" -4 -41
+		zoom .4
+		over
+		right
+		angle 90
+	"steering engine" 12 33
+		zoom .4
+		over
+		right
+		angle 270
+	"steering engine" -12 33
+		zoom .4
+		over
+		left
+		angle 90
+	"reverse engine" 15 -3
+		zoom .8
+		over
+	"reverse engine" -15 -3
+		zoom .8
+		over
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "继业者在小型实战战舰设计上涉猎原本有限；他们强行试制的这型截击艇虽然外壳坚固、火炮搭载密度在同体格中堪称惊人，却长期受困于供电与推进系统矛盾——主流标准部件在这窄小船壳里非大即弱。最终诞生的成品被好胜年轻飞行员捧为试手好马、却被老成舰长斥为移动棺材；唯独凭着暴烈火力与高速度，至今仍在巡逻护航一线屡屡现身。"
+	description "	斯托尔萨克拉级还拥有一项独一无二的身份：尽管系统指标较军方独享版惨遭大幅阉割，它依然是高贵门阀唯一肯向平民社会公开出售的专职战列作战舰型。"
+
+
+ship "Stolsaqra" "Stolsaqra (Naive)"
+	description "这艘继业者尝试研制的紧凑截击舰在寸土寸金的体型里塞进了罕见的凶猛火力，只是局促的内舱令其一旦装满全部武备便必然陷入动力捉襟见肘的窘境。虽然出身高贵门阀军工线，该型号仍以大幅缩水降配的民售版姿态流向普通继业者市场。"
+
+
+
+ship "Veusade"
+	plural "Veusaden"
+	sprite "ship/veusade"
+	thumbnail "thumbnail/veusade"
+	"administrative cost" 4
+	attributes
+		licenses
+			"High Houses"
+		category "Light Warship"
+		"cost" 16500000
+		"shields" 8000
+		"hull" 29000
+		"required crew" 5
+		"bunks" 10
+		"mass" 360
+		"drag" 5.45
+		"heat dissipation" .62
+		"fuel capacity" 500
+		"cargo space" 15
+		"outfit space" 370
+		"weapon capacity" 96
+		"engine capacity" 120
+		"multimodal armor" 1
+		"hull repair rate" 1.45
+		"hull energy" 1.595
+		"hull heat" 1.595
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		"Drag Cannon" 8
+
+		`"Ryuit" Fusion Core`
+		"Auxiliary Power Reserve" 2
+		`"Jaase" Shield Cortex`
+		"Successor Cooling"
+		"Multimodal Armor: Heavy"
+
+		"Kinetic Rail Rifle" 5
+
+		`"Veusa" Inductive Thruster`
+		`"Veusa" Inductive Steering`
+		"Hyperdrive"
+
+	gun -25 -32 "Drag Cannon"
+	gun -22 -34 "Drag Cannon"
+	gun -11 -64 "Drag Cannon"
+	gun -7 -72 "Drag Cannon"
+	gun 7 -72 "Drag Cannon"
+	gun 11 -64 "Drag Cannon"
+	gun 22 -34 "Drag Cannon"
+	gun 25 -32 "Drag Cannon"
+	engine -11 21
+		zoom .8
+	engine 11 21
+		zoom .8
+	"reverse engine" -27 -25
+		zoom .7
+	"reverse engine" 27 -25
+		zoom .7
+	"steering engine" -40 28
+		left
+		angle 90
+		zoom .5
+		over
+	"steering engine" 40 28
+		right
+		angle 270
+		zoom .5
+		over
+	"steering engine" -7 -71
+		right
+		angle 90
+		zoom .5
+	"steering engine" 7 -71
+		left
+		angle 270
+		zoom .5
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "荣膺继业者古语中“迅疾”之名的维乌萨德级，毕生使命唯有一桩：将足足八门惯性迟滞阻力炮抵近到敌舰鼻尖之下。"
+	description "	这一系血脉的战舰在先驱各大门阀交战史中屡立奇功——往往以小博大咬死远胜自身数倍体量的巨舰，待敌军援兵赶到前早已从容远遁。时至今日，过于极端的特化取向使其难以胜任全能杂务，但凭着瞬间截停溃逃猎物的绝技，依然活跃于缉私与舰队辅助前线。"
+
+
+ship "Veusade" "Veusade (Naive)"
+	description "维乌萨德浑身布满炮位，总武器上限却恰恰好仅够塞满八门阻力炮。过于偏科的设计诚然限制了平时用途，但论及狂飙突进、死死锁瘫逃敌，它至今仍是宪兵与辅助特遣舰队的心头爱将。"
+
+
+
+ship "Vujlet"
+	plural "Vujleten"
+	sprite "ship/vujlet"
+	thumbnail "thumbnail/vujlet"
+	"administrative cost" 3
+	attributes
+		licenses
+			"High Houses"
+		category "Light Warship"
+		"cost" 8200000
+		"shields" 3000
+		"hull" 17500
+		"required crew" 2
+		"bunks" 6
+		"mass" 230
+		"drag" 3.8
+		"heat dissipation" .68
+		"fuel capacity" 600
+		"cargo space" 10
+		"outfit space" 280
+		"weapon capacity" 105
+		"engine capacity" 85
+		"exclusive: Vujlet" 1
+		"multimodal armor" 1
+		"hull repair rate" 0.875
+		"hull energy" 0.9625
+		"hull heat" 0.9625
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		`"Ojet" Bimodal Coilgun` 2
+
+		`"Nnesa" Fusion Core`
+		`OC-"Mavra" Betavoltaic Cell`
+		"Auxiliary Power Reserve"
+		`"Jaase" Shield Cortex`
+		"Successor Cooling"
+		"Multimodal Armor: Heavy"
+		"Kinetic Rail Rifle" 4
+
+		`"Chyyra" Inductive Thruster`
+		`"Chyyra" Inductive Steering`
+		`"Chyyra" Inductive Reverser`
+		"Hyperdrive"
+
+	gun -6 -46 `"Ojet" Bimodal Coilgun`
+	gun 6 -46 `"Ojet" Bimodal Coilgun`
+	gun -9 -30
+	gun 9 -30
+	engine -16 49
+		zoom .9
+	engine 16 49
+		zoom .9
+	"reverse engine" -16 -6
+		zoom .9
+		over
+	"reverse engine" 16 -5
+		zoom .9
+		over
+	"steering engine" -4 -53
+		right
+		angle 90
+		zoom .5
+		over
+	"steering engine" 4 -53
+		left
+		angle 270
+		zoom .5
+		over
+	"steering engine" -28 34
+		left
+		angle 90
+		zoom .5
+		over
+	"steering engine" 28 34
+		right
+		angle 270
+		zoom .5
+		over
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "犹如一只轻盈穿梭星海的翠鸟，紧凑灵动的武伊莱特级是高贵门阀大批量制造的通用轻型主力舰，胜任各类中轻度勤务。作为一艘足以独立远航的作战单元，它恰如其分地填补了短腿脆弱的截击艇与昂贵笨重主力舰之间的战力空白。"
+	description "	此型最初乃卡特里伊家族依据新近研发出的隐形奇技专门打造的潜行侦察舰；随着新贵族盟缔结深化，图纸随之在同盟内共享，令这型轻巡很快成长为舰队支柱。遗憾的是，失去了先驱疆域的特殊原矿材料，当代卡特里伊已再无力为常规量产型武伊莱特续装隐形核心。"
+
+
+ship "Vujlet" "Vujlet (Naive)"
+	description "紧凑矫健的武伊莱特重炮巡洋舰是高贵门阀标准化量产的轻型主力，足以应对各式轻装任务。具备完全自持远航能力的它，恰巧在脆弱短程截击艇与庞大昂贵重型主力舰之间架起一座均衡桥梁。"
+
+
+
+
+ship "Vujlet-Usaqri"
+	plural "Vujleten-Usaqri"
+	sprite "ship/vujlet modified"
+	thumbnail "thumbnail/vujlet modified"
+	"administrative cost" 3
+	attributes
+		licenses
+			"High Houses"
+		category "Light Warship"
+		"cost" 10350000
+		"shields" 4200
+		"hull" 16300
+		"required crew" 4
+		"bunks" 6
+		"mass" 245
+		"drag" 3.8
+		"heat dissipation" .65
+		"fuel capacity" 600
+		"cargo space" 10
+		"outfit space" 280
+		"weapon capacity" 105
+		"engine capacity" 85
+		"multimodal armor" 1
+		"hull repair rate" 0.815
+		"hull energy" 1.18
+		"hull heat" 1.18
+		"cloak" 0.02
+		"cloaking fuel" 0.04
+		"cloaking shields" 4.0
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		`"Ojet" Bimodal Coilgun` 2
+
+		`"Nnesa" Fusion Core`
+		"Auxiliary Power Reserve"
+		`"Jaase" Shield Cortex`
+		"Successor Cooling"
+		`"Veldt" Combat Scanner`
+		"Multimodal Armor: Light"
+		"Successor Fuel Sail"
+		"Fuel Pod"
+		"Kinetic Rail Rifle" 2
+
+		`"Chyyra" Inductive Thruster`
+		`"Chyyra" Inductive Steering`
+		`"Aqra" Inductive Reverser`
+		"Hyperdrive"
+
+	gun -6 -46 `"Ojet" Bimodal Coilgun`
+	gun 6 -46 `"Ojet" Bimodal Coilgun`
+	gun -9 -30
+	gun 9 -30
+	engine -16 49
+		zoom .9
+	engine 16 49
+		zoom .9
+	"reverse engine" -16 -6
+		zoom .9
+		over
+	"reverse engine" 16 -5
+		zoom .9
+		over
+	"steering engine" -4 -53
+		right
+		angle 90
+		zoom .5
+		over
+	"steering engine" 4 -53
+		left
+		angle 270
+		zoom .5
+		over
+	"steering engine" -28 34
+		left
+		angle 90
+		zoom .5
+		over
+	"steering engine" 28 34
+		right
+		angle 270
+		zoom .5
+		over
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "近一千八百年前老卡特里伊铸造出的首批原型隐形装置远非今日这般灵便可靠——当年每一台几乎都要生吞一整座大型聚变反应堆的全部出力。直至工程师巧妙想到将战舰护盾力场编织进隐形运作循环，此技才终于跨过实用门槛；故而直到今天，武伊莱特-乌萨克里改型那套高效隐形核心依然须持续消耗护盾能量维持——此型亦因之加宽了护盾阵列并多配操舵人手。"
+	description "	武伊莱特-乌萨克里改型的隐形装置与船体高度融为一体、无法拆卸；经通用化调校后，开启期间会持续消耗适度燃料与护盾能量。"

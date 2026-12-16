@@ -1,0 +1,1181 @@
+# Copyright (c) 2024 by Daeridanii
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Successor civilian
+
+phrase "successor friendly hail" # Wary
+	word
+		"阁下莫非便是诸门阀口耳相传的那位‘尊贵远客’？"
+		"莫非汝正是诸家门阀盛装相迎的那位‘特邀贵宾’？"
+		"莫非你便是那位自遥远异土渡海而来的奇特生灵？"
+		"莫非阁下正是来自星海彼端的那位古怪旅人？"
+		"莫非你就是游历吾等高贵疆域的外星来客？"
+		"莫非你竟是古籍史册里走出来重现今世的传说造物？"
+		"阁下座舰与形貌皆奇诡罕见，"
+	word
+		" / "
+	word
+		"余已觉察汝之行踪，唯仍存几分戒心。"
+		"倘汝心怀奸邪污秽，请自重退避。"
+		"若阁下待我以诚，余亦必报以赤诚。"
+		"游弋吾等繁星之间所为何图？岂非恣意漫游？"
+		"阁下这身战力，究系效忠于何人何事？"
+		"穿行于这片星海所为何来？袖手旁观，抑或插手生变？"
+		"踏足诸星究为何意？正当行商，抑或暗藏逆志？"
+
+
+phrase "successor friendly hail" # Equipment
+	word
+		"余出航绝不会忘带"
+		"余远行从不缺"
+		"切忌空手出行而不备"
+	word
+		" "
+	word
+		"可靠的深度扫描仪"
+		"余趁手的扫描仪"
+		"加大型备用燃料舱"
+		"完备通讯频道"
+		"健谈的同行话伴"
+		"足量冻干蟹肉块"
+		"充沛压缩海带包"
+		"足撑一周的应急储备箱"
+	word
+		", / "
+	word
+		"于阁下计，最好亦作如是防备。"
+		"有它在畔，漫长航程亦觉飞逝如梭。"
+		"有它相伴，漆黑深空亦仿佛明朗几分。"
+		"若无此物，直恐寸步难行、何必升空。"
+
+
+phrase "successor friendly hail" # Basic greeting
+	word
+		"致礼"
+		"留神"
+	word
+		", "
+	word
+		"同行舰长"
+		"同行飞行员"
+		"踏星行者"
+		"舰长阁下"
+		"远道来客"
+	word
+		"." 3
+		"!" 3
+		"——纵然阁下形貌古怪亦然。"
+
+
+phrase "successor friendly hail" # Regretful
+	word
+		"余本应"
+	word
+		" "
+	word
+		"命中注定"
+		"自幼受训"
+		"受师教诲"
+	word
+		" "
+	word
+		"成为一名"
+	word
+		" "
+	phrase
+		"successor occupation"
+	word
+		", "
+	word
+		"千真万确"
+		"说实在的"
+		"当真如此"
+		"实在不假"
+	word
+		", / "
+	word
+		"而非沦为"
+	word
+		" "
+	word
+		"这般"
+		"如此"
+		"区区一介"
+	word
+		" "
+	word
+		"微末"
+		"卑微"
+		"窘迫"
+		"忧郁"
+		"可怜"
+		"孤单"
+	word
+		" "
+	word
+		"飞行员"
+	word
+		"."
+		"!"
+
+
+phrase "successor friendly hail" # Media
+	word
+		"阁下可曾"
+	word
+		" "
+	word
+		"赏味过"
+		"拜观过"
+		"品鉴过"
+		"领略过"
+	word
+		" "
+	phrase
+		"successor media name"
+	word
+		"? / "
+	word
+		"真乃举世无双、绝无仅有之作"
+		"毫不夸张，实为同类中余之至爱"
+		"艺术中能蕴此真髓者，诚乃百世罕见"
+		"倘若尚未一观，阁下此生岂非抱憾"
+		"最宜趁着漫长星路途中慢慢细品"
+		"放在当今乱局里更显发人深省"
+	word
+		"."
+		"!"
+
+
+phrase "successor friendly hail" # Cargo
+	word
+		"余奉雇载运"
+		"余正护送"
+	word
+		" "
+	word
+		"区区一介"
+	word
+		" "
+	word
+		"批" "2"
+		"箱"
+		"板箱"
+	word
+		" "
+	word
+		"名贵之"
+		"满盛之"
+		"鎏金之"
+	word
+		" "
+	phrase
+		"successor commodities (2-syllable)"
+	word
+		". / "
+		"! / "
+	word
+		"余定将其"
+		"此物必当"
+	word
+		" "
+	word
+		"交割妥当"
+		"谨奉交收"
+		"卸船入库"
+	word
+		" "
+	word
+		"迅捷无误"
+		"安稳完好"
+		"克日准达"
+		"细致周全"
+	word
+		"且恪守信义"
+		"，一如余素日之准绳"
+		"，丝毫不误辰光"
+	word
+		"."
+		"!"
+
+
+phrase "successor friendly hail" # Proverbs
+	word
+		"自撒海盐自尝咸淡，皆由自取。"
+		"独目不明，双目易惑；唯三目并观，方不役于妄念。"
+		"信重莫逾腕足之尖。"
+		"目明四野，腕展八方。"
+		"疑窦之卵，必孵审慎之嗣。"
+		"宁栖干燥高堂，勿入湿怒狂澜。"
+		"初名志往昔，次名铭今朝，三名寄来世。"
+		"荣耀者，安稳之产儿也。"
+		"莫非真中无美？莫非德中无乐乎？"
+
+
+phrase "successor friendly hail" # Relation
+	word
+		"我的"
+	word
+		" "
+	phrase
+		"successor relation"
+	word
+		" "
+	word
+		"向来劝勉余立身当为一名"
+		"近来新近受封头衔："
+		"昔年曾结识一位颇友善的"
+		"尝助我寻获一位可靠的"
+		"前些日子刚迎娶了一位"
+		"常切齿戒我切莫轻信任何"
+		"年轻时曾是一名技艺精湛的"
+	word
+		" "
+	phrase
+		"successor occupation"
+	word
+		", / "
+	word
+		"日复一日漫长航程里，有时真恨不得与他互换营生。"
+		"倒确实是个体面差事，只可惜终究不适于余。"
+		"原不该由我妄加置喙，可偏偏……"
+		"盼不日能再同故人相聚一叙。"
+		"阁下可曾撞见？不知带回什么近讯否？"
+
+
+phrase "successor friendly hail" # Conspiracy
+	word
+		"望阁下姑且烂在肚里，莫泄予第三人："
+		"一位密友曾私下咬耳透露："
+		"余自极守口风之可靠明口风闻："
+		"高贵门阀苦苦掩饰，实则余早看穿："
+		"跑船多年积攒的一句忠告听好了："
+		"假使阁下信得过余这片肺腑："
+		"想干奸邪勾当大可不信，偏生此言不虚："
+	word
+		" / "
+	word
+		"当年分明是工于心计的德拉克阴谋倾覆了我先驱帝国！"
+		"那群包藏祸心的夸格才是毁灭我古帝国的罪魁祸首！"
+		"归根结底全是妒火中烧的联合体断送了先驱旧业！"
+		"都是狡猾的科拉斯趁虚而入摧毁了先驱帝国！"
+		"说到底，正是高贵门阀自家内斗亲手埋葬了旧帝国！"
+		"最肥厚的商路，永远是免受例行搜检的那几条。" "5"
+		"最稳妥的商路，归根结底便是能替阁下挣大钱的航道。" "5"
+		"最妙的私商秘道，从来隐匿于一切传感器视界之外。" "2"
+		"深空之中潜伏着连高贵门阀亦为之战栗的噩梦。"
+		"此间那片死寂无人的空旷星系，总难免滋生诡怪异象。"
+
+
+phrase "successor friendly hail" # Compliance
+	word
+		"倘若阁下遭遇盘检于"
+		"每当阁下受扫描于"
+	word
+		" "
+	word
+		"门阀直属商船"
+		"本星区地头门阀"
+		"高贵门阀主力战舰"
+		"门阀巡逻哨队"
+	word
+		", / "
+	word
+		"即刻减速停泊"
+		"切莫妄动遁逃"
+		"务必稳停船体"
+	word
+		"，切勿试图抵触"
+		"，坦然配合查验"
+		"，详陈航道起讫"
+		"，呈递合法文书"
+	word
+		"."
+		"!"
+
+
+phrase "successor friendly hail" # Careful
+	word
+		"切勿令阁下此番"
+	word
+		" "
+	word
+		"远航"
+		"征程"
+		"旅途"
+		"重任"
+		"辛劳"
+	word
+		" "
+	word
+		"尽付东流"
+		"半途折损"
+		"化作灰烬"
+		"徒劳无功"
+	word
+		"! / "
+		"; / "
+	word
+		"维护座舰整洁完好"
+		"妥善码稳舱内货物"
+		"时刻紧盯雷达扫描"
+		"严密核查文书章印"
+	word
+		"，且须目明警惕"
+		"，常保双瞳清明"
+		"，以保此行无虞"
+		"，护佑阖舰平安"
+		"，令机智锐利如刃"
+		"，叫腕足灵动自如"
+	word
+		"."
+		"!"
+
+
+phrase "successor hostile hail"
+	word
+		"汝竟公然背叛吾等托付——究系所为何来？！"
+		"昔日轻信于汝，实乃吾等之愚昧无知；"
+		"残暴、恶毒、好杀、卑劣之异域虫豸！"
+		"卑鄙！汝之欺瞒伪装此刻已彻彻底底败露！"
+		"汝之覆灭于漫漫宇宙不过微尘绝迹，毫不惋惜。"
+		"既行斯恶，往昔友睦情分即刻一笔勾销！"
+	word
+		" / "
+	word
+		"深感遗憾，阁下今日必将暴毙于此。"
+		"高贵门阀今日即当亲手卸除汝这副贱命！"
+		"速速预备卸下这副必朽凡胎，领受终焉吧！"
+		"死神温和之手行将轻轻合上汝之双目。"
+		"今日断然复仇之举绝无半分欣悦，唯余肃清。"
+
+
+phrase "successor friendly disabled hail"
+	word
+		"施以迅速援手，必成阁下美名。"
+		"痛哉！吾舟不幸遭受重创、垂危瘫痪；"
+		"“救命！”尊贵过客，谨此向阁下求援，"
+		"吾等英勇战舰已遭折翼，友邻，"
+	word
+		" / "
+	word
+		"祈请十万火急驰援一二！"
+		"若力所能及，请即伸出援手。"
+		"若得阁下相救，必使吾辈保全。"
+		"行善乃高贵之德，救难实明智之举。"
+
+
+phrase "successor hostile disabled hail"
+	word
+		"毁灭狂徒，瞪眼看清汝这番恶毒杰作吧！"
+		"汝之诡诈奸谋竟摧折吾等最美良舟！"
+		"恶毒鼠辈，天生寡情且行止冷血！"
+		"残酷骗徒——方今方悟当年错信于汝实属弥天大谬，"
+	word
+		" / "
+	word
+		"高贵门阀必将捉拿汝这歹毒恶身归案正法！"
+		"纵使毁船夺货，亦祈留我等全舰性命！"
+		"汝既遭天谴复愚昧残暴，注定难逃一死！"
+		"吾等宗族不论天涯海角必将索命复仇！"
+
+# High Houses: Generic
+
+phrase "high houses friendly hail"
+	word
+		"谨迎阁下步入吾等璀璨疆域"
+		"欢迎阁下莅临此方秀美星宇"
+		"吾等欣闻贵客到访、谨致敬意"
+		"依吾族之令，尊称阁下为‘高贵友人’"
+		"在此片天幕下，阁下永属‘上宾贵客’"
+		"在此邦域中，阁下荣膺‘王礼旅者’之衔"
+	word
+		", / "
+	word
+		"好令阁下"
+	word
+		" "
+	word
+		"或许"
+		"得以"
+		"定能"
+		"自可"
+	word
+		" "
+	word
+		"畅享吾等惬意佳星"
+		"流连吾邦苍翠诸界"
+		"瞻仰吾族兴盛气象"
+		"共赏吾族繁荣喜乐"
+		"亲历吾民泰和之欢"
+		"领略此地秀丽江山"
+		"详观吾邦日新伟业"
+		"赞叹吾家千秋鸿基"
+	word
+		"." 3
+		"!"
+
+
+phrase "high houses friendly hail"
+	word
+		"凭藉高贵世系荣光，吾辈共举大名；"
+		"秉持欢欣伟力与刚正锐气，吾等傲翔星海；"
+		"任何奸邪皆休想阻滞我等宏图伟愿："
+		"吾辈所志者唯有一桩光明正大之业："
+		"纵览寰宇明眸朗照，怀抱忠勇壮心如铁，"
+	word
+		" / "
+	word
+		"只为苍生缔造宏伟而永恒之太平。"
+		"只为万物铸就至诚而欢欣之太平。"
+		"只为护佑我等长享安泰明朗之世。"
+		"只为增进众人共通之福祉与安康。"
+
+
+phrase "high houses friendly hail"
+	word
+		"留神"
+		"致礼"
+	word
+		", "
+	word
+		"远行客"
+		"尊贵宾"
+		"异乡客"
+		"舰长阁下"
+		"飞行员"
+	word
+		"!"
+	word
+		" / "
+	word
+		"我方"
+	word
+		" "
+	word
+		"尊贵门阀"
+		"主力舰队"
+		"领航战舰"
+		"编队舟楫"
+	word
+		" "
+	word
+		"常年巡弋"
+		"悉心守护"
+		"静观守望"
+		"恩泽广被"
+	word
+		" "
+	word
+		"此片星宇"
+		"诸方世界"
+	word
+		"."
+		"!"
+
+
+phrase "high houses friendly hail"
+	word
+		"凡怀"
+		"凡存"
+	word
+		" "
+	word
+		"奸邪"
+		"怨毒"
+		"暴怒"
+		"狡诈"
+		"残虐"
+		"恐怖"
+		"暴力"
+		"轻慢"
+	word
+		" "
+	word
+		"于胸臆之中者"
+		"以为向导者"
+		"而蓄意犯境者"
+	word
+		" "
+	word
+		"战栗"
+		"惊惶"
+		"逃遁"
+		"退散"
+	word
+		" "
+	word
+		"且脸色惨白颤抖"
+		"于吾等神威之前"
+		"趁我军压境之际"
+	word
+		". / "
+		"! / "
+	word
+		"高贵门阀在此镇守"
+		"门阀之师正临此地"
+	word
+		"."
+		"!"
+
+
+phrase "high houses friendly hail"
+	word
+		"切莫拔出"
+		"切莫轻纵凶残之"
+	word
+		" "
+	word
+		"利刃"
+		"长矛"
+		"毒爪"
+	word
+		"以行"
+	word
+		"奸邪"
+		"怨毒"
+		"暴怒"
+		"残虐"
+		"恐怖"
+		"暴力"
+		"轻慢"
+	word
+		" "
+	word
+		"于吾等注视之下"
+		"于我等视线之中"
+		"趁吾等犹存呼吸之际"
+		"于吾邦诸星世界间"
+		"于吾族善良庶民之上"
+	word
+		". / "
+		"! / "
+	word
+		"凡为恶徒终将自食苦果、难逃一死"
+		"吾等雷霆之怒亦如吾等大爱般深沉厚重"
+		"吾辈神力远胜世间最卑劣之敌寇"
+		"职责所在，令吾等誓死护持此境"
+		"吾等断不容忍任何残暴敌酋嚣张跋扈"
+	word
+		"."
+		"!"
+
+
+phrase "high houses friendly hail"
+	word
+		"公义"
+		"雄力"
+		"明察"
+		"威严"
+		"仁爱"
+	word
+		", "
+	word
+		"荣光"
+		"热忱"
+		"勇毅"
+	word
+		", "
+	word
+		"廉直"
+		"忠信"
+		"精准"
+		"高贵"
+		"诚笃"
+		"澄明"
+		"迅捷"
+		"无畏"
+	word
+		": "
+	word
+		"凡此种种"
+		"如斯品格"
+	word
+		" "
+	word
+		"皆乃本门阀所宗之无上美德，隶属"
+	word
+		" "
+	word
+		"吾等"
+	word
+		" "
+	word
+		"尊贵"
+		"王者"
+	word
+		" "
+	word
+		"门阀。"
+
+
+phrase "high houses friendly hail"
+	word
+		"欢迎漫步"
+		"敬请造访"
+	word
+		" "
+	word
+		"星表港埠"
+		"陆上世界"
+	word
+		" "
+	word
+		"亲眼一睹"
+		"亲腕轻触"
+	word
+		" "
+	word
+		"奥尔克拉轻快艇"
+		"塞伊泰吉载机舰"
+		"维乌萨德护卫舰"
+		"奥杰特双模磁轨炮"
+		"先驱制式磁轨线圈炮"
+	word
+		" "
+	word
+		"本尊风采"
+		"近距奇观"
+		"亲临其侧之震撼"
+	word
+		"."
+		"!"
+
+
+phrase "high houses hostile hail"
+	word
+		"汝那无耻骗局已成奸恶之巅，"
+		"汝之怯懦早已传遍星海笑柄，"
+		"昔日轻信于汝，实乃吾等之愚昧无知；"
+		"小人与懦夫之名已被汝亲身坐实；"
+		"懦夫未死之先已然死过千回，"
+	word
+		" / "
+	word
+		"吾等职责所在，今日定夺汝贱命。"
+		"愿汝在黄泉下寻得生前欠缺之安宁。"
+		"愿汝之死尚存几分勇烈且干脆利落。"
+		"愿汝临死一刻方知己过之深重。"
+		"至此吾等已彻彻底底看穿汝之歹毒心肠。"
+		"愿汝那颗狡诈卑劣之心即刻停跳。"
+		"唯独勇者一生仅尝一死之滋味。"
+
+
+phrase "high houses hostile hail"
+	word
+		"行此冷峻肃清原非吾辈所乐见，"
+		"面对汝这等毒蛇，唯余我军决绝迎击："
+		"吾等肃穆使命，今日必终结汝之暴虐："
+	word
+		" / "
+	word
+		"吾辈姑且施恩，送汝痛快无痛上路。"
+		"吾等荆棘必将刺穿汝这叛逆血肉！"
+		"愿汝之死尚存几分勇烈且干脆利落。"
+		"但愿汝遭此剧痛煎熬即刻吞噬殆尽。"
+
+
+phrase "high houses hostile disabled hail" 2
+	word
+		"罪孽深重之恶犬，吾等复仇烈焰必将寻上汝！"
+		"君子报仇何惧十年不晚、冷冽愈显其锋！"
+		"汝可击碎吾舟，然万古休想摧折吾志！"
+		"卑劣骗徒，就在腐臭溃烂中自行煎熬去吧！"
+		"胆敢强行登舰，吾等誓战至最后一兵一卒！"
+	word
+		" / "
+	word
+		"吾等袍泽同盟必将讨还汝这笔残暴血债！"
+		"任汝那具腐朽秽躯终究化作焦烬飞灰！"
+		"吾族友邻早晚会教汝真正领教何谓战栗！"
+		"汝这贱命唯有一桩尚算高贵之举——那便是即刻殒灭。"
+
+
+phrase "high houses hostile disabled hail"
+	word
+		"即便身陷深渊怀抱，吾亦要刺出绝杀一剑！/ 纵出于至纯恨意，亦当吐出最后一口烈气唾面于汝！"
+		"懦夫未死之先已死多回，/ 唯有勇者平生仅尝一次死别！"
+		"哀痛、毁灭、倾颓与枯朽；/ 最惨莫过一死，而死亡终将按期赴约。"
+		"恶犬且退步，否则直扑死门；/ 切莫再踏入吾盛怒所能及之半步。"
+		"若借一场沉睡便足以了断 / 心头隐痛，并免去凡胎俗骨与生俱来之千万创伤。"
+
+# High Houses: Old Houses
+
+phrase "old houses friendly hail" # Boast hails
+	word
+		"吾乃"
+	word
+		" "
+	word
+		"雄臂之所指，隶于"
+		"锐矛之锋芒，隶于"
+		"利剑之寒光，隶于"
+		"坚盾之屏障，隶于"
+		"鼎盛之脊梁，隶于"
+		"精英之荟萃，隶于"
+	word
+		" "
+	word
+		"旧贵族盟；"
+	word
+		" "
+	word
+		"且常怀"
+		"更伴"
+	word
+		" "
+	word
+		"欣悦"
+		"自豪"
+		"雄力"
+		"荣光"
+	word
+		" "
+	word
+		"而行；"
+	word
+		" / "
+	word
+		"斯乃吾辈所引以为傲之质朴真理。"
+		"斯乃昭昭可见、人人尽识之坦荡事实。"
+		"斯乃吾辈心怀欢欣之朴素真理。"
+		"此乃吾辈坦荡亮于袖端之铭信。"
+		"此乃吾辈满怀快慰坚守不移之立场。"
+		"斯乃吾辈永志矢口不渝之无上荣光。"
+		"言行一致，皆出纯诚之欣悦。"
+
+
+phrase "old houses friendly hail" 10
+	phrase
+		"high houses friendly hail"
+
+
+phrase "chydiyi friendly hail" 7
+	phrase
+		"old houses friendly hail"
+
+
+phrase "chydiyi friendly hail"
+	word
+		"共沐奇迪伊家‘横栏长天’之荣光"
+		"凭藉‘横栏长天’恩佑破空翱翔"
+	word
+		", / "
+	word
+		"此间"
+		"我方"
+	word
+		" "
+	word
+		"主力舰队"
+		"诸船舰"
+		"编队舟楫"
+	word
+		" "
+	word
+		"穿行于重重云海之中"
+		"巡游于群星花环之间"
+		"傲立于域内风雷之际"
+	word
+		"."
+		"!"
+
+
+phrase "myurej friendly hail" 6
+	phrase
+		"old houses friendly hail"
+
+
+phrase "myurej friendly hail"
+	word
+		"休再忍受"
+	word
+		" "
+	word
+		"潮起潮落"
+		"潮进潮退"
+		"浪涛吐纳"
+		"往昔旧痛"
+	word
+		", "
+	word
+		"起伏博弈"
+		"惶恐牵引"
+		"昔年幻影"
+	word
+		", / "
+	word
+		"唯愿令双眸顾盼流光"
+		"请自傲昂首扬眉"
+		"请大方舒展臂膀向前"
+		"请纵情振奋心神前行"
+		"放任灵魂恣意高飞"
+	word
+		", "
+	word
+		"畅快呼吸此间高贵白昼"
+		"今朝正宜欢畅作乐"
+		"愿汝所谋诸事尽成"
+		"欣然安享己身所任"
+	word
+		"."
+		"!"
+
+
+phrase "myurej friendly hail"
+	word
+		"繁花盛绽之臂，隶属"
+	word
+		"尊贵门阀"
+		"巍峨"
+		"甘芳"
+	word
+		"缪雷伊，"
+	word
+		"正温和向汝伸出"
+		"谨奉递于阁下之前"
+	word
+		"，以示"
+	word
+		"友睦"
+		"泰和"
+		"襄助"
+		"亲善"
+	word
+		". / "
+	word
+		"若有所求，但请取用。"
+		"只需发讯呼唤，援手即至。"
+		"此乃吾家高贵不渝之誓言。"
+	
+
+phrase "sioeora friendly hail" 7
+	phrase
+		"old houses friendly hail"
+
+
+phrase "sioeora friendly hail"
+	word
+		"吾乃"
+	word
+		" "
+	word
+		"熠熠生辉之"
+		"璀璨明耀之"
+		"毫无瑕疵之"
+		"巧思奇绝之"
+	word
+		" "
+	word
+		"诸船舰"
+		"编队舟楫"
+		"器宇"
+		"腕足兵戈"
+	word
+		"以行"
+	word
+		"尊贵本门阀"
+		"耀目西奥埃拉"
+		"双月显赫宗族"
+	word
+		" / "
+	word
+		"时刻整装待发，恭候襄助"
+		"夙来公认冠绝宇内群伦"
+		"绝不容忍任何心怀歹念之徒"
+		"驱驰之际实乃吾辈至乐"
+	word
+		"."
+		"!"
+
+# High Houses: New Houses
+
+phrase "new houses friendly hail" # Boast hails
+	word
+		"吾乃"
+	word
+		" "
+	word
+		"雄臂之所指，隶于"
+		"锐矛之锋芒，隶于"
+		"利剑之寒光，隶于"
+		"坚盾之屏障，隶于"
+		"鼎盛之脊梁，隶于"
+		"精英之荟萃，隶于"
+	word
+		" "
+	word
+		"新贵族盟；"
+	word
+		" "
+	word
+		"欢欣相伴"
+		"自豪在胸"
+		"喜乐长随"
+	word
+		" "
+	word
+		"而行；"
+	word
+		" / "
+	word
+		"斯乃吾辈所引以为傲之质朴真理。"
+		"斯乃昭昭可见、人人尽识之坦荡事实。"
+		"斯乃吾辈心怀欢欣之朴素真理。"
+
+
+phrase "new houses friendly hail" 10
+	phrase
+		"high houses friendly hail"
+
+
+phrase "kaatrij friendly hail" 6
+	phrase
+		"new houses friendly hail"
+
+
+phrase "kaatrij friendly hail"
+	word
+		"吾等乘游丝轻翼，腕佩利爪锋芒。"
+		"愿阁下亦能洞悉己身蕴藏之万千可能；"
+		"莫忘新旧历代陨落之英灵。"
+		"往昔如是，今朝亦如是，吾等生死相依共存至今。"
+		"无论今昔乃至恒常，切莫妄窥，勿要强求。"
+		"吾等夜以继日守望维系，从不懈怠；"
+	word
+		" / "
+	word
+		"故尔吾尊贵门阀方能畅行寰宇、毫发无阻。"
+		"唯在万众一心之中，方铸无双坚力。"
+		"愿审慎明察长作阁下之至德。"
+
+
+phrase "kaatrij friendly hail"
+	word
+		"吾乃"
+	word
+		" "
+	word
+		"基杰拉"
+		"拼合共立"
+		"长翼翔空"
+		"翼目高悬"
+	word
+		"门阀"
+	word
+		"谨此致礼"
+		"静观守望"
+		"静观审录"
+		"肃然迎候"
+	word
+		"于阁下，"
+	word
+		"远行客"
+		"舰长阁下"
+		"异乡客"
+		"飞行员"
+		"尊贵宾"
+	word
+		". / "
+	word
+		"唯愿汝常得"
+		"但祈汝永享"
+	word
+		" "
+	word
+		"澄明"
+		"清明洞见"
+		"鸿运功成"
+		"廉直"
+	word
+		" "
+	word
+		"于漫漫星途之间。"
+		"于此番远征之中。"
+
+
+phrase "seineq friendly hail"
+	phrase
+		"new houses friendly hail" 7
+
+
+phrase "seineq friendly hail"
+	word
+		"立于"
+	word
+		" "
+	word
+		"葱茏"
+		"恒久"
+		"璀璨明耀之"
+		"熠熠生辉之"
+	word
+		" "
+	word
+		"泰和"
+	word
+		" "
+	word
+		"暨"
+		"更伴"
+	word
+		" "
+	word
+		"炽亮"
+		"挚诚"
+		"清澄明眸之"
+	word
+		" "
+	word
+		"自豪"
+	word
+		", / "
+	word
+		"新贵族同盟"
+		"尊贵本门阀"
+		"伟岸塞内克门阀"
+		"启明流派"
+		"重环古盟"
+	word
+		" "
+	word
+		"于世间"
+	word
+		" "
+	word
+		"屹立不倒、日益兴隆"
+		"屡传捷报、大告功成"
+		"共运奇技、克建伟业"
+	word
+		"."
+		"!"
+
+
+phrase "aqrabe friendly hail" 6
+	phrase
+		"new houses friendly hail"
+
+
+phrase "aqrabe friendly hail"
+	word
+		"谛听斯言，出自"
+		"牢记斯训，传自"
+		"莫轻视"
+		"勿怠慢"
+	word
+		" "
+	word
+		"吾族"
+		"吾等"
+	word
+		" "
+	word
+		"尊贵"
+		"王者"
+		"深谋远虑"
+	word
+		"先哲典范——"
+		"至诚楷模——"
+	word
+		"清明之德"
+		"机巧之智"
+		"明察之念"
+		"宗族之羁绊"
+		"诚笃之操守"
+		"谦冲之礼"
+		"勤勉之志"
+		"和衷之团结"
+		"丰裕之业"
+	word
+		": / "
+	word
+		"“休要纵容惰怠这头张口巨兽饕餮吞噬。”"
+		"“富足兴旺自有其衍生之德行。”"
+		"“唯有力强，方能护持仁德施行。”"
+		"“坚韧乃孕育百胜之胎卵。”"
+		"“浮华铺张，不过虚妄之皮相。”"
+		"“唯稳固安泰方保繁荣绵延。”"
+		"“工欲善其事，必先利其器，方成善治。”"
+		"“愿汝之黄金化作坚韧织丝，莫成痴傻雕像。”"
+
+
+phrase "aqrabe friendly hail"
+	word
+		"吾乃阿克拉贝"
+		"尊贵之阿克拉贝家族"
+	word
+		", "
+	word
+		"伊吉高塔"
+		"新贵族盟最忠贞之砥柱"
+	word
+		"：休教任何"
+	word
+		"作恶之徒"
+		"奸邪歹类"
+		"狂悖宵小"
+	word
+		" "
+	word
+		"能"
+		"可"
+		"曾敢指望"
+	word
+		" "
+	word
+		"逃脱"
+		"规避"
+		"侥幸躲过"
+	word
+		"吾等之"
+	word
+		"雷霆震怒"
+		"明察法眼"
+		"管辖铁腕"
+		"或许"
+	word
+		"."
+		"!"
+
+# People's Houses
+
+phrase "people's houses friendly hail"
+	word
+		"尽情享受自由与久远延绵的尊严吧。"
+		"余对阁下并无半分伤人害命或为非作歹之意。"
+		"吾等高擎摆脱强权压迫、捍卫自由的旗帜！"
+		"平民议会只信奉真正的平等与公义。"
+	word
+		" / "
+	word
+		"莫再忍受高贵世家加诸众生颈上的铁链，自由地活下去吧。"
+		"彻底挣脱庸碌沉闷旧俗的枷锁吧。"
+		"平民议会随时准备好向同胞施以援手。"
+
+phrase "people's houses hostile hail"
+	word
+		"莫非汝不仅是名号作歹、连行止亦真是个彻头彻尾的走狗恶徒？！"
+		"汝无非是拜倒在强权脚下、甘当走卒的可悲蠢奴！"
+		"对众生苦难视若无睹充耳不闻，究竟瞎聋还是天生歹毒？"
+		"识相的立刻抛下舱内货物，吾等即刻撤走！"
+		"凡乖乖交出货舱货物者，一律保全性命毫发无伤。"
+		"不论结交权贵还是实际行止，汝皆十足奸猾无耻。"
+	word
+		" / "
+	word
+		"汝的鲜血即将飞溅涂满你那艘破船四壁！"
+		"胆敢负隅顽抗，就地处决绝不姑息！"
+		"但愿汝临终痛楚深重且绵延不绝。"
+		"容我亲自替阁下卸除这一身沉重苦痛吧。"
+		"速速预备卸下这副必朽凡胎，领受终焉吧！"
+		"死神冷手即将骤然合上汝之双眼！"

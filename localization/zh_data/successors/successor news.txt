@@ -1,0 +1,286 @@
+# Copyright (c) 2024 by Daeridanii
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+
+news "high houses emissary"
+	to show
+		has "language: Successor"
+	location
+		attributes "successor"
+		attributes "wealthy"
+		not attributes "uninhabited"
+	name
+		word
+			"高贵门阀特使"
+			"高贵门阀专员"
+			"高贵门阀密使"
+			"门阀高阶使节"
+			"门阀官员"
+			"门阀随员"
+	message
+		word
+			`"`
+		word
+			"愿阁下在我族星域之间度过了一段愉悦时光。"
+			"外域来客！可曾自无垠深空彼端带来几分新鲜见闻？"
+			"风雅旅人，早闻阁下芳名——如此万里星途，想来亦殊为不易吧。"
+			"谨迎光临吾邦星空，尊贵之外客！今日能逢一面，实属幸会。"
+		word
+			`"`
+
+
+news "port official"
+	to show
+		has "language: Successor"
+	location
+		attributes "successor"
+		not attributes "crime" "uninhabited"
+	name
+		word
+			"港务监督"
+			"港务执事"
+	message
+		word
+			`"`
+		word
+			"高贵门阀谨迎阁下作为上宾光临我族诸界；"
+			"请务必恪守礼法，与我族国民和睦共处；"
+			"本港早悉阁下近日抵临之讯；"
+			"请问尊客可有何需要余效劳之处？"
+			"尊贵本门阀谨怀欣喜向阁下致意；"
+		word
+			"若有需要，随时听候差遣。"
+			"今日港务繁冗，有话请长话短说。"
+		word
+			`"`
+	message
+		word
+			`"`
+		word
+			"请随时配合例行扫描核查"
+			"凡此处一切商贸交易皆按章课税"
+			"此区一切商业往来均在实时严密监控之下"
+			"倘若目击任何可疑举动，务必立即具实禀报"
+		word
+			"；完整港区规章皆已张榜公告。"
+			"，一切皆依本港通行成规办理。"
+		word
+			`"`
+
+
+news "successor student"
+	to show
+		has "language: Successor"
+	location
+		attributes "successor"
+		attributes "education" "wealthy"
+		not attributes "uninhabited"
+	name
+		word
+			"在读学子"
+			"继业者青年学子"
+	message
+		word
+			`"`
+		word
+			"这没完没了的考课简直无休无止，"
+			"那些星域地名是不是早全忘光了，"
+			"那些化学试剂配比背得对不对，"
+			"《超空间力学》实在折磨脑仁，"
+			"《先驱旧史》啃起来真叫人昏昏欲睡，"
+			"《等离子流动力学》越读越头大，"
+			"《粒子动力学》简直要人老命，"
+		word
+			" "
+		word
+			"几宿没闭眼也没好好咽下口像样热饭了。"
+			"真巴不得做梦睡大觉时也能自己往脑子里长知识！"
+			"真不晓得我眼下究竟靠什么硬撑着没闭眼。"
+			"真盼着能学会几门省力讨巧的读书秘诀！"
+		word
+			"."
+			"!"
+		word
+			`"`
+
+
+news "successor merchant"
+	to show
+		has "language: Successor"
+	location
+		attributes "successor"
+		not attributes "uninhabited"
+	name
+		word
+			"独立商贩"
+	message
+		word
+			`"`
+		word
+			"可有兴致添置几件"
+		phrase
+			"successor commodities (2-syllable)"
+		word
+			"，尊贵旅人？"
+			"，精明买家？"
+			"，尊贵舰长？"
+			"，好眼力的买家？"
+			"，新结识的朋友？"
+			"，细心的行家？"
+			"，稳重的舰长？"
+		word
+			`"`
+	message
+		word
+			`"`
+		word
+			"真怀念昔日驰骋星空当一名"
+			"总忍不住回首当年充任"
+			"至今仍时常惦念当初自己担任"
+			"瞧见阁下这身打扮，便教我想起当年当一名"
+		word
+			"飞行员的日子，"
+			"舰长的风采，"
+			"巡星游侠的岁月，"
+		word
+			"只可惜呀，"
+		word
+			"眼下只能安稳守在行星地面过活了。"
+			"到底没能鼓足勇气长留深空。"
+			"偏偏晕船又胆小，实在吃不了那碗饭。"
+			"说到底，还是脚踩在实地让人心里踏实。"
+			"才发觉自己真正擅长的是做买卖营生。"
+			"家中老小终究需要有人留在地面照看。"
+			"只恨天生缺少那份驾驭群星的天赋。"
+		word
+			`"`
+	message
+		word
+			"一位"
+		word
+			"热络得近乎缠人的"
+			"神色和蔼的"
+			"左顾右盼、神情紧张的"
+			"眼神躲闪、鬼鬼祟祟的"
+			"肤色斑斓鲜艳的"
+			"衣着光鲜亮丽的"
+			"神色阴郁冷峻的"
+		word
+			"商贩"
+			"行商"
+			"工匠"
+			"继业者"
+		word
+			"热切劝说你"
+		word
+			"购入"
+			"买下"
+		word
+			"一些"
+		phrase
+			"successor commodities (2-syllable)"
+		word
+			"."
+
+
+news "high houses propaganda"
+	to show
+		has "language: Successor"
+	location
+		attributes "successor"
+		not attributes "quiet" "uninhabited"
+	name
+		word
+			"高贵门阀广播"
+			"政府公播频道"
+			"公共视讯屏幕"
+			"官方广播网"
+	message
+		word
+			"广告画面展示着一艘继业者战舰正俐落地完成一连串高难度战术机动，随后号召观众踊跃投身某高贵门阀舰队行列。"
+			"广告短片映出一群并肩矗立在明亮厂房前的继业者，众人皮肤齐齐浮现欢快的绿泽；画外音随之郑重宣告近来工薪已获得上调。"
+			"一段短片正播报某座欣欣向荣的继业者行星新太空港竣工盛况；数艘涂装仪仗涂层的门阀战舰依次掠过天幕，用意再明显不过——昭示着是谁赐予了这一切繁华。"
+			"一名神采飞扬的继业者海军军官昂首立于巍峨战舰之前，底下配以醒目标语：“即刻从军！今日便去征服群星！”"
+			"屏幕轮番闪过几段短景：考古队发掘古迹、洁净明亮的实验室、静谧恬淡的田园风光。画外音响彻大厅：“发掘先贤遗泽，共筑今日福祉。”每个场景一隅皆稳稳立着衣着考究的高贵门阀督导官，摆出一副宽厚慈祥的庇护者姿态。"
+			"一则广告绵延数分钟多角度特写展示一艘继业者主力舰流畅优雅的线型——抛光金属护甲在阳光下流转生辉，背景交响配乐波澜壮阔。"
+
+news "successor advertisements"
+	to show
+		has "language: Successor"
+	location
+		attributes "successor"
+		not attributes "quiet" "uninhabited"
+	name
+		word
+			"商业广告" "2"
+			"视讯展屏"
+			"商贸推介"
+	message
+		word
+			"一碗纤细柔韧、宛如海带的食材在屏幕中央翩翩旋转起舞，各种彩色调料纷飞洒入其中；约半分钟后，画面里的继业者试吃一口，皮肤登时乐开了花泛起粉红。"
+			"画面展现夕阳余晖下一池澄澈碧湖：数艘精巧游艇在湖面鼓帆漫游，继业者船员或在掌舵、或在水花间欢快嬉戏；幕底字幕力劝观者添购一艘属于自己的风帆。"
+			"继业者制式脉冲激光炮正播出一则商贸广告——洁净厂房精工装配、挂装于民船舰首、再到轻巧剖解小行星矿脉，偏偏自始至终半秒交火作战画面都不曾出现。"
+			"屏幕轮播着各式高雅贵重的珠翠佩饰——黄金、白银间杂几种你叫不出名字的异星奇金。数位模特将饰物轻巧绕戴在腕足乃至躯体各处，随着镜头游走缓缓泛起温柔波纹。"
+			"屏幕投映出继业者名牌大学的宣传短片：淅沥细雨天幕之下，一座座极富雕塑韵律的优雅馆舍仿佛自大地深处自然生长而出。"
+			"一眼望不到边的巨型花卉田中，繁花正抽吐出一根根光洁亮银的金属长丝，数台农用机器人随即将之利落收割入筐。"
+			"一连串造型光鲜的继业者模特影像如走马灯般疾速闪过——切换得太快，让人半晌都没看清这支广告究竟在推销哪样商品。"
+			"一段简短广告正在宣传本地音乐厅的新演剧目。尤为新奇的是，剧场舞台被径直划成两半：半边水波荡漾，另半边干燥平整。"
+			"候船室一面屏幕上正播着款色彩鲜艳明快的交互小游戏，一群年轻继业者围挤在屏幕前看得如痴如醉。"
+			"几名模特正对着镜头演示配戴某种酷似隐形眼镜的眼部薄膜——薄膜刚一贴合，几人沙漏形瞳孔的色彩与轮廓便随之瞬间幻变。"
+			"某造船行会打出宣传广告，宣布凡登记会员购置克维尔克德穿梭艇均可获折价礼遇——文末还不忘郑重注明本会获某高贵门阀鼎力赞助。"
+			"一名独立个体飞行员播出一段预录快讯打响自我推销：承诺凡十吨以内急件货物一律确保全网最快时效直达。"
+
+
+news "local news quiet"
+	to show
+		has "language: Successor"
+	location
+		attributes "successor"
+		attributes "quiet"
+		not attributes "station" "uninhabited"
+	name
+		word
+			"地方新闻简报"
+			"时政新闻网"
+			"新闻联播"
+	message
+		word
+			"一则新闻低沉播报不久前某处气象控制单元突发故障——所幸只是虚惊一场、短暂疏散后无人伤亡。配图显示几十名继业者集结在一片海岸浅滩旁，远处天际正有数艘飞船盘旋警戒。"
+			"屏幕默默播放着几款水下袖珍居所的建筑渲染图：神奇的是，房屋墙体肌理与色泽竟能在仿制原木、仿制贝壳乃至酷似星舰外壳的幽暗流变金属之间自如切换。"
+			"一则简短新闻复盘近日席卷本地的强雷暴天象，屏幕交替打出当地民众在狂风暴雨中抓拍下的几帧绚丽闪电奇景。"
+			"一则纯文字快讯正在报道近期一场基于触觉交互的前卫艺术展。每当你微微偏头，屏幕字符便随之水银般轻颤闪烁，译针颇费周章方才顺畅转译完毕。"
+			"一则专访正在走访本地知名花匠——那位店主得意地向镜头炫耀起满架摇曳生辉的活性金属盆栽。"
+			"屏幕列出一份措辞考究的官方布告，旁侧紧跟长篇注解——大致系新颁商贸关税条例，详列了其对独立行商的具体影响。"
+			"一档水土侵蚀防治暨生态修复科普短片正由一名面带倦容、穿着同样灰扑扑乏味外套的继业者以毫无起伏的平直声调照本宣科。"
+			"大屏正中连播着的新闻突然短暂切开，顺带投映了一张太空港访客通用导航平面图。"
+
+
+news "station report"
+	to show
+		has "language: Successor"
+	location
+		attributes "successor"
+		attributes "station"
+		not attributes "uninhabited"
+	name
+		word
+			"空间站例行播报"
+			"站内广播网"
+			"公共传呼系统"
+	message
+		word
+			"一则公共通告澄清：站内大气循环处理单元先前的微小运行瑕疵已于昨夜顺利排查修正。"
+			"行星地表穿梭航班时刻表已根据地面起降延误作出实时刷新调整。"
+			"电子屏展示出一套供来访旅客自行查取路径的站内互动全景地图。"
+			"站内广播温和提醒全体驻留居民切记节约珍贵淡水。"

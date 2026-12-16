@@ -1,0 +1,478 @@
+# Copyright (c) 2026 by Daeridanii
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Successors: Ghosts Aqrabe 1"
+	invisible
+	landing
+	source "Kasii-Cavasaa-Oa"
+	destination "Kasii-Cavasaa-Oa"
+	to offer
+		has "Successors: Ghosts 4: offered"
+	on offer
+		conversation
+			"着陆不久，一名身形修长、衣着奇特的继业者迎上前来。他的长袍虽为深色，却缀满细碎金斑，在光影下熠熠生辉，与你此前见过的继业者服饰截然不同。“日安，舰长，”对方嗓音奇特而洪亮，“尊贵之阿克拉贝家族谨邀阁下移步东侧太空港圣物殿一叙。余受命为您引路——当然，全凭阁下自愿。”"
+			choice
+				"	“好，我跟你去。”"
+					goto reliquary
+				"	“不必了，多谢。”"
+					decline
+			label reliquary
+			"	他引你穿过太空港数道管制禁区，来到外围一座细长高塔。入内是一间极为宏阔的圆形大厅：一座巨型半球形水箱凌空悬垂在中央浅池上方，弧底几近触及地面薄薄的水洼。然而真正令你心头剧震的却是水箱之内的景象：仿佛几截断落的继业者腕足正缓缓下沉，每条残肢都牵连着数缕闪耀金丝，一路向上蜿蜒没入幽暗深水之中。你环顾左右正欲追问向导这是何物，却发觉来人早已悄然离去。就在你视野边缘，一只吸盘残肢轻轻擦过透明缸壁，几枚无生命气息的吸盘顺着玻璃滑过，发出微弱的“啵啵”吸附声。"
+			choice
+				"	（伸手触碰玻璃缸壁。）"
+				"	（不去碰它，保持距离。）"
+					goto interrupt
+			"	指尖刚一轻触冰凉缸壁，那些无主的腕足猛然在水中微微扭动卷曲起来。从你脚下深处，骤然响起一阵齐声合成的机械合鸣："
+			"	“四足者？异域客？”"
+			"	“外来之客。”"
+			"	“好奇的异乡人。异族。”"
+			"	“好奇，乃第四十美德。”"
+			"	“异族亦可具美德乎？请试论。”"
+			"	“非也，吾以为不然，盖因……”"
+			"	这串飘渺齐鸣陡然被身后另一道近在咫尺的真实嗓音截断。"
+			label interrupt
+			"	“看来汝已见过吾族之‘圣骸’，舰长。”另一名继业者自你身后缓步现身，他衣袍的款式与引路者相仿，唯独泛着微弱的赤红流光。缸中那些“圣骸”随之齐齐追逐起他的身影，频频伸肢轻拍玻璃。"
+			choice
+				"	“‘圣骸’？”"
+					goto saints
+				"	“它们……还活着吗？”"
+				"	“你是何人？”"
+					goto identity
+			"	“非生也，然死亡之斗篷亦未尝覆其身。彼等居于生死隙间——宛若永无成长之惧的婴孩，亦如无须忧心惊醒的半寐之人。”"
+			label saints
+			"	“彼等乃圣骸，亦是遗珍，”对方解释道，“乃摆脱痛苦与死亡之残缺心智片段，以局部形骸延续至今。昔年每一尊皆曾是一代赫赫名家智脑，即便仅余一念记忆，亦足值珍存。诸圣对汝颇有兴味——盖昔年曾目睹过贵种风貌者唯余此间一尊，且未尝料及有朝一日还能再见人类——纵逾永劫亦未敢奢望。”"
+			"	“那么你又是何人？”你追问道。"
+			label identity
+			"	对方略为矜持地微展腕足，幅面较常见礼节收束几分：“阿克拉贝一席·索拉。而阁下正是<first> <last>舰长。如此通报于汝岂非荒诞——盖此室之中唯有汝尚不悉余之名讳。”他喉间滚出一阵多半算作轻笑的低鸣，“凭联姻跻身阿克拉贝门阀世子之列，非出嫡系血脉——但也只差一步。言归正传：且讲与余听听，未着吾族重甲之普通异船，究竟何以能穿行吾邦虫洞？”"
+			choice
+				"	“我船上带有一枚量子秘钥石，能令飞船穿过各类不稳定虫洞。”"
+					goto keystone
+				"	“抱歉，这种机密不便相告。”"
+			action
+				"successors: ghosts suspicion" ++
+			"	“哦，莫以为吾等未曾彻底扫描贵舰，舰长！这般拙劣遮掩于此地毫无益处。”一缕淡青色缓缓在他面容上漾开。"
+			label keystone
+			"	索拉微微点头：“简而言之，吾等亟欲深入探明汝等所携此石之究竟——其构造、其机理、其本源。倘若借此参破又一宇宙奥秘，来日吾族便有望自造此物，免除锻造多模态护甲之巨耗苛求。阿克拉贝愿出重资托阁下采购五十枚此类晶石送至我处——酬金绝不会低于汝所耗成本，尚有丰厚结余。”"
+			choice
+				"	“好吧，我接下这笔委托。”"
+				"	“恕我拒绝与阿克拉贝家族卷入此类交易。”"
+					decline
+			"	世子通体微微泛起欣悦微光，朝你略微欠身施礼：“甚欢闻此佳音，舰长。待备妥后尽管归来，吾等必不负汝功。”"
+				accept
+	to complete
+		or
+			has "Successors: Ghosts Aqrabe Remnant: done"
+			has "Successors: Ghosts Aqrabe Hai: done"
+	on complete
+		log "向阿克拉贝家族运交了一批用于拆解研究与舰载试验的量子秘钥石。"
+
+conversation "successor keystone delivery"
+	"	刚向港务管制台通报你携带着阿克拉贝家所求的五十枚秘钥石归来，你的飞船便被引航至一座四周环绕着众多小型整备泊位的侧翼机库。多数泊位卷帘紧闭，唯有一间灯火通明、人影忙碌。此处显然隶属于阿克拉贝家族某支颇为另类的前沿研究部门——墙壁垂挂着纹样怪诞的织物，室角散落几座风格抽象奇诡的雕塑。房间中央，一具拆解到一半的舰载扫描仪正悬于台架之上；你刚跨入门槛，一名继业者自仪器背后探出头来。"
+	"	“<last>舰长？”对方开口问道。"
+	"	“是我。”"
+	"	对方滑步迎上前来，按传统礼节舒展腕足致意：“我叫蒂莉亚。上面早嘱咐我留意你的到港。你带来的就是……”她停顿了半拍，特意一字一顿吐出这个人类术语，“‘秘钥石’，对吗？”"
+	"	“没错，”你答道，“整整五十枚，如约送到。”蒂莉亚随你折返<ship>旁核查货舱；逐箱点验确凿无误后，他抽出数据板输入几组数值。尽管看过你递上的采购凭单时眼眸微睁，片刻后还是爽快确认：阿克拉贝家族已将足额采买本金连同三十万信用点额外红利全数拨付入账。"
+	"	一面指挥地勤开始卸下晶石，蒂莉亚转回身向你约请，希望你在今日日暮前回到太空港一晤：“下一段征程里，或正需借助阁下的相助。”"
+
+mission "Successors: Ghosts Aqrabe Remnant"
+	landing
+	name "向遗民采购量子秘钥石"
+	description "阿克拉贝家族希望你在<destination>交付总计50枚量子秘钥石，可从遗民处大宗采购。"
+	source "Kasii-Cavasaa-Oa"
+	mark "Pantica"
+	to fail
+		or
+			has "Successors: Ghosts Aqrabe Hai: done"
+			has "Successors: Ghosts Aqrabe 1: declined"
+	to offer
+		has "Successors: Ghosts 4: offered"
+		has "license: Remnant"
+	on complete
+		conversation "successor keystone delivery"
+		outfit "Quantum Key Stone" -50
+		payment 12300000
+
+mission "Successors: Ghosts Aqrabe Hai"
+	landing
+	name "向海伊族采购量子秘钥石"
+	description "阿克拉贝家族希望你在<destination>交付总计50枚量子秘钥石，可从海伊族处大宗采购。"
+	source "Kasii-Cavasaa-Oa"
+	mark "Ya Hai"
+	to fail
+		or
+			has "Successors: Ghosts Aqrabe Remnant: done"
+			has "Successors: Ghosts Aqrabe 1: declined"
+	to offer
+		has "Successors: Ghosts 4: offered"
+		has "First Contact: Hai: offered"
+	on complete
+		conversation "successor keystone delivery"
+		outfit "Quantum Keystone" -50
+		payment 900000
+
+
+mission "Successors: Ghosts Aqrabe 2"
+	name "秘钥石实航测试"
+	description "护送两艘阿克拉贝家族战舰穿越虫洞并在<stopovers>会合测试，随后返回<planet>。"
+	source "Kasii-Cavasaa-Oa"
+	stopover "Myiara-Aret-Iir"
+	destination "Kasii-Cavasaa-Oa"
+	passengers 1
+	to offer
+		or
+			has "Successors: Ghosts Aqrabe Remnant: done"
+			has "Successors: Ghosts Aqrabe Hai: done"
+	on offer
+		log "People" "Tiliia" "蒂莉亚是隶属于继业者阿克拉贝家族的一名工程学者。"
+		conversation
+			"蒂莉亚在一处偏僻的太空港角落迎候着你，四周照样矗立着风格怪异的雕像，他正与一小群继业者交谈。见你走近，他神情一振，略显敷衍地摊手行礼：“舰长，舰长，阁下果然分秒必争。吾等正拟横越虫洞一探奥妙：同行两位船长，其一试装阁下带来之秘钥石，另一位则依循传统披挂织经护甲。正需贵舰随行居中收集两舰横渡裂隙时的对照数据。”"
+			choice
+				"	“这种对照测试你们自己不就能完成吗？”"
+				"	“我们具体要去哪里会合？”"
+					goto destination
+			"	蒂莉亚体表闪烁着愉悦的色波：“理论上是如此。但万一途中生出什么疑问、恰好需要你这位秘钥石老手从旁解惑，有你在侧同行岂不稳妥得多？我们计划就在虫洞另一侧那颗尘土飞扬的荒星上会合——届时不见不散。”"
+				accept
+			label destination
+			"	淡蓝色涟漪荡过蒂莉亚全身：“尽可能挑最近的一跳落脚。虫洞彼侧紧挨着那颗焦枯死星，我们在那里碰面便是。”"
+				accept
+	npc save
+		government "House Aqrabe"
+		personality escort launching appeasing unconstrained
+		ship "Seiitej (Keystone)" "Veusa-Birja"
+		ship "Seiitej (Armor Keystone)" "Airi-o-Ijta"
+	on stopover
+		conversation
+			"两艘塞伊泰吉载机重舰连同你的<ship>在一座干涸古湖岸边依次着陆，蒂莉亚立即接通通讯同两舰舰长核对状态。几分钟后他登上你的舰桥，手持金属记录板快速录下读数。“两条试验船均回报穿行相当顺利，”他说道，“唯独秘钥石与我方护甲之间透出一丝微弱频差——必须返航归巢方能细加推演，眼下在此实难剖析。”"
+	on complete
+		dialog "蒂莉亚匆匆向你道别，请你稍后待他消化完首批数据再到太空港相聚。"
+		log "护送分别搭载量子秘钥石与多模态复合装甲的两艘试验舰穿越了继业者虫洞。"
+
+mission "Successors: Ghosts Aqrabe 3"
+	name "探访恒星金属花园站"
+	description "尝试驾舰降落在环绕卡西-卡瓦萨恒星轨道上的奇异金属花园站。"
+	source "Kasii-Cavasaa-Oa"
+	stopover "Exotic Metal Garden"
+	destination "Kasii-Cavasaa-Oa"
+	passengers 1
+	to offer
+		has	"Successors: Ghosts Aqrabe 2: done"
+	on offer
+		event "successors: ghosts star unrestrict"
+		conversation
+			"你在工坊见到蒂莉亚时，他挥手示意你入内。工作台上先前的扫描仪已被一排架设在各型精密探针与扫描阵列间的量子秘钥石取代。“好消息，舰长，对我们大伙皆是喜讯，”蒂莉亚兴奋道，“此番远征带回的数据已揭示你这些晶石的几分奥秘。它们本质上是某种振荡共鸣体，能随虫洞自身的频谱脉动协奏共鸣……”蒂莉亚微作停顿，“不过理论稍后再谈。眼下你只需明白一件事：只要弄到合用材料，我们极可能成倍放大其效用。阁下可曾去过迷雾星域里的卡西-卡瓦萨星系？”"
+			choice
+				"	“去过。”"
+				"	“你想引我去干什么？”"
+			"	蒂莉亚接着说道：“那颗恒星紧邻轨道上悬浮着几座‘恒星金属花园站’，专供在酷烈恒星辐射下培育打造我族器物必需的稀有金属。那些站点的出产正是破局之钥！只要区区四十吨左右，便足以让我把手中秘钥石切分增效，满足整个新贵族盟全数舰船之需——自此彻底淘汰笨重的穿洞装甲、大幅改良深空探测网、推进更多考古发掘……”说话间一道鲜亮色浪奔涌过他四肢，“兴许连眼前这桩大谜案也能顺藤摸瓜。阁下意下如何？”"
+			choice
+				"	“你要我直接开飞船冲进恒星里？你疯了吗？”"
+					goto shocked
+				"	“可你打算怎么靠近到足以回收金属的距离？”"
+			"	“贵舰自带的护盾应当足以勉强应对，”蒂莉亚脸上绽出几点紫斑，“退一步说，即便真撑不住，在彻底崩解前仪表也会提前预警。只能小心行事、实地探探极限所在。”"
+				accept
+
+			label shocked
+			"	紫色圆斑点点浮现在蒂莉亚面颊：“并非当真‘冲进’火球内核，至少不算严丝合缝。实话实说，我也没把握贵舰究竟抗不扛得住。只能靠过去亲眼见真章了。”"
+				accept
+	on stopover
+		event "successors: ghosts star restrict"
+		conversation
+			branch "no shields"
+				"flagship shields" <= 0
+			"刚刚靠近卡西-卡瓦萨恒星，你的座舰便已发出刺耳抗议：警报蜂鸣不止，热力学仪表指数飙升。遥望前方，奇异金属花园站依然不过是沸腾烈焰巨球前的一粒微小黑点。随着飞船逐步切低轨道，驾驶舱酷热难当，空气中充斥着刺鼻的臭氧味——一旁的蒂莉亚比你更显煎熬。骤然间，护盾力场发出一声异样剧震，酷烈日冕热浪登时开始啃噬<ship>的外层船壳。蒂莉亚终于沉声叫停：“够了，舰长。我们必须撤出，另寻对策。”"
+			choice
+				"	（紧急拉升撤离。）"
+				"	（咬牙强行继续深入。）"
+					goto onward
+			label retreat
+			"	你猛拉操纵杆驾驭<ship>脱离恒星向高空逃逸，刺耳警报终于渐次平息。“带我们回<origin>吧，”蒂莉亚神色微微挫败，“必须回去从长计议了。”"
+				flee
+
+			label onward
+			"	“你失心疯了吗？！”蒂莉亚大声嘶喊，皮肤上满是惊骇失色，“快撤退！”"
+			choice
+				"	（紧急拉升撤离。）"
+					goto retreat
+				"	（硬撑到底，继续下潜。）"
+			"	无视蒂莉亚的声嘶力竭，你操纵<ship>在日冕火海中强撑了约一分钟；直至一道突如其来的耀斑巨浪轰然吞没整艘飞船，瞬间将舰体、你与蒂莉亚连同一切尽数气化，把你的原子抛洒回冷漠无言的群星之间。"
+				die
+
+			label "no shields"
+			"	即便只是贴近卡西-卡瓦萨恒星外缘，也足以令<ship>舱内沦为滚烫炼狱。缺乏足够护盾隔绝烈焰，船体外壳温度急剧逼近热熔溃败阈值；在蒂莉亚坚决敦促下，你只得被迫拉升返归高轨。"
+				flee
+	on complete
+		log "曾随阿克拉贝家学者尝试前往先驱残境采掘恒星金属，却因极端炽热被迫中途撤回。"
+		conversation
+			"返航途中大部分时间蒂莉亚都闭门不出，一头扎进俯冲恒星采集来的海量数据堆里；然而<ship>起落架刚在<planet>太空港稳稳落定，他便迫不及待步出舱门在坪上舒展腕足。见你做完停机检视走下舷梯，早已站在几位学者装束同袍簇拥中的蒂莉亚热情地致谢辞行，并约你今夜日落前再到太空港一聚。"
+			"	刚起身迈步准备出港时，你无意间听见几个地勤对着<ship>焦灼变形的外壳连声议论。"
+
+mission "Successors: Ghosts Aqrabe 4"
+	name "前往卡特里伊家族领舰"
+	description "前往<destination>提取一艘来自卡特里伊家族的改装武伊莱特战舰。"
+	clearance
+	source "Kasii-Cavasaa-Oa"
+	destination "Raaqa-Puan-Uuoru"
+	to offer
+		has	"Successors: Ghosts Aqrabe 3: done"
+	on offer
+		conversation
+			"蒂莉亚正站在此前你们碰面的雕塑花园里等候，只是这一回独自一人，立在一盏垂灯下轻点着手中的金属平板。见你走来，他体表闪过一道简练问候色光：“好坏参半的消息，舰长。你的座舰显然胜任不了那项苦差；兴许花一年功夫彻底大改能够勉强凑合，可索拉与我都一致认为那样太慢。”"
+			choice
+				"	“那好消息又是什么？”"
+				"	“这么说这计划就到此为止了？”"
+			"	“所幸还有转圜，”他接口道，“我们或许能替这趟使命专门整备一艘自家战舰——确切说，是向卡特里伊家族借用一艘。”"
+			"	他将手中平板递到你面前。屏幕上显示出一幅令你颇费思量的解剖构图：某件小型装置深嵌在一艘武伊莱特重炮巡洋舰内部，伸出漫长细须宛如寄生植物般扎入飞船各大子系统。单凭揣摩，它似乎是某种光学电磁隐形系统——图上清清楚楚标示着光线绕射与偏转的路径，唯独背后的精密原理远远超出你的理解。"
+			"	“我找过家族舰队联络官，”蒂莉亚说道，“他再出面斡旋了卡特里伊那边——结果对方居然同意出借一艘特改武伊莱特供阁下调度！”说着略微停顿，语调沉下几分透出些许讥诮，“当然，阿克拉贝家少不了在暗地割出一份利益作交换。劳烦你亲自跑一趟<planet>将它开回来整备——只要焊妥我家的特种护甲再换上你的跃迁引擎，便能重返卡西-卡瓦萨了。”"
+			choice
+				"	“看图纸上的改装结构未免复杂得有些反常。”"
+					goto suspicious
+				"	“据我上次打探，我同卡特里伊家的交情可算不上融洽。”"
+					to display
+						has "successors sioeora patron"
+					goto tense
+				"	“事不宜迟，这就出发吧。”"
+					goto end
+			label suspicious
+			action
+				"successors: ghosts suspicion" ++
+			"	一阵微弱橙色涟漪晃过蒂莉亚体表：“确实极尽奇巧，舰长。听闻卡特里伊素来扣留着少数武伊莱特作私密科研……算了，此事非余当问。”"
+			"	尽管你又紧追问了几句，蒂莉亚对此型改装绝口不再吐露半字。"
+				goto end
+			label tense
+			"	蒂莉亚发出一阵近乎笑声的水泡低鸣，几条腕足尖端浮出粉红笑斑：“放眼诸邦谁家又不如此？如今这节骨眼儿上尤其如是。”"
+				goto end
+			label end
+			"	“哦对了，”临走前蒂莉亚补充一句，“卡特里伊家还坚持随舰派一名观察员同行。或许对方确有疑虑……哼，也或许不过生性多疑罢了。”"
+				accept
+
+mission "Successors: Ghosts Aqrabe 5"
+	name "返航卡西-卡瓦萨-奥阿"
+	description "护送这艘改装武伊莱特战舰返回<destination>。"
+	landing
+	source "Raaqa-Puan-Uuoru"
+	destination "Kasii-Cavasaa-Oa"
+	npc save
+		government "House Kaatrij"
+		personality escort unconstrained launching
+		ship "Vujlet (Stellar Light Armor)" "Nnesa ti-a-Oj"
+	to offer
+		has	"Successors: Ghosts Aqrabe 4: done"
+	on offer
+		conversation
+			"抵达<origin>太空港时，天空正下着倾盆暴雨，风帆状遮棚在狂风中猎猎作响、水柱倾泻。停机坪地面导引灯一路亮起，将你带进一座挖凿在圆形地穴里的半地下机库——顶部罩着一层半透明材质穹顶，在暴雨击打下居然显出奇异的弹性鼓动。从侧门步入库内，暴雨隔绝之外，一艘线条轮廓略显模糊的武伊莱特正静泊其中。"
+			"	机库门口不远处，一枚数据球正幽幽颤鸣着待你触碰。刚一拾起，它便吐出一串留声："
+			branch friendly
+				has "successors kaatrij patron"
+			"	“舰长请善用此舟。至今阁下于吾等及诸盟友皆堪托信义，故卡特里伊聊以此舰相赠以敦友睦，望竭其长。"
+			"	幽暗塞伊拉氏·萨吉雷特手署为凭。”"
+				goto introduction
+			label friendly
+			"	“深歉未能亲身出面相迎，敬爱之舰长。但愿新盟同僚迄今皆以诚相待、坦荡周全。谨奉此舰聊表友谊，望妥善御之。"
+			"	幽暗塞伊拉氏·萨吉雷特手署为凭。”"
+			label introduction
+			"	此时一名继业者从舰身侧影走出。他的着装绝非档案学者风格，倒像一名随时准备入阵血战的战士——护甲织物披身，身侧挂着一杆动能磁轨步枪。“<first> <last>舰长？”见你颔首确认，他旋即简短宣告，“余将作为观察员全程随行。”"
+			choice
+				"	“来前别人跟我说，接应我的应该是位档案学者。”"
+				"	“好，我跟你去。”"
+					goto end
+			"	“既成之预期业已作废。”对方神色丝毫不露波澜答道。"
+			label end
+			"	他领你登舰察看。继业者军舰的内部构造与民用舰船大相径庭——舰桥深藏于重重厚甲护卫的正中核心，是一间袖珍圆厅，中央嵌着一口蓄水池，池畔环列液态金属显控壁。周围放射状延展着同样极度紧凑却五脏俱全的生活舱与战术战位。"
+			"	待你粗略巡视一周，卡特里伊观察员便礼貌地引你走下舷梯：“余将与本家船员共同驾此舰先赴阿克拉贝。届时再请舰长上舰装入贵方跃迁引擎。”"
+				accept
+	on visit
+		dialog "你已独自返回卡西-卡瓦萨-奥阿，但同行护送的那艘武伊莱特尚未抵港。"
+	on complete
+		give ship "Vujlet (Stellar)" "Nnesa ti-a-Oj"
+		conversation
+			"你的飞船连同那艘武伊莱特一同被引航入<planet>太空港一座辽阔无比的巨型整备机库——容积足以轻松吞下十倍于此的编队。刚下舱门，你便留意到数名继业者正推着装满沉重设备的大车鱼贯登上武伊莱特，其中过半物件都密闭在毫无标志的金属密封箱里。格外惹眼的是，卡特里伊代表全程寸步不离留守甲板，同阿克拉贝地勤始终刻意隔开一段距离。蒂莉亚从上层悬挑看台望见了你，挥手招呼走过去。"
+			"	“着实是艘精妙绝伦的战舰，不是吗，舰长？想来阁下此前尚未驾驭过吾等制式战舰吧？”"
+			choice
+				"	“确实令人震撼。指挥这样的战舰一定极具效率。”"
+				"	“在我看来，飞船终究大同小异。”"
+					goto unimpressed
+				"	“可别忘了，这并非我接触的第一艘继业者舰船。”"
+					to display
+						or
+							has "ship model (all): Ejniisde"
+							has "ship model (all): Kvelqde"
+							has "ship model (all): Kvelqde-Khora"
+							has "ship model (all): Myaede"
+							has "ship model (all): Nnaatej"
+							has "ship model (all): Nnesaarau"
+							has "ship model (all): Ojde"
+							has "ship model (all): Stolsaqra"
+					goto experienced
+			"	蒂莉亚轻吟了一声：“本邦一切战舰造物皆宗此旨——或许谈不上多少雕琢美感，可一旦上阵，你定会见识到它真有那份所向披靡之利索。”"
+				goto next
+			label unimpressed
+			"	蒂莉亚喉间滚出一记短促低鸣：“或许吧。很快便有让你亲手验证的机会了。”"
+				goto next
+			label experienced
+			"	蒂莉亚体表泛起一缕难以名状的微妙情绪——其流光色泽里似乎隐约交织着骄傲与满足。"
+			label next
+			"	重装覆甲工序随即便正式启动：整排粗壮机械巨臂从机库穹顶折展而下，徐徐扫描全舰轮廓。每隔片刻，成群小型无人工程蜂便从库壁两侧孔道鱼贯飞出，往舰壳涂覆特殊物质或进行扫描——各色斑斓激光接连将一道道奇异图样投射在那微微震颤的船身之上。观摩良久后，蒂莉亚凑过身低声道：“覆甲尚需耗费数小时。横渡虫洞所需的护甲远比寻常型号棘手复杂。眼下无须守在此处——我正想去那片雕塑花园散步静思，倘若不嫌闷，不妨同行？”"
+			choice
+				"	“乐意奉陪。”"
+				"	“多谢，但我自己还有些出航整备要料理。”"
+					goto alone
+			action
+				log "People" "Tiliia" "蒂莉亚将自己在当前风波中的角色视作能在后世青史留下一笔难得印记的契机。"
+			"	这座雕塑花园距停放武伊莱特的整备机库不远，是直接自太空港本体结构挖空露天辟出的一片圆形露台。清晨淡薄日光穿透细碎飘雪，洒落在一尊尊泛着诡异冷光的金属雕塑上。绝大多数塑像尽呈纯粹抽象形态，却约莫每十座之中便有一尊仿佛自平滑金属膜后挣脱而出某种活物轮廓——或是舒展叶片的植草、或是兽首、甚至隐约可见如同继业者身躯的肢节。"
+			"	“说起来我颇有些好奇，舰长，”蒂莉亚缓缓开口，“究竟什么驱使你愿行此险事？我是说直闯恒星。上次去时至少还乘着你了如指掌的爱舰；此番却要将身家性命悉数托付于一台从未实战验证的异族造物。你缘何竟肯应承？”"
+			choice
+				"	“我经历过不少更凶险的事，每次也都化险为夷。”"
+					goto lucky
+				"	“我亲眼见过足够的继业者造物，对贵方工程水准抱有信心。”"
+					goto confident
+				"	“兴许是因为我天生嗜险吧。”"
+			"	“险、险啊……”蒂莉亚咀嚼着这两个字眼，“吾族少俊每每幻想成为纵横涉险之豪杰试飞员；及至成年惊醒，却往往发觉自己坐在一艘仅凭家族外甲粉饰成战舰模样的货船舵前。于阁下此番心境，我倒颇能会意几分。”"
+				goto hbu
+			label lucky
+			"	一缕带着幽默感的绯红滑过蒂莉亚双颊：“那是毋庸置疑了。能在如此致命虚空里远游至今……唯愿好运仍继续眷顾阁下吧，舰长。”"
+				goto hbu
+			label confident
+			"	“当真？”蒂莉亚转望四周雕塑，“你看得颇为通透。吾辈诚然早已不复先驱昔年盛景，但尚且守住几门微末绝艺。假使这番信任有半分重量，你信得并不冤枉——世上绝无哪个浅薄善变之邦能如吾族般存续如此漫长岁月。”"
+			label hbu
+			"	“那你呢？”你反问道，“你又为什么要亲自随我趟这趟险？”"
+			"	蒂莉亚发出一声绵长深沉的咏鸣，仿佛陷入遥远追忆：“吾邦——至少在阿克拉贝，其余各家想来亦大同小异——流传着一桩古老习俗：长辈临近暮年之时，必由子嗣代其择定一项有待完成之晚岁志业——或铸件传世器艺、或行万里孤旅、或行一番脱胎换骨之自革，诸如此类。盖后辈一生的际遇与门第多半早由先祖荫庇与所作所为塑就，故由子孙回塑先人残岁，实乃天地至公。”"
+			"	“这么说……是你的孩子们逼着你冲进太阳里的？”"
+			"	蒂莉亚全身爆出大团欢快光晕，笑得不得不扶住身旁一尊雕塑稳住身形：“不、绝非如此！我还年轻得很，况且后辈也断不会提这等荒唐要求。我提起此事，不过因为昔年我替自家最年长先辈择定之功业，恰恰就是你眼前这片园林——整整十年光阴，他亲手塑成这方柱阵；如今虽已仙逝，却总有一缕生息犹盘桓于铁石与空气之间。假使我们此役成事，那么你我之微躯亦当长存于本家族未来千载。”"
+			choice
+				"	“我能理解那种渴望留下印记、改变世界的心愿。”"
+					goto difference
+				"	“你真觉得门阀里那些高高在上的世子们，会懂得为此心怀感恩？”"
+			"	“这从来无关什么感恩，亦非为了几位世子——此乃‘延续’本身。吾等生息不过亮岸上一道道浪波，既由前潮推涌塑形，复又塑就后来之涛。经年累世，名讳渐渐化作民谚常用词汇；待又一辈幼子成年，复又拾起旧词重作新名。兴许千年之后，阁下之名本身亦将沦为指代尔等‘秘钥石’的寻常通名；再过千年，又有另一批新锐在另一片新星天底下重呼斯号。”"
+			choice
+				"	“这设想听着未免太遥不可及了。”"
+					goto far-fetched
+				"	“果真如此倒也不坏。”"
+					goto egoist
+				"	“有时我倒忧虑，后世提起来时只会当作一道诅咒——毕竟继业者对星域内所有族众并不总是公平。”"
+					to display
+						has "Successors: People's Houses: First Contact: offered"
+			action
+				set "successors confronted tiliia"
+			"	蒂莉亚垂眸带着兴味审视着你：“或许余隐约猜出阁下所指——若不嫌烦絮，愿闻其详。”"
+			"	“其实不难看出，”你坦言道，“平民议会显然对眼下境遇积怨甚深；我在先驱旧域所见过的诸多废土世界也远谈不上富足安康。诚然人类社会同样千疮百孔，但似乎纵然经历了数千载所谓‘亮岸浪涛’洗礼，继业者仍未能全然踏入明智之境。今日源源不断替你们供送秘钥石固然各取所需，可将来由此催生何等祸福，实在谁也难料。”"
+			"	一簇怒火骤然闪过蒂莉亚脸庞，却只停留了一瞬，随即他便强迫皮肤退回最平静的中立色泽：“已然铸成之现实终归无可挽回，”他沉声道，“无论其间藏着多少悲哀。”略一停顿，“即便如此，我仍期待在太空港同舰长再聚。”"
+				goto end
+			label far-fetched
+			"	欢愉的微光再度在蒂莉亚皮肤上闪烁：“想来确是如此。”略微沉吟，“今日感谢阁下抽暇陪我闲行至此，舰长。眼下你亦该回去打点一番——整备妥当后，太空港再会。”"
+				goto end
+			label egoist
+			"	蒂莉亚面庞仍保留着几分沉思神色：“不知怎的，倒真料到你会这么说。”停顿半晌，“今日感谢阁下伴我小游至此，舰长。眼下你亦该回去备妥行装——随后太空港见。”"
+				goto end
+			label difference
+			"	“着实是种难以言喻的心境，不是吗？”他短暂停留片刻，抬头仰望灰白苍穹。头顶阴云正悄然散开，飘落细雪亦渐渐稀疏。此时你方才初次留意到脚下石地竟隐约透着微温——落雪刚刚沾地便即融成水丝，悄无声息滑入岩石隐秘细槽之内。“谢过阁下抽身同行一叙，舰长，”蒂莉亚说道，“此刻且去各自整备吧，准备就绪后回太空港汇合。”"
+				goto end
+			label alone
+			"	“当然。四小时后，太空港见。”"
+			label end
+			"	言罢，蒂莉亚转身离去。眼下务必确认那艘暂借给你的武伊莱特已照要求装配妥当，足以应对即将启程的险途。"
+
+mission "Successors: Ghosts Aqrabe 6"
+	name "重返奇异金属花园站"
+	description "驾驶经过专门改装的武伊莱特，尝试降落在<system>恒星金属花园站。"
+	source "Kasii-Cavasaa-Oa"
+	destination "Exotic Metal Garden"
+	cargo "预留货舱空间" 40
+	passengers 2
+	to offer
+		has	"Successors: Ghosts Aqrabe 5: done"
+	blocked "从<destination>采回足量恒星金属尚需<capacity>空余货舱。"
+	on offer
+		conversation
+			"你返回整备机库与蒂莉亚及卡特里伊观察员会合——眼前的特改武伊莱特如今通体流淌着一层仿佛油脂般变幻不定的虹彩微光。蒂莉亚正与观察员陷入一场激烈争执；临近时你恰好听见那观察员冷冰冰甩出一句末尾：“……居然蠢到把身家托付于一名异族。”"
+			"	蒂莉亚连忙朝你挥手招呼：“来得正巧，舰长。这位盟友方才正再三强调此番行止务必速去速回——盖因卡特里伊片刻也不愿同自家秘宝长久分离。”"
+			"	“明白，”你简短应道，“除此之外还有什么需要注意？”"
+			"	那名观察员目光毫无感情地从头到脚审视了你一眼：“我族微薄工艺可保此舰不被恒星烈焰融化，其余便无能为力。若你珍惜性命，切莫在迷雾区无故盘桓。”"
+			"	蒂莉亚摩挲着几条腕足，全身骤然爆开一道湛蓝电光流光：“启程之时已至，舰长！”"
+				accept
+
+mission "Successors: Ghosts Aqrabe 7"
+	name "返航卡西-卡瓦萨-奥阿"
+	description "摆脱护卫无人机追杀、携着恒星金属返航<destination>。"
+	landing
+	source "Exotic Metal Garden"
+	destination "Kasii-Cavasaa-Oa"
+	cargo "恒星金属" 40
+	passengers 2
+	to offer
+		has	"Successors: Ghosts Aqrabe 6: done"
+	blocked "装运恒星金属需要预留<capacity>空余货舱。请清空舱容后再驾改装武伊莱特返回取货。"
+	on offer
+		conversation
+			"刚降落停妥足足数分钟后，<ship>灼烫的外壳才终于降温至安全出舱范围——尽管披覆着卡特里伊秘法借来的重甲，整层舰壳此刻依然隐隐泛着暗红余温。花园站内的装卸船坞极为宏阔，一束束纠缠如麻的稀有金属细丝自站体深处被源源牵引至直径数米的巨大卷轴上缠绕收纳。"
+			"	在蒂莉亚与卡特里伊观察员监督下，你的船员迅速开工，小心地将大卷金属缠丝化整为零切割搬运入舱。不多时，蒂莉亚突然把你唤至库房一侧偏僻处，指向眼前一座巨大卷轴——与其他满载卷轴不同，这一具卷筒上空空如也、一干二净。"
+			"	“看来我们并非最先踏足此地的造访者，舰长。”他低声道。"
+			choice
+				"	“谁会先一步来过这里？”"
+					goto who
+				"	“别人又是怎么顶着烈焰降落下来的？”"
+			label how
+			"	“无从推知。兴许他们同样掌握与我等相仿的护盾，亦或飞船本身便坚固得足以硬抗恒星灼威——但无论哪一种，皆非佳兆。”"
+				goto asked
+			label who
+			"	蒂莉亚通体色斑一阵惊颤：“倘若运气尚可，兴许只是夸格族或类似隐世大能孤身来此巡视……然若福薄，只怕袭击卡特里伊的真凶同样盯上了此间宝藏，甚至已然抢在吾等前头。”"
+			label asked
+			"	“无论答案如何，”他断言道，“我们都必须立即火速赶回向阿克拉贝禀报！”"
+				accept
+
+	on enter "Kasii-Cavaasa"
+		"successors: ghosts suspicion" ++
+		"successors: ghosts met solitude enforcers" ++
+		dialog "你刚驾船脱离奇异金属花园站升空，近距告警雷达骤然急鸣大作！不知何时站外亦正有另一艘战舰拔锚起飞——此刻所有炮口正死死锁定着你！"
+
+	npc evade
+		ship "Hasur, Vowsworn" "Hasur-riita 4-1"
+		government "Solitude Enforcer"
+		personality launching heroic nemesis ramming unconstrained
+		on kill
+			set "Successors: Ghosts Hasur transmission"
+			dialog "伴随着无人机母舰在剧烈爆裂中彻底解体，它临毁前仓促向外发送出一串加密遥测数据流。只是现阶段你手头并无手段将其破译。"
+
+	on complete
+		outfit "Radiant Shield Shunt" -1
+		outfit "Multimodal Armor: Keystone" -1
+		event "successors: ghosts keystones finished" 50
+		payment 400000
+		"successors: ghosts houses dealt with" ++
+		set "successors: ghosts dealt with aqrabe"
+		log "驾驭经家族联合特改的重型战舰为卡特里伊（与阿克拉贝）采回恒星金属，并在绝境追击战中九死一生逃回。"
+		conversation
+			"在黑压压等候港畔的码头工人注视下，你将飞船降落在<planet>；工人随即蜂拥而上，在卡特里伊观察员寸步不离的紧盯下把<ship>货舱中弥足珍贵的恒星金属悉数卸入转运车。蒂莉亚在数据板输毕最后几行核查后终于长舒一口气，口中念念有词地诵出一段生涩铿锵、显然翻译盒无力转化的人类未闻古音。"
+			"	“你知道方才袭击我们的那些战舰底细？”你忍不住开口询问，顿时换来对方一声长长闷哼与全身涌起一片油腻漆黑色浪。"
+			"	“这便是捅翻旧巢、擅闯禁地的现世报应，”蒂莉亚嘶哑叹息，“那不过是昔年新建花园时便已设伏的无人防卫艇——多半旨在驱逐如吾辈般的贸然闯入者。可是……”"
+			choice
+				"	“可是什么？”"
+				"	“有话直说！”"
+			"	“此物本不该仍留在那儿！绝无任何门阀会甘愿将一艘如此古老珍贵的先驱战舰丢在边荒任其腐朽，哪怕看守区区这点金属！那般年代的传世遗珍简直无价——我实难理解，当年究竟缘何竟然如此草率地将之抛弃……”说着他身躯终于渐渐松弛下来，肤表骇人的黑浪悄然退散。"
+			"	“无论如何，阁下今日已立奇功。酬金稍后必将汇入账内。”"
+			choice
+				"	“接下来有何计划？”"
+				"	“那这艘战舰呢？我能留下来吗？”"
+					goto ship
+			label now
+			"	“眼下便是化奇珍为利刃之时了，舰长。我与同僚尚有一场漫长苦工待续——我确信只要用上这批恒星金属，必能切分秘钥石并成倍放大其效，唯一悬念不过在于成品率与增幅倍率罢了。后续你已帮不上多少忙；唯独阁下在此役展露的无双助力，余必如实呈报阿克拉贝家铭记。”"
+			choice
+				"	“那这艘船呢？我可以留下来吗？”"
+			label ship
+			"	蒂莉亚点点头：“出发前我已同卡特里伊舰队联络官沟通过了。此舰已拆除武装亦无任何危险禁忌器件，再者卡特里伊那边想来早已着手抽回那件私密装置。你就当作报酬之外的额外红利——权作本家族赠予阁下之微薄心意吧。”"
+			branch "not confronted"
+				not "successors confronted tiliia"
+			label confronted
+			"	蒂莉亚正欲转身离去却忽地顿住脚步：“临行前，有一言余实应向舰长致歉。方才启程前你我深谈之时，余态多轻慢。长期以来惯于闭门孤处，听见的无非是同族与祖先鬼影之回响，冷不防被一名洞悉尘世的局外人当头棒喝，心绪一时实难自抑。而今风云激荡、远超汝我所能企及；唯请信重余之一言：对此无价重宝，我定当慎之又慎。余无可他诺，唯此一点，阁下当日实警醒了余。”"
+			label "not confronted"
+			"	此时卡特里伊观察员快步赶来打断两人交谈，通报全部金属已悉数卸清。亟待投入下一阶段研制的蒂莉亚朝你略一颔首致以克制却真诚的“后会有期”，随即同观察员转身没入人潮。"
+			"	数分钟后，你的通讯器提示：账户已收到由阿克拉贝家族划拨的<payment>信用点酬金。"

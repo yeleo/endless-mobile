@@ -1,0 +1,2198 @@
+# Copyright (c) 2026 by Daeridanii
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+phrase "successor ghosts story failed"
+	word
+		"你在继业者剧情线的一项关键任务中失败了。若欲继续推进故事，请读取较早的存档。"
+
+mission "Successors: Ghosts Prelude Timer"
+	landing
+	invisible
+	to offer
+		has "trusted by the successors"
+	on offer
+		event "successors: ghosts initial timer" 10
+		fail
+
+mission "Successors: Ghosts Prelude Wedding"
+	landing
+	invisible
+	source
+		attributes "successor"
+		not attributes "quiet" "uninhabited"
+	to offer
+		has "event: successors: ghosts initial timer"
+		random < 50
+	on offer
+		log "获悉奇迪伊家族与缪雷伊家族两家世子即将正式联姻的消息。"
+		conversation
+			"	今日太空港里聚集的继业者格外躁动：众人三五成群激烈攀谈，其余则密密麻麻挤在各座全息大屏前紧盯时政新闻。刚走下飞船不久，一名神情显然兴奋得不能自抑的继业者大步滑到你面前，皮肤上斑驳绽放着大块粉绿光斑：“舰长！可听见刚刚播报的特大新闻？”"
+			choice
+				"	“还没有。”"
+				"	“这种新闻我能躲多远便躲多远。”"
+			branch incident
+				has "successors: ghosts incident"
+			"	那名继业者身躯快活地轻扭了一记：“奇迪伊家的一位世子竟宣布要同缪雷伊家联姻！今儿一大早才刚刚公诸于世！奇迪伊同缪雷伊本就走得极近，此举岂非亲上加亲……”正说在兴头，对方瞥见人群里相识的同伴，匆匆对你道别后便一头扎入人潮。随后你在港内四下走动时，又接二连三被人拉住追问是否“听说了大新闻”。虽则多数继业者表现得欣喜热切，暗处却明显不乏目光阴沉怀疑者——如此剧烈的权势重组，断不会让所有人都称心如意。"
+				decline
+
+			label incident
+			"	那名继业者身躯略微一滞，神色带上几分微妙讥诮：“奇迪伊的一位世子刚宣布将与缪雷伊家喜结连理。偏挑今日发布公告，声明末尾还顺便缀上了几句对卡特里伊家的深切慰问——未免赶得也太巧合些吧！奇迪伊和缪雷伊原本便是形影不离的盟党，这下更是要如胶似漆了……”话音未落，他瞥见人海里一名熟人，匆忙朝你致歉后转身滑开。此后你在港里办事途中，一路不断被拉住追问到底“听说了没有”。诚然不少普通民众对这场贵族婚礼兴致勃勃，暗地里冷眼旁观者亦不在少数——大权一旦向旧盟倾斜，早已遭重创的新贵族盟势必面对更险峻的压迫。"
+				decline
+
+mission "Successors: Ghosts Prelude Incident"
+	landing
+	invisible
+	source
+		attributes "successor"
+		not attributes "quiet" "uninhabited"
+	to offer
+		has "event: successors: ghosts initial timer"
+		random < 50
+	on offer
+		event "successors: ghosts incident"
+		event "successors: ghosts stage 1" 5
+		log "获悉卡特里伊家族控制的一颗卫星遭遇袭击事件，意外曝光了一座深藏地下的秘密基地。"
+		conversation
+			"往日井然有序的太空港此时一片纷乱。商贩、旅客与军人尽数抛下店铺与战舰，团团堵在港内大小全息新闻幕前。整座大厅出奇地死寂——压过窃窃私语的唯有播报员尖锐的声线，经你领口译针逐字重拼后在耳膜内刺耳扭曲地嗡嗡作响："
+			"	“……骤然事变，彻底掀开尊贵之卡特里伊家族苦心隐瞒之黑幕！昔日世人皆信为荒凉无生之死寂卫星，而今赫然暴露一座深藏地心之秘密基地残骸！诸位请睁眼看清！且看它在光天化日之下蠕动暴露之真容！”"
+			"	全息画面随即切作俯瞰视角：一颗遍布锈红色沙丘的荒漠卫星谷地深处，正隆起一团畸形扭曲的金属脉络与间歇闪烁的诡光——弧形巨构横亘星表足有公里之长！接近画面两端处影像骤然剧烈闪烁扭曲，随即一艘匆忙闯入镜头的卡特里伊主力战舰彻底遮蔽了视野——一时间实在无从分辨那道怪异扭曲究系现场能量异象，还是纯属转播讯号受扰。"
+			branch "seen this before"
+				has "event: war begins"
+			label continue
+			"	不管背后究竟藏着什么真相，纸终究包不住火——卡特里伊家族显然彻底露了马脚。"
+				decline
+			label "seen this before"
+			"	眼前一幕同当年双子星与马提尼星爆炸案后的舆论景象简直如出一辙。虽仍不知究竟出自何方势力的算计，但这场风波极可能成为各门阀间引爆全面战火的导火索。"
+				decline
+
+mission "Successors: Ghosts QSI 1"
+	landing
+	invisible
+	source "Qasa-Sija-Iri"
+	repeat
+	to offer
+		has "Successors: Ghosts Prelude Incident: offered"
+		not "Successors: Ghosts 7a: done"
+		not "Successors: Ghosts 7b: done"
+	on offer
+		event "successors: ghosts restrict"
+		conversation
+			"飞船刚刚切入这颗荒芜卫星的大气层，通讯频道便猛然炸响凄厉警告："
+			"	“不明闯入舰船！立即停止进近，速速撤回轨道！该星界现处卡特里伊家族紧急军事管制之下，一律严禁民用船只靠近！”"
+			choice
+				"	（遵照指示退避。）"
+					flee
+				"	“我是卡特里伊家族的盟友！”"
+					to display
+						has "successors kaatrij patron"
+					goto ally
+				"	“我对你们那座秘密基地毫无兴趣，只想去别处靠港而已。”"
+					goto elsewhere
+				"	（置之不理，强行降落。）"
+
+			label proceed
+			"	你果断切断通讯频道，径直强闯降落航线。最初一瞬四周似乎毫无动静，然而不过数秒，雷达骤然尖啸——地面防空阵列瞬间开火，一道道高初速穿甲钢钉劈头盖脸贯向你舰腹！"
+			branch fragile
+				"flagship shields" + "flagship hull" < 25000
+			branch medium
+				"flagship shields" + "flagship hull" < 85000
+			"	狂暴弹雨如重锤般疯狂擂击你的偏导护盾，所幸<ship>船坚盾厚硬生生扛住首轮轰杀。然而剧烈冲击完全打乱了进近姿态——显而易见，不管飞船多耐打，今天也绝无可能强行压下去着陆了。"
+				flee
+			label medium
+			"	密集火网狠狠倾泻在你护盾之上，护盾能量急剧崩泄、机身在气浪中剧烈摇摆，迫使你别无选择只得狼狈调头撤回轨道。万幸刚一冲出稀薄大气层，地面炮群便停止了追击。"
+				flee
+			label fragile
+			"	最初几轮齐射便瞬间击穿了你的护盾；甚至尚未等到全轮齐射完毕，残暴穿甲弹束便已将整艘飞船凌空扯碎化作烈焰。"
+				die
+
+			label ally
+			"	“无授权密令一概拒止，遑论盟友与否！倘系疏漏，速向汝之上峰申领凭证再来交涉。即刻返轨，再近半步即格杀勿论！”"
+			action
+				set "successors: ghosts ally referred"
+				log "试图降落卡萨-西贾-伊里却因缺少许可遭猛烈驱逐；守军要求向有权批复的上级申领通行令方准近前。"
+			choice
+				"	（调头撤回轨道。）"
+					flee
+				"	（置之不理，强行降落。）"
+					goto proceed
+
+			label elsewhere
+			"	“废话无益！此间一律严禁一切民船入内。即刻退回轨道，违者格杀！”"
+			choice
+				"	（调头撤回轨道。）"
+					flee
+				"	（置之不理，强行降落。）"
+					goto proceed
+
+mission "Successors: Ghosts QSI 2"
+	minor
+	invisible
+	source
+		government "House Kaatrij"
+	to offer
+		has "event: successors: ghosts restrict"
+		not "Successors: Ghosts 10: offered"
+	on offer
+		conversation
+			"寻常卡特里伊太空港本就清静寡言、旅人多半压低声气交流；而今日整座空港更是陷入死一般的沉寂。寥寥几名照常办公的继业者皆一言不发，只沿着浸润浅薄水膜的狭窄通道悄无声息贴行而过，连足畔水花都几乎半滴不溅。"
+			"	停机翼中区一排全息操控台前，一名身材高大、体色呈焦橙的继业者正伏在一座雕岩宝座上充当问讯礼宾官。"
+			choice
+				"	（走过去搭话。）"
+				"	（不予理会，照常料理事务。）"
+					decline
+			"	你刚走近几步，对方便从石座起身滑进旁侧浅水洼里。“你好，尊贵之远客，”对方声音平静，“然勿向余叩问本族近日诸般风波——盖于此事，余实无可奉告。”"
+			choice
+				"	“你能帮我申领接近那颗管制卫星的降落许可吗？”"
+				"	“那就算了——你能帮我找到萨吉雷特吗？”"
+					goto saajret
+			"	那名礼宾官轻轻抹拭了一下控制台一角的斑痕，仿佛存心擦去某点污渍。“方才明言‘勿向余叩问’！言犹在耳，阁下竟若罔闻？且用最直白之语重申一遍：不准，亦永无可能。还望按捺住求索之贪心。”"
+			choice
+				"	“既如此，能麻烦你帮忙联系一下萨吉雷特吗？”"
+					goto saajret
+				"	“我方才尝试去那里降落，哨兵要我回来寻人开具许可。”"
+					to display
+						has "successors: ghosts ally referred"
+					goto referred
+				"	（作罢离去，去办别的事。）"
+					decline
+
+			label referred
+			"	“此权余实不能颁授——纵真握此权柄，今日亦断不肯施予。”"
+			choice
+				"	“既如此，能麻烦你帮忙联系一下萨吉雷特吗？”"
+					goto saajret
+				"	（作罢离去，去办别的事。）"
+					decline
+
+			label saajret
+			"	礼宾官喉间发出一阵类似轻哼的声响，音色却更低沉悦耳：“兴许凑巧吧。阁下之友朋，抑或旧日同路人？只是仅报一个末节小名，旅人，叫余从何查起？”"
+			choice
+				"	“我是说‘幽暗塞伊拉氏·萨吉雷特’。”"
+					goto "saajret of somber sejra"
+				"	“可惜，我实在不知道他们还有什么别的名字。”"
+			"	“玫瑰呀！无论换作何名，玫瑰皆同样芬芳。”对方轻声感叹，“看来交情也并非多么莫逆呀……倒也兴许是余自己多揣测了。”"
+			choice
+				"	“等等！就是那位‘幽暗塞伊拉氏·萨吉雷特’——你查一下总行吧？”"
+					goto "saajret of somber sejra"
+				"	（作罢离去，去办别的事。）"
+					decline
+
+			label "saajret of somber sejra"
+			"	“哦。”对方肤色陡然沉入一抹深粉，却也一闪即逝。只见他自前排控制台拔出一根修长金属柱仔细端详了半晌，方才重新将视线投向你，“既识得此名号并敢口称其全衔，阁下自当知悉彼此刻肩负何等重压。也罢，”他体表亮起几丝闪烁光泽，“余愿代汝向其递去相见之意，并呈上尊姓大名暨此信物——”说着摸出一枚你在继业者域内屡见不鲜的数据球，“至于见抑或不见，全凭彼自己定夺。”"
+			choice
+				"	“请通报我叫<first> <last>。”"
+					goto end
+				"	“多谢。”"
+				"	“这可不够稳妥——我现在就必须马上见他们！”"
+					goto impatient
+			label "who are you"
+			"	“正是。那么阁下尊姓大名为何？”"
+			choice
+				"	“<first> <last>。”"
+			label end
+			action
+				log "试图联络幽暗塞伊拉氏·萨吉雷特。卡特里伊太空港的一位问讯官接下通报并交来一枚数据球，称是否愿见，全凭萨吉雷特自己酌情联络。"
+				event "successors: ghosts saajret contact" 9
+			"	礼宾官用两条腕足指尖轻轻拨转着那枚小球片刻，随即伸手递予你。刚一接入掌心，金属表面便隐隐传来宛如指纹般的细致微纹起伏。礼宾官不再多言，身形沿湿滑礁石缓缓滑爬而上，恢复了先前盘踞石座的静默姿态。"
+				decline
+
+			label impatient
+			"	“兴许吧，兴许吧。唯独汝自己一厢之急切，究竟能否呼应彼之所愿，抑或不过射向无尽虚空的一支空矢？”"
+			choice
+				"	“好吧，是我太鲁莽了——请替我递上名字便是。”"
+					goto "who are you"
+				"	“请问你们这些人说话，非得每句都打着机锋哑谜不可吗？”"
+			"	礼宾官俯身又拾起操作台另一侧伸出的细长金属柱细细摩挲了一遍，冷冷丢出一句：“今日？正是如此。”言罢将金属柱按回原位，重新爬回那座孤零零的冰冷石座不再作声。"
+				decline
+
+mission "Successors: Ghosts QSI 3"
+	landing
+	invisible
+	source
+		attributes "successor"
+	to offer
+		has "event: successors: ghosts saajret contact"
+	on offer
+		conversation
+			"降落到<origin>后不久，你之前从卡特里伊太空港问讯官手里收下的那枚继业者数据球骤然鸣动起来，屏幕上直接映出一段纯文本密函："
+			"	骤闻近事便即寻觅于余，阁下之仁义与直觉实可佩叹。惜乎此际余实无可相告。眼下诸变纯粹系卡特里伊自家内务，无关于他家，更无涉于汝。若尚念彼此几分旧谊，还请务须置身事外！尽情享此丰饶沃土，扶助吾等感怀之庶民，笑纳余日后仍有缘奉呈之馈赠——唯独万万切莫深究。此乃余恳切血诚之祈请，为吾族亦为阁下自身着想：万勿探头张望此间秘辛之利齿深渊。"
+			"	幽暗塞伊拉氏·萨吉雷特手书绝笔为凭。"
+				decline
+
+# Seineq investigation
+
+mission "Successors: Ghosts 1"
+	landing
+	name "协力塞内克家族"
+	source
+		attributes "successor"
+		not attributes "uninhabited"
+		not planet "Shassa-Wyra-Orrou"
+	destination "Shassa-Wyra-Orrou"
+	description "塞内克家族期望邀你前往<destination>一晤。"
+	to offer
+		has "Successors: Ghosts Prelude Incident: offered"
+		random < 50
+	on offer
+		conversation
+			branch raaqa-puan-uuoru
+				has "flagship planet: Raaqa-Puan-Uuoru"
+
+			"在这颗行星刚一走下飞船，三名继业者军官便悄无声息将你拉向僻静角落。为首一人轻轻舒展腕足示敬：“尊贵之舰长，吾等奉命传讯：尊贵之塞内克家族谨邀阁下移驾赴约，以商协力扶危、共助盟友卡特里伊家族一臂之力。”"
+				goto questions
+
+			label raaqa-puan-uuoru
+			"刚走出舱门，三名与周围格格不入、并非披着卡特里伊家徽色的继业者军官便不动声色将你迎入一旁。为首军官和缓舒展腕足施礼：“尊贵之舰长，亦乃卡特里伊可信之友——尊贵之塞内克家族诚邀阁下亲赴附近一处前沿驻外中继站，共襄援手我方共同受难盟友之大计。”"
+
+			label questions
+			choice
+				"	“你们在这里就近统筹协调不是更省事吗？”"
+					to display
+						has "flagship planet: Raaqa-Puan-Uuoru"
+					goto here
+				"	“请问我要赶去哪儿？”"
+					goto where
+				"	“具体打算提供什么形式的援助？”"
+					goto aid
+				"	“这趟差事于我有什么好处？”"
+			"	“自然少不了厚酬，”领队军官肤纹微绷答道，“届时自有定额军饷相奉，详议细节容抵临面叙。”说完递上一枚标亮<system>坐标的数据球，随即简短致意离去。"
+				accept
+			label here
+			"	“原当如此，”领队军官坦然解释，“然卡特里伊眼下痛定思痛，对哪怕盟友在母星兴建临时营地亦心怀极重忌惮，情有可原。详实案情容抵站后再叙。”说完递出一枚高亮标出<system>星系位置的数据球，简短道别转身，眼神里透出一丝不容置喙的期许。"
+				accept
+			label aid
+			"	“细节非吾等传令武夫所宜轻泄，”领队军官严谨回答，“一应委托真容待阁下驾临彼处自会揭晓。”对方自军装口袋取出一枚数据球递来；你刚碰触球面便飞溅投影出<system>的星图坐标，三名军官随之行礼匆匆撤走。"
+				accept
+			label where
+			"	领队军官自军服口袋取出一枚继业者数据球递予你；掌心一触，球体立即如水银般展开投影，精准高亮出<system>的位置。“其余内情容阁下亲自赴任再详谈。”军官说完按礼仪伸展腕足郑重作别。"
+				accept
+
+mission "Successors: Ghosts 2"
+	landing
+	name "布设传感探测网"
+	source "Shassa-Wyra-Orrou"
+	destination "Shassa-Wyra-Orrou"
+	waypoint "Kasii-Sola"
+	waypoint "Khasola-Ryuit"
+	waypoint "Eta Carinae"
+	waypoint "Avasaa-Novaa"
+	description "塞内克家族忧虑卡萨-西贾-伊里风波或许出自虫洞彼侧外力之手，遂委托你沿<waypoints>一路布设探测网，完毕后再返回<destination>。"
+	cargo "继业者传感无人机" 6
+	to offer
+		has "Successors: Ghosts 1: done"
+	on offer
+		conversation
+			"向来宁静冷清的这座工业太空港，外围平白多出了一整片规模惊人的临时营区——成百上千座白色金属织物搭就的营帐连绵起伏，在湿润海风中如波涛般猎猎抖动。反重力运输驳船穿梭在新建营区里运进一台台眼熟或陌生的重型器械；你甚至亲眼瞧见一艘驳船正吊卸下一批形似行星级重型护盾发生器的庞然巨物。"
+			"	不久，一名神情显得焦头烂额的继业者迎上来，领你走进新营区里的一座大帐。令你略感意外的是，看似简陋的织物大帐内部竟然舒适异常、陈设一应俱全；坐在椅上静候时，你只得不时留神避开头顶细密喷洒降落的人造水雾。半晌之后，又一对继业者掀帘入帐走上前自我介绍。"
+			"	“舰长，实在愧疚叫你久等。余乃西吉拉，旁边这位，”他朝同伴抬臂示意，“乃里贾泰特。”后者闻言随手舒展腕足致意。“今日吾等全权代表塞内克家族在此理事。”"
+			choice
+				"	“直接说吧，塞内克家族找我想办什么事？”"
+					goto task
+				"	“外面那么大阵仗，都是塞内克一手建起来的？”"
+				"	“这是什么地方？”"
+			"	西吉拉微微颔首，绚丽流光掠过身躯：“由新贵族盟联合舰队批准兴建之临时前沿基地。多事之秋，多一双眼睛盯紧这些早被世人遗忘的废星域总没坏处。”"
+			"	“那却非召阁下前来的本意。”里贾泰特沉声打断。西吉拉闻言淡淡低吟一声，自行挪步滑进一具水雾发生器底下，似乎颇享受地惬意舒展着躯干。"
+			label task
+			"	“我盟卡特里伊，”西吉拉切回正题，“自事发至今已全面切断了同本家以及其余新贵族盟之间一切内部密电。可就算彼等不愿摊牌，吾等也得自行找出答案！”"
+			"	“这分明就是一场蓄谋袭击！”里贾泰特语气低沉粗粝如滚石落壑，“若非遭人重创，卡特里伊断不会闭关至此。他们向来生性多疑、从不真正信赖他家——如今定然暗指另有某个门阀下了黑手！”"
+			"	“唯独阁下，舰长，你恰好是个……游离在棋局外的变量。一时极难断定你在整场风波中究立何位。单打独斗一个人类及其飞船尚且可控，偏偏没人摸得透你背后是不是还潜伏着别的庞然势力。”层层变幻的光浪掠过西吉拉身躯，他的一条腕足不安地在湿地上轻敲不已。"
+			choice
+				"	“你们怀疑，这桩袭击不过是某种外星异族入侵的前奏？”"
+				"	“难道你们真觉得，动手的其实是另一个门阀？”"
+			"	西吉拉微微扭动躯体：“也未必尽然。眼下当务之急只是匮乏情报——且我们需要确认阁下是否足堪信任去挖回那份情报。”他盯紧了你，“因此托付阁下一桩差事：我们将一批高敏探针装入贵舰，由你送去虫洞彼岸——我方船只无法逾越的那些支离破碎星辰四周布设完毕。倘若此番果真是某个仗着隐形和跃迁技术自诩神明的外域狂徒暗中搞鬼，这网探针自会揪住其狐狸尾巴，让那狂徒见识自身何等可笑！”"
+			choice
+				"	“如果查下来并非外敌所为呢？”"
+					goto "isn't"
+				"	“你们还能捕捉隐形中的目标？”"
+					goto cloaks
+				"	“要是我拒绝你们呢？”"
+					goto refuse
+
+			label "isn't"
+			"	“若是如此，”西吉拉沉声回应，“那便意味吾等必须揪出究竟是哪一家门阀在挑起内战。”里贾泰特随之发出低沉附和，蜷起两条粗壮腕足用锐利双眸死死锁住你。"
+			choice
+				"	“好吧，我去替你们布设这批探针。”"
+					goto yes
+				"	“抱歉，我对掺和你们内部猜忌毫无兴趣。”"
+					goto refuse
+
+			label cloaks
+			action
+				"successors: ghosts suspicion" ++
+			"	粉红斑纹倏然涌上里贾泰特皮肤：“究竟如何原理自不便相告——唯独三万年来，无论吾辈抑或太古先驱，从未见过哪怕一个掌握类同汝等这种跃迁技术的族群能在空间经纬之上彻底抹净自身轨迹！只要侦测网张得够密，每当跃迁发生，余波永无可藏。”"
+			choice
+				"	“可要是真正威胁压根就近在眼皮底下呢？”"
+					goto "isn't"
+				"	“既如此，这趟布设探针的任务我接了。”"
+					goto yes
+				"	“抱歉，我对掺和你们内部猜忌毫无兴趣。”"
+					goto refuse
+
+			label refuse
+			"	“吾等绝不软禁阁下，舰长，”西吉拉冷淡言道，“汝既非我族属民，亦非我等必须照拂之责任。然风波每多延宕一日，阁下于庇主乃至诸邦眼中的嫌疑便重一分——区区一名异族才刚游入吾辈池塘，转眼一族重镇便遭夷毁，任谁能不视汝为头号嫌犯与隐忧？若放走今天这把自证清白的良机，依我看绝无第二次。”"
+			choice
+				"	“既如此，这趟布设探针的任务我接了。”"
+					goto yes
+				"	“既然对我如此怀疑，为何反倒把这么机密的侦查交给外人？”"
+					goto suspicious
+				"	“随你们便，我对卷入你们这套政治纠葛毫无兴致。”"
+			"	西吉拉与里贾泰特身躯齐齐沉入一片阴郁冷蓝。“既如此，”西吉拉冷漠收声，“就此别过。”"
+				decline
+
+			label suspicious
+			"	里贾泰特发出类似一声冷笑的低鸣：“祸福相依，危局向来与契机携手同行。将头号可疑对象攥在手心就近盯紧、兴许有朝一日还能反化作忠实臂助——岂非兵家至理？”"
+			choice
+				"	“好吧，这趟差事我接了。”"
+					goto yes
+				"	“另寻高明当你们的忠实臂助吧。”"
+			"	西吉拉与里贾泰特身躯齐齐沉入一片阴郁冷蓝。“既如此，”西吉拉冷漠收声，“就此别过。”"
+				decline
+
+			label yes
+			"	话音落定，两人原本绷紧的姿态明显松缓下来，腕足不再僵直。西吉拉掏出金属平板记下几道指令，告知你已安排地勤将全套传感无人机移装上<ship>。“待圆满完事归返，舰长，吾等自然另有重任委以高才。”"
+			"	“塞内克家断不会叫朋友白白跑腿，”里贾泰特补上一句，“事成之后定按实价奉上<payment>酬金——此数一口定死，无须多议。”"
+				accept
+
+	on enter "Kasii-Sola"
+		dialog "你启动释放机构弹出一台塞内克家族传感探针；它喷出微弱姿态射流自我校准后，悄然滑入低空行星轨道进入静默监听。"
+	on enter "Khasola-Ryuit"
+		dialog "在这片先驱废域最北端的孤寂星空中，你弹射出一台传感探测无人机。"
+	on enter "Eta Carinae"
+		dialog "打开货舱放出这台扫描探针，目送它迅速消融于眼前这颗狂暴巨恒星刺眼的日冕光芒之中。"
+	on enter "Avasaa-Novaa"
+		dialog "释放出最后这枚传感探针；它径直滑入极近恒星轨道潜伏——或许庞大恒星重力井恰可掩蔽自身免遭该处畸变空间撕裂。"
+
+	on visit
+		dialog phrase "generic waypoint on visit"
+
+	on complete
+		conversation
+			"<planet>港控引导<ship>滑进新营区西翼一座遮蔽在白色织物大棚下的隐蔽机库。一对继业者地勤立即接手自动化补给维保；其中一人挥手唤你走下舷梯，随手递来一枚数据球。掌心轻触球面，其中瞬间传来里贾泰特的声音："
+			"	“感念阁下不辞辛劳安设探测阵，舰长。甫一脱离贵舰跃迁余波，探针便已传回首批基线读数；此后暂未测得异常跃迁。吾等定当持续警惕盯防。按约此番酬金<payment>业已入账。倘有意续接下桩要务，今夜再到港畔营地会面细谈。”"
+			"	塞内克家代表 A- T- 里贾泰特 签署为凭。"
+		payment 223000
+		log "沿先驱遗迹诸星系布设了塞内克家族传感无人机网络，全天候监视任何（包括处于隐形状态）跃迁舰船的动静。"
+
+
+mission "Successors: Ghosts 3a Sioeora"
+	landing
+	invisible
+	name "禀报西奥埃拉家族"
+	description "将塞内克家族委托调查隐秘风波一事告知西奥埃拉家族。"
+	source
+		attributes successor
+		not attributes uninhabited
+	to offer
+		has "successors sioeora patron"
+		has "Successors: Ghosts 2: accepted"
+	to complete
+		has "event: successors: ghosts message delay"
+	on offer
+		conversation "successor house contact"
+	on complete
+		conversation
+			"甫一降落停稳，你舰载通讯台清脆响起一声提示——收到了来自西奥埃拉家族的密函："
+			"	敬重之<first> <last>舰长：西奥埃拉深信阁下之审慎稳重与公允裁断，依然欣然尊汝为盟友。塞内克之谋划汝尽管照常周旋便是——彼辈在绝域废墟欲行何事本族无暇细究，唯望彼等自知，西奥埃拉与诸盟正时刻盯牢其一举一动！假使塞内克当真蠢动兴兵寻衅，吾族及诸盟必竭诚前往纠正其偏失歧途。"
+			"	西奥埃拉世子 里贾奥拉 E- 西奥埃拉 门下书吏 I- C- N- 代笔签发。"
+
+
+mission "Successors: Ghosts 3b Kaatrij"
+	landing
+	invisible
+	name "告知卡特里伊家族"
+	description "向卡特里伊家族禀明塞内克家族委托调查之事。"
+	source
+		attributes successor
+		not attributes uninhabited
+	to offer
+		has "successors kaatrij patron"
+		has "Successors: Ghosts 2: accepted"
+	to complete
+		has "event: successors: ghosts message delay"
+	on offer
+		conversation "successor house contact"
+	on complete
+		conversation
+			"刚刚降落停稳，舰载通讯台随即响起一记清脆提示——收到来自卡特里伊家族的一则回信："
+			"	<first> <last>：诚谢通告之诚。本家已知悉并敬感美意。然近期因卡特里伊辖属领地突遭不测意外，外来诸多文书暂皆搁置难一一详复；此番若未再得后继音讯，尚望切莫介怀失落。"
+
+
+conversation "successor house contact"
+	"刚刚受塞内克家族密托去布设监控探测网，稳妥起见，或许该第一时间向自己的庇主家族如实禀明这一动向？"
+	choice
+		"	（如实汇报。）"
+		"	（暂不声张。）"
+			decline
+	action
+		event "successors: ghosts message delay" 4
+	"	你动身前往当地太空港的通讯总站，按规程领出一枚继业者数据球，将向庇主家族汇报的情报加密录入。随后照指导把小球浸入一口不断搅拌翻涌的液态金属浴槽内；浴池滚动几圈后轻吐一声将它弹还出来，同时发出柔和的电子提示音：“密函已送达。”"
+		accept
+
+
+mission "Successors: Ghosts 4"
+	invisible
+	source "Shassa-Wyra-Orrou"
+	description "塞内克家族的调查官期望你能实时汇报同其他高贵门阀接触时搜集到的动向。"
+	to offer
+		has "Successors: Ghosts 2: done"
+	on offer
+		event "successors: ghosts seineq attacked" 40
+		conversation
+			"重新走进这座临时太空港不久，一名守候在旁的继业者便引着你回到先前会见西吉拉与里贾泰特的那顶白色大帐；同样没过几分钟，那二人掀帘走了进来。"
+			"	“这趟出差辛苦啦，能再重逢实在欣慰，舰长。”西吉拉一边打招呼一边习惯性地滑进水雾发生器底下舒展身躯，“眼下还有第二桩要务借重阁下。先前早解释过，你在此地恰好处于各方门阀外的超然位置——假使别家像我们一样找上门去求助于你——”"
+			"	“或许早就有别家找过来了呢。”里贾泰特冷不防插了一句。"
+			"	“——那么在替他们办事周旋之际，汝耳目所触必多有我军铁骑无法染指之死角。”"
+			choice
+				"	“你们这是想聘我当双面间谍，去刺探别的家族？”"
+					goto spy
+				"	“不必转弯抹角了，直接开条件吧。”"
+			"	西吉拉将头颅凑近了些：“若有任何其他门阀找上阁下委派任何令你生疑的密差——只需默默留心记下线索并告知我等，我们必为你付出的心血与时间奉上公道厚酬。”"
+				goto decision
+
+			label spy
+			"	西吉拉腕足末端泛起一抹捉摸不透的浅粉光晕：“不，舰长，那般偷鸡摸狗非阁下专长，亦非吾意。我们无非请你在尽责履约之余多留几分心眼，撞见什么反常诡迹顺带提点一句罢了。”"
+			label decision
+			choice
+				"	“好，我跟你去。”"
+					goto yes
+				"	“这潭浑水我实在掺和够了——抱歉，绝不干。”"
+			"	两名继业者冷冷打量着你，一缕沉暗冷蓝缓缓染透他们体表。“颇教人扫兴，舰长……不过终归由你自己抉择。”"
+				decline
+
+			label yes
+			action
+				log "应允了塞内克家族的私下请求：今后若从其余门阀处撞见任何可疑动向，将相机回报消息。"
+			"	“痛快极了！”里贾泰特拍掌欢道，“既如此，我同西吉拉暂无他事吩咐。待有须你呈报新讯之日，自当再行传召。”"
+				decline
+
+
+
+mission "Successors: Ghosts Mark Houses"
+	transition
+	destination "Shassa-Wyra-Orrou"
+	name "调查其余高贵门阀动向"
+	description "塞内克家族颇想摸清各门阀私下里可能向独立掮客委派何种差遣；造访各家母星或许是个查明究竟的好起点。"
+	to offer
+		has "Successors: Ghosts 4: declined"
+	to fail
+		has "Successors: Ghosts Aqrabe 1: offered"
+		has "Successors: Ghosts Myurej 1: offered"
+	to complete
+		never
+	stopover "Kasii-Cavasaa-Oa"
+	stopover "Raaqa-Kvelq-Ryuit"
+	stopover "Khora-Vasa-Reyyaa"
+	stopover "Staja-Kella-Oa"
+
+
+
+mission "Successors: Ghosts Seineq Attacked"
+	invisible
+	landing
+	source
+		attributes successor
+		not attributes uninhabited quiet
+		not planet "Shassa-Wyra-Orrou"
+	to offer
+		has "event: successors: ghosts seineq attacked"
+	on offer
+		event "successors: ghosts seineq memorial" 50
+		conversation
+			"甫一踏入这颗行星的太空港，你便立刻察觉空气中弥漫着一种崭新而高度紧绷的躁动。宛如卡特里伊基地遇袭后一幕的诡异翻版，眼前的继业者再次团团挤在太空港大小屏幕前紧盯实时战报——又一座基地遇袭了。偏偏这一次屏幕正中映出的那处火海，你一眼便认得真真切切：正是此前同塞内克家族联手共事过的沙萨-维拉-奥鲁前沿驻点。"
+			"	“……尚待进一步印证之急报称，袭击过后曾有多艘未知战舰隐没入隐形帷幕疾速遁去，”新闻播报员沉声通报，“如今各方疑云皆重重指向尊贵之卡特里伊家族——暗指其重拾昔年早已立誓永弃之违禁旧技。”"
+			"	屏幕四周人群随之阵阵躁动低语、互相推挤穿行。伴随播报持续推进、人潮越积越密、首批死伤人数接踵传回，你耳中经过译针叠层转译的声浪瞬间绞缠成一团嗡鸣糊响；一阵天旋地转令你踉跄跌扶在太空港壁板上，直至一把从衣襟摘下译针才勉强站稳喘息。"
+				decline
+
+
+
+mission "Successors: Ghosts Seineq Memorial"
+	invisible
+	source "Yoqqa-Vasa-Vasa"
+	to offer
+		has "event: successors: ghosts seineq memorial"
+	on offer
+		conversation
+			"漫步巡查塞内克家族驻在<origin>的这座太空港时，你忽然留意到一处主大厅中央新建起了一排肃穆的方尖碑——上次到访时此处分明空无一物。走近细观，碑前铜匾铭刻着几行清晰铭文："
+			"	“谨以此石立于悲恸与追思之中："
+			"	铭记昔日奉派驰援盟友卡特里伊、"
+			"	却于效命本尊贵门阀之际骤然罹难之"
+			"	十八位忠诚子弟英魂。”"
+			"	（驻足默哀致敬。）"
+			choice
+				"	（径直迈步走过。）"
+				"	（径直走过。）"
+					decline
+			"	你脱帽垂首在纪念碑前静默致意片刻。每座石柱之上皆镌刻着一名殉难者名讳；其中绝大部分于你皆属陌生，唯有一柱清晰刻着：“阿西里吉 T- 里贾泰特”。"
+				decline
+
+
+
+# Suspicion
+
+mission "Successors: Ghosts 5"
+	landing
+	clearance
+	name "为卡特里伊运返科研器材"
+	description "卡特里伊家族在经历连番变故后收缩战线整肃内部，急须于<date>前将一批科研仪器安全运返<destination>。"
+	deadline
+	source
+		government "Successor" "New Houses" # So, not the homeworlds of any of the other houses.
+	destination "Raaqa-Puan-Uuoru"
+	to offer
+		or
+			"successors: ghosts suspicion" >= 4
+			"successors: ghosts houses dealt with" >= 2
+		has "event: successors: ghosts seineq attacked"
+	cargo "科研器材" 10
+	passengers 3
+	on offer
+		conversation
+			branch kaatrij
+				has "successors kaatrij patron"
+
+			"刚在该地太空港落稳，停机坪旁便立着三名迎候的继业者——两名佩带卡特里伊家徽的全副武装卫兵，以及一名裹着黑色多袋茧状旅行袍的身影。"
+			"	黑袍人影体表闪烁起星星点点翠绿微光，向你优雅欠身施礼：“想来阁下便是<first> <last>舰长？”见你颔首确认，对方续道，“余乃幽暗塞伊拉氏·萨吉雷特，奉尊贵之卡特里伊世子所遣而来。家族望能劳烦阁下惠赐一助。”"
+				goto questions
+
+			label kaatrij
+			"刚在停机坪落定，便见三名继业者迎候在旁——两名护卫，以及一眼认出的老熟人幽暗塞伊拉氏·萨吉雷特。只是这位卡特里伊档案官看去较上次重逢时大为迥异：黑袍将身躯裹得愈发严实紧绷，往日变幻的肤色亦沉暗晦涩许多。"
+			"	萨吉雷特向你微欠身施礼，一缕青赤暗流在皮肤下缓缓旋涌：“<first> <last>舰长……阁下之耐心实令余汗颜。卡特里伊特遣余再次前来说情，相求一桩要事。”"
+
+			label questions
+			choice
+				"	“事变至今这么久，为何一直音讯全无？”"
+					to display
+						has "successors kaatrij patron"
+					goto silence
+				"	“这一次又打算相求什么差事？”"
+					goto boon
+				"	“为什么偏偏又找上我？”"
+
+			label me
+			"	“阁下雷厉风行、严守机密之名声日隆，”萨吉雷特平淡答道，“而眼下卡特里伊正最缺此二德。此间尚留有一批重要科研器具须火速送返母星——不知贵舰可愿效劳？”"
+				goto offer
+
+			label boon
+			"	“舰长历来做事干练守诺，有口皆碑，”对方直接切入正题，“眼下确有一批寄存外地的科研器具亟须火速运返母星。可否借重贵舰效力？”"
+				goto offer
+
+			label silence
+			"	萨吉雷特发出一阵低鸣，体表色泽明灭流转良久方才答话：“自卡特里伊遭此重创以来，上下猜忌四起、草木皆兵。纵是阁下亦未免疑窦加身——盖接连灾祸偏恰发生在汝抵临不久。族中有人断定阁下难脱干系，亦有人力主清白。”对方打量了你一番，缓缓补上一句，“正是深信阁下之人遣余递出此番契机：此地有批科研器具亟待运返母星。阁下可愿借此昭显善意？”"
+
+			label offer
+			choice
+				"	“好吧，我想家族理应照常支付酬金吧？”"
+					goto accepted
+				"	“这潭浑水我不想再踩进来了。”"
+
+			"	“善。终归全凭阁下自断。”萨吉雷特微躬告辞。"
+				decline
+
+			label accepted
+			"	“那是自然，”萨吉雷特颔首，“我立刻安排地勤即刻装舱。”"
+				accept
+
+	on decline
+		dialog "你在继业者剧情线的一项关键任务中失败了。若欲继续推进故事，请读取较早的存档。"
+
+	on fail
+		dialog "你在继业者剧情线的一项关键任务中失败了。若欲继续推进故事，请读取较早的存档。"
+
+	on complete
+		payment 40000
+		conversation
+			branch "visited before"
+				or
+					has "successors kaatrij patron"
+					has "visited planet: Raaqa-Puan-Uuoru"
+
+			"你早闻外界风传<planet>是一颗封闭守旧、森严设防的星球，可真正置身其中时，那份异乎寻常的死寂仍令你猝不及防。阴雨连绵的太空港几乎空无一人——耳畔回响最响亮的声响永远只有沉重雨滴敲打头顶风帆遮棚的嗒嗒声，偶有一两声低柔简短的进出港通告打断寂静。沿途陪行的继业者也闭口不言，全然看不出这般幽闭气氛究属常态，抑或仅是近期事变留下的余悸。"
+				goto paid
+
+			label "visited before"
+			"<planet>太空港正笼罩在一场绵密细雨中。停靠期间你听见最清晰的声响，无非雨滴拍打顶棚的淅沥声，间或夹杂几声地勤动用举升机械卸货时的低微嗡鸣。"
+
+			label paid
+			"	萨吉雷特独自步上停机坪与你会合，告知家族已将<payment>酬金悉数划入你名下。辞别前，对方邀你今晚再回太空港面晤一叙。"
+
+
+
+mission "Successors: Ghosts 6"
+	name "重访<planet>"
+	description "卡特里伊家族派遣幽暗塞伊拉氏·萨吉雷特前往<destination>扫描当地野生生态——看来这些生物同时牵动着多个高贵门阀的密谋。"
+	source "Raaqa-Puan-Uuoru"
+	destination "Raaqa-Uur-Kaav"
+	passengers 1
+	to offer
+		has "Successors: Ghosts 5: done"
+	on offer
+		conversation
+			"暮色降临，披着一袭黑袍的萨吉雷特如约来到太空港同你碰面，领你走入一间俯视着卡特里伊军舰专属停机坪的眺望厅。正当他刚要开口，远处一双维乌萨德多用途舰恰好无声降落，排斥推进器激起的强风将满地终年不绝的雨水卷向半空。"
+			"	“余已力劝卡特里伊高层信重阁下尚可再托重任，”对方说道，“时局演变至此，族长们亦不得不承认汝实属不容轻忽的要角。可还记得当年你在<planet>直面基杰拉凶兽的旧事？”"
+			choice
+				"	“记得。”"
+				"	“那种经历想忘也难。”"
+			branch kaatrij
+				has "successors kaatrij patron"
+
+			action
+				log "People" "Saajret, of Somber Sejra" "幽暗塞伊拉氏·萨吉雷特是继业者高贵门阀卡特里伊家族的一名档案官兼特殊差使。"
+			"	“余于族中之职分……约略算作档案官，”萨吉雷特徐徐说道，“专责搜集整理大流亡前先驱时期的史料、遗物与典籍。卡特里伊深信旧家园星球上那些奇异造物的实地数据眼下正当大用；既然唯独阁下能打通前往彼处的通路，”说着大度摊开双臂，“家族愿出重酬相聘，劳驾载余前去扫描取数。”"
+				goto choices
+
+			label kaatrij
+			"	“正如前番曾述，余乃一名档案官，”萨吉雷特言道，“卡特里伊认为彼星奇兽的实测档案极有研究之资；既承阁下握有往返天堑之钥，本家族自当重资延聘载余前往扫描。”"
+
+			label choices
+			choice
+				"	“刚经历连环遇袭，卡特里伊偏偏关起门来急着去扫几只花草野兽？恕我难以轻信。”"
+					to display
+						"successors: ghosts suspicion" >= 6
+					goto suspicious
+
+				"	“上次我登临那颗星球时，那里的野生动物可算不上有多好客。”"
+					to display
+						not "Successors FC3: friend to animals"
+					goto scared
+
+				"	“好吧，没问题。”"
+					to display
+						has "Successors FC3: friend to animals"
+					goto yes
+
+				"	“恕我实在不想再回那鬼地方。”"
+
+			"	萨吉雷特沉吟微鸣：“经过前番凶险，余倒早猜出汝会作此决断。也罢，就此别过。”"
+				decline
+
+			label yes
+			"	“竟答应得如此干脆？”萨吉雷特神色明显透出一丝意外，“看来前次遇险于阁下而言倒并不算如何骇人。既如此，余即刻动身整备，稍后到贵舰汇合。”"
+				accept
+
+			label scared
+			"	“诚然不必担忧，”萨吉雷特微鸣安慰，“绝无强求汝再度以身涉险之理。此番采样全属无害近观，断不致惊动基杰拉·科拉成兽起暴——阁下无须他劳，仅需担负往返飞航之责即可。”"
+				goto "final choice"
+
+			label suspicious
+			branch "kaatrij kijran"
+				has "successors kaatrij patron"
+
+			"	萨吉雷特发出一声并不算欢快的干涩笑鸣——“咕噜咕噜”两响。“兴许外人确实费解。然此类生灵于本门阀实系干系重大之旧脉——否则当年西奥埃拉又岂会重金买嘱阁下前去盗取一只？”对方微作停顿，声音放低许多，“总之于卡特里伊而言，它们自有无可替代的分量。对于此番差事，阁下意下如何？”"
+				goto "final choice"
+
+			label "kaatrij kijran"
+			"	萨吉雷特发出一声干涩低笑：“莫非忘了？此等生灵原本便是由太古卡特里伊亲手培育造就！纵处乱局危秋，回望自家旧造化之血脉岂不顺理成章？”他面庞涌过一阵捉摸不定的杂乱流光，“对于家族这一聘请，阁下究竟如何裁断？”"
+				goto "final choice"
+
+			label "final choice"
+			choice
+				"	“好吧，这趟差事我接了。”"
+				"	“我心意已决，绝不再踏回那颗行星。”"
+					decline
+
+			"	“卡特里伊闻之必当宽慰，”萨吉雷特微微欠身，“余且去收整行囊，随后便赴贵舰相会。”"
+				accept
+
+	on complete
+		conversation
+			"	你将飞船降落在昔日随西埃塞吉到访过的同一片遗迹废墟外围。景致大抵依旧，唯独历经季节流转，当年遍地翠绿枝叶今已悄然染作浅黄与丹橙。萨吉雷特换了一身剪裁略异、依然缀满口袋的黑色行装踏入你的驾驶舱；其中一条腕足挽着一枚结构带有旋转鼓轮的怪异仪器，十有八九正是专用的野外扫描探头。"
+			"	“途中余自会随时同贵舰保持通讯，”他说道，“不过此番勘探料无波折。预计约莫三小时后归返。”"
+			"	送走他之后，船舱内暂时别无他事可做，唯余漫长等候。"
+			choice
+				"	（检修飞船内部各项系统。）"
+					goto inside
+				"	（望向舱外打量周遭景物。）"
+
+			branch "friend to animals"
+				has "Successors FC3: friend to animals"
+
+			"	眼前异常静谧祥和的景色深处却暗藏一缕隐隐不安：远处几株大树树干赫然可见遭锯齿触角斜斜剖开的深痕，创口至今仍在渗出粘稠树液。转瞬之间，你瞥见一只熟悉的基杰拉·里塔幼兽从林间轻盈振翅掠过，俯身吮吸完一株灌木花蜜后，顽皮地拍打了一下满挂枯叶的小枝，震落几片落叶——不知是否恰是昔年与你照面过的同一只小家伙。"
+				goto saajret
+
+			label "friend to animals"
+			"	眼前秋意盎然的林景宁谧得出奇，渐沉的夕阳为漫山黄橙镀上一层恬淡暖金。不远处树冠间正有一只认得出模样的基杰拉·里塔幼兽轻快翻飞，刚在灌木丛吸完花蜜，又随手拍落一枝干枯秋叶玩耍——兴许正是你上回放归自由的那只小兽。"
+				goto saajret
+
+			label inside
+			branch "killed riiria"
+				or
+					has "Successors: Ghosts Myurej 4: done"
+					has "Successors: Ghosts Myurej 4: active"
+
+			"	你仔细巡检了一番<ship>各处内机系统，确认能量耦合回路尽皆稳健如常，并由衷抽空细赏了一会儿在舱罩内悄然嗡鸣运转的空间跃迁引擎——它依旧像往常一样高深莫测、深邃难解。"
+				goto saajret
+
+			label "killed riiria"
+			action
+				"successors: ghosts suspicion" ++
+			"	全面核检<ship>全船管路与模块时，你意外在一份耗能记录里捕捉到一处莫名峰值跳变，可惜根本追查不到源头与具体位置；所幸那阵异常似乎早在此前便已自行平复消弭。"
+
+			label saajret
+			"	萨吉雷特果然如约准时归返，浑身安然无恙。将器材妥善安放回专设舱室后，他走入驾驶舱向你汇报：“此行顺遂无波。”他肤表泛着一层满足静谧的波纹。然而正欲转身告退，对方却忽地止步回望，神情透出些许难得的犹疑：“错过今朝或许再无良机，容余冒昧开口一求：幽幕深处尚有另一颗昔日我族先祖曾栖居过之古星。未返卡特里伊之前，余私心切盼能亲眼踏足一瞻先人旧土……绕道之劳，余自当以私囊相酬。”"
+			choice
+				"	“好吧，这趟顺路我载你去。”"
+					goto helped
+				"	“抱歉，我只负责直接返航，私事另想他法吧。”"
+			"	萨吉雷特勉力压抑住满脸难掩的失落：“既如此……也罢。”言毕默默退下。"
+				goto end
+
+			label helped
+			action
+				set "Successors: Ghosts Helped Saajret"
+			"	萨吉雷特勉强矜持了不过一秒，随即便有一缕淡淡粉晕爬上面庞与腕足。“深谢阁下垂怜相成，舰长，”他轻声道，“那颗行星唤作奥索拉-瓦尔-马夫拉——坐标即刻发入贵舰。”"
+
+			label end
+			"	此处已无别务可滞，你即刻准备拔锚起飞。"
+
+
+
+mission "Successors: Ghosts 7a"
+	transition
+	clearance
+	name "绕道奥索拉-瓦尔-马夫拉"
+	description "应萨吉雷特私人所求，先行陪他绕道造访<stopovers>，随后再送返母星<planet>。"
+	stopover "Osolaa-Val-Mavra"
+	destination "Raaqa-Puan-Uuoru"
+	passengers 1
+	to offer
+		has "Successors: Ghosts 6: done"
+		has "Successors: Ghosts Helped Saajret"
+	on stopover
+		log "携萨吉雷特踏足先驱遗星奥索拉-瓦尔-马夫拉。他独自造访了其祖先昔日曾居住过的一座荒废古城，从故居中取出一枚数据球与一只精致木匣。"
+		conversation
+			"照萨吉雷特指点，你将<ship>降落在那颗行星赤道裂谷边缘的一处阶梯露台之上。俯瞰脚下，景致惊心动魄——头顶云絮飘落的雪花悠悠滑过无人露台与残垣，随即直坠进下方数公里深不可测的漆黑断崖深渊。萨吉雷特步至气闸与你汇合，此番换了一袭泛着柔和银辉的保暖厚装，领口垂落的数条轻盈飘带正随山风飘舞。"
+			"	“这里过去是什么地方？”你忍不住开口发问。"
+			"	一抹静谧的深蓝染过萨吉雷特面颊：“在彻底遗弃之前，原是一片环谷而建的居所与市集。”几片雪花落上他皮肤，他下意识在皑皑白雪地面试探着摆动几下腕足，“若有意同行，尽管随步——在此荒星之上，卡特里伊无须再遮掩什么。”"
+			choice
+				"	（跟他们走。）"
+				"	（静立驻足，随行察看。）"
+					goto stay
+			"	二人并肩穿行于空寂无声的古街长巷。最令你震惊莫名的是整座城市的保存完好程度——较之以往踏足过的任何先驱遗址，眼前街区简直宛如刚刚暂时空置一日，仿佛只是整城居民巧合全员外出远游！转角喷泉池畔，三台袖珍清洁机器人至今仍在勤恳绕行，赶在积雪被日光融化之前一丝不苟地清扫着沿阶。"
+			"	萨吉雷特凭记忆穿街越巷，时不时低头比对随身平板上的古城舆图。偶尔瞥见某些路标时会激得浑身闪过一阵斑斓忆色，却从不停步流连太久。最终你们拐进一座由流畅有机曲线筑成、清雅脱俗的庭院广场；萨吉雷特再次反复核对地图，终于轻叹一声宣告：“到了。”"
+			choice
+				"	“这儿究竟是什么地方？”"
+				"	“倒是片清幽动人的好去处。”"
+				"	（沉默以对，静观其变。）"
+					goto building
+
+			"	“一位家祖昔年曾在此小住数载，”对方淡淡言道，“在塞伊拉家族最后的岁月中曾属紧要人物；唯独其栖居于此之时，日后那场大劫尚未降临。”"
+
+			label building
+			"	萨吉雷特走向当中规模最大的一幢建筑，在门旁球形终端输下一串密码。正当你举步欲随同入内时，对方温和抬腕拦阻：“最后这一段，望准许余独自步入。”说完朝门外一尊高石凳示意。"
+			"	你在广场长凳静候了约莫半个时辰，凝神看着轻雪纷纷扬扬覆盖过荒芜广场与断崖露台。待萨吉雷特重新步出大门，怀中珍重托着一枚数据球与一只袖珍木匣——面庞映着一种难以解读的奇特杂色。"
+			choice
+				"	“取完要紧之物了？准备返程么？”"
+				"	“你在里面找到了什么？”"
+					goto nosy
+			"	他轻吟一声作答：“正是，所需尽皆到手——深感舰长宽容成全，此事余铭记在心。”"
+				goto end
+
+			label nosy
+			"	他轻声长吟：“既有昔年希冀之物，亦有生平最惧怕之真相……世事岂非往往如是相伴而生？”他脸上晦明不定的微光渐次隐去，“所欲之物既得，深感阁下成全之厚谊。”"
+				goto end
+
+			label stay
+			"	萨吉雷特舒展腕足先行告退，言称入夜前定当准时返回。送别他后，你例行检视了一番全舰工况，随后便靠在舱畔静览雪景，看蓬松雪花渐渐积满<ship>外壳每一道接缝。"
+			"	一两个小时后，萨吉雷特准时归返，怀里妥帖抱回一枚数据球与一只雕工极其繁复精致的小木匣。“此番所愿大抵皆已得偿，”他望着你，面颊闪过一抹无法辨明的微妙色彩，“多谢成全。”"
+
+			label end
+			"	二人分别收拾妥当行装，准备拔锚启程返航。"
+	on complete
+		log "萨吉雷特讲述了一段往事：擅长绝佳拟态潜伏的成年基杰拉·科拉猛兽曾在久远以前潜入卡特里伊家族严防死守的基地——话音里仿佛暗指某人不妨效仿一二。"
+		payment 220000
+		conversation "saajret returns"
+		event "successors: ghosts cloak prompt delay" 30
+		"Successors: Ghosts Saajret Forgiveness" -- # Decreases as Saajret learns more about their personal past.
+
+
+
+mission "Successors: Ghosts 7b"
+	transition
+	clearance
+	name "返回<planet>"
+	description "既回绝了萨吉雷特绕道之请，即刻径直护送其返回母星<planet>。"
+	destination "Raaqa-Puan-Uuoru"
+	passengers 1
+	to offer
+		has "Successors: Ghosts 6: done"
+		not "Successors: Ghosts Helped Saajret"
+	on complete
+		log "萨吉雷特讲述了一段往事：擅长绝佳拟态潜伏的成年基杰拉·科拉猛兽曾在久远以前潜入卡特里伊家族严防死守的基地——话音里仿佛暗指某人不妨效仿一二。"
+		payment 140000
+		conversation "saajret returns"
+		event "successors: ghosts cloak prompt delay" 30
+		"Successors: Ghosts Saajret Forgiveness" ++
+		"Successors: Ghosts Saajret Openness" --
+
+
+
+conversation "saajret returns"
+	"	你的飞船再次滑过浓郁晨雾，稳稳落进<planet>太空港。萨吉雷特早已先行步出舱外在坪畔迎候，告知采集的数据已提前发回家族总部并再度致谢。"
+	branch helped
+		has "Successors: Ghosts Helped Saajret"
+	"	对方告知卡特里伊家族即将向你账户划拨<payment>信用点酬金。"
+		goto secret
+
+	label helped
+	"	对方告知卡特里伊家族正按例拨付140000信用点，随后顺手另塞来一枚内含80000信用点额外私酬的小芯片。"
+
+	label secret
+	"	正当萨吉雷特驻足凝望一名地勤将输油管接上<ship>舷侧之时，对方神情倏然一变，皮肤骤然迸发出一抹近乎狂怒的烈橙星火！“舰长，”他猛然压低嗓音开口，“余曾风闻，阁下昔年亦亲身领教过可怖之‘基杰拉·科拉’成兽狩猎手法？”"
+	choice
+		"	“你说什么？”"
+		"	“其实，切身领教得甚至有点太近了。”"
+	"	那抹耀眼流光依旧在他体表跳动闪烁：“何等瑰丽奇兽，岂非令世人仰叹？天生精通光学迷彩拟态，纵是世间最敏锐之侦察目光亦难窥破——直至紧逼猎物咫尺，方露爪牙！早年卡特里伊初育基杰拉之世，便曾有几头隐蔽功力炉火纯青之巨兽悄然溜进我方严防把守的气象控制高塔！”他话锋陡然微妙一顿，“或许若有要紧去处不便露迹，师法彼辈行藏亦未尝不可。”说话间他若有所指地抬眸望向天穹——浓云缝隙后正隐约露出几颗繁星微光。"
+	choice
+		"	“你为什么要跟我讲这段往事？”"
+		"	“你是不是在暗中暗示什么？”"
+			goto foolish
+	"	萨吉雷特肤表光华渐渐沉熄，眼眸流露一丝戏谑笑意：“余乃档案官——不过平素嗜好几段好故事罢了。”"
+		goto end
+
+	label foolish
+	"	他脸上闪烁的光芒炽烈了一瞬，旋即归于平静：“不过是个档案官自娱自乐的无稽闲谈罢了。”"
+
+	label end
+	"	对方转回视线望向太空港：“后会有期，<first> <last>。”"
+
+
+
+mission "Successors: Ghosts Cloak Prompt"
+	landing
+	name "探察<planet>"
+	description "萨吉雷特那番晦涩话语，或许正在暗示调查卡特里伊家族设在<planet>秘密基地的途径——不妨动用具备隐形能力的飞船强行绕过封锁一探究竟。"
+	destination "Qasa-Sija-Iri"
+	source
+		attributes successor
+		not attributes uninhabited crime
+	to offer
+		has "event: successors: ghosts cloak prompt delay"
+		not "Successors: Ghosts 8: offered"
+	on offer
+		conversation
+			"你在<origin>太空港里踱步活动筋骨，观察来往进出的各型船只与穿梭其中的各色继业者。在许多方面这里与人类星域颇为神似，唯独继业者兴建与运转太空港时的优雅效率，无声诉说着这支星际文明远比人类更为漫长的底蕴。"
+			"	不过世间万象总有相通之处——譬如头顶突然发出一声婉转啼鸣的新闻投影幕。你顺势驻足瞥了一眼：播报正演练沙萨-维拉-奥鲁塞内克基地遇袭的推演过程——一泓液态金属自幕面流出，化作几艘微缩武伊莱特编队掠过画面开火倾泻弹幕，投弹完毕又瞬间开启隐形、身形在波纹中淡散化作液银回流幕布。"
+			"	正当播音员沉声评述隐形技术的历史沿革之际，你脑海骤然电光石火般一闪：猛然忆起萨吉雷特临别前那段关于基杰拉·科拉潜行伪装的寓言——再联想到卡特里伊对<planet>的铁桶封锁，岂非分明在暗中指点一条潜入其秘密基地的明路？那颗卫星大气极尽稀薄，纵使卡特里伊架设了严密扫描阵，一艘开着隐形的飞船仍大有机会悄无声息贴近地表。"
+				accept
+
+
+
+mission "Successors: Ghosts 8"
+	landing
+	source "Qasa-Sija-Iri"
+	to offer
+		or
+			has "Successors: Ghosts 7a: done"
+			has "Successors: Ghosts 7b: done"
+	on offer
+		conversation
+			"驶近<origin>轨道时，你清晰望见卡特里伊家族重兵把守着星球表面，持续扫描并截击一切企图靠近降落的船只。"
+			choice
+				"	（启动隐形。）"
+					to activate
+						has "flagship attribute: cloak"
+					goto cloaked
+				"	（继续下降。）"
+				"	（离开。）"
+					depart
+			"	<ship>迅速暴露在卡特里伊巡逻雷达之下，敌火警告随即锁死航线，迫使你只能仓皇拉升退回轨道以免船毁人亡。"
+				depart
+			label cloaked
+			action
+				set "successors: ghosts seen quarg"
+			"	隐形发生器启动，<ship>的船壳表面泛起一丝微澜并彻底隐去踪迹；几秒过后，事实证明环绕近乎真空卫星游弋的卡特里伊战舰丝毫未能察觉你的渗透。虽须极度缓慢地下降以免惊动稀薄尘埃，你终究悄然悬停在那片沙海之上——正对着卡特里伊苦心遮掩、却已彻底显露真容的那座地下基地。"
+			"	正如同此前新闻投影所见，它的外廓是一个半径绵延数公里的巨型圆阵。虽然那股诡异闪烁早已平息、部分破口亦显修补痕迹，大面积创痕仍触目惊心，受损区段显然尚在加紧抢修——印有卡特里伊舰籍徽记的运输船频频降落在临时停机坪上，卸下成山物资，其中有熟悉的建材，也有叫不出名堂的奇特器械。"
+			"	然而最令你心神剧震的，却是在基地损毁断口内部赫然显露出的一片幽暗金属结构与熟悉紫光——虽不敢百分百断言，但那分明酷似夸格族的造物工艺！兴许夸格人自己，便能替这连串诡谲迷局给出答案。"
+			"	刚看清这一幕没多久，远处沙漠卷起一阵细微沙暴；趁扬沙撞上隐形船壳抹出无沙空洞暴露行踪前，你赶紧拉起<ship>悄然撤回高空轨道。"
+				flee
+
+	on decline
+		log "在隐形掩护下潜近卡萨-西贾-伊里表面基地。其内构竟神似夸格建筑风格——兴许夸格人能解开继业者近来变故的背后真相。"
+
+
+
+mission "Successors: Ghosts 9"
+	landing
+	source
+		attributes "human quarg" "hai quarg"
+	to offer
+		has "successors: ghosts seen quarg"
+	on offer
+		conversation
+			"你决定现在就向此地的夸格族人打探他们设在继业者卫星卡萨-西贾-伊里的秘密基地吗？"
+			choice
+				"	（如实汇报。）"
+				"	（暂且按兵不动。）"
+					defer
+			"	尽管以往碰到的每位夸格族在解答问题时看似毫无区别，你却花费了数分钟才找到一个似乎确实知悉内情、愿予回应的个体。待你重述了一遍方才所见，它缓缓眨了眨眼，以比平时更为迟缓深沉的语调开口："
+			"	“原来如此，”它沉声道，“你揭破了吾等在此星系隐守的一大秘辛。你的猜想并未出错——那颗卫星上的基地确属我夸格族所有。当年那个愚妄族群自食苦果之后，我夸格族实不忍任其自生自灭、全然脱离照看；然又不敢公然驻守其侧，唯恐再度撩拨起彼等炽盛野心与妒火。故而我族不建环世，不立巨站，亦不开明邑——唯在暗中筑此一隅微小……哨所，默默守望米亚拉一族。”"
+			"	你忍不住出声插言：“‘米亚拉’？你们是在说继业者吗？”"
+			"	夸格微微咀嚼着这个称呼：“在改称‘继业者’之前，彼等原名便是米亚拉。莫非如今已如此沉溺于追缅昔日荣光，连旧名亦渐渐尘封么？”它胸腔滚过一阵犹如远方闷雷的低响，“想来你心头积满疑问。”"
+			choice
+				"	“当年他们究竟对自己干了什么？难道造出了某种毁天灭地的终极兵器？”"
+					goto what
+				"	“我原以为像你们夸格这样讲究堂皇正大、不太会干这种躲躲藏藏的勾当。”"
+					goto hiding
+
+			label what
+			"	“并非兵器，”夸格缓缓否认，“既然你能孤身入此疆界，足见你已寻获——或窃得——不受阻滞畅行诸星之密匙。远古之前，德拉克率先参破彼秘；历经漫长岁月后，始转授于吾夸格一族，借以护持银河泰和。直至仅在人类数千年之前，米亚拉亦独自摸索到了门径。”夸格慢悠悠合了合眼帘，庞大身躯仿佛被无边哀愁压弯了几分。"
+			"	“然则彼等发掘所得既非德拉克所传正道，亦非科拉斯连年鏖战之中犹存其妙之美艺——那是一桩崭新而致命的危险祸胎！初时诚然赐予彼等前所未有之自由翱翔；可短短数年之后，恶果便暴露无遗：它生生撕裂群星之脉、斩断星辰间一切连结、令战舰迷失于虚无，将原本繁茂葱郁的母星疆土尽数焚为焦土余烬。”"
+			choice
+				"	“你们当年为何袖手旁观，任由他们造出如此具毁灭性的技术？”"
+					goto allow
+				"	“你们又是怎么做到在那里悄无声息潜伏了整整一千五百年之久？”"
+					goto hiding
+
+			label allow
+			"	“彼时米亚拉正立在伟大蜕变之崖畔——久年分崩渐趋弥合，已开始厌倦血腥无常之兵祸，转而倾心探索寰宇、珍护他族艺文。”夸格说着，语气在最后几字陡然沉重，“吾族曾寄望……假以时日，彼等或许能蜕变为如吾等一般之诸界守望者与众生益友。正是这份殷切期盼，蒙蔽了吾等当日之明断。”"
+			choice
+				"	“很难想象他们当年居然也曾有过那般团结一心的时代。”"
+				"	“你们竟曾将他们视作足以与夸格比肩的同道？”"
+			"	一抹极深沉的追思浮过夸格神色，转瞬又化作平淡无波：“彼时米亚拉犹如……初窥成人世事责任之幼子——固然犹怀狡黠与傲气，胸中却已悄然抽萌出超越自身狭隘私虑、俯察天地之新芽。”"
+			choice
+				"	“既如此，你们当年究竟如何长久瞒过他们耳目的？”"
+
+			label hiding
+			"	“藏形匿迹确非吾族天性，”夸格直言，“遍览寰宇，吾等从未对他族行过如此遮掩。唯独当日事变猝起，其门阀中有一家清醒过来，毅然选择同我族携手抢救族群香火——那一族素精光影迷障奇术，遂慨然献出秘藏隐形器，代吾族掩蔽行藏。”"
+				goto end
+
+			label end
+			"	“然眼下最令吾心忧者，”夸格叹息，“非他，乃此哨所终究公诸于众！昔日吾等甘冒骂名、自绝于米亚拉前，强收其珍器、联手忠正之士拆毁彼等旧建并封存隔离，无非恐其来日重蹈旧妄。今朝伪装既破，难保不迫使米亚拉愈发背离本心、彻底摧毁流亡数世纪方才攒下之些微复元之功……纵使昔错在彼，斯局依然令吾扼腕深叹。”"
+			"	言罢，夸格朝你微一欠身致意：“保重了，舰长。”随即迈开步履悄然远去。"
+				decline
+
+	on decline
+		set "successors: myiara name"
+		log "与夸格族对谈后得知：自先驱崩溃以来，夸格一直在卡萨-西贾-伊里维护着一座秘密监视前哨站，而卡特里伊家族正是长期暗中协助他们掩护隐匿的盟友。"
+		log "Factions" "Successors" "继业者的真正族名为“米亚拉”，只是自旧帝国崩塌之后，这一称号已渐渐鲜为后世所道。"
+
+
+
+mission "Successors: Ghosts 10"
+	landing
+	name "赴会卡特里伊家族"
+	description "既与卡特里伊家族缔结秘盟，遂随其一艘主力军舰一同前往位于<destination>的秘密总坛。"
+	source
+		government "Successor" "New Houses"
+	destination "Qasa-Sija-Iri"
+	to offer
+		has "Successors: Ghosts 9: declined"
+		has "successors: ghosts dealt with aqrabe"
+	on offer
+		conversation
+			"刚步下自己飞船，你便敏锐留意到太空港另一侧降落了一艘涂装卡特里伊徽记的塞伊泰吉载机重舰，一队全副武装的继业者士兵随即鱼贯而出。他们径直走至你座舰停机坪外围，持枪肃立成阵迎候。"
+			"	“<first> <last>舰长，”领队军官上前一步，“吾等奉命请阁下即刻随同前往。”"
+			choice
+				"	“找我究竟为了什么事？”"
+					goto purpose
+				"	“要是我拒绝跟你们走呢？”"
+			"	“那怕绝非明智之举，”军官平静回应，“相信阁下必能体察轻重？”"
+				goto interrogation
+
+			label purpose
+			"	“卡特里伊高层欲亲询阁下几句，”领队军官沉声作答，“亦欲听取阁下自辩。”"
+
+			label interrogation
+			"	眼下显然毫无推拒余地，你只得随着军官队伍步入对方战舰；进舱后卫兵立即收缴了你的随身佩枪，随即将你带入一间幽暗内舱。两名士兵寸步不离守在门侧，其余人员各司其职奔忙在外；直至将近一小时后，门扉方才再次开启，一名身形尤其修长的继业者步入室内，锐利目光犹如实质般将你从头到脚审视一番。"
+			"	“<first> <last>舰长，”来者冷峻发问，“阁下这身隐形奇技，究自何处得来？”"
+			choice
+				"	“它源自距离这里极遥远的另一个文明社会。”"
+				"	“是我母邦的人类政府转赠予我的；据说当年他们从某艘外星货船残骸里偶然拆获。”"
+					to display
+						has "outfit (all): Cloaking Device"
+			"	“这么说，并非出自我继业者星域内部某个门阀暗中私授？”"
+			"	“绝无此事。”你坦然答道。那名继业者明显微微松了一口气。“吾等自当派员登临贵舰彻查印证，”对方颔首，“唯就目前而言，余尚愿信汝未尝扯谎。”"
+			branch "cloaks"
+				has "flagship attribute: cloak"
+
+			choice
+				"	“那你们怕是要白费工夫——我此刻驾驶的这艘船压根没有隐形能力。”"
+			"	那名继业者饶有兴味地再度打量了你两眼：“颇为玄奇。然无妨——调阅先期进港记录自可核实无误。”"
+
+			label cloaks
+			"	片刻沉吟后，主审官微微前倾压低重心，身后的卫士登时绷直身形严阵以待。“既已洞悉吾族与夸格族之秘约，眼下不得不议定如何处置阁下，”对方语气不容置疑，“汝当体察此等内情万不可泄漏于众人耳目——并非所有门阀及其子民，皆愿以友睦之心看待夸格族。”"
+			choice
+				"	“我绝无将你们这个秘密四处宣扬的打算。”"
+					goto discreet
+				"	“想叫我守口如瓶倒也不难——只要价码公道。”"
+					goto blackmail
+				"	“民众本就有权知晓这些掩盖在暗处的真相。”"
+
+			"	“或许终有一日真相自会大白，唯独今日断不容由汝或余擅专。当下大局动荡如累卵，万不可轻易引爆此等秘辛。”说着他朝你伸出一腕，“不过，卡特里伊愿予阁下另择一条坦途：正式缔结宗主效忠盟约，跻身本族核心密议之列，受领吾家恩荫赏赐；作为回报，自然亦须恪守门阀诸律——包括永守沉默之誓。”"
+			choice
+				"	“西奥埃拉家族对这等安排作何感想？”"
+					to display
+						has "successors sioeora patron"
+					goto sioeora
+				"	“你所说的‘正式效忠’，具体都要承担些什么？”"
+					goto details
+				"	“只要终于能替我解开眼前这团谜雾，我同意。”"
+					goto yes
+				"	“免谈——我不愿为了替你们遮丑而去编造谎言。”"
+					goto no
+
+			label blackmail
+			"	“言语轻狂乃取祸之道，舰长，”对方冷冷警告，全身肤色依旧沉作一潭死寂灰蓝，“即便如此，卡特里伊仍愿予阁下另一条明路：正式加盟效忠本门阀，由此获准洞悉核心机密并受领厚赏；当然亦须受制于门阀法度，其中首要便是守口如瓶。此番条件，可足酬阁下之劳？”"
+			choice
+				"	“西奥埃拉家族对这等安排作何感想？”"
+					to display
+						has "successors sioeora patron"
+					goto sioeora
+				"	“加入你们具体会牵涉哪些权责义务？”"
+					goto details
+				"	“只要终于能替我解开眼前这团谜雾，我同意。”"
+					goto yes
+				"	“算了，我看我还是老实赚真金白银的信用点稳妥。”"
+					goto no
+
+			label discreet
+			action
+				set "Successors: Ghosts: discreet"
+			"	“极为明智识趣，舰长，”对方略表赞许，“唯恕吾等难仅凭口舌空诺便放心交底。故而卡特里伊愿抛出一份实实在在之盟契：正式吸纳阁下入彀，准予步入核心秘境并获丰厚赐予；相应地，汝亦当恪遵门阀戒律与沉默令约。此举于彼于此，当属双赢之策。”"
+			choice
+				"	“西奥埃拉家族对这等安排作何感想？”"
+					to display
+						has "successors sioeora patron"
+					goto sioeora
+				"	“加入你们具体会牵涉哪些权责义务？”"
+					goto details
+				"	“只要终于能替我解开眼前这团谜雾，我同意。”"
+					goto yes
+				"	“不了，我更偏爱维持不受束缚的自由身。”"
+					goto no
+
+			label sioeora
+			"	几星炽烈焦黄斑纹骤然绽现在那名继业者面上，话语间隐约透出几分快意：“西奥埃拉若惊觉苦心笼络之英才落入他手，少不得懊恼顿足！惜乎其动作到底太慢了些。不知阁下于吾族所呈诚意意下如何？”"
+			choice
+				"	“好吧，这趟差事我接了。”"
+					goto yes
+				"	“抱歉，我不想比眼下陷得更深了。”"
+					goto no
+
+			label details
+			"	“阁下将正式受封为卡特里伊家族之外姓骑士附庸——由此可自由进出我族军民要塞，奉门阀律令行事，更获授私掠战契特许，代表本家迎击征讨敌寇。汝照旧保有穿梭寰宇、远走他方星海之充分自由；唯每当往来继业者星域，卡特里伊便是汝名正言顺之归属母港。”"
+			choice
+				"	“好吧，我接受这个条件。”"
+					goto yes
+				"	“抱歉，我不想比眼下陷得更深了。”"
+					goto no
+
+			label yes
+			action
+				set "successors kaatrij vassal"
+				event "successors: ghosts unrestrict"
+				"reputation: House Kaatrij" >?= 2
+			"	“极佳，”那名继业者终于露出满意神色，“既如此，请即随余等亲临万端风波之起点——即我族设于<planet>之基地。届时诸般积压在心之困惑，自当一一为你揭晓。”"
+				accept
+
+			label no
+			branch "was discreet"
+				has "Successors: Ghosts: discreet"
+
+			"	“实乃遗憾之至。”主审官冷漠地轻甩了一下腕足；身后一名士兵闻声瞬间抬起磁轨步枪！你本能地一把摸向腰间佩枪——刚想起武器早在一刻钟前便遭缴械，灼热高速穿甲弹丸已无情洞穿了你的身躯。"
+				die
+
+			label "was discreet"
+			"	主审官深沉凝视了你片刻：“望阁下三思后行，舰长。于吾族天地之间，汝口中那所谓‘自由独立掮客’实在难有立足通途。今日递出的这份阶梯，错过便永不再来。”"
+			choice
+				"	“也罢——既然除此之外再无前路，我便接下吧。”"
+					goto yes
+				"	“不，我主意已决，绝不效忠你们。”"
+
+			action
+				set "successors free agent" # This doesn't do anything now, but if Ghosts is ever expanded to let the player character ally with other Houses, this tag would be useful to have.
+			"	“实乃一大憾事，”那名继业者长叹一声，“不过只要阁下严守已闻秘辛、且永不与本门阀为敌，卡特里伊尚不至于出手阻挠去路。”对方顿住片刻，通体皮肤刹那绽放出惊心动魄的艳烈色彩，“唯愿阁下日后勿令吾等追悔今日这份宽宥！”"
+			"	他抬腕朝房门一挥，两侧卫兵闻讯让开通道。待你独自步出那艘塞伊泰吉载机重舰、步行走回自己飞船停机坪时，那艘战舰悄然起飞离港，留给你冷清却仍属自由之身。"
+				decline
+
+	npc save
+		government `House Kaatrij`
+		personality launching heroic escort
+		ship "Seiitej" "Diri, Defiant Nnesa"
+
+	on complete
+		log "正式受封成为卡特里伊家族的外姓附庸，既肩负保密效忠之责，亦享家族相应恩典。"
+		log "People" "Kampa" "卡特里伊家族一名核心舰队指挥官，亦是追查并誓欲向卡萨-西贾-伊里基地袭击者复仇雪恨的主力干将。"
+		conversation
+			"你再次降落于这颗尘埃弥漫的卫星之上——只是这一次手握正式通行授权，再无防空拦截。昔日见过的巨型环状建筑此刻竟杳无踪影；待依照坐标降落临近之时，沙海表层忽然无声裂开一道闪烁光幕门户，显露藏于地下的宏伟泊位！待<ship>落定舱底，头顶沙幕随之轰然合拢，将外界彻底隔绝。伴随引擎深沉低鸣与一瞬微弱失重感，整座着陆平台直坠地壳深处；直到彻底停稳，地勤方才放行让你在卡特里伊士兵护送下离舰。"
+			"	这座地下设施内部装潢同你造访过的所有继业者太空港皆大不相同：虽然核心设备大多仍依循继业者——抑或夸格族口中的“米亚拉”——工艺体系打造，整座建筑的审美风貌却分明深染夸格族烙印。尽管往来宽阔厅廊的主体依旧是继业者官兵，每隔片刻便能望见一尊庞大夸格族人迈着修长四肢从走廊深处稳步掠过。"
+			"	护卫队伍最终止步于一扇莹白光洁的门扉外，抬手示意你自己推门入内。"
+			choice
+				"	（迈步走入。）"
+					goto inside
+				"	（询问门后有何等候。）"
+			"	领队卫兵一言不发，只加重力度再度朝门扉比划了一下。会意之下，你径直推门走入。"
+
+			label inside
+			"	门后静立着三道身影：其一正是审讯过你的那位高大继业者，其二则是熟人萨吉雷特，而居高临下俯视全场的第三尊正是夸格族成员。门开的瞬间三双目光齐聚于你——两名继业者优雅舒展腕足施礼，那名夸格族只是沉默注视。"
+			"	“<last>舰长，喜迎加盟，”率先开口的正是最初那位审讯官，“记忆中吾辈尚未正式通名——余乃坎帕，统御卡特里伊麾下一支主力舰队。至于幽暗塞伊拉氏·萨吉雷特，阁下自然早已熟稔。”闻言萨吉雷特略微欠身，皮肤泛起柔和微芒。“汝刚一入彀，手头已有诸多急务亟待托付；然在正式受命之前，还须先循古仪定下名分。”"
+			"	他取出一枚质感偏凉的数据球递入你手心。“一旦应诺接印，汝即与卡特里伊永结臣属名分——自此本族期汝尽忠相助、缄口守秘；而汝亦得依约享有一应权柄特权。可愿立誓成盟？”"
+			choice
+				"	“我愿意。”"
+					goto yes
+				"	“也许我答应得太过草率了……”"
+					goto uncertain
+				"	“这是否意味着你们从此愿向我出售战舰与重武器了？”"
+
+			"	一缕莫辨究竟是莞尔抑或戒慎的奇异色泽自坎帕面上掠过：“依礼本应如此……可惜兵器外流事涉先祖条约禁令。趁着外界各方尚且不知阁下已秘密入幕之际，卡特里伊暂且须保留这份权宜。”"
+			choice
+				"	“好吧，我正式应允立誓。”"
+					goto yes
+				"	“也许我答应得太过草率了……”"
+
+			label uncertain
+			"	“既已踏足此等秘境，舰长，口头上早同落印无异……此刻你早已无路可退。”"
+			choice
+				"	“既然如此，我也只有认了。”"
+
+			label yes
+			"	掌中那枚数据球瞬间迸亮绚丽微芒，录定你的应诺。“大礼既成，”坎帕朗声宣告，“欢迎入幕卡特里伊家族。”坎帕与萨吉雷特再度齐齐低首致礼，唯独一旁的夸格族依然巍然不动。“本族诸般重地自此渐次向汝敞开，大可从容游观。整备就绪时，即往此处太空港找萨吉雷特领受第一桩正任差遣。”"
+			choice
+				"	“你们先前承诺过，到此自会替我解答所有疑惑。”"
+				"	（沉默以对，静观其变。）"
+					goto end
+
+			"	“善，”坎帕颔首，“有疑尽管直问。”"
+			label questions
+			choice
+				"	“眼下再无其他问题了。”"
+					to display
+						has "Successors: attack"
+						has "Successors: drone"
+						has "Successors: seineq"
+						has "Successors: cloak"
+						has "Successors: quarg"
+					goto end
+				"	“你们可已查明究是何人袭击了这座基地？”"
+					to display
+						not "Successors: attack"
+					goto attack
+				"	“游弋在先驱星域的那些无人战舰，是否也受你们暗中指使？”"
+					to display
+						not "Successors: drone"
+					goto drone
+				"	“你们同夸格族之间到底维系着怎样的秘密盟约？”"
+					to display
+						not "Successors: quarg"
+					goto quarg
+				"	“你们手里究竟暗藏了多少隐形技术？”"
+					to display
+						not "Successors: cloak"
+						has "Successors: attack"
+					goto cloak
+				"	“袭击塞内克基地那一役，真是你们干的吗？”"
+					to display
+						has "Successors: attack"
+						has "Successors: drone"
+						has "Successors: cloak"
+						not "Successors: seineq"
+					goto seineq
+
+			label attack
+			action
+				set "Successors: attack"
+			"	“下手者必出某座高贵门阀，唯独至今仍难钉死确凿真凶。”坎帕沉思片刻，“诸家或多或少皆自旧帝国崩塌时期偷藏下若干传世古战舰，平日深锁金库极少动用——盖此类瑰宝绝不值当折损于内耗私斗。偏偏此番居然有人悍然祭出其中一艘强袭卫星、屠戮数百生灵，只为掠夺区区一具隐形装置……而今那贼船更得以凭空隐形四处横行！”"
+				goto questions
+
+			label seineq
+			action
+				set "Successors: seineq"
+			"	坎帕停住语声，以洞察秋毫的目光牢牢盯着你：“此问实属正理。答曰：非也，袭扰塞内克者绝非卡特里伊！自吾家隐形器遭窃之刻起，那潜藏暗影之贼便已握尽栽赃铁证——大可公然披挂历来唯有吾族独擅之徽记肆意行凶，嫁祸于人！”"
+				goto questions
+
+			label drone
+			action
+				set "Successors: drone"
+			"	坎帕皮肤漾过一抹苦涩讥嘲的波纹：“亦不尽然。那批造物乃太古末次门阀大战时阿克拉贝家一名大胆奇才所造、原献予古卡特里伊之盟助——当被强拆去那套曾教吾辈胜果反成苦果的禁忌推进器后，那批自主战舰便化作漫游死城、死守故国废墟秘藏的孤魂。”"
+				goto questions
+
+			label cloak
+			action
+				set "Successors: cloak"
+			"	“确数实难尽泄，”坎帕淡淡回绝，“唯独阁下此前替阿克拉贝取回恒星金属一役，确已暗中替我族添了大助。”"
+				goto questions
+			
+			label quarg
+			action
+				set "Successors: quarg"
+			"	“吾辈不敢妄自同夸格族并论智德，”坎帕缓声言道，“然爱惜同胞血脉、不忍坐视自身文明覆灭之愿，二者相通。夸格借重吾族隐形妙法与荒漠秘土蔽身守望；我方则以此换得其高远谋断暨危急时些许关键物资支援。”"
+				goto questions
+
+			label next
+			action
+				clear "Successors: attack"
+				clear "Successors: drone"
+				clear "Successors: seineq"
+				clear "Successors: cloak"
+				clear "Successors: quarg"
+
+			label end
+			"	言毕坎帕转身步出密室，神思似有所属的萨吉雷特随后亦匆匆退场。正当你同样转身欲外出察看基地风光时，始终缄默旁观的那名夸格族忽然开口拦住了你——响起的是字正腔圆的人类语言：“你以为宇宙丝线最终必将收拢归一么？或许在存在本源之中，原就深恶那般绝对割裂之境。”它发出一阵浑厚低沉犹如地动般的自然吟响，“去吧。萨吉雷特已在太空港相候。”"
+
+	on fail
+		dialog phrase "successor ghosts story failed"
+
+
+
+mission "Successors: Ghosts 11"
+	name "探查卡特里伊档案馆"
+	description "陪同萨吉雷特前往<planet stopovers>查阅卡特里伊家族的一座域外密档库，完成后护送其返回<planet>。"
+	source "Qasa-Sija-Iri"
+	stopover "Kasi-Osolaa-Sossa"
+	passengers 1
+	to offer
+		has "Successors: Ghosts 10: done"
+	on offer
+		conversation
+			"萨吉雷特在一间能俯瞰你座舰泊位的高厅迎候着你，此番重换上那身缀满收纳袋的黑色行袍；见你步近，温和鞠躬致意。"
+			choice
+				"	“此行我们要去办什么事？”"
+					goto task
+				"	“这些天别来无恙？”"
+			branch helped
+				has "Successors: Ghosts 7a: done"
+
+			"	萨吉雷特微鸣回应，满身跃动着若有所思的繁杂斑纹：“尚称安泰，足堪专心应对当前重任。”他略微收敛神态摆正身姿。"
+				goto task
+
+			label helped
+			"	萨吉雷特轻鸣回应，体表掠过忧思光彩：“尚称康健，正宜专注眼前正途。仍要再谢阁下前番成全余踏寻故土之私愿——那份余韵至今未曾消散。”他轻摇了摇头，再度对你深深施礼。"
+
+			label task
+			"	“自先驱年代以降，卡特里伊曾在疆外偏远星辰修筑了数座秘密档案馆。余心中拟好了一条排查思路，欲往<planet stopovers>密档一探究竟——不知可愿载余一行？”"
+			choice
+				"	“你究竟摸到了哪条排查方向？”"
+				"	“我现在暂时腾不开身。”"
+					defer
+
+			"	萨吉雷特点点头：“坎帕深信强袭我方基地者必属某家压箱底传世古舰。倘能将遇袭时残存扫描特征，同先驱大流亡前各型古战舰设计实录比对排查——兴许便能锁死究竟是哪一条战舰行凶，从而顺藤摸瓜揪出幕后元凶门阀！”"
+			choice
+				"	“好，我们这就出发。”"
+					accept
+				"	“我现在暂时腾不开身。”"
+					defer
+
+	on stopover
+		"Successors: Ghosts Saajret Forgiveness" ++
+		conversation
+			"按萨吉雷特指引，你将飞船降落在星球广袤林海深处一座几乎隐埋于地下的小型哨所旁。两名哨兵迎在入口；萨吉雷特取出一枚微型芯片嵌入门旁读取槽内接受扫描光束核验，完毕后卫兵随即便摆手放行入内。"
+			"	出乎意料的是，这座秘档库按继业者标准堪称简朴无比——似乎当年全数经费皆砸进了外层重甲防爆而非奢华装饰。两人穿行于排排高大储柜之间，每具储舱内部皆以静谧沸腾的液态金属悬浮封存着数千枚独立数据球。萨吉雷特在一处标有“1620年至1636年档”区角的终端台前驻步；忙碌几分钟后，邻近一座金属液浴槽内随即咕嘟冒泡浮出数枚晶莹数据球。"
+			"	萨吉雷特逐一将数据球接入主机终端，你站在肩后静观他调阅档卷——屏幕闪过的大抵是那个时代诸型战舰的结构简图暨缔造工程名师小传。渐渐地，萨吉雷特面颊浮现出迷惑不解的杂乱斑点。"
+			choice
+				"	“可是什么？”"
+				"	“找到你要查的线索了吗？”"
+			"	萨吉雷特沉吟片刻：“据本家所录秘史，当年先驱溃败之际经虫洞偷运过境之传世古战舰共二十三艘。其中属于瓦尔基亚拉王舰级高速巡洋巨舰者凡六艘——依我方遇袭传感残纹筛查，真正吻合特征者唯余三舰：分别名为阿拉西-伊-卢阿、伊贾赫蒂-科拉、以及阿霍斯-伊特兰。”"
+			choice
+				"	“你可知道这三艘王舰当年各自隶属哪个家族？”"
+				"	“莫非再无办法分辨出其中究竟哪一艘才是袭击真凶？”"
+			"	“麻烦恰在于此，”萨吉雷特叹息，“当年末次门阀混战之际，这三舰原系为联合战线同铸共御之作；待溃败解体偷运入此境时，早已分属不同门阀暗中私藏——究归哪家秘窖，今实难理清。悬案犹浓。”"
+			choice
+				"	“这里顺便存有那些幽灵无人战舰的档案吗？”"
+				"	“看来得先赶回去从长计议了。”"
+					goto end
+
+			"	“所言甚善，舰长。”萨吉雷特体表闪过一丝难以读懂的微妙情愫，随即返身操作终端，先将部分人物传记档卷拷入随身数据球，旋即又检索出一份相关舰型研制总卷一并转存下载。"
+			"	原来那些无人战舰竟出自一名叫作‘雷斯贾’的米亚拉名匠之手——当年老阿克拉贝家最为倚重的传奇造船宗师。最初设计原本配属小型精锐舰员驾驭；可自雷斯贾暴毙（显系遭人毒杀）之后，该型舰船尽遭强改换装无人核心与自动维修系统——先充当绝地殿后弃子，终沦作至今犹游荡在先驱死域的冷酷防御孤魂。"
+			"	相关生平密档已录入你的个人航行日志。"
+
+			action
+				"Successors: Ghosts Saajret Forgiveness" -= 2
+				set "successors: ghosts resja biography"
+				log "People" "Resja" "雷斯贾曾是先驱米亚拉帝国末期（约公元1600年左右）赫赫有名的天才工程宗师与造舰大师。游荡在先驱废域中那些原本载人、后因其在遭毒杀后被改装成自动无人战舰的凶悍舰队，正是由他一手缔造。"
+
+			label end
+			"	见萨吉雷特满意地确信此间已无更多可挖之料，两人随即便转身返回馆外停泊的<ship>。"
+
+	on complete
+		dialog "萨吉雷特致谢载行之劳，并约定待他先向卡特里伊军方长官呈报这批秘档后再于太空港战术议室碰面。"
+
+	on fail
+		dialog phrase "successor ghosts story failed"
+
+
+
+mission "Successors: Ghosts 12"
+	name "接收秘钥石货运"
+	description "前往<destination>，从阿克拉贝家族提取16吨改装完毕的谐振量子秘钥石。"
+	source "Qasa-Sija-Iri"
+	destination "Kasii-Cavasaa-Oa"
+	to offer
+		has "Successors: Ghosts 11: done"
+	on offer
+		conversation
+			"尽管萨吉雷特爽约未能现身太空港会合，很快便有一枚数据球送到你手中，传出一段留声："
+			"	“深歉未能如约面晤。卡特里伊高层现急命阁下速赴<destination>，将阿克拉贝家新近制妥之一批特改秘钥石运返此处整备——此番总量总计十六吨。”"
+			"	幽暗塞伊拉氏·萨吉雷特手书绝笔为凭。"
+				accept
+
+	on fail
+		dialog phrase "successor ghosts story failed"
+
+
+
+mission "Successors: Ghosts 13"
+	landing
+	name "送返秘钥石货批"
+	description "将这批<tons>的<cargo>送回<destination>。"
+	source "Kasii-Cavasaa-Oa"
+	destination "Qasa-Sija-Iri"
+	cargo "谐振秘钥石" 16
+	to offer
+		has "Successors: Ghosts 12: done"
+	on offer
+		conversation
+			branch "prototypes only"
+				not "event: successors: ghosts keystones finished"
+
+			"步出舱门没多久，先前合作过的阿克拉贝工程学者蒂莉亚便迎了上来；对方礼貌舒展双臂向你致意之际，身后几名工人正推着一箱箱沉重货物陆续搬入<ship>货舱。"
+			"	“想着总该亲自来送一趟这批货，”蒂莉亚随和寒暄道，“不过能再次见到阁下也挺开心，舰长。”"
+			choice
+				"	“彼此彼此。”"
+					goto short
+				"	“我还以为这等稀罕晶石你们会捂得死紧，竟这么爽快便往外放货？”"
+
+			"	蒂莉亚体表泛起愉悦波纹：“如今手头备货倒算宽裕；再说我想卡特里伊家想必也向阿克拉贝捧出了极为丰厚的价码吧。大家总算肯敞开门互通有无实乃大幸——只愁我这双手快赶不上诸位大人源源不断的新需求了。”"
+
+			label short
+
+			"	等待装舱妥当的几分钟里你们顺道寒暄了几句；临末蒂莉亚大方说了声“顺风”便忙回工位，留你自行料理起飞前整备。"
+				accept
+
+			label "prototypes only"
+			"走下舷梯不久，先前有过一面之缘的阿克拉贝工程师蒂莉亚便迎上前来，神色略显急躁地匆匆比了一礼。“来提秘钥石货批的对吧？”对方语气利落。待你点头应是，便续道，“十六吨整如数配齐——只是替我转告卡特里伊一声，这批仅算初步原型件！权谋跑得实在比我手头研发还急切得多。”话音未落对方已转身急赴工坊，步出两步方又停身补了一句“很高兴再见，舰长”，留你亲自照料装船收尾。"
+				accept
+
+	on complete
+		dialog "基地整备官接管并清点收下全部秘钥石，同时转告萨吉雷特今夜会在太空港约你相见。"
+
+	on fail
+		dialog phrase "successor ghosts story failed"
+
+
+
+mission "Successors: Ghosts 14"
+	name "拔除传感探测阵"
+	description "卡特里伊家族担忧留在先驱星域的传感探针反被敌方窃用侦察自身行踪，特命你前去阿瓦萨-诺瓦、海山二、卡索拉-留伊特及卡西-索拉四座星系逐一将其摧毁。"
+	passengers 1
+	source "Qasa-Sija-Iri"
+	waypoint "Khasola-Ryuit"
+	waypoint "Eta Carinae"
+	waypoint "Avasaa-Novaa"
+	to offer
+		has "Successors: Ghosts 13: done"
+	on offer
+		conversation
+			"萨吉雷特在太空港另一座高眺室候着你，面前桌案平铺开一幅液态金属铸成、正不断微震重绘的先驱星域实景图。见你进屋，对方按古礼舒展腕足致意。"
+			"	“接下来就去干这桩差事？”你指着星图问道。"
+			"	萨吉雷特若有所思地轻鸣一声：“正是。阁下早先曾应塞内克家之托，沿幽幕四方遍设监听探眼……”"
+			choice
+				"	“我记得清清楚楚。”"
+					goto direct
+				"	“难不成……背后动手的真凶恰恰就是塞内克家？”"
+
+			"	一团粉红欢快纹路猛然旋上萨吉雷特皮肤：“兴许是，兴许亦未必！唯独此刻卡特里伊的算盘再直白不过：那些探眼确实精准记录所有合乎常理之跃迁——好比阁下座舰或夸格舟楫——可我方真正苦追的那条贼船，靠的却是更为诡邪莫测之推进秘技，根本潜行在探眼视野盲区！故而正如坎帕常言，此阵留着于我方纯属战术累赘！卡特里伊特遣阁下前往，并由余亲自随舰监看，将之尽数销毁！”"
+				goto questions
+
+			label direct
+			"	“卡特里伊此刻欲借汝之手尽毁前迹，且命余亲往监行。若由塞内克继续紧握此网，难保不被潜逃之凶徒反向偷窥动态——此险卡特里伊断不愿冒！盖那些探针能清晰锁死一切规整跃迁余波，譬如贵舰暨夸格飞船；唯独那名贼首借重更为阴诡奇技穿行虚空，反而尽逃法眼！到头来探针抓不住罪魁祸首，反把阁下暨吾族船只踪迹暴露得一清二楚。”"
+
+			label questions
+			choice
+				"	“何以你也非要跟着一起上船同行？”"
+					to display
+						not "Successors: you"
+					goto you
+				"	“你口中所说的‘更为诡邪莫测的东西’，究竟是什么？”"
+					to display
+						not "Successors: uncannier"
+					goto uncannier
+				"	“明白，随时可以启程。”"
+					accept
+
+			label uncannier
+			action
+				set "Successors: uncannier"
+			"	萨吉雷特皮肤泛起簇簇沉郁蓝斑：“听闻夸格早就向阁下透露过先驱试图跨越德拉克所划疆界之旧事。当年专门为冲出封锁而炼就的那型违禁驱动引擎……正是余口中所谓莫测奇技。”"
+				goto questions
+
+			label you
+			action
+				set "Successors: you"
+			"	萨吉雷特轻微沉吟：“阁下归附尚浅，卡特里伊断难放心任汝孤身远行而全无宗亲照看；再者落实到余自己头上，”他垂眸望了眼泊在下方坪上的你座舰，“全族数来数去与你攀谈最熟莫过于余，加以余身负档案官之职，于幽幕废星古迹亦颇识一二门道，随行正堪参谋。”"
+				goto questions
+
+	on enter "Khasola-Ryuit"
+		dialog "舰载锁定仪摸索了好几秒，终于从杂波间揪住早年亲手部署的那枚侦察探针——仅仅一记精准点射，它便瞬间化作虚空碎星。"
+
+	on enter "Eta Carinae"
+		dialog "你在一团璀璨翻腾的星云尘气之中揪出了隐伏其中的探测仪，干净利落一炮将其轰碎。"
+
+	on enter "Avasaa-Novaa"
+		dialog "亲手毁掉当年辛苦布设下的成果——很快，这座星系里的那枚探眼也已彻底化为灰烬。"
+
+	on waypoint
+		dialog "随这一处障碍清扫完毕，如今仅剩下卡西-索拉星系内最后一枚探测探针亟待处决。"
+		mark "Kasii-Sola"
+		event "successors: ghosts ijra-ea decloak"
+		clear "Successors: you"
+		clear "Successors: uncannier"
+
+	to complete
+		has "successors: ghosts entered kasii-sola"
+
+	on fail
+		dialog phrase "successor ghosts story failed"
+
+
+
+# A patch for players who played Ghosts 14 and 15 during v0.11.3
+# and can't complete Ghosts 14.
+mission "Successors: Ghosts 14 to 15 Patch"
+	landing
+	invisible
+	non-blocking
+	to offer
+		has "Successors: Ghosts 15: done"
+		not "successors: ghosts entered kasii-sola"
+	on offer
+		set "successors: ghosts entered kasii-sola"
+		fail
+
+
+
+mission "Successors: Ghosts 15"
+	transition
+	invisible
+	waypoint "Kasii-Sola"
+	destination "Qasa-Sija-Iri"
+	to offer
+		has "event: successors: ghosts ijra-ea decloak"
+	on enter "Kasii-Sola"
+		unmark "Kasii-Sola" "Successors: Ghosts 14"
+		set "successors: ghosts entered kasii-sola"
+		conversation
+			"刚切入这座星系，船载传感器便敏锐告警：近恒星轨道上居然平空多出一座上回明明不曾存在的巨大空间站！偏偏每隔寥寥数秒，雷达锁定轮廓便诡异地溃散虚化，随即又骤然重显凝实。"
+			"	萨吉雷特紧紧盯着这座若隐若现的古站，面庞顿时罩上一层绝望灰白：“败类贼子！待返航必须立即彻查！时间分秒必争，舰长——切莫犹豫，速毁第四枚探针！”"
+			choice
+				"	“你认得出眼前这座空间站？”"
+				"	“这究竟是怎么一回事？”"
+			"	萨吉雷特长长吐出一声涩鸣：“好吧，实话实说——那是属于我族之物，先驱时代留存迄今的一座古老卡特里伊秘垒。理应严密封藏在恒久隐形之中……直到方才显然遭人强破现形！可见贼人算计已然走在我们前头！这正是务必争分夺秒之因由，舰长——绝不容再滞延半分！”"
+				accept
+
+	on complete
+		conversation
+			"降落核验通行令尚未完成，萨吉雷特便已急促召唤数名卡特里伊核心官员赶赴港湾；刚一着陆，那批早已候在坪上的要员便快步滑近将萨吉雷特团团围住急切耳语。随即领队官员干脆挥手屏退了你；萨吉雷特临行匆忙向你致歉鞠躬，约你一小时后在<planet>太空港再会。"
+
+
+
+mission "Successors: Saajret Remarks"
+	entering
+	invisible
+	source
+		not attributes "tangled shroud" "predecessor" "successor"
+	destination "Earth"
+	to offer
+		or
+			has "Successors: Ghosts 14: active"
+			has "Successors: Ghosts 15: active"
+	on offer
+		"Successors: Ghosts Saajret Openness" ++ # Increases as Saajret experiences new, interesting, and joyful things.
+		conversation
+			"眼看缠绕扭曲的幽暗迷雾渐渐散去、眼前豁然开朗重现澄澈真宇，萨吉雷特忍不住发出一声压抑不住的亢奋轻吟，肤表光色灿烂游走：“整整一千五百年哪……自从那场狂妄蠢祸将吾辈彻底锁死于井底以来，余竟有生之年亲睹界外群星！实在教人止不住遐想，历经千五百载孤寂沉沦，外面这片大星海如今已然演化成何等盛景……”他轻轻摇头，斑斓微光如水波荡漾，“可惜此身尚负重任在肩。待来日一切平定吧……”"
+			choice
+				"	“天地之大、奥秘之深，萨吉雷特，远超诸位哲学所能梦想万一。”"
+				"	“至少依我游历至今的阅历来看，外头的银河也未见得真有多么美好。”"
+			"	对方发出一声绵长舒缓的低吟：“兴许吧。”"
+				decline
+
+
+
+mission "Successors: Ghosts 16"
+	name "勘察神秘古要塞"
+	description "陪同萨吉雷特重返<system>星系那座显形出来的神秘古空间站，查清其中究遭何人洗劫破坏。"
+	source "Qasa-Sija-Iri"
+	destination "Ijra-Ea, Shimmering Veil"
+	to offer
+		has "Successors: Ghosts 15: done"
+	npc save
+		government `House Kaatrij`
+		personality launching heroic escort
+		ship "Vujlet-Usaqri (Jump)" "o-Sapi, Brilliant Voice"
+	on offer
+		conversation
+			"萨吉雷特在一处位于隐形秘密要塞内壁环廊大约十五度角的袖珍圆室候着你：房间中央嵌着一口浅池，壁角蔓延爬满类似苔藓的浅绿植丛，脚下零星探出几朵点染鲜色的微小花苞。"
+			"	“深谢阁下迄今竭诚相助，”萨吉雷特温和致意，“尚望此处简朴共居之所合乎阁下心意。”"
+			choice
+				"	“去过。”"
+				"	“关于外边那座突然现形的古要塞，眼下究竟查明如何了？”"
+			"	萨吉雷特凝重点头：“已同卡特里伊元老暨夸格庇主共同会商——难得此番各方毫无疑议达成一致！眼下前路摊开两桩急务，若阁下愿共襄盛举，自然皆需劳驾鼎力：其一，必得亲赴该站核查究竟如何遭人破防窃掠。该要塞护卫极严，且其隐形帷幕仅部分损毁，足见内部自卫防线至少仍在部分运转——是以正须凭借阁下那艘无人敢轻易阻拦之座舰方能周旋入港。”"
+			label "questions 1"
+			choice
+				"	“‘自卫防线’？听这几个字眼总觉得凶多吉少。”"
+					to display
+						not "Successors: security"
+					goto security
+				"	“好端端藏了一千多年的绝密要塞，最初怎么就会莫名暴露位置的？”"
+					to display
+						not "Successors: revealed"
+					goto revealed
+				"	“那第二桩急务又是什么？”"
+					goto second
+
+			label security
+			action
+				set "Successors: security"
+			"	萨吉雷特用一条腕足尖端轻轻拨弄地边一朵小花：“余手中已握有越过该要塞自带防线之认证密钥；唯独真正致命之威胁，在于盘踞其间那些不受节制之独立游荡守卫——舰长先前应当见过那些无人护卫战舰了吧？古站一旦现形，天知道早已引去几头怪物盘踞筑巢！”"
+				goto "questions 1"
+
+			label revealed
+			action
+				set "Successors: revealed"
+			"	“那恰恰正是此番压在所有人头顶最致命的悬疑，舰长！”五彩斑斓的焦躁微波骤然疾掠过萨吉雷特身躯——焦虑之中显露沉痛，“方才我才获准查阅机密：那座秘垒之确切星标，即便在卡特里伊内部亦唯少数元老知晓，外门一概绝密！此事已然铁证如山证实了我最不堪之疑窦——卡特里伊高墙之内，定然出了背主叛徒，私下把本门阀命门出卖给了敌方！”"
+				goto "questions 1"
+
+			label second
+			action
+				clear "Successors: security"
+				clear "Successors: revealed"
+			"	“至于这第二桩要务，”萨吉雷特肃然续道，“实已刻不容缓——必得彻底终结那名黑手披着隐身衣躲在暗处四下袭扰我族的嚣张局势！趁你我二人潜入古要塞探察之际，卡特里伊主力与夸格长老已于别处布下天罗地网，专候伏击猎杀那艘传世古战舰！若能将其生生擒毁，不仅必令幕后黑手伤筋动骨，运气够好，说不定还能自残骸扒出它的真实来历！”"
+			choice
+				"	“可要是那玩意儿一直开着隐身，你们到底打算怎么抓住它？”"
+				"	“行吧，那我们接下来先做什么？”"
+					goto next
+			"	原本杂乱跳动在萨吉雷特面庞上的各色光斑渐渐收束为一片沉稳自信的满色微光：“看来……夸格手中自握有几门窥破此等狡猾隐形的独门密器！据说夸格上古曾有一支宿敌亦善行类似诡计。平日想请动那帮高傲长老分毫，足以耗尽天下最能言善辩外交官毕生口舌——偏偏这一回，为了彻底掐灭那艘贼船上撕扯星宇之大忌跃迁魔器，夸格竟异常积极主动地伸出了援手！”"
+
+			label next
+			"	头顶孔道随之飘落一阵如丝细雾，滋润着地上娇花，也在你外衣聚成点点晶莹露珠。“务必抓紧为这趟深入秘垒之行仔细配装。请阁下随心整肃好爱舰，随即便出发！”"
+				accept
+
+	on complete
+		conversation
+			"飞船刚刚逼近那座幽深古要塞的中枢对接港口，<ship>舰桥四周警报骤然尖啸狂闪——瞬间扫到不计其数的重炮死死锁定了你的船体！紧接着短短一息之后，一切锁敌信号倏然归零消散；领先一步降落的萨吉雷特随即发来通讯报平安，前方的武伊莱特战舰轮廓已然悄无声息滑入要塞那道漆黑宽阔的巨门吞口。"
+			"	内部着实如同一座宏伟穹窿：空间站核心构成的圆形穹顶仿佛一片人造天幕，你那艘飞船所在的停机坪不过是周界边缘邮票般微不足道的一方矩形。萨吉雷特走下自家战舰，率领两名卡特里伊士兵迎候过来——你认出其中一人曾伴随坎帕出席过对你的审讯。"
+			"	“余已将吾等列入要塞安保名单中的友军序列，”萨吉雷特说道，“应足令我辈深入下层。”他从口袋掏出一台数据板，对着流变闪烁的金属屏幕与船坞布局图核对了片刻，随即指向地面几处圆形闸口之一。几人走近时，一座硕大升降舱随之浮出地面并应声开启舱门。"
+			choice
+				"	“米亚拉人怎么这么热衷建造这种庞大得不可思议的巨构？”"
+				"	“我们要往下深入多深？”"
+					goto down
+			"	萨吉雷特身上迸发出几许欢快光斑，发出一阵轻鸣：“‘米亚拉’？定是夸格族告诉汝这个旧名的吧。言归正传——答汝所问：自发明隐形秘技之后，卡特里伊各地哨站便愈发趋向小巧独立。唯独眼前这一座建造年代更为古早；在彼时，即便把整座巨型要塞全身披覆上恒星金属亦非难事。借由此法，哪怕区区小型发生器亦足以罩住整座堡垒隐去行踪。”说话间他用两根腕足指尖轻轻摩挲着嵌在升降舱壁上的一枚数据球。"
+			choice
+				"	“我们要往下深入多深？”"
+
+			label down
+			"	“至少总得察看一遍系统核心同那座秘库，”萨吉雷特回答，“着实得深入相当漫长一段距程。”"
+			"	升降舱载着四人下行了整整好几分钟；每隔一段，舱外舷窗便匆匆掠过一道夕阳余晖——要塞显然仍在恒星轨道上缓缓自转。最终它停靠在另一层平台，眼前豁然展现出一片深邃得令人晕眩的巨大空间：无数巨柱仿佛向下扎入数公里深渊，向上则一直刺穿数公里高空。密密麻麻的货柜紧贴着巨柱外壁悬挂，其间井然停泊着八艘流光溢彩的星舰——有的轮廓令你倍感眼熟，犹如你在继业者星域见过的现役舰型抛光原版；另一些则造型诡奇，生平前所未见。"
+			"	萨吉雷特命两名士兵在平台地面架起三根细长标杆。待对方用通讯器接通座舰信号，三根标杆随即点亮，朝茫茫空间深处射出几束肉眼几乎难辨的激光扫描射线。短短几秒后，他低声咕哝了几句，挥手示意士兵收拢探测仪。"
+			choice
+				"	“可是什么？”"
+				"	“本该留存的东西都还在原位吗？”"
+					goto everything
+			"	“今日幸运之神似乎格外垂青卡特里伊，”他舒了口气，“此间万事毫发无损，恰如当年卡特里伊封存撤离之际。”"
+				goto core
+
+			label everything
+			"	“万幸，皆仍在位，”他颔首，“此库毫厘未动，恰如卡特里伊当年撤封原貌。”"
+			label core
+			"	四人重返升降舱继续潜向要塞更深腹地。途中你耳道隐隐泛起一阵刺痒，转瞬又消逝无踪。外界星光彻底消失，井道壁色伴随下潜越发显得幽暗暗红。终于舱门在另一层平台停稳，却死活拒绝开启。萨吉雷特走上控制台前输入几道指令，缘由登时显现——伴随升降梯门由实转虚化作全透明玻璃，只见门后整条长廊早已遭外力轰得千疮百孔、支离破碎！放眼远处，一扇通往装甲球形核仓的防爆重门同样被人硬生生轰碎敞开。"
+			"	萨吉雷特脸色沉沉吐出一声暗骂，再度命士兵架起激光扫测仪隔着透明梯门扫向那片遭破拆的区段。一道乌黑阴影色浪瞬间漫过萨吉雷特全身：“全要塞唯余一具隐形节点尚未遭劫，其余尽数被拆盗一空！真乃奇事……”他难以置信地喃喃道，“竟千辛万苦盗走整套隐形机组，偏偏放过核心珍宝库一尘不染！”黑浪褪去后，他皮肤仅剩苍白无血的寂灰，“此消息万分火急，绝不可滞留！吾等须立即撤返复命。”"
+			"	猝不及防之间，整座要塞的广播系统骤然发出刺耳电流爆音！一连串疾骤交错的机械咔嗒声响彻长廊，转眼被你领口译针扭曲拼合为凄厉尖叫，震得你天旋地转：“入侵者！盗贼！胆敢潜犯禁地的卑劣虫豸！”"
+			choice
+				"	（猛地扯掉脖子上的翻译装置！）"
+				"	（死死捂住耳朵尝试阻隔声浪！）"
+			"	指尖刚刚动弹，某种剧痛骤然猛击你的内耳深处，你顿时双膝一软栽倒在冰冷地板！尖啸声随之截断，代之以另一道略低沉却同样痛入骨髓的电子女声：“吾等认得汝之种族……亦认得同行那一人！萨吉雷特？”唤出这名字时，萨吉雷特早已焦虑地跪俯在你身侧，吐出的话语此刻却全部化成一团无从辨识的乱音。那声音随即再度转向暴怒尖呼：“欺瞒叛徒！便是汝等曾劫走禁眠之兽与骸骨、扰乱永眠之地！”"
+			choice
+				"	“我们是赶来阻止这群窃贼的！”"
+				"	“你们的声音究竟怎么钻进我脑子里的？！”"
+				"	“那萨吉雷特到底是怎么回事？”"
+			"	那道人造嗓音里的狂怒骤然化作刺骨寒意：“微不足道之蝼蚁……”话音正被另一道更为尖锐剧痛的杂音撕裂交叠时，底层忽地渗出一句极轻、极低却清晰入骨的尾音：“我好想你……”那声音颤抖着又重复了一遍，“……我真想念你啊。”"
+			"	转瞬间一切骤然停歇——剧痛散尽，幽语消弭。颅内压迫潮水般退去之际，你抬头看见萨吉雷特正紧握着方才硬从你衣领扯下的那枚翻译别针蹲在面前。他伸臂搀起你，将熄灭的别针归还；你默默收进口袋，暂时不敢重启。"
+			"	萨吉雷特急促同护卫交流了几句——在没有译针帮助下，那些音节宛如一团疾急流泉。其中一人扑到操纵盘前拨动机关，升降舱随即便无视头顶广播系统徒劳的狂嘶轰鸣全力急升返程；萨吉雷特滑到你身旁，轻轻用腕足尖点了点你的胸口，发出一连串近似你姓名读音的安慰呼唤。陡然间，猛烈的爆炸撞击自外狠狠撼动电梯井，转眼又是接连几十发重击砸下！待轿厢重重冲回上层泊位时，你恰好透过远处裂口瞥见一艘敌舰正悬停外空疯狂轰击要塞！再不作犹豫，你拔腿狂奔回自己飞船跃上驾驶座准备拼死一战或全力突围。"
+				launch
+
+	on fail
+		dialog phrase "successor ghosts story failed"
+
+
+
+mission "Successors: Ghosts 17"
+	landing
+	name "撤回继业者星域"
+	description "摆脱敌方护卫无人战舰追杀，安全撤返<destination>。"
+	source "Ijra-Ea, Shimmering Veil"
+	destination "Qasa-Sija-Iri"
+	to offer
+		has "Successors: Ghosts 16: done"
+	npc evade
+		ship "Resja, of the Nine Eyes" "Resja, Fury 16-11"
+		government "Solitude Enforcer"
+		personality heroic nemesis unconstrained vindictive launching
+		on kill
+			set "Successors: Ghosts Resja transmission"
+			dialog "伴随着无人机母舰在剧烈爆裂中彻底解体，它临毁前仓促向外发送出一串加密遥测数据流。只是现阶段你手头并无手段将其破译。"
+	npc save
+		government `House Kaatrij`
+		personality launching coward
+		ship "Vujlet-Usaqri (Jump)" "o-Sapi, Brilliant Voice"
+	on fail
+		dialog phrase "successor ghosts story failed"
+
+
+
+mission "Successors: Ghosts Scout Escorts"
+	invisible
+	entering
+	source
+		system "Oublaa-Khora"
+	destination "Qasa-Sija-Iri"
+	to offer
+		has "Successors: Ghosts 17: active"
+	npc save
+		government "House Kaatrij"
+		personality waiting heroic
+		ship "Vujlet-Usaqri (Keystone)" "Tili, Open Arms"
+		ship "Vujlet-Usaqri (Keystone)" "Luatet, Gentle Song"
+
+
+
+mission "Successors: Ghosts 18"
+	landing
+	name "布设反隐探测阵"
+	description "在继业者虫洞彼端布下夸格族反隐形探测阵，随后降落于<destination>隐伏待机，伏击那艘传世古战舰。"
+	source "Qasa-Sija-Iri"
+	destination "Myiara-Aret-Iir"
+	cargo "反隐形探测节点" 10
+	to offer
+		has "Successors: Ghosts 17: done"
+	npc save
+		government "House Kaatrij"
+		personality launching heroic escort
+		ship "Vujlet-Usaqri (Keystone)" "Tili, Open Arms"
+		ship "Vujlet-Usaqri (Keystone)" "Jas, the Trees"
+		ship "Vujlet-Usaqri (Keystone)" "Siij, of Able Ej"
+		ship "Vujlet-Usaqri (Keystone)" "Luatet, Gentle Song"
+		ship "Vujlet-Usaqri (Keystone)" "Ruu, of Votive Naaq"
+	blocked "承接此项作战任务须预留至少10单位空余货舱空间。"
+	on offer
+		conversation
+			branch deferred
+				has "Successors: Ghosts 18: deferred"
+
+			"你刚步出舷梯，萨吉雷特便已快步迎来——此时通过你重新启动的翻译装置，他的语声已恢复清朗：“此刻尚无暇同阁下细谈，”他急切告辞，“容余先向卡特里伊高层呈报要塞剧变，稍后再议。”"
+			choice
+				"	“先别急着走！刚才在里面多谢你相救。”"
+				"	（等候。）"
+					goto briefing
+
+			action
+				"Successors: Ghosts Saajret Openness" ++
+			"	一缕愉悦清蓝漫过萨吉雷特全身：“分内之举，何足挂齿，舰长。”言毕匆忙转身而去，留你在港湾候命。"
+
+			label briefing
+			"	静候期间，你留意到先前在乌布拉-科拉星系入队护航的两艘侦察舰已悄然降落在不远处。不久后，又有三艘武伊莱特-乌萨克里改型战舰陆续降落列阵，在太空港一座宽阔机库内结成了一支精干的伏击小队。"
+			"	半晌后，一名卡特里伊军士前来相请，引你重返最初抵临秘基地时见过的那间作战密室。推门进去，只见换上一身华贵元帅常服的坎帕正立在沙盘前，萨吉雷特及一干卡特里伊将佐侍立两侧。"
+			"	“<last>舰长，”坎帕直奔主题，“据萨吉雷特带回卡西-索拉古要塞遭劫之急报，此刻早已一息千金。”话音落时，大厅正中液态金属水池骤然翻腾涌起，瞬间塑成一艘线条之凌厉优雅远胜寻常继业者战舰的巨舰立体构型。"
+			"	“另一个门阀，”坎帕冷声宣判，“竟敢冒天下之大不韪私启先人宝库、动用传世古战舰行凶，如今甚至累计掠走了多达五套可拆装隐形核心！一日任此贼舟逍遥宇外，卡特里伊一日难安！此番夸格族决定出借几具秘传探测器，由我方环列埋伏在虫洞出口四周——只要那贼舰敢再次试图潜渡归返，必叫其当场显形！"
+			"	“方略乃设为伏击：本门阀自组一支隐形舰队潜伏候敌，待其护盾与隐形遭破之时骤然扑上迎头截杀！倘若贵宾舰长有意共襄斯举，自可一并编阵同行。”"
+			label questions
+			choice
+				"	“可我当前驾驶这艘飞船并不具备隐形能力。”"
+					to display
+						not "flagship attribute: cloak"
+					goto "no cloak"
+				"	“万一伏击主力不敌被瘫痪怎么办？”"
+					to display
+						not "Successors: lose"
+					goto lose
+				"	“我们究竟将会迎战何等规格的对手？”"
+					to display
+						not "Successors: expect"
+					goto expect
+				"	“明白，我随时可以迎战。”"
+					to display
+						has "flagship attribute: cloak"
+					goto end
+			label lose
+			action
+				set "Successors: lose"
+			"	坎帕微微点头：“吾等自然备有后手别策，亦早已备妥待命人马——唯此事机密，恕不予汝置喙。”"
+				goto questions
+
+			label expect
+			action
+				set "Successors: expect"
+			"	此刻开口的是萨吉雷特：“彼舟乃先驱全盛之世实打实铸就的正牌主力战列巡洋舰。放眼当年，唯夸格族战舰能稳压吾辈一头；哪怕单枪匹马迎战整支寻常舰队，那等古舰亦绰绰有余。”"
+				goto questions
+
+			label end
+			"	萨吉雷特接着说道：“启程之前余将亲登贵舰随行，<last>。潜伏预设伏击地点之路险僻，尚须余为你领航指道。”"
+				accept
+
+			label "no cloak"
+			action
+				set "Successors: Ghosts 18: deferred"
+			"	坎帕闻言略作沉吟：“若得阁下并肩协力，区区延搁几日实属物有所值。本族愿暂候阁下觅得一艘可隐形旗舰再来布阵。若有心相助，务必火速行事。”"
+				defer
+
+			label deferred
+			branch "still no cloak"
+				not "flagship attribute: cloak"
+
+			"	换乘妥一艘具备隐形能力的旗舰重返秘密基地，你随即便被引入简报室；坎帕扼要重申了伏击方略：率舰混编入卡特里伊特遣编队，先绕虫洞外沿布设夸格反隐探测阵，再集体赴<destination>潜伏待兔，迎头痛击那艘胆敢屡犯卡特里伊的传世古战舰。"
+				accept
+
+			label "still no cloak"
+			"	由于未驾驶具备隐形功能的旗舰，你目前无法随同卡特里伊编队参与隐秘伏击。"
+				defer
+
+
+	on enter "Oublaa-Khora"
+		dialog "刚一跃出虫洞口，你按指令释放舱内搭载的反隐形探测节点；一枚乌沉金属球体飘然锚定在虫洞边缘空间，隐形护甲随即激活，转瞬从一切视觉与常规雷达中消隐。似乎颇感满意的萨吉雷特随手指引你飞往近旁行星隐蔽。"
+
+	on complete
+		conversation
+			"待其余卡特里伊友舰悉数完成探测器布防，整支武伊莱特编队悄无声息追随你切入<planet>大气层，贴地停降在一座远古气象控制高塔投下的狭长阴影里借以遮蔽漫天沙尘。数名继业者兵士出舱检视高塔工况，几分钟后返回并各自从舰腹拖出一条长长燃料软管接上塔壁接口。转眼之间，只见那群武伊莱特战舰如群鱼般依次泛起微弱光澜、逐一从地面沙海中凭空消失。"
+			"	当一名卡特里伊船员帮你把<ship>的燃料接驳口连上高塔余储时，萨吉雷特缓缓滑进驾驶舱与你打了个招呼：“眼下万事俱备，唯有静候天时了。”黑白交错的斑点圆斑在他面容上悠然旋转流淌，宛如静默的对弈。"
+			choice
+				"	“凭什么认定那艘古战舰一定会循原路退回这边？”"
+					goto retreat
+				"	“这处潜伏阵地最多能支撑我们埋伏多久？”"
+			"	萨吉雷特歪过头沉思，脸上的斑纹渐渐放慢流速：“至多数日。高塔燃料早在千年前几乎涸竭，如今我们汲取的不过最后一点残余余渣。然则私忖恐怕根本无需等那么久——离港之后，卡特里伊已故意将原本守在奥拉-卡斯卡外围的几支舰队向核心星域内收；既撤开外防又少巡逻改道，无异大敞虫洞门户引蛇出洞。”"
+				goto trap
+
+			label retreat
+			"	萨吉雷特通体流光瞬间焕发出如释重负的得意微芒：“卡特里伊既已刻意撤离奥拉-卡斯卡外防舰队、收拢护卫核心圈，那道空敞大开的虫洞无疑是一记再诱人不过的香饵——更少排查、无须反复迂回变轨。大门已然敞开，此刻必有凶邪循迹而至。”"
+
+			label trap
+			"	“敌方那等老练狡狐，难道不会察觉这是诱敌深入的陷阱？”"
+			"	“兴许会生疑。”窗外一阵烈风骤起，狂卷起漫天粗砾狠狠打在旁侧一艘隐身武伊莱特护盾上，闪出一串微弱湛蓝星火，“偏偏如今我等与彼辈皆已是困兽之斗——孤立隔绝于昔日同胞之外，再无千军万马可凭。些许出其不意，从来值不了几斤重。”"
+			"	萨吉雷特旋即向你鞠躬摊臂辞别退下。既已别无他计唯余苦候，你便率领船员整备<ship>上各项兵器与系统，严阵以待即将打响的恶战。"
+			choice
+				"	（等候。）"
+			"	次日破晓时分，<ship>舰桥警报骤然厉声炸响！全船高敏传感器同时捕捉到反质子与护盾剧烈湮灭的暴涨读数——一艘正悄然穿出虫洞的隐形大舰恰好撞进陷阱，隐形力场瞬间瘫痪现出巍峨身影！你同四周潜伏的全部卡特里伊友舰通讯同时炸亮，众人瞬间斩断燃料软管全力点火升空迎战！"
+				launch
+
+	on fail
+		dialog phrase "successor ghosts story failed"
+
+
+
+mission "Successors: Ghosts 19"
+	landing
+	name "摧毁传世古战舰"
+	description "协同卡特里伊家族编队共同击毁这艘米亚拉传世主力战舰，事毕返航<destination>秘密基地汇报战果。"
+	source "Myiara-Aret-Iir"
+	destination "Qasa-Sija-Iri"
+	to offer
+		has "Successors: Ghosts 18: done"
+	npc kill
+		government `High Houses (Unknown)`
+		personality waiting heroic target unconstrained
+		ship "Valkkyiara-Khorasaqra" "Ijahti-Khora"
+		on kill
+			set "Successors: Ghosts killed heirloom"
+			dialog "传世古战舰已然凌空化为残骸，立即启程返回卡萨-西贾-伊里复命吧。"
+	npc
+		government "House Kaatrij"
+		personality launching heroic escort
+		ship "Vujlet-Usaqri (Keystone)" "Tili, Open Arms"
+		ship "Vujlet-Usaqri (Keystone)" "Jas, the Trees"
+		ship "Vujlet-Usaqri (Keystone)" "Siij, of Able Ej"
+		ship "Vujlet-Usaqri (Keystone)" "Luatet, Gentle Song"
+		ship "Vujlet-Usaqri (Keystone)" "Ruu, of Votive Naaq"
+		on kill
+			set "Successors: Ghosts support fleet died"
+	on offer
+		event "successors: ghosts abandoned kaatrij" 3
+	on complete
+		payment 10000000
+		log "协同卡特里伊家族联军迎战并摧毁一艘极其强悍的高贵门阀传世主力战舰——极可能正是不久前强袭卡萨-西贾-伊里秘密基地的真凶。"
+		conversation
+			"<ship>返回卡特里伊秘密基地之际，遭遇了比以往更加严苛繁复的扫描核查，行星防空重炮始终冷冷追踪着你的航迹，直到扫描终获确认方才放行。漫天黄沙缓缓裂开一道诡秘门户，整座地下港湾奇异地陷入万籁俱寂，仿佛全军正屏息等待战果揭晓。直到你的起落架轻触地面，一切紧绷齿轮才瞬间轰然重新启动！"
+			"	萨吉雷特几乎是第一时间顺着跳板滑出船舱，仅匆匆丢下一句稍后便回的口信，脸上却全然藏不住一丝掩饰不及的痛快笑色。果不其然，尚未等你观望完港口自动修复臂折叠展开替<ship>检查战伤，萨吉雷特已领着坎帕暨一众卡特里伊将领快步折返。虽无半名夸格族同来列队，你却敏锐留意到上层眺望室窗后正有一双硕大深邃的眸光悄然俯视着全场。"
+			"	坎帕当先开口，挥手示意引你离开喧嚣港湾走向较为僻静的侧廊。“克敌凯旋，大快人心！”他毫不吝惜溢美之词，同萨吉雷特一齐流露出由衷欣慰，“那场恶斗想必惊险万分吧？”"
+			choice
+				"	“确实惊心动魄。幸好来的孤零零仅此一舰。”"
+					goto next
+				"	“是场死战。可惜未能保全所有陪战的卡特里伊同袍。”"
+					to display
+						has "Successors: Ghosts support fleet died"
+					goto mournful
+				"	“说实话，以前我打过更棘手的硬仗。”"
+
+			"	“果真？”坎帕略显惊异地挑动体纹，“来日定当细听阁下过往传奇。”"
+
+			label mournful
+			"	“吾等亦然痛惜，”坎帕肃然低首，“唯诸烈士凭血勇与忠诚铸就之赫赫芳名，必当长垂门阀史册。”"
+			label next
+			"	对方从军袍取出一条数据球双手奉上。待你接过，他继续宣言：“谈过此刻正事，吾自当邀阁下详述接战细节；眼下卡特里伊先奉上此役当得之酬谢。因汝尚未获准采买本门阀秘制军械，今日聊以重资相赠——球内已批复向阁下拨付<payment>信用点。”"
+			choice
+				"	“这一仗下来，我们可算摸近几分幕后黑手的身份了？”"
+				"	“刚才既然提到军械许可，何时才真准许我采购你们的技术？”"
+					goto technology
+				"	“多谢，贵家这手报酬着实慷慨。”"
+					goto generous
+
+			"	坎帕沉稳颔首：“天若从愿，定当水落石出。吾族已遣打捞编队赶赴战区清点拾遗残骸；虽不敢指望残片里恰好留着白纸黑字铭牌，但工艺蛛丝马迹必足为情报添砖加瓦。”"
+			"	萨吉雷特悄然接口补充：“何况即将登场的缪雷伊同奇迪伊联姻盛典，亦是趁诸家齐聚而细察风声的天赐良机。试想六大门阀里此刻新遭断腕剧痛者谁，届时总不免露出一丝破绽。”"
+			"	“更有甚者，那般全族盛会恰好符合先人古约所定颁赏军械特许之场合，”坎帕补充道，“简言之，吾辈对此盛会翘首以盼。”"
+				goto "what now"
+
+			label technology
+			"	萨吉雷特点头附和：“缪雷伊与奇迪伊之婚期多半近在眼前。届时阁下为卡特里伊效命于暗影中之隐秘试炼亦告一段落——趁诸家毕至当众颁授吾家军械特许证，岂非名正言顺之良机？”"
+			"	“加以阁下过往于其余门阀亦屡建奇功，”坎帕顺水推舟，“料想席间断不会遭致多少阻挠。”"
+				goto "what now"
+
+			label generous
+			"	坎帕微欠身施礼，萨吉雷特随即接话：“缪雷伊同奇迪伊之联姻庆典眼看即将揭幕；阁下替本族潜行隐幕之使命亦随之功德圆满。借那时日正式奉呈卡特里伊特许执照——但愿合乎阁下心意。”"
+			"	“加以阁下过往于其余门阀亦屡建奇功，”坎帕顺水推舟，“料想席间断不会遭致多少阻挠。”"
+
+			label "what now"
+			choice
+				"	“那么眼下我该做些什么？”"
+				"	“近来可还有什么别的差使交代与我？”"
+
+			branch "wedding preparations"
+				not "successors: ghosts dealt with myurej"
+
+			"	“只需静候即可，”坎帕干脆回答，“余下局面且待卡特里伊高层权衡下一步棋。”"
+				goto end
+
+			label "wedding preparations"
+
+			"	“说回即将开场的盛大婚礼，”坎帕忽而提醒，“缪雷伊家近来仍为了那批莫名折损的贺礼唠叨不休。阁下若尚需设法讨一张大婚请柬，或许不妨顺着那一脉找找门道。”"
+
+			label end
+
+			"	言毕坎帕再度弯腰致意并告辞离去。“想来舰长眼下正欲督导爱舰维修，”萨吉雷特体表染上几丝惬意戏谑，“抑或单纯找个清静地方歇息几日？就此别过，盼不日再会。”"
+
+	on fail
+		dialog phrase "successor ghosts story failed"
+
+
+
+mission "Successors: Ghosts Salvage Fleet"
+	invisible
+	transition
+	deadline 20
+	to complete
+		never
+	to offer
+		has "Successors: Ghosts 19: done"
+	destination "Earth"
+	npc
+		ship "Seiitej (Expeditionary)" "Diri, Defiant Nnesa"
+		ship "Seiitej (Expeditionary)" "Ojet, of Quiet Maaj"
+		ship "Vujlet-Usaqri (Keystone)" "o-Sapi, Brilliant Voice"
+		ship "Vujlet-Usaqri (Keystone)" "Ataa, Elegant Rail"
+		system "Oublaa-Khora"
+		personality staying waiting surveillance uninterested
+		government "House Kaatrij"
+
+# Intermission
+
+mission "Successors: Ghosts 20"
+	landing
+	name "赴约世子大婚盛典"
+	description "万众瞩目的缪雷伊与奇迪伊家族世子联姻盛典，定于<date>之前在<destination>隆重举行。"
+	source
+		attributes "successor"
+		not attributes "uninhabited"
+	to offer
+		random < 33
+		has "Successors: Ghosts 19: done"
+		has "successors: ghosts dealt with myurej"
+	destination "Iyra-Ijasa-Iret"
+	deadline 10
+	on offer
+		conversation
+			"甫一在当地着陆停妥，便有人将一枚数据球送抵你手；指尖刚触球体，它便立刻闪烁亮起读出一段请函："
+			"	欣闻尊贵之外域贤达既已赢得跻身缪雷伊、奇迪伊两家金碧合卺大典之殊荣，特此专函通告吉期已定：谨备清樽，敬候阁下务须于<date>之前光临<planet>共襄盛举。"
+			"	缪雷伊门阀嫡系世子 缪雷伊 M- 基亚吉索雷 谨奉此函为凭。"
+				accept
+	on complete
+		log "受邀出席奇迪伊与缪雷伊家族的世纪联姻盛典，并正式获颁获准采购继业者高阶军械科技的尊贵凭证。"
+		set "license: High Houses"
+		event "successors: ghosts intermission timer" 40
+		event "successors: ghosts kaatrij expansion"
+		conversation
+			branch waterlining
+				has "flagship attribute: waterlining"
+			"按塔台导引停靠在<planet>次级太空港的一座浅水泊位后，你再度乘上那部潜向无底大洋深处的漫长深潜电梯。透过四面透明观景舱壁，窗外绚丽夺目的生物荧光藻潮——“伊雷特光带”正从漆黑海渊缓缓升腾起舞；越往下沉，周围万千霓虹光带越显耀眼璀璨。"
+				goto complex
+
+			label waterlining
+			"港控直接传来了这座海底盛会殿堂的精确坐标；你毫不犹豫操纵<ship>一头扎进星球蔚蓝深海——恰恰好一缕硕大恢宏、流光溢彩的“伊雷特光带”亲昵般轻柔缠裹住整层舰壳。伴随着飞船越潜越深，周遭生光海流沸腾喷涌得愈发炽烈迷离，竟令人宛如并不是在海底穿行，而是直直冲进了太空里一片五彩斑斓的星云核心。"
+			"	顺利驶抵深海建筑群外缘气闸完成对接后，你步出气闸跨入最后一段转运电梯直抵内殿。"
+
+			label complex
+			"	推门入内，眼前这座庆典大殿格局与上回造访过的水晶庭院颇为神似，唯独尺度愈发辽阔浮华——四壁流光溢彩、雕梁奇构繁复到近乎奢靡骇人。头顶高耸穹顶的隐秘微孔正悄然喷洒着细密水雾，数缕绵长金色金属丝宛如海藻般自顶棚缓缓垂落飘舞，凑近特定来宾周身轻轻缠绕识别；片刻后，其中一条金丝亦优美地游曳绕到你身前。"
+			"	那根活络金丝细细端详你的面孔与衣饰几秒后，发出柔滑优雅的合成嗓音：“日安，<first> <last>舰长！您已获准出席今日午后之婚礼盛典，并列席紧随其后召开之各门阀临时特别议会！”接着它又流畅报出详尽的厅廊路径与各席方位指引。"
+			"	不多时，你便从衣香鬓影的宾客间一眼认出了老相识——缪雷伊世子基亚吉索雷。对方同样远远瞥见你，随即迈开轻快滑步迎来，随手用一条挂满珠宝的腕足轻轻拨开挡路的金色触丝：“啊，舰长，最令人愉悦的贵客舰长！实在荣幸阁下赏光赴会！”"
+			choice
+				"	“多谢贵家盛情延请。”"
+					goto appreciate
+				"	“你们这座海底行宫修造得实在气势惊人。”"
+			"	对方喉间滚出惬意轻哼：“自然与巧工交织成画，每每令众生眼红艳羡呀。”"
+				goto khiajsore
+
+			label appreciate
+			"	“像阁下这般举世无双的实干人物，设若胆敢漏邀，岂非天大失礼！”"
+
+			label khiajsore
+			"	他兴致勃勃地轻甩了一条缀满赤金奇石的腕足，宝石在柔和灯光里流转生辉：“说来正巧——方才我还同在场的塞内克家使节聊起过阁下；人家亲口印证你此前确曾屡建奇功！照我看哪，阁下简直替全宇宙外来者立下一道仁德、公道又谦恭的楷模。只是听说如今卡特里伊倒抢先收了阁下当附庸？”他面颊顿时绽满绚烂彩点，双眼里透出抑制不住的狡黠探寻，“但愿论及情分，缪雷伊好歹也还在阁下心坎里占得半席吧？”"
+			choice
+				"	“只要不违背我其余在身的责任盟约，能搭把手处自然乐意效力。”"
+				"	“不知怎的，我总隐隐觉着这话头没往好事去。”"
+			"	基亚吉索雷放声大笑起来：“那是自然，那是自然！其实阁下早先已经帮过我们大忙了。失陪片刻，且去应酬他客。”"
+			"	说完他滑步离去，人潮里当即无声无息分出两名腰间显然隐佩轻型兵器的侍从紧随护驾。此时先前的金丝再次游荡回你身旁，柔声提示大婚典礼即将正式开场。"
+			choice
+				"	（前去观礼盛大婚礼。）"
+				"	（暂在厅外候着，等稍后的门阀会议开场再说。）"
+					goto skipped
+			"	绝大多数继业者宾客正挤在某座必然宏大无比的主厅门前等候入场，一名侍从却将你悄然引向一旁不起眼的侧门——门口肃立着两名继业者卫士。二人对你的入内毫无异议；刚跨过门扉，你登时明白为何不曾见民众随你同排一队：眼前整座庞然巨厅内部竟然全数灌满澄澈海水！一座宏阔无比的水晶巨球之中星罗棋布嵌着重重灯火、悬台与千万排观礼水席；而紧贴外壁则像大洋岸畔的串串气泡般附建着数座你眼下置身的干爽玻璃包厢。"
+			"	几分钟后又有三名继业者走入这间观礼小泡，各自默默找好方位就坐。大典随即便拉开帷幕：自海底巨球底座孔隙中鱼贯涌出两支威严军阵——半数披着奇迪伊徽色，另一半披着缪雷伊旗彩。两队水下兵马绕着彼此穿花交织阵形，身体舒卷回环宛若屋外大洋中翻舞的“伊雷特光带”。"
+			"	直待这般水底军阵奇观整整持续了半小时之久，今天的主角新人方才由同一批底部孔门缓缓浮升而出——左右簇拥着两家一干嫡系世子，基亚吉索雷恰正列队其间。只见众人再度穿插交舞、尽展一身珠翠锦绣，浑身流光瞬间在满堂宾客肌肤上荡起绚丽回应，整座海宫随即便响起庄严肃穆的集体齐鸣。"
+			choice
+				"	（试着一同低声附和齐鸣。）"
+				"	（保持沉默。）"
+			"	随着仪式这一最高潮缓缓落幕，接着便是各家世子逐一登台致辞，娓娓追溯门阀渊源并寄语来世长存。领口译针在转译许多辞藻时显然颇为吃力，仿佛致辞用上了某种极其古奥陌生的世家雅言方言。终于，绵长隆重的大典步入尾声，海量观礼民众如潮水般陆续散出水席重回殿外廊厅。"
+
+			label skipped
+			"	在包厢里又安静等待片刻后，一缕金丝再度游曳而来为你引路，领你走进一处隐密肃穆的会议偏厅。推门但见六大高贵门阀的代表赫然尽皆在座——其中便有缪雷伊家的基亚吉索雷、西奥埃拉家的里贾奥拉，以及卡特里伊家的坎帕。"
+			"	坎帕当先迈步踏入室央水池，环视众席朗声宣告：“诸位高贵门阀列席贵代表在上！今日卡特里伊家族召聚斯会，旨在昭告天下——吾族已正式纳外域人类舰长<first> <last>为直属骑士附庸！遵照诸邦《异域使臣条约》定制，自即日起，本门阀将向属臣敞开一应高阶军备武库，以便其妥善履职效忠！"
+			"	“亦依循该约互惠礼法，其余诸家皆可乘此契机顺水推舟，向受卡特里伊主权护佑之该使臣共赐通行礼遇。”"
+			"	言毕坎帕退回池沿，随即缪雷伊、阿克拉贝暨塞内克三家使节依次踏入池心简短表态，大抵皆作同声应诺：“感佩该舰长过往为本家效命之勤勉，吾家欣然承认并附议此项宗属赐爵。”"
+			"	奇迪伊使节静立池边一言未发、显然选择弃权；而紧接着西奥埃拉家的里贾奥拉大步踏进池心，两道冷锐目光死死朝你盯来。"
+			branch "kaatrij patron"
+				has "successors kaatrij patron"
+
+			"	“西奥埃拉昔日不惜厚施恩惠、屡次礼遇提拔这位舰长，”里贾奥拉冷声开口，“可这异星徒众竟忘恩负义、反手投效他门充当爪牙！本家绝不承认这等违情悖理之封授，亦永不对之开放西奥埃拉一兵一器！”"
+				goto license
+
+			label "kaatrij patron"
+			"	“尽管西奥埃拉向来慷慨厚待这位舰长，”里贾奥拉声冷如霜，“该异族仍择意附庸他家！西奥埃拉决不承认此封赏，更绝不向其放行半寸装备！”"
+
+			label license
+			"	里贾奥拉退回池边后，全场陷入简短沉寂，再无人发声反对。坎帕遂再度迈步至池心，自袍内取出一只雕花小木盒递给你。"
+			choice
+				"	（接过别针。）"
+			"	揭开木盒，只见一枚制作极尽精妙繁复的纯金别针正静静嵌在天鹅绒柔软折痕之中。"
+			scene "outfit/high houses license"
+			"	“愿这枚金徽昭告天下汝应负之重任与专享之殊荣，愿汝自此畅行吾家暨诸盟邦一切库藏……”坎帕肃然唱诺，“卡特里伊高贵门阀荣誉附庸骑士——<first> <last>！”绚烂荣光自坎帕体表喷涌闪耀；对方随后举起一条腕足拈起金徽，亲自替你别在外套前襟——正紧挨着那枚古老木质译针与白蓝民用护照旁侧。入手沉甸甸的份量令你暗惊，所用金属密度远远高过旁侧两物。"
+			"	大礼落成，此次特别议会随即告终，与会众代表依次起身退场——凡早先打过交道的几家使节皆不忘向你走过略施贺辞。待你最终亦动身步回长廊，不经意间竟瞥见花坛一侧正伫立着两道熟悉身影——萨吉雷特仿佛正与塞内克家族那名工程学者蒂莉亚相谈甚欢。"
+			choice
+				"	（过去跟他们打个招呼。）"
+				"	（离开。）"
+					goto end
+
+			"	蒂莉亚一眼率先望见你，皮肤骤然绽满欢快流光：“萨吉雷特刚跟我说了你获封卡特里伊勋阶的大喜事！甚好甚好——日后想必也仍是本门阀信得过的老搭档！”"
+			"	萨吉雷特微笑轻鸣颔首：“这位舰长精明得很——算是在我辈重重权谋旋涡里全身而退的第一人了。”闻言蒂莉亚不禁乐笑出声，萨吉雷特接着道，“更听蒂莉亚夸口，说贵舰那回简直改写了我族跨虫洞航行的局面呢。”"
+			label "saajret and tiliia"
+			choice
+				"	“真高兴看见你们两位能这般投缘叙旧。”"
+					to display
+						not "Successors: getting along"
+					goto "getting along"
+				"	“你们觉着阿克拉贝与卡特里伊两家日后会有更多深度合作么？”"
+					to display
+						not "Successors: collaboration"
+					goto collaboration
+				"	“直到现在，我还是不确定答应依附卡特里伊究竟算不算选对了路。”"
+					to display
+						not "Successors: uncertain"
+					goto uncertain
+				"	“时间不早了，我该动身告辞了。”"
+					goto end
+
+			label "getting along"
+			action
+				"Successors: Ghosts Saajret Openness" ++
+				set "Successors: getting along"
+			"	萨吉雷特赞许颔首：“蒂莉亚拿你送回的秘钥石捣鼓出来的那套法子着实令余大开眼界——细观下来居然隐约吻合古档案里几份先驱秘术残卷，偏偏拿恒星金属包壳増效这一手纯属旷代奇思！”"
+			"	被夸赞的蒂莉亚脸上闪过一抹难得的羞赧微红：“不过是手头有什么便硬凑出个土法子罢了。”"
+			"	“不管怎么说，”萨吉雷特这回专门转向蒂莉亚，“确属不世奇功。纵然眼下只是风暴间难得一息宁静，能趁机这般并肩共研实属幸事。”"
+				goto "saajret and tiliia"
+
+			label "collaboration"
+			action
+				set "Successors: collaboration"
+
+			"	“若真能携手共进，定当裨益无穷，”蒂莉亚诚挚回应，“经历那桩创伤之后，向来封闭孤傲的卡特里伊头一遭微敞门户……兴许日后真能走出几条谁也不敢想的新路！”"
+			branch "low openness"
+				"Successors: Ghosts Saajret Openness" < 0
+
+			"	“余亦乐见斯局成真。”萨吉雷特轻叹一句，皮肤流露出由衷而真实的欣慰。"
+				goto "saajret and tiliia"
+
+			label "low openness"
+			"	“只要还能维系一日，余自当珍惜这一刻。”萨吉雷特却复又轻轻感喟，“只怕向来深锁高墙的卡特里伊，今日这点难得敞怀亦不过转瞬浮云罢了。”"
+				goto "saajret and tiliia"
+
+			label "uncertain"
+			action
+				set "Successors: uncertain"
+			branch "high forgiveness"
+				"Successors: Ghosts Saajret Forgiveness" > 0
+
+			"	萨吉雷特喉间滚过一阵沉厚绵长的吟鸣：“于吾辈而言，高贵门阀便是血脉亲族——而家家难念之经从来错综复杂。兴许于阁下心中纠结，余反倒比你自己以为的更为体谅几分。”"
+				goto "saajret and tiliia"
+
+			label "high forgiveness"
+			"	萨吉雷特微吟回应，色纹泛起一丝探寻：“或许于汝眼中这局面显得凶险莫测。然于吾辈，门阀即家族——任其性情再乖张古怪，亦唯有学着与之共存。”"
+				goto "saajret and tiliia"
+
+			label end
+			action
+				clear "Successors: getting along"
+				clear "Successors: collaboration"
+				clear "Successors: uncertain"
+			"	你乘深潜电梯返回泊在浅水停机坪的座舰，行间回头最后瞥见一眼深海夜幕里翩翩起舞的伊雷特光带。刚升空离港，通讯台便收到坎帕发来的一份短简："
+			"	谨再申贺忱。阁下迄今效命可谓无懈可击。本家族此刻当务之急乃全力追查暗算元凶之真身；此役琐杂暗战恐非阁下目前所能推助半分。且请暂自游历四海，厉兵秣马，静备来日风云再起。"
+			"	卡特里伊高贵门阀主力舰队提督 J- S- 坎帕 手署为凭。"
+
+
+
+mission "Successors: Ghosts Black Box"
+	landing
+	invisible
+	source
+		attributes "successor"
+	to offer
+		has "Successors: Ghosts 20: done"
+		or
+			has "Successors: Ghosts Resja transmission"
+			has "Successors: Ghosts Queru transmission"
+			has "Successors: Ghosts Hasur transmission"
+	on offer
+		conversation
+			"刚获颁的卡特里伊家族勋章中似乎暗藏着一套加密密钥体系，兴许正好能用来破译先前无人护卫战舰残骸临毁前发送出的那串加密信号。是否立即尝试解码？"
+			choice
+				"	（如实汇报。）"
+				"	（暂不声张。）"
+					decline
+
+			branch "no resja"
+				not "Successors: Ghosts Resja transmission"
+			action
+				log "People" "Resja" "（档案《失落》）：[……]仓皇穿越死亡喉管那血红糜流[……]展翼如禽[……]除阿瓦萨-诺瓦上空一战之外未尝一败，那一战中[……]彼等复谱新曲以铭其勋[……]冠以彼名[……]总数共九，‘四目敬奉[……]尚余一目空缺，失落[……]永坠……"
+				log "People" "Resja" "（档案《心》）：[……]毁灭者附于英雄耳畔低语：“吾亦非自始便如此今日模样[……]遂执利矛深贯[……]心脏[……]死灭[……]余近来频频沉溺于此段故事[……]明辨自身究属何者之重任……”"
+				log "People" "Resja" "（档案《[……]》）：[……]余渐次明白何以至此[……]此即余何以必须趁此告知萨吉雷特之缘由[……]"
+
+			label "no resja"
+
+			branch "no queru"
+				not "Successors: Ghosts Queru transmission"
+			action
+				log "People" "Resja" "（档案《审判》）：[……]过去这段时日已有八人受审[……]余亦奉召出庭作证陈词[……]实不解众人何以奉余为斯道权威[……]虚空缺失[……]有时余亦疑心[……]其味究若何[……]"
+
+			label "no queru"
+
+			branch "no hasur"
+				not "Successors: Ghosts Hasur transmission"
+			action
+				log "People" "Resja" "（档案《虚无》）：[……]其内存在骇人之虚无[……]每眨一次眼便扩散一分[……]终于参透[……]将我吞噬。待余死去久矣，待米亚拉之名隐没未来纪元[……]那份隐痛[……]仍将永存。"
+
+			label "no hasur"
+
+			"	除常规飞行遥测与内部系统日志外，数据记录仪中竟然还残留着少数几块破损严重的文本数据块："
+			label files
+			choice
+				"	（档案《失落》）"
+					to display
+						has "Successors: Ghosts Resja transmission"
+					goto lost
+				"	（档案《心》）"
+					to display
+						has "Successors: Ghosts Resja transmission"
+					goto heart
+				"	（档案《审判》）"
+					to display
+						has "Successors: Ghosts Queru transmission"
+					goto trial
+				"	（档案《虚无》）"
+					to display
+						has "Successors: Ghosts Hasur transmission"
+					goto emptiness
+				"	（档案《[……]》）"
+					to display
+						has "Successors: Ghosts Resja transmission"
+					goto lacuna
+				"	（退出读取。）"
+					decline
+
+			label lost
+			"	[……]仓皇穿越死亡喉管那血红糜流[……]展翼如禽[……]除阿瓦萨-诺瓦上空一战之外未尝一败，那一战中[……]彼等复谱新曲以铭其勋[……]冠以彼名[……]总数共九，‘四目敬奉[……]尚余一目空缺，失落[……]永坠……"
+				goto files
+
+			label heart
+			"	[……]毁灭者附于英雄耳畔低语：“吾亦非自始便如此今日模样[……]遂执利矛深贯[……]心脏[……]死灭[……]余近来频频沉溺于此段故事[……]明辨自身究属何者之重任……”"
+				goto files
+
+			label trial
+			"	[……]过去这段时日已有八人受审[……]余亦奉召出庭作证陈词[……]实不解众人何以奉余为斯道权威[……]虚空缺失[……]有时余亦疑心[……]其味究若何[……]"
+				goto files
+
+			label emptiness
+			"	[……]其内存在骇人之虚无[……]每眨一次眼便扩散一分[……]终于参透[……]将我吞噬。待余死去久矣，待米亚拉之名隐没未来纪元[……]那份隐痛[……]仍将永存。"
+				goto files
+
+			label lacuna
+			action
+				set "Successors: Ghosts Messages from the Past"
+			"	[……]余渐次明白何等重负[……]因此务必趁尚可之时亲口告知萨吉雷特[……]"
+				goto files
+
+
+
+mission "Successors: Ghosts Reincarnation"
+	landing
+	invisible
+	source "Raaqa-Puan-Uuoru"
+	to offer
+		has "Successors: Ghosts Messages from the Past"
+	on offer
+		conversation
+			"破译九目·雷斯贾座舰传回的加密日志时，你竟意外从中读到了“萨吉雷特”的名字。要找机会向萨吉雷特本人提起此事吗？"
+			choice
+				"	（如实汇报。）"
+				"	（暂不声张。）"
+					decline
+
+			action
+				"Successors: Ghosts Saajret Forgiveness" --
+				"Successors: Ghosts Saajret Openness" ++
+				set "Successors: Ghosts Saajret friend"
+			"	虽然发出的信息球过了好几分钟才得到回复，萨吉雷特还是很快邀你前往临近的一座滨海城镇小叙——乘太空港穿梭班车过去也不过半小时车程。整座小镇如一座半圆形露天剧场般开凿在海崖之上，阶梯式民宅与商铺沿崖壁错落生长，展现着卡特里伊流线舒展的奇异建筑风貌；许多屋顶亦架设了类似主太空港的风帆结构，部分织帆还绘着随海风摇曳闪烁的虹彩纹样。"
+			"	萨吉雷特在地方小港迎候着你，解释道今天恰好碰上自己休假。对方领你穿过镇巷，走入一栋颇为考究的住宅——宅邸由数圈同心半圆环厅套叠构成，他们将你迎进最外侧类似会客厅的一环，里头摆着长凳与室内花圃，几台小机器人正无声穿梭地表打理水渍与尘埃。"
+			"	寒暄片刻后，对方切入正题：“汝言从无人护卫舰传回的记录里发现了与余有关之事？”虽口吻似作好奇探问，对方体表却潜藏着一缕近似惊惶的灰翳。"
+			choice
+				"	“多半只是同名同姓的先人，但我还是觉得该告知你一声：那串传输里包含几段类似日记的残篇，其中一节提到了‘萨吉雷特’。”"
+				"	“那些传输残档里收录了昔日日志，里面反复提到一位‘萨吉雷特’——那会不会是你某位远祖？”"
+			"	在这段上下文中听见自己的名字，似乎狠狠拨动了萨吉雷特心底某根不谐和的琴弦。困惑、狂怒与深哀一齐瞬息掠过他脸庞，紧接着全身骤然绷紧，体表沉作死硬冷峻的钢铁灰色。对方再未吐露半字讨论此事，转而滔滔不绝打听起你近来历险见闻且毫不停歇。直待拉扯闲叙了约莫一小时后，萨吉雷特仿佛精疲力竭般任由话题冷落下来。"
+			"	临别出门时，萨吉雷特最后一次转身望向你——脸上停驻着一抹令人捉摸不透的古怪神情，皮肤色彩甚至仿佛紊乱失控般无法稳定归一。“承蒙见告，吾友……深表谢忱。”话音隐约透出一丝魂不守舍的恍惚，随后大门缓缓合拢。"
+				decline
+
+
+
+mission "Successors: Ghosts Abandoned Kaatrij"
+	entering
+	invisible
+	destination "Earth"
+	to complete
+		never
+	to offer
+		has "event: successors: ghosts abandoned kaatrij"
+		not "Successors: Ghosts killed heirloom"
+	on offer
+		event "successors: military escalation"
+			decline

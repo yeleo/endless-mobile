@@ -1,0 +1,682 @@
+# Copyright (c) 2024 by Daeridanii
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+outfit "Successor License"
+	category "Licenses"
+	series "Licenses"
+	index 11010
+	thumbnail "outfit/successor license"
+	description "这枚由高贵门阀议会颁赠的白蓝双色徽针，乃继业者邦交礼信之凭证。授与阁下这等异域访客，象征着信任与认可——并以此准许阁下购置其民用级技术装备。"
+
+outfit "High Houses License"
+	category "Licenses"
+	series "Licenses"
+	index 11020
+	thumbnail "outfit/high houses license"
+	description "高贵门阀掌控着继业者星域绝大部分高阶军工与前沿科技制造，且仅将采买许可授予那些切实有力效忠或支持其利益的人士及团体。"
+	description "	这枚以继业者挚爱的赤金铸造、流光璀璨的金徽，背后牵连着一部跨越数千年辩论缔结而成的盘根错节盟约暨门阀法典。在太平稳固时期，它足以保证受封的外域附庸不仅能在授勋本家采买武备，更有权向其余各家门阀购置高阶舰船装备——毕竟区区向一名外姓附庸售械的安全顾虑，在售卖天价战舰所带来的泼天暴利面前向来不值一提。"
+
+outfit "Harmonic Keystone"
+	category "Systems"
+	series "Drives"
+	index 70
+	"cost" 500000
+	thumbnail "outfit/harmonic keystone"
+	licenses
+		"High Houses"
+	"mass" 1
+	"outfit space" -3
+	"quantum keystone" 1
+	"jump sound" "harmonic jump"
+	description "一小块量子秘钥石碎片被精心悬吊在由奇异金属按原子级生长而成的谐振放大器摇篮中。虽较未经改造的原生秘钥石略显臃肿，这套装置仍成功使新贵族盟得以将五十颗秘钥石增殖二十倍，从而在探索不稳定虫洞方面斩获压倒性优势。"
+	description "这套装置内部的谐振微元轻巧地拨弄、扭绞着常人未察的空间织构；当空间跃迁引擎与之并列搭载时，整个跃迁过程仿佛被调谐着齐声和鸣。"
+
+outfit `"Byiaa" Shield Cortex`
+	plural `"Byiaa" Shield Cortices`
+	category "Systems"
+	series "Shields"
+	index 11010
+	licenses
+		"Successor"
+	cost 225000
+	thumbnail "outfit/tiny successor shield"
+	"mass" 13
+	"outfit space" -13
+	"shield generation" 1.9
+	"shield protection" -0.33
+	"shield energy" 2.53
+	"shield connection point" 1
+	linked "Shield Cortex Interface"
+	description "在全盛巅峰时代，太古先驱令敌胆寒之处从不在于如何瞬间碾碎敌手，而在于那令人绝望的消耗续航能力。历经无数代演进，斯旨依然烙印在当代继业者护盾皮层之中：在极小体积内蕴含惊人恢复出力，却会小幅削弱护盾对直接炮击的抗性——借此换取承受重创后的高速回充再生。"
+
+outfit `"Ej" Shield Cortex`
+	plural `"Ej" Shield Cortices`
+	category "Systems"
+	series "Shields"
+	index 11020
+	licenses
+		"Successor"
+	cost 565000
+	thumbnail "outfit/small successor shield"
+	"mass" 21
+	"outfit space" -21
+	"shield generation" 3.0
+	"shield protection" -0.33
+	"shield energy" 4.0
+	"shield connection point" 1
+	linked "Shield Cortex Interface"
+	description "由于其双模态推进器直接从星舰护盾矩阵汲取能量，连非作战民用继业者飞船亦有充足理由配装大功率护盾以换取更高机动性。这虽是高贵门阀准许民间自由购买的最大型号，再生效率仍远胜人类最大的常规护盾发生器。"
+
+outfit `"Jaase" Shield Cortex`
+	plural `"Jaase" Shield Cortices`
+	category "Systems"
+	series "Shields"
+	index 11030
+	licenses
+		"High Houses"
+	cost 3550000
+	thumbnail "outfit/medium successor shield"
+	"mass" 30
+	"outfit space" -30
+	"shield generation" 4.8
+	"shield protection" -0.33
+	"shield energy" 6.4
+	"shield connection point" 1
+	linked "Shield Cortex Interface"
+	description "当代继业者工艺因受限于贫瘠矿产与较粗陋的工业基础，早已远不如昔年先驱造物那般强悍一体；然则眼前这具中型护盾皮层接口仍足以硬生生扛住数艘小舰联手狂轰——是以理所当然被各高贵门阀牢牢锁死在私家海军库藏之内。"
+
+outfit `"Jorv" Shield Cortex`
+	plural `"Jorv" Shield Cortices`
+	category "Systems"
+	series "Shields"
+	index 11040
+	cost 8250000
+	thumbnail "outfit/large successor shield"
+	licenses
+		"High Houses"
+	"mass" 55
+	"outfit space" -55
+	"shield generation" 10.5
+	"shield protection" -0.33
+	"shield energy" 14.0
+	"shield connection point" 1
+	linked "Shield Cortex Interface"
+	description "通体密布高能再生节点的这套大型继业者护盾皮层，其满载能耗之恐怖足以超越大多数整艘人类主力战舰的全局发电量。不少审美守旧的高贵门阀老臣私下极为诟病这般臃肿卖相，认为如此神物合该有更富艺术美感的造型——唯独实在没人愿为了纯粹美学去重砸海量光阴与金银。"
+
+outfit "Shield Cortex Interface"
+	category "Systems"
+	cost 250000
+	thumbnail "outfit/shield cortex interface"
+	series "Shields"
+	index 11099
+	licenses
+		"Successor"
+	mass 3
+	"outfit space" -3
+	"shield protection" 0.33
+	"shield connection point" -2
+	description "这束结构精干的高能传导纤维可将两套继业者护盾皮层接口耦合运作，令其宛如单一整体协力吐纳——从而巧妙回避单机各自独立工作时引发的护盾抗性削弱。遗憾的是，超过两具以上再强行串联时，增效幅度便会急剧衰减。"
+
+
+outfit `1-"Uurau" Betavoltaic Cell`
+	category "Power"
+	series "Generators"
+	index 11010
+	licenses
+		Successor
+	cost 120000
+	thumbnail "outfit/small betavoltaic"
+	"mass" 10
+	"outfit space" -10
+	"energy generation" 0.85
+	"heat generation" 0.65
+	"energy capacity" 1200
+	description "有别于传统放射性同位素发电器，这具电池直接捕集核衰变释放的贝塔射线粒子转化成电能。尽管单位质量出力略显温和，胜在运行格外安全稳固且几乎不产生恼人废热。"
+
+outfit `OC-"Mavra" Betavoltaic Cell`
+	category "Power"
+	series "Generators"
+	index 11040
+	licenses
+		Successor
+	cost 540000
+	thumbnail "outfit/overcharged betavoltaic"
+	"mass" 17
+	"outfit space" -17
+	"energy generation" 2.25
+	"heat generation" 3.8
+	"energy capacity" 2000
+	description "为在小于常规核聚变堆的紧致空间里挤出超高能量密度，继业者研制出眼前这具超频贝塔伏特备能池——内部装填了密度极高的强放射料，偏偏省去了常规型号的大半厚重辐射屏蔽层。尽管在文件上勉强熬过了安全检定，绝大多数深谙门道的继业者舰长打心底依然只愿与这枚精力过剩的小核心隔着厚实防爆壁板保持距离。"
+
+outfit `3-"Kaska" Betavoltaic Cell`
+	category "Power"
+	series "Generators"
+	index 11020
+	licenses
+		Successor
+	cost 455000
+	thumbnail "outfit/medium betavoltaic"
+	"mass" 35
+	"outfit space" -35
+	"energy generation" 3.5
+	"heat generation" 2.6
+	"energy capacity" 3100
+	description "继业者诸型贝塔伏特电池多半源自先驱帝国崩溃后物资匮乏、朝不保夕的艰难时代。如此粗犷冷硬的构型绝难取悦追求古典华美与独树一帜的鉴赏家，却在那个生死攸关的年代凭借极致可靠的口碑赢得了无数挣扎求存者青睐。"
+
+outfit `6-"Ruuv" Betavoltaic Cell`
+	category "Power"
+	series "Generators"
+	index 11030
+	licenses
+		Successor
+	cost 950000
+	thumbnail "outfit/large betavoltaic"
+	"mass" 75
+	"outfit space" -75
+	"energy generation" 8.1
+	"heat generation" 5.3
+	"energy capacity" 8500
+	description "这具大型模块化贝塔伏特发电器主打极致皮实与冗灾容错：即便内部某组电池单元彻底故障罢工，整机仍仅损失微小出力照常运转。尽管因能密偏低而不入主力战舰法眼，在商船、考古船及各类民用勤务舰上却随处可见其稳健身影。"
+
+
+outfit "Auxiliary Power Reserve"
+	category "Power"
+	series "Batteries"
+	index 11010
+	cost 60000
+	thumbnail "outfit/small successor battery"
+	licenses
+		"Successor"
+	"mass" 5
+	"outfit space" -5
+	"energy capacity" 3000
+	"hull energy" -0.16
+	description "贝塔伏特发电单元相对局促的输出上限，倒逼继业者练就了一手精妙的高效储电绝艺以补足欠缺。为了帮战舰多抠出几分瞬时战备富余电量，这类高能备能池专程预留出一块独立容积专供船体修复系统抽用，变相降低了修复系统开启时对整船主电网造成的额外抽载。"
+
+outfit "Primary Power Reserve"
+	category "Power"
+	series "Batteries"
+	index 11010
+	cost 320000
+	thumbnail "outfit/large successor battery"
+	licenses
+		"Successor"
+	"mass" 20
+	"outfit space" -20
+	"energy capacity" 15000
+	"hull energy" -0.8
+	description "这具更大一号的继业者备能池储备着可观电能，能在白热化海战中显著平抑舰体自修系统的电网压榨。高贵门阀习惯将其与自家聚变堆智能配电网络联动，好令战舰哪怕浑身塞满最贪电的重型武装亦能全速运转如飞；即便如此，民间市场照样可以自由购入。"
+
+
+outfit `"Nnesa" Fusion Core`
+	category "Power"
+	series "Generators"
+	index 11050
+	cost 4754000
+	thumbnail "outfit/small successor reactor"
+	licenses
+		"High Houses"
+	"mass" 56
+	"outfit space" -56
+	"energy generation" 9.6
+	"heat generation" 14.6
+	"shield energy multiplier" -0.08
+	"hull energy multiplier" -0.08
+	description "贝塔伏特电池固然足以敷衍民用日常，高贵门阀手中的深邃军械却饿得像群吞电巨兽，迫使众人打造更为狂猛的发电核心。高贵门阀并未盲目追求压榨极限体积功率比，而是特意把这批仿星器核聚变堆打磨得兼顾绝佳热控能效与轻巧稳重——排热微薄、废渣寥寥，更能定向精准调度电流，实质大幅降低各类防御系统的额外能耗开销。"
+
+outfit `"Ryuit" Fusion Core`
+	category "Power"
+	series "Generators"
+	index 11060
+	cost 12250000
+	thumbnail "outfit/medium successor reactor"
+	licenses
+		"High Houses"
+	"mass" 98
+	"outfit space" -98
+	"energy generation" 17.9
+	"heat generation" 23.5
+	"shield energy multiplier" -0.14
+	"hull energy multiplier" -0.14
+	description "一如大多数继业者技术，当代反应堆同样脱胎于先驱旧帝国覆灭时各大门阀悄悄私藏带出的古型范本。纵然今人造物仍远够不到太古先辈那般毁天灭地的出力巅峰，整具机芯却依旧保留着一缕令人敬畏的高贵气质——内部等离子束如烈焰优雅盘旋，伴着低沉能量嗡鸣缓缓律动。"
+	description "	每念及此，任谁亦难忍住心头揣测：那极少数被各家高贵门阀死死锁在金库最深处、静候风云再起的太古原装真品反应堆，此刻究竟封存着何等威仪。"
+
+outfit `"Uoret" Fusion Core`
+	category "Power"
+	series "Generators"
+	index 11070
+	cost 17754000
+	thumbnail "outfit/large successor reactor"
+	licenses
+		"High Houses"
+	"mass" 145
+	"outfit space" -145
+	"energy generation" 28.5
+	"heat generation" 35.1
+	"shield energy multiplier" -0.22
+	"hull energy multiplier" -0.22
+	description "仿照继业者祖先故土某种盛放花卉雕琢而成的这座巨型核聚变堆，乃高贵门阀所能造出最宏伟、出力最惊人的仿星器巅峰之作，充分昭示着其遥遥领先人类的聚变驾驭造诣。除了本身出力澎湃且热效高超之外，机体内更深嵌了一座统筹精微的配电枢纽，足以极大幅度缓解继业者全舰诸多高耗能防御武装的电力饥渴。"
+
+
+outfit "Successor Cooling"
+	category "Systems"
+	series "Cooling"
+	index 11010
+	cost 94000
+	thumbnail "outfit/successor cooling"
+	licenses
+		"Successor"
+	"mass" 8
+	"outfit space" -8
+	"cooling" 4.5
+	"active cooling" 10.5
+	"cooling energy" 1.1
+	description "一如继业者诸多造物，这套循环散热器亦呈双模态设计：日常维持低流量冷却液循环，一旦战况升温便可同步提升循环通量与排热功率。"
+
+
+outfit "Successor Fuel Sail"
+	category "Systems"
+	series "Ramscoops"
+	index 11010
+	cost 112000
+	thumbnail "outfit/fuel sail"
+	licenses
+		"Successor"
+	"mass" 4
+	"outfit space" -14
+	"ramscoop" 4.0
+	"solar heat" 6.0
+	"drag" 0.1
+	description "继业者至今延续着浓厚的海洋传统，这具古风十足的星风燃料收集帆便是明证。当驶近恒星日冕外围时，帆面舒展成一张浩瀚巨幕，从中温和收集氢粒子并凝缩进飞船燃料槽——比起传统冲压收集器那套粗暴做法优雅得多。不过飞行员需留意，张开的宽大帆面同时也会吸收可观的恒星热辐射。"
+
+
+outfit `"Veldt" Combat Scanner`
+	category "Systems"
+	series "Scanners"
+	index 11020
+	cost 220000
+	thumbnail "outfit/veldt combat scanner"
+	licenses
+		"High Houses"
+	"mass" 6
+	"outfit space" -6
+	"energy consumption" 0.12
+	"tactical scan power" 50
+	"cargo scan power" 50
+	"cargo scan efficiency" 15
+	description "高贵门阀向来注重严密监控辖境，为此积淀了数代研制强效扫描设备的深厚功底。眼前这套扫描矩阵代表其最新成果，既可用于远程甄别违禁货物，也能在极远距离预先锁定潜在敌踪。"
+	description "	尽管名义上禁止流向民间，庞大的产量仍令少数几台辗转流落黑市——这正成为高贵门阀极欲根除的心腹隐患。"
+
+outfit `"Tuur" Scanning Suite`
+	category "Systems"
+	series "Scanners"
+	index 11010
+	cost 220000
+	thumbnail "outfit/tuur scanning suite"
+	licenses
+		"Successor"
+	"mass" 4
+	"outfit space" -4
+	"energy consumption" 0.10
+	"asteroid scan power" 35
+	"atmosphere scan" 100
+	description "这套扫描仪诞生于先驱帝国崩塌后的头几年：当时刚迁徙至新天地的门阀亟须探明新矿藏以弥补故土损失。虽然能耗比不及人类扫描仪，但结构紧实、探测威力强大，不论勘探小行星还是行星地表皆颇为顺手。"
+	description "	时至今日，随着高贵门阀疆域版图趋于稳定，这套设备大多退居二线，沦为行星地质学者的研究器械，或是独立飞行员靠小行星采矿谋生的工具。"
+
+
+outfit `"Niis" Inductive Engines`
+	plural `"Niis" Inductive Engines`
+	category "Engines"
+	series "Engines"
+	index 11010
+	"cost" 255000
+	thumbnail "outfit/successor engines tiny"
+	licenses
+		"Successor"
+	"mass" 28
+	"outfit space" -28
+	"engine capacity" -28
+	"thrust" 16.8
+	"thrusting energy" 0.9
+	"thrusting heat" 0.8
+	"afterburner thrust" 25.2
+	"afterburner shields" 3.0
+	"afterburner heat" 1.6
+	"afterburner effect" "tiny successor afterburner"
+	"flare sprite" "effect/successor flare/tiny"
+		"frame rate" 20
+	"flare sound" "ion tiny"
+	"turn" 405
+	"turning energy" 0.24
+	"turning heat" 0.4
+	"steering flare sprite" "effect/successor flare/tiny"
+		"frame rate" 20
+	"steering flare sound" "ion tiny"
+	description "这组微型感应推进器仅勉强足以推动一艘继业者穿梭艇。虽尺度大幅微缩，却依然完整保留了大型号的双模态切换能力。"
+
+outfit `"Aqra" Inductive Thruster`
+	category "Engines"
+	series "Engines"
+	index 11021
+	"cost" 150000
+	thumbnail "outfit/small successor thruster"
+	licenses
+		"Successor"
+	"mass" 25
+	"outfit space" -25
+	"engine capacity" -25
+	"thrust" 27.0
+	"thrusting energy" 1.74
+	"thrusting heat" 1.1
+	"afterburner thrust" 40.5
+	"afterburner shields" 4.5
+	"afterburner heat" 2.2
+	"afterburner energy" 1.74
+	"afterburner effect" "small successor afterburner"
+	"flare sprite" "effect/successor flare/small"
+		"frame rate" 20
+	"flare sound" "ion small"
+	description "继业者推进器均为双模态构型：平常运行在节能省电的低功耗巡航态；及至交战或突围的紧要关头，则可从护盾网络抽取能量切入效率略低却推力暴增的高功率模态。"
+
+outfit `"Aqra" Inductive Steering`
+	category "Engines"
+	series "Engines"
+	index 11020
+	"cost" 120000
+	thumbnail "outfit/small successor steering"
+	licenses
+		"Successor"
+	"mass" 18
+	"outfit space" -18
+	"engine capacity" -18
+	"afterburner energy" -0.7
+	"turn" 684
+	"turning energy" 1.1
+	"turning heat" 0.8
+	"steering flare sprite" "effect/successor flare/small"
+		"frame rate" 20
+	"steering flare sound" "ion small"
+	description "鉴于姿态转向推进器不具备线性推进单元那样的模态切换机制，继业者倾力将其打磨得既兼具高推重比又保持较高能效。此外，转向单元工作时产生的回流电脉冲能在开启高功率爆发期间回馈主推进器，从而抵消乃至逆转加力推进所需的额外能耗。"
+
+outfit `"Aqra" Inductive Reverser`
+	category "Engines"
+	series "Engines"
+	index 11022
+	"cost" 140000
+	thumbnail "outfit/small successor reverse"
+	licenses
+		"Successor"
+	"mass" 15
+	"outfit space" -15
+	"weapon capacity" -15
+	"reverse thrust" 15.8
+	"reverse thrusting energy" 0.9
+	"reverse thrusting heat" 0.7
+	"afterburner energy" -0.52
+	"reverse flare sprite" "effect/successor flare/small"
+		"frame rate" 20
+	"reverse flare sound" "ion small"
+	description "继业者所用的脉冲感应推进技术与人类星域常见的离子推进器原理最为相近，但借助强度高得多的约束磁场，这些引擎所能产生的推力远超任何同级人类离子推进器。"
+	description "	由于反向制动推进器必须朝向舰首方向喷射，因此须安装在飞船的武器槽位而非引擎槽位中。"
+
+outfit `"Chyyra" Inductive Thruster`
+	category "Engines"
+	series "Engines"
+	index 11031
+	"cost" 680000
+	thumbnail "outfit/medium successor thruster"
+	licenses
+		"Successor"
+	"mass" 40
+	"outfit space" -40
+	"engine capacity" -40
+	"thrust" 48.0
+	"thrusting energy" 2.7
+	"thrusting heat" 1.8
+	"afterburner thrust" 72.0
+	"afterburner shields" 8.0
+	"afterburner heat" 4.0
+	"afterburner energy" 2.7
+	"afterburner effect" "medium successor afterburner"
+	"flare sprite" "effect/successor flare/medium"
+		"frame rate" 20
+	"flare sound" "ion medium"
+	description "这套大型脉冲感应推进器在低功耗下有着令人印象深刻的效率，切入高功率模态时亦能迸发同等级别的澎湃推力。装配它之后，即便是体型庞大的继业者舰船，在遇险之际也能陡然展现出敏捷矫健的机动性能。"
+
+outfit `"Chyyra" Inductive Steering`
+	category "Engines"
+	series "Engines"
+	index 11030
+	"cost" 560000
+	thumbnail "outfit/medium successor steering"
+	licenses
+		"Successor"
+	"mass" 32
+	"outfit space" -32
+	"engine capacity" -32
+	"afterburner energy" -1.4
+	"turn" 1357.5
+	"turning energy" 2.3
+	"turning heat" 1.7
+	"steering flare sprite" "effect/successor flare/medium"
+		"frame rate" 20
+	"steering flare sound" "ion medium"
+	description "这套感应转向引擎组虽在同尺寸中推力不算突出，能效却高得出奇——使体型硕大的继业者战舰即便只挂载极小型发电机，亦能维持可观的灵活转向能力。"
+
+outfit `"Chyyra" Inductive Reverser`
+	category "Engines"
+	series "Engines"
+	index 11032
+	"cost" 590000
+	thumbnail "outfit/medium successor reverse"
+	licenses
+		"Successor"
+	"mass" 24
+	"outfit space" -24
+	"weapon capacity" -24
+	"reverse thrust" 33.0
+	"reverse thrusting energy" 2.1
+	"reverse thrusting heat" 1.6
+	"afterburner energy" -1.2
+	"reverse flare sprite" "effect/successor flare/medium"
+		"frame rate" 20
+	"reverse flare sound" "ion medium"
+	description "这套大型反向制动推进器同时活跃于商路与战场：平素用来缩短商队进出港周转时间，战时则能显著拓展战术机动余地。"
+	description "	由于反向制动推进器必须朝向舰首方向喷射，因此须安装在飞船的武器槽位而非引擎槽位中。"
+
+outfit `"Veusa" Inductive Thruster`
+	category "Engines"
+	series "Engines"
+	index 11041
+	"cost" 3550000
+	thumbnail "outfit/large successor thruster"
+	licenses
+		"Successor"
+	"mass" 65
+	"outfit space" -65
+	"engine capacity" -65
+	"thrust" 82.0
+	"thrusting energy" 4.8
+	"thrusting heat" 3.15
+	"afterburner thrust" 123.0
+	"afterburner shields" 12.2
+	"afterburner heat" 8.3
+	"afterburner energy" 4.8
+	"afterburner effect" "large successor afterburner"
+	"flare sprite" "effect/successor flare/large"
+		"frame rate" 20
+	"flare sound" "ion large"
+	description "维乌萨系列是继业者脉冲感应推进器中体量最庞大的一支，专为驱动大型主力舰与重型货舰而设。虽然其高性能模态足以推动最笨重的巨舰疾速加速，对护盾能量的抽耗也同样惊人——显然需与继业者的高速再生护盾搭配使用。"
+
+outfit `"Veusa" Inductive Steering`
+	category "Engines"
+	series "Engines"
+	index 11040
+	"cost" 2925000
+	thumbnail "outfit/large successor steering"
+	licenses
+		"Successor"
+	"mass" 42
+	"outfit space" -42
+	"engine capacity" -42
+	"afterburner energy" -2.4
+	"turn" 1850
+	"turning energy" 3.15
+	"turning heat" 2.54
+	"steering flare sprite" "effect/successor flare/large"
+		"frame rate" 20
+	"steering flare sound" "ion large"
+	description "维乌萨系列转向单元的体积明显小于同级人类引擎，让继业者在设计大型星舰动力布局时拥有更大的空间裕度。"
+
+outfit `"Veusa" Inductive Reverser`
+	category "Engines"
+	series "Engines"
+	index 11042
+	"cost" 3050000
+	thumbnail "outfit/large successor reverse"
+	licenses
+		"Successor"
+	"mass" 35
+	"outfit space" -35
+	"weapon capacity" -35
+	"afterburner energy" -2.1
+	"reverse thrust" 51.0
+	"reverse thrusting energy" 3.5
+	"reverse thrusting heat" 2.8
+	"reverse flare sprite" "effect/successor flare/large"
+		"frame rate" 20
+	"reverse flare sound" "ion large"
+	description "尽管无脊椎头足结构的继业者几乎不受影响，人类飞行员动用如此大推力反向制动推进器时却必须万分小心，以免过载应力危及躯体。"
+	description "	由于反向制动推进器必须朝向舰首方向喷射，因此须安装在飞船的武器槽位而非引擎槽位中。"
+
+
+outfit "Multimodal Armor: Light"
+	category "Systems"
+	series "Special Systems"
+	index 11010
+	thumbnail "outfit/successor armor light"
+	licenses
+		"High Houses"
+	"hull protection" .1
+	"inertia reduction" .15
+	"multimodal armor" -1
+	"unplunderable" 1
+	description "继业者战舰所披覆的超材料复合装甲可在设施完备的太空港内重新编程改构，以此切换不同的防护特性。"
+	description "	该构型在装甲微结构中植入有序排列的纳米级空穴，能在不损及结构完整性的前提下显著削减战舰总质量。"
+
+outfit "Multimodal Armor: Heavy"
+	category "Systems"
+	series "Special Systems"
+	index 11020
+	thumbnail "outfit/successor armor heavy"
+	licenses
+		"High Houses"
+	"hull protection" .2
+	"multimodal armor" -1
+	"unplunderable" 1
+	description "继业者战舰所披覆的超材料复合装甲可在设施完备的太空港内重新编程改构，以此切换不同的防护特性。"
+	description "	该构型强化了装甲材料原子间的结合键能，大幅提升船壳抗击直接火力打击的耐受度。"
+
+outfit "Multimodal Armor: Regen"
+	category "Systems"
+	series "Special Systems"
+	index 11030
+	thumbnail "outfit/successor armor regen"
+	licenses
+		"High Houses"
+	"hull repair multiplier" .75
+	"multimodal armor" -1
+	"unplunderable" 1
+	description "继业者战舰所披覆的超材料复合装甲可在设施完备的太空港内重新编程改构，以此切换不同的防护特性。"
+	description "	该构型提高了装甲材料的流变可塑性，成倍强化战损发生后的战场实时自修复效率。"
+
+outfit "Multimodal Armor: Keystone"
+	category "Systems"
+	series "Special Systems"
+	index 11040
+	thumbnail "outfit/successor armor keystone"
+	licenses
+		"High Houses"
+	cost 10000000
+	"quantum keystone" 1
+	"scan interference" 3
+	"multimodal armor" -1
+	"unplunderable" 1
+	description "继业者战舰所披覆的超材料复合装甲可在设施完备的太空港内重新编程改构，以此切换不同的防护特性。"
+	description "	该构型可令战舰安然穿越极度不稳定的虫洞；其附带效应是还会严重干扰外界传感器对船内货舱与装备的扫描侦测。"
+
+
+outfit "Kinetic Rail Rifle"
+	category "Hand to Hand"
+	series "H2H"
+	index 11010
+	thumbnail "outfit/railgun h2h"
+	licenses "High Houses"
+	cost 72000
+	"capture attack" 1.9
+	"capture defense" 3.2
+	"unplunderable" 1
+	"can jettison" 1
+	description "虽然这类口径的实体抛射武器在人类疆域早已遭激光武器淘汰，但继业者历经数代积淀下来的高能动能兵器底蕴，却造就了这杆骇人听闻的磁轨步枪——所射钢钉能轻易穿透单兵护甲乃至多道隔舱壁。尤为擅长应对接舷登船敌军，更可直接与舰载主机及监控阵列互联，将锁定目标直接投影至内置瞄具。"
+
+outfit "Radiant Shield Shunt"
+	category "Unique"
+	series "Functional Unique"
+	index 11010
+	"cost" 16000000
+	thumbnail "outfit/radiant shield shunt"
+	"mass" 16
+	"outfit space" -16
+	"heat protection" 5
+	"shield generation multiplier" -0.5
+	"starlining" 1
+	"unique" 1
+	"installable" -1
+	description "自卡特里伊家族借出的这套奇异装置，同你在继业者手里见过的一切器材皆截然不同——准确说，你平生未曾见过任何类似造物。"
+	description "	单看它与护盾、燃料系统的耦合方式，任谁都难免猜测这是某种隐形装置；再瞧它在启用期间偏折并屏蔽外泄红外辐射的机理，这番判断倒也八九不离十。不论内在机理为何，其外在效用显而易见：装上此装置的飞船，几乎不会吸收护盾界外传来的任何外来热量。"
+	description "	由于线缆与耦合接点密密麻麻缠绕穿行于整艘飞船内壁，这件装备绝非普通非专业技师所能安装。"
+
+effect "tiny successor afterburner"
+	sprite "effect/successor flare/afterburner/afterburner"
+		"frame rate" 20
+		"scale" 0.20
+	zooms
+	sound "successor afterburner tiny"
+	"sound category" "afterburner"
+	lifetime 1
+
+effect "small successor afterburner"
+	sprite "effect/successor flare/afterburner/afterburner"
+		"frame rate" 20
+		"scale" 0.36
+	zooms
+	sound "successor afterburner small"
+	"sound category" "afterburner"
+	lifetime 1
+
+effect "medium successor afterburner"
+	sprite "effect/successor flare/afterburner/afterburner"
+		"frame rate" 20
+		"scale" 0.6
+	zooms
+	sound "successor afterburner medium"
+	"sound category" "afterburner"
+	lifetime 1
+
+effect "large successor afterburner"
+	sprite "effect/successor flare/afterburner/afterburner"
+		"frame rate" 20
+	zooms
+	sound "successor afterburner large"
+	"sound category" "afterburner"
+	lifetime 1

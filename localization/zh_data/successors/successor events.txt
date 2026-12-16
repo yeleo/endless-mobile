@@ -1,0 +1,217 @@
+# Copyright (c) 2024 by Daeridanii
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+event "label successor space"
+	galaxy "label successors"
+		sprite label/successors
+
+event "successors: first contact wait"
+
+event "successors: tardy for sioeora"
+
+event "successors: released kijra-pet wait"
+
+event "successors: trust 1"
+	# Associated with getting the translation device.
+	# Add facilities to previously-available but limited planets.
+	planet "Iyra-Ijasa-Iret"
+		add shipyard "Successor Basics"
+		add shipyard "Waterlining"
+		add outfitter "Successor Basics"
+	planet "Kua-Oa-Aava"
+		add outfitter "Successor Basics"
+	planet "Mavra-Sol-Kvel"
+		add shipyard "Successor Civilian"
+		add outfitter "Successor Civilian"
+	planet "Mosaa-Oa-Vyret"
+		add shipyard "Successor Heavy"
+		add outfitter "Successor Civilian"
+		add outfitter "Successor Heavy"
+		add outfitter "Successor High Tech"
+		add outfitter "Successor Weapons Heavy"
+	planet "Raaqa-Kvelq-Ryuit"
+		add shipyard "Successor Civilian"
+		add outfitter "Successor Civilian"
+		add outfitter "Successor Weapons Basics"
+	planet "Staja-Kella-Oa"
+		add shipyard "Successor Basics"
+		add outfitter "Successor Basics"
+	# Some fleets now have ships with names that include English words.
+	fleet "Kaatrij Home"
+		names "house kaatrij"
+
+event "successors: trust 2"
+	# Associated with "Successors: Trusted" mission.
+	# Replace "Naive" variants in shipyards.
+	shipyard "Successor Basics"
+		remove "Kvelqde (Naive)"
+		remove "Stolsaqra (Naive)"
+		add "Kvelqde"
+		add "Stolsaqra"
+	shipyard "Successor Civilian"
+		remove "Kvelqde (Naive)"
+		remove "Stolsaqra (Naive)"
+		remove "Myaede (Naive)"
+		add "Kvelqde"
+		add "Stolsaqra"
+		add "Myaede"
+	shipyard "Successor Heavy"
+		remove "Kvelqde (Naive)"
+		remove "Stolsaqra (Naive)"
+		remove "Myaede (Naive)"
+		remove "Nnesaarau (Naive)"
+		remove "Ojde (Naive)"
+		add "Kvelqde"
+		add "Stolsaqra"
+		add "Myaede"
+		add "Nnesaarau"
+		add "Ojde"
+	shipyard "New Houses Light"
+		remove "Vujlet (Naive)"
+		add "Vujlet"
+	shipyard "High Houses Light"
+		remove "Aaulqra (Naive)"
+		remove "Veusade (Naive)"
+		add "Aaulqra"
+		add "Veusade"
+	shipyard "High Houses Heavy"
+		remove "Aaulqra (Naive)"
+		remove "Veusade (Naive)"
+		add "Aaulqra"
+		add "Veusade"
+
+event "successors: unified defense"
+	government "People's Houses"
+		bribe 0
+	system "Kella-Uoasa"
+		add fleet "Large New Houses" 1200
+		add fleet "Small New Houses" 600
+	system "Myruet-Kvelq"
+		add fleet "Large Old Houses" 1200
+		add fleet "Large New Houses" 1200
+
+event "successors: ghosts initial timer"
+
+event "successors: ghosts incident"
+	set "successors: ghosts stage 0"
+	planet "Qasa-Sija-Iri"
+		government "House Kaatrij"
+		description "直至不久前，这颗卫星还只是卡特里伊家族势力范围内一颗平淡无奇的荒芜死星；如今在南极附近，一座奇异设施暴露在外的半截结构却正半掩于黄沙间闪烁微光。卡特里伊重兵把守于外围，严禁任何人靠近窥探——无论真相如何，卡萨-西贾-伊里显然并不像表面看上去那般荒凉无人。"
+			to display
+				not "successors kaatrij vassal"
+
+event "successors: ghosts restrict"
+	planet "Qasa-Sija-Iri"
+		government "House Kaatrij"
+		"required reputation" 2
+
+event "successors: ghosts saajret contact"
+
+event "successors: ghosts stage 1"
+	set "successors: ghosts stage 1"
+
+event "successors: ghosts unrestrict"
+	planet "Qasa-Sija-Iri"
+		description "在卡萨-西贾-伊里毫无生气的荒凉沙壳之下，卡特里伊家族与他们的夸格庇主共同构筑了多座先进秘密基地。其中建于南极附近、早已从先前袭击创伤中修复的那一座，正是此星眼下的核心地下太空港。"
+		spaceport "这座地下太空港虽规模不大，却显然维护得极尽精良。停机坪靠大型升降机深入卫星地壳百丈以下——至少卡特里伊家族专属区域确是如此，放眼望去坪间只停着继业者制式舰船。若夸格族确有自用船只驻留此星，多半也隐匿在基地另一座独立分区或截然不同的深层秘堡之中。"
+		add outfitter `Successor Basics`
+
+event "successors: ghosts message delay"
+
+event "successors: ghosts seineq attacked"
+
+event "successors: ghosts seineq memorial"
+
+event "successors: ghosts cloak prompt delay"
+
+event "successors: ghosts star unrestrict"
+	planet "Exotic Metal Garden"
+		remove attributes "requires: starlining"
+
+event "successors: ghosts star restrict"
+	planet "Exotic Metal Garden"
+		add attributes "requires: starlining"
+
+event "successors: ghosts keystones finished"
+	planet Kasii-Cavasaa-Oa
+		add outfitter "Harmonic Keystone"
+
+event "successors: ghosts probes destroyed"
+
+event "successors: ghosts ijra-ea decloak"
+	system Kasii-Sola
+		add object "Ijra-Ea, Shimmering Veil"
+			sprite "planet/station predecessor 1"
+			distance 2000
+
+event "successors: ghosts abandoned kaatrij"
+
+event "successors: military escalation"
+	"reputation: House Kaatrij" <?= 0
+	planet Shassa-Wyra-Orrou
+		government "House Kaatrij"
+	planet Uo-Oraa-Vayya
+		government "House Kaatrij"
+	planet Kasi-Osolaa-Sossa
+		government "House Kaatrij"
+	system "Luue-Saqru"
+		fleet "Kaatrij Home" 2000
+	system "Maspa-Cavaasa"
+		fleet "Kaatrij Home" 1500
+	system "Osolaa-Uuoru"
+		fleet "Kaatrij Home" 2000
+	system "Pelaa-Muora"
+		fleet "Kaatrij Home" 1500
+	system "Myruet-Kvelq"
+		fleet "Kaatrij Expeditionary" 2000
+	system "Oublaa-Khora"
+		fleet "Kaatrij Expeditionary" 2000
+	system "Aaura-Kaska"
+		fleet "Large Old Houses" 2000
+	planet "Raaqa-Puan-Uuoru"
+		add shipyard "Kaatrij Light"
+	fleet "Kaatrij Home"
+		add variant 4
+			"Vujlet-Usaqri"
+		add variant 2
+			"Vujlet-Usaqri" 2
+		add variant 2
+			"Aaulqra"
+		add variant 2
+			"Aaulqra (Sniper)"
+
+event "successors: ghosts intermission timer"
+
+event "successors: ghosts kaatrij expansion"
+	system "Luue-Saqru"
+		fleet "Kaatrij Home" 3000
+	system "Maspa-Cavaasa"
+		fleet "Kaatrij Home" 3000
+	system "Osolaa-Uuoru"
+		fleet "Kaatrij Home" 3000
+	system "Myruet-Kvelq"
+		fleet "Kaatrij Expeditionary" 3000
+	system "Oublaa-Khora"
+		fleet "Kaatrij Expeditionary" 3000
+	planet "Raaqa-Puan-Uuoru"
+		add shipyard "Kaatrij Light"
+		add outfitter "Harmonic Keystone"
+	planet "Yoqqa-Vasa-Vasa"
+		add outfitter "Harmonic Keystone"
+	planet "O-Vasa-Oa"
+		add outfitter "Harmonic Keystone"
+	fleet "Kaatrij Home"
+		add variant 4
+			"Vujlet-Usaqri"
+		add variant 2
+			"Vujlet-Usaqri" 2

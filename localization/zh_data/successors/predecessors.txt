@@ -1,0 +1,782 @@
+# Copyright (c) 2026 by Daeridanii
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Solitude Enforcer Ships
+
+ship "Resja, of the Nine Eyes"
+	plural "Resjan, of the Nine Eyes"
+	sprite "ship/resja of the nine eyes"
+	thumbnail "thumbnail/resja of the nine eyes"
+	"never disabled"
+	"administrative cost" 5
+	attributes
+		category "Medium Warship"
+		"cost" 55000000
+		"shields" 4000
+		"hull" 62500
+		"automaton" 1
+		"bunks" 18
+		"mass" 440
+		"drag" 4.2
+		"heat dissipation" 0.5
+		"fuel capacity" 400
+		"cargo space" 10
+		"outfit space" 382
+		"weapon capacity" 153
+		"hull repair rate" 1.25
+		"hull energy" 1.75
+		"hull heat" 1.75
+		"multimodal armor" 1
+		# Resja uses their shields for attack, not defense.
+		"shield generation multiplier" 1
+		"high shield permeability" 1
+		"low shield permeability" 1
+		# Their permeable shields won't stop special damage, so this makes these ships less vulnerable to it.
+		"heat protection" 1
+		"ion protection" 1
+		"scramble protection" 1
+		"slowing protection" 1
+		"corrosion protection" 1
+		"discharge protection" 1
+		"burn protection" 1
+		# For protection against missiles
+		"radar jamming" 80
+		"optical jamming" 80
+		# Engines
+		"thrust" 82.0
+		"thrusting shields" 1.4
+		"thrusting heat" 3.15
+		"flare sprite" "effect/predecessor flare"
+			"frame rate" 3
+			"rewind"
+		"flare sound" "ion large"
+
+		"turn" 1850
+		"turning shields" 0.95
+		"turning energy" 3.15
+		"turning heat" 2.54
+		"steering flare sound" "ion large"
+
+		"afterburner thrust" 123.0
+		"afterburner shields" 12.2
+		"afterburner heat" 8.3
+		"afterburner energy" 4.8
+		"afterburner effect" "resja afterburner"
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		`"Iasa," Lethal Word` 9
+
+		`Hyperdrive`
+		`"Jiita" Heirloom Shielding`
+		`Heirloom Cooling`
+
+		`"Ija" Heirloom Reactor` 2
+		`Heirloom Power Reserve`
+		`Auxiliary Power Reserve`
+
+		`Multimodal Armor: Regen`
+	gun 4 -73
+	gun -4 -73
+	gun 0 -72
+	gun 7 -72
+	gun -7 -72
+	gun 34 -20
+	gun -34 -20
+	gun 32 -19
+	gun -32 -19
+	engine 0 0
+		zoom 1.1
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "雷斯贾亲手在每艘冠以己名的战舰外壳上铭刻诗句，将这段早已烂熟于心的铭文雕进蠕动再生的金属之中："
+	description "四目敬奉消逝无踪之门阀，"
+	description "三目映照诅咒星辰之寒芒，"
+	description "二目凝视孤冷烁光之戒环，"
+	description "尚余一目空缺，永坠漫长夜疆。"
+
+effect "resja afterburner"
+	sprite "effect/resja afterburner"
+		"frame rate" 60
+		"no repeat"
+	sound "successor afterburner tiny"
+	"sound category" "afterburner"
+	lifetime 7
+
+ship "Hasur, Vowsworn"
+	plural "Hasuran, Vowsworn"
+	sprite "ship/hasur vowsworn"
+	thumbnail "thumbnail/hasur vowsworn"
+	"never disabled"
+	"administrative cost" 4
+	attributes
+		category "Light Warship"
+		"cost" 55000000
+		"shields" 2500
+		"hull" 39200
+		"automaton" 1
+		"bunks" 10
+		"mass" 280
+		"drag" 3.2
+		"heat dissipation" 0.6
+		"fuel capacity" 400
+		"cargo space" 10
+		"outfit space" 310
+		"weapon capacity" 96
+		"hull repair rate" 1.25
+		"hull energy" 1.75
+		"hull heat" 1.75
+		"multimodal armor" 1
+		# Hasur uses their shields for attack, not defense.
+		"shield generation multiplier" 1
+		"high shield permeability" 1
+		"low shield permeability" 1
+		# Their permeable shields won't stop special damage, so this makes these ships less vulnerable to it.
+		"heat protection" 1
+		"ion protection" 1
+		"scramble protection" 1
+		"slowing protection" 1
+		"corrosion protection" 1
+		"discharge protection" 1
+		"burn protection" 1
+		# For protection against missiles
+		"radar jamming" 80
+		"optical jamming" 80
+		# Engines
+		"thrust" 49
+		"thrusting shields" 0.84
+		"thrusting heat" 1.9
+		"flare sprite" "effect/predecessor flare"
+			"frame rate" 3
+			"rewind"
+		"flare sound" "ion large"
+
+		"turn" 1110
+		"turning shields" 0.55
+		"turning energy" 1.9
+		"turning heat" 1.5
+		"steering flare sound" "ion large"
+
+		"afterburner thrust" 74
+		"afterburner shields" 7.3
+		"afterburner heat" 5
+		"afterburner energy" 2.9
+		"afterburner effect" "hasur afterburner"
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		`"Kis," Lethal Wish` 4
+
+		`Hyperdrive`
+		`"Jiita" Heirloom Shielding`
+		`Successor Cooling` 2
+
+		`"Ija" Heirloom Reactor` 2
+		`Heirloom Power Reserve`
+
+		`Multimodal Armor: Regen`
+	gun -12 -64
+	gun -7 -60
+	gun 7 -60
+	gun 12 -64
+	engine 0 0
+		zoom .8
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "人们或许以为，愚妄的米亚拉人所铸造的造物被幽闭在恒星腐朽溃烂的深渊之中，终会显出不堪大用之态；它们的人造心智也将如虚妄血肉在白骨上腐坏般裂解、动摇、崩塌。然而它们依然留存，在永恒濒死却永不灭绝的炼狱中，被预设的程序狂怒与难以测度的感知吞噬。入侵者，这些造物必将兑现誓言："
+	description "	它们会取你性命，且干脆利落。"
+
+effect "hasur afterburner"
+	sprite "effect/hasur afterburner"
+		"frame rate" 60
+		"no repeat"
+	sound "successor afterburner tiny"
+	"sound category" "afterburner"
+	lifetime 5
+
+ship "Queru, Luminous Gaze"
+	plural "Querun, Luminous Gazes"
+	sprite "ship/queru luminous gaze"
+	thumbnail "thumbnail/queru luminous gaze"
+	"never disabled"
+	"administrative cost" 3
+	attributes
+		category "Light Warship"
+		"cost" 55000000
+		"shields" 4200
+		"hull" 32500
+		"automaton" 1
+		"bunks" 14
+		"mass" 260
+		"drag" 3.2
+		"heat dissipation" 0.65
+		"fuel capacity" 400
+		"cargo space" 10
+		"outfit space" 320
+		"weapon capacity" 116
+		"hull repair rate" 1.25
+		"hull energy" 1.75
+		"hull heat" 1.75
+		"multimodal armor" 1
+		# Hasur uses their shields for attack, not defense.
+		"shield generation multiplier" 1
+		"high shield permeability" 1
+		"low shield permeability" 1
+		# Their permeable shields won't stop special damage, so this makes these ships less vulnerable to it.
+		"heat protection" 1
+		"ion protection" 1
+		"scramble protection" 1
+		"slowing protection" 1
+		"corrosion protection" 1
+		"discharge protection" 1
+		"burn protection" 1
+		# For protection against missiles
+		"radar jamming" 80
+		"optical jamming" 80
+		# Engines
+		"thrust" 49
+		"thrusting shields" 0.84
+		"thrusting heat" 1.9
+		"flare sprite" "effect/predecessor flare"
+			"frame rate" 3
+			"rewind"
+		"flare sound" "ion large"
+
+		"turn" 1110
+		"turning shields" 0.55
+		"turning energy" 1.9
+		"turning heat" 1.5
+		"steering flare sound" "ion large"
+
+		"afterburner thrust" 74
+		"afterburner shields" 7.3
+		"afterburner heat" 5
+		"afterburner energy" 2.9
+		"afterburner effect" "queru afterburner"
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+	outfits
+		`"Torji," Lethal Sight`
+
+		`Hyperdrive`
+		`"Jiita" Heirloom Shielding`
+		`Visions of Rime`
+		`Successor Cooling`
+
+		`"Ija" Heirloom Reactor` 2
+		`Heirloom Power Reserve`
+
+		`Multimodal Armor: Regen`
+	gun 0 -70
+		under
+	turret 32 -21
+	turret -32 -21
+	engine 0 0
+		zoom .5
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "奎鲁最后诞生，却是三型中最具灵性的一型——往往尚未现身便已自远方将猎物剖碎。雷斯贾本人对它怀有厌恶；但及至那时，雷斯贾自己的命运早已注定。"
+
+effect "queru afterburner"
+	sprite "effect/queru afterburner"
+		"frame rate" 60
+		"no repeat"
+	sound "successor afterburner tiny"
+	"sound category" "afterburner"
+	lifetime 6
+
+# Solitude Enforcer Outfits
+
+outfit `"Iasa," Lethal Word`
+	category "Guns"
+	series "Guns"
+	index 11050
+	cost 4200000
+	thumbnail "outfit/bimodal coilgun"
+	"mass" 17
+	"outfit space" -17
+	"weapon capacity" -17
+	"gun ports" -1
+	unique 1
+	weapon
+		sprite "projectile/iasa"
+			"frame time" 3
+			"no repeat"
+		sound "bimodal"
+		"hit effect" "bimodal impact"
+		"fire effect" "iasa fire"
+		"inaccuracy" 3
+		"velocity" 30
+		"lifetime" 16
+		"reload" 9
+		"firing energy" 15
+		"firing heat" 21
+		"shield damage" 36.6
+		"hull damage" 53.4
+		"hit force" 18
+		"piercing" 0.33
+		"firing shields" 11
+	description "伊阿萨是雷斯贾钦选的杀戮之器，亦是无人战舰趋近完美的磁轨线圈炮。它冷酷而饥渴，不论敌我护盾一概视若无物；历经一千五百年沉寂等待，其能量转化效率至今依然惊人。"
+
+effect "iasa fire"
+	sprite "effect/emp torpedo fire"
+		"frame time" 3
+		"random start frame"
+		scale 0.5
+	lifetime 3
+
+
+outfit `"Kis," Lethal Wish`
+	plural `"Kis," Lethal Wishes`
+	category "Guns"
+	series "Guns"
+	index 11060
+	cost 7500000
+	thumbnail "outfit/bimodal coilgun"
+	"mass" 24
+	"outfit space" -24
+	"weapon capacity" -24
+	"gun ports" -1
+	unique 1
+	weapon
+		sound "drag cannon"
+		"hit effect" "kis impact" 12
+		"fire effect" "moonbeam fleck" 4
+		"range override" 1350
+		"velocity override" 10
+		"reload" 90
+		"firing energy" 400
+		"firing heat" 600
+		"firing shields" 120
+		"submunition" "kis short range" 4
+	description "如同一头冷酷贪婪的巨兽，凶戾的基斯会撕碎任何胆敢踏入其利齿范围的目标防御。在远距交战时，这门武器会丧失高额护盾穿透力，却仍能倾泻可观毁伤，迫使敌舰在尚有生机时退却。"
+
+outfit "kis short range"
+	weapon
+		sprite "projectile/kis"
+			"frame time" 3
+			"no repeat"
+		"hit effect" "small explosion"
+		"hit effect" "kis impact" 3
+		"inaccuracy" 3
+		"velocity" 10
+		"lifetime" 20
+		"piercing" 0.5
+		"inaccuracy" 6
+		"submunition" "kis long range" 3
+
+outfit "kis long range"
+	weapon
+		sprite "projectile/drag cannon"
+			"start frame" 1
+			"frame rate" 20
+			"no repeat"
+		"hit effect" "kis impact"
+		"velocity" 10
+		"lifetime" 100
+		"random lifetime" 30
+		"shield damage" 43
+		"hull damage" 58
+
+effect "kis impact"
+	sprite "effect/kis impact"
+		"frame rate" 10
+		"no repeat"
+	lifetime 20
+	"velocity scale" 0
+	"random velocity" 1
+
+
+outfit `"Torji," Lethal Sight`
+	category "Guns"
+	series "Guns"
+	index 11060
+	cost 7500000
+	thumbnail "outfit/bimodal coilgun"
+	"mass" 106
+	"outfit space" -106
+	"weapon capacity" -106
+	"gun ports" -1
+	weapon
+		sprite "projectile/sjeja kinetic lance"
+		sound "sjeja lance"
+		"fire effect" "moonbeam fleck" 2
+		"hit effect" "dragonflame debris"
+		"hit effect" "dragonflame plasma"
+		"inaccuracy" 3
+		"velocity" 40
+		"lifetime" 45
+		"reload" 24
+		"firing energy" 520
+		"firing heat" 1360
+		"firing shields" 310
+		"firing force" 400
+		"shield damage" 520
+		"hull damage" 720
+		"hit force" 400
+	description "雷斯贾设计了一套精密装填机构，使这门火炮得以维持如此迅猛的射速。奎鲁无人战舰正是围绕它铸就的——人器合一的组合，在射程上超越了米亚拉人以往的一切造物。"
+
+
+outfit `Crimson Halo`
+	category "Systems"
+	series "Shields"
+	index 11050
+	cost 8550000
+	thumbnail "outfit/unknown"
+	"mass" 31
+	"outfit space" -31
+	"shield generation" 6.6
+	"shield energy" 6.6
+	"shield protection" -0.5
+	"shield connection point" 1
+	description "雷斯贾的战舰无需借助护盾防御——护盾只是驱动各类攻伐技术的燃料。其所钟爱的这套护盾神经皮层单元在同等体积下功率异常惊人，不过它并非用于拦截伤害，而是专门将能量回输进星舰各套系统。"
+
+
+outfit `Visions of Rime`
+	category "Systems"
+	series "Cooling"
+	index 11020
+	cost 5000000
+	thumbnail "outfit/unknown"
+	mass 10
+	"outfit space" -10
+	cooling 28
+	"shield generation" -0.6
+	unique 1
+	description "这套结构紧凑的古代散热系统能通过星舰护盾矩阵将多余废热辐射出去，效率高得惊人。在雷斯贾狂暴的无人战舰上，它汲取的护盾余量微不足道；若装在普通舰船上，却难免以牺牲续航耐久为代价。"
+
+
+# Heirloom Ships
+
+ship "Valkkyiara-Khorasaqra"
+	sprite "ship/valkkyiara-khorasaqra"
+	thumbnail "thumbnail/valkkyiara-khorasaqra"
+	"plural" "Valkkyiara-Khorasaqran"
+	"never disabled"
+	"administrative cost" 8
+	attributes
+		category "Medium Warship"
+		"cost" 400000000
+		"shields" 12500
+		"hull" 95000
+		"hull repair rate" 4.75
+		"hull energy" 4.75
+		"hull heat" 4.75
+		"required crew" 22
+		"bunks" 30
+		"mass" 775
+		"drag" 8.0
+		"heat dissipation" .5
+		"fuel capacity" 1200
+		"cargo space" 25
+		"outfit space" 606
+		"weapon capacity" 285
+		"engine capacity" 120
+		"spinal mount" 1
+		"ramscoop" 6
+		"multimodal armor" 1
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		`"Veusa" Inductive Thruster`
+		`"Veusa" Inductive Steering`
+		`"Ija" Heirloom Reactor` 3
+		`Heirloom Power Reserve`
+		`"Jiita" Heirloom Shielding`
+		"Heirloom Cooling"
+		`"Sarija" Heirloom Coilgun` 6
+		`"Tijra" Heirloom Lance`
+		"High-Velocity Spike" 30
+		"Multimodal Armor: Keystone"
+
+		"Point Drive"
+		"Stolen Cloak (Deactivated)"
+	engine -5 69
+	engine 5 69
+	gun -31 -22
+	gun -27 -28
+	gun -22 -36
+	gun 31 -22
+	gun 27 -28
+	gun 21 -36
+	gun 0 -110 `"Tijra" Heirloom Lance`
+	turret 0 36
+	turret 0 -26
+	"steering engine" -10 -65
+		zoom .5
+		angle 90
+		right
+	"steering engine" 10 -65
+		zoom .5
+		angle 270
+		left
+	"steering engine" -28 -0
+		left
+		angle 180
+		zoom .6
+		over
+	"steering engine" 28 -0
+		right
+		angle 180
+		zoom .6
+		over
+	"reverse engine" -28 -0
+		zoom .6
+		over
+	"reverse engine" 28 -0
+		zoom .6
+		over
+	leak "leak" 50 50
+	leak "flame" 30 80
+	explode "tiny explosion" 18
+	explode "small explosion" 36
+	explode "medium explosion" 24
+	explode "large explosion" 8
+	"final explode" "final explosion medium"
+	description "在先驱遗族帝国崩塌之际，米亚拉各高贵门阀尽可能藏匿起自身的财富与产业，其中包括各自私有的战舰编队——千余年来作为无价的传世秘宝代代相传。尽管其战力远胜继业者星域内的任何现役舰艇，这些战舰却几乎从不升空出港，因门阀断不愿令与家族历史深深交织的孤品陷入险境。"
+	description "	早在帝国崩解之时，瓦尔基亚拉-科拉萨克拉王舰便已历经战火淬炼，成为米亚拉武备美学的典范。其舰身披覆致密镜面装甲，多用于门阀内战——凭借卓越航速与远距火力威胁殖民星，并将笨重主力战舰远远抛在阵后。"
+
+# Heirloom outfits
+
+outfit `"Sarija" Heirloom Coilgun`
+	category "Guns"
+	series "Guns"
+	index 11011
+	cost 25250000
+	thumbnail "outfit/unknown"
+	"mass" 22
+	"outfit space" -22
+	"weapon capacity" -22
+	"gun ports" -1
+	weapon
+		sprite "projectile/bimodal"
+			"frame rate" 5
+			"start frame" 0
+			"no repeat"
+		sound "bimodal"
+		"hit effect" "bimodal impact"
+		"fire effect" "moonbeam fleck" 4
+		"inaccuracy" 1
+		"velocity" 45
+		"lifetime" 10
+		"range override" 900
+		"burst count" 12
+		"burst reload" 6
+		"reload" 22
+		"firing energy" 60
+		"firing heat" 80
+		"firing force" 25
+		"shield damage" -94
+		# 70 (parent) - 4*48 (child)
+		"hull damage" 75
+		# 185 (parent) - 4*20 (child)
+		"hit force" 120
+		"cluster"
+		"submunition" "Bimodal Switch" 3
+	description "自旧帝国覆灭以来便由高贵门阀秘密封存，这门悉心养护至今的磁轨线圈炮在威力上远超继业者的一切现代技术。"
+
+
+outfit `"Tijra" Heirloom Lance`
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 11011
+	cost 1370000
+	thumbnail "outfit/unknown"
+	"mass" 70
+	"outfit space" -70
+	"weapon capacity" -70
+	"gun ports" -1
+	"spike capacity" 30
+	"spinal mount" -1
+	"unplunderable" 1
+	weapon
+		sprite "projectile/sjeja kinetic lance"
+			"frame rate" 4
+			"random start frame"
+		sound "sjeja lance"
+		ammo "High-Velocity Spike"
+		icon "icon/hv spike"
+		"fire effect" "moonbeam fleck" 5
+		"hit effect" "dragonflame debris" 4
+		"hit effect" "dragonflame plasma" 4
+		"inaccuracy" .3
+		"velocity" 320
+		"lifetime" 8
+		"reload" 120
+		"firing energy" 2000
+		"firing ion" 2.2
+		"firing heat" 4000
+		"shield damage" 1400
+		"hull damage" 2000
+		"piercing" 0.15
+		"firing force" 800
+		"hit force" 800
+		"ion damage" 20
+		"penetration count" 5
+	description "作为先驱遗族体积最庞大、威力最惊人的重武器之一，这门巨型磁轨炮能将磁性弹体加速至相当可观的光速分数，撞击瞬间的动能足以摧毁一座小型城市或一艘大型主力战舰。"
+
+
+outfit `"Ija" Heirloom Reactor`
+	category "Power"
+	series "Generators"
+	index 11051
+	cost 65500000
+	thumbnail "outfit/unknown"
+	"mass" 58
+	"outfit space" -58
+	"energy generation" 10.7
+	"heat generation" 15
+	"shield energy multiplier" -0.15
+	"hull energy multiplier" -0.15
+	description "米亚拉的先驱者将技艺之巅视为艺术而非单纯科学，这座反应堆便是明证：造型优雅精巧，极易被误认为一件雕塑。当然，它同样是一台高效而强劲的聚变反应堆，远远超越继业者苦心仿制的任何产物。"
+
+
+outfit "Heirloom Power Reserve"
+	category "Power"
+	series "Batteries"
+	index 11030
+	cost 320000
+	thumbnail "outfit/unknown"
+	"mass" 26
+	"outfit space" -26
+	"energy capacity" 26000
+	"hull energy" -1
+	description "这具先驱蓄能装置将电能储存在恒星金属泡沫近乎无穷的微孔之中——这项工艺如今已不幸湮没在历史长河里。"
+
+
+outfit "Heirloom Cooling"
+	category "Systems"
+	series "Cooling"
+	index 11020
+	cost 220000
+	thumbnail "outfit/unknown"
+	"mass" 30
+	"outfit space" -30
+	"cooling" 24
+	"active cooling" 60
+	"cooling energy" 4.4
+	description "继业者现有的现代舰载设备发热量远低于旧时代，已无须动用先驱遗族昔日那种庞大而强力的散热单元。"
+
+
+outfit `"Jiita" Heirloom Shielding`
+	category "Systems"
+	series "Shields"
+	index 11031
+	cost 32500000
+	thumbnail "outfit/unknown"
+	"mass" 32
+	"outfit space" -32
+	"shield generation" 5.4
+	"shield protection" -0.33
+	"shield energy" 8.0
+	"shield connection point" 1
+	description "千余年来一直被擦拭得光可鉴人，这具古老的护盾发生器仍在渴望重返战场。"
+
+
+outfit "Point Drive"
+	category "Systems"
+	series "Drives"
+	index 31
+	cost 1000000
+	thumbnail "outfit/unknown"
+	"mass" 20
+	"outfit space" -20
+	"jump speed" .6
+	"jump fuel" 180
+	"jump drive" 1
+	"jump effect" "point drive void small"
+	"jump effect" "point drive void 1"
+	"jump effect" "point drive void 2"
+	"jump effect" "point drive void 3"
+	"jump effect" "point drive lightning"
+	"jump effect" "jump drive 1"
+	"jump effect" "jump drive 2"
+	"jump effect" "jump drive 3"
+	"jump effect" "jump drive 4"
+	description "“它内部存在一种骇人的虚无，”雷斯贾谈及此装置时曾如此说道，“犹如视野里的一枚黑斑，每眨一次眼便扩散一分，直至整个世界彻底湮灭。当我第一次真正理解它时，便感到那股内在的缺失感蔓延开来将我吞噬。待我死去许久之后，待米亚拉之名隐入未来纪元之后，那种隐痛绵延的虚无仍将存留。”"
+
+effect "point drive void small"
+	sprite "effect/void spark"
+		"rewind"
+		"frame rate" 4
+		"random start frame"
+		scale 2
+	"lifetime" 60
+
+effect "point drive void 1"
+	sprite "effect/void spark"
+		"rewind"
+		"frame rate" 4
+		"random start frame"
+		scale 4
+	"lifetime" 60
+
+effect "point drive void 2"
+	sprite "effect/void spark"
+		"rewind"
+		"frame rate" 4
+		"random start frame"
+		scale 8
+	"lifetime" 60
+
+effect "point drive void 3"
+	sprite "effect/void spark"
+		"rewind"
+		"frame rate" 4
+		"random start frame"
+		scale 8
+	"lifetime" 60
+
+effect "point drive lightning"
+	sprite "effect/zapper impact"
+		"frame rate" 15
+	"random lifetime" 25
+	"random angle" 360
+
+
+outfit "Stolen Cloak (Deactivated)"
+	category "Unique"
+	series "Functional Unique"
+	index 11
+	thumbnail "outfit/unknown"
+	cost 1200000
+	"mass" 15
+	"outfit space" -15
+	# "cloak" .05
+	"cloaking fuel" 0.04
+	"cloaking shields" 3.2
+	"unique" 1
+	"unplunderable" 1
+	description "一套窃自卡特里伊家族的古老隐蔽力场装置，目前已遭探测装置强行反制而休眠。"

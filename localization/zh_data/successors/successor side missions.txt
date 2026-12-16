@@ -1,0 +1,463 @@
+# Copyright (c) 2024 by Daeridanii
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Successors: Predecessor Research 1"
+	minor
+	landing
+	name "协助先驱遗址考察"
+	description "在<date>之前护送这<bunks>位先驱历史学者前往<planet stopovers>，完成后送返<destination>。"
+	clearance
+	passengers 7
+	deadline 30
+	to offer
+		has "trusted by the successors"
+		"flagship attribute: quantum keystone" > 0
+		random < 40
+	to fail
+		has "Successors: Unified Defense: offered"
+	source "Staja-Kella-Oa"
+	stopover "Myiara-Aret-Iir"
+	on offer
+		conversation
+			branch "has deferred"
+				has "Successors: Predecessor Research 1: deferred"
+			"降落在停机坪上时，你远远望见一道熟悉身影迎面走来——正是当初在首次接触为你传译、随后伴你在西奥埃拉差遣中同舟共济的学者西埃塞吉。他身边正紧随着一小队同样装束的个体，多半也是同行学术同仁。"
+			"	“舰长！喜见阁下安返！甫闻贵驾将至，余便携众同僚星夜赶来恭候！”"
+			"	你微笑与西埃塞吉寒暄致意；对方随即便说明身侧几名同僚正是钻研先驱遗史的学者，急觅一艘能穿越虫洞的飞船搭便车。"
+			"	“为座船改装那套穿洞甲胄实在所费不赀，”其中一名研究人员接过话头倾诉，“若循规按部向西奥埃拉宗主暨学院层层打报告请调专船，怕是枯候数年亦无音讯——研究光阴岂能如此虚耗！设若阁下愿顺道搭载我等一程，哪怕短暂片刻，于吾辈学业实乃莫大福音。”"
+			choice
+				"	“好啊，我很乐意载你们走这一趟。”"
+					goto accept
+				"	“我眼下正忙，可以改日再回来接你们吗？”"
+					goto deferred
+				"	“抱歉，各位恐怕得另请高明了。”"
+					decline
+			label deferred
+			action
+				set "Successors: Predecessor Research 1: deferred"
+			"	“嗯，也只好如此了。苦候多年倒也不差这一会儿——唯望阁下办妥事体尽快再回头来寻吾等！”"
+				defer
+			label accept
+			"	“叩谢大恩！”团队里数名学者顿时如顽童般心照不宣相视而笑，显是对绕开官僚繁琐排期喜不自胜。西埃塞吉亦再三致谢，并暗示今后仍会替你留意各类耐人寻味的新机会。"
+				accept
+			label "has deferred"
+			"	你想起西奥埃拉家族那批研究先驱文明的学者队多半仍在太空港苦候着你带他们去<planet stopovers>。是否趁此刻联系他们启程？"
+			choice
+				"	（如实汇报。）"
+				"	（暂且按兵不动。）"
+					defer
+				"	（彻底回绝。）"
+					decline
+			"	你顺利接通了课题领队的通讯，对方闻讯激动得声音微颤，连声称终于等来出征之机。大约候了一小时后，学者们拎着大包小包奔抵船边；待众人悉数安顿落座，飞船整备升空。"
+				accept
+	on stopover
+		conversation
+			"航程中显得文雅安静的一众学者，直到你的起落架刚一触及行星实土几乎立刻鱼贯冲出气闸——每人腕足怀抱叠叠厚册、目录册与叫不出用途的古怪探测仪器，瞬间四散奔向野外的岩块、沙土乃至荒天空气频频取样探测。"
+			"	直至暮色沉沉笼罩行星大地，这群学者才满身尘土、精疲力竭却兴奋得两眼放光地陆续钻回船舱。"
+			"	整备准备返航启程之际，你忽觉这倒是个从权威专家口中深挖先驱真貌的绝佳时机——何况回程这一路多半耳朵里也全得灌满他们兴高采烈的最新发现辩论。"
+			choice
+				"	“关于那些先驱遗族，你们究竟能告诉我些什么？”"
+					goto who
+				"	（算了，不打听了。）"
+					launch
+			label questions
+			choice
+				"	“‘先驱’究竟是指怎样的文明？”"
+					to display
+						not "Successors: who"
+				"	“其实我也没什么别的问题好问了。”"
+					to display
+						not "Successors: who"
+					goto end
+				"	“当年那场帝国崩塌究竟是何物导致的？”"
+					to display
+						has "Successors: who"
+						not "Successors: collapse"
+					goto collapse
+				"	“当年先驱的疆域究竟有多辽阔？”"
+					to display
+						has "Successors: who"
+						not "Successors: empire"
+					goto empire
+				"	“那个时代的科技水准到底高到什么地步？”"
+					to display
+						has "Successors: who"
+						not "Successors: tech"
+					goto tech
+				"	“我已别无疑问。”"
+					to display
+						has "Successors: who"
+					goto end
+			label who
+			action
+				set "Successors: who"
+			"	“先驱即吾等消逝之太古先祖。直到约莫一千五百年前，他们一直统御此间空域暨更遥远的无垠星野，筑就宏伟帝国。彼时帝国崩裂、诸多显赫世系随战火湮灭，唯余部分残民穿越虫洞遁入如今吾等‘继业者’所居这片偏隅星团。”"
+				goto questions
+			label collapse
+			action
+				set "Successors: collapse"
+			"	学者轻轻一叹：“实情何在，无人敢言全知；或者说真貌迄今仍隐没于重重迷雾之后。宇宙空间本身的肌理遭受撕裂与扭曲——创痕至今触目惊心：天幕间处处蛰伏之空洞、次第黯灭之恒星光辉、乃至断裂消逝的超空间航道！那是一场末世混战：诸高贵门阀拔刀相向或仓皇远遁，漫天星空皆被战火与跃迁之闪光点燃焚彻……”"
+			"	那名学者停住语声，平复片刻胸臆激荡。"
+			"	“恕余失仪赘言。只因在斯事之上，史实与传说往往难分彼此。先驱掌握之伟力远非当代拙劣仿造所能企及——那等神力甚至能在造物经纬深处播下安宁抑或混沌之种，直指寰宇万物切忌轻易撩拨的禁域。阁下问何物摧折了旧帝国？依余拙见……唯有‘傲慢’二字而已。”"
+				goto questions
+			label empire
+			action
+				set "Successors: empire"
+			"	“阁下衣襟那枚古董译针便足以丈量当年疆域之广袤！西埃塞吉曾告诉余，当旧帝国巅峰之世，先驱学者甚至已遥遥观测过北方如此万里之遥的贵邦母星！眼前残存这几片焦土死星不过当年帝国核心圈之沧海一粟——昔日旧疆想必早有不少转入他族之手，另更有莫名星域干脆遭彻底抹隐遮蔽。缘由无从考证，唯见今日星图再无法对上先驱残卷之旧貌。”"
+				goto questions
+			label tech
+			action
+				set "Successors: tech"
+			"	“昔年造物壮丽绝伦，与其说是工学，不如说是神艺。连同时精通奇艺与至理、天下鲜有人及之夸格族当年尚且艳羡先驱风华——诸如直接培育于恒星腹心之活性金属，乃至直刺虚空肌理之玄妙尖锥！虽则古籍留存尚足供吾辈拙劣效颦，可即便吃透每一毫奥理，新天地的空间特性似乎根本不再容纳彼等神工施展……纵是高贵门阀秘藏之传世遗珍，今日吾等亦寸步难复——原料与造化之门早已双双远去。”"
+				goto questions
+			label end
+			"	不再打扰，你退开让学者们专心埋首梳理手头带回的原始纪录。"
+			action
+				clear "Successors: who"
+				clear "Successors: collapse"
+				clear "Successors: empire"
+				clear "Successors: tech"
+	on complete
+		"successor jobs" += 2
+		"old houses jobs" += 2
+		payment 250000
+		conversation
+			"果不出所料，归途中这一群学究依然全程滔滔不绝，一会儿对着异常辐射读数大呼小叫，一会儿围绕某位鸿运当头的队友拣回来的几块奇特碎金属片赞不绝口。"
+			"	返航落地<destination>时众人一度兴奋得差点连船费都忘在脑后；所幸领队学者临下舷梯前猛然忆起，忙不迭将一枚存有<payment>的信用芯片塞进你掌心道谢作别，随即兴冲冲汇入港口人流。"
+
+mission "Successors: Biology Research 1"
+	minor
+	name "护送生物学家考察"
+	description "在<date>前搭载这位继业者生物学家前往<stopovers>勘察，随后护送其返归<destination>。"
+	passengers 1
+	deadline 20
+	to offer
+		has "known to the successors"
+		random < 30
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+		attributes "education"
+	stopover "Naph-Naap-Kella"
+	on offer
+		conversation
+			"坐在太空港小憩时，一名身穿古怪翠绿旅行服的继业者朝你走来——腕足间歪歪斜斜抱着大堆看似高精尖却险象环生的仪表，晃眼几乎随时都要撒满一地。对方连忙解释自己是一名专攻原始生命演化的继业者生物学家，原已包船前赴仍在太古孕育中的新星<planet stopovers>采样，不料原本雇用的船长临时遭港务扣押，落得人货双双困在码头。"
+			"	“设若阁下能赐顺风一程飞抵彼星，趁余研究休假期限未满之前，尚来得及抢救采完关键数据！”"
+			choice
+				"	“好啊，我很乐意载你们走这一趟。”"
+					goto accept
+				"	“抱歉，各位恐怕得另请高明了。”"
+					decline
+			label accept
+			"	“承蒙救危，感激不尽！偷偷跟你说一句——那帮高贵门阀对我们搞学术的最不近人情。”这名自称“卡蒂奥拉”的生物学家手忙脚乱将仪器挪入船舱（其间险险摔碎一只看似极脆弱的玻璃皿），终于整顿妥当待发。"
+				accept
+	on stopover
+		conversation
+			"一路星程之中，卡蒂奥拉展现出令你瞠目结舌的求知狂热——以近乎难以置信的炽烈激情连珠炮般盘问起人类生物学方方面面；待榨干你对自身物种的一切常识后，居然又兴致盎然地顺着先驱档案里留存的旧地球图谱挨个考校起牛羊、青蛙乃至于连你生平都闻所未闻的奇异地外地球古兽——据称此类冷门研究目下正在继业者异星生物学圈层大为风靡。"
+			"	历经漫长轰炸终于抵达目标行星降落时，你暗暗松了一口气；卡蒂奥拉顾不上歇息便再度抱起满怀超重器材一头扎出舱外，兴高采烈却又极其小心地蹲守在着陆坪周边热气腾腾的火山温泉与小湖泊旁忙个不停，时不时迸发出一两声惊呼。"
+			"	不知过了多久，对方心满意足地抱回大批采样数据钻回船舱——满面依旧掩不住兴奋神采。"
+			"	拔锚起飞前你忽然醒悟：既然一路上费尽口舌替卡蒂奥拉普及了半天地球动物学，眼下反过来向这位行家里手讨教几句继业者自身隐秘似乎亦在情理之中。"
+			choice
+				"	（打听关于继业者本身的生物学奥秘。）"
+				"	（什么也不多问。）"
+					goto end
+			"	果如所料，卡蒂奥拉一听竟有人诚心请教专业学问顿时眉飞色舞，迫不及待追问你想先从哪一块讲起。"
+			label questions
+			choice
+				"	“关于继业者自身演化与生理构造，能给我科普一二吗？”"
+					to display
+						not "Successors: successor"
+					goto successor
+				"	“在纯粹生物学上，太古先驱与当今继业者之间有什么本质差别？”"
+					to display
+						not "Successors: predecessor"
+					goto predecessor
+				"	“你们这片独立星团里的原生生态究竟是什么光景？”"
+					to display
+						not "Successors: cluster"
+					goto cluster
+				"	“我已别无疑问。”"
+					goto end
+			label successor
+			action
+				set "Successors: successor"
+			"	“吾族演化的漫长前史多半度于母星沧海波涛之下；故而眼下即便如同汝亲见吾辈可畅快呼吸同款空气，骨子里依旧迷恋清寒与深水。事实上我族呼吸器官在水下同陆面同样运转如常——唯独身处空气时表皮仍需维系适度湿润方可安泰。"
+			"	“此外，一如母星绝大多数生灵，吾辈亦属雌雄同体之物种。待飞出故土踏入寰宇方才惊觉，此态于万界之中虽非稀有亦难称寻常，不免令学界好奇缘何唯独吾族祖星孕育出如此繁盛之此类族群。兴许在严酷烈日炙烤下成长演化之际，摆脱单一两性分化所赋予之生理冗余备份，恰巧成就了进化天平上的一大优势吧。”"
+			"	“更不用提阁下早已留意到吾等皮肤天生之拟态变色能力。今时今日它固然退化为交谈传意之媒介，追溯太古却曾是躲避仰赖目视猎食天敌之保命绝技——直待后来吾族灵智大开，学会凭谋略周旋制胜，方才无需再东躲西藏。”"
+				goto questions
+			label predecessor
+			action
+				set "Successors: predecessor"
+			"	“若言简意赅答复阁下：在最根本的生物构造上，太古先驱与当代继业者并无显著鸿沟。即便从旧帝国崩塌年代拉出一位高贵世子立在当下人群之中，乍看之下与你我同僚亦毫厘无别。唯独先驱对于生命奥理之洞察远胜今人——彼时医道之玄妙、乃至将诸多神器通过基因编码死死锁死于特定世家血脉的手段，皆非今世所能企及。”"
+				goto questions
+			label cluster
+			action
+				set "Successors: cluster"
+			"	“阁下恰恰挑在一个千载难逢的好时机发问！眼前这颗行星及上面悄然孕育的生命，兴许便藏着解开谜底的钥匙。此间星团大半恒星炽烈年轻，对初萌生机向来严酷无情；偏偏阁下定已目睹周遭依然点缀着不少苍翠宜居之世！其中一部分固然归功于旧帝国初拓时期的改造，余下大片却无从顺理成章解说——这至今是学界的一大顽谜。生命究竟如何于此等酷境扎根破芽？倘若能把此星生命的演进足迹彻底理清，岂非恰好兼答了你我二人各自苦求之疑？”"
+				goto questions
+			label end
+			"	不再打扰卡蒂奥拉埋头整理研究，你退回驾驶舱各自打点，待整备完毕便准备升空返航。"
+			action
+				clear "Successors: successor"
+				clear "Successors: predecessor"
+				clear "Successors: cluster"
+	on complete
+		"successor jobs" += 2
+		payment 200000
+		conversation
+			"	归程途中卡蒂奥拉依然健谈得惊人——只是既已把你肚子里那点人类生物学常识挖掘殆尽，又正忙着埋首剖析手头新采集的一堆数据样本，总算稍许收敛了些连珠炮般的盘问。"
+			"	平安返航落地<destination>时，卡蒂奥拉再次抱着摇摇欲坠的满满一大堆仪器艰难走下舷梯——临走前倒绝未忘记先爽快递交<payment>船资，并由衷再三致谢载行之谊。"
+
+mission "Successors: Stargazing 1"
+	minor
+	name "护送继业者观星同好"
+	description "在<date>前载送一对狂热的继业者观星客前往<planet stopovers>，事毕安然接回家园<destination>。"
+	source
+		attributes "successor"
+		not attributes "crime" "tourism" "uninhabited"
+	stopover "Khosa-Kella-Oa"
+	to offer
+		has "known to the successors"
+		random < 40
+	to fail
+		has "Successors: Unified Defense: offered"
+	passengers 2
+	cargo "真空探测帐篷" 1
+	deadline 20
+	on offer
+		conversation
+			"在<origin>太空港溜达时，你留意到一对神情倦怠的继业者正合力拖拽着一辆装满奇怪折叠物料的小推车，轮番使力拖动这宗显而易见极为沉重的行囊。偏偏一见到你同你的座舰轮廓，两人陡然精神大振，几乎是兴冲冲拽着小车一路小跑赶至舱边停步搭话。"
+			"	身材较大的那名率先开口：“哎呀！阁下不正是新近到访那位外域奇人么？指挥这般宏伟俊美之星舰……”"
+			"	“我们真正想问的是——”"
+			"	“抱歉失礼，主要是……”"
+			"	“请问您接不接私人包机客运？”"
+			choice
+				"	“我愿意。”"
+					goto immediate
+				"	“得看你们打算包船去哪儿、办什么事。”"
+			"	其中一名继业者肤色泛起一抹略显难堪的晦暗浅绿，仿佛颇觉局促；另一名连忙接话："
+			"	“去看星星！银河尽头——最偏远那一道边缘外侧有颗孤星，仰望出去的星空景致简直美得震慑人心——”"
+			"	“全套考察器材我们早已自备妥当。”"
+			"	“那边夜空被生生劈成两半——一半繁星倾泻如瀑，另一半则是万丈无底纯黑虚无！您能载我们走一遭么？”"
+			"	“当然，还得包往返接回——顺带连着这堆行头，”另一人急忙指着那辆叠满特种织物的拖车补充。"
+			"	“来回双程，加上这车器材。微薄酬资我们照付得起。”"
+			choice
+				"	“行，这趟顺风船我接下了。”"
+					goto yes
+				"	“抱歉，两位恐怕得另外找一位船长了。”"
+					decline
+			label immediate
+			"	“太好啦！再圆满不过！我们寻了好久想包一趟清静私船呢——我们是专程追星的观星客……”"
+			"	“银河边陲那颗荒星上的璀璨夜空视野实在绝美无匹……”"
+			"	“那边夜空被生生劈成两半——一半繁星倾泻如瀑，另一半则是万丈无底纯黑虚无！您能载我们走一遭么？”"
+			"	“当然，还得加上回程和这批行装。”另一名搭档指着那只推车再次补了一句。"
+			"	“来回双程，加上这车器材。微薄酬资我们照付得起。”"
+			choice
+				"	“行，这趟顺风船我接下了。”"
+					goto yes
+				"	“真是抱歉，两位另请别的飞行员吧。”"
+					decline
+			label yes
+			"	两人听罢顿时喜形于色，较大的一位通体泛起柔嫩羞粉。“啊！阁下果真高义薄云、名不虚传！鄙人内萨。”"
+			"	“贾索拉。深谢舰长成全！港里那些寻常船长十有八九根本不屑于跑那些无人荒星。”"
+			"	“对呀对呀，航行路上还请务必多给我们讲讲阁下见过的万千星海奇观……”"
+			choice
+				"	“话不多说，先把两位连人带货请上船再细聊吧。”"
+			"	内萨闻言再次窘迫得肤色一红，贾索拉却体贴伸出一条腕足轻柔环住同伴宽慰。在二人央求下你上前搭了把手——这只看似普通的折叠推车分量沉得着实惊人！最终三人合力才气喘吁吁将整车家当稳稳塞进<ship>货舱，正式起锚整装。"
+				accept
+	on stopover
+		conversation
+			"这一趟漫漫星路简直把内萨与贾索拉迷得神魂颠倒：这对形影不离的伴侣几乎清醒的每一分钟都贴在<ship>观景窗前贪婪凝望窗外流泻的星海。及至飞船真正切入马斯帕-马夫拉星系之际，眼见整座浩瀚银河宛如一卷摊开在天幕的恢宏长卷，两人先前的叽喳雀跃骤然沉静，化作一种近乎屏息凝神的虔诚敬畏。"
+			"	至于着陆的科萨-凯拉-奥阿星本身，不过是一颗冷寂、幽暗、满布乱石的无空气荒星——同宇宙间亿万颗荒芜死石并无二致。然而你两位乘客却满意得无可挑剔：内萨喜孜孜赞叹当地恒星“暗淡温柔得连半分讨厌刺目眩光都不见！”，贾索拉亦频频颔首深表赞同。两人随即在<ship>货舱里激活了那辆折叠推车：只见织布缓缓充气展开，变作一顶介于野营帐篷与便携反重力浮筏之间的奇妙造物；它犹如融冰般贴着甲板悄然溜滑起来，轻微蹭撞了几下舱壁后才被贾索拉稳稳驾驭住方向。"
+			"	“再次感念舰长成全加载，”贾索拉一面向浮空帐内搬进一捆精密望远镜一面道谢。"
+			"	“天哪——这颗行星简直完美！没有讨厌的大气搅浑星光，也绝无别艘过路船划破苍穹……”"
+			"	“大概两小时后我们便会回来，还劳烦静候。”"
+			"	说完那对伴侣钻入那顶滑行帐篷稳稳浮出气闸；出门一瞬，帐篷表皮骤然分化出数块清澈透明的观测窗口，好几架细长望远镜随之探出窗框朝无边深空搜寻而去。"
+			choice
+				"	（等候。）"
+			"	正如事前约言，两小时后内萨与贾索拉准时驾驭着那顶奇怪帐篷丝滑游回<ship>货舱之内。二人忙不迭抱出一大叠装满照片与素描的厚本子，兴高采烈细数着刚才捕获的种种罕见星座与星云奇观。内萨尤为亢奋，自乱作一团的纸页间手忙脚乱抽出一张精密度高得教人暗惊的手绘星图举到你眼前炫耀——不料你眼光敏锐地瞥见那叠厚厚画纸中间，画着贾索拉身姿的肖像速写居然占了好几页。"
+			"	“敢问舰长，你在星图哪一隅起家启航？”内萨顺手朝自己星图上那片你一眼认出正是人类疆域的区角大致比划了一圈。"
+			choice
+				"	（在星图指明<home system>方位。）"
+					to display
+						has "human space start"
+					goto rutilicus
+				"	（指明太阳系所在。）"
+					to display
+						has "species: human"
+					goto sol
+				"	（在星图指明<home system>方位。）"
+					to display
+						has "hai space start"
+					goto "fah soom"
+				"	（大致朝图上一整片漫漫群星疆域虚画一圈。）"
+			"	“哦！”内萨恍然赞叹，“这么说阁下乃漫天星辰共同养育之骄子、放浪无羁的寰宇行者乎？也好，你有整座无尽银河可以纵横遨游……这满天星野间该藏着多少绝伦奇观啊……”"
+				goto interrupt
+			label rutilicus
+			"	“哦！”内萨凑近仔细端详了一会儿，“这一颗星的芳名我倒不敢确知。舰长日常怎么呼唤自己的故乡？”"
+			"	“叫作‘<home system>’。”你回答道。"
+				goto "novel name"
+			label sol
+			"	“哦！太阳系！”内萨低声含着这两个字眼试探着模仿了数遍发音，试图字正腔圆念准，“在吾辈口中，那儿唤作‘萨卡-维尔贾’——正是当年先驱大航海向北触及的最远边陲之一！啊，当然，这典故阁下想来早已了如指掌。”"
+				goto interrupt
+			label "fah soom"
+			"	“哦！竟然远在北方这么遥远的地方？”内萨不禁惊叹，“贵文明定是繁衍散播得极度浩瀚壮阔，方能把那般边疆当作摇篮。故乡贵名叫作什么？”"
+			"	“叫作‘<home system>’。”你回答道。"
+			label "novel name"
+			"	内萨恳请你再慢慢重念一遍故土星名，仔细咀嚼分辨每一个音节后，亲手用一串流畅飘逸的继业者曲线文字郑重誊抄在自己的星图旁侧。“真是一个悦耳动听的名字。”对方诚恳夸赞道。"
+			label interrupt
+			"	此时贾索拉在一旁招呼搭手，正忙着把缓缓放气的探测帐篷重新折叠收回那只沉重推车里；收拾完毕后，两人齐齐向你示意整装完毕可以返航。"
+	on complete
+		"successor jobs" += 2
+		payment 78000
+		conversation
+			"返程一路内萨与贾索拉依旧仰望着满窗繁星惊叹不绝，余下功夫则头碰头伏在一起仔细品评此番在马斯帕-马夫拉收获的摄影底片、速写稿与星图。“由衷铭感大恩，舰长，”终于降落在熟悉太空港坪时，身旁的内萨正手忙脚乱同折一半的帐篷推车搏斗，贾索拉却抽空郑重向你道别，“此行堪称毕生最纯美欣愉之远征！”正说着那边内萨急急呼唤救场——收拢那具特种帐篷显然绝非一人能扛得动；贾索拉慌忙将<payment>酬金塞入你手边，随后飞奔过去同同伴齐力将推车拖出货舱，临消失在人潮前不忘回头笑着扬腕大声作别。"
+
+mission "Successors: People's Houses: First Contact"
+	landing
+	source "Kasii-Tuur-Saqru"
+	to offer
+		has "known to the successors"
+	to fail
+		has "Successors: Unified Defense: offered"
+	on offer
+		conversation
+			"较之你在继业者星域踏足过的绝大多数太空港，眼前这座可谓破败、拥挤而憋闷不堪。视野里绝大多数继业者同样灰头土脸、神情凄惶；寥寥几艘进出降落的飞船，十有八九外甲皆涂成了一种截然不同、阴沉冷峻的暗红色。"
+			"	要找个人打听一下这里的底细吗？"
+			choice
+				"	（如实汇报。）"
+				"	（暂且按兵不动。）"
+					defer
+				"	（彻底回绝。）"
+					decline
+			"	你走向一艘刚停稳不久的红漆飞船旁侧，正赶上一名船员走下舷梯——走近细看，那艘舰船外壳遍布一道道惨烈的灼伤与撕裂战痕。"
+			"	“打扰一下，能向您请教一点关于这颗星球的事吗？感觉这地方与我此前走过的其余继业者星域实在格格不入。”"
+			"	那名继业者沉默凝视了眼那座破败太空港片刻，随即发出了一声沉钝喉音决定开口回应——他嗓音远比常人低沉沙哑，体表皮肤几近随每一个吐出的字眼急剧明灭变换色泽与纹路："
+			branch kaatrij
+				has "successors kaatrij patron"
+			"	“汝不正是旧贵族盟兴致勃勃迎回来的那个异域旅人吗？那个被诸门阀牵着满星界四处招摇展示的‘高贵远客’？”"
+				goto affirm
+			label kaatrij
+			"	“汝不正是几大门阀轮番摆弄、当众拉出去四下炫耀的那名外星过客吗？究竟尊为‘上宾’还是斥为‘轻狂无赖’，全看阁下当下逢迎哪方权贵嘴脸，非乎？”"
+			label affirm
+			choice
+				"	“记得。”"
+				"	“真说起来，确实大差不差。”"
+			"	尽管亲口戳破了所谓“四处招摇”的难堪处境，那名继业者听罢你这般坦白反倒再度冷哼了一声——实在辨不清究属赞许抑或鄙夷。对方斜倚着停机坪旁一只锈迹货箱接着道："
+			"	“既如此，阁下多半又是个遭那些花言巧语蒙瞎了眼的懒散蠢货吧——以为只要乖乖俯首帖耳便能讨来滚滚财帛与无上权柄？且睁眼好好环视四下吧，看清楚那群贵胄的一诺千金究值几个铜板！那些大人物心里压根不拿你、不拿我、也不拿眼前千万生灵当人看！”说话间对方伸出一条臂膀狠狠扫过周遭凄苦拥挤的人群。"
+			choice
+				"	“这些人究竟是什么来历？”"
+					goto who
+				"	“我自问还算不上什么任人摆布的傻瓜。”"
+			"	“既作此语，阁下简直蠢不可及——只因你在这方水土盘桓太短，满脑子天真念头活像不谙世事之孩童、对这世道酷烈盲目无知！罢了，只管珍惜你眼下那群满口仁义的新朋友吧；等哪天背后被人狠狠捅进淬毒匕首时，再慢慢回忆今日吾言！”"
+			"	丢下这番冷硬忠告，那名继业者推开货箱起身，头也不回没入沉沉太空港人群之间。"
+				decline
+			label who
+			"	“这满城皆是被新贵族盟一脚踢出家门的弃儿！昔年旧帝国化作飞灰之际，全族同胞一样背井离乡挤进这方避难所——偏偏新贵族那些世家挟着金山银海摇身一变搬进了崭新天宫，独留我们这些穷乏无靠者困死在这座当年号称‘暂住中转站’的泥淖里！整整一千年过去，他们依旧高高在上向我们泼尽轻蔑脏水，甚至把我们这点渴望自由的微弱呼喊诬蔑为大逆不道！”"
+			choice
+				"	“你所说的‘自由’，具体指的是什么？”"
+					goto free
+				"	“多谢坦诚相告，我没什么疑问了。”"
+			"	“假使阁下果真尚存几分稀罕自保之心，不妨多多留神身后——提防那些口蜜腹剑的新朋友。”"
+			"	“随便你信或是不信吧。这天地间多埋进一具愚蠢尸骨，原也无关宏旨。”"
+			"	丢下这番冷硬忠告，那名继业者推开货箱起身，头也不回没入沉沉太空港人群之间。"
+				decline
+			label free
+			"	“真正生而自由之身——至少比旧盟或新盟那帮伪君子施舍的那点喘息自由得多！吾等平民议会不认什么朱门紫袍与高贵血脉，唯奉曾造就一切的诚实劳动民众为太古基业真正堂堂正正之传人！”"
+			"	那名继业者转眸最后望了眼远方繁杂的港坪，随即正视着你吐出最后一番余韵。"
+			"	“假使阁下果真尚存几分稀罕自保之心，不妨多多留神身后——提防那些口蜜腹剑的新朋友。”"
+			"	“随便你信或是不信吧。这天地间多埋进一具愚蠢尸骨，原也无关宏旨。”"
+			"	丢下这番冷硬忠告，那名继业者推开货箱起身，头也不回没入沉沉太空港人群之间。"
+				decline
+
+mission "Successors: Unified Defense"
+	invisible
+	landing
+	non-blocking
+	infiltrating
+	source
+		attributes "successor"
+	to offer
+		has "Successors: First Contact 1: offered"
+		or
+			"reputation: Successor" < 0
+			"reputation: New Houses" < 0
+			"reputation: Old Houses" < 0
+	to complete
+		never
+	on offer
+		"reputation: Successor" <?= -999
+		"reputation: Old Houses" <?= -999
+		"reputation: House Chydiyi" <?= -999
+		"reputation: House Myurej" <?= -999
+		"reputation: House Sioeora" <?= -999
+		"reputation: New Houses" <?= -999
+		"reputation: House Aqrabe" <?= -999
+		"reputation: House Kaatrij" <?= -999
+		"reputation: House Seineq" <?= -999
+		"reputation: People's Houses" <?= -999
+		event "successors: unified defense"
+		conversation
+			branch uninhabited
+				has "flagship planet attribute: uninhabited"
+			branch "populated language"
+				has "language: Successor"
+			"刚在这里降落没多久，你便敏锐察觉地勤丝毫没有靠近加注燃料或例行维修的打算；反倒是一大队佩带重械的继业者军官正冷面围拢停机坪，无数枪口齐齐瞄准你的飞船！头顶几艘武装截击艇随之拉低高度展开武器锁死空域，迫使你别无选择只得强行点火撤离。"
+				flee
+			label "populated language"
+			"刚在该港着陆不久，你便发觉地勤全数作壁上观毫不提供常规加注与维修服务；取而代之的，是一整列荷枪实弹的继业者官兵缓缓逼近环围停机坪。"
+			"	转眼间，地方港务频道切断杂音传来冰冷宣判：“近日阁下屡施侵害吾民之暴行，足证昔日准汝涉足斯域实乃重大失策！高贵门阀议会业已一致定谳，宣告阁下为我全族之敌——自此刻起，诸邦皆将视若寇雠，格杀勿论！”"
+			choice
+				"	“方才纯粹是一场意外误伤！”"
+					goto accident
+				"	“对于刚才的冒犯我诚恳致歉，保证绝无下回！”"
+					goto "never again"
+				"	“是那群家伙自己先找麻烦活该受此下场。”"
+					goto "deserved it"
+			label uninhabited
+			branch "uninhabited language"
+				has "language: Successor"
+			"甫一在地面落稳，通讯器便捕捉到一串来自继业者深空阵列的超远程讯号——虽因缺少译针无法解析只字片语，那阵骤急暴烈的声色震颤依然直白透出对方刻骨震怒。"
+				goto end
+			label "uninhabited language"
+			"刚在该港落稳不久，你便截收到一段经由长距离中继发来的继业者全频通牒：“近日阁下屡犯吾族人众，足见昔年容汝通行诸星实乃姑息之谬！联合议会业已裁定汝为公敌——自今以往，一切疆土皆以死敌待之！”"
+			choice
+				"	“方才纯粹是一场意外误伤！”"
+					goto accident
+				"	“对于刚才的冒犯我诚恳致歉，保证绝无下回！”"
+					goto "never again"
+				"	“是那群家伙自己先找麻烦活该受此下场。”"
+					goto "deserved it"
+			label accident
+			"	全息影像中的继业者满身骤然蹿起簇簇狂怒赤橙火斑：“任何动辄惹出如此‘意外横祸’之祸祟，吾等繁星疆界之间绝容不下半分立足之地！”言毕冷冷截断通讯。"
+				goto end
+			label "never again"
+			"	对方皮肤刹那迸闪一记深暗暴红：“放心——吾族主力舰队自会替你记住这份保证！”说完径直切断讯号。"
+				goto end
+			label "deserved it"
+			"	一阵宛如倒竖钢针般的死寂黑波狠狠扫过那名继业者全身，随后屏幕陡然黑屏。"
+			label end
+			branch decline
+				has "flagship planet attribute: uninhabited"
+			"	着陆许可瞬间遭到吊销，围坪官兵齐齐举起枪口瞄准船腹。上方空域几艘护航截击艇顺势俯冲悬停在舰首正前、武器系统全程锁定，你只得立刻抓紧时间仓皇拉升脱离地面。"
+				flee
+		
+	npc
+		government "New Houses"
+		personality heroic staying vindictive
+		system Kella-Uoasa
+		ship "Aaulqra" "Kijria-Sol"
+		ship "Aaulqra" "Aret-I"
+		ship "Veusade" "Nosola-o-Kasja"
+		ship "Veusade" "Saqra-Vasa"

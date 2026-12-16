@@ -1,0 +1,1024 @@
+# Copyright (c) 2024 by Daeridanii
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Successors: Entering the Scar"
+	invisible
+	entering
+	source
+		attributes "predecessor"
+	destination "Earth"
+	to offer
+		not "Successors: Safe at Last: failed"
+	on offer
+		conversation
+			"跃迁进入这片星系后不久，尽管周围空无他舰，你的传感器却开始录得船体与内部系统的轻微渐进式损伤。同样令人困惑的是，你的跃迁引擎似乎仍处于半激活状态。"
+				decline
+
+mission "Successors: Safe at Last"
+	invisible
+	entering
+	source
+		system "Myruet-Kvelq"
+	destination "Earth"
+	to offer
+		not "Successors: First Contact 1: offered"
+	on offer
+		conversation
+			"虫洞彼端这片星系是你连日来首个未曾触发传感器警报的星域。除了这座虫洞本身外，周围太空显得完全正常。"
+				decline
+
+mission "Successors: First Contact 1"
+	landing
+	name "与头足类异星种族首次接触"
+	description "这片星域的异星生命体示意你向东面的星系航行。"
+	source
+		attributes "successor"
+		not attributes "uninhabited"
+	destination "Staja-Kella-Oa"
+	clearance
+	to fail
+		has "Successors: Unified Defense: offered"
+	on offer
+		conversation
+			"穿越数个笼罩在诡异迷雾中的死寂星系后，你终于找到了一颗仍有生灵栖居的行星。刚进入高层大气，你的飞船便被三艘截击艇合围并接受了彻底扫描。不久后，领航舰用一种语流急促而流畅的异星语言发来通讯呼叫，随后引航飞向海岸线上一座大型漂浮式太空港。它们将你引导至仅存的几处干燥停机坪之一；几分钟内，停机坪四周渐渐聚起一小群围观者。"
+			"	你谨慎地开启<ship>舱门，迈步走上坪面准备进行首次接触。"
+			"	呈现在你眼前的优势智慧物种是体型庞大的八腕头足生物，依靠长满吸盘的粗壮腕足撑起躯体。即便腕足蜷缩在身下，它们平均身高也接近三米。除站在陆面上的个体外，更有同伴从纵横交错的蓄水池与水道网中滑行而出前来观望。它们体表泛着湿润黏液的光泽；当一双双沙漏形瞳孔扫过你与飞船时，其皮肤色泽与纹理也在随之瞬息变幻。"
+			"	人群扰攘数分钟后，一名身着制服、体色尤为鲜艳的个体脱离队列，悄然无声地贴地滑行接近。它用同一种陌生的语言吟出几句音节，肤色泛起层层流光，随后静候你的回应。"
+			choice
+				"	（保持沉默。）"
+					goto map
+				"	“你好，我是<first> <last>舰长。”"
+					goto introduce
+				"	“我为和平而来。”"
+					goto introduce
+				"	（开枪射击。）"
+			"	你拔出武器朝那名着装外星人躯干中央开了一枪，却连对方衣料表面都没能灼伤一丝。尚未等你扣下第二枪，一阵难以想象的巨响骤然将你震飞，躯体尚未落地便已气绝。"
+				die
+			label introduce
+			"	那名异星个体挪动了一下身下的腕足，将面部凑近，用更慢的语速、更低沉的音调将刚才的话又重复一遍。见你仍旧未能给出合适答复，它略微退后。"
+			label map
+			"	又是一阵短暂沉默后，对方发出一声宛若失望叹息的闷响，转身向人群外围另一名同样着制服的同伴说了些什么。那名同伴体色陡然亮起一抹明蓝，随即离开人群，滑向停泊在你飞船旁的一艘截击艇。"
+			"	它片刻后折返，一条腕足里捧着一枚球形小装置交到似乎担任指挥官的异星人手中。指挥官随即将球体递向你，口中发出一段听起来颇具鼓励意味的模糊喉音。此刻围观者们已彼此伸长身躯争相观望，远处仍有更多同类正沿着水道游来或贴地滑向着陆点。"
+			choice
+				"	（接过装置。）"
+				"	（拒绝。）"
+					goto refused
+			action
+				log "在墓场极南侧星域与一支未知异星文明建立首次接触，并接过一枚标示出向东数跳外星系的指引装置。"
+			"	你从对方手中接过装置。它刚触及皮肤便化作一滩液体，随即在半空中再度凝结，投射出一幅袖珍而精细的周遭星图，片片异星文字之间高亮标出了东面数次跃迁以外的一座星系。对面的指挥官发出精力充沛的低鸣，那三艘截击艇随即凌空悬浮准备升空：看样子无论他们属于何方势力，都希望你前往那里。"
+				accept
+			label refused
+			action
+				log "在墓场极南侧星域与一支异星文明接触时拒收对方装置，随后被迫退回轨道。"
+			"	你向后退开，避开递来奇怪装置的异星人，退回<ship>气闸舱的掩护之内。对方并未流露任何伤人意图，但几分钟后，你透过舷窗看到水流缓缓漫上了停机坪。眼看起落架行将被彻底淹没，你只得趁还能升空之际起飞离港。"
+				flee
+
+	npc accompany save
+		government "House Sioeora"
+		personality timid launching escort
+		ship "Stolsaqra (Mission Escort)" "Kijet-i-khisa"
+		ship "Stolsaqra (Mission Escort)" "Iyiq-sora"
+		ship "Stolsaqra (Mission Escort)" "Seqra-saqra"
+
+	on fail
+		dialog "护航中的至少一艘继业者截击艇已被摧毁。若欲继续推进继业者剧情线，请读取较早的存档。"
+
+	on visit
+		conversation
+			"由于缺少继业者护航舰队陪同，你被<planet>太空港拒绝降落，只能退回轨道等待他们会合。"
+				launch
+
+	on complete
+		event "label successor space"
+		event "successors: first contact wait" 8
+		log "与墓场极南侧自称“继业者”的异星族群建立联系，受命八日后返回斯塔贾-凯拉-奥阿，届时对方政府将裁定如何处置我的到来。"
+		log "Factions" "Successors" "“继业者”是盘踞在银河东南外缘星域的一支两栖头足类智慧文明，身高约三米。其社会由多座以显赫世家为核心组建的“高贵门阀”统治，门阀后裔掌管着政权与军权。他们已有一千五百年未曾接触过人类——上一次照面时，其先驱者仍活跃于银河大半星域。"
+		"reputation: Successor" += 1
+		"reputation: House Chydiyi" += 1
+		"reputation: House Myurej" += 1
+		"reputation: House Sioeora" += 1
+		conversation
+			"一如既往，截击艇将你护送至这颗行星太空港的一座停机坪。不过这一次，它们把你引向远离主建筑群的一块偏僻空地——坪面四周已有数名身穿制服的外星士兵肃立警戒。"
+			"	候等数分钟后，一艘穿梭机在你旁边坪位降落，数名个体依次走出。其中两人越众而出，穿过卫兵防线走向你：左侧是一名军官，披着随光线流转金属光泽的重型护甲；右侧则是个头略小的一位，浑身裹在暗色茧状外袍中，仅露出头部与腕足。军官对那名身材较小者低声吩咐几句，对方轻声应答，随后从衣袋里抽出一张光滑薄片反复端详，略显生涩地向你开口："
+			"	“听着……尊贵之访客！吾等谨致……欢迎与佳音。”二人随即紧盯着你，静候回应。"
+			choice
+				"	“你好。我是<first> <last>舰长。”"
+				"	“我是<ship>号舰长<last>，幸会。”"
+			"	二人再度审慎而缓慢地推进对话，说话者在每句之前都会简短向身旁的军官核实。“余乃西埃塞吉……继业者西奥埃拉家族之属民。阁下岂非人类乎？”"
+			choice
+				"	“是的，我是人类。”"
+				"	“不然我还能是什么？”"
+			"	在场众人体表随之涌过一阵变色涟漪，尤以西埃塞吉为甚——它的皮肤闪烁起明亮的橙色并持续数秒，方才恢复常态。“既如此，疑云尽释。<last>，此实乃莫大盛事——汝乃吾族一千五百年来所遇首位人类，上一次相见时，贵种族尚且未尝越出母星云霭之界。西奥埃拉家族深幸能成为首先向阁下致意之门阀；而余亦为能亲与斯役而荣幸之至。”在场众人纷纷向你舒展空闲腕足，肤表泛起蓝色微漪；你也回以一记简短鞠躬。"
+			label questions
+			choice
+				"	“接下来我该做什么？”"
+					goto "what now"
+				"	“你们为何懂得我的语言？”"
+					to display
+						not "Successors: language"
+					goto language
+				"	“你说你们当年曾与银河其馀星域撕裂隔绝，是什么意思？”"
+					to display
+						has "Successors: history"
+						not "Successors: ripped"
+					goto ripped
+				"	“你们怎么可能在一千五百年前就见过人类？”"
+					to display
+						not "Successors: history"
+					goto history
+				"	“人类在这千百年间确实沧桑巨变。”"
+					to display
+						has "Successors: language"
+						not "Successors: changed"
+					goto changed
+				"	“西奥埃拉家族是什么？”"
+					to display
+						not "Successors: house"
+					goto house
+			label language
+			"	“彼时吾等先驱者之疆域尚远抵北境，其探索之志则更逾远方。盖生命乃稀有珍宝，而兼具理性、文明与灵智者——诚如汝等，理智何其高贵，才具何其无穷——更属双倍之珍奇。于是吾等先驱潜隐于暗影之下，静观贵族群于微光中成长。设非星途骤断、遭劫剥离，吾等定当早已幸睹贵裔演进至今日之盛景。”"
+				to display
+					has "Successors: history"
+			action
+				set "Successors: language"
+				set "Successors: history"
+			"	西埃塞吉停顿片刻，在袍服下微微蠕动。“余乃研习古语及先驱昔日所访古星世界之学者。故能习得阁下之言——至少乃其一千五百年前行于世间之古体。”"
+				goto questions
+			label "language short"
+			action
+				set "Successors: language"
+			"	“诚如所言。余乃研习古语及先驱昔日所访古星世界之学者。故能习得阁下之言——至少乃其一千五百年前行于世间之古体。”"
+				goto questions
+			label changed
+			action
+				set "Successors: changed"
+			"	细微而清晰可见的色波掠过西埃塞吉的躯体。“余昔年尝作此冀盼：贵裔尚属年少之文明，前方仍有悠长青史待书；终有一日必将飞向群星——观今之势，果不其然。惜乎尊贵之西奥埃拉家族尚未允余如愿向阁下畅询求索，盖汝之降临于吾等实关乎重大先兆，尚有诸般要务亟待筹划。”"
+				goto questions
+			label ripped
+			action
+				set "Successors: ripped"
+			"	西埃塞吉同身侧军官核对后方才回答你的问题。“想来汝必已穿越那道支离破碎之紊乱星带——今日吾等世界仍借一道脆弱微丝维系其侧。彼处旧日之民虽已逝矣，而吾等正为彼等之继业者。”"
+				goto questions
+			label history
+			action
+				set "Successors: history"
+			"	“彼时吾等先驱者之疆域尚远抵北境，其探索之志则更逾远方。盖生命乃稀有珍宝，而兼具理性、文明与灵智者——诚如汝等，理智何其高贵，才具何其无穷——更属双倍之珍奇。于是吾等先驱潜隐于暗影之下，静观贵族群于微光中成长。设非星途骤断、遭劫剥离，吾等定当早已幸睹贵裔演进至今日之盛景。”"
+			choice
+				"	“接下来我该做什么？”"
+					goto "what now"
+				"	“这就是你懂得我语言的原因？”"
+					to display
+						not "Successors: language"
+					goto "language short"
+				"	“你说你们当年曾与银河其馀星域撕裂隔绝，是什么意思？”"
+					goto ripped
+				"	“西奥埃拉家族是什么？”"
+					to display
+						not "Successors: house"
+					goto house
+			label house
+			action
+				set "Successors: house"
+			"	这一次西埃塞吉先将你的提问转译给军官，后者思忖片刻回言几句，西埃塞吉方再度开口：“西奥埃拉即眼前宏伟封邑所隶之高贵门阀。虫洞此侧尚有诸多类似世家，唯西奥埃拉择定庇护阁下，只因守护先驱史迹乃本族立身之本。设若当日擒得阁下者乃别家臂膀，”西埃塞吉朝邻近坪位一艘截击艇示意，“汝恐早已被视作古时生灵而遭幽禁不问。”"
+				goto questions
+			label "what now"
+			action
+				clear "Successors: changed"
+				clear "Successors: history"
+				clear "Successors: house"
+				clear "Successors: language"
+				clear "Successors: ripped"
+			"	西埃塞吉向军官转述此问，对方旋即作出一长串答复，同时体表浮现接连不断的色彩与纹理变换。头顶掠过一阵嗡鸣，几艘截击艇呼啸而过降落在太空港核心区的坪位上。良久，西埃塞吉方才字斟句酌地回应：“西奥埃拉家之诸位尊贵世子已昭告高贵门阀诸邦，称阁下乃本族星域内之宾客，将受我族护佑。汝可获准造访愿予恩准之诸星；然若不通吾族语言，除了旁观之外，怕是亦难觅他途。至于阁下此行归宿——吾家世子八日后即将于此聚首议事。阁下既已引起诸位密切关注，届时必将奉召入殿见驾。”"
+			"	言罢，西埃塞吉与部分随从告辞离去，停机坪上只留你独自守着飞船与一圈静立警戒的卫兵。"
+
+mission "Successors: First Contact 2 Prompt"
+	landing
+	name "返回<planet>"
+	description "西奥埃拉家族诸位世子要求你立即前往<planet>觐见，以便为他们“效力并呈上助益”。"
+	source
+		attributes "successor"
+		not attributes "uninhabited"
+		not planet "Staja-Kella-Oa"
+	destination "Staja-Kella-Oa"
+	to offer
+		has "event: successors: first contact wait"
+		not "Successors: First Contact 2: offered"
+	to fail
+		has "Successors: Unified Defense: offered"
+	on offer
+		event "successors: tardy for sioeora" 14
+		conversation
+			"你刚步出<ship>，便见一队身穿制服的继业者士兵在坪上肃立相候。领队军官迎上前，递来一枚小巧的金属球，与你先前见过的星图装置如出一辙。不过当你触碰它时，球体并未投影星图，而是开始播放一段录音："
+			"	“<first> <last>舰长！余奉尊贵之西奥埃拉家族世子谕令，通知阁下速诣其前，为吾等效力助阵。诸位……咳，严谕阁下速返吾等秀美母星，按汝所愿整肃仪容以待召见。特此具名画押为凭：尊贵门阀侍臣，三阶伊雷特学者，维贾特·奥吉尼斯·西埃塞吉。”"
+			"	录音至此结束，金属球旋即和上次一样切换为星图投影。"
+				accept
+
+mission "Successors: First Contact 2"
+	landing
+	invisible
+	source "Staja-Kella-Oa"
+	to offer
+		has "event: successors: first contact wait"
+	to fail
+		has "Successors: Unified Defense: offered"
+	on offer
+		log "People" "Sieasej" "西埃塞吉是继业者名门西奥埃拉家族的一位历史语言学者。因专攻此道，他们成了极少数无需翻译仪器便能听懂并讲出人类语言的继业者之一。"
+		conversation
+			"进入<planet>大气层不久，两艘截击艇便左右翼护着<ship>，将你引至北半球一座大湖畔绵延宽广的庞大建筑群。护航艇降落在岸边两处小型坪位上，而两坪之间的另一座停机坪已点亮起与你座舰涂装一致的引导光色。"
+			"	如同上次一样，着陆点四周站满了着装整齐的守卫；只是此番环坪肃立者近乎百人，且大多数明显全副武装。刚下舷梯，一名领队军官便率八名紧随队列的随行人员上前相迎，伸出一条腕足指向建筑群深处示意前进。"
+			choice
+				"	（跟他们走。）"
+					goto inside
+				"	“这是什么地方？”"
+			"	那名带队者上下打量了你一番，微微挪动腕足，随即再度抬手指向建筑群内部。"
+			choice
+				"	（跟他们走。）"
+					goto inside
+				"	“世子们就在里面吗？”"
+			"	带队者回头向一名同伴低声交待几句，随即将目光转回你身上，这一次举起手中武器做出了示意。"
+			choice
+				"	（前行。）"
+			label inside
+			"	见你迈步朝核心区走去，护卫阵势略微放松；那八人队紧随其后，随你走近正门。"
+			"	建筑内部气势恢宏而极尽奢华，穹顶高悬在从湖水中直立而起的石柱之上。部分立柱模仿树干肌理直冲屋顶，并在顶部散开成挂满薄金属叶片的华盖，叶片缓缓摆动，明灭间遮掩着嵌在顶棚的光源。每穿过一座大厅，便如同走入一件宏伟独创的巨型雕塑：或是海浪崩落前一瞬的拱弧，或是吸盘巨臂舒卷而成的螺旋。最终你停在一道大门前，领队伸出腕足轻触门扉。门体登时如水般液化，顺着地面导槽消退；随之显现的是一座圆形议事厅，一群继业者正静立等候。你在其中认出了西埃塞吉——他已换上一袭金属光泽的新长袍——其余人等则素未谋面，服饰尤为华美考究。"
+			"	其中一名衣饰华贵的个体望向你并开口发言，西埃塞吉随后便为你逐字转译。"
+			branch "tardy"
+				has "event: successors: tardy for sioeora"
+			"	“致礼，舰长！吾等嘉许汝恪守召约按时而至。余乃里贾奥拉，西奥埃拉家族世子。今日将代诸位同僚及本门阀发声。”"
+				goto greet
+			label tardy
+			"	“致礼，舰长！汝迟滞失期，实有损威仪。余乃里贾奥拉，西奥埃拉家族世子。今日将代诸位同僚及本门阀发声。”"
+			label greet
+			choice
+				"	（保持沉默。）"
+					goto request
+				"	“你好，我是<first> <last>。”"
+					goto introduce
+				"	“我为来迟致歉。”"
+					to display
+						has "event: successors: tardy for sioeora"
+					goto "apologize tardiness"
+			label introduce
+			"	“此等细节吾等早已备悉。在此大殿之中，如汝等异域来客实无须也不待自报家门。”"
+				goto request
+			label "apologize tardiness"
+			"	“汝之歉意已予记录。”"
+			label request
+			"	里贾奥拉继续说道：“召汝至此，实望阁下能为本族效力。吾等有件差事托付于汝——倘若完满办妥，自有一份厚赠相酬，以为本族庇护之明证。”"
+			choice
+				"	（保持沉默。）"
+				"	“是什么样的差事？”"
+				"	“是什么样的赠礼？”"
+					goto gift
+				"	“我不喜欢被人这样居高临下指使。”"
+					goto rude
+			label task
+			"	“在北境支离破碎之迷雾星带深处，有颗昔年被称为拉卡-乌尔-卡夫之行星。吾等需汝亲赴其地表，寻回一头特定异兽，务必完好无损送返此处。学者西埃塞吉将作本族使节随行，既予协助，亦监看汝之行止。若此行功成，吾等将赐予阁下语言之无上奇珍——使汝自今而后不再如眼下般依赖译者周转。”"
+			choice
+				"	“我接受。”"
+					goto accepted
+				"	“想让我替你们跑腿？门都没有。”"
+					goto rejected
+			label gift
+			"	“此刻与汝言说之人深明语言赐予世间之重价，亦料想汝必同有此悟。在北境支离破碎之迷雾星带深处，有颗昔年被称为拉卡-乌尔-卡夫之行星。吾等需汝亲赴其地表，寻回一头特定异兽，务必完好无损送返此处。学者西埃塞吉将作本族使节随行，既予协助，亦监看汝之行止。若此行功成，汝将获赐吾族语言重宝及其所带来之一切便利。”"
+			choice
+				"	“我接受。”"
+					goto accepted
+				"	“想让我替你们跑腿？门都没有。”"
+					goto rejected
+			label rude
+			"	“汝心存感激抑或傲慢违逆，于此殿中皆不足挂齿。汝虽为异域之徒、尚在蒙昧襁褓之中，却正因如此更成吾界之贵宾，且……沐受吾族恩典。本族期汝恭顺从命，自当报以慷慨宏恩。”"
+			choice
+				"	“我向诸位致歉。”"
+				"	“我没有兴趣当你们的仆从。”"
+					goto rejected
+			"	“汝之歉意已予记录。”"
+				goto task
+			label accepted
+			action
+				log "会见继业者西奥埃拉家族诸位长老，受命前往拉卡-乌尔-卡夫捕获一头生物，事成后将获赠翻译设备作为报酬。我已应承此事。"
+			"	“汝之抉择足见明智。此时此刻，贵舰已在领地太空港内整备待发。待觐见礼毕，速往彼处启程尽责。”世子略顿片刻继而说道，“然且切记，舰长……”当他念出下一句时，西埃塞吉体表因不安而微微战栗，“吾等并非全无戒心地将属民交托与汝。若此行传译之人有任何闪失，或逾期三十日仍未送还此处，本族即将视汝为死敌，必竭尽所能倾力讨伐！”"
+				decline
+			label rejected
+			action
+				log "会见继业者西奥埃拉家族诸位长老，受命前往拉卡-乌尔-卡夫捕获一头生物以换取翻译装置，我断然回绝了此项差遣。"
+				set "Successors: First Contact 2: rejected"
+				"reputation: House Sioeora" <?= 0
+			"	一阵色波在西埃塞吉与数位继业者躯干上急速掠过。世子冷缓开口答复：“既然如此，今日吾等施与汝之最后恩泽，便是准许阁下依旧保全自由与身家离去此圣地。从此以后，西奥埃拉不再予汝任何济助或慰藉；本族诸世子所辖一切疆域，亦将永绝汝之足迹。”"
+			"	西埃塞吉与诸位世子齐齐转身背对你，一排原本肃立壁侧的士兵随声上前合拢，横在你们之间。领你入殿的军官随即抬起手中武器，冷冷示意你离开。"
+			"	你退出殿外，身后门扉瞬间重新凝结为整块实体金属。"
+				flee
+
+mission "Successors: First Contact 3"
+	name "为西奥埃拉家族捕获异兽"
+	description "西奥埃拉家族世子命你前往<planet stopovers>，捕获一头“基杰拉幼兽”并安全携返至<planet>。务必在<date>前归来，否则对方将视你绑架了西埃塞吉。"
+	source "Staja-Kella-Oa"
+	to offer
+		has "event: successors: first contact wait"
+		not "Successors: First Contact 2: rejected"
+	to fail
+		has "Successors: Unified Defense: offered"
+	deadline 30
+	stopover "Raaqa-Uur-Kaav"
+	destination "Staja-Kella-Oa"
+	passengers 1
+	cargo "活体动物运输舱" 1
+	blocked "西埃塞吉告诉你，此行需要至少1个空闲船员舱位，并预留1吨货舱空间以运载“基杰拉幼兽”返回继业者星域。"
+	substitutions
+		"<tranq h2h>" "帕格手杖"
+		"<tranq h2h>" "执政官团手杖"
+			has "outfit: Enforcer Riot Staff"
+		"<a tranq h2h long>" "一柄帕格维和杖"
+		"<a tranq h2h long>" "一柄执政官团镇暴杖"
+			has "outfit: Enforcer Riot Staff"
+	on offer
+		conversation
+			"你在西奥埃拉家族太空港见到西埃塞吉。他已脱下面见世子时身穿的华丽金属长袍，换上一身更结实耐用的茧状旅行服。“啊，<last>舰长，”他们说道，“汝方才应对诸位世子之举止颇为得体——至少以异族之准绳衡量已属难得。”"
+			choice
+				"	“多谢。关于这次任务，你还有什么内情能告诉我吗？”"
+					goto task
+				"	“什么叫‘以异族的标准来看已经不错了’？”"
+			"	西埃塞吉肤表漾起一阵粗糙暗绿纹路，旋即消退。“似彼等高殿觐见，礼数繁缛严苛。设若阁下乃吾族同胞，方才般疏失少不得要被斥为粗鄙失仪……不过诸位世子绝非庸碌之辈，为成其大事，这点微末唐突尚可从容包容。”"
+			"	“我明白了，”你说，“其实我也是同样看事理的。”"
+			"	“无须介怀，”西埃塞吉说道，“本未指望亦未苛求汝以华辞丽藻相周旋。一切仪节各得其所宜，当用则用，不必时亦当省。”"
+			label task
+			"	西埃塞吉在身下调整了一下腕足位置。“啊，吾仍须代西奥埃拉家宣告一二。”他们从行囊取出一枚金属数据球递予你，“此球已标注吾等拟往之星系坐标。着陆于该星系第二颗行星之第二号卫星后，须寻得‘基杰拉·里塔’——即一头如诸位世子在殿中所言之‘基杰拉幼宠’。”"
+			label questions
+			choice
+				"	“那我们还是赶紧动身吧。”"
+					goto embark
+				"	“你说你们很‘熟悉’跃迁引擎，是什么意思？”"
+					to display
+						has "Successors: knowledge"
+						not "Successors: jump drives"
+					goto "jump drives"
+				"	“难道世子们自己手里也有跃迁引擎吗？”"
+					to display
+						has "Successors: jump drives"
+						not "Successors: warning"
+					goto warning
+				"	“关于这种‘基杰拉幼兽’，你还能再多介绍些吗？”"
+					to display
+						not "Successors: kijra-pet"
+					goto kijra-pet
+				"	“西奥埃拉家族怎么知道这颗卫星上就有基杰拉幼兽？”"
+					to display
+						not "Successors: knowledge"
+					goto knowledge
+				"	“你确定自己真没问题要跟我走这一趟？”"
+					to display
+						not "Successors: you okay"
+					goto "you okay"
+				"	“这一路上有什么是我必须留神提防的吗？”"
+					to display
+						not "Successors: watch out"
+					goto "watch out"
+			label kijra-pet
+			action
+				set "Successors: kijra-pet"
+			"	西埃塞吉微微一颤，字斟句酌地缓慢开口：“基杰拉在吾族史册中多有记述，昔年乃先驱中……若干贵胄颇为钟爱之伴宠与猎兽。其幼体大若……嗯，大致同阁下之头颅相仿，躯体纤弱，肤若琉璃，生有一对细如游丝之羽翼。然一旦交配产卵，便会数度蜕皮，化作庞然凶兽以护初生子嗣。所谓基杰拉·里塔——即‘基杰拉幼宠’——乃其幼态；而基杰拉·科拉，则是凶暴成兽。阁下若明智，”西埃塞吉体表泛起一道色波以示强调，“务必只捕获幼兽，切莫惹动他物。”"
+				goto questions
+			label knowledge
+			action
+				set "Successors: knowledge"
+			"	“实系多重缘由所致，”西埃塞吉答道，“串联彼方群星之空间通道逐年迁流易位，乃该星域之固有凶险。多年前尚有稳定航道直抵其地，各门阀舰船皆可往来踏勘；今时该道断绝已久，吾族舰艇再难涉足。诸位世子既知汝能驾舟至此，必拥空间跃迁引擎——此项技术吾族并非陌生。是以诸位断定汝必能取回所需之物。”"
+				goto questions
+			label "jump drives"
+			action
+				set "Successors: jump drives"
+			"	“舰长请切记：吾等先驱驰骋星海凡万年之久，方始最后一次窥见贵裔之族——彼时人类方才初启工业之门。若汝座舰所载之同类引擎，早在贵文明蒙昧之前便已为吾族所熟知。”"
+				goto questions
+			label warning
+			action
+				set "Successors: warning"
+			"	“此事非余所能知晓，亦非汝所当问。”"
+				goto questions
+			label "you okay"
+			action
+				set "Successors: you okay"
+			"	西埃塞吉几条腕足尖端浮出斑斑橙色。“坦白而言，此行前景于余确有几分奇异，思之亦不免微怀忐忑。然能亲临彼界已属莫大酬报，更有阁下——余毕生钻研之异星生灵——并肩同行，实乃双重荣幸。阁下须知，于史学家眼中，汝真乃梦寐以求之奇迹：犹如遥远古籍纸页间之生灵，活生生现身于当今之世。”"
+				goto questions
+			label "watch out"
+			action
+				set "Successors: watch out"
+			"	“家族早已申明彼域凶险。贵舰既能安然横渡虚空至此，余亦当信重其足以再度抵御风波。”"
+				goto questions
+			label embark
+			action
+				clear "Successors: jump drives"
+				clear "Successors: kijra-pet"
+				clear "Successors: knowledge"
+				clear "Successors: warning"
+				clear "Successors: watch out"
+				clear "Successors: you okay"
+			"	“深有同感，”西埃塞吉点头，“光阴无多，切莫虚掷。”"
+				accept
+	on stopover
+		conversation
+			"跃迁进入这片星系几分钟后，西埃塞吉走入你的驾驶舱，指引你飞向南半球一座较小大陆边缘的指定坐标。“便是此处，舰长，”他们说道，“昔年此地曾为该兽繁育之所。吾族舰只上回巡访时，尚见大批基杰拉幼兽栖息于此。”"
+			"	飞近着陆坐标时，你望见地面留存着一座规模可观的废墟建筑群：十余幢大型建筑和几座废弃停机坪错落其间，彼此由光滑而毫无锈蚀痕迹的金属步道相连。这些建材呈现出一种奇异的反差——表面完好无瑕却又蔓草丛生，藤蔓紧紧攀附在一尘不染的外墙上；步道虽大多隐蔽在巨型植物树荫下，地面却全无落叶碎屑等杂物。"
+			branch "retrieve tranqs"
+				or
+					has "outfit (flagship installed): Enforcer Riot Staff"
+					has "outfit (flagship installed): Pug Peacekeeping Staff"
+			"	你将<ship>降落在其中一座停机坪上，从舱内取出一张捕网，随即同西埃塞吉一同步出舱外。只见西埃塞吉高举起一枚圆柱形仪器，在空中轻晃数秒。“此器能捕捉风中兽鸣，其声幽微非耳目可辨。万幸，舰长，吾等无须长途跋涉。”他们放慢动作，用更大幅度又晃扫了几圈后方才再次开口，“距此最近之一头便在西面，沿步道前行数步即达。”"
+				goto approach
+			label "retrieve tranqs"
+			"	你将<ship>降落在其中一座停机坪上，从舱内取出一张捕网，又带上一支<a tranq h2h long>充当临时麻醉武器，随即同西埃塞吉一同步出舱外。西埃塞吉高举起一枚圆柱形仪器，在空中轻晃数秒。“此器能捕捉风中兽鸣，其声幽微非耳目可辨。万幸，舰长，吾等无须长途跋涉。”他们放慢动作，用更大幅度又晃扫了几圈后方才再次开口，“距此最近之一头便在西面，沿步道前行数步即达。”"
+			label approach
+			choice
+				"	（走近目标位置。）"
+					goto encounter
+				"	“作为一名学者，你对追踪之道倒颇为娴熟。”"
+			"	“啊，”西埃塞吉微顿片刻，“实乃早年习得却已荒疏多年之旧艺。或许西奥埃拉家族确如外间所传般深谋远虑。”"
+			label encounter
+			"	你沿着西向步道前行，拨开两旁疯狂蔓生的宽大叶片。西埃塞吉持续挥动测向仪，低声通报与目标的距离变化；愈发临近时，你隐约听到前方传来一阵轻微的沙沙声——很快意识到仪器每次示警恰恰都略滞后于这声响半拍。拨开最后一堵尤为致密的植物藤墙，目标终于映入眼帘：那是一头有着琉璃般半透明羽翼的小动物，正蹲踞在步道边缘一株植物上，用头部伸出的长长触须探触枝干。"
+			choice
+				"	（尝试麻醉它。）"
+					goto tranq
+					to display
+						or
+							has "outfit (flagship installed): Enforcer Riot Staff"
+							has "outfit (flagship installed): Pug Peacekeeping Staff"
+				"	（尝试用网捕捉它。）"
+					goto net
+				"	（按兵不动，试着不带敌意将其捕获。）"
+					goto lure
+			label tranq
+			branch tranqed
+				random < 70
+			"	你抬手瞄准，用<tranq h2h>朝那头小兽击发一束麻醉脉冲，不料它在最后关头灵巧侧身闪避，脉冲仅仅擦过体表。它发出尖厉嘶鸣坠落地面，虽在麻药起效后迅速安静，那声尖啸却引得林间其余同类纷纷应和。待林间哀鸣刚刚平息，远处骤然响起一声穿透耳膜的凄厉颤嚎。"
+				goto escape
+			label tranqed
+			"	你稳准瞄向小兽躯体正中扣动<tranq h2h>。它本能地一跃试图逃窜，旋即在飞扬的落叶与绒羽粉尘间直直坠地。"
+				goto "bring tranq"
+			label net
+			"	你将捕网当头罩下。小兽挣扎跌落地面，尖声嘶叫片刻后渐渐息声。可那阵嘶叫很快引起周围其他同类共鸣，待四周鸣声也渐次沉寂时，远方突然刺来一声穿云裂石的颤抖长嚎。"
+				goto escape
+			label lure
+			"	那小兽同样静立不动，细致地审视着你。它生着一双大而警觉的眼睛，赤红的虹膜中嵌着与继业者如出一辙的沙漏形瞳孔。端详你片刻后，它终究凑近你的手背轻嗅起来，并用覆盖柔毛的前肢轻轻摩挲你的皮肤。"
+			choice
+				"	（只用食物诱哄，试着将它带回船上。）"
+				"	（趁现在麻醉它。）"
+					goto "tranq friends"
+					to display
+						or
+							has "outfit (flagship installed): Enforcer Riot Staff"
+							has "outfit (flagship installed): Pug Peacekeeping Staff"
+				"	（用网罩住它。）"
+					goto "net friends alarmed"
+			action
+				set "Successors FC3: nonviolent kijra-pet capture"
+			"	你从随身干粮里捏出一小块食物递给基杰拉幼兽。它凑近细嗅良久，随即低声轻鸣着叼走几小口吃起来，并像蜻蜓般将翅膀叠拢在身后，从头顶展开两根羽毛般纤细的长触角，与前肢一道轻轻试探你的手指与衣袖。很快它跳上你的手臂，嗅着你的口袋轻声咕哝，不断把脑袋往藏有食物的那个衣袋里拱。你小心翼翼地生怕动作太猛惊吓到它，迈步朝飞船方向缓缓走回，任它一路好奇地探索着你的口袋。"
+			"	“难怪昔人如此珍爱，”西埃塞吉轻声感叹，“其性情竟这般温顺可亲。”他们把测向仪收回衣袋，贴地滑行在你身侧。"
+				goto ambush
+			label "tranq friends"
+			"	趁那小兽全神贯注吃食之际，你举起<tranq h2h>对准它扣下扳机。它受惊弹跃而起，随即在一阵叶片与细羽粉尘中无力坠落地面。"
+				goto "bring tranq"
+			label "net friends alarmed"
+			"	趁那小兽分神之际，你将捕网撒过去罩住它。它跌落地面尖嘶不止，好一会儿方才静下来。然而这声惊鸣迅速引发四周同类此起彼伏的啸应；待近处鸣叫平息，远方再度传来一声撕裂夜空般尖锐的颤嚎。"
+				goto escape
+			label "bring tranq"
+			"	你俯身抱起已被麻醉的小兽，小心避免折损它的翼肢，随即转身朝飞船走回。"
+				goto ambush
+			label escape
+			choice
+				"	（抓紧它快跑！）"
+			"	你一把捞起瘫软的幼兽撒腿狂奔，身后林间的哀嚎声骤然拔高、愈发急迫。正当你们两人穿过丛生灌木飞奔之际，头顶耀眼的阳光忽然被某个掠过上空的庞大阴影骤然遮暗。"
+			choice
+				"	（继续跑。）"
+				"	（朝头顶的身影开枪。）"
+					goto "shoot ambush"
+			"	转瞬之间，那片阴影消失无踪，嚎叫也戛然而止。你不敢停步，一路冲向飞船，却始终挥之不去那股被人暗中紧盯的感觉。"
+				goto ambush
+			label "shoot ambush"
+			"	你拔出随身手枪仰头瞄准，可头顶的阴影不知何时已杳无踪影，只余穿透叶隙的斑驳阳光。四周嚎叫同样平息了——林间骤然陷入诡异的死寂，你咬牙继续全速奔向飞船。"
+			label ambush
+			"	然而赶回停机坪时，两尊庞然大物已赫然堵在<ship>舱门之前。它们披覆着与幼兽相似的琉璃皮肤，体型却足足高出数米；原本软毛茸茸的触须也变为鞭状倒刺，末端寒芒闪烁。察觉你与西埃塞吉靠近，两兽立即将毒刺般的触须对准你们，几十只眼睛飞快扫视你与你怀中的幼兽，齐声发出震耳欲聋的悲鸣。西埃塞吉体表顿时狂乱闪过红蓝杂色光波，显然已陷入极度恐惧。"
+			choice
+				"	（强行从它们身旁冲过去。）"
+				"	（用随身枪械射击。）"
+					goto shoot
+				"	（下令船员用舰载炮塔向它们开火。）"
+					to display
+						"flagship base attribute: turret mounts" > "flagship attribute: turret mounts"
+						"flagship crew" > ( "flagship required crew" - 1 )
+					goto "ship shoot"
+				"	（把抓到的幼兽放归地面。）"
+					goto release
+			"	你试图贴侧强冲而过，然而尚未靠近半步，其中一头巨兽便甩出满是倒刺的触须横扫而来，狠狠刺穿了你的胸膛。生命消逝前的最后一瞬，你望见西埃塞吉正仓皇逃遁，而那两头巨兽已紧追而去。"
+				die
+			label shoot
+			"	你瞬间拔枪开火，正中一头巨兽躯体中段。它抽搐着瘫倒，另一头随即猛扑而至；你在千钧一发之际再度扣动扳机，这头巨兽也应声栽倒，在碎叶尘土中挣扎哀鸣几声后彻底归于寂静。"
+				goto successful
+			label "ship shoot"
+			"	你立即通过通讯下令<ship>船员启动防御炮塔齐射。星舰级武器在如此近的距离倾泻火力，片刻间便毫不留情地将那对巨兽轰杀在发动扑击之前。"
+				goto successful
+			label release
+			branch "release friends"
+				has "Successors FC3: nonviolent kijra-pet capture"
+			action
+				set "Successors FC3: released kijra-pet"
+			"	你小心翼翼地将幼兽放在身前空地，缓缓后退并侧身让开去路。那两头巨兽随之上前，用长须轻柔地抚触幼兽。小家伙扭动了片刻，随即舒展蝉翼般透明的薄翅振翅飞入林间。两头巨兽紧随其后缓缓退去，临别时其中一头回头望向你与西埃塞吉，低声吟出一句沉闷的呼喊。"
+				goto released
+			label "release friends"
+			action
+				set "Successors FC3: released kijra-pet"
+				set "Successors FC3: friend to animals" # Nonviolent capture AND released at first opportunity
+			"	你轻声哄着让手臂上的小家伙跳回地面，随即便一步步向后退开让路。小幼兽立刻欢快奔向那两头巨兽，伸出触须与对方轻触交碰，口中再度响起先前那样轻柔的啁啾。缠绵片刻后，它舒展开纤弱透明的羽翼振翅隐入茂密枝叶间；两头成兽亦随后隐没，唯有其中一头临走时回身望向你们，发出一段如猫科动物打呼噜般低沉绵长的轻颤鸣叫。"
+				goto released
+			label successful
+			"	击毙阻路成兽后，你与西埃塞吉带着安然无恙的猎物冲入船舱。西埃塞吉躯体上剧烈涌动的色波缓缓褪去。“干得好，舰长，”良久他们方才开口，“西奥埃拉必将为汝所欣悦。”"
+			"	西埃塞吉退回自己住舱休息，你则将捕获的基杰拉幼兽安置进<ship>货舱内备用的活体动物运输箱。小家伙显然厌恶遭囚，低沉咆哮着在箱笼内焦躁踱步，踢起阵阵碎草。"
+			choice
+				"	（任由它待着。）"
+					goto "take off"
+				"	（往笼箱里多垫些软垫。）"
+				"	（放了它。）"
+					goto "better late than never"
+			action
+				set "Successors FC3: captured kijra-pet"
+			"	你在其他货箱中翻找出一把废旧布条和落叶，塞进动物笼厢里给它铺窝。妥善安顿好后，你转身回舱准备起飞。"
+				goto end
+			label "take off"
+			action
+				set "Successors FC3: captured kijra-pet"
+			"	妥善收容好幼兽后，你做好了起飞准备。"
+				goto end
+			label "better late than never"
+			action
+				set "Successors FC3: released kijra-pet"
+			"	你打开箱门，温和地将基杰拉幼兽引出船舱。小家伙刚步出气闸便振翅高飞，转眼间在湛蓝天幕上化作一个消逝的小黑点。既然此行再无别事可做，你做好起飞准备，至少要把西埃塞吉送回其族人手中。"
+				goto end
+			label released
+			"	待那群动物彻底隐入林间，西埃塞吉躯体上的恐惧色波方才渐渐褪去。“坦言相告，余实未料阁下竟怀如此柔善之心，”他们最终开口道。"
+			choice
+				"	“我只是做了我判断能让我们活着回来的选择。”"
+					goto "back alive"
+				"	“平白伤害它们并不正确。”"
+			"	“呵，”他们答道，“那吾等实乃幸甚——彼等亦作如是之思。”"
+				goto "released 2"
+			label "back alive"
+			"	“呵，”他们轻声道，“既如此，至少余本人必谢阁下审慎慈心。”停顿半晌，又补充一句，“即便尊贵之西奥埃拉家族断不会如此想。”"
+			label "released 2"
+			"	西埃塞吉在空中徒劳地挥了挥手里的测向仪。“无论如何，”他们叹道，“汝今日之仁慈已注定此行无功。成兽既遭惊扰，必将严密隐匿其嗣，故而大局已定——看来吾等只得空手而归了。”他们躯干如笑声般微微波动了一瞬，“说实在的，再若叫余如此逃命奔跑一回，余亦未必受得住。”"
+			"	你与西埃塞吉一同返回<ship>，做好起飞准备——无论结果如何，你至少要平安将西埃塞吉送返家族。"
+			label end
+
+	on fail
+		dialog "你未能按时将西埃塞吉送返族中。若欲继续推进继业者剧情线，请读取较早的存档。"
+		"reputation: House Sioeora" = -999
+		"reputation: Successor" <?= 0
+		"reputation: House Chydiyi" <?= 0
+		"reputation: House Myurej" <?= 0
+
+	on complete
+		conversation
+			branch capture
+				has "Successors FC3: captured kijra-pet"
+			label release
+			action
+				"reputation: House Sioeora" <?= 0
+				event "successors: released kijra-pet wait" 32
+				log "释放了西奥埃拉家族委托捕获的异兽，安全送还其族人，但也因此被禁止再与该家族往来。"
+			"如同上回，你奉引导驶向北半球西奥埃拉家族专属的私密太空港，那里已早早腾出一座干净停机坪迎候。只是这一次，迎候你与西埃塞吉的卫队数量大减，令你暗自揣测对方是否早就觉察舱内猎物的空缺。不久，你们再度步入世子议事大殿——里贾奥拉与其余长老正立在殿中静候。"
+			"	“致礼，<last>舰长！”里贾奥拉开口，这一次用的竟然是他自己的嗓音，音节在半空仿佛被一只无形之手扭曲重排、高低起伏。“告知吾等，可曾将吾辈所求之物携归？”"
+			choice
+				"	“没有，我没带回来。”"
+				"	“我差点丢了性命！我不再给你们跑这种肮脏差事了。”"
+			"	一抹深沉黑斑伴着皮肤骤然皱缩闪过里贾奥拉全身，身旁数位世子亦作出同样反应。“实在惋惜，舰长，”对方冷然宣布，“阁下既不能为本门阀效微薄之用，吾等自无必要留汝为盟，更遑论赏赐无功之人。莫再来扰，速速离去。”众人齐齐转身背对你，壁边卫兵缓缓剥离墙影走近押送退场。西埃塞吉独自原地凝望着你，直至大门在你身后轰然闭拢。"
+			"	走回停机坪时，你发现虽有人替飞船加满了燃料，停机坪本身却已在缓缓注入水流——再直白不过地催促你尽早起航离开。"
+				goto exit
+
+			label capture
+			action
+				set "known to the successors"
+				set "language: Successor"
+				set "successors sioeora patron"
+				event "successors: trust 1"
+				"reputation: Successor" += 1
+				"reputation: House Chydiyi" += 1
+				"reputation: House Myurej" += 1
+				"reputation: House Sioeora" += 1
+				"reputation: House Aqrabe" += 2
+				"reputation: House Seineq" += 2
+				"reputation: People's Houses" += 2
+				log "替西奥埃拉家族成功捕获并送还他们委托的异兽。获赠翻译装置与历史档案，使我得以在多数继业者行星获准着陆；对方还告知，协助继业者完成日常任务与差遣后，日后便有望购置他们的技术。"
+			"一如上回，你奉命降落在北半球西奥埃拉家族私密太空港预先清空的坪位上。临出舱前，你从<ship>货舱中取出装有基杰拉幼兽的运输笼。小家伙蜷缩在箱角折起羽翼，神情看起来颇为凄楚，所幸身体并无任何创伤。这一次随行卫士比以往少得多，余下几位引导你们径直走入建筑深处。很快，你们再度踏入议事圆厅，里贾奥拉诸位世子正立于其中等候。"
+			"	“致礼，<last>舰长！”里贾奥拉此番亲口发声，音节仿佛在半空中历经扭曲编排而化为人类之言。“吾等喜见汝猎获功成、安然凯旋！”"
+			choice
+				"	“是的，我办到了。”"
+				"	“那是自然。”"
+			"	里贾奥拉躯体快活地扭动了一阵，随即同其余世子齐齐舒展腕足向你行礼。“汝为本门阀立下大功，舰长，”对方赞许道，“吾等愿骄傲地尊汝为‘盟友’，并以厚赏答谢汝之能干。”侍立世子身侧的一名军官上前步至你身旁，动作轻柔地从你手中接过兽笼，小兽随之发出一声微弱轻鸣。"
+			"	里贾奥拉指了指自己外袍上佩戴的一枚小巧木制别针。“吾族虽珍藏诸多载有各域声律与语汇之奇器，专通阁下母语者却寥若晨星。眼前此物……乃昔年专为演出贵邦莎士比亚名剧《暴风雨》而特制之艺品，好令先驱贵族得以领略原汁原味之诗韵。今日便将此诺许重礼敬赠于汝。”"
+			"	里贾奥拉自衣襟上摘下那枚精致别针，伸臂递向你。"
+			choice
+				"	（接过别针。）"
+			"	这枚物件似以雕木或同类质感材质制成，温润光泽的木纹上精细雕刻着一艘帆船正奋力驶过暗礁浪涛。你刚将它别上外套领口，手下那艘微雕小船仿佛随波轻摇了一瞬，耳道深处亦随之一阵轻微酥麻。里贾奥拉随即转回身面朝西埃塞吉：“至于汝，忠诚之属民，莫以为自身辛劳会被埋没。汝于此役之功绩同样当得嘉赏。”他示意另一名军官陪同西埃塞吉退下；离去前，西埃塞吉再度向你舒展腕足郑重道别。"
+			"	一名军官走上前递给你一枚数据球。“此球之中，”里贾奥拉继续说道，“存有吾邦疆域内多数星界之简史舆情。既得言语新通之助，阁下再游历吾族城邦世界时，必能洞察其妙、多所裨益，亦获准细览吾族造物与战舰风采。倘阁下意欲进取，余确信议会诸邦若见汝确有仁德与才干，必乐意放开购置权柄。吾等各星世务纷繁、尚多琐事待理；阁下若勤勉相助，自当顺理成章赢得诸家亲近。”里贾奥拉身躯微晃作结，“吾等之言至此尽矣，不知舰长尚有疑问欲请解惑否？”"
+			label questions
+			choice
+				"	“我没有问题了。”"
+					to display
+						not "Successors: others"
+						not "Successors: animal"
+					goto end
+				"	“我已别无疑问。”"
+					to display
+						or
+							has "Successors: others"
+							has "Successors: animal"
+					goto end
+				"	“成为你们的盟友，是否会让我卷入与其他家族的冲突？”"
+					to display
+						not "Successors: others"
+					goto others
+				"	“你们打算怎么处置那头小兽？”"
+					to display
+						not "Successors: animal"
+					goto animal
+			label others
+			action
+				set "Successors: others"
+			"	里贾奥拉肤表漾起斑斓色块。“断不至于。诸家之中尚无任何门阀敢轻启衅端、危及他家庇佑之客卿。汝可于吾等群星之间安心往来。”"
+				goto questions
+			label animal
+			action
+				set "Successors: animal"
+			"	“此事非劳阁下挂怀，舰长。唯若担忧吾辈残忍酷虐，尽管宽心——汝之献礼必将受妥善供养与珍视，且放下疑虑便是。”"
+				goto questions
+			label end
+			action
+				clear "Successors: animal"
+				clear "Successors: others"
+			"	“甚善。既如此，谨祝汝此去一帆风顺，前路康泰。”里贾奥拉与诸位世子随即便转身相背。引你入内的护卫军官们随即护送你穿过雕塑长廊，安然返回星舰停泊处。"
+			label exit
+
+mission "Successors: Kaatrij Monoglot Prompt"
+	landing
+	invisible
+	to offer
+		has "event: successors: released kijra-pet wait"
+		not "Successors: First Contact 3: failed"
+		and
+			not "language: Hai"
+			not "language: Coalition"
+	to fail
+		has "Successors: Unified Defense: offered"
+	on offer
+		conversation
+			"将<ship>降落在<origin>后不久，你察觉自己船舱里传来阵阵微弱颤鸣。翻检随身杂物后，你发现声源是一枚正在剧烈震颤的继业者数据球。将它拾起时，球体投射出一段奇特陌生的异星文字——可惜你完全不认识这种字体。倘若日后能设法弄到相应的异星译码器，或许就能破译其中内容。"
+				decline
+
+mission "Successors: First Contact 3: Fix Friend to Animals"
+	landing
+	invisible
+	to offer
+		# Impossible to detect if the stopover happened, so patch the conditions after the mission completes
+		has "Successors: First Contact 3: done"
+		has "Successors FC3: nonviolent kijra-pet capture"
+		not "Successors FC3: released kijra-pet"
+		not "Successors FC3: captured kijra-pet"
+	on offer
+		set "Successors FC3: released kijra-pet"
+		set "Successors FC3: friend to animals"
+		fail
+
+mission "Successors: Kaatrij First Contact 1"
+	landing
+	clearance
+	infiltrating
+	name "赴<destination>觐见"
+	description "留存在你船上的一枚继业者数据球似乎正在传递来自卡特里伊家族的传召，命你前往<destination>。"
+	destination "Raaqa-Puan-Uuoru"
+	to offer
+		has "event: successors: released kijra-pet wait"
+		not "Successors: First Contact 3: failed"
+		or
+			has "language: Hai"
+			has "language: Coalition"
+	to fail
+		has "Successors: Unified Defense: offered"
+	substitutions
+		"<coalition ally>" "执政官团"
+		"<coalition ally>" "月隐会"
+			has "joined the lunarium"
+	on offer
+		conversation
+			branch "was monoglot"
+				has "Successors: Kaatrij Monoglot Prompt: offered"
+			branch hai
+				has "language: Hai"
+			"<ship>在<origin>刚刚着陆，你便察觉船舱里传来细微颤鸣。翻找随身物品后，你发觉声源是一枚剧烈震颤的继业者数据球。它随你的触碰亮起投影，屏幕上现出一行熟悉的字体——你立刻认出那属于联合体某个种族的文字。将文本输入从<coalition ally>取得的翻译盒后，这段密信得以破译："
+				goto "message coalition"
+			label hai
+			"<ship>在<origin>刚刚着陆，你便察觉船舱里传来细微颤鸣。翻找随身物品后，你发觉声源是一枚剧烈震颤的继业者数据球。它随你的触碰亮起投影，屏幕上现出一行熟悉的字体——你立刻认出那是海伊族的文字。借助舰载海伊族语译码器，这段密信顺利解码："
+				goto "message hai"
+
+			label "was monoglot"
+			branch "hai monoglot"
+				has "language: Hai"
+			"着陆于此后，你忽然想起先前在船舱里发现的那枚继业者数据球。既然你近来已取得联合体的翻译装置，如今或许正是破译它的好时机。"
+			choice
+				"	（尝试破译。）"
+				"	（以后再说。）"
+					defer
+				"	（不予破译。）"
+					decline
+			"	你取出那枚数据球，屏幕上旋即投影出一行你一眼认出隶属联合体成员种族的熟悉文字。借助从<coalition ally>获得的翻译盒，密信内容很快呈现在你眼前："
+				goto "message coalition"
+			label "hai monoglot"
+			"着陆于此后，你忽然想起先前在船舱里发现的那枚继业者数据球。既然你近来已获得海伊族翻译装置，如今或许正是破译它的好时机。"
+			choice
+				"	（尝试破译。）"
+				"	（以后再说。）"
+					defer
+				"	（不予破译。）"
+					decline
+			"	你取出那枚数据球，屏幕上旋即投影出一行海伊族文字。经过自对方处获得的翻译盒转译后，其中的讯息清晰浮现："
+				goto "message hai"
+			label "message coalition"
+			"	卡特里伊家族诚邀人类舰长入觐"
+				goto end
+			label "message hai"
+			"	卡特里伊家族[请求，谕令]人类舰长入觐"
+			label end
+			"	数据球随即在展示这行讯息与标注继业者西部星域一座星系的星图之间缓缓交替切换。"
+				accept
+	on complete
+		conversation
+			"驶入这颗行星的大气层后，数据球再度颤鸣起来，投影出另一幅地图，高亮标出了处于夜半球的一组坐标。你修正航线飞抵该处，将<ship>降落在毗邻一座大湖的一片平坦地面上。此后，数据球便再无任何新的指引。"
+			choice
+				"	（等候。）"
+			"	几只水生动物正游弋在远方水面，不时发出一声声低沉鸣叫，在星光照耀下的夜空中久久回荡。"
+			choice
+				"	（环顾四周。）"
+				"	（离开。）"
+					goto premature
+			"	<ship>的探照灯光招来一小群长着翅膀的虫类生物，徒劳地一次次冲撞灯罩。微风吹拂过湖岸周围的植物叶片，泛起轻柔沙响。"
+			choice
+				"	（查看传感器。）"
+				"	（离开。）"
+					goto premature
+			"	驾驶舱控制面板上的一枚指示灯突然闪亮，仿佛你的飞船正遭受扫描，然而传感器上却空无一物，警报刚起便转瞬消失。远处暴风雨隐约传来的低沉闷雷惊起了湖面上的几只动物——它们一跃冲上半空，滑翔一阵后落回远处的水面。"
+			choice
+				"	（走出去看看。）"
+				"	（离开。）"
+					goto premature
+			"	夜色渐深。怀着几分好奇，你缓步走上船尾跳板想把周围环境看得更真切些，但仍一无所获。尽管如此，你还是决定继续等待。夜更沉了些时，水面终于响起一阵破水哗响：一艘小型载具悄然浮出湖面，稳稳泊在你飞船旁侧。几名继业者走下船来，其中一人向你走近。"
+			"	“<first> <last>舰长，”来者开口，嗓音显得奇特而缥缈，仿佛字句正被风从遥远彼方送来，音韵随之舒卷荡漾。"
+			choice
+				"	“正是在下。”"
+				"	“你是何人？”"
+			"	“嗯，很好。余乃尊贵之卡特里伊家族世子所遣使节，署名为幽暗塞伊拉氏·萨吉雷特。”说话间，萨吉雷特体表绽开片片翠绿斑纹，“汝之耐心厚重如山，实深感佩。”他们像你初次受到继业者接见时那样舒展开腕足，身后另外两名随行者亦同步施礼。“啊，”对方续道，“汝必困惑吾等因何召汝前来。其实不论有意抑或无心，阁下先前之行止实已造福本族；若对此功视若无睹，岂非怯懦愚昧？且请明察：那颗拉卡-乌尔-卡夫乃是吾族故土，非西奥埃拉所有；而那些基杰拉，乃吾族所育，更从来非其所能染指强夺。”"
+			choice
+				"	“这么说，基杰拉原本属于你们？”"
+					goto kijran
+				"	“你们又是怎么做到直接跟我交流的？”"
+					to display
+						not "language: Successor"
+					goto communicate
+			label questions
+			choice
+				"	“你们又是怎么做到直接跟我交流的？”"
+					to display
+						not "language: Successor"
+					goto communicate
+				"	“接下来有何打算？”"
+					to display
+						has "language: Successor"
+					goto end
+				"	“接受你们的资助，会不会令我与西奥埃拉家族反目？”"
+					to display
+						has "language: Successor"
+						not "Successors: sioeora"
+					goto sioeora
+				"	“能再多谈谈你自己的来历吗？”"
+					to display
+						has "language: Successor"
+						not "Successors: saajret"
+					goto saajret
+				"	“你刚才说基杰拉‘属于’你们，究竟是什么意涵？”"
+					to display
+						not "Successors: kijran"
+					goto kijran
+			label kijran
+			action
+				set "Successors: kijran"
+			"	萨吉雷特肤表细纹微颤：“远不止‘属于’而已——基杰拉，无论幼态抑或成兽，皆为吾辈造物，乃十余血系混杂育炼而成之灵种。当星祸摧折诸界、余众生灭之时，何以唯独吾等旧世界之生命历劫犹存？盖昔日卡特里伊旧家竭力淬炼子嗣抗御凋零所致。当年无奈舍弃诸灵于外，实乃积年深痛之一；如今见汝放归幼兽自在翱翔，总胜过令他族将吾家眷属玩弄于股掌！”"
+				goto questions
+			label communicate
+			"	“啊，那桩事体亦然。虽则各高贵门阀总喜自以为行事皆隐于帷幕之下，然彼此枝连蔓绕，任谁皆难将机密长久瞒尽。汝同西奥埃拉所成之事及其余波，甫一落幕便已尽入吾辈耳目；同理，今夜你我相会诸情，早晚亦难逃他家世子之察觉。”"
+			"	萨吉雷特略微停顿，伸手理了理衣物，随即示意自己外袍上别着的一枚小巧木质徽针。“吾族藏有若干载录各方声言之古器，唯独通晓贵邦语汇者仅存孤品——此枚便是我族现存唯一一件。据闻乃先驱时代为原汁还原贵族莎士比亚《暴风雨》演剧而特铸之艺珍。此器过于古奥珍稀，无法与吾等现行装置耦合运作；故此方才不得不借重异邦文字约汝来会。”"
+			"	萨吉雷特自外袍摘下那枚木针，递予你手中。"
+			choice
+				"	（接过别针。）"
+			action
+				set "language: Successor"
+			"	这件器物呈雕木质感，清漆透亮的木纹之上浮雕着一艘触礁航行的帆船。刚将它别上你的外衣，微缩船雕仿佛便微微颠簸晃动起来。"
+			"	“此乃卡特里伊家族奉予舰长之微礼，”萨吉雷特庄重言道，“阁下既已建功于本门阀，本门阀自当厚报相还。只要佩带此物，吾族言辞便可读解予汝，汝之话语亦能回传吾耳。唯请珍爱惜用——此等奇珍举族独此一枚，实难再造替换。”萨吉雷特再度舒展腕足，仿佛为这番宣言郑重画上句点。"
+				goto questions
+			label sioeora
+			action
+				set "Successors: sioeora"
+			"	萨吉雷特发出一声令人捉摸不透的低鸣。“西奥埃拉家见先前初遇的外星旅人如今改由新贵族盟照拂，自是难免恼怒；可这也是他们自作自受、自饮苦果。除了口舌政争外，汝无须畏惧其报复——此等勾心斗角，吾等早已习以为常。”"
+				goto questions
+			label saajret
+			action
+				log "People" "Saajret, of Somber Sejra" "幽暗塞伊拉氏·萨吉雷特是继业者高贵门阀卡特里伊家族的一名档案官及多职侍臣。他们出自业已消亡的塞伊拉贵族世系——在先驱文明部分崩解之际，该家族的部分族民被卡特里伊家族收编吸纳。"
+				set "Successors: saajret"
+			"	一抹粉红波纹沿萨吉雷特腕足流淌而下，随后对方开口作答：“余乃尊贵之卡特里伊家族荣民萨吉雷特，出自衰落之塞伊拉世系——今唯留一脉徽旗庇于卡特里伊翼下。唉，并非所有门阀皆能熬过浩劫：贾西、韦吉雷特、伊杰里达尼、塞伊拉及诸多世家皆永逝不返，宗族离散、史乘断绝。卡特里伊收容部分遗民并入本族，如今倒成一块斑驳拼图，提醒着吾辈皆乃劫余拼合、流变而成之存续。余于族内肩负多职，首重者乃档案官：既护持至今犹存之先驱古技，亦于必要之际竭尽所能重加启用。”"
+				goto questions
+			label premature
+			"	判断已等候够久，你启动<ship>的排斥推进器，重新升空返回轨道。"
+				flee
+			label end
+			"	萨吉雷特取出一枚数据球一并递予你。“球内，”对方说道，“存有吾邦多数星界之史略志书。辅以汝新近获通之言语，往来吾族城邦诸世，定当洞察秋毫、大有所获。自今日起，阁下便正式成为卡特里伊家族庇护之贵宾，受吾族护佑与祝福。凡小巧民用器物，汝皆可无碍采买；唯多数重器尚须政审核验——身系异域之客，或尚需一番时日与辛劳方可成行。倘阁下有意于此，不妨多接些差遣与公干，自能向吾族证明汝确系可托之盟友。”"
+			"	萨吉雷特略顿，复整理一番衣摆。“余此刻须向<first> <last>舰长辞行了。卡特里伊将持续留心阁下之行止。但愿下次重逢，彼此依旧融洽相待。”言毕，萨吉雷特同护卫返回载具，载具随之悄然滑入湖心。待<ship>准备升空离地时，水面涟漪早已近乎抚平，远山脊线正透出第一缕晨曦。"
+			action
+				clear "Successors: kijran"
+				clear "Successors: saajret"
+				clear "Successors: sioeora"
+				log "受继业者卡特里伊家族传召前往母星会面。对方阐明他们正是我拒为西奥埃拉家族捕获的那群动物之古老饲育者。因使这些生灵免遭西奥埃拉肆意索取，我获赠一枚翻译器与海量文化星图档案，借此得以踏入继业者众多世界；对方并表示，协助继业者完成各类日常委任后，日后将有望购置其技术造物。"
+				set "known to the successors"
+				set "successors kaatrij patron"
+				event "successors: trust 1"
+				"reputation: Successor" += 1
+				"reputation: House Chydiyi" += 1
+				"reputation: House Myurej" += 1
+				"reputation: House Aqrabe" += 2
+				"reputation: House Kaatrij" += 2
+				"reputation: House Seineq" += 2
+				"reputation: People's Houses" += 2
+
+mission "Successors: Trusted"
+	landing
+	name "觐见高贵门阀议会"
+	description "高贵门阀对你在继业者星域内的表现颇为满意，希望邀你赴议会共商，进一步巩固双方关系。"
+	source
+		attributes "successor"
+		not attributes "quiet" "crime" "uninhabited"
+	destination "Aava-Aasa-Khora"
+	to offer
+		has "language: Successor"
+		"successor jobs" >= 10
+	to fail
+		has "Successors: Unified Defense: offered"
+	substitutions
+		"<successor patron>" "西奥埃拉"
+		"<successor patron>" "卡特里伊"
+			has "successors kaatrij patron"
+		"<successor opponent>" "卡特里伊"
+		"<successor opponent>" "西奥埃拉"
+			has "successors kaatrij patron"
+	on offer
+		"reputation: Old Houses" += 1
+		"reputation: New Houses" += 1
+		conversation
+			"在太空港降落不久，一队身着海军制服的继业者走上前来。令你惊讶的是，他们显然隶属多个不同门阀，身上军服制式各有差异。领队以军官跨物种共通的冷静沉着语气开口致辞，全身皮肤始终维持着波澜不惊的平整浅灰。"
+			"	“<last>舰长。高贵门阀已留意到阁下于疆域内之表现，意欲邀汝成为更为紧密之盟友，故此传召阁下亲赴联合议会觐见。速动身前往<system>星系吧。”"
+			choice
+				"	“感谢通报。我这就整备即刻动身。”"
+					accept
+				"	“你所说的‘赴议会共商’具体是指什么？”"
+			"	“诸门阀时常会盟共议关乎全体切身之要务。高贵门阀之使节业已聚首，既见阁下屡展干才与善意，正拟商议日后待汝之策。余情非余所能置喙。”"
+				accept
+	on complete
+		set "license: Successor"
+		"reputation: Successor" += 1
+		"reputation: House Chydiyi" += 1
+		set "trusted by the successors"
+		event "successors: trust 2"
+		log "奉召觐见继业者高贵门阀联合议会，并获颁购置其民用技术的许可。"
+		log "Factions" "Successors" "高贵门阀分作两大联盟——“旧贵族盟”与“新贵族盟”，历来彼此倾轧却又休戚与共。在总体事务上，诸家仍会与各自盟友及他族代表聚于议会共同协调。"
+		conversation
+			"刚将飞船停稳在太空港，另一队继业者海军军官便迎上前来。这一批人的衣饰愈发多元，代表了数种迥异的军服制式与门阀配色；唯独所有人在胸前皆别着一枚相同的白蓝双色徽章——并不对应任何单一高贵门阀的徽记。军官们礼貌而坚决地引你登上自太空港蜿蜒伸向星表各处设施的一条单轨列车，众人鱼贯挤入一节显然早已清空——乃至原本便专列候命的——车厢之内。"
+			"	数分钟后，列车将你送抵一座宏阔繁丽、装饰考究的庞大建筑群。厅廊内外满是往来穿梭的军人与衣冠楚楚的文官贵族，其中几人身上缀满繁复珠宝配饰，价值恐怕抵得过寻常星舰。无一例外，在场每人身上都有那枚白蓝双色徽章——有人干脆将其融入礼服纹样，乃至直接以体色斑纹呈现在皮肤上。"
+			"	正当护送你的军官分散退入人群时，你在远处瞥见一张熟悉面孔——继业者学者西埃塞吉。他眼尖认出你，神情顿时雀跃起来，大步滑行迎来。"
+			"	“舰长！喜见故人重逢！阁下赶得正巧，距今日议程开启尚余片刻余暇。”"
+			label questions
+			choice
+				"	“那我们还是赶紧动身吧。”"
+					goto start
+				"	“能解释一下这里到底是什么状况吗？”"
+					to display
+						not "Successors: explain"
+					goto explain
+				"	“西奥埃拉家族近来可还算得上稳妥？”"
+					to display
+						not "Successors: sioeora"
+					goto sioeora
+				"	“你怎么也跑到这里来了？”"
+					to display
+						not "Successors: about you"
+					goto "about you"
+			label explain
+			action
+				set "Successors: explain"
+			"	“此处乃专供诸门阀使节汇聚议政、折冲调解、争辩交锋乃至合纵连横之外交重镇。窃以为就阁下而言，诸邦或亦有意向有功属民及受庇异客特颁恩准。”"
+				goto questions
+			label sioeora
+			action
+				set "Successors: sioeora"
+			branch "sioeora opposed"
+				has "successors kaatrij patron"
+			"	“吾等共同之庇主依旧秉性未改，凡事一如既往。阁下怕是想不到——连汝此番受召，皆是里贾奥拉本人亲口向余提及！他在诸家席间可谓力排众议替阁下美言……啊，休提偏题。简而言之，西奥埃拉今日定当全力相助——毕竟于其看来，阁下如今已属回报丰厚之投资。”"
+				goto "sioeora choice"
+			label "sioeora opposed"
+			"	“哦，是问本家诸位世子是否依旧容得下汝吗？”西埃塞吉低下头端详了一条吸盘腕足，随即凑近压低声气，“实话相告，尊贵之世子们对阁下尚存几分冷淡——尤以阁下另投庇主为甚，此事颇令本家耿耿于怀。然阁下仍为诸位高度关注之人物；诸位若知余在议会上与汝重逢，多半反会心喜。任他们盘算去吧——窃以为若哪日西奥埃拉再次用得上阁下，断不至于愚蠢到拒绝再交。”"
+			label "sioeora choice"
+			choice
+				"	“那我们还是赶紧开始吧。”"
+					goto start
+				"	“这便是‘联合议会’？”"
+					to display
+						not "Successors: explain"
+					goto explain
+				"	“你怎么也跑到这里来了？”"
+					to display
+						not "Successors: about you"
+					goto "about you"
+			label "about you"
+			action
+				set "Successors: about you"
+			"	西埃塞吉肤色微微一绿，做出近乎人类的脸红神情。“余亦同奉召而来——盖阁下莅临吾等星界，勾起了各邦对旧年人类往事的兴致。余受命就此课题向此间若干团体作专场讲论。”"
+			choice
+				"	“明白。既然如此，我已经准备好进场了。”"
+					goto start
+				"	“西奥埃拉家族近来可还算得上稳妥？”"
+					to display
+						not "Successors: sioeora"
+					goto sioeora
+			label start
+			"	“甚好！吾等正宜按时赴席，切莫有误。”"
+			"	西埃塞吉将你带到一名礼宾官面前；对方核对后示意你们前往大堂侧面的一间小议事厅。推门入内，里头宛如一座室内花园，宽大长叶植物环绕着中央一处半蓄清水的浅池。数名同样衣饰华美的继业者早已站在池中；当你跟随步入池内时，冰凉的池水没过靴筒，令你不禁微微打了个寒噤。"
+			branch kaatrij
+				has "successors kaatrij patron"
+			"	数分钟后其余代表陆续到齐，会议正式拉开帷幕。一名继业者挪至水池正中，正对着你庄重开口："
+			"	“舰长。西奥埃拉家族昔年曾赠汝通语之器以示襄助，至今仍看重阁下作为盟友之潜质。吾等欣见汝于吾邦诸星广施善行，特此提议：向阁下开放吾族民用常规技术之购置许可。”"
+			"	那名代表随后退回池边外圈，另一名使节随即步入池心，转向方才发言者回应："
+			"	“西奥埃拉阁下。奇迪伊家族深悉贵家真知灼见，亦共见此位人类舰长所展露之才干，故尔全力附议此公正之提案。舰长于吾域行止友善而克制，理应令其成长为更具益助之良友。”"
+			"	此时第三名代表越众走入池心，迎向先前两位发言者："
+			"	“尊贵之西奥埃拉、奇迪伊两家。卡特里伊家族提议：在该外星旅人证明自身中立之前，切勿再妄授任何特权与恩赐。今日西奥埃拉与奇迪伊所代表之旧贵族盟，分明企图借贿赂与巧言笼络外客，趁其不谙吾等规矩之际加以为用——正如两家以往一向不顾大局而营私一般！”"
+			"	话音落毕，那位代表退回圆阵边缘，依然充满戒心地紧盯着你。议事厅陷入短暂的僵持沉默。"
+			choice
+				"	（保持沉默。）"
+					goto silent
+				"	“我无意介入你们之间的门阀之争。”"
+					goto no
+			label kaatrij
+			"	数分钟后其余代表陆续到齐，会议正式拉开帷幕。一名继业者挪至水池正中，正对着你庄重开口："
+			"	“宾客舰长。卡特里伊家族往昔尝以传译微针相赠相护，阁下亦以勤勉助人、恪尽职守之公义行止印证吾家识人之明。吾等愿再展此等远见，提议授予阁下采买吾族浅层技术造物之权柄。”"
+			"	那名代表随后退回池边外圈，另一名使节随即步入池心，转向方才发言者回应："
+			"	“卡特里伊阁下。奇迪伊家族深佩贵家明鉴，亦共睹该舰长所展露之价值，故尔力挺此公正之提议。该外客历来于吾域行旅有礼、克尽善功，理当使其更能效利于众邦。”"
+			"	此时第三名代表越众走入池心，迎向先前两位发言者："
+			"	“尊贵之卡特里伊、奇迪伊两家。西奥埃拉家族提议：在此异星过客证实立场中立前，绝不可增授分毫权柄或封赏。该名外客早年业已背弃本家所托之重任与恩义、另投他主——所投者乃最精于利诱欺瞒之卡特里伊。倘若再予其采买大权，无异令此等派系平添虎翼、势力剧增。西奥埃拉必将砥柱中流，坚决抵制这等方兴未艾的腐化行径！”"
+			"	话音落毕，那位代表退回圆阵边缘，依然充满戒心地紧盯着你。议事厅陷入短暂的僵持沉默。"
+			choice
+				"	（保持沉默。）"
+					goto silent
+				"	“我无意介入你们之间的门阀之争。”"
+					goto no
+			label no
+			branch "no kaatrij"
+				has "successors kaatrij patron"
+			"	场内立时泛起一阵窃窃私语，无论池中使节还是外围旁听随员皆小声交谈起来。议事迟迟没有定论，直至仿佛过了好几分钟，卡特里伊代表方再度滑入池中开口："
+			"	“异客。卡特里伊家族愿姑且听取汝这番冠冕之辞，虽则吾等并无采信之由。吾等将准许他家放行采买琐物之权；唯今后定当严密察看汝是否果能言行合一。”"
+			"	见再无人异议，西奥埃拉代表主持表决。西奥埃拉与奇迪伊投票赞成，卡特里伊投出弃权票并仍静立池边审视着你的一举一动。表决刚毕，西奥埃拉代表便从衣襟里取出一只小盒递予你；打开盒盖，里面赫然躺着一枚你自进入建筑起便随处可见的徽章。"
+				goto license
+			label "no kaatrij"
+			"	场内立时泛起一阵窃窃私语，无论池中使节还是外围旁听随员皆小声议论起来。静候仿佛数分钟后，西奥埃拉代表终于重新挪回池心发声："
+			"	“异族旅人。西奥埃拉听毕汝之陈词，然仍须坚守立场，反对此项封赏动议。既已受庇主推举至此议会之前图谋厚利、日后必受恩义牵制，阁下又安敢妄称中立？空口无凭之言，徒增笑耳。”"
+			"	见再无异议，卡特里伊代表在众使节间召集投票。卡特里伊与奇迪伊投票支持，西奥埃拉投下反对票并在池沿冷然旁观。随即便见卡特里伊代表从袍中摸出一只精致小匣双手呈递予你；揭开匣盖，一枚白蓝双色徽章正静卧其中。"
+				goto license
+			label silent
+			"	见众人不再置辞，<successor patron>家族代表随即便在席间提付表决。不出意料，<successor patron>与奇迪伊投下赞成票，<successor opponent>则投出反对票。胜票落定，<successor patron>代表当即自外袍中取出一只小盒交给你——盒中所盛正是沿途随处可见的那枚外交徽章。"
+			label license
+			scene "outfit/successor license"
+			"	“此乃吾邦外交官佩饰，亦象征信任与协力，”代表肃容申明，“我族百姓虽难免仍对异族心存戒慎，然凡见此徽之处，众人皆知阁下已蒙高贵门阀议会祝佑，可与之放心往来通商、无虞猜忌。”"
+			"	言毕，奇迪伊使节率先退场，其余大多代表与侍从随之散去；留下的少数人三三两两聚在一起闲叙——显然议事已正式告一段落。"
+			"	步出厅外，你正好迎面撞上刚从另一场分会议室脱身的西埃塞吉。“哦，舰长，联合议会那头商讨得如何？想必成果颇丰吧？”"
+			choice
+				"	“是的，他们授予了我常规技术购置许可。”"
+				"	“相当顺利。你那边的讨论怎么样？”"
+					goto yours
+			"	“余亦为阁下欣然闻喜，舰长。诸门阀向来吝于颁赏，然于汝一案，诸位确属从善如流。啊，”他忽自打断话头，“真愿多留片刻细叙，奈何今日公务尚繁，紧接着还有一场会谈待余主持。谨祝阁下星途平安，盼来日重逢。”他如以往那般大方舒展腕足，你也依礼回以简短鞠躬。"
+				goto end
+			label yours
+			"	“甚好甚好。余亦向众人详陈对贵言文字及青史所知之点滴。啊，贵族语言妙趣横生，音韵流转奇巧非凡……此外席间更有几位对阁下本人频频发问——似乎是卡特里伊家的一位年轻档案官？说实话，新贵族盟那几家有时连余自己也常弄混。啊，”他忽自打断话头，“今日公务未竟，尚有一席会面候余前去。谨祝星途吉泰，期盼他日再晤！”他再次舒展双臂向你道别，你也回以一礼。"
+			label end
+			action
+				clear "Successors: aboutyou"
+				clear "Successors: explain"
+				clear "Successors: sioeora"
+			"	此处会谈既已了结，你起身步行返回单轨车站，搭乘下班列车回返太空港。"

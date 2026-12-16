@@ -1,0 +1,822 @@
+# Copyright (c) 2024 by Daeridanii
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+phrase "successor tourists out"
+	word
+		"旅客们感谢你将他们安全送抵<planet>，如约支付<payment>。"
+
+phrase "successor tourists in"
+	word
+		"旅客们感谢你将他们平安送回<planet>，支付了<payment>酬劳。"
+
+phrase "successor tourists stopover"
+	word
+		"这批观光客已心满意足完成既定行程，准备乘船返航回家。"
+
+phrase "successor bold tourists stopover"
+	word
+		"经历一番颇为奇特罕见的观光行程后，这群访客总算心满意足准备打道回府。"
+
+phrase "successor students out"
+	word
+		"学生们感激你安全将他们送抵<planet>，随手付清了<payment>船资。"
+
+phrase "successor workers out"
+	word
+		"工人们感谢你将他们准时送至<planet>，按约支付<payment>酬金。"
+
+phrase "successor delivery"
+	word
+		"你将这批<commodity>卸船交付妥当，顺利收下<payment>报酬。"
+
+phrase "successor data"
+	word
+		"你"
+	word
+		"送抵"
+		"移交"
+		"转交"
+	word
+		"加密数据库"
+		"高度保密数据盘阵"
+		"那批数据储存体"
+		"机密数据"
+	word
+		"，随后"
+	word
+		"领到"
+		"获付"
+	word
+		"<payment>报酬。"
+		"一笔金额为<payment>的酬金。"
+
+phrase "high houses delivery"
+	word
+		"你"
+	word
+		"卸下"
+		"送抵"
+		"转交"
+		"送交"
+	word
+		"这批"
+		"船上"
+	word
+		"货运"
+		"装船"
+	word
+		"<commodity>予数名衣饰考究的继业者军官接收。"
+	word
+		"对方随即将"
+		"对方按先前约定交付了"
+		"对方爽快递给你应得的"
+	word
+		"<payment>酬金如数结清。"
+
+phrase "predecessor researchers out"
+	word
+		"你将"
+	word
+		"研究团队"
+		"科学家们"
+		"学者一行"
+	word
+		"安全送抵<planet stopovers>，对方随即"
+	word
+		"利落地"
+		"立即"
+		"迅速"
+		``
+	word
+		"开始"
+		"着手"
+	word
+		"对附近岩层构造展开编目测绘。"
+		"勘察周边古旧遗址。"
+		"扫描搜寻地底先驱遗物。"
+		"测量当地本底辐射读数。"
+		"采集分析表层土壤样本。"
+		"测定当地大气组分参数。"
+		"研究着当地植物标本。"
+		"观察当地野生动物。"
+		"核对整理早先考察队留下的观测记录。"
+	word
+		"数小时后，他们整装准备返航回家。"
+		"数个钟头过去，一行人终于收工准备返程。"
+		"折腾良久之后，众人总算满意收拾妥当准备回家。"
+
+phrase "successor researchers out"
+	word
+		"你将"
+	word
+		"研究团队"
+		"科学家们"
+		"实验研究人员"
+	word
+		"安全送抵<planet stopovers>，对方随即"
+	word
+		"利落地"
+		"立即"
+		"迅速"
+		``
+	word
+		"开始"
+		"着手"
+	word
+		"对附近岩层构造展开编目测绘。"
+		"测量当地本底辐射读数。"
+		"采集分析表层土壤样本。"
+		"测定当地大气组分参数。"
+		"核对整理早先考察队留下的观测记录。"
+	word
+		"数小时后，他们整装准备返航回家。"
+		"数个钟头过去，一行人终于收工准备返程。"
+		"折腾良久之后，众人总算满意收拾妥当准备回家。"
+
+phrase "successor researchers in"
+	word
+		"研究学者们感激你将他们安然送抵<stopovers>，如约付予你<payment>酬金。"
+
+phrase "successor researchers transfer"
+	word
+		"这批研究员麻利地换乘转往学术研讨会，临行前不忘向你结清<payment>船资。"
+
+mission "Successors: Tourists Out 1"
+	job
+	repeat
+	name "搭载度假旅客前往<planet>"
+	description "这<bunks>位度假旅客愿出<payment>雇你在<date>前将他们送往<destination>。"
+	deadline
+	passengers 2 5 .5
+	to offer
+		has "known to the successors"
+		random < 25
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		attributes "successor"
+		not attributes "uninhabited"
+		attributes "tourism" "quiet"
+		distance 5 20
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 8000 160
+		dialog phrase "successor tourists out"
+		"successor jobs" ++
+
+
+mission "Successors: Tourists Out 2"
+	job
+	repeat
+	name "搭载度假旅客前往<planet>"
+	description "这<bunks>位度假旅客愿出<payment>雇你在<date>前将他们送往<destination>。"
+	deadline
+	passengers 3 6 .5
+	to offer
+		has "known to the successors"
+		random < 25
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		attributes "successor"
+		not attributes "uninhabited"
+		attributes "tourism" "quiet"
+		distance 5 20
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 10000 160
+		dialog phrase "successor tourists out"
+		"successor jobs" ++
+
+
+mission "Successors: Bold Tourists Round Trip"
+	job
+	repeat
+	name "赴<planet stopovers>极限观光探险"
+	description "这<bunks>位极限观光客愿付<payment>，雇你在<date>前载着他们连同防护装备前往<stopovers>游览，随后安返家园<destination>。"
+	deadline
+	cargo "隔离防护服" 1
+	passengers 2 4 .5
+	to offer
+		has "known to the successors"
+		random < 15
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	stopover
+		attributes "bold tourism"
+		distance 5 20
+	on stopover
+		dialog phrase "successor bold tourists stopover"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 24000 200
+		dialog phrase "successor tourists in"
+		"successor jobs" ++
+
+
+mission "Successors: Tourist Expedition"
+	job
+	repeat
+	name "星际观光远征"
+	description "这<bunks>名观光客愿出<payment>，请你在<date>前搭载他们前往<stopovers>游览后送返家乡<destination>。"
+	deadline
+	deadline 4
+	passengers 2 5 .5
+	to offer
+		has "known to the successors"
+		random < 15
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	stopover
+		attributes "successor"
+		attributes "uninhabited" "tourism" "wealthy"
+		not attributes "crime"
+		distance 3 20
+	stopover
+		attributes "successor"
+		attributes "tourism" "wealthy"
+		not attributes "crime"
+		distance 3 20
+	stopover
+		attributes "successor"
+		attributes "quiet" "tourism" "wealthy"
+		not attributes "crime"
+		distance 3 20
+	on stopover
+		dialog phrase "successor tourists stopover"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 36000 200
+		dialog phrase "successor tourists in"
+		"successor jobs" ++
+
+
+mission "Successors: Students Out"
+	job
+	repeat
+	name "接送放假学生回<planet>"
+	description "这<bunks>位正在休假的学生愿付<payment>，请你于<date>前送往<destination>。"
+	deadline
+	passengers 2 5 .5
+	to offer
+		has "known to the successors"
+		random < 50
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+		attributes "education"
+	destination
+		attributes "successor"
+		not attributes "uninhabited" "education" "crime"
+		distance 5 20
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 8000 160
+		dialog phrase "successor students out"
+		"successor jobs" ++
+
+
+mission "Successors: Students In"
+	job
+	repeat
+	name "护送学生返校前往<planet>"
+	description "这<bunks>位学生准备返回位于<destination>的大学，愿付<payment>雇你于<date>前送达。"
+	deadline
+	passengers 2 5 .5
+	to offer
+		has "known to the successors"
+		random < 20
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+		not attributes "crime"
+	destination
+		attributes "successor"
+		not attributes "uninhabited"
+		attributes "education"
+		distance 5 20
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 8000 160
+		dialog phrase "successor students out"
+		"successor jobs" ++
+
+
+mission "Successors: Workers Out 1"
+	job
+	repeat
+	name "接送继业者劳工赴<planet>"
+	description "这<bunks>名寻求工作的劳工愿出<payment>，请你在<date>前将他们送往<destination>。"
+	deadline
+	passengers 2 5 .5
+	to offer
+		has "known to the successors"
+		random < 20
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		attributes "successor"
+		not attributes "uninhabited" "quiet"
+		distance 5 20
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 8000 160
+		dialog phrase "successor workers out"
+		"successor jobs" ++
+
+
+mission "Successors: Workers Out 2"
+	job
+	repeat
+	name "接送继业者劳工赴<planet>"
+	description "这<bunks>名寻求工作的劳工愿出<payment>，请你在<date>前将他们送往<destination>。"
+	deadline
+	passengers 3 6 .5
+	to offer
+		has "known to the successors"
+		random < 20
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		attributes "successor"
+		not attributes "uninhabited" "quiet"
+		distance 5 20
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 9000 160
+		dialog phrase "successor workers out"
+		"successor jobs" ++
+
+
+mission "Successors: Delivery Out 1"
+	job
+	repeat
+	name "往<planet>运送物资"
+	description "急征快递船将<tons>物资自<origin>运往<planet>，送达即付<payment>运费。"
+	cargo random 5 10 .2
+	to offer
+		has "known to the successors"
+		random < 35
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		attributes "successor"
+		not attributes "uninhabited"
+		distance 3 20
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 3000 160
+		dialog phrase "successor delivery"
+		"successor jobs" ++
+
+
+mission "Successors: Delivery Out 2"
+	job
+	repeat
+	name "往<planet>运送物资"
+	description "急征快递船将<tons>物资自<origin>运往<planet>，送达即付<payment>运费。"
+	cargo random 6 9 .2
+	to offer
+		has "known to the successors"
+		random < 30
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		attributes "successor"
+		not attributes "uninhabited"
+		distance 3 20
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 3000 160
+		dialog phrase "successor delivery"
+		"successor jobs" ++
+
+
+mission "Successors: High Value Delivery Out"
+	job
+	repeat
+	name "押运高价贵重品赴<planet>"
+	description "征募信使将一批<cargo>从<origin>护送至<planet>，交货即付<payment>重酬。"
+	cargo "Successor High Value" 6 9 .2
+	to offer
+		has "known to the successors"
+		random < 10
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+		not attributes "crime"
+	destination
+		attributes "successor"
+		attributes "wealthy"
+		not attributes "crime" "uninhabited"
+		distance 3 20
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 3000 180
+		dialog phrase "successor delivery"
+		"successor jobs" ++
+
+
+mission "Successors: Aid Delivery Out 1"
+	job
+	repeat
+	name "救援物资直飞<planet>"
+	description "急需船只于<date>前将<tons>救援物资从<origin>送往<planet>，妥收后支付<payment>。"
+	deadline
+	deadline 2
+	cargo random 5 10 .2
+	to offer
+		has "known to the successors"
+		random < 10
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+		not attributes "crime"
+	destination
+		attributes "successor"
+		not attributes "uninhabited"
+		attributes "crime"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 2400 160
+		dialog phrase "successor delivery"
+		"successor jobs" ++
+
+
+mission "Successors: Large Delivery Out 1"
+	job
+	repeat
+	name "往<planet>大宗货运"
+	description "急征快递船将<tons>物资自<origin>运往<planet>，送达即付<payment>运费。"
+	cargo random 30 80 .2
+	to offer
+		has "known to the successors"
+		random < 20
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		attributes "successor"
+		not attributes "uninhabited"
+		distance 3 20
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 2000 140
+		dialog phrase "successor delivery"
+		"successor jobs" ++
+
+
+mission "Successors: Large Delivery Out 2"
+	job
+	repeat
+	name "往<planet>大宗货运"
+	description "急征快递船将<tons>物资自<origin>运往<planet>，送达即付<payment>运费。"
+	cargo random 50 70 .2
+	to offer
+		has "known to the successors"
+		random < 20
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		attributes "successor"
+		not attributes "uninhabited"
+		distance 3 20
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 2000 140
+		dialog phrase "successor delivery"
+		"successor jobs" ++
+
+
+mission "Successors: Rush Delivery Out 1"
+	job
+	repeat
+	name "火速加急运往<planet>"
+	description "急觅快船于<date>前将一批<tons>加急物资自<origin>赶运至<planet>，送达即结<payment>。"
+	cargo random 5 10 .2
+	deadline
+	to offer
+		has "known to the successors"
+		random < 25
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		attributes "successor"
+		not attributes "uninhabited"
+		distance 3 20
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 2200 165
+		dialog phrase "successor delivery"
+		"successor jobs" ++
+
+
+mission "Successors: Large Rush Delivery Out 1"
+	job
+	repeat
+	name "大宗加急专递直赴<planet>"
+	description "急觅快船于<date>前将一批<tons>加急物资自<origin>赶运至<planet>，送达即结<payment>。"
+	cargo random 30 80 .2
+	deadline
+	to offer
+		has "known to the successors"
+		random < 15
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		attributes "successor"
+		not attributes "uninhabited"
+		distance 3 20
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 3000 150
+		dialog phrase "successor delivery"
+		"successor jobs" ++
+
+
+mission "Successors: Seismic Stabilizers"
+	job
+	repeat
+	name "向<planet>运送抗震稳定器"
+	description "<planet>近日发生轻微地震，当地急需于<date>前运入<tons>抗震稳定器，酬金<payment>。"
+	cargo "抗震稳定器" 30 80 .2
+	deadline
+	deadline 2
+	to offer
+		has "known to the successors"
+		random < 6
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		attributes "successor"
+		not attributes "uninhabited" "station"
+		distance 3 20
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 2000 140
+		dialog phrase "successor delivery"
+		"successor jobs" ++
+
+
+mission "Successors: Data Courier 1"
+	job
+	repeat
+	name "机密数据急递<planet>"
+	description "一批载有绝密资料、重达<tons>的数据存储盘须于<date>前自<origin>密送至<planet>，交割后支付<payment>。"
+	deadline
+	cargo "加密数据库" 1 1
+	to offer
+		has "known to the successors"
+		random < 30
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+		attributes "wealthy" "urban" "station"
+		not attributes "crime"
+	destination
+		attributes "successor"
+		not attributes "uninhabited" "crime"
+		distance 5 20
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 1000 100
+		dialog phrase "successor data"
+		"successor jobs" ++
+
+
+mission "Successors: Researchers Out 1"
+	job
+	repeat
+	name "护送研究团队往返<planet stopovers>"
+	description "这<bunks>名研究先驱遗址的学者愿出<payment>，请你载他们往<stopovers>考察后安然接回此处。"
+	passengers 2 5 .5
+	to offer
+		has "known to the successors"
+		random < 15
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+		attributes "education"
+	"distance calculation settings"
+		"all wormholes"
+		"assumes jump drive"
+	stopover
+		government "Predecessor"
+	on stopover
+		dialog phrase "predecessor researchers out"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 41000 160
+		dialog phrase "successor researchers in"
+		"successor jobs" ++
+
+
+mission "Successors: Large Researchers Out 1"
+	job
+	repeat
+	name "护送研究团队往返<planet stopovers>"
+	description "这支多达<bunks>人的庞大先驱考古团愿出<payment>，聘你载他们前赴<stopovers>勘察，事毕接返原港。"
+	passengers 10 30 .5
+	to offer
+		has "known to the successors"
+		random < 10
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+		attributes "education"
+	"distance calculation settings"
+		"all wormholes"
+		"assumes jump drive"
+	stopover
+		government "Predecessor"
+	on stopover
+		dialog phrase "predecessor researchers out"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 34000 160
+		dialog phrase "successor researchers in"
+		"successor jobs" ++
+
+
+mission "Successors: Home Researchers Out 1"
+	job
+	repeat
+	name "护送研究团队往返<planet stopovers>"
+	description "这<bunks>名专攻<stopovers>课题的学者愿付<payment>，请你接送往返开展实地调查。"
+	passengers 2 5 .5
+	to offer
+		has "known to the successors"
+		random < 20
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+		attributes "education"
+	stopover
+		attributes "uninhabited"
+		attributes "successor"
+		not attributes "station"
+	on stopover
+		dialog phrase "successor researchers out"
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 12000 160
+		dialog phrase "successor researchers in"
+		"successor jobs" ++
+
+
+mission "Successors: Researchers Transfer"
+	job
+	repeat
+	name "接送学者赴<planet>学术研讨会"
+	description "这<bunks>位学者亟须赶赴<destination>召开的研讨会，愿付<payment>请你务必在<date>会议揭幕前送到。"
+	passengers 2 3 .5
+	deadline
+	to offer
+		has "known to the successors"
+		random < 30
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+		not attributes "crime"
+	destination
+		attributes "successor"
+		not attributes "uninhabited"
+		attributes "education" "wealthy"
+		distance 2 20
+	on visit
+		dialog phrase "generic passenger on visit"
+	on complete
+		payment 8000 150
+		dialog phrase "successor researchers transfer"
+		"successor jobs" ++
+
+
+mission "Successors: Old Houses Rush Delivery"
+	job
+	repeat
+	clearance "After a moment of checking your delivery ID against their manifests, flight control clears you for landing."
+	name "旧贵族盟急件直抵<planet>"
+	description "旧贵族盟需于<date>前将<tons>高级物资自<origin>送往<planet>，妥交后奉上<payment>。"
+	cargo random 5 10 .2
+	deadline
+	to offer
+		has "known to the successors"
+		random < 10
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		government "Old Houses" "House Chydiyi" "House Myurej" "House Sioeora"
+		distance 2 20
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 3000 170
+		dialog phrase "high houses delivery"
+		"successor jobs" ++
+		"old houses jobs" ++
+
+
+mission "Successors: New Houses Rush Delivery"
+	job
+	repeat
+	clearance "After a moment of checking your delivery ID against their manifests, flight control clears you for landing."
+	name "新贵族盟急件直抵<planet>"
+	description "新贵族盟亟须于<date>前将<tons>高级物资自<origin>急运至<planet>，妥交即付<payment>。"
+	cargo random 5 10 .2
+	deadline
+	to offer
+		has "known to the successors"
+		random < 10
+	to fail
+		has "Successors: Unified Defense: offered"
+	source
+		attributes "successor"
+	destination
+		government "New Houses" "House Kaatrij" "House Seineq" "House Aqrabe"
+		distance 2 20
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		payment
+		payment 3000 170
+		dialog phrase "high houses delivery"
+		"successor jobs" ++
+		"new houses jobs" ++
