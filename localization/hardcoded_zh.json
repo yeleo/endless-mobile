@@ -1946,7 +1946,7 @@
     {
       "file": "source/OutfitterPanel.cpp",
       "line": "\t\t\t\tstring errorMessage = \"You cannot \" + actionName + \" this from \" +",
-      "zh": "\t\t\t\tstring errorMessage = \"无法从\" +"
+      "zh": "\t\t\t\tstring errorMessage = string(\"无法从\") +"
     },
     {
       "file": "source/OutfitterPanel.cpp",
