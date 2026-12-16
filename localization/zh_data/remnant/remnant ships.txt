@@ -1,0 +1,1822 @@
+# Copyright (c) 2017 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+
+ship "Albatross"
+	plural "Albatrosses"
+	sprite "ship/albatross"
+	thumbnail "thumbnail/albatross"
+	"administrative cost" 7
+	attributes
+		category "Heavy Warship"
+		licenses
+			"Remnant Capital"
+		cost 20250000
+		"shields" 34200
+		"hull" 12600
+		"required crew" 44
+		"bunks" 75
+		"cargo space" 124
+		"mass" 1443
+		"drag" 14.2
+		"heat dissipation" 0.37
+		"fuel capacity" 600
+		"ramscoop" 2.75
+		"outfit space" 672
+		"weapon capacity" 236
+		"engine capacity" 142
+		"shield generation" 5.2
+		"shield energy" 4.6
+		"hull repair rate" 1.5
+		"hull energy" 1.2
+		"outfit scan power" 18
+		"outfit scan efficiency" 24
+		"tactical scan power" 39
+		weapon
+			"blast radius" 360
+			"shield damage" 3600
+			"hull damage" 1800
+			"hit force" 5400
+	outfits
+		"Inhibitor Cannon" 6
+		"Thrasher Turret" 2
+		"Point Defense Turret"
+
+		"Aeon Cell"
+		"Epoch Cell"
+		"Crystal Capacitor"
+		"Thermoelectric Cooler" 3
+		"Quantum Key Stone"
+
+		"Smelter-Class Thruster"
+		"Smelter-Class Steering"
+		"Scram Drive"
+
+	engine -28 155 .8
+	engine 28 155 .8
+	engine 0 184 .9
+	gun 0 -190
+	gun -9 -177 "Inhibitor Cannon"
+	gun 9 -177 "Inhibitor Cannon"
+	gun -14 -162 "Inhibitor Cannon"
+	gun 14 -162 "Inhibitor Cannon"
+	gun -18 -144 "Inhibitor Cannon"
+	gun 18 -144 "Inhibitor Cannon"
+	turret -23 -34 "Thrasher Turret"
+	turret 23 -34 "Thrasher Turret"
+	turret -74 62
+	turret 74 62
+	turret 0 77 "Point Defense Turret"
+	leak "remnant leak" 30 10
+	leak "remnant leak sparkle" 30 10
+	explode "small explosion" 30
+	explode "medium explosion" 60
+	explode "large explosion" 40
+	explode "huge explosion" 10
+	"final explode" "final explosion large" 1
+	description "离开人类疆域后，遗民很快意识到必须自建船坞以防范阿尔法叛军或其他敌对势力。依托发掘出的新型复合材料，他们造出了与人类常规星舰截然不同的舰艇。"
+
+ship "Albatross" "Albatross (Sniper)"
+	outfits
+		"Inhibitor Cannon" 5
+		"EMP Torpedo Bay" 2
+		"Point Defense Turret" 3
+		"EMP Torpedo" 66
+		"EMP Torpedo Storage Bay" 3
+
+		"Aeon Cell"
+		"Epoch Cell"
+		"Crystal Capacitor"
+		"Thermoelectric Cooler" 3
+		"Quantum Key Stone"
+		"Salvage Scanner"
+		"Outfits Expansion"
+		"Tuning Rifle" 57
+
+		"Forge-Class Thruster"
+		"Crucible-Class Thruster"
+		"Smelter-Class Steering"
+		"Scram Drive"
+
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun "EMP Torpedo Bay"
+	gun "EMP Torpedo Bay"
+
+	turret "Point Defense Turret"
+	turret "Point Defense Turret"
+	turret
+	turret
+	turret "Point Defense Turret"
+
+ship "Albatross" "Albatross (Turret)"
+	outfits
+		"Thrasher Turret" 4
+		"Point Defense Turret"
+
+		"Aeon Cell"
+		"Epoch Cell"
+		"Millennium Cell"
+		"Crystal Capacitor"
+		"Thermoelectric Cooler"
+		"Quantum Key Stone"
+		"Outfits Expansion" 2
+		"Tuning Rifle" 49
+
+		"Smelter-Class Thruster"
+		"Smelter-Class Steering"
+		"Scram Drive"
+
+	turret "Thrasher Turret"
+	turret "Thrasher Turret"
+	turret "Thrasher Turret"
+	turret "Thrasher Turret"
+	turret "Point Defense Turret"
+
+ship "Albatross" "Albatross (Heavy)"
+	outfits
+		"Inhibitor Cannon" 3
+		"Thrasher Cannon" 4
+		"Thrasher Turret" 3
+
+		"Aeon Cell"
+		"Epoch Cell"
+		"Millennium Cell"
+		"Crystal Capacitor" 2
+		"Thermoelectric Cooler" 3
+		"Quantum Key Stone"
+		"Outfits Expansion" 4
+		"Tuning Rifle" 65
+
+		"Forge-Class Thruster"
+		"Crucible-Class Thruster"
+		"Smelter-Class Steering"
+		"Forge-Class Steering"
+		"Scram Drive"
+
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun "Thrasher Cannon"
+	gun "Thrasher Cannon"
+	gun "Thrasher Cannon"
+	gun "Thrasher Cannon"
+	turret "Thrasher Turret"
+	turret "Thrasher Turret"
+	turret
+	turret
+	turret "Thrasher Turret"
+
+ship "Albatross" "Albatross (Shield)"
+	outfits
+		"Point Defense Turret" 4
+		"Thrasher Turret"
+
+		"Aeon Cell"
+		"Millennium Cell"
+		"Thermoelectric Cooler" 2
+		"Quantum Key Stone"
+		"Outfits Expansion" 6
+		"Systems Core (Large)" 3
+		"Small Heat Shunt" 1
+		"Large Heat Shunt" 1
+		
+		"Tuning Rifle" 75
+
+		"Crucible-Class Thruster"
+		"Forge-Class Steering"
+		"Hyperdrive"
+
+	turret "Thrasher Turret"
+	turret "Point Defense Turret"
+	turret "Point Defense Turret"
+	turret "Point Defense Turret"
+	turret "Point Defense Turret"
+
+ship "Albatross" "Albatross (Ember Shield)"
+	outfits
+		"Thrasher Turret" 2
+
+		"Aeon Cell"
+		"Millennium Cell"
+		"Crystal Capacitor" 2
+		"Quantum Key Stone"
+		"Emergency Ramscoop"
+		"Outfits Expansion" 6
+		"Systems Core (Large)" 4
+		"Large Heat Shunt"
+		"Thermoelectric Cooler"
+		
+		"Tuning Rifle" 47
+
+		"Crucible-Class Thruster"
+		"Crucible-Class Steering"
+		"Hyperdrive"
+
+	turret "Thrasher Turret"
+	turret "Thrasher Turret"
+	turret
+	turret
+	turret
+
+ship "Albatross" "Albatross (Sniper II)"
+	outfits
+		"Inhibitor Cannon" 5
+		"Teciimach Bay" 2
+		"Point Defense Turret" 3
+		"EMP Torpedo" 76
+		"EMP Torpedo Storage Bay" 3
+
+		"Aeon Cell"
+		"Epoch Cell"
+		"Crystal Capacitor"
+		"Thermoelectric Cooler" 3
+		"Quantum Key Stone"
+		"Salvage Scanner"
+		"Outfits Expansion"
+		"Tuning Rifle" 57
+
+		"Forge-Class Thruster"
+		"Crucible-Class Thruster"
+		"Smelter-Class Steering"
+		"Scram Drive"
+
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun "Teciimach Bay"
+	gun "Teciimach Bay"
+
+	turret "Point Defense Turret"
+	turret "Point Defense Turret"
+	turret
+	turret
+	turret "Point Defense Turret"
+
+
+ship "Modified Dromedary"
+	plural "Modified Dromedaries"
+	sprite "ship/modified dromedary"
+	thumbnail "thumbnail/modified dromedary"
+	"administrative cost" 7
+	attributes
+		licenses
+			"Remnant Capital"
+		category "Utility"
+		"cost" 57600000
+		"shields" 15100
+		"hull" 9600
+		"required crew" 95
+		"bunks" 300
+		"mass" 2366
+		"drag" 28.7
+		"heat dissipation" .22
+		"fuel capacity" 900
+		"cargo space" 550
+		"outfit space" 740
+		"weapon capacity" 270
+		"engine capacity" 195
+		"solar collection" 1.1
+		"outfit scan power" 18
+		"outfit scan efficiency" 48
+		"tactical scan power" 39
+		"asteroid scan power" 42
+		"atmosphere scan" 100
+		weapon
+			"blast radius" 260
+			"shield damage" 2600
+			"hull damage" 1300
+			"hit force" 3900
+	outfits
+		"Thrasher Turret" 2
+		"Point Defense Turret" 2
+
+		"Aeon Cell"
+		"Crystal Capacitor" 2
+		"Thermoelectric Cooler" 3
+		"Quantum Key Stone"
+		"Salvage Scanner"
+		"Tuning Rifle" 95
+
+		"Smelter-Class Thruster"
+		"Smelter-Class Steering"
+		"Hyperdrive"
+		"Scram Drive"
+
+	engine 32.5 207
+	engine 3 207
+	engine -27.5 207
+	gun 65 -111
+		angle 40
+	gun -72 -97.5
+		angle 320
+	gun -66.5 61
+		angle 270
+	gun 78 64
+		angle 90
+	turret 10 -136.5 "Thrasher Turret"
+	turret -21.5 -57.5 "Point Defense Turret"
+	turret 51 101
+	turret -63.5 120 "Thrasher Turret"
+	turret 52.5 143 "Point Defense Turret"
+	bay "Fighter" -51 -54 under
+		"launch effect" "human internal"
+	bay "Fighter" 47 -40 under
+		"launch effect" "human internal"
+	leak "leak" 30 50
+	leak "flame" 30 80
+	leak "big leak" 50 30
+	explode "small explosion" 25
+	explode "medium explosion" 35
+	explode "large explosion" 45
+	explode "huge explosion" 30
+	"final explode" "final explosion large"
+	description "第谷环形山合作社的单峰驼级曾是早期殖民时代的支柱舰型——那时海盗尚未肆虐，城市舰也无需优先考虑武装。该舰搭载了大面积水培温室、重型基建器械，以及数百座专为成批运送移民而设计的紧凑休眠“梦境舱”。"
+	description "	由于遗民手头并没有原版单峰驼级的完整图纸，仅有一艘经过深度改造的“碎光号”实物，这艘飞船实际上是针对该舰的纪念性复刻品，融汇了原舰五花八门的奇特改装与新型遗民系统。"
+	description "	遗憾的是，由于缺乏像当年月球轨道船坞那样完善的大型造船配套设施，其造价远高于原本的设计。"
+
+
+ship "Modified Dromedary" "Modified Dromedary Ghost"
+	sprite "ship/modified dromedary ghost"
+	thumbnail "thumbnail/modified dromedary wreck"
+	"uncapturable"
+	"never disabled"
+	add attributes
+		"shields" -10000
+		"hull" -5000
+		"automaton" 1
+		inscrutable 1
+		"quantum keystone" 1
+		"burn protection" 100
+		"corrosion protection" 100
+		"discharge protection" 1
+		"disruption protection" 100
+		"energy protection" 1
+		"force protection" 100
+		"fuel protection" 100
+		"heat protection" 100
+		"hull protection" 100
+		"ion protection" 1
+		"scramble protection" 1
+		"leak protection" 100
+		"piercing protection" 100
+		"shield protection" 100
+		"slowing protection" 1
+	outfits
+		"Fusion Reactor"
+		"LP144a Battery Pack"
+		"Large Radar Jammer"
+		"Ramscoop"
+		"NDR-114 Android" 100
+		"Laser Rifle" 100
+		
+		"X4700 Ion Thruster"
+		"X5200 Ion Steering"
+		"Hyperdrive"
+		
+
+ship "Modified Dromedary" "Modified Dromedary Specter"
+	sprite "ship/modified dromedary specter"
+	thumbnail "thumbnail/modified dromedary wreck"
+	"uncapturable"
+	"never disabled"
+	add attributes
+		"shields" -10000
+		"hull" -5000
+		"automaton" 1
+		inscrutable 1
+		"quantum keystone" 1
+		"burn protection" 100
+		"corrosion protection" 100
+		"discharge protection" 1
+		"disruption protection" 100
+		"energy protection" 1
+		"force protection" 100
+		"heat protection" 100
+		"fuel protection" 100
+		"hull protection" 100
+		"ion protection" 1
+		"scramble protection" 1
+		"leak protection" 100
+		"piercing protection" 100
+		"shield protection" 100
+		"slowing protection" 1
+	outfits
+		"Fusion Reactor"
+		"LP144a Battery Pack"
+		"Large Radar Jammer"
+		"Ramscoop"
+		"NDR-114 Android" 100
+		"Laser Rifle" 15
+		
+		"X4700 Ion Thruster"
+		"X5200 Ion Steering"
+		"Hyperdrive"
+
+
+ship "Modified Dromedary" "Modified Dromedary Wreck"
+	sprite "ship/modified dromedary wreck"
+	thumbnail "thumbnail/modified dromedary wreck"
+	"uncapturable"
+	"never disabled"
+	attributes
+	add attributes
+		"shields" -10000
+		"hull" -5000
+		"quantum keystone" 1
+		"burn protection" 100
+		"heat protection" 1
+		"discharge protection" 1
+		"energy protection" 1
+		"hull protection" 1
+		"ion protection" 1
+		"scramble protection" 1
+		"slowing protection" 1
+	outfits
+		"Quad Blaster Turret" 3
+		"Anti-Missile Turret" 2
+		
+		"Fusion Reactor"
+		"LP144a Battery Pack"
+		"Large Radar Jammer"
+		"Ramscoop"
+		"NDR-114 Android" 100
+		"Laser Rifle" 150
+		
+		"X4700 Ion Thruster"
+		"X5200 Ion Steering"
+		"Hyperdrive"
+	turret "Quad Blaster Turret"
+	turret "Anti-Missile Turret"
+	turret "Quad Blaster Turret"
+	turret "Quad Blaster Turret"
+	turret "Anti-Missile Turret"
+	description "第谷环形山合作社的单峰驼级曾是早期殖民时代的支柱舰型——那时海盗尚未肆虐，城市舰也无需优先考虑武装。该舰搭载了大面积水培温室、重型基建器械，以及数百座专为成批运送移民而设计的紧凑休眠“梦境舱”。"
+	description "	这是一具彻头彻尾的残骸：昔日足以承载数百人的船体早已丧失一切维生能力，曾经葱郁的水培穹顶支离破碎，大半结构损毁殆尽——随处可见烧灼、刮擦与扭曲变形的痕迹，唯有零星几台仍固执运转的维修机器人勉强维持着微弱功能。"
+
+
+
+ship "Gull"
+	sprite "ship/gull"
+	thumbnail "thumbnail/gull"
+	"administrative cost" 2
+	attributes
+		category "Light Freighter"
+		licenses
+			Remnant
+		cost 9500000
+		"shields" 6500
+		"hull" 2500
+		"required crew" 3
+		"bunks" 20
+		"mass" 416
+		"drag" 7.5
+		"heat dissipation" 0.56
+		"fuel capacity" 600
+		"ramscoop" 1.75
+		"cargo space" 175
+		"outfit space" 311
+		"weapon capacity" 83
+		"engine capacity" 101
+		"shield generation" 1.6
+		"shield energy" 1.1
+		"hull repair rate" 0.7
+		"hull energy" 0.5
+		"cloak" .02
+		"cloaked shield permeability" 1
+		"cloaking energy" 5
+		"cloaking fuel" .1
+		"cloaked communication" 1
+		"outfit scan power" 12
+		"outfit scan efficiency" 20
+		"tactical scan power" 26
+		weapon
+			"blast radius" 80
+			"shield damage" 800
+			"hull damage" 400
+			"hit force" 1200
+	outfits
+		"Inhibitor Cannon" 1
+		"Point Defense Turret"
+
+		"Epoch Cell"
+		"Crystal Capacitor"
+		"Emergency Ramscoop" 2
+		"Quantum Key Stone"
+		"Salvage Scanner"
+		"Thermoelectric Cooler"
+		"Tuning Rifle" 3
+
+		"Forge-Class Thruster"
+		"Forge-Class Steering"
+		"Hyperdrive"
+
+	engine -12 70 0.7
+	engine 12 70 0.7
+	engine 0 78 1
+	gun 0 -96 "Inhibitor Cannon"
+	gun -7 -94
+	gun 7 -94
+	turret 0 26 "Point Defense Turret"
+	leak "remnant leak" 30 7
+	leak "remnant leak sparkle" 30 7
+	explode "tiny explosion" 40
+	explode "small explosion" 20
+	explode "medium explosion" 10
+	"final explode" "final explosion small" 1
+	description "如果说椋鸟级是遗民第一型成功应用外星遗址技术的舰船，海鸥级则是最新成果。随着科拉斯活动日益频繁，外出采集资源变得凶险异常，迫使遗民研制出一种能在不暴露行踪的前提下将货物从偏远空域运回的专用货舰。"
+	description "	海鸥级迅速证明了自身价值，使椋鸟级编队得以回归更高危的前线任务，由海鸥级接管凶险的补给航线。它现已成为遗民域外资源行动的中坚力量。"
+	description "	这套精密光学电磁隐形系统已与‘海鸥级’船壳结构彻底浑然一体熔接成型，无法从本船拆卸或转装移交至别的飞船。"
+
+ship "Gull" "Gull (Sniper)"
+	outfits
+		"Inhibitor Cannon" 3
+		"Point Defense Turret"
+
+		"Epoch Cell"
+		"Millennium Cell"
+		"Crystal Capacitor"
+		"Quantum Key Stone"
+		"Salvage Scanner" 2
+		"Outfits Expansion"
+		"Thermoelectric Cooler"
+		"Tuning Rifle" 4
+
+		"Forge-Class Thruster"
+		"Forge-Class Steering"
+		"Hyperdrive"
+
+ship "Gull" "Gull (Support)"
+	outfits
+		"EMP Torpedo Bay"
+		"Inhibitor Cannon" 2
+		"Point Defense Turret"
+		"EMP Torpedo" 27
+		"EMP Torpedo Storage Bay"
+
+		"Epoch Cell"
+		"Millennium Cell"
+		"Crystal Capacitor"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		"Salvage Scanner" 2
+		"Outfits Expansion" 2
+		"Tuning Rifle" 3
+
+		"Forge-Class Thruster"
+		"Forge-Class Steering"
+		"Hyperdrive"
+
+ship "Gull" "Gull (Support II)"
+	outfits
+		"Teciimach Bay"
+		"Inhibitor Cannon" 2
+		"Point Defense Turret"
+		"EMP Torpedo" 32
+		"EMP Torpedo Storage Bay"
+
+		"Epoch Cell"
+		"Millennium Cell"
+		"Crystal Capacitor"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		"Salvage Scanner" 2
+		"Outfits Expansion" 2
+		"Tuning Rifle" 3
+
+		"Forge-Class Thruster"
+		"Forge-Class Steering"
+		"Hyperdrive"
+
+ship "Gull" "Gull (Cargo)"
+	outfits
+		"Cargo Expansion" 4
+
+		"Epoch Cell"
+		"Crystal Capacitor"
+		"Quantum Key Stone"
+		"Salvage Scanner"
+		"Thermoelectric Cooler"
+		"Tuning Rifle" 3
+
+		"Forge-Class Thruster"
+		"Forge-Class Steering"
+		"Hyperdrive"
+
+ship "Gull" "Gull (Bunks)"
+	outfits
+		"Bunk Room" 4
+
+		"Epoch Cell"
+		"Crystal Capacitor"
+		"Quantum Key Stone"
+		"Salvage Scanner"
+		"Thermoelectric Cooler"
+		"Tuning Rifle" 3
+
+		"Forge-Class Thruster"
+		"Forge-Class Steering"
+		"Hyperdrive"
+
+
+
+ship "Heron"
+	sprite "ship/heron"
+	"administrative cost" 30
+	attributes
+		category "Superheavy"
+		licenses
+			"Remnant Capital"
+		"cost" 256375000
+		"shields" 250500
+		"hull" 250500
+		"required crew" 1000
+		"bunks" 3000
+		"mass" 15725
+		"drag" 62.5
+		"heat dissipation" .32
+		"fuel capacity" 2500
+		"ramscoop" 10.75
+		"cargo space" 1110
+		"outfit space" 2200
+		"weapon capacity" 560
+		"engine capacity" 800
+		"shield generation" 15
+		"shield energy" 1.8
+		"hull repair rate" 15
+		"hull energy" 0.75
+		"cloak" .05
+		"cloaked shield permeability" 1
+		"cloaking energy" 3
+		"cloaking fuel" .05
+		"cloaked communication" 1
+		"gaslining" 1
+		"atmosphere scan" 100
+		"outfit scan power" 175
+		"outfit scan efficiency" 120
+		"tactical scan power" 350
+		"force protection" 1
+		"heat protection" 1.5
+		"ion resistance" 0.3
+		"scramble resistance" 0.3
+		"slowing resistance" 3
+		"remnant node" 11
+		"spinal mount" 1
+		weapon
+			"blast radius" 140
+			"shield damage" 1400
+			"hull damage" 700
+			"hit force" 2100
+	outfits
+		"Ember Tear"
+		"Inhibitor Turret" 6
+		"Point Defense Turret" 3
+
+		"Aeon Cell" 4
+		"Crystal Capacitor" 10
+		"Emergency Ramscoop" 10
+		"Large Heat Shunt" 5
+		"Quantum Key Stone"
+		"Salvage Scanner" 5
+		"Thermoelectric Cooler" 5
+		
+		"Bellows-Class Afterburner" 3
+		"Smelter-Class Thruster" 4
+		"Smelter-Class Steering" 5
+		"Hyperdrive"
+		"Jump Drive"
+		"Scram Drive"
+		
+	engine -111 307.5
+	engine 112 307.5
+	engine -86 289 1.5
+	engine 86 289 1.5
+	engine -52 274 1.5
+	engine 52 274 1.5
+	engine 0 328 1.5
+	gun 0 -325 "Ember Tear"
+	gun -23.5 -302.5
+	gun 23.5 -302.5
+	turret 0 -240.5 "Point Defense Turret"
+	turret -34.5 -134.5 "Inhibitor Turret"
+	turret 34.5 -134.5 "Inhibitor Turret"
+	turret -53 -17.5 "Inhibitor Turret"
+	turret 53 -17.5 "Inhibitor Turret"
+	turret 0 0 "Point Defense Turret"
+	turret -123.5 125.5 "Inhibitor Turret"
+	turret 123.5 125.5 "Inhibitor Turret"
+	turret 0 250 "Point Defense Turret"
+	bay "Drone" -124 -122.5
+		"launch effect" "remnant internal"
+	bay "Drone" 124 -122.5
+		"launch effect" "remnant internal"
+	bay "Drone" -176 -50.5
+		"launch effect" "remnant internal"
+	bay "Drone" 176 -50.5
+		"launch effect" "remnant internal"
+	bay "Drone" -148.5 4
+		"launch effect" "remnant internal"
+	bay "Drone" 148.5 4
+		"launch effect" "remnant internal"
+	bay "Drone" -56 -150
+		"launch effect" "remnant internal"
+	bay "Drone" 56 -150
+		"launch effect" "remnant internal"
+	bay "Drone" -37 -121.5
+		"launch effect" "remnant internal"
+	bay "Drone" 37 -121.5
+		"launch effect" "remnant internal"
+	bay "Drone" -33.5 -99
+		"launch effect" "remnant internal"
+	bay "Drone" 33.5 -99
+		"launch effect" "remnant internal"
+	bay "Drone" -27 -81
+		"launch effect" "remnant internal"
+	bay "Drone" 27 -81
+		"launch effect" "remnant internal"
+	bay "Drone" -24 -49.5
+		"launch effect" "remnant internal"
+	bay "Drone" 24 -49.5
+		"launch effect" "remnant internal"
+	bay "Drone" -40 -3
+		"launch effect" "remnant internal"
+	bay "Drone" 40 -3
+		"launch effect" "remnant internal"
+	bay "Drone" -28 22.5
+		"launch effect" "remnant internal"
+	bay "Drone" 28 22.5
+		"launch effect" "remnant internal"
+	bay "Drone" -77.5 71.5
+		"launch effect" "remnant internal"
+	bay "Drone" 77.5 71.5
+		"launch effect" "remnant internal"
+	bay "Drone" -89.5 114
+		"launch effect" "remnant internal"
+	bay "Drone" 89.5 114
+		"launch effect" "remnant internal"
+	bay "Drone" -138.5 152.5
+		"launch effect" "remnant internal"
+	bay "Drone" 138.5 152.5
+		"launch effect" "remnant internal"
+	bay "Drone" -171 165.5
+		"launch effect" "remnant internal"
+	bay "Drone" 171 165.5
+		"launch effect" "remnant internal"
+	bay "Drone" -190.5 197.5
+		"launch effect" "remnant internal"
+	bay "Drone" 190.5 197.5
+		"launch effect" "remnant internal"
+	bay "Drone" -105 229.5
+		"launch effect" "remnant internal"
+	bay "Drone" 105 229.5
+		"launch effect" "remnant internal"
+	bay "Fighter" -31 70.5
+		"launch effect" "remnant internal"
+	bay "Fighter" 31 70.5
+		"launch effect" "remnant internal"
+	bay "Fighter" -40 190
+		"launch effect" "remnant internal"
+	bay "Fighter" 40 190
+		"launch effect" "remnant internal"
+	explode "small explosion" 40
+	explode "medium explosion" 30
+	explode "large explosion" 20
+	explode "huge explosion" 5
+	"final explode" "final explosion large"
+	description "‘苍鹭级’乃遗民全族留作最后终极逃生之用、象征着全民族最后退路‘振翼飞逝’的压箱底重器。这座长翼庞然大物原本即被视作整座可移动宇航母港而设计制造——倘若万一有朝一日遗民诸母星本土疆域惨遭毁灭性大军彻底压垮倾覆、逼到生死绝境之时，整支撤离大舰队就得依靠她稳稳撑住大局。作为极少有的兼具太空高机动与复杂行星表面起降重装负荷能耐之双栖移动城塞，每一艘苍鹭在役期间都在源源不断跟进换装全族最新科研产出之顶尖军备组件。"
+	description "	寥寥几艘存世稀少之极的‘苍鹭级’绝对称得上遗民全军列为最高绝密守护之核心资产——完美体现了速度、极密隐身乃至顽强求存这三大立邦根基战术信条。正因存世稀缺且干系重大，这一级旗舰永远绝不会随便下发由普通舰长自由申请调配，每时每刻皆唯独直接归属于督政层最高权柄统御执掌之下调遣。"
+
+
+
+ship "Ibis"
+	plural "Ibises"
+	sprite "ship/ibis"
+	thumbnail "thumbnail/ibis"
+	"administrative cost" 4
+	attributes
+		category "Medium Warship"
+		licenses
+			Remnant
+		"cost" 11627000
+		"shields" 14400
+		"hull" 6200
+		"required crew" 16
+		"bunks" 36
+		"mass" 700
+		"drag" 7.4
+		"heat dissipation" 0.49
+		"fuel capacity" 700
+		"ramscoop" 2.75
+		"cargo space" 103
+		"outfit space" 427
+		"weapon capacity" 147
+		"engine capacity" 109
+		"shield generation" 3.5
+		"shield energy" 3.1
+		"hull repair rate" 1.2
+		"hull energy" 0.95
+		"outfit scan power" 18
+		"outfit scan efficiency" 20
+		"tactical scan power" 39
+		weapon
+			"blast radius" 240
+			"shield damage" 2400
+			"hull damage" 1200
+			"hit force" 3000
+	outfits
+		"Inhibitor Cannon" 3
+		"Point Defense Turret"
+		"Thrasher Turret"
+		
+		"Epoch Cell"
+		"Millennium Cell"
+		"Crystal Capacitor" 2
+		"Emergency Ramscoop"
+		"Thermoelectric Cooler" 2
+		"Quantum Key Stone"
+		"Salvage Scanner"
+		"Tuning Rifle" 20
+		
+		"Forge-Class Thruster"
+		"Forge-Class Steering" 2
+		"Scram Drive"
+		
+	bay "Drone" 0 30 over
+		"launch effect" "remnant external"
+	bay "Drone" -34 68 over
+		"launch effect" "remnant external"
+	bay "Drone" 0 81 over
+		"launch effect" "remnant external"
+	bay "Drone" 34 68 over
+		"launch effect" "remnant external"
+	bay "Fighter" -25 10 under
+		"launch effect" "remnant external"
+	bay "Fighter" 25 10 under
+		"launch effect" "remnant external"
+	engine -16.5 120 0.7
+	engine 0 116.5 1
+	engine 16.5 120 0.7
+	gun 0 -135.5 "Inhibitor Cannon"
+	gun 15.5 -102 "Inhibitor Cannon"
+	gun -15.5 -102 "Inhibitor Cannon"
+	turret 0 -62
+	turret 0 -20.5 "Point Defense Turret"
+	turret 0 58.5 "Thrasher Turret"
+	leak "remnant leak" 20 7
+	leak "remnant leak sparkle" 30 10
+	explode "tiny explosion" 10
+	explode "small explosion" 25
+	explode "medium explosion" 25
+	explode "large explosion" 10
+	"final explode" "final explosion medium"
+	description "朱鹮级是一型多用途载机舰，既能充当移动采矿平台和鹈鹕级编队的护航舰，也能放出燕鸥级无人机组建掩护阵线。它可搭载由两架海燕级和四架燕鸥级构成的一支完整支援联队。"
+	description "	‘朱鹮’当年紧跟在‘信天翁重型战舰’定型之后匆匆赶制出世——彼时遗民刚彻底冷静下来意识到传闻中的阿尔法叛军追击屠杀或许并没有当初担忧的那么火烧眉毛迫在眉睫，正好趁势借着朱鹮把原本窝在家里不敢迈步的资源触角大胆进一步远探延伸至荒原深处。"
+
+
+
+ship "Merganser"
+	sprite "ship/merganser"
+	thumbnail "thumbnail/merganser"
+	"administrative cost" 1
+	attributes
+		category "Interceptor"
+		licenses
+			Remnant
+		"cost" 4830000
+		"shields" 3500
+		"hull" 3000
+		"required crew" 1
+		"bunks" 3
+		"cargo space" 11
+		"fuel capacity" 600
+		"ramscoop" 1.75
+		"mass" 130
+		"drag" 1.7
+		"heat dissipation" .75
+		"gaslining" 1
+		"outfit space" 181
+		"weapon capacity" 60
+		"engine capacity" 64
+		"shield generation" 1.4
+		"shield energy" 1.2
+		"hull repair rate" 0.9
+		"hull energy" 0.6
+		"cloak" .03
+		"cloaked shield permeability" 1
+		"cloaking energy" 4
+		"cloaking fuel" .075
+		"cloaked communication" 1
+		"atmosphere scan" 100
+		"outfit scan power" 12
+		"outfit scan efficiency" 12
+		"tactical scan power" 26
+		"ion resistance" 0.06
+		"scramble resistance" 0.06
+		"thrust" 7.5
+		"turn" 90.0
+		"reverse thrust" 7.5
+		"thrusting energy" 0.75
+		"thrusting heat" 0.7
+		"turning energy" 0.15
+		"turning heat" 0.2
+		"reverse thrusting energy" 0.75
+		"reverse thrusting heat" 0.7
+		"flare sprite" "effect/remnant flare/small"
+			"frame rate" 5
+		"flare sound" "plasma tiny"
+		"steering flare sprite" "effect/remnant flare/small"
+			"frame rate" 5
+		"steering flare sound" "plasma tiny"
+		"reverse flare sprite" "effect/remnant flare/small"
+			"frame rate" 5
+		"reverse flare sound" "plasma tiny"
+		
+		weapon
+			"blast radius" 10
+			"shield damage" 100
+			"hull damage" 150
+			"hit force" 250
+	outfits
+		"Inhibitor Cannon" 2
+		
+		"Millennium Cell" 2
+		"Crystal Capacitor"
+		"Small Heat Shunt"
+		"Quantum Key Stone"
+		
+		"Crucible-Class Thruster"
+		"Crucible-Class Steering"
+		"Bellows-Class Afterburner"
+		"Hyperdrive"
+		
+	gun 0 -48.5
+	gun -6 -41 "Inhibitor Cannon"
+	gun 6 -41 "Inhibitor Cannon"
+	turret 0 0
+	engine 0 45
+	engine -10 49
+	engine 10 49
+	explode "tiny explosion" 30
+	explode "small explosion" 20
+	description "秋沙鸭级是遗民认定真正具备“生命”的首型量产舰船，其推理测试表现已堪比地球海豚。在习惯远航的遗民标准下，它仅作近程截击巡逻之用，专为潜入气态巨行星高层大气巡弋而造，凭借压倒性的速度优势对邻近星域的威胁实施一击即走的突袭。"
+	description "	这套隐形力场模块直接与‘秋沙鸭级’活体有机金属外壳无缝共生融合为一体，完全无法拆离转移至它船。"
+
+
+ship "Merganser" "Merganser (II)"
+	outfits
+		"Inhibitor Cannon" 2
+		"Teciimach Pod"
+		"EMP Torpedo" 3
+		
+		"Millennium Cell" 2
+		"Crystal Capacitor"
+		"Small Heat Shunt"
+		"Quantum Key Stone"
+		
+		"Crucible-Class Thruster"
+		"Crucible-Class Steering"
+		"Bellows-Class Afterburner"
+		"Hyperdrive"
+		
+	gun 0 -48.5 "Teciimach Pod"
+	gun -6 -41 "Inhibitor Cannon"
+	gun 6 -41 "Inhibitor Cannon"
+	turret 0 0
+
+
+
+ship "Pelican"
+	sprite "ship/pelican"
+	thumbnail "thumbnail/pelican"
+	"administrative cost" 4
+	attributes
+		category "Heavy Freighter"
+		licenses
+			"Remnant Capital"
+		cost 9900000
+		"shields" 11300
+		"hull" 5700
+		"required crew" 14
+		"bunks" 35
+		"cargo space" 302
+		"mass" 640
+		"drag" 10.1
+		"heat dissipation" 0.5
+		"fuel capacity" 600
+		"ramscoop" 2.75
+		"outfit space" 480
+		"weapon capacity" 157
+		"engine capacity" 144
+		"shield generation" 2.7
+		"shield energy" 1.8
+		"hull repair rate" 1
+		"hull energy" 0.75
+		"outfit scan power" 12
+		"outfit scan efficiency" 12
+		"tactical scan power" 26
+		weapon
+			"blast radius" 160
+			"shield damage" 1600
+			"hull damage" 800
+			"hit force" 2400
+	outfits
+		"Thrasher Turret"
+		"Point Defense Turret" 2
+
+		"Aeon Cell"
+		"Crystal Capacitor" 2
+		"Thermoelectric Cooler" 3
+		"Emergency Ramscoop"
+		"Quantum Key Stone"
+		"Tuning Rifle" 15
+
+		"Smelter-Class Thruster"
+		"Smelter-Class Steering"
+		"Scram Drive"
+
+	engine 22 92 0.7
+	engine -22 92 0.7
+	engine 0 114 1.1
+	gun 8 -135
+	gun -8 -135
+	turret 0 -67 "Thrasher Turret"
+	turret 56 35 "Point Defense Turret"
+	turret -56 35 "Point Defense Turret"
+	leak "remnant leak" 20 8
+	leak "remnant leak sparkle" 30 12
+	explode "small explosion" 15
+	explode "medium explosion" 30
+	explode "large explosion" 20
+	explode "huge explosion" 5
+	"final explode" "final explosion large" 1
+	description "‘鹈鹕级’极大程度承袭了早年遗民在余烬荒原古藏发现的那类半生物质奇异原生材料工艺。虽说在严格学术意义上尚未具备真正自我意识存活生命态，然而这船从体内流体管线结构到全船锻铸制造流程皆是那样高度神似于某种鲜活生物肌体……甚至久而久之大家也渐渐干脆拿它当作有生命伙伴看待！这股血肉生物质感赋予了一项极其绝妙天赋优势：她天生在船身内部自然敏锐感测周遭太空异变，压根不用再额外多买外挂一大堆笨重扫描雷达阵列即能精准识读详密敌情。作为遗民大规模战场残骸拾荒搬运业的中流砥柱，她同时肩负着极高效跨区物流快速调配动脉的重任。"
+
+ship "Pelican" "Pelican (Heavy Lift)"
+	outfits
+		"Small Heat Shunt" 2
+		"Cargo Expansion" 5
+		"Scram Drive"
+		"Smelter-Class Thruster"
+		"Crystal Capacitor" 2
+		"Quantum Key Stone"
+		"Smelter-Class Steering"
+		"Tuning Rifle" 15
+		"Emergency Ramscoop" 5
+		"Aeon Cell"
+
+
+
+ship "Penguin"
+	sprite "ship/penguin/penguin"
+		"frame rate" 3
+	thumbnail "thumbnail/penguin"
+	"administrative cost" 1
+	attributes
+		category "Transport"
+		licenses
+			Remnant
+		cost 2530000
+		"shields" 3000
+		"hull" 1500
+		"required crew" 1
+		"bunks" 3
+		"mass" 89
+		"drag" 1.37
+		"heat dissipation" 0.88
+		"fuel capacity" 800
+		"energy capacity" 300
+		"ramscoop" 1.25
+		"cargo space" 19
+		"outfit space" 109
+		"weapon capacity" 33
+		"engine capacity" 54
+		"shield generation" 1
+		"shield energy" 0.5
+		"hull repair rate" 2
+		"hull energy" 1.0
+		"gaslining" 1
+		"cloak" .03
+		"cloaked shield permeability" 1
+		"cloaking energy" 3
+		"cloaking fuel" .05
+		"cloaked communication" 1
+		"cloaked scanning" 1
+		"outfit scan power" 50
+		"outfit scan efficiency" 36
+		"tactical scan power" 50
+		"atmosphere scan" 100
+		"ion protection" 0.25
+		"scramble protection" 0.25
+		"ion resistance" 0.05
+		"scramble resistance" 0.05
+		"thrust" 6.3
+		"thrusting energy" 0.6
+		"thrusting heat" 0.55
+		"turn" 120.0
+		"turning energy" 0.22
+		"turning heat" 0.24
+		"reverse thrust" 6.3
+		"reverse thrusting energy" 0.55
+		"reverse thrusting heat" 0.55
+		"energy generation" 0.6
+		"heat generation" 1
+		"flare sprite" "effect/remnant flare/small"
+			"frame rate" 5
+		"flare sound" "plasma tiny"
+		"steering flare sprite" "effect/remnant flare/small"
+			"frame rate" 5
+		"steering flare sound" "plasma tiny"
+		"reverse flare sprite" "effect/remnant flare/small"
+			"frame rate" 5
+		"reverse flare sound" "plasma tiny"
+		"remnant node" 1
+		weapon
+			"blast radius" 20
+			"shield damage" 260
+			"hull damage" 160
+			"hit force" 800
+	outfits
+		"Millennium Cell"
+		"Emergency Ramscoop"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		"Tuning Rifle" 1
+		
+		"Crucible-Class Thruster"
+		"Crucible-Class Steering"
+		"Hyperdrive"
+	
+	engine 0 30
+	"reverse engine" -11 -17
+		zoom 0.25
+		angle 350
+	"reverse engine" 11 -17
+		zoom 0.25
+		angle 10
+	"steering engine" -11 -17
+		"zoom" 0.15
+		"angle" 90
+		under
+		right
+	"steering engine" 11 -17
+		"zoom" 0.15
+		"angle" 270
+		under
+		left
+	"steering engine" -11 17
+		"zoom" 0.15
+		"angle" 90
+		under
+		left
+	"steering engine" 11 17
+		"zoom" 0.15
+		"angle" 270
+		under
+		right
+	gun 0 -33
+	turret 0 5.5
+	leak "remnant leak sparkle" 30 2
+	explode "tiny explosion" 8
+	explode "small explosion" 7
+	description "受与虚空精灵近距离接触及异星生物学复兴的启发，企鹅级是一型旨在双重承担“测试新型星舰技术”与“探索余烬荒原恶劣行星”任务的原型舰。其最显著的特征之一在于它确系有生命之躯，且心智已接近自我意识的门槛。"
+	description "	这一层高隐形力场机制深度植入于‘企鹅级’活体金属皮层深处，无法拆离或移植安装到普通船体上。"
+	
+	
+	
+ship "Peregrine"
+	sprite "ship/peregrine/peregrine"
+		"frame rate" 3
+		"rewind"
+	thumbnail "thumbnail/peregrine"
+	"administrative cost" 4
+	attributes
+		category "Medium Warship"
+		licenses
+			"Remnant Capital"
+		"cost" 41627000
+		"shields" 15400
+		"hull" 8600
+		"required crew" 9
+		"bunks" 25
+		"mass" 801
+		"drag" 6.5
+		"heat dissipation" 0.57
+		"fuel capacity" 900
+		"ramscoop" 3.25
+		"cargo space" 59
+		"outfit space" 522
+		"weapon capacity" 220
+		"engine capacity" 171
+		"shield generation" 3.9
+		"shield energy" 3.0
+		"hull repair rate" 1.5
+		"hull energy" 0.90
+		"cloak" .03
+		"cloaked shield permeability" 1
+		"cloaking energy" 4
+		"cloaking fuel" .075
+		"cloaked communication" 1
+		"gaslining" 1
+		"outfit scan power" 18
+		"outfit scan efficiency" 22
+		"tactical scan power" 50
+		"ion resistance" .15
+		"scrambling resistance" .15
+		"remnant node" 5
+		weapon
+			"blast radius" 240
+			"shield damage" 2400
+			"hull damage" 1200
+			"hit force" 3000
+	outfits
+		"Thrasher Cannon" 4
+		"EMP Torpedo Bay" 1
+		"Point Defense Turret"
+		"Thrasher Turret"
+		"EMP Torpedo" 15
+		
+		"Aeon Cell"
+		"Crystal Capacitor" 2
+		"Thermoelectric Cooler" 2
+		"Small Heat Shunt"
+		"Quantum Key Stone"
+		"Salvage Scanner"
+		"Tuning Rifle" 11
+		
+		"Bellows-Class Afterburner"
+		"Smelter-Class Thruster"
+		"Smelter-Class Steering"
+		"Scram Drive"
+		
+	gun 0 -133.5 "EMP Torpedo Bay"
+	gun -12.5 -105 "Thrasher Cannon"
+	gun 12.5 -105 "Thrasher Cannon"
+	gun -17.5 -83 "Thrasher Cannon"
+	gun 17.5 -83 "Thrasher Cannon"
+	turret 0 -44 "Point Defense Turret"
+	turret 0 21 "Thrasher Turret"
+	engine 0 120.5 1.5
+	engine -26 126 1.1
+	engine 25 123.5 1.1
+	leak "leak" 50 50
+	leak "flame" 50 80
+	leak "big leak" 90 30
+	explode "tiny explosion" 10
+	explode "small explosion" 25
+	explode "medium explosion" 25
+	explode "large explosion" 10
+	"final explode" "final explosion medium"
+	description "游隼级是泰莉结合最新实验成果与对虚空精灵的新认知所设计的第一型主力战舰。凝聚了上一代主力舰定型以来逾百年的技术积累，它代表着新一代遗民战舰的先驱。"
+	description "	游隼级借鉴了古地球快速突击巡洋舰的设计思路；正如其同名猛禽曾是古地球速度最快的生物一般，该舰旨在迅猛出击、瞬间接敌，在交战最初数秒内倾泻决定性的齐射火力。"
+	description "	这具隐身护场系统完全天然融生于‘游隼级’舰体之中，绝不可能卸载剥离或改套给其余战船。"
+	
+ship "Peregrine" "Peregrine (II)"
+	outfits
+		"Thrasher Cannon" 4
+		"Teciimach Bay"
+		"Point Defense Turret"
+		"Thrasher Turret"
+		"EMP Torpedo" 20
+		
+		"Aeon Cell"
+		"Crystal Capacitor" 2
+		"Thermoelectric Cooler" 2
+		"Small Heat Shunt"
+		"Quantum Key Stone"
+		"Salvage Scanner"
+		"Tuning Rifle" 11
+		
+		"Bellows-Class Afterburner"
+		"Smelter-Class Thruster"
+		"Smelter-Class Steering"
+		"Scram Drive"
+		
+	gun 0 -133.5 "Teciimach Bay"
+	gun -12.5 -105 "Thrasher Cannon"
+	gun 12.5 -105 "Thrasher Cannon"
+	gun -17.5 -83 "Thrasher Cannon"
+	gun 17.5 -83 "Thrasher Cannon"
+	turret 0 -44 "Point Defense Turret"
+	turret 0 21 "Thrasher Turret"
+
+
+
+ship "Petrel"
+	sprite "ship/petrel"
+	thumbnail "thumbnail/petrel"
+	"administrative cost" 0
+	attributes
+		category "Fighter"
+		licenses
+			Remnant
+		"cost" 1141000
+		"shields" 1000
+		"hull" 2500
+		"cargo space" 15
+		"fuel capacity" 100
+		"ramscoop" 1.25
+		"required crew" 2
+		"bunks" 3
+		"mass" 68
+		"drag" 1.7
+		"heat dissipation" .73
+		"outfit space" 133
+		"weapon capacity" 33
+		"engine capacity" 34
+		"shield generation" 0.36
+		"shield energy" 0.24
+		"hull repair rate" 0.82
+		"hull energy" 0.54
+		"gaslining" 1
+		"outfit scan power" 10
+		"outfit scan efficiency" 14
+		"tactical scan power" 20
+		"asteroid scan power" 30
+		weapon
+			"blast radius" 15
+			"shield damage" 150
+			"hull damage" 200
+			"hit force" 350
+	outfits
+		"Inhibitor Cannon" 2
+		
+		"Millennium Cell" 2
+		"Crystal Capacitor"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		
+		"Anvil-Class Engine"
+		
+	gun 0 -38.5
+	gun -10.5 -24 "Inhibitor Cannon"
+	gun 10.5 -24 "Inhibitor Cannon"
+	turret 0 2.5
+	engine 0 41.5
+	leak "remnant leak sparkle" 20 3
+	explode "tiny explosion" 30
+	explode "small explosion" 20
+	description "海燕级是一款多用途采矿与编队领航战斗机，旨在高危环境中为轻型燕鸥无人机提供支援。其设计最初源自一种可在都市建筑与天然地形间灵巧穿梭的机动火力平台，稍加改造便顺利适应了深空作战。"
+	description "	遗民历来因为人口规模微小而极其忌讳无谓挥霍宝贵精英飞行员的珍贵生命——正是这份骨子里的爱惜人才铁律决定了哪怕小型护航战机亦一律尽量配装射程远胜常规搏命近距格斗小炮的中远距精射主炮，务求稳稳在安全开外收割强敌。"
+	description "	战斗机不配备超空间引擎。除非您的舰队中拥有搭载战斗机机库的母舰，否则无法携带战斗机。"
+
+
+
+ship "Puffin"
+	sprite "ship/puffin"
+	thumbnail "thumbnail/puffin"
+	"administrative cost" 1
+	attributes
+		category Transport
+		licenses
+			Remnant
+		cost 530000
+		"shields" 800
+		"hull" 1500
+		"required crew" 1
+		"bunks" 2
+		"mass" 46
+		"drag" 1.33
+		"heat dissipation" 0.86
+		"fuel capacity" 700
+		"energy capacity" 150
+		"ramscoop" 1.25
+		"cargo space" 8
+		"outfit space" 80
+		"engine capacity" 26
+		"shield generation" 0.6
+		"shield energy" 0.4
+		"hull repair rate" 1.2
+		"hull energy" 0.9
+		"gaslining" 1
+		"cooling" 1
+		"active cooling" 8
+		"cooling energy" .4
+		"outfit scan power" 24
+		"outfit scan efficiency" 28
+		"tactical scan power" 52
+		"atmosphere scan" 100
+		"ion protection" 0.25
+		"scramble protection" 0.25
+		"ion resistance" 0.05
+		"scramble resistance" 0.05
+	outfits
+		"Millennium Cell"
+		"Emergency Ramscoop"
+		"Quantum Key Stone"
+		
+		"Anvil-Class Engine"
+		"Hyperdrive"
+		
+	engine 0 30
+	leak "remnant leak sparkle" 20 2
+	explode "tiny explosion" 8
+	explode "small explosion" 7
+	description "早在好几个世纪以前，遗民曾耗费大力专程设计建造过这一型耐高压‘海鹦’号勘察艇，专程指望着用来深入探索附近几颗剧毒气态巨行星高层神秘大气。不料彼时那狂野唐突的研究采集举动瞬间触怒了巡护当地高冷执政官大人，直接被迫中止了一切科研作业！失去舞台的余下海鹦从此只在后方冷暗储备大库房里孤寂积了数百年灰尘——静静盼着有朝一日高居九天那位强悍执政官大人心气能稍微平和散怒降火几分。"
+
+
+
+ship "Smew"
+	sprite "ship/smew"
+	thumbnail "thumbnail/smew"
+	"administrative cost" 0
+	attributes
+		category "Fighter"
+		licenses
+			Remnant
+		"cost" 971000
+		"shields" 1200
+		"hull" 2800
+		"required crew" 1
+		"bunks" 8
+		"mass" 56.5
+		"drag" 1.84
+		"heat dissipation" .62
+		"fuel capacity" 100
+		"cargo space" 70
+		"outfit space" 80
+		"weapon capacity" 10
+		"engine capacity" 46
+		"energy capacity" 3000
+		"ion resistance" 0.002
+		"scramble resistance" 0.002
+		"ramscoop" 1.55
+		"shield generation" 0.48
+		"shield energy" 0.32
+		"hull repair rate" 0.9
+		"hull energy" 0.58
+		"outfit scan power" 14
+		"outfit scan efficiency" 20
+		"tactical scan power" 28
+		"asteroid scan power" 50
+		weapon
+			"blast radius" 24
+			"shield damage" 130
+			"hull damage" 175
+			"hit force" 315
+	outfits
+		"Millennium Cell"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		
+		"Anvil-Class Engine"
+
+	engine 0 48.5
+	gun 0 -47.5
+	leak "remnant leak sparkle" 22 3
+	explode "tiny explosion" 35
+	explode "small explosion" 24
+	description "遗民素来避免将稀缺的机组人员直接置于险境；固然燕鸥无人机相当奏效，但他们依然必须面对一个现实：有人战舰迟早会有因重创而无法返航的一天。斑头秋沙鸭轻战舰正是为此而生的救援艇——虽仅配微弱武装，却具备同级中颇为可观的载货量与载客席位，且结构坚固，足以在掩护撤离时承受敌火冲击。"
+	description "	虽然最初作为救生艇研发，但这款出人意料机动灵巧的货战混合艇在采矿船队中也大受青睐，用以弥补朱鹮重巡偏小的货舱容积。因各编队用途不同，斑头秋沙鸭轻战舰出厂时照例留有充裕改装余量，可加装轻武器、升级引擎或添置辅助系统。"
+	description "	战斗机不配备超空间引擎。除非您的舰队中拥有搭载战斗机机库的母舰，否则无法携带战斗机。"
+
+ship "Smew" "Smew (Miner)"
+	outfits
+		"Thrasher Cannon"
+		
+		"Millennium Cell"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		
+		"Anvil-Class Engine"
+
+ship "Smew" "Smew (Runabout)"
+	outfits
+		"Millennium Cell"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		
+		"Anvil-Class Engine"
+		"Hyperdrive"
+
+ship "Smew" "Smew (Teciimach Ferry)"
+	outfits
+		"EMP Torpedo" 3
+		"Teciimach Pod"
+		
+		"Millennium Cell"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		
+		"Anvil-Class Engine"
+
+
+
+ship "Starling"
+	sprite "ship/starling"
+	thumbnail "thumbnail/starling"
+	"administrative cost" 3
+	attributes
+		category "Light Warship"
+		licenses
+			Remnant
+		cost 8800000
+		"shields" 8800
+		"hull" 4900
+		"required crew" 6
+		"bunks" 15
+		"mass" 387
+		"drag" 4.6
+		"heat dissipation" 0.59
+		"fuel capacity" 900
+		"ramscoop" 1.75
+		"cargo space" 36
+		"outfit space" 316
+		"weapon capacity" 83
+		"engine capacity" 94
+		"shield generation" 1.8
+		"shield energy" 1.2
+		"hull repair rate" 0.8
+		"hull energy" 0.6
+		"cloak" .02
+		"cloaked shield permeability" 1
+		"cloaking energy" 5
+		"cloaking fuel" .1
+		"cloaked communication" 1
+		"outfit scan power" 12
+		"outfit scan efficiency" 20
+		"tactical scan power" 26
+		weapon
+			"blast radius" 80
+			"shield damage" 800
+			"hull damage" 400
+			"hit force" 1200
+	outfits
+		"Inhibitor Cannon" 3
+		"Point Defense Turret"
+		
+		"Epoch Cell"
+		"Crystal Capacitor"
+		"Emergency Ramscoop" 2
+		"Quantum Key Stone"
+		"Salvage Scanner"
+		"Thermoelectric Cooler"
+		
+		"Forge-Class Thruster"
+		"Forge-Class Steering"
+		"Crucible-Class Steering"
+		"Hyperdrive"
+
+	engine -16 82 0.7
+	engine 16 82 0.7
+	engine 0 90 1
+	gun 0 -99 "Inhibitor Cannon"
+	gun -12 -72 "Inhibitor Cannon"
+	gun 12 -72 "Inhibitor Cannon"
+	gun -18 -49
+	gun 18 -49
+	turret 0 2 "Point Defense Turret"
+	leak "remnant leak" 30 4
+	leak "remnant leak sparkle" 30 10
+	explode "tiny explosion" 40
+	explode "small explosion" 20
+	explode "medium explosion" 10
+	"final explode" "final explosion small" 1
+	description "遗民在余烬荒原废弃世界中发掘出的最奇异也最实用的造物之一，便是外星隐形技术。他们将这一机制融入侦察舰船体之中，使之得以隐匿行踪潜入异星疆域勘察——或是在夺得高价值目标后迅速脱身。"
+	description "	这一套精深外星隐身技术早与‘椋鸟级’原生壳体紧密铸为一整体，绝对不可能随便拔卸或者转手另插装给别的船。"
+
+ship "Starling" "Starling (Heavy)"
+	outfits
+		"Thrasher Cannon" 5
+		"Point Defense Turret"
+
+		"Epoch Cell"
+		"Millennium Cell"
+		"Crystal Capacitor"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		"Tuning Rifle" 10
+
+		"Forge-Class Thruster"
+		"Forge-Class Steering"
+		"Hyperdrive"
+
+ship "Starling" "Starling (Sniper)"
+	outfits
+		"EMP Torpedo Bay"
+		"Inhibitor Cannon" 4
+		"EMP Torpedo" 27
+		"EMP Torpedo Storage Bay"
+
+		"Epoch Cell"
+		"Crystal Capacitor"
+		"Emergency Ramscoop" 2
+		"Quantum Key Stone"
+		"Outfits Expansion"
+		"Thermoelectric Cooler"
+		"Tuning Rifle" 9
+
+		"Forge-Class Thruster"
+		"Smelter-Class Steering"
+		"Hyperdrive"
+
+	gun "EMP Torpedo Bay"
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+
+ship "Starling" "Starling (Hunter)"
+	outfits
+		"Inhibitor Cannon" 2
+		"Thrasher Turret"
+
+		"Epoch Cell"
+		"Millennium Cell"
+		"Crystal Capacitor"
+		"Quantum Key Stone"
+		"Emergency Ramscoop"
+		"Thermoelectric Cooler"
+		"Tuning Rifle" 11
+
+		"Forge-Class Thruster"
+		"Forge-Class Steering"
+		"Hyperdrive"
+
+	gun
+	gun "Inhibitor Cannon"
+	gun "Inhibitor Cannon"
+	gun
+	gun
+
+ship "Starling" "Starling (Thrasher)"
+	outfits
+		"Thrasher Cannon" 3
+		"Thrasher Turret"
+
+		"Epoch Cell"
+		"Millennium Cell"
+		"Crystal Capacitor"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		"Tuning Rifle" 8
+
+		"Forge-Class Thruster"
+		"Forge-Class Steering"
+		"Hyperdrive"
+
+	gun "Thrasher Cannon"
+	gun "Thrasher Cannon"
+	gun "Thrasher Cannon"
+	gun
+	gun
+
+
+
+ship "Swan"
+	sprite "ship/swan/swan"
+		"frame rate" 3
+		"rewind"
+	thumbnail "thumbnail/swan"
+	"administrative cost" 7
+	attributes
+		category "Utility"
+		licenses
+			"Remnant Capital"
+		cost 29660000
+		"shields" 30700
+		"hull" 13100
+		"required crew" 38
+		"bunks" 68
+		"cargo space" 106
+		"mass" 1813
+		"drag" 15.1
+		"heat dissipation" 0.32
+		"fuel capacity" 6400
+		"ramscoop" 6.5
+		"outfit space" 678
+		"weapon capacity" 242
+		"engine capacity" 157
+		"shield generation" 4.8
+		"shield energy" 3.9
+		"hull repair rate" 1.3
+		"hull energy" .8
+		"outfit scan power" 15
+		"outfit scan efficiency" 16
+		"tactical scan power" 32
+		"ion resistance" .15
+		"scrambling resistance" .15
+		weapon
+			"blast radius" 430
+			"shield damage" 4300
+			"hull damage" 2150
+			"hit force" 6450
+	outfits
+		"Inhibitor Cannon" 2
+		"Teciimach Bay"
+		"Inhibitor Turret" 3
+		"Point Defense Turret" 2
+		"EMP Torpedo" 20
+		
+		"Aeon Cell"
+		"Epoch Cell"
+		"Crystal Capacitor"
+		"Scram Drive"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		
+		"Smelter-Class Thruster"
+		"Smelter-Class Steering"
+
+	engine 0 190 1
+	engine -27 181.5 0.7
+	engine 27 181.5 0.7
+	gun 0 -195 "Teciimach Bay"
+	gun -12 -178 "Inhibitor Cannon"
+	gun 12 -178 "Inhibitor Cannon"
+	turret 0 -27.5 "Inhibitor Turret"
+	turret 0 158.5 "Inhibitor Turret"
+	turret 0 -74.5 "Inhibitor Turret"
+	turret -116 70.5 "Point Defense Turret"
+	turret 116 70.5 "Point Defense Turret"
+	bay "Drone" -66.5 71.5 under
+		"launch effect" "remnant external"
+	bay "Drone" 66.5 71.5 under
+		"launch effect" "remnant external"
+	bay "Drone" -106.5 63.5 under
+		"launch effect" "remnant external"
+	bay "Drone" 106.5 63.5 under
+		"launch effect" "remnant external"
+	leak "remnant leak" 40 10
+	leak "remnant leak sparkle" 60 20
+	explode "small explosion" 20
+	explode "medium explosion" 50
+	explode "large explosion" 50
+	explode "huge explosion" 15
+	"final explode" "final explosion large" 1
+	description "随着大功率冲压收集器的普及，庞大的推进剂补给网络渐趋消亡。天鹅级作为一型补给舰恰逢这一转折，一度只能在布满灰尘的档案夹里以图纸形态留存。直到构想诞生数十年后，实战局势终于证明此型支援舰的必要，它才得以真正投入量产。"
+	description "	除了海量燃料储运能力外，天鹅级本身也是一艘战力不俗的战舰。它储油双翼下方挂架着四具无人机库，尺寸均大于通常搭载燕鸥级的小型机库；尽管护盾强度仍不及信天翁级，其武器配置却已逼近前者水准——简而言之，它是遗民迄今建造过最庞大的主力支援舰。"
+
+
+
+ship "Tern"
+	sprite "ship/tern"
+	thumbnail "thumbnail/tern"
+	"administrative cost" 0
+	attributes
+		category "Drone"
+		licenses
+			Remnant
+		"cost" 860000
+		"shields" 500
+		"hull" 2500
+		"automaton" 1
+		"crew equivalent" 1
+		"cargo space" 5
+		"mass" 32
+		"drag" 1.0
+		"heat dissipation" .9
+		"fuel capacity" 50
+		"energy capacity" 500
+		"ramscoop" 1.25
+		"outfit space" 76
+		"weapon capacity" 16
+		"engine capacity" 26
+		"shield generation" 0.25
+		"shield energy" 0.16
+		"hull repair rate" 0.55
+		"hull energy" 0.37
+		"gaslining" 1
+		"outfit scan power" 10
+		"outfit scan efficiency" 12
+		"tactical scan power" 20
+		"atmosphere scan" 100
+		"asteroid scan power" 30
+		weapon
+			"blast radius" 10
+			"shield damage" 100
+			"hull damage" 150
+			"hit force" 250
+	outfits
+		"Inhibitor Cannon"
+		
+		"Millennium Cell"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		
+		"Anvil-Class Engine"
+		
+	gun 0 -22 "Inhibitor Cannon"
+	engine -5 20.5
+	engine 5 20.5
+	leak "remnant leak sparkle" 30 2
+	explode "tiny explosion" 30
+	explode "small explosion" 20
+	description "燕鸥级是一种体积小巧、壳体却极为坚固的无人机，专用于潜入附近气态巨行星大气层采集稀有资源。当外敌闯入遗民星域时，这些厚甲无人机作为前哨掩护与牵制兵力同样表现不俗。"
+	description "	与大多数拥有庞大人口基数的星际文明不同，遗民无法承受在高频拉锯战中不断损失飞行员的代价。因此，他们常在本土星系投入大批坚固的无人机承担前哨掩护任务，好让宝贵的有人战舰专注执行更为专门化的作战任务。"
+	description "	无人机不配备超空间引擎。除非您的舰队中拥有搭载无人机机库的母舰，否则无法携带无人机。"

@@ -1,0 +1,979 @@
+# Copyright (c) 2017 by Michael Zahniser
+# Copyright (c) 2021 by Zitchas
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Weapons:
+
+outfit "Inhibitor Cannon"
+	category "Guns"
+	series "Guns"
+	index 03010
+	licenses
+		Remnant
+	cost 471000
+	thumbnail "outfit/inhibitor cannon"
+	"mass" 16
+	"outfit space" -16
+	"weapon capacity" -16
+	"gun ports" -1
+	weapon
+		sprite "projectile/inhibitor"
+			"frame rate" 10
+			"no repeat"
+		sound "inhibitor"
+		"hit effect" "inhibitor impact" 3
+		"inaccuracy" .5
+		"velocity" 36
+		"random velocity" .5
+		"lifetime" 24
+		"reload" 13
+		"cluster"
+		"firing energy" 26
+		"firing heat" 45.5
+		"firing force" 19.5
+		"shield damage" 26
+		"hull damage" 19.5
+		"hit force" 58.5
+		"slowing damage" .5
+	description "将近一个世纪以前，一名深入余烬荒原北部空域执行勘察的遗民斥候遭遇一支神秘外星舰队猛烈炮击，其搭载兵器发出的奇异脉冲竟彻底迟滞瘫痪了己方引擎。据说当时那名遗民女舰长冷静沉着地下令全船：‘在把那门武器抢回去之前，谁也别指望回港。’最终截获的那门异星火炮，便成为了今天‘抑制者高频脉冲炮’的研制基石。"
+	description "	虽然遗民颇为赞赏原本的异星重炮，但因其体积过于庞大，无法搭载到多数己方轻型战舰上。为了不使研究心血付诸东流，他们将这项原理小型化改良，研制出契合轻灵战舰的抑制炮——既能凭借每发命中的冲击力将敌舰推远，又能干扰其引擎出力以拉长接战距离。"
+
+effect "inhibitor impact"
+	sprite "effect/inhibitor impact"
+		"frame rate" 30
+		"no repeat"
+	"lifetime" 11
+	"random angle" 360
+	"random frame rate" 15
+	"random velocity" 6
+	"velocity scale" -.05
+
+outfit "Inhibitor Turret"
+	category "Turrets"
+	series "Turrets"
+	index 03010
+	licenses
+		Remnant
+	cost 1371000
+	thumbnail "outfit/inhibitor turret"
+	"mass" 42
+	"outfit space" -42
+	"weapon capacity" -42
+	"required crew" 1
+	"turret mounts" -1
+	weapon
+		sprite "projectile/inhibitor"
+			"frame rate" 10
+			"no repeat"
+		"hardpoint sprite" "hardpoint/inhibitor turret"
+		"hardpoint offset" 6.
+		sound "inhibitor"
+		"hit effect" "inhibitor impact" 3
+		"inaccuracy" .5
+		"turret turn" 3.6
+		"velocity" 36
+		"random velocity" .5
+		"lifetime" 24
+		"reload" 6.5
+		"cluster"
+		"firing energy" 26
+		"firing heat" 45.5
+		"firing force" 19.5
+		"shield damage" 26
+		"hull damage" 19.5
+		"hit force" 58.5
+		"slowing damage" .5
+	description "能够扰乱阻滞敌方引擎固然在任何战阵之中皆极实用，但遗民长久以来始终渴望能有一门可灵活周转扫射、专门用于拖死后方紧追咬尾强敌的高效旋转炮塔。此类适应力极佳的抑制者脉冲炮塔，平日最常见于专注避战脱逃而非与人硬拼死磕的侦察或运输船只背上。"
+	description "	若论单纯伤害输出，这种炮塔或许算不上起眼；但遗民近来攻克的技术难点在于抑制干扰脉冲引起的巨大反作用扭矩，使原本无法装入旋转基座的机制得以稳定运转，堪称一项真正的工程突破。"
+
+
+outfit "Thrasher Cannon"
+	category "Guns"
+	series "Guns"
+	index 03020
+	licenses
+		Remnant
+	cost 218000
+	thumbnail "outfit/thrasher cannon"
+	"mass" 10
+	"outfit space" -10
+	"weapon capacity" -10
+	"gun ports" -1
+	weapon
+		sprite "projectile/thrasher"
+			"frame rate" 10
+			"random start frame"
+			"no repeat"
+		sound "thrasher"
+		"hit effect" "thrasher impact"
+		"inaccuracy" 9
+		"velocity" 10
+		"lifetime" 36
+		"reload" 20
+		"firing energy" 36
+		"firing heat" 27
+		"shield damage" 38
+		"hull damage" 46
+	description "这种武器最初源于遗民试图逆向仿制附近某个外星种族常用的远程能量弹武器。研发过程中他们发现，只要舍弃部分射程并将更高能量压缩入短距弹体，伤害输出便能大幅跃升——脱粒者高频速射炮由此诞生。"
+
+effect "thrasher impact"
+	sprite "effect/thrasher impact"
+		"frame rate" 30
+		"no repeat"
+	"lifetime" 11
+	"random angle" 360
+	"random spin" 30
+	"random velocity" 3
+	"velocity scale" -.1
+
+
+outfit "Thrasher Turret"
+	category "Turrets"
+	series "Turrets"
+	index 03020
+	licenses
+		Remnant
+	cost 980000
+	thumbnail "outfit/thrasher turret"
+	"mass" 49
+	"outfit space" -49
+	"weapon capacity" -49
+	"required crew" 1
+	"turret mounts" -1
+	weapon
+		sprite "projectile/thrasher"
+			"frame rate" 10
+			"random start frame"
+			"no repeat"
+		"hardpoint sprite" "hardpoint/thrasher turret"
+		"hardpoint offset" 6.
+		sound "thrasher"
+		"hit effect" "thrasher impact"
+		"inaccuracy" 6
+		"turret turn" 2
+		"velocity" 10
+		"lifetime" 36
+		"reload" 5
+		"firing energy" 36
+		"firing heat" 27
+		"shield damage" 38
+		"hull damage" 46
+	description "这座炮塔将四门脱粒者高频速射炮并联在一套旋转基座上，近距面对行动迟缓的目标时能倾泻极高强度的瞬间火力。"
+
+
+outfit "Point Defense Turret"
+	category "Turrets"
+	series "Anti-Missile"
+	index 03010
+	licenses
+		Remnant
+	cost 1120000
+	thumbnail "outfit/point defense"
+	"mass" 33
+	"outfit space" -33
+	"weapon capacity" -33
+	"turret mounts" -1
+	weapon
+		"hardpoint sprite" "hardpoint/point defense"
+		"fire effect" "point defense fire"
+		"die effect" "point defense hit"
+		"die effect" "point defense die"
+		"anti-missile" 42
+		"velocity" 270
+		"lifetime" 1
+		"reload" 10
+		"firing energy" 62
+		"firing heat" 18
+	description "早在遗民初来乍到刚刚落脚阿文蒂诺没多久之时，先民便相继在地底极深处隐藏之远古山窟宝库内发掘出大批异族遗产——守卫着整座宝库的，便是一座座历尽岁月风蚀依然精准运作不停的高阶防御阵系统。先辈废寝忘食彻底吃透并复现了这套自动化防卫机械逻辑，而今天全军都公认：这套点防御系统自身的实战价值，甚至还要远远高于当年它拼命守护着的那一堆神秘旧珍品。"
+
+effect "point defense fire"
+	sprite "effect/point defense fire"
+		"frame rate" 17
+		"no repeat"
+	sound "point defense"
+	"sound category" "anti-missile"
+	lifetime 10
+	"velocity scale" .5
+
+effect "point defense hit"
+	sprite "effect/point defense hit"
+		"frame rate" 13
+		"no repeat"
+	lifetime 10
+	"velocity scale" .2
+
+effect "point defense die"
+	sprite "effect/point defense die"
+		"frame rate" 20
+		"no repeat"
+	lifetime 15
+	"velocity scale" .2
+
+
+outfit "EMP Torpedo"
+	plural "EMP Torpedoes"
+	category "Ammunition"
+	series "Ammunition"
+	index 03010
+	cost 4400
+	thumbnail "outfit/emp torpedo"
+	"mass" .6
+	"emp torpedo capacity" -1
+	description "这种鱼雷在爆裂瞬间释放高强电磁脉冲浪潮，精准干扰瘫痪敌舰的供能核心与发电系统。"
+
+outfit "EMP Torpedo Storage Bay"
+	category "Ammunition"
+	series "Ammunition"
+	index 03011
+	licenses
+		Remnant
+	cost 98000
+	thumbnail "outfit/emp rack"
+	"mass" 4.8
+	"outfit space" -12
+	"energy capacity" 400
+	"emp torpedo capacity" 12
+	ammo "EMP Torpedo"
+	description "这具专职扩容储弹舱专用于容纳搭载更多备用电磁脉冲鱼雷弹药以支撑漫长战役。"
+	description "	除充沛的常规贮弹余量外，本储弹舱本体更自带微型高密电容储能储备——纵使在彻底没有常规蓄电池装机的轻船上，亦足以确保按纽顺畅点燃击发电磁脉冲鱼雷。"
+
+outfit "EMP Torpedo Bay"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 03010
+	licenses
+		Remnant
+	cost 583000
+	thumbnail "outfit/emp torpedo bay"
+	"mass" 9
+	"outfit space" -18
+	"weapon capacity" -18
+	"gun ports" -1
+	"emp torpedo capacity" 15
+	weapon
+		sprite "projectile/emp torpedo"
+			"frame rate" 2
+			"no repeat"
+		sound "torpedo"
+		ammo "EMP Torpedo"
+		icon "icon/emp"
+		"fire effect" "emp torpedo fire" 5
+		"hit effect" "nuke explosion"
+		"hit effect" "emp ring" 30
+		"hit effect" "emp spark" 20
+		"die effect" "tiny explosion"
+		stream
+		"reload" 330
+		"firing energy" 400
+		"firing heat" 18
+		"inaccuracy" 5
+		"lifetime" 300
+		"velocity" 7
+		"acceleration" .7
+		"drag" .1
+		"turn" 2
+		"homing"
+			"throttle control"
+		"infrared tracking" .2
+		"radar tracking" .8
+		"trigger radius" 50
+		"blast radius" 200
+		"shield damage" 700
+		"hull damage" 100
+		"ion damage" 48
+		"scrambling damage" 48
+		"hit force" 135
+		"missile strength" 80
+	description "电磁脉冲系列兵器的诞生，源自遗民立邦定居早年最阴郁焦虑的恐惧岁月中——彼时全族终日忧惶那支疯癫的阿尔法叛军早晚彻底倾覆人类旧境并挥军追杀踏入此方最后庇护所。"
+	description "	本武器的弹药可在任意装备库进行补充。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+
+
+outfit "Teciimach Bay"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 03030
+	licenses
+		Remnant
+	cost 1525000
+	thumbnail "outfit/teciimach bay"
+	"mass" 6
+	"outfit space" -18
+	"weapon capacity" -18
+	"gun ports" -1
+	"emp torpedo capacity" 20
+	weapon
+		sprite "projectile/emp torpedo"
+			"frame rate" 2
+			"no repeat"
+		sound "torpedo"
+		ammo "EMP Torpedo"
+		icon "icon/emp"
+		"fire effect" "emp torpedo fire" 5
+		"hit effect" "nuke explosion"
+		"hit effect" "emp ring" 30
+		"hit effect" "emp spark" 20
+		"die effect" "tiny explosion"
+		stream
+		safe
+		"reload" 330
+		"firing energy" 400
+		"firing heat" 18
+		"inaccuracy" 5
+		"lifetime" 300
+		"velocity" 7
+		"acceleration" .7
+		"drag" .1
+		"turn" 2
+		"homing"
+			"throttle control"
+		"infrared tracking" .2
+		"radar tracking" .8
+		"trigger radius" 50
+		"blast radius" 200
+		"shield damage" 700
+		"hull damage" 100
+		"ion damage" 48
+		"scrambling damage" 48
+		"hit force" 135
+		"missile strength" 80
+	description "高能电磁脉冲武器体系最初乃是遗民在建村伊始最恐慌忐忑年头咬牙研发出来的应急底牌——当时人人忧惧阿尔法大军终究吞并全部旧日人类疆界后还会顺迹找上门来斩草除根。"
+	description "	经过彻底升级换代的最新改良版本电磁脉冲鱼雷发射舱代号为‘特西玛赫’，一举攻克了两大痛点：其一是在发射药室加载了精妙定向调制器，让每一枚轰出的电磁震波精巧避绕越过己方同盟电路，从此在友军贴身混战当中大肆连射再也毫无误伤瘫痪己舰或电倒整个盟友编队之忧；"
+	description "	第二项重大改进则是显著缩减了发射机构本体的体积，从而腾出空间使弹舱容量扩充了三分之一。"
+	description "	这批定型制式电磁脉冲弹药同样在各地装备部均可正常采购补给。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+outfit "Teciimach Pod"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 03020
+	licenses
+		Remnant
+	cost 762500
+	thumbnail "outfit/teciimach pod"
+	"mass" 4
+	"outfit space" -6
+	"weapon capacity" -6
+	"gun ports" -1
+	"emp torpedo capacity" 3
+	weapon
+		sprite "projectile/emp torpedo"
+			"frame rate" 2
+			"no repeat"
+		sound "torpedo"
+		ammo "EMP Torpedo"
+		icon "icon/emp"
+		"fire effect" "emp torpedo fire" 5
+		"hit effect" "nuke explosion"
+		"hit effect" "emp ring" 30
+		"hit effect" "emp spark" 20
+		"die effect" "tiny explosion"
+		safe
+		"burst count" 3
+		"burst reload" 330
+		"reload" 660
+		"firing energy" 400
+		"firing heat" 18
+		"inaccuracy" 5
+		"lifetime" 300
+		"velocity" 7
+		"acceleration" .7
+		"drag" .1
+		"turn" 2
+		"homing"
+			"throttle control"
+		"infrared tracking" .2
+		"radar tracking" .8
+		"trigger radius" 50
+		"blast radius" 200
+		"shield damage" 700
+		"hull damage" 100
+		"ion damage" 48
+		"scrambling damage" 48
+		"hit force" 135
+		"missile strength" 80
+	description "起初仅定位作重型战略武器用来远程瘫痪敌军大型主力母舰；近年遗民利用就地即装重构新技术大幅压缩门槛，终将这门重炮成功压小并塞进了极度灵巧轻型的截击机等微型载具腹内——当然代价是这类微型导弹荚不得不果断省去繁重复杂的全自动机械连续供弹流水架。"
+	description "	为更好配合截击艇与轻型战舰一击即走的战术，特西玛赫集束导弹荚不再逐发齐射等待装填，而是在接敌瞬间一次抛射全部待发鱼雷，将单次电离冲击推至极值。"
+	description "	本武器的弹药可在任意装备库进行补充。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+outfitter "EMP Torpedo Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: EMP Torpedo Bay"
+			has "outfit: Teciimach Bay"
+			has "outfit: Teciimach Pod"
+			has "outfit: Ka'het EMP Deployer"
+			has "outfit: EMP Torpedo Storage Bay"
+	location
+		attributes "outfitter"
+	stock
+		"EMP Torpedo"
+
+effect "emp torpedo fire"
+	sprite "effect/emp torpedo fire"
+		"no repeat"
+		"frame rate" 10
+	"lifetime" 31
+	"random angle" 10
+	"random frame rate" 10
+	"random spin" 2
+	"random velocity" 7
+
+effect "emp ring"
+	sprite "effect/emp ring"
+		"no repeat"
+		"frame rate" 12
+	"lifetime" 60
+	"random angle" 360
+	"random frame rate" 6
+	"random velocity" 4
+	"velocity scale" 0.1
+
+effect "emp spark"
+	sprite "effect/emp spark"
+		"no repeat"
+		"frame rate" 8
+	"lifetime" 45
+	"random angle" 360
+	"random frame rate" 6
+	"random velocity" 7
+	"velocity scale" 0.1
+
+
+
+outfit "Ember Tear"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 03040
+	licenses
+		"Remnant Capital"
+	cost 270000000
+	thumbnail "outfit/ember tear"
+	"mass" 250
+	"outfit space" -190
+	"weapon capacity" -200
+	"gun ports" -1
+	"spinal mount" -1
+	"unplunderable" 1
+	weapon
+		sprite "projectile/ember tear/ember tear"
+			"frame rate" 30
+		sound "ember tear"
+		"hit effect" "ember tear spark"
+		"hit effect" "ember tear impact"
+		"hit effect" "ember tear vortex"
+		"fire effect" "ember tear fire"
+		"velocity" 800
+		"inaccuracy" 0
+		"safe"
+		"lifetime" 1
+		"reload" 1
+		"firing force" 1.5
+		"blast radius" 150
+		"firing energy" 230
+		"firing fuel" 10
+		"firing heat" 105
+		"shield damage" 250
+		"hull damage" 250
+		"slowing damage" 10
+		"fuel damage" 2.5
+	description "余烬荒原堪称一片彻彻底底违逆主流常规物理常识的奇诡空间异常之海：虚空深处仿佛有取之不竭的幽微能量无端喷涌而出，星际尘埃材质稠密度更是远越寻常空域——即便比起浓密星云亦犹有过之；除此之外，极其反常的大量虫洞星门竟密集堆砌在此方天隅，甚至还存在许多仿佛物理常数本身都摇摆不定的诡谲时空流体畸变区。这片荒原之于遗民，远远胜过世间任何高楼大厦或巨舰实验场——这整方诡谲星宇，正是他们窥探验证大宇宙终极物理运行规则的最辽阔实证实验室。"
+	description "	曾有人向遗民技术人员询问，“余烬撕裂之泪”一词究指“撕裂”还是“泪水”。对方露出意味深长的神情答道“兼而有之”，随后用最浅显的话解释：这门武器仿佛在时空结构表面撕开一道道微观裂隙，再强行将其灼烧缝合——若必须动用如此武器，余烬荒原又怎能不为之泣泪？"
+	description "	这等庞然大物极其罕见娇贵，仅能安装于特制的专属大型武装基座，且整个遗民疆域全年的手工出产总配额寥寥可数，历来皆须经最高当局按实际需求严格定额调拨。鉴于它在连射之时消耗的恐怖能量流与庞大跃迁燃料简直堪称填不满的无底黑洞，放眼全邦唯独屈指可数的少数最巨型巅峰主力旗舰方可承受它常规出战带来的极端压力。"
+
+effect "ember tear spark"
+	sprite "effect/ember tear/ember tear spark"
+		"start frame" 0
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 10
+	"velocity scale" 0
+	"random angle" 360
+	"random velocity" 10
+	"random frame rate" 10
+
+effect "ember tear fire"
+	sprite "effect/ember tear/ember tear fire"
+		"start frame" 0
+		"no repeat"
+		"frame rate" 60
+	"lifetime" 3
+	"velocity scale" 1
+	"random angle" 360
+	"random velocity" 3
+	"random frame rate" 10
+
+effect "ember tear impact"
+	sprite "effect/ember tear/ember tear impact"
+		"start frame" 1
+		"no repeat"
+		"frame rate" 60
+	"lifetime" 3
+	"velocity scale" 0
+	"random angle" 360
+	"random velocity" 10
+	"random frame rate" 10
+
+effect "ember tear vortex"
+	sprite "effect/ember tear/ember tear vortex"
+		"start frame" 0
+		"no repeat"
+		"frame rate" 10
+	"sound" "ember tear hit"
+	"lifetime" 100
+	"velocity scale" 0
+	"random angle" 360
+	"random velocity" 0
+	"random frame rate" 30
+
+
+
+# Systems:
+
+outfit "Crystal Capacitor"
+	category "Power"
+	series "Batteries"
+	index 03010
+	licenses
+		Remnant
+	cost 57000
+	thumbnail "outfit/crystal capacitor"
+	"mass" 12
+	"outfit space" -12
+	"energy capacity" 13600
+	"energy consumption" .4
+	"heat generation" .4
+	"ion resistance" 0.01
+	"scramble resistance" 0.01
+	description "此类产自遗民主力行星维米纳尔深矿脉的晶石，看似小巧却能在极为紧缩的体积之内稳妥储藏惊人能量。唯独天然品位足够纯净、经得起充当星舰核心高效稳压蓄能用途的绝品矿体依然极为罕有难觅。"
+	description "	这款晶体电容器向来有轻微能量散逸的特性，这部分泄露多以额外散发热量的形式排出；而恰巧正是这股看似浪费的微弱泄漏流通道，反过来极大幅度加快了多余静电荷的消散中和效率——直接赋予装配它的战舰面对余烬荒原内不时突发肆虐之致命高能离子风暴时远超常舰的极强耐电击抗瘫能力。"
+
+outfit "Millennium Cell"
+	category "Power"
+	series "Generators"
+	index 03010
+	licenses
+		Remnant
+	cost 553000
+	thumbnail "outfit/millennium cell"
+	"mass" 29
+	"outfit space" -29
+	"energy generation" 3.6
+	"heat generation" 6.0
+	"ion resistance" 0.025
+	"scramble resistance" 0.025
+	description "这具极为紧凑扎实的放射性同位素热电发生器内部极度严密压实封装着超高浓度的极高危放射强同位素——若论及那骇人核燃料密度，几乎已经足以勉强够格越级划入真正意义上的核反应堆之列。"
+	description "	尽管单论发电功率并不惊人，但遗民各型发电机均针对电离武器的能量汲取效应作了专门优化。"
+
+outfit "Epoch Cell"
+	category "Power"
+	series "Generators"
+	index 03020
+	licenses
+		Remnant
+	cost 2123000
+	thumbnail "outfit/epoch cell"
+	"mass" 98
+	"outfit space" -98
+	"energy generation" 12.7
+	"heat generation" 19.8
+	"ion resistance" 0.085
+	"scramble resistance" 0.085
+	description "遗民极致精密的能量转换工艺确保了这座发电机放射性同位素衰变产出的绝大多数热量几乎毫无损耗地直转为洁净电能，极少白白化作令整条船发烫暴露行踪的无用废热。"
+	description "	当年先辈工程师从维米纳尔矿物晶体身上意外观测到了那种妙绝的电离中和耗散特性后，便举一反三将之完完整整复刻融入整系发电机的外壳电路设计之中——正是这手绝活护持着遗民舰队一代代闯过了余烬荒原极端暴烈致命的电磁风暴死关。"
+
+outfit "Aeon Cell"
+	category "Power"
+	series "Generators"
+	index 03030
+	licenses
+		Remnant
+	cost 4384000
+	thumbnail "outfit/aeon cell"
+	"mass" 160
+	"outfit space" -160
+	"energy generation" 21.9
+	"heat generation" 31.5
+	"ion resistance" 0.14
+	"scramble resistance" 0.14
+	description "早年在人族故土流亡动荡的岁月中，早期遗民工程师见惯了主流商业核反应堆脾气反复无常的事故隐患，从此打心里头不敢再对其寄予信赖，转而孤注一掷倾尽全力将放射性同位素热电转换工艺打磨推升到了几近艺术巅峰的高度。"
+	description "	遗民全系发电机与生俱来的抗电离防御特性不仅能使受击飞船极其神速地从瘫痪低谷回弹复元，甚至在剧烈离子风暴刚一撞上的生死初刹那还能够替全船争取到宝贵的几秒免疫缓冲期——恰恰好足够敏锐的舰长猛推舵盘赶在系统全面断电冻结之前强行拉脱逃离绝境核心。"
+
+outfit "Thermoelectric Cooler"
+	category "Systems"
+	series "Cooling"
+	index 03010
+	licenses
+		Remnant
+	cost 100000
+	thumbnail "outfit/thermoelectric cooler"
+	"mass" 4
+	"outfit space" -4
+	"active cooling" 8
+	"cooling energy" .4
+	description "这座主动冷却器在本质上其实是直接取自一枚千年级同位素电池内部的发电核心热电偶组件——只不过工程师极巧手地将整套供电电路反向接驳，反过来消耗少量电能去强行把舰内各核心设备攒下的积热高效抽送泵散至船体之外。"
+
+outfit "Emergency Ramscoop"
+	category "Systems"
+	series "Ramscoops"
+	index 03010
+	licenses
+		Remnant
+	cost 72000
+	thumbnail "outfit/emergency ramscoop"
+	"mass" 4
+	"outfit space" -4
+	"ramscoop" 1.25
+	description "余烬荒原绝对算得上这片星域里唯有最蠢妄大意的笨蛋船长才敢不配半套补充跃迁燃料设备就闷头硬闯的险绝之地！虽然遗民本族自家造就的所有奇特战舰身上无一不原生整合了犹如天然呼吸鳃孔般的内置高性能冲压采集装置，压根半点发愁断油之忧；然而偶尔还是有些谨慎过头的驾驶者图个万全保险喜欢额外硬塞一两具强效采集器拼极限采集速率。而对于极少数鼓起勇气的驾驶常规传统外邦战舰闯进来探险之孤胆外来船长而言——这具小巧玲珑的应急采集装置虽绝不算动力强劲，至少足够稳稳保你不致莫名干耗光最后一口油液孤零零困死在这一片星海黑渊中。"
+
+outfit "NDR-114 Android"
+	category "Unique"
+	series "Functional Unique"
+	index 40
+	cost 120000
+	thumbnail "outfit/android"
+	"required crew" -1
+	"energy consumption" 0.01
+	"unique" 1
+	unplunderable 1
+	description "这类装置曾一度被视为前沿技术，但由于缺乏自主作业能力且经济效益不佳，始终未能获得量产许可。"
+	description "	尽管主流商家看不上眼，依然常有眼光独到的少数硬核船长直接悄悄绕去老发明家工坊点名私人重金定制——干脆拿这具任劳任怨永不抱怨涨工资之冰冷金属拟人机械完美取代掉船上一名血肉活生生船员岗位！历代实战证明，只要按预设指令顺从操控干杂活，这套仿生船员实在绰绰有余堪称完美；唯一的禁区仅仅在于它们压根没法独立执掌整艘舰船主帅指挥舵、亦绝对无法派上白刃抢船登舰近战突击行列。"
+
+outfit "Research Laboratory"
+	category "Systems"
+	series "Scanners"
+	index 03020
+	licenses
+		Remnant
+	cost 500000
+	thumbnail "outfit/research laboratory"
+	"mass" 11
+	"outfit space" -6
+	"asteroid scan power" 84
+	"cargo scan power" 20
+	"cargo scan efficiency" 6
+	"atmosphere scan" 100
+	"required crew" 1
+	"unplunderable" 1
+	description "打从最初孤军踏入未知深空起家那一天始，遗民能奇迹般死里逃生甚至在这般恶劣死寂的余烬荒原发展繁荣至今——依凭的头号本钱便是‘见什么研究透什么’的极限探索渴求！为支撑这套全族上下皆随手搞研究的偏执习气，遗民工匠煞费苦心造出这具可直接贴边挂装在货舱、食堂甚至其它普通宽大舱壁内缘的超紧凑模块化移动实验室：平日不用时紧凑贴壁悄无声息半点不碍事；一旦泊稳要干正事，机械骨架瞬间铺展开整片设备台直接将一整间生活旧房间彻头彻尾强行转化成五脏俱全之顶级前沿深空实测工作站！"
+	description "	蹲在繁华富饶宜居地表实验室里吹着空调搞科研的学术老爷们兴许会嘲笑这无非只是个塞满传感器管线的憋屈储物大衣柜；可在遗民游侠眼里，这简朴紧致的铁匣子实打实就是随时伴随星海孤舟第一时间解剖外星怪物与异域星象第一线前进神圣工作堡垒！哪怕单拿日常航海价值来衡量，有一整套高敏顶级仪器和随行博学驻船科学家天天坐镇护佑驾驶台一侧，对于每位星舰船长而言亦是一笔稳赚不赔之绝好战力加固。"
+
+outfit "Quantum Key Stone"
+	category "Systems"
+	series "Drives"
+	index 60
+	licenses
+		Remnant
+	cost 240000
+	thumbnail "outfit/keystone"
+	"mass" 0.1
+	"outfit space" -1
+	"quantum keystone" 1
+	description "这枚珍贵的造物能够调谐飞船的量子振荡频谱，使其安全穿越余烬荒原中某些原本无法通行的虫洞。由于整个荒原仅有一处矿脉出产这种晶石，它们因而尤为稀有而昂贵。"
+
+outfit "Salvage Scanner"
+	category "Systems"
+	series "Scanners"
+	index 03010
+	licenses
+		Remnant
+	cost 410000
+	thumbnail "outfit/salvage scanner"
+	"mass" 7
+	"outfit space" -7
+	"outfit scan power" 13
+	"outfit scan efficiency" 12
+	"tactical scan power" 84
+	description "当遗民昔年彻底拆解吃透守护在阿文蒂诺古老地下密藏深库门旁那几尊异星上古点防御重炮塔之时，他们亦一并顺藤摸瓜破译还原了引导控制那群史前神兵准确捕捉目标的神秘感知追踪导引算法核心——经历后续漫长重金投研与工程改写之后，这一套远古索敌绝技终于彻底化蛹成蝶蜕变作眼下这台性能极其惊人的顶级精密侦测设备。"
+	description "	尽管所有遗民战舰都内建了扫描系统，部分舰长仍偏好加装外置套件以扩展探测距离与分辨精度，更高效地锁定关键敌舰。"
+
+
+
+# Engines:
+
+outfit "Bellows-Class Afterburner"
+	category "Engines"
+	series "Afterburners"
+	index 03010
+	"cost" 640000
+	thumbnail "outfit/remnant afterburner"
+	"mass" 8
+	"outfit space" -11
+	"engine capacity" -11
+	"slowing resistance" 0.01
+	"afterburner thrust" 187.5
+	"afterburner fuel" 1.95
+	"afterburner energy" 6
+	"afterburner heat" 72
+	"afterburner effect" "remnant afterburner"
+	description "生活在由富含丰富燃料粒子风流日夜穿涌不息的余烬星云当中，遗民舰艇早已从娘胎出厂伊始便把极其强势的星际采集技能深深熔铸进船骨之内。虽说本性节俭的他们从不乐意随手挥霍半分资源，可真逢生杀大局需得拼命榨干潜能一搏之际，却绝不会有哪怕半分扣扣索索畏手畏脚！相比斤斤计较耗了多少油钱，战舰能随时凭绝对压倒高速灵动出入战团——‘打得过就上，情势一不对头瞬间甩脱尾巴保住性命逃回来’——这才是一切造舰哲学最核心不变至理：归根到底，唯有活下来的人方能笑着继续探索明日。"
+	description "	风箱级加力推进器正是这一生存哲学的写照：舰长得以借此获得爆发性的瞬间加速，用以规避致命炮火或追截试图脱逃的猎物。然而其代价是极其惊人的燃料消耗，若非加装专用备用油舱，绝大多数舰船片刻间便会将燃料耗竭殆尽。"
+
+effect "remnant afterburner"
+	sprite "effect/remnant afterburner/remnant afterburner"
+		"frame rate" 10
+	sound "remnant afterburner"
+	"sound category" "afterburner"
+
+
+
+outfit "Anvil-Class Engine"
+	category "Engines"
+	series "Engines"
+	index 03010
+	licenses
+		Remnant
+	"cost" 290000
+	thumbnail "outfit/tiny remnant engine"
+	"mass" 26
+	"outfit space" -26
+	"engine capacity" -26
+	"thrust" 20.7
+	"thrusting energy" 2.05
+	"thrusting heat" 1.95
+	"turn" 554.4
+	"turning energy" 1.05
+	"turning heat" 1.1
+	"reverse thrust" 15.45
+	"reverse thrusting energy" 1.5
+	"reverse thrusting heat" 1.45
+	"slowing resistance" 0.02
+	"flare sprite" "effect/remnant flare/small"
+		"frame rate" 5
+	"flare sound" "plasma tiny"
+	"steering flare sprite" "effect/remnant flare/small"
+		"frame rate" 5
+	"steering flare sound" "plasma tiny"
+	"reverse flare sprite" "effect/remnant flare/small"
+		"frame rate" 5
+	"reverse flare sound" "plasma tiny"
+	description "这套微型引擎组专供超小型舰艇使用，将主推进与姿态转向功能整合为单一单元。"
+
+outfit "Crucible-Class Thruster"
+	category "Engines"
+	series "Engines"
+	index 03021
+	licenses
+		Remnant
+	"cost" 200000
+	thumbnail "outfit/small remnant thruster"
+	"mass" 20
+	"outfit space" -20
+	"engine capacity" -20
+	"thrust" 24.825
+	"thrusting energy" 2.1
+	"thrusting heat" 2.0
+	"reverse thrust" 18.6
+	"reverse thrusting energy" 1.6
+	"reverse thrusting heat" 1.5
+	"slowing resistance" 0.012
+	"flare sprite" "effect/remnant flare/small"
+		"frame rate" 5
+	"flare sound" "plasma tiny"
+	"reverse flare sprite" "effect/remnant flare/small"
+		"frame rate" 5
+	"reverse flare sound" "plasma tiny"
+	description "这些体积虽小却推力强劲的引擎依靠加速至可观光速分数的电离气体提供动力。"
+
+outfit "Forge-Class Thruster"
+	category "Engines"
+	series "Engines"
+	index 03031
+	licenses
+		Remnant
+	"cost" 441000
+	thumbnail "outfit/medium remnant thruster"
+	"mass" 39
+	"outfit space" -39
+	"engine capacity" -39
+	"thrust" 51
+	"thrusting energy" 4.4
+	"thrusting heat" 4.25
+	"reverse thrust" 38.25
+	"reverse thrusting energy" 3.3
+	"reverse thrusting heat" 3.2
+	"slowing resistance" 0.024
+	"flare sprite" "effect/remnant flare/medium"
+		"frame rate" 4
+	"flare sound" "plasma small"
+	"reverse flare sprite" "effect/remnant flare/small"
+		"frame rate" 5
+	"reverse flare sound" "plasma small"
+	description "遗民在人类自航天黎明期沿用至今的基础离子推进器设计上大幅强化了推力……但也使其能耗飙升。"
+
+outfit "Smelter-Class Thruster"
+	category "Engines"
+	series "Engines"
+	index 03041
+	licenses
+		Remnant
+	"cost" 984000
+	thumbnail "outfit/large remnant thruster"
+	"mass" 76
+	"outfit space" -76
+	"engine capacity" -76
+	"thrust" 106.65
+	"thrusting energy" 9.5
+	"thrusting heat" 9.6
+	"reverse thrust" 79.95
+	"reverse thrusting energy" 7.1
+	"reverse thrusting heat" 7.2
+	"slowing resistance" 0.048
+	"flare sprite" "effect/remnant flare/large"
+		"frame rate" 3
+	"flare sound" "plasma medium"
+	"reverse flare sprite" "effect/remnant flare/medium"
+		"frame rate" 5
+	"reverse flare sound" "plasma medium"
+	description "在遗民战舰上，引擎耗电超越武器系统的情况屡见不鲜——或许正反映出他们尽可能避战的设计偏好。"
+
+outfit "Crucible-Class Steering"
+	category "Engines"
+	series "Engines"
+	index 03020
+	licenses
+		Remnant
+	"cost" 172000
+	thumbnail "outfit/small remnant steering"
+	"mass" 14
+	"outfit space" -14
+	"engine capacity" -14
+	"turn" 684
+	"turning energy" 1.32
+	"turning heat" 1.4
+	"slowing resistance" 0.008
+	"steering flare sprite" "effect/remnant flare/small"
+		"frame rate" 5
+	"steering flare sound" "plasma tiny"
+	description "这套转向系统小巧到连截击机都能容纳，但遗民通常将其用作大型舰船的辅助机动增效部件。"
+
+outfit "Forge-Class Steering"
+	category "Engines"
+	series "Engines"
+	index 03030
+	licenses
+		Remnant
+	"cost" 393000
+	thumbnail "outfit/medium remnant steering"
+	"mass" 28
+	"outfit space" -28
+	"engine capacity" -28
+	"turn" 1492.5
+	"turning energy" 2.64
+	"turning heat" 3.0
+	"slowing resistance" 0.016
+	"steering flare sprite" "effect/remnant flare/medium"
+		"frame rate" 4
+	"steering flare sound" "plasma small"
+	description "这套高能耗转向系统将惊人的扭矩塞进了极其紧凑的空间之内。显然，遗民在推进动力学上的进步幅度远超其余人类。"
+
+outfit "Smelter-Class Steering"
+	category "Engines"
+	series "Engines"
+	index 03040
+	licenses
+		Remnant
+	"cost" 880000
+	thumbnail "outfit/large remnant steering"
+	"mass" 55
+	"outfit space" -55
+	"engine capacity" -55
+	"turn" 3184.5
+	"turning energy" 5.21
+	"turning heat" 6.2
+	"slowing resistance" 0.032
+	"steering flare sprite" "effect/remnant flare/large"
+		"frame rate" 3
+	"steering flare sound" "plasma medium"
+	description "尚不清楚遗民这些强劲的引擎系统究竟纯粹出于自主研发，还是部分借鉴了外星技术的启发。"
+
+
+
+# Hand to Hand
+
+outfit "Tuning Rifle"
+	category "Hand to Hand"
+	series "H2H"
+	index 03010
+	licenses
+		Remnant
+	cost 22000
+	thumbnail "outfit/remnant rifle"
+	"capture attack" 1.2
+	"capture defense" 1.8
+	"unplunderable" 1
+	"can jettison" 1
+	description "共振步枪利用高频声波破坏多数物种较脆弱的体内组织并使其液化。"
+
+
+
+# Unique
+
+outfit "Void Rifle"
+	category "Unique"
+	series "Functional Unique"
+	index 50
+	licenses
+		Remnant
+	cost 1000000
+	thumbnail "outfit/void rifle"
+	"capture attack" 20
+	"capture defense" 20
+	"energy consumption" 0.017
+	"unique" 1
+	"unplunderable" 1
+	"can jettison" 1
+	description "遗民在研究虚空精灵的早期曾制造过相当数量的此型武器；但自执政官禁止采集后便再未能新造。由于缺少新的触须原料，即便保养最得当的旧式虚空步枪也在数个世纪前劣化报废——毕竟这类武器虽坚固耐用，寿命却罕有超过十年的。正是凭借这种高效武器，早年遗民才得以守护避难所免受地面威胁侵害。"
+	description "	虚空步枪击发时会射出一道对神经系统极具麻痹效力的能量束。凭借可穿透墙体与障碍物的作用域，它是一种极其高效的单兵武器。"
+
+
+
+outfit "Void Sprite Parts"
+	plural "Void Sprite Parts"
+	category "Unique"
+	series "Non-Functional Unique"
+	index 20
+	cost 500
+	thumbnail "outfit/void sprite parts"
+	"flotsam sprite" "effect/void sprite parts/void sprite parts"
+	"mass" 1
+	"outfit space" -1
+	"flotsam chance" .5
+	"installable" -1
+	"unique" 1
+	description "这不多不少正是一立方米的虚空精灵组织样本。对遗民而言，它既意味着一场严峻事故，也蕴藏着令人敬畏的研究契机。"
+	description "	若处理得当，它对行家里手本应价值连城；可惜如今仅剩其中所含化合物的一点残留价值。"
+
+
+
+# Special
+
+outfit "Remnant License"
+	category "Licenses"
+	series "Licenses"
+	index 03010
+	thumbnail "outfit/remnant license"
+	description "除了充当便捷的敌我识别校验器、个人身份凭证与遗民技术购置许可外，这枚器物还设有可随调节发出清脆机械咔嗒声的活动部件——按特定顺序与节奏拨动时，竟能奏出出人意料的优美古典乐曲。"
+
+outfit "Remnant Capital License"
+	category "Licenses"
+	series "Licenses"
+	index 03020
+	thumbnail "outfit/remnant capital license"
+	description "这枚看似不起眼的小器物恰恰展现了遗民工程学的巧思：轻叩任一边缘便会发出一阵可传遍行星广阔地表的微弱嗡鸣，令获托核心技术的舰长一旦受困便可召唤附近巡逻队前来援手。"

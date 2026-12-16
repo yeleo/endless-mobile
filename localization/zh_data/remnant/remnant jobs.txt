@@ -1,0 +1,741 @@
+# Copyright (c) 2017 by Michael Zahniser
+# Copyright (c) 2018 by Zitchas
+# Copyright (c) 2022 by williaji
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+mission "Remnant: Bounty"
+	job
+	repeat
+	name "清剿受创的<npc model>赏金"
+	description "一艘重创受损的科拉斯战舰正潜藏在遗民空域内游弋。追踪并将其彻底摧毁，随后返回<planet>领取<payment>酬金。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Defense 2: done"
+		or
+			not "remnant: ssil vida active"
+			not "flagship planet: Ssil Vida"
+		random < 60
+	npc kill
+		government "Korath"
+		personality coward target uninterested marked waiting
+		system
+			distance 1 2
+		fleet
+			names "korath"
+			cargo 3
+			commodities "Food" "Clothing" "Metal" "Plastic" "Medical" "Heavy Metals"
+			variant
+				"Palavret (Crippled)"
+		dialog "你已成功击毁该艘科拉斯战舰。即刻返往<planet>核销领赏。"
+	on visit
+		dialog phrase "generic bounty hunting on visit"
+	on complete
+		payment 300000
+		dialog "一位遗民军官诚挚感谢你成功猎杀<npc>，并将事先约定的<payment>报酬拨付于你。"
+
+
+
+mission "Remnant: Bounty 2"
+	job
+	repeat
+	name "清剿滋事的<npc model>赏金"
+	description "一艘科拉斯战舰正在遗民疆域内四处骚扰生事。立即出发将其追猎击沉，完事后返往<planet>领取<payment>酬劳。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Salvage 4: offered"
+		or
+			not "remnant: ssil vida active"
+			not "flagship planet: Ssil Vida"
+		random < 50
+	npc kill
+		government "Korath"
+		personality heroic vindictive target uninterested waiting marked
+		system
+			distance 1 2
+		fleet
+			names "korath"
+			cargo 3
+			commodities "Food" "Clothing" "Metal" "Plastic" "Medical" "Heavy Metals"
+			variant
+				"Palavret (Hyperdrive)"
+		dialog "你已成功击毁该艘科拉斯战舰。即刻返往<planet>核销领赏。"
+	on visit
+		dialog phrase "generic bounty hunting on visit"
+	on complete
+		payment 400000
+		dialog "一名遗民军事长官为你顺利击毁科拉斯舰船<npc>致谢，随后将约定好的<payment>赏金交托与你。"
+
+
+
+mission "Remnant: Broken Jump Drive job"
+	name "护送损坏的跃迁引擎"
+	description "<planet>上的研究团队急需另一具损坏的跃迁引擎以继续推进当前攻关实验。"
+	job
+	repeat 4
+	to offer
+		has "Remnant: Broken Jump Drive 5: done"
+		or
+			not "remnant: ssil vida active"
+			not "flagship planet: Ssil Vida"
+			
+	source
+		government "Remnant"
+	destination
+		government "Remnant"
+		attributes outfitter
+		not attributes "remnant station"
+		not distance 0
+	on visit
+		dialog phrase "broken jump drive on visit"
+	on complete
+		outfit "Jump Drive (Broken)" -1
+		"remnant: broken jump drive count" ++
+		payment 300000
+		"reputation: Remnant" ++
+		"Remnant: Broken Jump Drive job: offered" --
+		dialog "该研究小组迅速卸下了那枚损坏的跃迁引擎，结算付给你<payment>后随即匆匆赶回实验室埋首研究去了。"
+
+
+
+mission "Remnant: Expanded Horizons Astral job"
+	job
+	repeat
+	name "前往<waypoints>的科考远征"
+	description "请确认船上装妥深空前沿移动实验室并驰赴<waypoints>采集一线观测数据，事毕携档案返回<destination>交呈。"
+	source
+		government "Remnant"
+	waypoint
+		not distance 0
+		not attributes "pleiades"
+		not attributes "tangled shroud"
+		not attributes "twilight"
+		not attributes "outer limits"
+		not attributes "beyond patir"
+		visited
+	to offer
+		has "Remnant: Expanded Horizons Astral 2: done"
+		not "Ka'het: Patir Mystery 35: done"
+		random < 50
+	on offer
+		require "Research Laboratory"
+	on waypoint
+		dialog "随舰学者支展开移动实验室并按计划采录下所需观测序列。片刻后，对方已将整理完备的数据刻写入一套高密度水晶体，通知你可以启程返航了。"
+	on complete
+		payment 500000
+		"reputation: Remnant" ++
+		dialog "刚一着陆地面，守候多时的研究员立即快步接走装有目标星系监测全录的数据水晶体，随即将事先核准的<payment>后勤资源补助拨发与你。"
+
+
+
+mission "Remnant: Expanded Horizons Astral job late"
+	job
+	repeat
+	name "前往<waypoints>的科考远征"
+	description "请确认船上装妥深空前沿移动实验室并驰赴<waypoints>采集一线观测数据，事毕携档案返回<destination>交呈。"
+	source
+		government "Remnant"
+	waypoint
+		not distance 0
+		not attributes "pleiades"
+		not attributes "inaccessible"
+		not attributes "tangled shroud"
+		not attributes "twilight"
+		not attributes "outer limits"
+	to offer
+		has "Remnant: Expanded Horizons Astral 2: done"
+		has "Ka'het: Patir Mystery 35: done"
+		random < 50
+	on offer
+		require "Research Laboratory"
+	on waypoint
+		dialog "随舰学者支展开移动实验室并按计划采录下所需观测序列。片刻后，对方已将整理完备的数据刻写入一套高密度水晶体，通知你可以启程返航了。"
+	on complete
+		payment 500000
+		"reputation: Remnant" ++
+		dialog "刚一着陆地面，守候多时的研究员立即快步接走装有目标星系监测全录的数据水晶体，随即将事先核准的<payment>后勤资源补助拨发与你。"
+
+
+
+mission "Remnant: Bounty 3"
+	job
+	repeat
+	name "清剿受损的拉诺埃雷克舰赏金"
+	description "一艘带伤游弋的科拉斯战舰正潜伏在遗民疆界内窥伺时机。追踪将其击沉销毁，然后返往<planet>核领<payment>奖金。"
+	source
+		government "Remnant"
+	to offer
+		# 0.9.13 Compatibility patch
+		or
+			has "Remnant: Cognizance 4: done"
+			has "Remnant: Cognizance 4: failed"
+		not "Remnant: Cognizance 4: aborted"
+		random < 40
+	npc kill
+		government "Korath"
+		personality heroic vindictive target uninterested waiting marked
+		system
+			distance 1 2
+		fleet
+			names "korath"
+			cargo 3
+			commodities "Food" "Clothing" "Metal" "Plastic" "Medical" "Heavy Metals"
+			variant
+				"Rano'erek (Crippled)"
+		dialog "你已成功击毁该艘科拉斯战舰。即刻返往<planet>核销领赏。"
+	on visit
+		dialog phrase "generic bounty hunting on visit"
+	on complete
+		payment 400000
+		dialog "一名遗民军事长官为你顺利击毁科拉斯舰船<npc>致谢，随后将约定好的<payment>赏金交托与你。"
+
+
+
+mission "Remnant: Bounty 4"
+	job
+	repeat
+	name "清剿肆虐的拉诺埃雷克舰赏金"
+	description "一艘悍然闯入遗民星域四处劫掠的科拉斯战舰正四出窜扰。猎杀并摧毁来敌，事成回赴<planet>结取<payment>报酬。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Cognizance 14: done"
+		random < 30
+	npc kill
+		government "Korath"
+		personality heroic vindictive target uninterested waiting marked
+		system
+			distance 1 2
+		fleet
+			names "korath"
+			cargo 3
+			commodities "Food" "Clothing" "Metal" "Plastic" "Medical" "Heavy Metals"
+			variant
+				"Rano'erek (Crippled)"
+		dialog "你已成功击毁该艘科拉斯战舰。即刻返往<planet>核销领赏。"
+	on visit
+		dialog phrase "generic bounty hunting on visit"
+	on complete
+		payment 500000
+		dialog "一名遗民军事长官为你顺利击毁科拉斯舰船<npc>致谢，随后将约定好的<payment>赏金交托与你。"
+
+
+
+mission "Remnant: Bounty 5"
+	job
+	repeat
+	name "肃清对地袭击编队赏金"
+	description "一艘科拉斯母舰正企图搜寻破坏我们在余烬荒原内的隐蔽前哨基地。即刻出击追踪，将其本体及随行携带的一切战斗机尽数肃清，完结后返回<planet>收取<payment>酬金。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Cognizance 29: done"
+		or
+			not "remnant: ssil vida active"
+			not "flagship planet: Ssil Vida"
+		random < 5
+	npc kill
+		government "Korath"
+		personality heroic vindictive target marked staying
+		system
+			attributes "ember waste"
+			not attributes "graveyard"
+			not attributes "twilight"
+		fleet
+			names "korath"
+			cargo 3
+			commodities "Food" "Clothing" "Metal" "Plastic" "Medical" "Heavy Metals"
+			variant
+				"Rano'erek (Ground Assault)"
+				"'olofez" 4
+		dialog "你已经成功全歼了那艘科拉斯母舰连同其配属战机编队。现在可以返回<planet>复命领赏了。"
+	on visit
+		dialog "虽已降落在<planet>，可那艘科拉斯战舰连同携带战机尚未全数消灭干净。请务必赶回去清扫净残敌再来交差。"
+	on complete
+		payment 400000
+		dialog "一位遗民军事将领深谢阁下英勇猎杀科拉斯母舰<npc>连同其全数附属战机，随手拨给你约妥之<payment>赏金。"
+
+
+
+mission "Remnant: Logistics Civil Engineering"
+	name "向<planet>运送民建物资"
+	description "<planet>上的土木工程人员急需这批<cargo>到位开工。本趟后勤调度补助为<payment>。"
+	cargo "remnant civil" 20 4 .1
+	job
+	repeat
+	to offer
+		not "remnant: ssil vida active"
+		has "Remnant: Logistics 1: done"
+		random < 51
+	source
+		government "Remnant"
+		not planet "Ssil Vida"
+	destination
+		government "Remnant"
+		not distance 0
+		not planet "Ssil Vida"
+		not planet "Esquiline"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		dialog "一位项目主管工程师仔细核验过运抵的<cargo>，随即签批结清你的<payment>酬金。"
+		payment
+		payment 10000
+
+
+
+mission "Remnant: Logistics Industrial Delivery"
+	name "向<planet>运送工业物资"
+	description "<planet>的基建工程队急等着这批<cargo>进场使用。本单核拨后勤调度补贴<payment>。"
+	cargo "remnant industrial" 20 4 .03
+	job
+	repeat
+	to offer
+		not "remnant: ssil vida active"
+		has "Remnant: Logistics 1: done"
+		"Remnant: Logistics Civil Engineering: done" >= 9
+		random < 76
+	source
+		government "Remnant"
+	destination
+		government "Remnant"
+		not distance 0
+		not planet "Ssil Vida"
+		not planet "Esquiline"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		dialog "一位驻场项目技师仔细检查过交接的<cargo>并核准结转了你的<payment>补助。"
+		payment
+		payment 15000
+
+
+
+mission "Remnant: Logistics Outfitter Delivery"
+	name "向<planet>运送精修部件"
+	description "<planet>装备厂的抢修地勤急须这批<cargo>零配件进行装配。后勤补助标准为<payment>。"
+	cargo "remnant outfitter repair" 20 3 .04
+	job
+	repeat
+	to offer
+		not "remnant: ssil vida active"
+		has "Remnant: Logistics 1: done"
+		has "license: Remnant"
+		"Remnant: Logistics Industrial Delivery: done" >= 9
+		random < 30
+	source
+		government "Remnant"
+	destination
+		government "Remnant"
+		not distance 0
+		not planet "Ssil Vida"
+		not planet "Esquiline"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		dialog "一名装备维修技师逐件检验确认了送达的<cargo>零件无误，随即签发了你的<payment>进款。"
+		payment
+		payment 30000
+
+
+
+mission "Remnant: Logistics Salvage Delivery"
+	name "向<planet>转运战利残骸物资"
+	description "将近期战场清扫打捞回收来的这批<cargo>送往<planet>的装备厂，交由专家剖析科研、修复翻新或熔炼再生。本单核定后勤补贴<payment>。"
+	cargo "remnant salvage" 5 4 .06
+	job
+	repeat
+	to offer
+		not "remnant: ssil vida active"
+		has "Remnant: Logistics 1: done"
+		has "license: Remnant Capital"
+		"Remnant: Logistics Outfitter Delivery: done" >= 9
+		random < 11
+	source
+		government "Remnant"
+	destination
+		government "Remnant"
+		not distance 0
+		not planet "Ssil Vida"
+		not planet "Esquiline"
+	on visit
+		dialog phrase "generic cargo on visit"
+	on complete
+		dialog "两名持枪执勤的装备修理技师仔细清点查核完这批<cargo>，点头签批了你的<payment>运费结算。"
+		payment 25000 300
+
+
+
+mission "Remnant: Rescue"
+	job
+	repeat
+	name "搜救行动：失联侦察舰"
+	description "<npc>在深入余烬荒原执行秘密侦察行动期间突发失去联络。火速前去搜救并护航助其平安返回<destination>。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Learn Sign Follow Up: offered"
+		random < 10
+	npc accompany save
+		system
+			attributes "ember waste"
+			not attributes "ka'het"
+			not attributes "graveyard"
+			not government "Remnant"
+			not near "Arculus" 3
+			near "Arculus" 30
+				"all wormholes"
+		personality derelict timid plunders
+		government "Remnant"
+		fleet
+			names "remnant"
+			variant
+				Starling
+			variant
+				Gull
+	on complete
+		"remnant: rescue missions" ++
+		payment 200000
+		dialog
+			"你的通讯器发出清响，提示一笔<payment>后勤资源补贴已拨至名下。"
+	on visit
+		dialog
+			"虽然你已返航落地，失联的<npc>却依然不见回归港内。"
+
+
+
+# The Rescue Dummy is meant to commit suicide as soon as possible on entering the randomized system.
+ship "Rescue Dummy"
+	# sprite "ship/behemoth"
+	attributes
+		category "Game Mechanics"
+		"heat dissipation" 1
+		"hull" 1
+		"mass" 10
+		"drag" 1
+		"automaton" 1
+		"energy generation" 1
+		"thrust" 30
+		"turn" 30
+	outfits
+		"Suicide Gun"
+	gun 0 0
+
+outfit "Suicide Gun"
+	category "Guns"
+	thumbnail "outfit/unknown"
+	"gun ports" -1
+	weapon
+		velocity 100
+		lifetime 10
+		reload 1
+		"blast radius" 900
+		"shield damage" 0.01
+		"hull damage" 1
+
+
+
+mission "Remnant: Rescue 1B"
+	job
+	repeat
+	name "搜救行动：失联侦察舰"
+	description "<npc>在深入余烬荒原执行秘密侦察行动期间突发失去联络。火速前去搜救并护航助其平安返回<destination>。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Learn Sign Follow Up: offered"
+		random < 1
+	npc kill
+		system
+			attributes "ember waste"
+			not attributes "ka'het"
+			not attributes "graveyard"
+			not government "Remnant"
+			not near "Arculus" 3
+			near "Arculus" 30
+				"all wormholes"
+		personality staying heroic nemesis unconstrained
+		government "Test Dummy"
+		fleet
+			names "remnant"
+			variant
+				"Rescue Dummy"
+		dialog
+			"刚驶入目标星系空域，船载雷达屏幕瞬间报出漫天飞舞的残骸断片回波——进一步光谱核查很快印证了最坏的噩耗：<npc>业已在激战中惨遭轰毁。尽管明知渺茫，你依然在碎片散落带之间死死盘旋搜寻生还者长达数小时，然而满腔希望终究随着分秒流逝一点点沉落归寂。"
+	on complete
+		"remnant: rescue missions" ++
+		payment 200000
+		dialog
+			"返航降落之后，你怀着极其沉重的心情通报了<npc>全员随船壮烈殉难的噩耗。在场遗民面现深深哀戚，但仍强撑礼节向你不辞劳苦寻回确讯表示诚挚感谢，并将应得的<payment>资源补贴交托于你。"
+	on visit
+		dialog
+			"虽然你已返航落地，失联的<npc>却依然不见回归港内。"
+
+
+
+mission "Remnant: Rescue 2"
+	job
+	repeat
+	name "搜救行动：失联科研打捞船"
+	description "<npc>在余烬荒原深处开展技术打捞回收作业期间意外音讯全无。迅速将其寻获并护送平安返回<destination>。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Learn Sign Follow Up: offered"
+		random < 10
+	npc accompany save
+		system
+			attributes "ember waste"
+			not attributes "ka'het"
+			not attributes "graveyard"
+			not government "Remnant"
+			not near "Arculus" 3
+			near "Arculus" 30
+				"all wormholes"
+		personality derelict timid plunders
+		government "Remnant"
+		fleet
+			names "remnant"
+			variant 7
+				Gull
+			variant 3
+				Starling
+			variant 3
+				Pelican
+	on complete
+		"remnant: rescue missions" ++
+		payment 300000
+		dialog
+			"你的通讯终端传来清脆提示音，告知已有<payment>后勤资源补助连同一封简短的官方致谢函一并划拨入账。"
+	on visit
+		dialog
+			"虽然你已返航落地，失联的<npc>却依然不见回归港内。"
+
+
+
+mission "Remnant: Rescue 2B"
+	job
+	repeat
+	name "搜救行动：失联科研打捞船"
+	description "<npc>在余烬荒原深处开展技术打捞回收作业期间意外音讯全无。迅速将其寻获并护送平安返回<destination>。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Learn Sign Follow Up: offered"
+		random < 3
+	npc kill
+		system
+			attributes "ember waste"
+			not attributes "ka'het"
+			not attributes "graveyard"
+			not government "Remnant"
+			not near "Arculus" 3
+			near "Arculus" 30
+				"all wormholes"
+		personality staying heroic nemesis unconstrained
+		government "Test Dummy"
+		fleet
+			names "remnant"
+			variant
+				"Rescue Dummy"
+		dialog
+			"刚驶入目标星系空域，船载雷达屏幕瞬间报出漫天飞舞的残骸断片回波——进一步光谱核查很快印证了最坏的噩耗：<npc>业已在激战中惨遭轰毁。尽管明知渺茫，你依然在碎片散落带之间死死盘旋搜寻生还者长达数小时，然而满腔希望终究随着分秒流逝一点点沉落归寂。"
+	on complete
+		"remnant: rescue missions" ++
+		payment 300000
+		dialog
+			"返航降落之后，你怀着极其沉重的心情通报了<npc>全员随船壮烈殉难的噩耗。在场遗民面现深深哀戚，但仍强撑礼节向你不辞劳苦寻回确讯表示诚挚感谢，并将应得的<payment>资源补贴交托于你。"
+	on visit
+		dialog
+			"虽然你已返航落地，失联的<npc>却依然不见回归港内。"
+
+
+
+mission "Remnant: Rescue 3"
+	job
+	repeat
+	name "搜救行动：失联补给运输船"
+	description "<npc>在余烬荒原前线补给航道奔波途中不幸脱离联络失去踪迹。务请尽快找出并护航带它安返<destination>。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Learn Sign Follow Up: offered"
+		random < 10
+	npc accompany save
+		system
+			attributes "ember waste"
+			not attributes "ka'het"
+			not attributes "graveyard"
+			not government "Remnant"
+			not near "Arculus" 3
+			near "Arculus" 30
+				"all wormholes"
+		personality derelict timid plunders
+		government "Remnant"
+		fleet
+			names "remnant"
+			variant 7
+				Pelican
+			variant 2
+				Gull
+	on complete
+		"remnant: rescue missions" ++
+		payment 300000
+		dialog
+			"你的通讯终端发出提示，收到一笔<payment>后勤资源补贴，随附着来自<npc>舰长个人的深切谢意。"
+	on visit
+		dialog
+			"虽然你已返航落地，失联的<npc>却依然不见回归港内。"
+
+
+
+mission "Remnant: Rescue 3B"
+	job
+	repeat
+	name "搜救行动：失联补给运输船"
+	description "<npc>在余烬荒原前线补给航道奔波途中不幸脱离联络失去踪迹。务请尽快找出并护航带它安返<destination>。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Learn Sign Follow Up: offered"
+		random < 3
+	npc kill
+		system
+			attributes "ember waste"
+			not attributes "ka'het"
+			not attributes "graveyard"
+			not government "Remnant"
+			not near "Arculus" 3
+			near "Arculus" 30
+				"all wormholes"
+		personality staying heroic nemesis unconstrained
+		government "Test Dummy"
+		fleet
+			names "remnant"
+			variant
+				"Rescue Dummy"
+		dialog
+			"刚驶入目标星系空域，船载雷达屏幕瞬间报出漫天飞舞的残骸断片回波——进一步光谱核查很快印证了最坏的噩耗：<npc>业已在激战中惨遭轰毁。尽管明知渺茫，你依然在碎片散落带之间死死盘旋搜寻生还者长达数小时，然而满腔希望终究随着分秒流逝一点点沉落归寂。"
+	on complete
+		"remnant: rescue missions" ++
+		payment 300000
+		dialog
+			"返航降落之后，你怀着极其沉重的心情通报了<npc>全员随船壮烈殉难的噩耗。在场遗民面现深深哀戚，但仍强撑礼节向你不辞劳苦寻回确讯表示诚挚感谢，并将应得的<payment>资源补贴交托于你。"
+	on visit
+		dialog
+			"虽然你已返航落地，失联的<npc>却依然不见回归港内。"
+
+
+
+mission "Remnant: Rescue 4"
+	job
+	repeat
+	name "失事求救信号：墓场星域"
+	description "塔台截获了自墓场星域深处断续传来的<npc>求救电讯。依循残存遥测信标坐标火速搜寻并协助助其脱险返回<destination>。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Learn Sign Follow Up: offered"
+		has "First Contact: Ka'het: Remnant 1B: offered"
+		random < 10
+	npc accompany save
+		system
+			attributes "graveyard"
+			not government "Remnant"
+			near "Nona" 20
+				"only unrestricted wormholes"
+		personality escort derelict heroic plunders
+		government "Remnant"
+		fleet
+			names "remnant"
+			variant 8
+				Albatross
+			variant 2
+				Ibis
+	on complete
+		"remnant: rescue missions" ++
+		payment 500000
+		dialog
+			"飞船刚稳妥降落，侥幸脱险的<npc>舰长早已经守候在你的泊位前亲自迎上深深致谢，感恩你将其一行自墓场星域的绝境深渊抢救脱困，临行前郑重送上一句真挚的赠言：“愿余烬为你长明燃烧。”"
+			"	没过多久，你的通讯仪响起提示，告知一笔<payment>专项后勤经费业已入账。"
+	on visit
+		dialog
+			"虽然你已返回太空港，求援的<npc>却并未随行归来。"
+
+
+
+mission "Remnant: Rescue 5"
+	job
+	repeat
+	name "搜救行动：终境失踪船只"
+	description "在终境星系周边空域担负前出警戒任务的<npc>近期彻底中止了回传例行报告。前往查明发生了什么变故，并尽快助其安返<destination>。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Learn Sign Follow Up: offered"
+		random < 10
+	npc accompany save
+		system
+			near "Terminus" 2
+		personality derelict timid plunders
+		government "Remnant"
+		fleet
+			names "remnant"
+			variant 6
+				Gull
+			variant 3
+				Starling
+	on complete
+		"remnant: rescue missions" ++
+		payment 500000
+		dialog
+			"劫后余生、原本一度绝望以为再无机会重睹余烬天光的那位<npc>舰长，早已经守候在场边迎上来深深致谢——甚至抢在你的个人终端叮咚响起通报入账<payment>补助津贴之前，先一步当面道出了发自肺腑的生还谢忱。"
+	on visit
+		dialog
+			"你已安然飞抵港坪，可至今仍未截获失联巡哨船半点回音。"
+
+
+mission "Remnant: Disable 1"
+	job
+	repeat
+	name "瘫痪遇困的达斯纳克世界舰"
+	description "一艘失去动力、孤立搁浅的达斯纳克世界舰滞留在波斯特维塔近旁一座新近打通连接的星系之中。鉴于其体内居住着海量无辜平民，我方特嘱只须击瘫该船即可，务求避免屠杀惨剧。完成后返航至<planet>，届时将予拨发<payment>作为后勤补贴。"
+	source
+		government "Remnant"
+	to offer
+		has "Remnant: Will Not Someone Please Think Of The Children: done"
+		not "Remnant: Disable 1: aborted"
+		not "Remnant: Disable 1: failed"
+		random < 5
+	npc disable save
+		government "Korath"
+		personality heroic target marked staying disables plunders
+		system
+			near "Vaticanus" 1
+		fleet
+			names "korath"
+			variant
+				"Kas'lor Ik 582 (Stranded)"
+		dialog "你已经成功击瘫那艘遇困抛锚的达斯纳克世界舰。可以返回<planet>复命了。"
+	on visit
+		dialog "你已降落回<planet>，然而那艘遇困漂泊的达斯纳克世界舰尚未被彻底瘫痪制伏。重返该处先行将其瘫痪，再行飞返交差。"
+	on abort
+		dialog "对于你中途放弃本项救援善举，遗民方面颇感费解困惑；对方平静告知此事将另调其他人手承接，但同时也含蓄提示今后遇到同类讲究克制分寸的敏感任务时，会优先指派别组行动。"
+	on fail
+		"reputation: Remnant" -= 250
+		dialog "你未能克制火控、最终导致这艘达斯纳克世界舰在炮火中彻底炸毁倾覆……这一惨痛结果绝不会令遗民满意……"
+	on complete
+		"remnant: disable and save count" ++
+		payment 2000000
+		dialog "一位遗民军务督政向你亲自道谢，感谢你以精准控制击瘫了达斯纳克世界舰<npc>而未滥伤平民性命，随后如约向你拨发了<payment>的后勤补贴。"

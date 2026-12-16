@@ -1,0 +1,1062 @@
+# Copyright (c) 2017 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+fleet "Small Remnant"
+	government "Remnant"
+	names "remnant"
+	cargo 2
+	commodities "Food" "Clothing" "Metal" "Plastic" "Medical" "Heavy Metals"
+	outfitters "Korath Exiles Remnant Donations" "Ka'het"
+	personality
+		disables heroic plunders appeasing secretive
+	variant 8
+		"Starling"
+	variant 6
+		"Starling (Heavy)"
+	variant 5
+		"Starling (Sniper)"
+	variant 4
+		"Starling (Hunter)"
+	variant 3
+		"Starling (Thrasher)"
+	variant 1
+		"Starling (Sniper)" 2
+	variant 1
+		"Albatross"
+	variant 1
+		"Albatross (Sniper)"
+	variant 1
+		"Albatross (Turret)"
+	variant 1
+		"Albatross (Heavy)"
+	variant 4
+		"Ibis"
+		"Petrel" 2
+		"Tern" 4
+	variant 4
+		"Ibis"
+		"Smew (Miner)" 2
+		"Tern" 4
+
+fleet "Large Remnant"
+	government "Remnant"
+	names "remnant"
+	cargo 2
+	commodities "Food" "Clothing" "Metal" "Plastic" "Medical" "Heavy Metals"
+	outfitters "Korath Exiles Remnant Donations" "Ka'het"
+	personality
+		disables heroic plunders appeasing secretive
+	variant 6
+		"Albatross"
+		"Starling" 2
+	variant 6
+		"Albatross (Sniper)"
+		"Starling (Sniper)" 2
+	variant 6
+		"Albatross (Turret)"
+		"Starling (Thrasher)" 2
+	variant 6
+		"Albatross (Heavy)"
+		"Starling (Heavy)" 2
+	variant 3
+		"Albatross"
+		"Starling (Hunter)" 2
+	variant 3
+		"Albatross (Sniper)"
+		"Starling (Hunter)" 2
+	variant 2
+		"Albatross"
+		"Albatross (Sniper)"
+	variant 2
+		"Albatross (Heavy)"
+		"Albatross (Turret)"
+	variant 2
+		"Albatross"
+		"Starling"
+		"Ibis"
+		"Petrel" 2
+		"Tern" 4
+	variant 2
+		"Albatross"
+		"Ibis" 2
+		"Tern" 8
+		"Petrel" 4
+	variant 4
+		"Ibis"
+		"Petrel" 2
+		"Tern" 4
+		"Starling" 4
+	variant 4
+		"Ibis" 3
+		"Petrel" 6
+		"Tern" 12
+		
+
+fleet "Remnant Transport"
+	government "Remnant"
+	names "remnant"
+	cargo 2
+	commodities "Food" "Clothing" "Metal" "Plastic" "Medical" "Heavy Metals"
+	outfitters "Korath Exiles Remnant Donations" "Ka'het"
+	personality
+		disables plunders coward appeasing mining harvests secretive
+	variant 10
+		"Gull"
+	variant 5
+		"Gull (Sniper)"
+	variant 4
+		"Gull (Support)"
+	variant 5
+		"Gull (Cargo)"
+	variant 5
+		"Gull (Bunks)"
+	variant 10
+		"Pelican"
+	variant 10
+		"Pelican"
+		"Gull" 2
+	variant 8
+		"Pelican"
+		"Starling" 2
+	variant 6
+		"Pelican"
+		"Gull" 2
+		"Starling" 2
+	variant 2
+		"Pelican" 3
+		"Albatross (Heavy)"
+	variant 2
+		"Pelican" 2
+		"Starling (Thrasher)" 2
+		"Starling (Sniper)"
+	variant 2
+		"Pelican"
+		"Starling (Hunter)" 2
+	variant 2
+		"Pelican"
+		"Ibis"
+		"Petrel" 2
+		"Tern" 4
+	variant 1
+		"Pelican"
+		"Gull" 2
+		"Ibis" 2
+		"Petrel" 4
+		"Tern" 8
+	
+
+fleet "Remnant Home Guard"
+	government "Remnant"
+	names "remnant"
+	cargo 2
+	commodities "Food" "Metal" "Plastic" "Heavy Metals"
+	outfitters "Korath Exiles Remnant Donations" "Ka'het"
+	personality
+		disables plunders appeasing mining harvests surveillance secretive
+	variant 20
+		"Tern" 1
+	variant 10
+		"Tern" 2
+	variant 10
+		"Smew" 1
+	variant 5
+		"Tern" 3
+	variant 5
+		"Petrel" 1
+		"Tern" 2
+	variant 5
+		"Petrel" 2
+		"Tern" 4
+	variant 3
+		"Smew (Miner)" 2
+	variant 2
+		"Smew (Runabout)"
+
+fleet "Remnant Decoy Defense"
+	government "Remnant"
+	names "remnant"
+	personality
+		staying heroic unconstrained
+	variant 10
+		"Albatross (Shield)"
+
+fleet "Light Remnant Defense"
+	government "Remnant"
+	names "remnant"
+	personality
+		staying heroic unconstrained
+	variant 10
+		"Starling" 2
+		"Starling (Heavy)" 2
+		"Starling (Sniper)" 2
+		"Starling (Hunter)" 2
+		"Starling (Thrasher)" 2
+	variant 10
+		"Starling (Heavy)" 4
+		"Starling (Sniper)" 6
+	variant 10
+		"Starling" 10
+	variant 10
+		"Starling (Heavy)" 10
+	variant 10
+		"Starling (Sniper)" 10
+	variant 10
+		"Starling (Heavy)" 5
+		"Starling (Hunter)" 5
+	variant 4
+		"Ibis" 5
+		"Tern" 20
+		"Petrel" 10
+
+fleet "Heavy Remnant Defense"
+	government "Remnant"
+	names "remnant"
+	personality
+		staying heroic unconstrained
+	variant 6
+		"Albatross (Shield)"
+		"Albatross" 3
+		"Starling" 6
+	variant 6
+		"Albatross (Shield)"
+		"Albatross (Sniper)" 3
+		"Starling (Sniper)" 6
+	variant 6
+		"Albatross (Turret)" 3
+		"Starling (Thrasher)" 6
+	variant 6
+		"Albatross (Heavy)" 3
+		"Starling (Heavy)" 6
+	variant 3
+		"Albatross" 3
+		"Starling (Hunter)" 6
+	variant 3
+		"Albatross (Sniper)" 3
+		"Starling (Hunter)" 6
+	variant 2
+		"Albatross" 3
+		"Albatross (Sniper)" 6
+	variant 2
+		"Albatross (Shield)"
+		"Albatross (Heavy)" 2
+		"Albatross (Turret)"
+	variant 4
+		"Albatross"
+		"Ibis" 4
+		"Petrel" 8
+		"Tern" 16
+
+phrase "remnant"
+	word
+		"伟岸"
+		"高耸"
+		"昏暮"
+		"迟暮"
+		"冰封"
+		"日照"
+		"宁静"
+		"森严"
+		"低垂"
+		"锐利"
+		"漫长"
+		"疲惫"
+		"太古"
+		"新生"
+		"赤红"
+		"翠绿"
+		"初生"
+		"遥远"
+		"古老"
+		"安详"
+		"永恒"
+		"苍灰"
+		"星照"
+		"月映"
+		"无垠"
+		"磐定"
+		"素白"
+		"玄黑"
+		"璀璨"
+		"阔朗"
+		"隐蔽"
+		"迷雾"
+		"暗影"
+		"沉黯"
+	word
+		" "
+	word
+		"山丘"
+		"歌谣"
+		"奇观"
+		"征途"
+		"要塞"
+		"微风"
+		"长路"
+		"时季"
+		"苍穹"
+		"洋海"
+		"余烬"
+		"尖塔"
+		"城邦"
+		"追忆"
+		"丝缕"
+		"晶格"
+		"锚定"
+		"光束"
+		"幽林"
+		"群山"
+		"深谷"
+		"坚垒"
+		"梦境"
+		"清风"
+		"风暴"
+		"固守"
+		"沧海"
+		"高塔"
+		"堡垒"
+		"柱石"
+		"矩阵"
+	word
+		" "
+	word
+		"起舞"
+		"飞跃"
+		"深潜"
+		"陨落"
+		"燃炽"
+		"微亮"
+		"近邻"
+		"彼岸"
+		"传唱"
+		"苏醒"
+		"重铸"
+		"初启"
+		"终结"
+		"重见"
+		"安息"
+		"失落"
+		"流变"
+		"生生"
+		"复原"
+		"长存"
+		"焕新"
+		"重生"
+		"飞升"
+		"凌霄"
+		"翱翔"
+		"恒久"
+		"不朽"
+		"坚毅"
+		"求索"
+		"明悟"
+
+phrase "remnant uncontacted"
+	word
+		"（对方发来一串你完全看不明白的未知手语电讯。）"
+		"（你听到一段短短的咏唱，大意是警告任何主动扫描行为都将被视为绝对敌意挑衅。）"
+		"“若你还珍视全人类的继续存续，切莫扫描我们的舰船。”一阵奇异的宛若旋律般的嗓音传来。"
+		"“如果你珍惜自己的身家性命，切勿扫描我等飞船。”对方的腔调仿佛在吟唱。"
+		"“我们极为看重自身隐秘行踪，面对任何扫描挑衅皆将以死相迎。”那道人声奇异地透出歌谣韵味。"
+		"“不要扫描我们的飞船，”有人用歌声向你发出警告。"
+
+phrase "remnant uncontacted"
+	word
+		"我正在"
+		"我们正在"
+	word
+		" "
+	word
+		"严密注视"
+		"冷静观察"
+		"仔细剖析"
+		"暗中监督"
+	word
+		" "
+	word
+		"你"
+		"你的一切举动"
+		"你的行止"
+	word
+		"."
+
+phrase "remnant uncontacted hostile"
+	word
+		"准备吃我的太空尘埃吧"
+		"你该上路了"
+		"现在就念完你的最后祷词"
+		"立刻滚出这片空域"
+	word
+		", "
+	word
+		"敌对舰船"
+		"星际海盗"
+		"阿尔法余孽"
+	word
+		"!"
+
+phrase "remnant uncontacted hostile"
+	word
+		"我"
+		"我友"
+		"我战友"
+		"我的直觉"
+	word
+		" "
+	word
+		"果然说中了"
+		"果然没有算错"
+		"早猜透了一切"
+	word
+		"."
+		"!"
+	word
+		"你根本"
+	word
+		"怀有敌意"
+		"居心叵测"
+		"是个阿尔法"
+	word
+		"!"
+
+phrase "remnant uncontacted hostile"
+	word
+		"（对方发来一段你无法破解的繁杂手语通讯，但显而易见绝不友善。）"
+		"（对方的手势比划得实在太快，你的通讯解码屏幕根本解析不过来完整动作。）"
+		"（看来此方星海此刻绝对不再欢迎你的造访。）"
+
+phrase "remnant friendly"
+	phrase
+		"remnant greetings"
+		"remnant preparations"
+		"remnant no scan"
+		"remnant secrecy"
+		"remnant outfit recommendations"
+		"remnant alien inquiry"
+		"remnant friendly cautions"
+
+phrase "remnant trusting"
+	phrase
+		"remnant greetings"
+		"remnant preparations"
+		"remnant scan"
+		"remnant secrecy"
+		"remnant outfit recommendations (trusted)"
+		"remnant alien inquiry"
+		"remnant friendly cautions"
+
+phrase "remnant greetings"
+	word
+		"你好"
+		"日安"
+		"谨此致意"
+	word
+		", "
+		" "
+	word
+		"朋友"
+		"战友"
+		"同胞"
+	word
+		"."
+		"!"
+
+phrase "remnant preparations"
+	word
+		"我差点丢了性命"
+		"好几艘敌船伏击了我的座舰"
+		"那趟差事真是险象环生"
+		"我们撞上了突发险情"
+		"这片空域竟冒出一大群科拉斯掠袭舰"
+		"我们面对着九死一生的生死关头"
+	word
+		" "
+	word
+		"上周"
+		"上个月"
+		"去年"
+	word
+		". "
+		"! "
+	word
+		"幸好"
+		"万幸"
+		"奇迹般地"
+	word
+		", "
+	word
+		"我"
+		"我的舰长"
+		"我们"
+	word
+		" "
+	word
+		"早已提前留足防备"
+		"早已暗中预作绸缪"
+	word
+		"全凭事先配妥了"
+	word
+		"内置隐身系统"
+		"一项隐秘绝密武装"
+		"强力高速引擎"
+		"每一名遗民理当备妥的保命退路"
+	word
+		"."
+		"!"
+
+phrase "remnant no scan"
+	word
+		"请"
+	word
+		" "
+	word
+		"千万不要"
+		"尽量别试图"
+	word
+		" "
+	word
+		"扫描"
+	word
+		" "
+	word
+		"我们。"
+		"我方舰船。"
+
+phrase "remnant no scan"
+	word
+		"轻率的扫描行为随时会召来杀身之祸。"
+		"未经准许的强行扫描绝对不受欢迎。"
+		"扫描我方舰艇的资格，是靠信任赢来的，而非任人妄为。"
+
+phrase "remnant scan"
+	word
+		"如果阁下愿意"
+		"倘若您方便协助"
+	word
+		" "
+	word
+		"你"
+	word
+		" "
+	word
+		"扫描一下"
+		"留神察看一番"
+		"帮着盯防留意"
+		"仔细检查一遍"
+	word
+		" "
+	word
+		"我的飞船。"
+		"我方舰船。"
+		"余烬荒原内的各处异状。"
+
+phrase "remnant scan"
+	word
+		"例行开展一次"
+		"认真执行一次"
+		"稳妥实施一次"
+	word
+		" "
+	word
+		"全传感器扫掠"
+		"空域筛查"
+		"彻查校验"
+		"扫描"
+	word
+		" "
+	word
+		"以排查"
+	word
+		" "
+	word
+		"偷渡潜入的搭便车客"
+		"贴附船壳的隐患物"
+		"身份不明的物体"
+		"安防漏洞与渗透隐患"
+		"潜伏暗藏的敌对分子"
+	word
+		" "
+	word
+		"是否附在我船体上"
+		"是否藏在各舰之上"
+		"是否正附着于所有来往船只"
+	word
+		" "
+	word
+		"确属"
+		"往往能带来"
+	word
+		" "
+	word
+		"极其有益帮助。"
+		"非常实用见效。"
+		"保障全盘安全的必要环节。"
+		"莫大感念谢意。"
+		"一道绝佳预防保险。"
+
+phrase "remnant secrecy"
+	word
+		"祸从口出，多言必败。"
+		"疏忽大意的一句闲谈足令战友丧命。"
+		"务必守口如瓶。"
+		"只要外界对我们的藏身之处毫不知情，便没有敌人能找上门狙杀我们。"
+		"敌人绝无法围剿连他们自己都不知道存在的目标。"
+		"恳请把关于我族行藏的一切情报烂在肚子最深处。"
+		"隐匿行踪本身就是世上最坚固的盾甲。"
+		"若有人问起，这片茫茫荒域里压根半个人也没有。"
+		"若外人打听，请转告这儿除了荒石什么可图之物都找不到。"
+
+phrase "remnant outfit recommendations"
+	word
+		"只要"
+	word
+		" "
+	word
+		"阁下已经获得"
+		"督政批给了你"
+		"长老们准许了你"
+		"本邦政府授予了你"
+	word
+		" "
+	word
+		"合法许可证"
+		"专属采购特许"
+		"采买本族前沿装备之正式核准"
+	word
+		", "
+	word
+		"我"
+		"我方各位行家"
+		"我军沙场老兵"
+		"我的挚友们"
+	word
+		" "
+	word
+		"都会诚恳建议"
+		"一致力荐你"
+	word
+		" "
+	word
+		"买下"
+		"换装"
+		"配齐"
+		"加装"
+		"给座船全面列装"
+	word
+		" "
+	phrase
+		"remnant inhibitor cannon"
+		"remnant thrasher cannon"
+		"remnant emp torpedo bay"
+		"remnant salvage scanner"
+	word
+		" "
+	word
+		"它们堪称同级最优，绝不负盛名！"
+		"绝对值得亲自上阵体验一番！"
+		"绝对强出老家空域那些粗陋老式装备无数筹！"
+
+phrase "remnant outfit recommendations (trusted)"
+	word
+		"既然"
+	word
+		" "
+	word
+		"阁下已经获得"
+		"督政批给了你"
+		"长老们准许了你"
+		"本邦政府授予了你"
+	word
+		" "
+	word
+		"合法许可证"
+		"专属采购特许"
+		"全面配装我方绝密科技装备之特许"
+	word
+		", "
+	word
+		"我"
+		"我方各位行家"
+		"我军沙场老兵"
+		"我的挚友们"
+		"我们"
+	word
+		" "
+	word
+		"都会诚恳建议"
+		"一致力荐你"
+	word
+		" "
+	word
+		"换装"
+		"配齐"
+		"加装"
+		"给座船全面列装"
+	word
+		" "
+	phrase
+		"remnant inhibitor cannon"
+		"remnant thrasher cannon"
+		"remnant emp torpedo bay"
+		"remnant salvage scanner"
+	word
+		" "
+	word
+		"它们堪称同级最优，绝不负盛名！"
+		"绝对值得亲自上阵体验一番！"
+		"绝对稳压先祖故土里那些老货色不止一头！"
+
+phrase "remnant inhibitor cannon"
+	word
+		"若干门"
+		"那些"
+		"我军自研的"
+	word
+		"抑制者高频脉冲炮。"
+	word
+		"它们"
+		"那批利器"
+	word
+		" "
+	word
+		"能够"
+		"足以轻易"
+	word
+		" "
+	word
+		"精准扰乱破坏"
+		"生生压制瘫痪"
+		"大幅迟滞减缓"
+	word
+		" "
+	word
+		"敌舰主推进器"
+		"锁定目标姿态转向阵"
+		"任何企图跑路飞船的引擎出力"
+	word
+		" "
+	word
+		"令他们连加力逃窜的空档都抽不出来"
+		"令对方彻底陷入绝境毫无半分生还指望"
+	word
+		"."
+		"!"
+
+phrase "remnant thrasher cannon"
+	word
+		"寥寥几门"
+		"几门"
+		"若干门"
+	word
+		" "
+	word
+		"脱粒者高频速射炮"
+		"脱粒者火炮"
+		"脱粒者高频速射炮塔"
+	word
+		". "
+	word
+		"若是对比"
+		"要放在一起对照比照"
+	word
+		" 你们常用的能量脉冲炮，"
+	word
+		"它们的温控效率要高得多"
+		"装上我军火炮绝对能帮你轰出更加骇人毁灭总伤"
+		"虽说瞬时费电高出一截，然则换来的散热轻松度及超高杀伤可完全物超所值"
+		"诚然造价稍显得金贵不菲，但论起实战猛烈摧毁破坏力绝对遥遥领先"
+		"体积虽略大，但威力更强且发热量更低"
+		"它们堪称一支不可轻视的战力"
+	word
+		"."
+		"!"
+
+phrase "remnant emp torpedo bay"
+	word
+		"一具电磁脉冲鱼雷发射舱。"
+	word
+		"只需一发命中，它便能"
+		"只需发出一枚，即"
+		"仅仅一发爆雷也就"
+	word
+		" "
+	word
+		"足以轻易"
+		"能够"
+	word
+		" "
+	word
+		"精准扰乱破坏"
+		"生生压制瘫痪"
+		"耗尽"
+	word
+		" "
+	word
+		"敌舰主控各路电气电路"
+		"目标的蓄电池电量"
+		"敌舰的护盾"
+		"目标的推进引擎"
+	word
+		"."
+		"!"
+
+phrase "remnant salvage scanner"
+	word
+		"一两台"
+		"一整打"
+		"若干门"
+	word
+		"残骸打捞精密扫描仪。"
+	word
+		"它将装备扫描与战术扫描功能集成在同一单元之内"
+		"比起拆分开来的独立型号，我们的综合扫描仪性能要强大得多"
+		"它的有效扫描距离比你们的装备扫描仪更远"
+		"这类设备扫描速率极快"
+		"这简直是打捞掠夺时的必备利器"
+	word
+		"."
+		"!"
+
+phrase "remnant alien inquiry"
+	word
+		"你可曾风闻听说过"
+		"你可清楚了解"
+		"你掌握了多少情报"
+	word
+		"关于"
+	word
+		"那群"
+		"那些"
+	word
+		" "
+	word
+		"奎尔格人"
+		"帕格人"
+		"海族人"
+		"远居在西方极远疆域的那支联盟"
+	word
+		"? "
+	phrase
+		"remnant friendly (aliens!)"
+		"remnant friendly (aliens?)"
+	replace
+		"those Coalition" "that Coalition"
+
+phrase "remnant friendly (aliens!)"
+	word
+		"他们看起来颇为强悍"
+		"他们看起来相当脆弱"
+		"也许我们应该试着与他们建立联系"
+		"我认为他们十分危险"
+		"我看他们似乎颇为友善"
+		"我想他们或许值得信任"
+		"我很想拆解研究他们的技术"
+		"真想亲自驾驶一艘他们的舰船"
+		"我至今还未曾亲眼见过他们"
+		"不知诸位督政是否早已察觉他们的存在"
+	word
+		"."
+		"!"
+
+phrase "remnant friendly (aliens?)"
+	word
+		"他们真有那么强吗"
+		"他们当真如此不堪一击吗"
+		"他们对外来者友善吗"
+		"他们是否怀有敌意"
+		"他们的实力究竟达到何种程度"
+		"真要交手的话，夺取他们舰船的胜算有多大"
+		"你们的政府是否已与他们有过正式接触"
+		"费尽心思去获取他们的技术是否值得"
+	word
+		"?"
+
+phrase "remnant friendly cautions"
+	word
+		"千万万分小心提防"
+		"提高警觉"
+		"保持戒备"
+	word
+		"防着点那些"
+	word
+		"星海四处流窜的阿尔法叛军"
+		"在你们星域活动的海盗"
+		"科拉斯掠袭舰"
+		"科拉斯人"
+	word
+		"."
+		"!"
+	word
+		" "
+	word
+		"可千万别一不留神把命白白交代在外面"
+		"撞上他们绝不会有什么好事收场"
+		"无论何处行船时刻备齐靠谱重火力武器总能防身救急"
+		"一旦陷入危险处境，我们还有具备隐身能力的舰船可供脱离"
+	word
+		"."
+		"!"
+
+phrase "remnant hostile"
+	word
+		"（通讯频道里流出的手势极其繁复深奥，寻常外人根本无法识读一字——不过光凭那股森寒敌意也足够断定他们眼下对你绝不友好。）"
+
+phrase "remnant hostile"
+	word
+		"显而易见，"
+		"看这架势，"
+		"依我看，"
+	word
+		"你简直就是"
+	word
+		"毫无两样地等同于"
+		"像极了"
+		"正如同"
+	word
+		" "
+	word
+		"是个阿尔法"
+		"一名科拉斯恶徒"
+	word
+		". "
+	word
+		"真令人遗憾惋惜"
+		"愿你葬身火海"
+		"你竟背叛了我们"
+		"你欺骗了我们"
+		"你辜负了我们的信任"
+	word
+		"."
+		
+phrase "remnant hostile"
+	word
+		"我"
+		"我们"
+	word
+		"原本一直以为"
+	phrase
+		"remnant hostile (we were)"
+		"remnant hostile (you were)"
+	word
+		". "
+	word
+		"你为何要如此行事"
+		"你失心疯了吗"
+		"我们可有何处冒犯过你"
+	word
+		"?"
+
+phrase "remnant hostile (we were)"
+	word
+		"我们曾是"
+	word
+		"朋友"
+		"生死战友"
+		"同胞"
+		"良善守信之人"
+		"并肩搭档"
+		"志同道合的盟友"
+
+phrase "remnant hostile (you were)"
+	word
+		"你原本"
+	word
+		"并不像那伙残暴阿尔法"
+		"不似那些贪婪的星际海盗"
+		"绝非冷血敌对分子"
+		"和善可亲、值得交往"
+		"良善守信之人"
+		"一名可信赖的忠实搭档"
+		"我族信赖的真挚盟友"
+
+
+
+shipyard "Remnant"
+	"Starling"
+	"Gull"
+	"Albatross"
+	"Ibis"
+	"Pelican"
+	"Petrel"
+	"Smew"
+	"Tern"
+
+shipyard "Remnant Puffin"
+	"Puffin"
+
+shipyard "Remnant Salvage Ships"
+	"'olofez"
+
+
+
+outfitter "Remnant"
+	"Inhibitor Cannon"
+	"Thrasher Cannon"
+	"Thrasher Turret"
+	"Point Defense Turret"
+	"Crystal Capacitor"
+	"Millennium Cell"
+	"Epoch Cell"
+	"Aeon Cell"
+	"Thermoelectric Cooler"
+	"EMP Torpedo"
+	"EMP Torpedo Bay"
+	"EMP Torpedo Storage Bay"
+	"Emergency Ramscoop"
+	"Quantum Key Stone"
+	"Anvil-Class Engine"
+	"Crucible-Class Thruster"
+	"Forge-Class Thruster"
+	"Smelter-Class Thruster"
+	"Crucible-Class Steering"
+	"Forge-Class Steering"
+	"Smelter-Class Steering"
+	"Outfits Expansion"
+	"Cargo Expansion"
+	"Small Bunk Room"
+	"Bunk Room"
+	"Local Map"
+	"Hyperdrive"
+	"Scram Drive"
+	"Fuel Pod"
+	"Cargo Scanner"
+	"Outfit Scanner"
+	"Tuning Rifle"
+	"Salvage Scanner"
+
+outfitter "Remnant Core"
+	"Crystal Capacitor"
+	"Millennium Cell"
+	"Thermoelectric Cooler"
+	"Emergency Ramscoop"
+	"Quantum Key Stone"
+	"Anvil-Class Engine"
+	"Crucible-Class Thruster"
+	"Crucible-Class Steering"
+	"Hyperdrive"
+	"Fuel Pod"
+	"Tuning Rifle"
+	"Salvage Scanner"
+	"EMP Torpedo"
+
+outfitter "Remnant Salvage"
+	"Generator (Furnace Class)"
+	"Small Heat Shunt"
+	"Systems Core (Small)"
+	"Thruster (Asteroid Class)"
+	"Thruster (Planetary Class)"
+	"Steering (Asteroid Class)"
+	"Steering (Planetary Class)"
+	"Fire-Lance"
+
+outfitter "Void Sprite Parts"
+	"Void Sprite Parts"

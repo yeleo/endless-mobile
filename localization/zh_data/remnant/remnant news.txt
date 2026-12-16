@@ -1,0 +1,384 @@
+# Copyright (c) 2020 by Zitchas
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+
+phrase "00-07"
+	word
+		"00"
+		"01"
+		"02"
+		"03"
+		"04"
+		"05"
+		"06"
+		"07"
+
+
+
+phrase "0-F"
+	word
+		"0"
+		"1"
+		"2"
+		"3"
+		"4"
+		"5"
+		"6"
+		"7"
+		"8"
+		"9"
+		"A"
+		"B"
+		"C"
+		"D"
+		"E"
+		"F"
+
+
+
+phrase "00-1F"
+	word
+		"0"
+		"1"
+	phrase
+		"0-F"
+
+
+
+phrase "A group of"
+	word
+		"这"
+	word
+		"一对"
+		"几名"
+		"一伙"
+		"一小队"
+		"一组"
+		"一家"
+		"一群"
+		"一拨"
+		"一小群"
+		"十余名"
+		"一大群"
+	word
+		"同行的"
+
+
+
+phrase "Indeterminate"
+	word
+		"寥寥数名"
+		"几名"
+		"一些"
+		"许多"
+		"众多"
+	word
+		" "
+
+
+
+phrase "Amount of Remnant"
+	phrase
+		"A group of"
+		"Indeterminate"
+	word
+		"遗民"
+
+
+news "remnant security advisory"
+	location
+		government "Remnant"
+	name
+		word
+			"星系安全"
+			"本区"
+			"星系"
+			"防务"
+		word
+			" "
+		word
+			"通告"
+			"动态"
+			"威胁警讯"
+	message
+		word
+			`"`
+		word
+			"侦测到科拉斯舰队将在"
+		word
+			"${00-07}天"
+		word
+			" "
+		phrase
+			"00-1F"
+		word
+			"小时后抵近。威胁等级 S-"
+		word
+			"2"
+			"3"
+		phrase
+			"0-F"
+		word
+			"."
+		word
+			`"`
+	message
+		word
+			`"`
+		word
+			"侦测到科拉斯单舰将在"
+		word
+			"${00-07}天"
+		word
+			" "
+		phrase
+			"00-1F"
+		word
+			"小时后抵近。威胁等级 S-"
+		word
+			"4"
+			"5"
+		phrase
+			"0-F"
+		word
+			"."
+		word
+			`"`
+	message
+		word
+			`"`
+		word
+			"巡逻"
+			"打捞"
+			"警戒"
+			"攻击"
+			"侦察"
+			"护航"
+			"诱饵"
+		word
+			" "
+		word
+			"飞翼"
+			"鹰爪分队"
+			"联队"
+		word
+			" "
+		phrase
+			"0-F"
+		phrase
+			"0-F"
+		phrase
+			"0-F"
+		word
+			" "
+		word
+			"请准备"
+			"请就绪待命"
+			"请保持待命"
+			"请待令"
+		word
+			" "
+		word
+			"离港"
+			"出击"
+			"投入接敌"
+		word
+			"."
+		word
+			`"`
+	message
+		word
+			`"`
+		word
+			"所有打捞回收舰船立即升空入轨，接应来袭的科拉斯敌船。"
+			"当前星系威胁评级维持不变。"
+			"请持续维持常规战备警戒状态。"
+			"通知全部出港航船保持武器系统处于热备击发态。"
+			"提示全体出港航船留意近空或潜伏敌对舰只。"
+			"请及时更新各舰敌我识别参数，并复验电子加密密钥。"
+			"提醒全体人员每次启动主控程序时，逐项核查选择性敌我识别广播机能是否完好。"
+		word
+			`"`
+
+
+
+news "remnant incomprehensible"
+	location
+		government "Remnant"
+	name
+		word
+			"太空港大厅"
+			"装卸码头"
+			"公共食堂"
+			"停机坪"
+			"接驳船坞"
+			"太空港侧巷"
+			"太空港长廊"
+	message
+		phrase
+			"Amount of Remnant"
+		word
+			"正打着手语，"
+			"正比划着手势，"
+		word
+			"飞快地"
+			"平静沉着地"
+			"悠闲从容地"
+			"缓慢稳重地"
+			"字斟句酌地"
+			"仔细小心翼翼地"
+			"精确利落地"
+			"锐利果断地"
+			"敏捷爽利地"
+			"大开大合地"
+			"全神贯注地"
+			"一丝不苟地"
+			"长篇累牍地"
+			"含混晦涩地"
+			"敏捷爽利地"
+			"匆匆忙忙地"
+			"急躁潦草地"
+			"突兀生硬地"
+			"即兴随机地"
+		word
+			"传意给"
+		word
+			"彼此"
+			"另一名遗民"
+			"其他几位遗民"
+			"问讯柜台后值守的遗民"
+			"一名码头搬运工"
+			"站在视线死角看不见的某人"
+		word
+			". "
+		word
+			"你完全无法"
+		word
+			"辨认"
+			"摸清"
+			"理解"
+			"领会"
+		word
+			"他们此刻正在"
+		word
+			"诉说些什么"
+			"沟通什么要事"
+			"传达何等细节"
+			"探讨何类话头"
+		word
+			"."
+
+
+
+news "remnant cafeteria"
+	location
+		government "Remnant"
+	name
+		word
+			"太空港大厅"
+			"公共食堂"
+			"大餐厅"
+			"自助餐堂"
+			"伙食配膳室"
+			"饮食间"
+			"配餐窗口"
+		
+	message
+		phrase
+			"Amount of Remnant"
+		word
+			" "
+		word
+			"正在厨房出餐窗前领取堆得满满当当的食物托盘"
+			"围坐在一处气氛和煦地共享一大顿丰盛佳肴"
+			"在摆满刚用罢的庞大餐碟桌旁惬意放松休息"
+			"正一边大口吃着丰盛伙食，一边相互急速打着手语交流"
+			"正一边津津有味嚼着大盘餐点，一边埋首翻检研究手头报告"
+			"正一边吃着厚实工作餐，一边凝神对着桌中漂浮的全息影像推演探讨"
+		word
+			"."
+
+
+
+news "remnant comprehensible"
+	location
+		government "Remnant"
+	to show
+		has "remnant: sign studies complete"
+	name
+		word
+			"太空港大厅"
+			"装卸码头"
+			"公共食堂"
+			"停机坪"
+			"接驳船坞"
+			"太空港侧巷"
+			"太空港长廊"
+	message
+		phrase
+			"Amount of Remnant"
+		word
+			"正打着手语，"
+			"正比划着手势，"
+		word
+			"飞快地"
+			"平静沉着地"
+			"悠闲从容地"
+			"缓慢稳重地"
+			"字斟句酌地"
+			"仔细小心翼翼地"
+			"精确利落地"
+			"锐利果断地"
+			"敏捷爽利地"
+			"大开大合地"
+			"全神贯注地"
+			"一丝不苟地"
+			"长篇累牍地"
+			"含混晦涩地"
+			"敏捷爽利地"
+			"匆匆忙忙地"
+			"急躁潦草地"
+			"突兀生硬地"
+			"即兴随机地"
+		word
+			"传意给"
+		word
+			"彼此"
+			"另一名遗民"
+			"其他几位遗民"
+			"问讯柜台后值守的遗民"
+			"一名码头搬运工"
+			"站在视线死角看不见的某人"
+		word
+			". "
+		word
+			"仅从这个偏斜视角望过去，"
+			"背对着你的方向又没转身照面，"
+		word
+			"你全部只能"
+			"你能勉强"
+		word
+			"辨认"
+			"捕捉到"
+			"看得出"
+			"分辨清"
+		word
+			"的意思是，大伙正在"
+		word
+			"讨论最近那桩前线残骸打捞行动细节"
+			"商量午休饭点该如何聚餐打发"
+			"激烈争辩某套星舰推进引擎的推进效率公差"
+			"窃窃谈论一位从余烬荒原之外远道闯进来的陌生来客"
+		word
+			"."
