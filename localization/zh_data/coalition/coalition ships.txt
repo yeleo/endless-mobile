@@ -122,7 +122,7 @@ ship "Arach Freighter"
 	explode "small explosion" 15
 	explode "medium explosion" 15
 	"final explode" "final explosion medium"
-	description "蛛族民用货船那身铜墙铁壁般坚固耐用的船壳早已在盟内传为传奇佳话。经常可见某个多子多孙的大家族干脆直接把一艘跑到极限年限、再也飞不动太空的退役老货船吊回陆地略加改造，当场充作遮风挡雨的家族大宅！哪怕置身狂暴风沙酸雨肆虐之恶劣外星荒野，这帮老硬骨头改出的“飞船老宅”照旧能稳稳伫立好几百年不用怎么大修。"
+	description "蛛族货舰船体以耐用著称——大家族常将退役货船迁至陆地充作居宅，哪怕在酷烈环境下历经数百年亦无需多少翻修。"
 
 ship "Arach Freighter" "Arach Freighter (Miner)"
 	outfits
@@ -197,7 +197,7 @@ ship "Arach Hulk"
 	explode "large explosion" 30
 	explode "huge explosion" 10
 	"final explode" "final explosion large"
-	description "崇尚务实致用的蛛族骨子里始终奉行“极致功能本身即是最高美学”——而放眼全族船谱，再没有哪款造物比外形蠢笨丑陋却实用到了极点的“蛛族重型散货巨舰”更能诠释这份铁律：船身两侧挂载着多组可迅捷拆卸分离的独立巨型货荚，哪怕船长赶着赶下一趟死线工期，靠港后只消短短几分钟工夫便能整体剥离旧荚换装满舱新荚，拔锚就走半秒不误。"
+	description "蛛族奉实用效能为至高美学，其中最典型者莫过于造型奇丑却无比实用的“蛛族重型散货巨舰”：船侧挂载的可拆式货荚能在数分钟内于地面港埠整批替换，极大缩短急航停港耗时。"
 
 ship "Arach Hulk" "Arach Hulk (Miner)"
 	outfits
@@ -272,7 +272,7 @@ ship "Arach Spindle"
 	explode "medium explosion" 20
 	explode "large explosion" 20
 	"final explode" "final explosion large"
-	description "如果说满载巨荚状态的蛛族巨舰活像一头步履蹒跚、蠢重得令人生厌的工业怪兽，一旦卸载剥离掉两侧外挂巨型货荚，“纺锤轻型勤务船”立刻便蜕变成一艘灵活矫健得判若两船的快艇！奈何失了货荚之后其肚腹空间少得可怜——是以寻常商队编队里若还能瞥见单飞跑路的纺锤船，多半只可能是正空腹急赶往下一站直接套上待装新货荚。"
+	description "蛛族巨舰满载时笨重难驯，卸除两侧货荚后便化作极其灵巧的“纺锤轻型勤务船”；因载重微薄，商队带上纺锤船多半旨在赴目的港直接吊挂预装满货的货荚。"
 
 ship "Arach Spindle" "Arach Spindle (Miner)"
 	outfits
@@ -458,7 +458,7 @@ ship "Heliarch Breacher"
 	explode "medium explosion" 40
 	explode "large explosion" 20
 	"final explode" "final explosion medium" 1
-	description "“执政官团破阵战舰”或许并非我方阵中皮最厚实耐揍的钢铁堡垒，然而它那股令敌人防不胜防的高速前冲爆发力，配上一身以同等体积论可谓极其凶猛骇人的火炮阵，活脱脱就是为高速掠袭俯冲强攻量身定制的绝佳空中刺刀。"
+	description "执政官团破阵战舰或许并非最耐重击的钢铁壁垒，但凭同级中出众的前向极速与强猛火力，正是高速掠袭作战的绝佳利刃。"
 
 ship "Heliarch Breacher" "Heliarch Breacher (Ions)"
 	outfits
@@ -585,7 +585,7 @@ ship "Heliarch Hunter"
 	explode "large explosion" 25
 	explode "huge explosion" 5
 	"final explode" "final explosion large" 1
-	description "虽则在漫长太平岁月里“执政官团猎手巡洋舰”绝大多数时候无非充当些枯燥的日常星域巡弋警车，然追根溯源，它的诞生意旨本就是为了快马加鞭死咬追缉法外狂徒、第一时间将逆贼绳之以法。"
+	description "虽如今太平年月里“执政官团猎手巡洋舰”多充日常巡逻舰，其最初研发目的却是高速追截缉拿乱党。"
 
 ship "Heliarch Hunter" "Heliarch Hunter (Burst Fire)"
 	outfits
@@ -965,8 +965,8 @@ ship "Heliarch Judicator"
 	explode "large explosion" 20
 	explode "huge explosion" 10
 	"final explode" "final explosion large" 1
-	description "昔年同夸格族死磕正酣的惨烈战争年景里，联合体上下满脑子只想砸锅卖铁造出最皮厚抗揍、火力最狂暴的无敌重战列舰，区区单座弱不禁风的轻型舰载战机根本排不上号。然时至今日，随着联合体高能护盾阵列与舰体材料刚度双双取得跨代突进，兵工局总算重新试水重启重型载机研发计划——而巍峨如山岳般的“执政官团裁决无畏舰”，正是为了承载运送这批新生空中利剑而横空出世。"
-	description "	除却腹舱内并排塞下多达六个宽阔舰载机库停位外，裁决无畏舰同时兼具惊人的官兵住舱容积及远超寻常主力战舰之庞大货舱净重——由此顺理成章客串充当起跨星海兵员投送兼战地重装补给的多面手后勤巨擘。"
+	description "当年与夸格族浴血鏖战之时，联合体一心造出最厚重抗打的主力巨舰，轻型载机完全排不上用场。如今随着护盾矩阵与舰体刚度突飞猛进，执政官团终于重启了舰载机实验——执政官团裁决无畏舰便是为此类新生战机打造的移动母舰。"
+	description "	除六个战机泊位外，裁决无畏舰亦具备可观的乘员舱与远胜其余执政官战舰的货仓，从而兼任兵员物资重型投送舰。"
 
 ship "Heliarch Judicator" "Heliarch Judicator (Attractor)"
 	outfits
@@ -1138,7 +1138,7 @@ ship "Heliarch Neutralizer"
 	explode "medium explosion" 40
 	explode "large explosion" 20
 	"final explode" "final explosion medium" 1
-	description "作为联合体漫漫星疆里见光度最高的制式街头铁骑，“执政官团压制炮舰”从骨子里便是照着精准够用的务实标准造出来的——不求单挑瞬间撕碎敌人，只求咬住压制住任何可疑目标的全部退路、牢牢拖死在战场直到大批主力援兵呼啸合围赶至。"
+	description "作为最常见的执政官巡逻舰，执政官团压制炮舰足以牢牢牵制敌舰，直至援军舰队抵临。"
 
 ship "Heliarch Neutralizer" "Heliarch Neutralizer (Missile)"
 	outfits
@@ -1273,7 +1273,7 @@ ship "Heliarch Punisher"
 	explode "large explosion" 40
 	explode "huge explosion" 20
 	"final explode" "final explosion large" 1
-	description "单比绝对体积威压抑或硬钢巅峰爆发输出，固然尚未必能稳压当年所欲抗衡之夸格古战舰一头；偏偏“执政官团惩戒战列舰”胜在全能百搭且顽强抗揍到了令人发指的境地！坊间更盛传执政官团暗地里密藏着一小批当年缴获封存的夸格原装“天矛聚能粒子炮塔”绝密库存——只待生死存亡大战重燃一日，便悉数插上惩戒战列舰的背脊决战苍穹！"
+	description "单论舰体规模与火力，或许仍略逊于设计用来对抗的夸格巨舰，但执政官团惩戒战列舰极其全面且抗毁伤能力惊人。外界相传执政官团暗藏着一批昔年缴获的夸格天矛，一旦大战再起便会直接加装上舰。"
 
 ship "Heliarch Punisher" "Heliarch Punisher (Burst Fire)"
 	outfits
@@ -1500,9 +1500,9 @@ ship "Heliarch Pursuer"
 	gun 0 -35.5
 	explode "tiny explosion" 20
 	explode "small explosion" 10
-	description "偶或遇上哪位在空战全息模拟舱里杀出惊艳战绩的军校天之骄子，执政官学院教官便会破例赐予他独驾单舰纵横试飞的殊荣——那正是娇小敏捷的“执政官团追猎护卫舰”。"
-	description "	单论抗打击能力固然算不得联合体舰载战斗机群中最皮糙肉厚的一员，偏偏这套出自基梅克鬼才工匠之手的小巧机体制造成本极其平易近人，更夸张的是全速狂飙起来居然连联合体任何一条现役星舰都只能望其尾焰生叹！"
-	description "	护卫舰载机机体狭小未装超空间跃迁引擎——除非你的随行主舰队里配有专门挂载舰载战机的航母停泊甲板，否则决无法直接携带此类机艇远航跃迁。"
+	description "偶尔若某名执政官学院学员在模拟格斗中成绩斐然，便可能获准亲自驾驭专属座机出战——那便是“执政官团追猎护卫舰”。"
+	description "	虽然抗打击韧性逊于联合体其余舰载战机，但这款基梅克构型造价低廉，且极速航行之下足令联合体任何现役飞船望尘莫及。"
+	description "	战机并未装配超空间引擎。若麾下主力舰队中无配备停机甲板之航母，便无法随舰携行战机远征。"
 
 ship "Heliarch Pursuer" "Heliarch Pursuer (Scrappy)"
 	outfits
@@ -1560,8 +1560,8 @@ ship "Heliarch Rover"
 	gun -5 -30
 	explode "tiny explosion" 25
 	explode "small explosion" 15
-	description "作为联合体兵工史册上破天荒首款自主研发之正统重型护航战机，“执政官团巡弋艇”性能极其扎实均衡、皮实百搭，直至今日依然在执政官团各常规驻防中队里身居不可或缺的铁杆主力之席。"
-	description "	护卫舰载机机体狭小未装超空间跃迁引擎——除非你的随行主舰队里配有专门挂载舰载战机的航母停泊甲板，否则决无法直接携带此类机艇远航跃迁。"
+	description "作为执政官团最早研制投产的舰载战机，执政官团巡弋艇性能均衡可靠、久经考验，至今仍是执政官部队常规布防的中坚力量。"
+	description "	战机并未装配超空间引擎。若麾下主力舰队中无配备停机甲板之航母，便无法随舰携行战机远征。"
 
 ship "Heliarch Rover" "Heliarch Rover (Ions)"
 	outfits
@@ -1617,8 +1617,8 @@ ship "Heliarch Stalker"
 	turret 0 -1.5
 	explode "tiny explosion" 25
 	explode "small explosion" 15
-	description "单看这娇小个头谁也料不到，“执政官团潜行侦察舰”腹内竟暗藏着近乎令人骇异的抗摧毁韧度！这副袖珍移动铜墙铁壁足以硬吃下远超常理之狂轰滥炸而不散架、甚至还能在激战余波里比大型战舰更早喘过气恢复战力——唯独为此付出的些许尴尬代价，便是那慢吞吞实在算不上灵便的航速与笨重回转。"
-	description "	护卫舰载机机体狭小未装超空间跃迁引擎——除非你的随行主舰队里配有专门挂载舰载战机的航母停泊甲板，否则决无法直接携带此类机艇远航跃迁。"
+	description "执政官团潜行侦察舰体积小巧却具备骇人的生存韧性，宛如一座袖珍移动堡垒，不仅能硬受重创，自修速率甚至胜过某些主力军舰；唯独其巡航速度与机动回转略显迟缓。"
+	description "	战机并未装配超空间引擎。若麾下主力舰队中无配备停机甲板之航母，便无法随舰携行战机远征。"
 
 ship "Heliarch Stalker" "Heliarch Stalker (Scrappy)"
 	outfits
@@ -1680,7 +1680,7 @@ ship "Kimek Briar"
 	explode "small explosion" 20
 	explode "medium explosion" 5
 	"final explode" "final explosion medium"
-	description "仗着总人口数竟然稳超萨里德、蛛族两国联手总和整整两倍有余的庞大基数，忙碌奔波的基梅克文明简直无时无刻不陷在渴求大批高载客量远航运兵级大客轮的饥渴之中。"
+	description "基梅克总人口数倍于萨里德与蛛族之和，因而常年亟需大批高载客量航船以维系诸星间人员往来。"
 
 ship "Kimek Briar" "Kimek Briar (Miner)"
 	outfits
@@ -1819,7 +1819,7 @@ ship "Kimek Thistle"
 	explode "medium explosion" 30
 	explode "large explosion" 10
 	"final explode" "final explosion medium"
-	description "偏生生性极爱集群远游蹿门子的基梅克人自己丝毫不觉遭罪，大伙甚至乐呵呵甘愿挤在如此规模巨轮里漂泊消磨好几个月长途时光——漫漫星航散伙靠岸之时，整船几百号乘客往往早就熟络抱团成了一个密不可分的小小微型共同体社区。"
+	description "基梅克向来偏爱长途结伴远游，往往情愿在大型邮轮上栖居数月之久；航程届满时，整船乘客早已融如邻里。"
 
 ship "Kimek Thistle" "Kimek Thistle (Miner)"
 	outfits
@@ -2124,7 +2124,7 @@ ship "Saryd Traveler"
 	explode "medium explosion" 20
 	explode "large explosion" 10
 	"final explode" "final explosion medium"
-	description "早在好几千年前萨里德先贤尚在埋头挨个测绘普查联合体每一颗行星的奇异物候生态之时，最早的“萨里德行者多用途舰”原本是当作全能科学探测船设计问世的。时至今日，依然有大把骨子里向往苍穹放牧的萨里德公社族群拒绝在任何固定陆地星球扎根建城，干脆世世代代以整艘行者舰为共同家园，拖家带口漫无目的地在浩瀚星海间逐星游牧。"
+	description "数千年前萨里德尚未踏遍并记清联合体诸星物候之际，“萨里德行者多用途舰”原是作为科学考察船研制；时至今日，仍有不少萨里德社群宁愿世世代代驾舰漂泊于群星之间，而不愿扎根地面。"
 
 ship "Saryd Traveler" "Saryd Traveler (Miner)"
 	outfits
@@ -2192,7 +2192,7 @@ ship "Saryd Visitor"
 	explode "small explosion" 30
 	explode "medium explosion" 5
 	"final explode" "final explosion medium"
-	description "不同于另两族习惯死盯纯粹运人或纯粹装货走了两个极端，萨里德工程师更偏爱把自家飞船调校得方方面面平衡实用、八面玲珑。“萨里德访客轻型运输舰”恰是其中典型代表——干惯这一行的老机组船员，每逢新一周启航多半都摸不准这趟究竟是拉旅客还是拉矿石。"
+	description "不同于专注单科的同僚，萨里德更追求飞船的均衡与多用；正因如此，典型“萨里德访客轻型运输舰”船员每周承接的差事往往各不相同。"
 
 ship "Saryd Visitor" "Saryd Visitor (Miner)"
 	outfits

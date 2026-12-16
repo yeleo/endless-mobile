@@ -38,7 +38,7 @@ mission "Kestrel Testing"
 				`	“真是奇妙的幻象。”`
 					goto continue
 				`	“这场所谓静修……该不会掺了违禁致幻剂吧？”`
-			`	他不动声色地岔开你的调侃：“但紧接着，我看见了最震撼的一幕。”`
+			`	他略过你的问题：“但我紧接着又看见一样东西。”`
 				goto kestrel
 			label continue
 			`	“但紧接着，我又看见了最后一幕。”他说。`
@@ -71,7 +71,7 @@ mission "Kestrel Testing"
 		conversation
 			`着陆不久，阿蒂诺达便迎上停机坪来见你。“看来您平安凯旋了，”他微笑道，“这仗打得吃力吗？”`
 			choice
-				`	“相当棘手，你们确实造出了一头令人敬畏的钢铁猛兽。”`
+				`	“不错，你们造了艘了不起的船。”`
 					goto yes
 				`	“说不上多难，恐怕我三两下就把她拆趴下了。”`
 					goto no
@@ -110,7 +110,7 @@ mission "Kestrel Testing"
 			label shields
 			action
 				set "kestrel: more shields"
-			`	“收到，”他立刻标注重点，“后续定型我们将全力加厚龙骨装甲并强化护盾发生矩阵。”`
+			`	“明白，”他说，“我们会着重强化船壳与护盾矩阵。”`
 				goto name
 			
 			label bays
@@ -123,41 +123,41 @@ mission "Kestrel Testing"
 			`	“这型新战舰定好名字了吗？”你问道。`
 			`	“尚未定名，”他眼前一亮，“您有什么高见？”`
 			choice
-				`	“就叫‘幽魂（Wraith）’吧。”`
+				`	“‘幽魂’号。”`
 					goto wraith
-				`	“不如叫‘灰雁（Grey Goose）’？”`
+				`	“‘灰雁’号。”`
 					goto goose
 			
 			label wraith
 			`	“倒也不算差，”他沉吟道，“只是我们塔拉泽德一贯惯例是用动物为舰船命名。还有别的点子吗？”`
 			choice
-				`	“‘恐狼（Dire Wolf）’如何？”`
+				`	“‘恐狼’号。”`
 					goto wolf
-				`	“叫它‘红隼（Kestrel）’。”`
+				`	“‘红隼’号。”`
 					goto kestrel
 			
 			label goose
 			`	“平心而论，它在大气层掠过时轮廓是挺像只展翅大雁，”他干笑两声，“不过这名号实在缺乏震慑力。能来点更凶悍的吗？”`
 			choice
-				`	“那‘收割者（Reaper）’呢？”`
+				`	“‘收割者’号。”`
 					goto reaper
-				`	“叫它‘红隼（Kestrel）’。”`
+				`	“‘红隼’号。”`
 					goto kestrel
 			
 			label wolf
 			`	“挺霸气，”他摇摇头，“但我们全系战舰——游隼、鹗鹫、苍鹰——清一色都是猛禽。能挑个飞禽名号吗？”`
 			choice
-				`	“不如叫‘灰雁（Grey Goose）’？”`
+				`	“‘灰雁’号。”`
 					goto goose
-				`	“叫它‘红隼（Kestrel）’。”`
+				`	“‘红隼’号。”`
 					goto kestrel
 			
 			label reaper
 			`	“怎么说呢……”他尴尬地搓了搓手，“听起来未免太中二张狂了些。换个名字吧？”`
 			choice
-				`	“就叫‘幽魂（Wraith）’吧。”`
+				`	“‘幽魂’号。”`
 					goto wraith
-				`	“叫它‘红隼（Kestrel）’。”`
+				`	“‘红隼’号。”`
 					goto kestrel
 			
 			label kestrel

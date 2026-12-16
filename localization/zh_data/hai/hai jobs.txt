@@ -220,13 +220,13 @@ mission "Wealthy Hai [2]"
 
 phrase "hai festival payment dialog"
 	word
-		"好在一路上这群兴奋过头的<passengers>倒是老实守礼没闯出什么吓人大乱子；及至安全落地后众人拎齐行囊各归其所，痛快打款付清了约定全部<payment>，随后欢天喜地直奔盛大庆典主场而去！"
+		"所幸一路上这<passengers>未生出多少麻烦。众人收拾妥行李付清<payment>，随后各自赶赴庆典会场。"
 
 mission "Hai Festival [1]"
 	name "<planet>年度大节狂欢庆典"
 	job
 	repeat
-	description "每年固定整整历时一月有余的海伊传统民俗狂欢巨节近在眼前！眼前这支由<bunks>位海伊本地同胞组成的观光大队愿掏出<payment>雇请阁下在<date>限期之前顺路将诸位嘉宾连同重达<tons>巨量节庆物料全数运抵<planet>！"
+	description "海伊一年一度的月度盛大庆典即将揭幕。这支<bunks>人的队伍愿付<payment>，雇你于<date>前将众人及<tons>物资送抵<planet>。"
 	deadline 0 2
 	passengers 10 20
 	cargo "节庆派对物料物资" 1 2
@@ -330,23 +330,23 @@ mission "Hai Festival [3]"
 
 phrase "unfettered aid payment dialog"
 	word
-		"终于妥帖卸光了这批送赴“自由海伊”手中急缺的救助粮食——或照人家倔强骄傲叫法硬撑门面的“诚意进贡厚礼”！随手与驻守在<origin>接头负责的中介人办妥确认对账后，全数约好赏钱<payment>瞬时安稳进袋落袋为安。"
+		"你向放逐派卸交了急需的粮食——或者依他们倔强称呼的说法，叫做“进贡”——随后与<origin>联络人核验凭据，收妥约定的<payment>。"
 
 phrase "unfettered aid pickup dialog"
 	word
-		"几名身手健壮敏捷的海伊港口搬运大工正手脚麻利把一箱箱救济送赴自由海伊同胞口的粮食一排排推滑堆进贵舰底舱，领班汉子直起身冲你低语感叹道："
-		"正齐心协力把装满精米谷果干粮的大纸箱源源搬运上你的货运甲板间隙，当中一名海伊工人忍不住朝你感触深沉低低叨咕："
+		"海伊码头工人动作麻利地把运往放逐派的粮食装进你货舱，其中一名工人低声对你说道："
+		"海伊工人们将粮食装船时，其中一人说道："
 	word
 		` `
 	word
-		"“老哥行行好替咱稳当送过去！……唉，总好过眼睁睁瞅着自个儿北疆骨肉血亲活活饿断气躺死冷沙里强吧。”"
-		"“顺便带个口信转告咱北疆离散的那班哥姐兄弟——只要回头肯放下刀叉认个实在错，老家的热茶门框几时永远宽敞等着他归来呀。”"
+		"“多谢你这一趟。总好过眼睁睁看着北方的族人挨饿。”"
+		"“若方便，替我们转告那边的兄弟姐妹：只要他们肯幡然悔悟，故土永远欢迎他们回家。”"
 
 mission "Unfettered Aid [0]"
 	name "紧急护送人道粮援交付自由海伊"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land with the cargo."
+	clearance "与放逐派空管说明来意与货载清单后，对方准予你降落卸货。"
 	description "火速运送整整<tons>紧缺充饥粮食送至自由海伊所盘踞的贫瘠前哨<destination>济困解危——全额赏金为<payment>。"
 	cargo "救助粮食（人道援助粮）" 25 2 .05
 	to offer
@@ -376,7 +376,7 @@ mission "Unfettered Aid [1]"
 	name "紧急护送人道粮援交付自由海伊"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land with the cargo."
+	clearance "与放逐派空管说明来意与货载清单后，对方准予你降落卸货。"
 	description "火速运送整整<tons>紧缺充饥粮食送至自由海伊所盘踞的贫瘠前哨<destination>济困解危——全额赏金为<payment>。"
 	cargo "救助粮食（人道援助粮）" 30 2 .05
 	to offer
@@ -406,7 +406,7 @@ mission "Unfettered Aid [2]"
 	name "紧急护送人道粮援交付自由海伊"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land with the cargo."
+	clearance "与放逐派空管说明来意与货载清单后，对方准予你降落卸货。"
 	description "火速运送整整<tons>紧缺充饥粮食送至自由海伊所盘踞的贫瘠前哨<destination>济困解危——全额赏金为<payment>。"
 	cargo "救助粮食（人道援助粮）" 35 2 .05
 	to offer
@@ -464,7 +464,7 @@ mission "Delivery to Human Space [1]"
 	name "发往<planet>之高定特需专线急单"
 	job
 	repeat
-	description "一名富得流油的海伊名流郑重恳求将其珍爱收揽到这批稀世人族货色<cargo>反手捎回遥远人类主疆土内部之<destination>交割！运费整整<payment>。"
+	description "一位海伊雇主希望将这批<cargo>运往人类疆域内的<destination>，报酬<payment>。"
 	cargo random 2 2 .29
 	to offer
 		random < 25
@@ -516,7 +516,7 @@ mission "Hai Retrieve Human Luxury Goods"
 	name "自<planet stopovers>跨境采购稀罕珍货奇单"
 	job
 	repeat
-	description "驻居<planet>的一位讲究门面海伊社交名媛急切盼在满堂名流茶会跟前大大露一把精通神秘地球文明之博学风头！她硬指名托阁下最迟赶于<date>落定之前特意飞去彼头<stopovers>替她精心套买全套这批稀世<cargo>抢送回来，愿掏<payment>巨金当打赏。"
+	description "驻居<planet>的一位海伊社交名流想在同侪间彰显对人类文化的熟稔，委托你于<date>前从<stopovers>购返<cargo>，报酬<payment>。"
 	cargo "Luxury Goods" 2 2 .29
 	deadline 24
 	to offer
@@ -530,7 +530,7 @@ mission "Hai Retrieve Human Luxury Goods"
 	"distance calculation settings"
 		"only unrestricted wormholes"
 	on stopover
-		dialog "依契约搜买筹齐主顾点名索要的一整船精装正牌<commodity>并严丝合缝码进底舱后，你立即稳推操控杆火速直飞冲返<planet>领赏！"
+		dialog "你在当地购齐指定的<commodity>装入货舱，随即调转舰艏返回<planet>。"
 	on visit
 		dialog phrase "generic missing stopover or cargo"
 	on complete
@@ -540,13 +540,13 @@ mission "Hai Retrieve Human Luxury Goods"
 		"reputation: Hai Merchant" += 5
 		"reputation: Hai Merchant (Human)" += 5
 		"reputation: Hai Merchant (Sympathizers)" += 5
-		dialog "才刚平平顺顺压实着陆脚架踏回熟悉地坪，个人微脑随即“嘀咚”脆响报账入账整全数<payment>赏格！紧跟着同框跳出详尽交货暗码——你迅速调派专属稳健密信快递专员护带着那几箱宝贵<commodity>一路直扑主人府邸交差收工。"
+		dialog "飞船刚在停机坪降稳，<payment>款项连同交割指令便同步送达。你当即安排专差护送<commodity>前往买主府邸。"
 
 mission "Hai Retrieve Human Food"
 	name "自<planet stopovers>跨境采购稀罕珍货奇单"
 	job
 	repeat
-	description "蹲守在<planet>的一名资深海伊吃货老饕早已吃腻歪了家门口百年不变清汤干果老三样！日前偶然从过境人族旅人口中听得宇宙彼头各种玄乎奇妙人间烟火珍馐垂涎三尺——重金恳请贵驾抢于<date>以前专程飞一趟<stopovers>代为抢购足额正宗<cargo>急送上门开荤打牙祭！诚意筹码出到了<payment>。"
+	description "住在<planet>的一位海伊美食家早已吃腻当地菜式，渴望一尝人类口中的外域料理，重托你于<date>前自<stopovers>购回<cargo>，酬金<payment>。"
 	cargo "Food" 2 2 .29
 	deadline 24
 	to offer
@@ -559,7 +559,7 @@ mission "Hai Retrieve Human Food"
 	"distance calculation settings"
 		"only unrestricted wormholes"
 	on stopover
-		dialog "依契约搜买筹齐主顾点名索要的一整船精装正牌<commodity>并严丝合缝码进底舱后，你立即稳推操控杆火速直飞冲返<planet>领赏！"
+		dialog "购齐指定的<commodity>并装入货舱，准备返航送回<planet>。"
 	on visit
 		dialog phrase "generic missing stopover or cargo"
 	on complete
@@ -569,13 +569,13 @@ mission "Hai Retrieve Human Food"
 		"reputation: Hai Merchant" += 5
 		"reputation: Hai Merchant (Human)" += 5
 		"reputation: Hai Merchant (Sympathizers)" += 5
-		dialog "甚至起落架还没彻底冷下来停稳喘息半秒，你的通讯屏幕就已经疯狂飙进这位激动得快连胡须都直竖打颤之大吃货海伊发来之热泪感谢捷报——附带准时划转落账满额赏金<payment>！！"
+		dialog "飞船甫一着陆，那位海伊美食家洋溢着谢意的讯息及<payment>报酬便已准时送达。"
 
 mission "Hai Retrieve Human Electronics"
 	name "自<planet stopovers>跨境采购稀罕珍货奇单"
 	job
 	repeat
-	description "<planet>城内某位闲不住毛爪的极客海伊手艺人最近对稀奇古怪人类工业粗造机器机构燃起了爆棚手痒捣鼓瘾！立求有人于<date>届期前帮跑趟遥远彼岸<stopovers>打包购返一船原生态真品<cargo>任其狠拆剖析练练手艺——愿掏整整<payment>重资！"
+	description "<planet>的一位海伊机械狂热者渴望拆解研究人类器械，委托你于<date>前从<stopovers>购回一船<cargo>，出价<payment>。"
 	cargo "Electronics" 2 2 .29
 	deadline 24
 	to offer
@@ -588,7 +588,7 @@ mission "Hai Retrieve Human Electronics"
 	"distance calculation settings"
 		"only unrestricted wormholes"
 	on stopover
-		dialog "依契约搜买筹齐主顾点名索要的一整船精装正牌<commodity>并严丝合缝码进底舱后，你立即稳推操控杆火速直飞冲返<planet>领赏！"
+		dialog "购齐指定的<commodity>并装入货舱，准备返航送回<planet>。"
 	on visit
 		dialog phrase "generic missing stopover or cargo"
 	on complete
@@ -598,13 +598,13 @@ mission "Hai Retrieve Human Electronics"
 		"reputation: Hai Merchant" += 5
 		"reputation: Hai Merchant (Human)" += 5
 		"reputation: Hai Merchant (Sympathizers)" += 5
-		dialog "刚一打开尾舱滑降梯踏步出迎，这位等得望眼欲穿毛茸茸机械疯子果然早端立在机坪边缘伸脖子搓爪侯了个正着！不仅二话不说秒秒钟掏出刷卡机按清了<payment>全额大洋……转眼连正经收货签单都懒得等竟一溜烟小跑扑追着铲车拖出来的原始密封货架狂奔而去，看那狂热猴急劲儿多半巴不得直接在滚烫大水泥坪当中抄起电锯就地拆盒开箱大干一场！"
+		dialog "你抵达时那位海伊器械研究者已早早候在坪前。对方痛快结清<payment>，随即便小跑着追向刚卸下的货盘，仿佛迫不及待要在停机坪上就地开箱研究。"
 
 
 
 mission "Escort to Human Space (Small)"
 	name "贴身保镖急护送赴<planet>"
-	description "大名鼎鼎商船<npc>船长苦于前路匪氛炽盛凶险无比，急求招募重装实力护卫亲自带队死保本船平安驶穿人族旧境抵达<destination>——务须死咬不晚过<date>！全趟护卫定额丰厚酬劳开至<payment>。"
+	description "<npc>号船长欲穿越危机四伏的宙域返航人类空间，出价<payment>招募护航至<destination>，需于<date>前抵达。"
 	repeat
 	job
 	deadline 15
@@ -652,7 +652,7 @@ mission "Escort to Human Space (Small)"
 
 mission "Escort to Human Space (Medium)"
 	name "贴身保镖急护送赴<planet>"
-	description "大名鼎鼎商船<npc>船长苦于前路匪氛炽盛凶险无比，急求招募重装实力护卫亲自带队死保本船平安驶穿人族旧境抵达<destination>——务须死咬不晚过<date>！全趟护卫定额丰厚酬劳开至<payment>。"
+	description "<npc>号船长出价<payment>，诚聘护航舰队护送穿过人类星域，务必于<date>前抵达<destination>。"
 	repeat
 	job
 	deadline 15
@@ -705,7 +705,7 @@ mission "Escort to Human Space (Medium)"
 
 mission "Escort to Human Space (Large)"
 	name "贴身保镖急护送赴<planet>"
-	description "大名鼎鼎商船<npc>船长苦于前路匪氛炽盛凶险无比，急求招募重装实力护卫亲自带队死保本船平安驶穿人族旧境抵达<destination>——务须死咬不晚过<date>！全趟护卫定额丰厚酬劳开至<payment>。"
+	description "<npc>号船长出价<payment>，诚聘护航舰队护送穿过人类星域，务必于<date>前抵达<destination>。"
 	repeat
 	job
 	deadline 15
@@ -753,7 +753,7 @@ mission "Escort to Human Space (Large)"
 
 mission "Escort to Human Space (Extra Large)"
 	name "贴身保镖急护送赴<planet>"
-	description "大名鼎鼎商船<npc>船长苦于前路匪氛炽盛凶险无比，急求招募重装实力护卫亲自带队死保本船平安驶穿人族旧境抵达<destination>——务须死咬不晚过<date>！全趟护卫定额丰厚酬劳开至<payment>。"
+	description "<npc>号船长出价<payment>，诚聘护航舰队护送穿过人类星域，务必于<date>前抵达<destination>。"
 	repeat
 	job
 	deadline 15
@@ -811,7 +811,7 @@ mission "Hai Passengers [1]"
 	name "护送旅人安全赴往<planet>"
 	job
 	repeat
-	description "妥善搭载好尊贵客人<fare>平安飞渡虚空移至终站<destination>，交割立结整款<payment>。"
+	description "将<fare>送往<destination>，报酬<payment>。"
 	passengers 1 10 .7
 	to offer
 		random < 75
@@ -835,7 +835,7 @@ mission "Hai Passengers [2]"
 	name "护送旅人安全赴往<planet>"
 	job
 	repeat
-	description "妥善搭载好尊贵客人<fare>平安飞渡虚空移至终站<destination>，交割立结整款<payment>。"
+	description "将<fare>送往<destination>，报酬<payment>。"
 	passengers 1 10 .7
 	to offer
 		random < 50
@@ -859,7 +859,7 @@ mission "Hai Passengers [3]"
 	name "护送旅人安全赴往<planet>"
 	job
 	repeat
-	description "妥善搭载好尊贵客人<fare>平安飞渡虚空移至终站<destination>，交割立结整款<payment>。"
+	description "将<fare>送往<destination>，报酬<payment>。"
 	passengers 1 10 .7
 	to offer
 		random < 25
@@ -883,7 +883,7 @@ mission "Hai Family [0]"
 	name "护搬迁一家子赴往<planet>谋新"
 	job
 	repeat
-	description "眼前这整整一大家子计有<bunks>老小下定决心搬家远去人杰地灵<destination>扎根重开日子——共同攒妥诚意船资<payment>请你安稳捎渡全族顺利启航！"
+	description "这户共<bunks>口人的海伊家庭正举家迁往<destination>，愿支付<payment>包下航程。"
 	passengers 2 4 .5
 	to offer
 		random < 60
@@ -905,13 +905,13 @@ mission "Hai Family [0]"
 		"reputation: Hai Merchant" += 2
 		"reputation: Hai Merchant (Human)" += 2
 		"reputation: Hai Merchant (Sympathizers)" += 2
-		dialog "安安稳稳陪衬迁移落脚妥帖后，这户热心温和搬家人心怀欣喜将全数约定船费<payment>双手妥妥交付到手，兴冲冲拎包步出舱口步入前程似锦新生活去。"
+		dialog "这户家庭付清约定的<payment>车资后告别离舰，走向他们的新家园。"
 
 mission "Hai Family [1]"
 	name "护搬迁一家子赴往<planet>谋新"
 	job
 	repeat
-	description "眼前这整整一大家子计有<bunks>老小下定决心搬家远去人杰地灵<destination>扎根重开日子——共同攒妥诚意船资<payment>请你安稳捎渡全族顺利启航！"
+	description "这一户<bunks>口人拟举家迁往<destination>定居，愿付<payment>船资。"
 	passengers 2 4 .5
 	to offer
 		random < 40
@@ -933,7 +933,7 @@ mission "Hai Family [1]"
 		"reputation: Hai Merchant" += 2
 		"reputation: Hai Merchant (Human)" += 2
 		"reputation: Hai Merchant (Sympathizers)" += 2
-		dialog "安安稳稳陪衬迁移落脚妥帖后，这户热心温和搬家人心怀欣喜将全数约定船费<payment>双手妥妥交付到手，兴冲冲拎包步出舱口步入前程似锦新生活去。"
+		dialog "乘船迁居的一家人平安下船离开，并向你结清了约定船费<payment>。"
 
 mission "Transport Hai miners to <planet>"
 	job
@@ -959,7 +959,7 @@ mission "Transport Hai miners to <planet>"
 		"reputation: Hai Merchant" += 2
 		"reputation: Hai Merchant (Human)" += 2
 		"reputation: Hai Merchant (Sympathizers)" += 2
-		dialog "落地稳靠后你热情含笑预祝这一家辛勤质朴硬骨头矿工全家来日在新星球<planet>早日挖通富矿衣食无忧大发横财，随手接过应得酬金<payment>。"
+		dialog "着陆后你祝愿这户矿工家庭在<planet>前途顺遂，随手收讫<payment>运费。"
 
 mission "Transport Hai farmers to <planet>"
 	job
@@ -985,7 +985,7 @@ mission "Transport Hai farmers to <planet>"
 		"reputation: Hai Merchant" += 2
 		"reputation: Hai Merchant (Human)" += 2
 		"reputation: Hai Merchant (Sympathizers)" += 2
-		dialog "踏实落地送妥后你暖心祝福这户纯朴踏实庄稼大家庭早日在沃野<planet>辛勤播绿迎秋丰收硕果满囤，妥稳收回辛劳运费<payment>。"
+		dialog "降落后你向这户农家道别并祝他们早日稳足<planet>，同时收齐了<payment>报酬。"
 
 mission "Transport Hai mill workers to <planet>"
 	job
@@ -1011,7 +1011,7 @@ mission "Transport Hai mill workers to <planet>"
 		"reputation: Hai Merchant" += 2
 		"reputation: Hai Merchant (Human)" += 2
 		"reputation: Hai Merchant (Sympathizers)" += 2
-		dialog "安全抵达目的地后你笑容满面送别并衷心祝愿这帮心灵手巧辛劳手艺人全家日在新落脚<planet>觅得称心金饭碗稳享太平日头，顺利收清了满额船票钱<payment>。"
+		dialog "抵达目的地后你祝愿工人们在<planet>前程顺遂，并点收了约定的<payment>报酬。"
 
 mission "Transport Hai workers to <planet>"
 	job
@@ -1037,7 +1037,7 @@ mission "Transport Hai workers to <planet>"
 		"reputation: Hai Merchant" += 2
 		"reputation: Hai Merchant (Human)" += 2
 		"reputation: Hai Merchant (Sympathizers)" += 2
-		dialog "安全抵达目的地后你笑容满面送别并衷心祝愿这帮心灵手巧辛劳手艺人全家日在新落脚<planet>觅得称心金饭碗稳享太平日头，顺利收清了满额船票钱<payment>。"
+		dialog "你在<planet>送别了这批手艺人并祝他们一切顺遂，随后收下了约定的船费<payment>。"
 
 
 
@@ -1045,7 +1045,7 @@ mission "Hai Cargo [0]"
 	name "定程大宗普运直达<planet>"
 	job
 	repeat
-	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	description "运送<cargo>前往<destination>，酬金<payment>。"
 	cargo random 8 4 .1
 	to offer
 		random < 90
@@ -1069,7 +1069,7 @@ mission "Hai Cargo [1]"
 	name "定程大宗普运直达<planet>"
 	job
 	repeat
-	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	description "运送<cargo>前往<destination>，酬金<payment>。"
 	cargo random 8 4 .1
 	to offer
 		random < 70
@@ -1093,7 +1093,7 @@ mission "Hai Cargo [2]"
 	name "定程大宗普运直达<planet>"
 	job
 	repeat
-	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	description "运送<cargo>前往<destination>，酬金<payment>。"
 	cargo random 8 4 .1
 	to offer
 		random < 60
@@ -1118,7 +1118,7 @@ mission "Hai Cargo [3]"
 	name "定程大宗普运直达<planet>"
 	job
 	repeat
-	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	description "运送<cargo>前往<destination>，酬金<payment>。"
 	cargo random 8 4 .1
 	to offer
 		random < 50
@@ -1144,7 +1144,7 @@ mission "Hai Cargo [4]"
 	name "定程大宗普运直达<planet>"
 	job
 	repeat
-	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	description "运送<cargo>前往<destination>，酬金<payment>。"
 	cargo random 8 4 .1
 	to offer
 		random < 40
@@ -1170,7 +1170,7 @@ mission "Hai Bulk Delivery [0]"
 	name "超重散货整船重运奔向<planet>"
 	job
 	repeat
-	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	description "运送<cargo>前往<destination>，酬金<payment>。"
 	cargo random 35 3 .05
 	to offer
 		random < 70
@@ -1194,7 +1194,7 @@ mission "Hai Bulk Delivery [1]"
 	name "超重散货整船重运奔向<planet>"
 	job
 	repeat
-	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	description "运送<cargo>前往<destination>，酬金<payment>。"
 	cargo random 35 3 .05
 	to offer
 		random < 60
@@ -1219,7 +1219,7 @@ mission "Hai Bulk Delivery [2]"
 	name "超重散货整船重运奔向<planet>"
 	job
 	repeat
-	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	description "运送<cargo>前往<destination>，酬金<payment>。"
 	cargo random 35 3 .05
 	to offer
 		random < 50
@@ -1245,7 +1245,7 @@ mission "Hai Large Bulk Delivery [0]"
 	name "史诗特大散货重磅包船前往<planet>"
 	job
 	repeat
-	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	description "运送<cargo>前往<destination>，酬金<payment>。"
 	cargo random 50 3 .02
 	to offer
 		random < 60
@@ -1271,7 +1271,7 @@ mission "Hai Large Bulk Delivery [1]"
 	name "史诗特大散货重磅包船前往<planet>"
 	job
 	repeat
-	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	description "运送<cargo>前往<destination>，酬金<payment>。"
 	cargo random 50 3 .02
 	to offer
 		random < 50
@@ -1297,7 +1297,7 @@ mission "Hai Large Bulk Delivery [2]"
 	name "史诗特大散货重磅包船前往<planet>"
 	job
 	repeat
-	description "遵约安稳装运完备这宗货单所需整宗<cargo>全数准点交入<destination>接货台，结算得款<payment>。"
+	description "运送<cargo>前往<destination>，酬金<payment>。"
 	cargo random 50 3 .02
 	to offer
 		random < 40
@@ -1325,7 +1325,7 @@ mission "Hai Rush Delivery [0]"
 	job
 	repeat
 	deadline
-	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	description "请在<date>限期前将急需的<cargo>抢运送抵<destination>，运费<payment>。"
 	cargo random 8 3 .1
 	to offer
 		random < 70
@@ -1351,7 +1351,7 @@ mission "Hai Rush Delivery [1]"
 	job
 	repeat
 	deadline
-	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	description "务必于<date>前将<cargo>火速运抵<destination>，报酬为<payment>。"
 	cargo random 8 3 .1
 	to offer
 		random < 60
@@ -1373,7 +1373,7 @@ mission "Hai Rush Delivery [2]"
 	job
 	repeat
 	deadline
-	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	description "务必于<date>前将<cargo>火速运抵<destination>，报酬为<payment>。"
 	cargo random 8 3 .1
 	to offer
 		random < 50
@@ -1396,7 +1396,7 @@ mission "Hai Rush Delivery [3]"
 	job
 	repeat
 	deadline
-	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	description "务必于<date>前将<cargo>火速运抵<destination>，报酬为<payment>。"
 	cargo random 8 3 .1
 	to offer
 		random < 40
@@ -1419,7 +1419,7 @@ mission "Hai Large Rush Delivery [0]"
 	job
 	repeat
 	deadline
-	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	description "务必于<date>前将<cargo>火速运抵<destination>，报酬为<payment>。"
 	cargo random 30 8 .1
 	to offer
 		random < 80
@@ -1442,7 +1442,7 @@ mission "Hai Large Rush Delivery [1]"
 	job
 	repeat
 	deadline
-	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	description "务必于<date>前将<cargo>火速运抵<destination>，报酬为<payment>。"
 	cargo random 30 8 .1
 	to offer
 		random < 60
@@ -1465,7 +1465,7 @@ mission "Hai Large Rush Delivery [2]"
 	job
 	repeat
 	deadline
-	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	description "务必于<date>前将<cargo>火速运抵<destination>，报酬为<payment>。"
 	cargo random 30 8 .1
 	to offer
 		random < 40
@@ -1489,7 +1489,7 @@ mission "Hai Large Rush Delivery [3]"
 	job
 	repeat
 	deadline
-	description "不惜一切代价急促跑赢死神钟摆——严防死守在死限<date>到来前半秒强攻抢递整套高危急用<cargo>落地安靠于<destination>！超额限时高薪犒劳共计<payment>！"
+	description "务必于<date>前将<cargo>火速运抵<destination>，报酬为<payment>。"
 	cargo random 30 8 .1
 	to offer
 		random < 30
@@ -1511,10 +1511,10 @@ mission "Hai Large Rush Delivery [3]"
 
 
 mission "Hai Prisoner Roleplay"
-	name "体验海伊“绝世铁窗泪监牢豪华主题游”直达<planet>"
+	name "海伊赴<planet>“囚室”主题游览航线"
 	job
 	repeat
-	description "天下之大真是无奇不有——居然有一帮猎奇心理爆棚吃太饱闲慌了的奇葩海伊好奇宝宝集体组团求你把他们<bunks>位活宝通通真像押解穷凶极恶人族重犯那样反锁拷进黑漆漆狭逼严实船底禁闭囚室里关着一路飞奔到<planet>纯当沉浸式大戏游玩体验！！奇葩大单出价居然慷慨给了<payment>。"
+	description "一群海伊人好奇人类押运重犯的体验，出价<payment>请你将他们<bunks>人反锁于禁闭舱内一路运往<planet>。"
 	passengers 3 20
 	to offer
 		random < 5
@@ -1532,7 +1532,7 @@ mission "Hai Prisoner Roleplay"
 	on complete
 		payment 15000 150
 		"reputation: Hai" += 5
-		dialog "刚一打开铁栅栏门释放出这帮怪奇体验发烧友，群毛绒玩家竟兴高采烈叽喳兴奋狂吹猛夸这一路漆黑闭塞铁柜蹲班房滋味“酷毙极了还原感炸裂！！”当中领队队长笑眯眯豪气拍出清响全额报酬<payment>，转头兴冲冲蹦跳着撒欢跑追同好哥们大侃监禁大历险趣事去了。"
+		dialog "舱门启开后，这群海伊客人兴奋地叽喳赞叹着一路新奇感受。领头者递上约定的<payment>，随即转身跑向早已在旁等候的同伴。"
 
 
 
@@ -1554,7 +1554,7 @@ mission "Swiftsong Business Convention [1]"
 	on complete
 		payment 10000 100
 		"reputation: Hai" += 3
-		dialog "漫长越星太空孤途之中，客舱走廊隔三岔五总能飘来这批紧张得爪心冒汗的商界干将躲被窝里反复背诵演讲稿兼排练演示幻灯走位的急促喃喃自语——及至终于平稳着陆交付尾单拿过<payment>钞票的一刹，几张小胡须脸庞仍肉眼可见残留着临上战场的紧张余震急忙迈出舱去。"
+		dialog "整趟航程里，乘客们似乎一直压低嗓音反复演练大会发言。临近离舰支付<payment>时，你仍能察觉他们难掩的一丝紧张。"
 
 
 
@@ -1576,7 +1576,7 @@ mission "Swiftsong Business Convention [2]"
 	on complete
 		payment 10000 100
 		"reputation: Hai" += 3
-		dialog "漫长越星太空孤途之中，客舱走廊隔三岔五总能飘来这批紧张得爪心冒汗的商界干将躲被窝里反复背诵演讲稿兼排练演示幻灯走位的急促喃喃自语——及至终于平稳着陆交付尾单拿过<payment>钞票的一刹，几张小胡须脸庞仍肉眼可见残留着临上战场的紧张余震急忙迈出舱去。"
+		dialog "旅途中，乘客们似乎一直在排练峰会上的讲演演示。抵达交付<payment>下船时，你仍能察觉到他们眉宇间的几分紧张。"
 
 
 
@@ -1584,7 +1584,7 @@ mission "Swiftsong Film Festival [1]"
 	job
 	repeat
 	name "<planet>星空光影独立国际银幕大影展"
-	description "一伙痴迷电影胶片艺术简直走火入魔的<bunks>人海伊死忠影迷团合凑<payment>厚资恳求速送全员降落正热火朝天揭幕开播佳片的艺术朝圣殿堂<planet>！！"
+	description "一行<bunks>位海伊影迷愿支付<payment>，包船赴<planet>参加电影节。"
 	passengers 4 2 .1
 	to offer
 		random < 8
@@ -1597,7 +1597,7 @@ mission "Swiftsong Film Festival [1]"
 	on complete
 		payment 10000 100
 		"reputation: Hai" += 3
-		dialog "才一滑落地坪这批影迷大爷大妈已经抑制不住激动亢奋得连尾巴毛都在尖叫颤抖——顺手给你甩过整笔<payment>便拔腿撒欢狂跑直扑入场大厅！老实说这一路上隔着单薄铁门偷听见这伙影迷争得面红耳赤激情剧透讨论的那些猎奇荒诞外星电影诡秘剧情桥段……简直令人三观崩塌不知所云。"
+		dialog "着陆后这批海伊影迷兴奋地叽喳致谢并结清<payment>。回想起沿途无意听见的几段片情高谈，实在荒诞得令人有些发懵。"
 
 
 
@@ -1605,7 +1605,7 @@ mission "Swiftsong Film Festival [2]"
 	job
 	repeat
 	name "<planet>星空光影独立国际银幕大影展"
-	description "一帮酷爱银幕光影魔力、痴迷狂热拉片讨论的<bunks>名骨灰级海伊专业电影狂粉情愿掏尽钱包筹满<payment>，务求第一时间安全着陆正举办空前绝后银河超级规模盛大国际电影节之热火城市<planet>！"
+	description "一行<bunks>位海伊影迷愿出资<payment>，委托送往正举行大型电影节的<planet>。"
 	passengers 4 4 .1
 	to offer
 		random < 3
@@ -1618,7 +1618,7 @@ mission "Swiftsong Film Festival [2]"
 	on complete
 		payment 10000 100
 		"reputation: Hai" += 3
-		dialog "才一滑落地坪这批影迷大爷大妈已经抑制不住激动亢奋得连尾巴毛都在尖叫颤抖——顺手给你甩过整笔<payment>便拔腿撒欢狂跑直扑入场大厅！老实说这一路上隔着单薄铁门偷听见这伙影迷争得面红耳赤激情剧透讨论的那些猎奇荒诞外星电影诡秘剧情桥段……简直令人三观崩塌不知所云。"
+		dialog "几位海伊兴奋地颤鸣着付给你<payment>，随后快步下了船。说实话，听了一路他们高谈阔论的那些奇诡电影剧情，着实让你一头雾水。"
 
 
 
@@ -1639,7 +1639,7 @@ mission "Swiftsong Music Festival [1]"
 	on complete
 		payment 10000 100
 		"reputation: Hai" += 3
-		dialog "才一踩开落地舱口开关，这伙狂野乐迷们已经疯了似的兴奋颤响连连狂挥大钞——草草塞给你整整<payment>以后头也不回扑下扶梯撒腿奔向舞台音浪中心！哪怕老远躲在自己封闭驾驶室玻璃窗内，你照旧清清楚楚听见来自城郊那片狂暴轰鸣地震般震撼人心超重低音浪！"
+		dialog "海伊乐迷们亢奋地塞过<payment>报酬便飞步奔出舱门。站在甲板上，远方空港传来的喧天乐声依然震耳欲聋。"
 
 
 
@@ -1647,7 +1647,7 @@ mission "Swiftsong Music Festival [2]"
 	job
 	repeat
 	name "<planet>轰鸣全星海盛大露天电子音乐大派对"
-	description "一队彻头彻尾陷入迷魂音乐狂热躁动中的<bunks>名海伊重度乐痴集体凑妥<payment>包船专飞——唯愿早半刻杀进此刻正在喧嚣鼎沸举行特级万人震耳超大型太空音浪盛典的<planet>！"
+	description "这批<bunks>名海伊旅客愿付<payment>，包船赴往<planet>参加大型音乐节。"
 	passengers 4 4 .1
 	to offer
 		random < 3
@@ -1660,7 +1660,7 @@ mission "Swiftsong Music Festival [2]"
 	on complete
 		payment 10000 100
 		"reputation: Hai" += 3
-		dialog "才一踩开落地舱口开关，这伙狂野乐迷们已经疯了似的兴奋颤响连连狂挥大钞——草草塞给你整整<payment>以后头也不回扑下扶梯撒腿奔向舞台音浪中心！哪怕老远躲在自己封闭驾驶室玻璃窗内，你照旧清清楚楚听见来自城郊那片狂暴轰鸣地震般震撼人心超重低音浪！"
+		dialog "几名海伊兴奋得一路欢鸣，付过<payment>便急切下船直奔演出场地。隔着船壳，太空港外震耳欲聋的音乐声已遥遥传来。"
 
 
 
@@ -1668,7 +1668,7 @@ mission "Swiftsong Computer Security Conference [1]"
 	job
 	repeat
 	name "<planet>高阶电子计算机安全黑客防御顶尖峰会"
-	description "一群神秘深邃眼神泛着幽蓝屏幕光之<bunks>位顶尖海伊极客防务黑客大师正筹备急赴参加一场干系网络生死的电脑攻防技术峰会——重金打赏<payment>恳托专送直飞<planet>出席大会！"
+	description "这批<bunks>名海伊旅客愿付<payment>，包船赴往<planet>出席计算机安全峰会。"
 	passengers 4 2 .1
 	to offer
 		random < 8
@@ -1681,7 +1681,7 @@ mission "Swiftsong Computer Security Conference [1]"
 	on complete
 		payment 10000 100
 		"reputation: Hai" += 3
-		dialog "刚一打开甲板大门，那几名全副行头精明透顶的高级安全海伊工程师便激动地吱喳狂叫彼此兴奋打趣着塞过一笔满额<payment>，头也没顾上多回便钻出舱门扬长奔去会场！说真格这一路听着他们嘴里源源不断冒出的满坑满谷硬核加密代码底层漏洞黑话……除了感叹整趟旅途大伙斯文和气毫无麻烦以外，你压根半个字都没听懂到底在谈啥高科技。"
+		dialog "一行技术专才兴奋地付清<payment>并步出船舱。沿途他们友善而守礼，只是整趟对话充斥着晦涩的计算机攻防术语，你几乎一窍不通。"
 
 
 
@@ -1689,7 +1689,7 @@ mission "Swiftsong Computer Security Conference [2]"
 	job
 	repeat
 	name "<planet>高阶电子计算机安全黑客防御顶尖峰会"
-	description "一伙深藏不露、全员仿佛透出绝顶精明计算机天才光环的<bunks>位资深海伊网络攻防大师合包下专座——奉予<payment>重酬力求及时安全直达高规格超特大型星际网络安全技术大峰会举行中心<planet>！"
+	description "一行<bunks>位海伊安全技术人员出价<payment>，包船赴<planet>出席大型计算机安全峰会。"
 	passengers 4 4 .1
 	to offer
 		random < 3
@@ -1702,14 +1702,14 @@ mission "Swiftsong Computer Security Conference [2]"
 	on complete
 		payment 10000 100
 		"reputation: Hai" += 3
-		dialog "刚一打开甲板大门，那几名全副行头精明透顶的高级安全海伊工程师便激动地吱喳狂叫彼此兴奋打趣着塞过一笔满额<payment>，头也没顾上多回便钻出舱门扬长奔去会场！说真格这一路听着他们嘴里源源不断冒出的满坑满谷硬核加密代码底层漏洞黑话……除了感叹整趟旅途大伙斯文和气毫无麻烦以外，你压根半个字都没听懂到底在谈啥高科技。"
+		dialog "几名海伊兴奋颤声聊着技术，爽快付清<payment>下了船。一路上听他们满口极客安全术语你几乎完全插不上话，好在他们一路随和体面，相安无事。"
 
 
 mission "Swiftsong Science Fiction Convention [1]"
 	job
 	repeat
 	name "<planet>群星幻想狂热漫展超级幻想嘉年华大会"
-	description "一批沉湎星海远方璀璨狂想梦游不愿醒来的<bunks>名忠实海伊资深科幻迷掏出了<payment>厚金拜托直航专运送到正准备揭开奇思大幕之盛会中心<planet>现场过把科幻瘾！"
+	description "这批<bunks>名海伊旅客愿付<payment>，包船赴往<planet>参加科幻博览会。"
 	passengers 4 2 .1
 	to offer
 		random < 8
@@ -1722,7 +1722,7 @@ mission "Swiftsong Science Fiction Convention [1]"
 	on complete
 		payment 10000 50
 		"reputation: Hai" += 3
-		dialog "舱盖刚降落便已急不可耐欢欣尖叫跳脚——这群亢奋狂迷海伊飞速掏齐全数酬劳<payment>便嬉皮笑脸争先冲出太空港大门！偏偏最末临转身跨过舱门槛那一秒，里面一位高瘦古灵精怪的小兄弟还煞有介事冲着你伸掌极其精准比出了一记——你在某部祖父爷辈流传下来的古老人类经典太空神剧正传里头天天瞅见那个四指分裂“生生不息、繁荣昌盛”外星标准大问候神秘礼势！！"
+		dialog "海伊科幻迷们兴奋地付清<payment>便快步跑出舱口。临别转身时，其中一人甚至极其规范地向你比出了你在人类古老经典科幻剧里见过的那记外星手势。"
 
 
 
@@ -1730,7 +1730,7 @@ mission "Swiftsong Science Fiction Convention [2]"
 	job
 	repeat
 	name "<planet>群星幻想狂热漫展超级幻想嘉年华大会"
-	description "一批狂热挚爱星辰远景与硬核异世想象的<bunks>名骨灰级海伊忠实科幻信徒豪气甩出足额<payment>，但求赶去正紧锣密鼓铺场开张空前罕有特大规格全球星际科幻狂欢嘉年华盛典重镇<planet>凑上头波大热潮！"
+	description "一批<bunks>位热衷科幻文化的海伊爱好者出资<payment>，委托护送前往<planet>出席盛大的星际科幻大会。"
 	passengers 4 4 .1
 	to offer
 		random < 3
@@ -1743,14 +1743,14 @@ mission "Swiftsong Science Fiction Convention [2]"
 	on complete
 		payment 10000 100
 		"reputation: Hai" += 3
-		dialog "舱盖刚降落便已急不可耐欢欣尖叫跳脚——这群亢奋狂迷海伊飞速掏齐全数酬劳<payment>便嬉皮笑脸争先冲出太空港大门！偏偏最末临转身跨过舱门槛那一秒，里面一位高瘦古灵精怪的小兄弟还煞有介事冲着你伸掌极其精准比出了一记——你在某部祖父爷辈流传下来的古老人类经典太空神剧正传里头天天瞅见那个四指分裂“生生不息、繁荣昌盛”外星标准大问候神秘礼势！！"
+		dialog "乘客们兴奋颤鸣着交出<payment>步下船梯。临转身前，其中一位忽然回头冲你精准地比出了一个四指分裂的致敬手势——正是你在人类古老科幻剧里常常见到的那个外星敬礼！"
 
 
 mission "Superstitious Hai [1]"
-	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
+	name "守旧海伊家眷赴<planet>包船"
 	job
 	repeat
-	description "这名威望赫赫极其敬重古法玄学传统的大族老祖母铁了心花大钱<payment>恳求选乘一艘真正正气禀然配备正版防晕保平安符石——量子秘钥石的体面星舰赶于<date>以前连同身后一大家子总共<bunks>名家眷平安送达彼方<destination>落脚。并且老太太板起胡须极其固执死硬追加苛刻条文：绝不允许拿山寨野鸡杂牌石敷衍，飞船里面务必真实供奉安装着出自血统纯正海伊古域老窑原汁正版制造之‘正品海伊量子秘钥石’！"
+	description "一位恪守传统族规的海伊族长愿支付<payment>，租用配有量子秘钥石的飞船在<date>前护送她的<bunks>口家眷赴<destination>。她们特别指明船上须装有正品海伊秘钥石。"
 	passengers 2 4 .8
 	deadline
 	to offer
@@ -1777,7 +1777,7 @@ mission "Superstitious Hai [2]"
 	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
 	job
 	repeat
-	description "这户一共<bunks>口诚实恳切牧场畜牧大家庭愿意重金出资<payment>寻觅一艘按规矩焊妥秘钥石保命之安稳客船务求赶及<date>前妥达草原之国<destination>安身——全家人更当面极其认真提出请求：飞船龙骨最好堂堂正正镶有血统地道正宗货真价实的海伊原生出厂正品量子秘钥石护佑一家老小！"
+	description "这户共<bunks>口人的海伊牧民家庭愿支付<payment>，在<date>前租乘配有正版海伊秘钥石的飞船前往<destination>。"
 	passengers 2 4 .8
 	deadline
 	to offer
@@ -1805,7 +1805,7 @@ mission "Superstitious Hai [3]"
 	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
 	job
 	repeat
-	description "这名历尽人间桑榆风霜、心念求个平安归田园居的银发年迈老海伊大方奉予整额<payment>诚托寻购安稳嵌装镇航防晕护身量子秘钥石的体面坐船赶在<date>末截止以前安稳护送到新安养老居所<destination>；且老人家临出发前尤其万分恳切叮嘱千万须确保座舱里稳稳嵌装着经过权威官方认准的货真价实血统海伊圣石‘正版量子秘钥石’！"
+	description "这位年迈的海伊老人出资<payment>，希望在<date>前租乘装配正版海伊量子秘钥石的飞船安稳迁往<destination>养老。"
 	passengers 1
 	deadline
 	to offer
@@ -1835,7 +1835,7 @@ mission "Superstitious Hai [4]"
 	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
 	job
 	repeat
-	description "眼前这群一共有<bunks>位朴实憨厚农村庄稼苦工集资拿出了总计<payment>聘金恳求雇借一条配有神圣量子秘钥石驱邪压晕的好船务必在<date>到来之前送抵大田农场<destination>抢赶农忙春耕！并且小伙们合掌千叮咛万嘱咐死恳大伙儿这船绝得嵌装货真价实纯海伊圣域认证正牌原装正品量子秘钥石方敢踏实上铺安寝。"
+	description "这队<bunks>名海伊农工合出<payment>船资，请求于<date>前搭乘配有正版海伊秘钥石的飞船赶赴<destination>务农。"
 	passengers 2 4 .8
 	deadline
 	to offer
@@ -1864,7 +1864,7 @@ mission "Superstitious Hai [5]"
 	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
 	job
 	repeat
-	description "这群携手凑伴出游看世界的<bunks>位鹤发童颜慈祥海伊老寿星团凑妥整笔<payment>旅费托付乘上一艘正儿八经装备神秘量子秘钥石助免时空昏晕的舒服渡船并于<date>到期以前安全抵临<destination>享福休闲度假；众位老人家亦反复强调务请务必搭载纯正原厂正宗海伊量子秘钥石镇船出行。"
+	description "一群<bunks>名年迈海伊人合凑<payment>，愿包船前往<destination>度假并要求于<date>前抵达，同时指名飞船须配备正品海伊秘钥石。"
 	passengers 2 4 .8
 	deadline
 	to offer
@@ -1893,7 +1893,7 @@ mission "Superstitious Hai [6]"
 	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
 	job
 	repeat
-	description "这一大家总和有<bunks>位亲属成员的海伊家族豪掷<payment>包下头等高安全标船只只盼借托随航秘钥石玄妙灵力稳稳当当在<date>之前护送到彼端遥远福地<destination>定居团聚；主事大人更是再三诚惶诚恐明确要求船上一定要装着血脉无可挑剔货真价实之正统原厂原汁正版海伊圣山认证量子秘钥石！"
+	description "这个共<bunks>口人的海伊家族出资<payment>，租用配装正品海伊秘钥石的飞船于<date>前送抵<destination>。"
 	passengers 2 4 .8
 	deadline
 	to offer
@@ -1921,7 +1921,7 @@ mission "Superstitious Hai [7]"
 	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
 	job
 	repeat
-	description "这位坚守传统仪式感的大家族资深老族长愿斥资<payment>聘请一条合规镶挂镇船量子秘钥石之强稳战船，于死限<date>到来之前将她整个大家庭计<bunks>人风平浪静护驶进温暖安心新港<destination>。"
+	description "这位海伊族长愿出资<payment>，租用配有量子秘钥石的飞船在<date>前将她的<bunks>口家人送至<destination>。"
 	passengers 2 4 .8
 	deadline
 	to offer
@@ -1948,7 +1948,7 @@ mission "Superstitious Hai [8]"
 	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
 	job
 	repeat
-	description "这户合共<bunks>人的辛勤海伊游牧大家族凑出了诚意足额船费<payment>，诚求找上一艘顺理成章备配量子秘钥石减晕安途的舒服商船务求赶及<date>终限以前抵达风草清凉的<destination>。"
+	description "这户共<bunks>口人的海伊牧民家庭愿付<payment>包船费，要求于<date>前搭乘配有量子秘钥石的飞船抵赴<destination>。"
 	passengers 2 4 .8
 	deadline
 	to offer
@@ -1976,7 +1976,7 @@ mission "Superstitious Hai [9]"
 	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
 	job
 	repeat
-	description "这名年纪垂迈盼望归老返乡的慈祥老海伊慷慨出资<payment>寻买一张妥妥装设神奇量子秘钥石镇途平安船票，只望能安安稳稳于<date>以前按时停稳落地在颐养天年的<destination>退休小居门外。"
+	description "这位年长海伊愿支付<payment>，请配备量子秘钥石的飞船在<date>前送其前往位于<destination>的安养居所。"
 	passengers 1
 	deadline
 	to offer
@@ -2006,7 +2006,7 @@ mission "Superstitious Hai [10]"
 	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
 	job
 	repeat
-	description "这队辛劳质朴的<bunks>名四季农田帮工联手掏出诚恳路费<payment>，一心求乘一条老老实实装着驱魔辟邪量子秘钥石的安全航船赶赴<destination>农庄开工且务必不得误过最后限期<date>！"
+	description "这一行<bunks>名农场工人愿出资<payment>，请配有量子秘钥石的飞船于<date>前载送前往<destination>。"
 	passengers 2 4 .8
 	deadline
 	to offer
@@ -2035,7 +2035,7 @@ mission "Superstitious Hai [11]"
 	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
 	job
 	repeat
-	description "这一帮有老伴作陪共<bunks>名心态年轻海伊银发观光客集资掏出了<payment>包船团费，指望搭乘配装有神秘降晕量子秘钥石的豪华巡航舰于<date>以前稳稳停落到优美宜人胜地<destination>安度悠哉避暑长假。"
+	description "这一团<bunks>名年迈海伊旅客愿出资<payment>，请求搭乘装配量子秘钥石的飞船于<date>前抵赴<destination>度假。"
 	passengers 2 4 .8
 	deadline
 	to offer
@@ -2064,7 +2064,7 @@ mission "Superstitious Hai [12]"
 	name "固执守旧迷信海伊豪门专程南行迁居往赴<planet>"
 	job
 	repeat
-	description "这户共有<bunks>口老少一堂亲切海伊家庭心甘情愿奉上全数<payment>厚金，只盼借坐稳妥携带着定心护航量子秘钥石的优质坐舰于<date>到期落闸之前平平安安抵临祥和彼岸<destination>重开启美好生计！"
+	description "这个共<bunks>口人的海伊大家庭出资<payment>，租乘配有量子秘钥石的飞船在<date>前迁往<destination>。"
 	passengers 2 4 .8
 	deadline
 	to offer

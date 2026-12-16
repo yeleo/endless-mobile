@@ -36,7 +36,7 @@ mission "First Contact: Rulei"
 	destination "Earth"
 	on offer
 		log "Factions" "Rulei" "鲁雷伊极可能是一个活跃于远古时代、技术高度发达的史前文明，然而如今残存于世间的，仅余一艘诡异的孤舰与两颗伤痕累累的行星。"
-			`They communicate through some sort of invasive psionic ability, speaking in a thousand voices all at once. Prolonged contact seems unhealthy.`
+			`他们借助某种极具侵入性的灵能感通方式进行交流——犹如千百道声音在同一瞬齐鸣脑海。与之长时间接触显然有损神智。`
 		conversation
 			"跃入该恒星系的片刻之后，一股强烈而窒息的虚无感便如潮水般将你吞没。正当你想方设法理清这股异样情绪的由来时，耳畔身后竟响起了阵阵低语。"
 			choice
@@ -49,7 +49,7 @@ mission "First Contact: Rulei"
 				"	“给我现身！”"
 			scene "scene/rulei"
 			"	“人类。”"
-			"	脑海中陡然闪过一幅画面——你感到仿佛有数百万双眼睛正越过空间的边界死死注视着自己。再次扫视舰外星空，你发现前方不远处的虚空中静静悬停着一艘构造诡谲的星舰，舰艏正正朝向你的方位。群声依旧盘踞在你的思绪周围，声势仅比方才略微减弱了几分。"
+			"	脑海陡然闪现幻象——似有数百万双目光越过空间边界凝注于你。再望舷外虚空，一艘构造奇诡的星舰静悬前方正面朝你；周围群声依旧回荡，唯势头微减。"
 			choice
 				"	“你们是谁？”"
 				"	“我在什么地方？”"

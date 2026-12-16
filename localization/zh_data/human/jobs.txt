@@ -1275,7 +1275,7 @@ mission "Southern Pirate Attack"
 				`	（紧闭舱门龟缩港内，等战火过去再说。）`
 					decline
 				`	（升空迎战，加入保卫阵线！）`
-			`寥寥几名地方民兵飞行员早已集结在停机坪整装待发，准备硬撼海盗攻势。你驱动主引擎并入编队之中，轰然冲入轨道战场……`
+			`几名民兵飞行员已在协防海盗袭扰，你随即加入并一道升空迎战……`
 				launch
 	on visit
 		dialog phrase "generic pirate fleet battle on visit"
@@ -2296,7 +2296,7 @@ mission "Strike Breakers [mining]"
 	on complete
 		payment
 		payment 10000
-		dialog `停机坪外围被成排防暴警察死死挡住的怒吼抗议人群声浪如雷，你顶着无数憎恨的眼神让这批“工贼替工”迅速下船。刚一撤回主舱，便见矿企早已把说好的<payment>赏格一分不少打入账户。`
+		dialog `在警察隔开的愤怒抗议人群中卸下替工后，你回到船上确认矿企已将 <payment> 付清到账。`
 
 mission "Strike Breakers [large mining]"
 	name `运送复工替工团前往<planet>`
@@ -2317,7 +2317,7 @@ mission "Strike Breakers [large mining]"
 		dialog phrase "generic passenger on visit"
 	on complete
 		payment 130000 100
-		dialog `停机坪外围被成排防暴警察死死挡住的怒吼抗议人群声浪如雷，你顶着无数憎恨的眼神让这批“工贼替工”迅速下船。刚一撤回主舱，便见矿企早已把说好的<payment>赏格一分不少打入账户。`
+		dialog `在警察隔开的愤怒抗议人群中卸下替工后，你回到船上确认矿企已将 <payment> 付清到账。`
 
 mission "Strike Breakers [textile]"
 	name `运送复工替工团前往<planet>`
@@ -2339,7 +2339,7 @@ mission "Strike Breakers [textile]"
 	on complete
 		payment
 		payment 10000
-		dialog `停机坪外围被成排防暴警察死死挡住的怒吼抗议人群声浪如雷，你顶着无数憎恨的眼神让这批“工贼替工”迅速下船。刚一撤回主舱，便见矿企早已把说好的<payment>赏格一分不少打入账户。`
+		dialog `在警察隔开的愤怒抗议人群中卸下替工后，你回到船上确认矿企已将 <payment> 付清到账。`
 
 mission "Strike Breakers [large textile]"
 	name `运送复工替工团前往<planet>`
@@ -2360,7 +2360,7 @@ mission "Strike Breakers [large textile]"
 		dialog phrase "generic passenger on visit"
 	on complete
 		payment 130000 100
-		dialog `停机坪外围被成排防暴警察死死挡住的怒吼抗议人群声浪如雷，你顶着无数憎恨的眼神让这批“工贼替工”迅速下船。刚一撤回主舱，便见矿企早已把说好的<payment>赏格一分不少打入账户。`
+		dialog `在警察隔开的愤怒抗议人群中卸下替工后，你回到船上确认矿企已将 <payment> 付清到账。`
 
 mission "Strike Breakers [factory]"
 	name `运送复工替工团前往<planet>`
@@ -2382,7 +2382,7 @@ mission "Strike Breakers [factory]"
 	on complete
 		payment
 		payment 10000
-		dialog `停机坪外围被成排防暴警察死死挡住的怒吼抗议人群声浪如雷，你顶着无数憎恨的眼神让这批“工贼替工”迅速下船。刚一撤回主舱，便见矿企早已把说好的<payment>赏格一分不少打入账户。`
+		dialog `在警察隔开的愤怒抗议人群中卸下替工后，你回到船上确认矿企已将 <payment> 付清到账。`
 
 mission "Strike Breakers [large factory]"
 	name `运送复工替工团前往<planet>`
@@ -2403,7 +2403,7 @@ mission "Strike Breakers [large factory]"
 		dialog phrase "generic passenger on visit"
 	on complete
 		payment 130000 100
-		dialog `停机坪外围被成排防暴警察死死挡住的怒吼抗议人群声浪如雷，你顶着无数憎恨的眼神让这批“工贼替工”迅速下船。刚一撤回主舱，便见矿企早已把说好的<payment>赏格一分不少打入账户。`
+		dialog `在警察隔开的愤怒抗议人群中卸下替工后，你回到船上确认矿企已将 <payment> 付清到账。`
 
 mission "Colonists [0]"
 	name `运送拓荒殖民者前往<planet>`

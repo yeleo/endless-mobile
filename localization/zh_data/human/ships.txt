@@ -714,7 +714,7 @@ ship "Bounder"
 	explode "small explosion" 20
 	explode "medium explosion" 15
 	"final explode" "final explosion small"
-	description "秒差距旗下的远航侦察暨快件运送船，生来不为缠斗交锋，而专精极速奔袭万里星海、递送VIP要客与高时效急货。"
+	description "秒差距公司的跃界级兼具侦察与快运之能，虽非为作战而生，却能载客携少许高值急货疾驰千里。"
 
 
 
@@ -1165,7 +1165,7 @@ ship "Combat Drone"
 	engine 8.5 28.5 0.9
 	gun 0 -29 "Beam Laser"
 	explode "tiny explosion" 15
-	description "共和国海军主力编组配属的无人自杀突击飞行器。单体轻脆易毁，集群扑上却能如钢铁蜂群撕开防线；省去昂贵维生座舱后内部实打实塞满机械模块与实心龙骨，其结构耐打程度令同尺寸载人战机难以望其项背。"
+	description "无人战斗机是共和国海军主力无人突击艇。单体脆弱易毁，集群却极为致命。省去驾驶舱后机身得以全数塞满模块与金属框架，船体反而比同级小船更坚固。"
 	description "	无人机本身未配备超空间引擎，须编入带有无人机泊位的母舰方能随队跨星系航行。"
 
 
@@ -1592,7 +1592,7 @@ ship "Dropship"
 	leak "leak" 60 50
 	explode "tiny explosion" 15
 	explode "small explosion" 5
-	description "配套共和国后勤补给舰研发的突击投送艇。大型补给舰降落地表即可化作前进基地，空降突击艇随之成群散开、将满编共和国陆战队员高速空投进各战场前哨——窄小憋屈，唯求快字。"
+	description "空降艇专为配合海军后勤母舰而设。母舰着陆即化作前线基地，全靠这狭小逼仄的投送艇高速将整队士兵空运至战场。"
 	description "	舰载歼击机本身未配备超空间引擎，须编入带有舰载机泊位的母舰方能随队跨星系航行。"
 
 
@@ -2159,7 +2159,7 @@ ship "Hauler"
 	explode "medium explosion" 20
 	explode "large explosion" 5
 	"final explode" "final explosion medium"
-	description "共和国建国伊始星际贸易井喷，货船一船难求。“拖运舰”最初 literally 只是工程师拿螺栓把座舱和推进模块拧在一节大型标准集装箱两头——数百年来这简陋直白的实用构型压根没大动过。"
+	description "数百年间星际商业与航运爆发，推高了对货船的需求。拖运舰最初不过是将座舱与引擎直接栓接在货柜两端，这一实用构造至今鲜有变动。"
 
 
 
@@ -2283,7 +2283,7 @@ ship "Hauler III"
 	explode "large explosion" 20
 	explode "huge explosion" 5
 	"final explode" "final explosion large"
-	description "即便人人都嫌它模样土气过时，凭借极其低廉的价格和拿扳手就能大修的极简工业结构，拖运 III 型依然凭借极高性价比稳据一线商运席位。"
+	description "虽常被视为过时，凭借低价与简明构造，拖运货舰至今仍广为服役。此大型型号在价格与货容间取得了极佳平衡。"
 
 
 
@@ -2777,7 +2777,7 @@ ship "Manta"
 	explode "small explosion" 20
 	explode "medium explosion" 15
 	"final explode" "final explosion small"
-	description "水银级配粒子炮组合一炮打响之后，秒差距趁势放大体量，保留凌厉机动性的同时叠满重火力，炼成了这艘令对手在极远距离上一旦被死死咬住便绝难甩脱撤退的蝠鲼战舰。"
+	description "在水银轻战舰凭粒子炮大获护航队与行星守备军青睐后，秒差距决定在此基础上放大体格、叠加重火力。蝠鲼由此诞生——其远程火力一旦锁定敌舰，便绝难逃脱。"
 
 
 
@@ -3488,7 +3488,7 @@ ship "Roost"
 	explode "medium explosion" 30
 	explode "large explosion" 15
 	"final explode" "final explosion medium"
-	description `装上两节共四具外挂战机臂后，曾经风霜老迈的“拖运 II 型”一跃成为平民公开市场里载机规模最大的重型航母平台——虽单独充当战舰姿态难免怪异，但一继“归巢”打响名头之后，“群巢”之名自然顺理成章响彻南方疆域。`
+	description `南方造船厂开发的外挂战机货柜，让这套看似老旧的舰体焕发新生。四座外置机库使其成为市面载机最丰的民用航母，虽算不上趁手战舰。继“归巢”广受欢迎后，这款二型战机改型自然顺理得名“群巢”。`
 
 
 
@@ -3546,7 +3546,7 @@ ship "Saber"
 	explode "medium explosion" 28
 	explode "large explosion" 10
 	"final explode" "final explosion medium"
-	description "在大商队鼎盛纪元，源自深空的高技术重武装商队沿线催生出如军刀级这般的强悍卫士：舰艏排满五门重炮、背脊另架炮塔锁死死角，曾是震慑一方的火力中坚。虽然随时代更替逐渐隐退在竞品潮流背后，凡至今仍拥有一艘军刀的老派舰长无不对它珍之如宝。"
+	description "在大商队时代，源自深空的重武装商队催生出军刀这类主力中型战舰：舰艏五门重炮配背脊炮塔，令周边海盗难以啃动，随后也成为大型海盗团伙的宠儿。随着时代变迁它渐趋式微，仍为现存车主珍爱。"
 
 
 
@@ -3643,7 +3643,7 @@ ship "Scrapper"
 	leak "leak" 60 50
 	explode "tiny explosion" 10
 	explode "small explosion" 5
-	description "严格来说“拼装废铁艇”压根不算一种正经型号，而是星区贫民窟废舰场用摔烂的穿梭机残骸焊拼接缝的野路子统称。联邦执法官眼里它们纯属侵权索命棺材，偏偏无数身无长物的穷苦学徒与底层海盗正是驾着这种破铜烂铁迈出征服群星的第一步。"
+	description "严格说“拼装废铁艇”并非单一船型，而是由报废穿梭机残骸拼凑出的杂牌系列。在共和国当局罕有的查验清单里，它们纯属侵权索命棺材——却正是无数穷苦学徒与底层海盗起步的首艘座驾。"
 
 
 
@@ -3983,7 +3983,7 @@ ship "Star Queen"
 	explode "medium explosion" 25
 	explode "large explosion" 10
 	"final explode" "final explosion medium"
-	description "黄金和平盛世遗存下来的奢华邮轮丰碑。每间套房配备独立酒柜与真大理石浴池，甚至奢靡到采用实打实流淌的真热水淋浴，而非廉价化学干洗或超声波振尘装置。"
+	description "星辰女皇号邮轮是银河昔日和平盛世的遗存——专为高端游客建造的奢华客轮。每间客舱自带迷你吧台，浴室铺设大理石砖，淋浴间甚至采用真正的热水，而非廉价化学清洗或声波除尘。"
 	description "	为呼应跨星际生态保育潮，全系“星辰女皇号”原厂皆标配纯洁净太阳能光子阵作唯一内电来源，坚决摒弃会带来哪怕一丝核废料的常规发电堆——尽管外界嘲讽在聚变堆普及的年代这纯粹属于行为艺术，支持者倒很中意借此省下一大笔昂贵核装机费用。"
 
 

@@ -33,6 +33,6 @@ mission "Hai Start Unlocked"
 		set "global: Hai Start Unlocked"
 		conversation
 			scene "scene/hai start"
-			`你已走完<campaign>主线征程，并揭开了海伊族与放逐派之间漫长隔阂的真相，新开局剧本“海伊渊源（Hai Origins）”现已对后续航程全面解锁。`
+			`完成<campaign>战役并揭开海伊与放逐派的纷争后，你已为后续开局解锁“海伊渊源”剧本。`
 			`	（若需以此开局启航，请前往主菜单打开“管理驾驶员”界面，选择“新建档案”。）`
 				decline

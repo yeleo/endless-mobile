@@ -38,7 +38,7 @@ outfit "Bombardment Cannon"
 		"firing heat" 14
 		"shield damage" 22
 		"hull damage" 25
-	description "这套令人闻风丧胆的“执政官轰击加农炮”乃于当年独立卫国抗夸战争最胶着之际抢造出来的！原本是想给皮薄馅软的民间征召武装船硬塞进一把足以在夸格重舰射程外隔空偷袭点杀的远距重炮——然至今日和平世道之下，正如一切联盟武器般，它的装备许可早已彻底收回执政官团主力战舰专属独有。"
+	description "执政官轰击加农炮诞生于当年与夸格族的独立卫国战争——原旨在为火力单薄的民用征召船提供超远距打击手段，借安全距离消耗夸格战舰。时至今日，一如所有联盟兵器，其配装权已严限归属执政官主力军舰。"
 
 outfit "Bombardment Turret"
 	category "Turrets"
@@ -71,7 +71,7 @@ outfit "Bombardment Turret"
 		"firing heat" 14
 		"shield damage" 22
 		"hull damage" 25
-	description "单讲近身正面轰杀爆破的绝命破坏力，“执政官轰击炮塔”倒算不得执政官团武库里最为嗜血凶悍的一款；偏偏它握有难以取代的一招看家绝活——能够在叫大多数寻常战舰射程绝望的惊人超远空距外便稳稳打响精确先发炮火！"
+	description "论及正面对轰威力，执政官轰击炮塔在执政官武库中并非最致命一款，然而胜在射程奇远，足在极远处率先抢占开火先机。"
 
 effect "bombardment impact"
 	sprite "effect/bombardment impact"
@@ -121,8 +121,8 @@ outfit "Finisher Pod"
 		"radar tracking" .8
 		"missile strength" 50
 		"submunition" "Active Finisher" 1
-	description "“终结者重型攻坚鱼雷”堪称执政官团庞大军械库中令敌手最为魂飞魄散的夺命杀器！毫不夸张地说，执政官团战舰身上林林总总其他各色辅助牵引与干扰炮塔之所以存在，说到底千方百计只为把倒霉猎物死死按在原地喘不上气、直到足以让一轮毁灭性的终结者暴雨弹群砸烂它！"
-	description "	此款制式重型武器耗损掉的配用实弹弹药，可在任意一处常规舾装厂随时付钱补齐满仓。"
+	description "终结者重型攻坚鱼雷堪称执政官团最令人生畏的兵器；实际上其多数其余舰炮，很大程度上正是为了滞留目标，好让齐射的终结者鱼雷将其彻底击碎。"
+	description "	该武器的消耗实弹可在任意常规舾装厂补充。"
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -165,8 +165,8 @@ outfit "Finisher Maegrolain"
 		"radar tracking" .8
 		"missile strength" 50
 		"submunition" "Active Finisher" 1
-	description "以萨里德古语中寓意“狂暴震天雷霆风暴”一词正式受洗冠名的这座超级发射巨荚，从来不是为了缠斗消耗战抑或塞进轻小脆皮护卫舰准备的——它的唯一宿命便是轰然打出寥寥数轮却足以撕碎天地的绝望终结者齐射狂澜！论单轮瞬间倾泻毁灭峰值，远非小巧单发常规发射架所能比拟万一。"
-	description "	此款制式重型武器耗损掉的配用实弹弹药，可在任意一处常规舾装厂随时付钱补齐满仓。"
+	description "此座以萨里德语“狂怒雷暴”命名的巨型发射舱，并非用于持久消耗或装配轻艇，而是专为以寥寥数轮猛烈齐射倾斜毁灭火力，单发爆发远非单管发射架可比。"
+	description "	该武器的消耗实弹可在任意常规舾装厂补充。"
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -203,7 +203,7 @@ outfit "Finisher Storage Tube"
 	"energy capacity" 120
 	"finisher capacity" 20
 	ammo "Finisher Torpedo"
-	description "为了方便自家人能在寸土寸金的主战舰体内硬多塞进几根硕大无朋的终结者储弹长管，执政官团精明务实的军工大师们竟然顺手在每一根储弹管壁夹层里巧妙塞进了一块小巧储能电芯——一举令己方战舰哪怕满腹塞满死沉鱼雷也能同时收获一笔相当可观的额外备用电容总余量。"
+	description "为能多加装几根终结者储弹管，执政官工程队在每根弹管内部都嵌入了微型蓄电池组，使战舰既可搭载大量鱼雷亦能保有充裕储能。"
 
 outfit "Finisher Torpedo"
 	plural "Finisher Torpedoes"
@@ -215,7 +215,7 @@ outfit "Finisher Torpedo"
 	"mass" .5
 	"finisher capacity" -1
 	description "执政官团庞大森严军工联合体的半壁江山，常年都在为严密监管核燃料提纯、浓缩及可控增殖产线昼夜全速运转。靠着这份稳如磐石的充沛原材供给链，军方得以大规模秘炼出几类物理性质极为诡谲奇异之特制高纯裂变同位素；正是凭借此等临界质量微小得难以置信、兼之优异绝伦之中子倍增特性，才生生把终结者重鱼雷腹内那枚微型核弹头塞进了令人窒息的毁天灭地威能，成为威慑一切胆敢图谋进犯联合体狂敌之定海神针！"
-	description "	这一枚造价高昂却又霸道绝伦之高能主动诱导向导弹体，正是专门装填进执政官团“终结者鱼雷外挂发射舱”中升空诛敌的头号重雷。"
+	description "	此型导弹造价不菲而威力惊人，是执政官团终结者鱼雷外挂发射舱的专用弹药。"
 
 effect "finisher sparks"
 	sprite "effect/finisher sparks"
@@ -301,7 +301,7 @@ outfit "Heliarch Attractor"
 		"hull damage" 4.2
 		"firing force" -45
 		"hit force" -45
-	description "当年同夸格族惨烈交锋之时，执政官团很快察觉到一个棘手规律：一旦夸格战舰陷入难以全身而退的劣势，便会毫不犹豫脱离接触。作为应对，执政官团转而倾注心血研发能死死压制敌舰动量、使其无法停稳充能并启动空间跃迁引擎的特种武器。"
+	description "交战经验令执政官发现夸格绝不恋战、遇险即跃迁逃逸；为此军方着力研制各类抑制兵器，专阻目标减速充能开启空间跃迁引擎。"
 
 effect "attractor impact"
 	sprite "effect/attractor impact"
@@ -474,7 +474,7 @@ outfit "MCS Extractor"
 		"hull damage" 1.4
 		"minable damage" 8.2
 		"prospecting" 9
-	description "在执政官团严苛军火法典定义下并不算作“武器”的这台“物质采集与分选（MCS）萃取仪”，主体由一组锐利耐磨的工业级特种合金高速剥离刃阵构成，专为迅速劈裂富含矿脉的小行星而造；机身同时整合有高敏成矿扫描探头，便于直接锁定高丰度富矿区展开作业。"
+	description "依法不计入武器之列的“矿物采选萃取仪”由一组坚固利刃构成，专为高效剖碎含矿小行星；机内兼备扫矿模块，能自动标定高品位矿体。"
 	description "	凭借稳定耐用的高效采掘表现与极低维保门槛，这具萃取仪数千年来一直是联合体矿业界新手飞行员赚足首桶信用点、尽快还清买船按揭的心头首选利器。"
 
 effect "drilling"

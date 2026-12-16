@@ -152,7 +152,7 @@ mission "Sketchy Cargo [0]"
 		distance 2 10
 		attributes "south"
 	on accept
-		dialog `你循着任务密电坐标摸到一幢宛如早已废弃的老仓库，几排全无任何物流铭牌的白板货箱静静码在角落。搬箱入舱时，你总隐约感觉暗处有几双眼睛正在死死盯梢。`
+		dialog `你循着委托指引来到看似废弃的仓库，找到那批无标识货箱。往船上装货时，你总有种暗处正被盯梢的感觉。`
 	on visit
 		dialog phrase "generic cargo on visit"
 	on complete
@@ -173,7 +173,7 @@ mission "Sketchy Cargo [1]"
 		distance 2 10
 		attributes "south"
 	on accept
-		dialog `你循着任务密电坐标摸到一幢宛如早已废弃的老仓库，几排全无任何物流铭牌的白板货箱静静码在角落。搬箱入舱时，你总隐约感觉暗处有几双眼睛正在死死盯梢。`
+		dialog `你循着委托指引来到看似废弃的仓库，找到那批无标识货箱。往船上装货时，你总有种暗处正被盯梢的感觉。`
 	on visit
 		dialog phrase "generic cargo on visit"
 	on complete
@@ -228,7 +228,7 @@ mission "Sketchy Passenger [1]"
 
 mission "Delta V Shipment [0]"
 	name `运往<planet>的货运委托`
-	description `将<cargo>运往银河南缘重磅导弹与推进器巨头“三角洲动力（Delta V）公司”总部所在地<destination>。报酬为<payment>。`
+	description `将 <cargo> 运往三角洲动力公司所在地 <destination>，该公司为银河南缘主要导弹与引擎制造商。报酬 <payment>。`
 	cargo "舰用特种合金" 5 2 .1
 	job
 	repeat
@@ -248,7 +248,7 @@ mission "Delta V Shipment [0]"
 
 mission "Delta V Shipment [1]"
 	name `运往<planet>的货运委托`
-	description `将<cargo>运往银河南缘重磅导弹与推进器巨头“三角洲动力（Delta V）公司”总部所在地<destination>。报酬为<payment>。`
+	description `将 <cargo> 运往三角洲动力公司所在地 <destination>，该公司为银河南缘主要导弹与引擎制造商。报酬 <payment>。`
 	cargo Electronics 5 2 .1
 	job
 	repeat

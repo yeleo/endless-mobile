@@ -339,7 +339,7 @@ outfit "Chipmunk Plasma Thruster"
 	"flare sprite" "effect/plasma flare/tiny"
 		"frame rate" 5
 	"flare sound" "plasma tiny"
-	description "三角洲动力（Delta V）公司旗下尺寸最小的等离子推进器，专为轻盈紧凑的歼击机与入门级截击舰研制。"
+	description "三角洲动力公司旗下体积最小的等离子推进系统，适用于轻型战机与截击舰。"
 	description "	同等体积下，等离子引擎输出推力高于离子引擎，但能量转换率偏低且积热更快。"
 
 outfit "Greyhound Plasma Thruster"
@@ -411,7 +411,7 @@ outfit "Tyrant Plasma Thruster"
 	"flare sprite" "effect/plasma flare/huge"
 		"frame rate" 9
 	"flare sound" "plasma huge"
-	description "运载这台引擎的巨型包装箱上绘有一只露着满嘴锋利得不合常理獠牙、咧嘴狞笑的霸王龙。全银河没几艘巨舰大到需要它，更没几艘能塞得下它。"
+	description "装这台推进器的巨型货箱印着一头张大嘴、露着满口密牙的霸王龙。星海间没几艘舰船大到用得上它……或容得下它。"
 	description "	同等体积下，等离子引擎输出推力高于离子引擎，但能量转换率偏低且积热更快。"
 
 

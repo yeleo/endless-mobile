@@ -20,7 +20,7 @@ mission "First Contact: Bunrodea (Hostile)"
 		not attributes "urban" "station"
 		attributes "spaceport"
 	destination "Erabuthro"
-	clearance "After hailing the planet the map pointed you towards, you hear an alien voice respond. Before you can think of what to say, the small device that the aliens threw at you on <origin> responds for you. The voice on the other end says something short, then cuts the feed. It seems like you've been cleared to land."
+	clearance "向星图标示的目标行星发出呼叫后，频道内传来一道异星语音的回应。你尚未来得及思索应答之辞，在<origin>被掷上甲板的那枚小型装置便自行发出了应答信标。对方简短回应了几句，随后切断通讯。看来你已获准着陆。"
 	to offer
 		random < 10
 		or

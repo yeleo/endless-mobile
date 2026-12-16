@@ -222,7 +222,7 @@ wormhole "Beyond Patir North Exit"
 
 planet "Chanai Structure"
 	landscape "land/station60"
-	description `这座外星空间站庞大得令人心悸，也深邃得宛如黑洞本身——其中封存的秘辛或许穷尽人类一生也无从窥尽。整座遗构唯一能辨认出的结构是一具横亘虚空的巨型炮管状腔室，至于先驱者造它作何用途、或者至今是否仍具备某种毁灭性威能，无人能给出答案。`
+	description `这座外星空间站既庞大又神秘，暗藏的秘密远超常人想象。其唯一可辨认的特征是一具巨型炮管，至于它当年为何而建——或至今还能发挥何种威能——已无从考证。`
 	government "Magic Asteroid"
 
 planet "Magic Asteroid Planet"

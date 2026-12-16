@@ -75,7 +75,7 @@ ship "Maeri'het"
 	explode "medium explosion" 25
 	explode "large explosion" 15
 	"final explode" "final explosion medium"
-	description "‘玛埃里’乃是庞大筑造者造舰站目前仍源源不断捏出世间体积最袖珍迷你一等赫特战士，充分炫耀着当年主人手中紧握着之巅峰级基因魔改剪辑生物黑科技神功！固然可怜微小体格扛不住重炮一轮轰击……偏偏天赋异禀自带隐匿身形遮罩，能够轻巧抹平外貌特性令宇宙绝大多数常规雷达彻彻底底变作睁眼瞎。"
+	description "玛埃里乃筑造者厂站至今仍量产的最小型赫特战体，显耀其曾经掌握的巅峰基因造物科技；体型微小固易损，却能躲过绝大多数常规传感器侦测。"
 
 ship "Maeri'het" "Maeri'het (Disable-able)"
 	"uncapturable"
@@ -180,7 +180,7 @@ ship "Telis'het"
 	explode "large explosion" 20
 	explode "huge explosion" 5
 	"final explode" "final explosion large"
-	description "当当年那批构思打造“特里斯”外骨骼大工程匠人狠啃完图纸之后，痛切得出了一个无情死结论：根本不可能仅靠单调加厚外壳将其堆成抗打肉盾——真敢这么傻搞的话，整只巨兽立马变重跌掉全盘致命灵活敏捷乃至自重压碎骨架！！于是设计团队极其干脆掉头将全数资源死砸进能量防御技术，硬生生往特里斯脆弱躯壳四面八方狂塞满无数高能护盾自愈发生器来保命。"
+	description "筑造者构思特里斯外骨骼时很快察觉：若一味加厚甲壳，必令敏捷与结构全数崩坏——是以他们改将全部精力倾注护盾领域，于其体表密集嵌装多具修复发生器。"
 
 ship "Telis'het" "Telis'het (Disable-able)"
 	"uncapturable"
@@ -324,7 +324,7 @@ ship "Vareti'het"
 	explode "large explosion" 28
 	explode "huge explosion" 7
 	"final explode" "final explosion large"
-	description "“瓦雷蒂”堪称亡族筑造者当年有幸亲手成功捏成型之最终极究极重火力王牌巨无霸大杀器——可笑命运捉弄的是：正当流水线彻底跑顺开足马力大批量放水下饺子的刚刚仅仅一年头后……天杀惨烈外星灭族狂潮早一步踩塌国门了！！较诸昔日众小兄弟们，这头恐怖霸王更加死心塌地把性命全部押死在了庞厚能源保护屏身上——全身密布极度特化搭配开发成型之特大巨型强效能修复盾中枢。"
+	description "瓦雷蒂乃筑造者于大敌降临前一年方始量产的终极最强赫特母体；较之此前小型赫特，它更加极致依赖同步研制而成的超大型强效护盾修复中枢。"
 
 ship "Vareti'het" "Vareti'het (Disable-able)"
 	"uncapturable"
@@ -484,8 +484,8 @@ ship "Selii'mar"
 	gun 0 -32.5
 	engine 0 28 1.5
 	explode "tiny explosion" 16
-	description "昔日风靡极盛筑造者工业体系极其普通日常大路货采矿工蚁无人船‘塞利马尔核心舰’——亦属那批亡主毕生寥寥有数几款摆脱血肉束缚真正彻彻底底纯自动化冰冷无人神船之一！直至今日万载之后，荒凉无人废海深处依然机械运转不止的旧母巢仍在日夜照单猛吐此型忠诚矿虫，好为沉睡巨厂捞足源源不断金属碎石喂饱生产线延续万古空转死循环。"
-	description "	普通无自持跳跃能力的无人飞船或微型战机并不配备常规超空间引擎模块；除非您的编队旗舰或伴飞护卫之中恰好配置搭载了专门停靠此类小家伙的专用标准无人机库舱架，否则根本无从带着它们一同穿跃远征群星之间。"
+	description "塞利马尔乃筑造者昔日广泛投入使用的纯自动采矿无人舰，亦属罕见的全自主造物；直至今日，荒凉星海的赫特巨站仍日夜不停量产此舰以采掘补给所需矿料。"
+	description "	无人机并未配装超空间引擎；若麾下主力舰队中缺乏具备专用无人机停泊舱位之载舰，便无法随行携带。"
 
 ship "Faes'mar"
 	sprite "ship/faes'mar"
@@ -519,8 +519,8 @@ ship "Faes'mar"
 	engine -7 34.5
 	engine 7 34.5
 	explode "tiny explosion" 19
-	description "被称为‘马尔’这一系作品堪称失落宗师筑造者当年倾力冲击彻底纯自动无人智能机械时代最辉煌、亦是最末终局登峰杰作！！沧海桑田百千世纪之后，世间唯余冷僻赫特大厂深处那些冰冷数据库尚死记牢这套惊世蓝图——持续不断生产放出大批‘法伊斯马尔哨戒体’，日复一日勤勤恳恳把开采回来的海量矿石平稳运送塞回巨站庞大腹囊之中。"
-	description "	普通无自持跳跃能力的无人飞船或微型战机并不配备常规超空间引擎模块；除非您的编队旗舰或伴飞护卫之中恰好配置搭载了专门停靠此类小家伙的专用标准无人机库舱架，否则根本无从带着它们一同穿跃远征群星之间。"
+	description "马尔系列代表筑造者于全自动无人造物领域的最高绝唱；今世唯余赫特巨站尚存蓝图，持续吐出法伊斯马尔无人舰将采得矿石源源运入站内腹仓。"
+	description "	无人机并未配装超空间引擎；若麾下主力舰队中缺乏具备专用无人机停泊舱位之载舰，便无法随行携带。"
 
 ship "Faes'mar" "Faes'mar (Strong)"
 	outfits
@@ -583,7 +583,7 @@ ship "Fetri'sei"
 	explode "medium explosion" 18
 	explode "large explosion" 10
 	"final explode" "final explosion small"
-	description "费特里号实质是一具专司自主增殖复制的机械造物：它自远处碎石荒原大量攫取炼纯金属铱，再长途跋涉押回原乡奉献给当年的主宰筑造者。"
+	description "费特里系专为自我复制增殖而造的工业探针舰——远涉墓场之外采掘金属铱并长途输返故国供给筑造者。"
 
 ship "Fetri'sei" "Fetri'sei (Disable-able)"
 	"uncapturable"

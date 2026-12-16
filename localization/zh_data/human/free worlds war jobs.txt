@@ -350,7 +350,7 @@ mission "FW Reinforcements [0]"
 		dialog phrase "generic passenger on visit"
 	on complete
 		payment 10000 180
-		dialog `将整批肃立待战的自由世界战士悉数卸载至硝烟紧绷、人潮沸腾的<planet>太空港登机区，随即便从调度官手中结领<payment>运兵赏金。`
+		dialog `你将这批自由世界士兵卸在繁忙的 <planet> 太空港，随即领到 <payment> 酬金。`
 
 mission "FW Reinforcements [1]"
 	job
@@ -379,7 +379,7 @@ mission "FW Reinforcements [1]"
 		dialog phrase "generic passenger on visit"
 	on complete
 		payment 10000 180
-		dialog `将整批肃立待战的自由世界战士悉数卸载至硝烟紧绷、人潮沸腾的<planet>太空港登机区，随即便从调度官手中结领<payment>运兵赏金。`
+		dialog `你将这批自由世界士兵卸在繁忙的 <planet> 太空港，随即领到 <payment> 酬金。`
 
 
 phrase "free worlds thanked resupply payment"
@@ -388,7 +388,7 @@ phrase "free worlds thanked resupply payment"
 	word
 		``
 	word
-		`驻防<planet>的一位自由世界前线指挥舰长紧紧握住你的手，由衷感谢你冒死抢送来这一批雪中送炭的战备给养。`
+		`驻防 <planet> 的一位自由世界舰长感激你送来急需补给。`
 		`分驻<planet>防区的几位自由世界值守舰长连声致谢你穿火越险及时运抵这宗攸关存亡的前线硬货。`
 
 mission "FW Outfitter Resupply [0]"

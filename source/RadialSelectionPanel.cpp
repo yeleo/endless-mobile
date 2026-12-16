@@ -390,19 +390,29 @@ void RadialSelectionPanel::Draw()
 			
 			std::string icon_label = "?";
 
-			// trim "Fleet: " off the front if it is present
+			// trim "Fleet: " / "编队：" off the front if it is present
 			std::string description = m_options[i].description;
 			if(description.substr(0, 7) == "Fleet: ")
 				description = description.substr(7);
+			else if(description.substr(0, 9) == "\xE7\xBC\x96\xE9\x98\x9F\xEF\xBC\x9A")
+				description = description.substr(9);
 
-			for(char c: description)
+			for(size_t idx = 0; idx < description.size(); )
 			{
-				auto result = used_chars.insert(std::string(1, c));
+				unsigned char b = static_cast<unsigned char>(description[idx]);
+				size_t clen = 1;
+				if((b & 0xF8) == 0xF0) clen = 4;
+				else if((b & 0xF0) == 0xE0) clen = 3;
+				else if((b & 0xE0) == 0xC0) clen = 2;
+				if(idx + clen > description.size())
+					clen = 1;
+				auto result = used_chars.insert(description.substr(idx, clen));
 				if(result.second)
 				{
 					icon_label = *result.first;
 					break;
 				}
+				idx += clen;
 			}
 
 			float posx = draw_position.X() - font.Width(icon_label) / 2.0;

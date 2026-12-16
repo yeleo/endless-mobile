@@ -349,7 +349,7 @@ mission "Paradise Jobs: Contract Laborers"
 		dialog phrase "generic missing stopover or passengers"
 	on complete
 		payment 10000 50
-		dialog `整段星际航路上这群灰头土脸的契约劳工始终缩在角落死寂不语。唯独守在<origin>接头的那个胡子拉碴大工头满意至极地咧嘴直笑，麻利清点交付给你<payment>人头运费。`
+		dialog `整段航程中，这群憔悴的契约劳工始终一言不发。然而在 <origin> 接应的邋遢工头却似乎相当满意，递给你 <payment> 报酬。`
 
 
 mission "Paradise Job: Waste Disposal"
@@ -477,7 +477,7 @@ mission "Paradise Job: Debtors"
 	name `押送破产抵债人至<planet>`
 	job
 	repeat
-	description `这 <bunks> 名一味透支虚荣而最终宣告破产的倒霉蛋被当局强制押往<destination>靠出力气“自食其力重塑价值”。务必配稳防逃牢舱，官方支付押费<payment>。`
+	description `这 <bunks> 名因入不敷出而破产的可怜人被地方当局押往 <destination> “发挥余热”。支付押送报酬 <payment>。`
 	passengers 20 4 .1
 	to offer
 		random < 15
@@ -529,7 +529,7 @@ mission "Paradise Job: Pirate Retirees (Illegal)"
 	description `这群共 <bunks> 名出手极度豪绰的“退休老人”愿甩出<payment>高价，求租一艘装潢体面且“嘴风绝对严密”的豪华客轮将他们及 <tons> 私房秘宝藏品一道安稳送赴<destination>。`
 	passengers 4 10 .6
 	cargo "秘藏来路不明珍品" 4 10 .2
-	illegal 15000 `执法警舰一番穿舱扫描立刻拉响了通告！敢情你这一路端茶递水伺候的慈祥“离休老人”压根全员都是背着通缉令的老江湖！登船警察把所谓的“长者”全数考走，又把几箱看似寻常实则尽皆来历非法的“传家珍宝”全数充公查抄——万幸只给你甩了一张小小惩戒罚单了事。`
+	illegal 15000 `执法舰扫描后向你发来通告。原来你搭载的这批“退休老人”实为暗中遭通缉的人犯。警员登船将人犯尽数逮捕，并搜出那批“珍贵财物”——物品本身倒无大碍，只是全属非法所得。警方没收财物并带走要犯，给你留下一张小额罚单。`
 	stealth
 	to offer
 		random < 5
@@ -571,7 +571,7 @@ mission "Paradise Job: Pirate Retirees (Legal)"
 		dialog phrase "generic passenger on visit"
 	on complete
 		payment 10000 200
-		dialog `挥别那群自封“退隐名宿”的老家伙——虽说酒杯老拿不稳且总挨着你主控台胡乱评头论足，到底嘴上礼节到位、满腹听得人冷汗直冒的江湖发家奇谈颇具戏剧张力。待全部藏品卸离舱室，一笔完全匿名的源头账户悄悄打进了<payment>。`
+		dialog `你向那群自封“退隐者”道别——他们倒常打翻酒水或在干活时添乱，除此之外极有礼貌、性格张扬，尽是些令人捧腹却道德存疑的奇闻轶事。行装尽数卸船后，你收到匿名汇来的 <payment>。`
 
 
 mission "Paradise Job: Wilderness Retreat"
@@ -858,7 +858,7 @@ mission "Martini Evacuation (Tourist)"
 
 mission "Martini Evacuation (Tourist Couple)"
 	name `护送遇难游侣返归<planet>`
-	description `这对原从<planet>结伴慕名来游览赏景的旅伴刚在马提尼目睹核爆火球冲天而起，早已魂飞魄散誓言永不再踏入半步，只想即刻飞回温暖的家园<planet>再行结付<payment>。`
+	description `这对来自 <planet> 的游客刚在马提尼目睹核爆，立誓不再前来，只想立刻返回 <planet> 故园并付你 <payment>。`
 	job
 	repeat
 	passengers 2
@@ -1012,7 +1012,7 @@ phrase "martini evac dialog singular"
 		"一路驻舱之中"
 		"跃迁间隙里"
 	word
-		"，你船上那位来自马提尼星的乘客都在"
+		"，你船上的马提尼乘客一路都在"
 	phrase
 		"martini evac 1"
 
@@ -1031,14 +1031,14 @@ phrase "martini evac 1"
 		"“那帮${insults for southerners}”"
 		"“这一群${insults for southerners}”"
 	word
-		"，痛骂对方正是引发"
+		"，将发生在马提尼的"
 	word
 		"惨烈核爆恶行"
 		"毁灭性破坏"
 		"天地焚毁浩劫"
 		"弥天大祸"
 	word
-		"于马提尼头的罪魁！下船前对方付清了<payment>，转身匆匆迈向自己在"
+		"归咎于对方。对方付清 <payment>，前往自己"
 	word
 		" " 10
 		"保养雅致的"
@@ -1062,28 +1062,28 @@ phrase "martini evac 1"
 
 phrase "martini evac 1"
 	word
-		"娓娓向你诉说"
-		"心酸告之"
-		"轻声念叨"
-		"悲恸倾诉"
+		"娓娓诉说"
+		"苦声告知"
+		"低声谈起"
+		"神色沉重地提到"
 	word
 		"有关于"
 		"提起过"
 	word
-		"马提尼民众满眼绝望的煎熬光景"
-		"在白光瞬间化作飞灰的至亲故友"
-		"马提尼受难群众所面对的触目惊心惨象"
-		"废墟之上日趋崩溃恶化的悲惨危情"
-		"马提尼城郭撕碎殆尽的废墟惨状"
-		"自己亲眼目睹的满地焦骸破壁"
-		"自身在那场劫难中所蒙受的心碎崩塌与失去"
-		"灾后迄今杳无音信生死未卜的昔日故旧"
+		"马提尼民众的绝望处境"
+		"自己在爆炸中丧生的亲友"
+		"马提尼百姓正面对的恶劣困局"
+		"马提尼地面日渐恶化的惨状"
+		"马提尼遭遇的毁灭"
+		"自己亲眼目睹的废墟惨象"
+		"在马提尼经历的崩溃与失去"
+		"灾后一直失联的亲朋旧识"
 	word
-		"，更恳请你在返航后多多出手相援救灾义举"
-		"，并打心底感恩你乘危带他们脱离那片悲怆伤心地"
+		"，恳请你继续援手救灾"
+		"，并感谢你带他逃离险境"
 		""
 	word
-		"；靠岸后对方将<payment>交予你，转身径赴位于"
+		"。对方付给你 <payment> 后，前往自己在"
 	word
 		"一处公寓居所"
 		"一幢独立小屋"
@@ -1098,7 +1098,7 @@ phrase "martini evac dialog plural"
 		"一路驻舱之中"
 		"跃迁间隙里"
 	word
-		"，这群搭乘你座舰撤出马提尼的乘客全都在"
+		"，这群来自马提尼星的乘客一路都在"
 	phrase
 		"martini evac 2"
 
@@ -1117,13 +1117,13 @@ phrase "martini evac 2"
 		"“那帮${insults for southerners}”"
 		"“这一群${insults for southerners}”"
 	word
-		"，痛骂对方正是引发"
+		"，将发生在马提尼的"
 	word
 		"惨烈核爆恶行"
 		"毁灭性破坏"
 		"天地焚毁浩劫"
 	word
-		"于马提尼头的罪魁！众客下船前齐齐凑清<payment>，旋即动身前往各自在"
+		"归咎于对方。众人付清 <payment>，前往各自"
 	word
 		" " 4
 		"保养雅致的"
@@ -1147,27 +1147,27 @@ phrase "martini evac 2"
 
 phrase "martini evac 2"
 	word
-		"娓娓向你诉说"
-		"心酸告之"
-		"轻声念叨"
-		"悲恸倾诉"
+		"娓娓诉说"
+		"苦声告知"
+		"低声谈起"
+		"神色沉重地提到"
 	word
 		"有关于"
 		"提起过"
 	word
-		"马提尼民众满眼绝望的煎熬光景"
-		"在白光瞬间化作飞灰的至亲故友"
-		"马提尼受难群众所面对的触目惊心惨象"
-		"废墟之上日趋崩溃恶化的悲惨危情"
-		"马提尼城郭撕碎殆尽的废墟惨状"
-		"自己亲眼目睹的满地焦骸破壁"
-		"自身在那场劫难中所蒙受的心碎崩塌与失去"
-		"灾后迄今杳无音信生死未卜的昔日故旧"
+		"马提尼民众的绝望处境"
+		"自己在爆炸中丧生的亲友"
+		"马提尼百姓正面对的恶劣困局"
+		"马提尼地面日渐恶化的惨状"
+		"马提尼遭遇的毁灭"
+		"自己亲眼目睹的废墟惨象"
+		"在马提尼经历的崩溃与失去"
+		"灾后一直失联的亲朋旧识"
 	word
 		"。这群旅客"
 	word
-		"字字恳请你未来继续投身灾区救援善行，随后"
-		"由衷感激你力挽狂澜把他们送离险境，接着"
+		"恳请你继续投身救灾，随后"
+		"衷心谢你带他们逃离险境，随即"
 	word
 		"将<payment>交于你手中便赶往早已候定之"
 	word
@@ -1190,7 +1190,7 @@ phrase "insults for southerners"
 		"卖主叛国的"
 		"背信卖友的"
 		"狼心狗肺的"
-		"满口瞎话骗人的"
+		"满口谎话"
 		"放炮吓人的"
 		"财迷心窍的"
 		"缩头缩尾的"
@@ -1232,7 +1232,7 @@ mission "Martini Relief (Medical) [0]"
 	job
 	repeat
 	cargo Medical 1 2 .2
-	clearance "When you explain to the spaceport controller that you are carrying a vital supply of <commodity> to help treat the wounded, they give you the clearance to land."
+	clearance "向太空港管制员说明你搭载了用于救治伤员的急需<commodity>后，对方立刻批准了着陆。"
 	to offer
 		has "event: war begins"
 		not "event: initial deployment 2"
@@ -1253,7 +1253,7 @@ mission "Martini Relief (Medical) [1]"
 	job
 	repeat
 	cargo Medical 1 2 .2
-	clearance "When you explain to the spaceport controller that you are carrying a vital supply of <commodity> to help treat the wounded, they give you the clearance to land."
+	clearance "向太空港管制员说明你搭载了用于救治伤员的急需<commodity>后，对方立刻批准了着陆。"
 	to offer
 		has "event: war begins"
 		not "event: initial deployment 2"
@@ -1274,7 +1274,7 @@ mission "Martini Relief (Reconstruction)"
 	job
 	repeat
 	cargo Construction 1 2 .2
-	clearance "When you explain to the spaceport controller that you are carrying a vital supply of <commodity> for the reconstruction efforts, they give you the clearance to land."
+	clearance "向太空港管制员说明你运载了用于灾后重建的关键<commodity>后，对方立即批准了着陆。"
 	to offer
 		has "event: war begins"
 		not "event: initial deployment 2"
@@ -1295,7 +1295,7 @@ mission "Martini Relief (Food)"
 	job
 	repeat
 	cargo "救济压缩口粮箱" 1 2 .2
-	clearance "When you explain to the spaceport controller that you are carrying a vital supply of <commodity> for the refugee camps, they give you the clearance to land."
+	clearance "向太空港管制员说明你运载了供给难民营的紧缺<commodity>后，对方立即批准了着陆。"
 	to offer
 		has "event: war begins"
 		not "event: initial deployment 2"
@@ -1316,7 +1316,7 @@ mission "Martini Relief (Water Tablets)"
 	job
 	repeat
 	cargo "放射性应急净水丸" 1 2 .2
-	clearance "When you explain to the spaceport controller that you are carrying a vital supply of <commodity> for the refugee camps, they give you the clearance to land."
+	clearance "向太空港管制员说明你运载了供给难民营的紧缺<commodity>后，对方立即批准了着陆。"
 	to offer
 		has "event: war begins"
 		not "event: initial deployment 2"
@@ -1337,7 +1337,7 @@ mission "Martini Relief (Fire Retardant)"
 	job
 	repeat
 	cargo "强效阻燃灭火浆" 1 2 .2
-	clearance "When you explain to the spaceport controller that you are carrying a vital supply of <commodity> to help defeat the growing fires around the capital, they give you the clearance to land."
+	clearance "向太空港管制员说明你载有驰援首都灭火的急需<commodity>后，对方立即放行降落。"
 	to offer
 		has "event: war begins"
 		not "event: initial deployment 2"
@@ -1366,7 +1366,7 @@ mission "Martini Relief (People) [0]"
 			random < 33
 		"<martini relief occupations>" "创伤外科主刀医师"
 			random < 25
-	clearance "When you explain to the spaceport controller that you have on board a group of <martini relief occupations> for Martini's disaster relief efforts, they give you the clearance to land."
+	clearance "向太空港管制员报备舰上搭载有驰援马提尼灾区的<martini relief occupations>后，对方立即批准了着陆。"
 	to offer
 		has "event: war begins"
 		not "event: initial deployment 2"
@@ -1394,7 +1394,7 @@ mission "Martini Relief (People) [1]"
 			random < 33
 		"<martini relief occupations>" "热忱民间志愿救援员"
 			random < 25
-	clearance "When you explain to the spaceport controller that you have on board a group of <martini relief occupations> for Martini's disaster relief efforts, they give you the clearance to land."
+	clearance "向太空港管制员报备舰上搭载有驰援马提尼灾区的<martini relief occupations>后，对方立即批准了着陆。"
 	to offer
 		has "event: war begins"
 		not "event: initial deployment 2"
@@ -1422,7 +1422,7 @@ mission "Martini Relief (People) [2]"
 			random < 33
 		"<martini relief occupations>" "热忱民间志愿救援员"
 			random < 25
-	clearance "When you explain to the spaceport controller that you have on board a group of <martini relief occupations> for Martini's disaster relief efforts, they give you the clearance to land."
+	clearance "向太空港管制员报备舰上搭载有驰援马提尼灾区的<martini relief occupations>后，对方立即批准了着陆。"
 	to offer
 		has "event: war begins"
 		not "event: initial deployment 2"

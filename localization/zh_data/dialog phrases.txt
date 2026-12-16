@@ -88,8 +88,6 @@ phrase "generic missing waypoint or cargo"
 phrase "generic stopover on visit"
 	word
 		`你已抵达<planet>，但行程清单上的经停港尚未全部履约到访！请再次离港并逐一造访<stopovers>。`
-
-
 phrase "generic waypoint on visit"
 	word
 		`你已抵达<planet>，但指定勘测的星系尚未全部穿过！请重新启航并依次跃迁经行<waypoints>。`
@@ -101,74 +99,74 @@ phrase "generic hunted bounty eliminated and payment dialog"
 
 phrase "generic hunted bounty eliminated dialog"
 	word
-		`通缉目标<npc>已被击毁。请返回<destination>申领本次悬赏酬金。`
+		`目标<npc>已被清除，可返回<destination>领取赏金。`
 phrase "generic bounty hunting payment dialog"
 	word
-		`<planet>当局对你击毁<npc>深表赞赏，全额支付赏金<payment>。`
+		`<planet>政府对你清除<npc>深表感谢，特支付<payment>赏金。`
 phrase "generic bounty hunting on visit"
 	word
-		`你已降落于<planet>，但悬赏目标<npc>仍在逃未灭。必须先将其追猎击毁，方可回来复命。`
+		`你已降落<planet>，但<npc>尚未被清除。请先将其击毁再来复命。`
 phrase "generic bounty hunting boarding on visit"
 	word
-		`你已降落于<planet>，但尚未按委托要求对<npc>实施接舷登舰。请先行追猎并将其接舷制服后再返港。`
+		`你已降落<planet>，但尚未对<npc>实施接舷。请先将其追踪登船再返航。`
 
 phrase "generic hunted bounty fleet eliminated and payment dialog"
 	word
-		`通缉犯<npc>及其护航匪帮均已被肃清。不久后，<planet>当局发来致谢公函，并将<payment>赏金转入你的账户。`
+		`<npc>及其舰队已被歼灭。不久后，<planet>政府向你致谢并支付<payment>。`
 
 phrase "generic hunted bounty fleet eliminated dialog"
 	word
-		`<npc>及其随行匪帮已经覆灭。你可随时返回<destination>申领这笔高额赏金。`
+		`<npc>及其舰队已被消灭，可返回<destination>领取赏金。`
 phrase "generic fleet bounty hunting payment dialog"
 	word
-		`<planet>当局对你一举清剿<npc>及其匪帮舰队致以谢意，并拨付赏金<payment>。`
+		`<planet>政府对你消灭<npc>及其舰队深表感谢，特支付<payment>赏金。`
 phrase "generic fleet bounty hunting on visit"
 	word
-		`你已降落于<planet>，但<npc>与其护航舰队仍在空域肆虐。须先将其悉数剿灭后再返港交割。`
+		`你已降落<planet>，但<npc>及其舰队仍未消灭。请先将其击毁再来复命。`
 
 phrase "generic pirate fleet battle on visit"
 	word
-		`你虽已在<planet>着陆，但大气层外的轨道上仍有海盗舰群盘旋游弋。你应当立即升空将其彻底清除。`
+		`你虽已降落<planet>，但仍有海盗在上方空域盘旋。请升空协助肃清残敌。`
 
 phrase "generic completed pirate cargo mission"
 	word
-		`你在太空港边缘寻到接头人。船员将这批<commodity>卸货交割后，对方爽快付清了<payment>酬劳。`
+		`你在太空港边缘见到了接头人。这批<commodity>卸货后，你收下了<payment>酬金。`
 
 phrase "generic completed highly illegal pirate cargo mission"
 	word
-		`你在主城区外的荒僻空地见到了接货人。待这批高危违禁<commodity>脱手后，你点清并收下了<payment>酬金。`
+		`你在主城外见到了接头人。这批<commodity>交割完毕，你收下了<payment>酬金。`
 
 phrase "generic aborted pirate passenger mission"
 	word
-		`那批搭船的偷渡客始终未能活着抵达<destination>。这显然砸了你在地下圈子“从不多问、准点送达”的招牌。`
+		`你的乘客没能抵达<destination>。这可无助于你树立可靠且从不多问的声誉。`
 
 phrase "generic aborted pirate cargo mission"
 	word
-		`这批<commodity>终究没能送到买家手中。那伙海盗绝不会轻易揭过这笔账。`
+		`这批<commodity>没能送达目的地。海盗们得知后绝不会高兴。`
 
 phrase "generic completed pirate slave mission"
 	word
-		`在<planet>着陆后，海盗接应人员押走了舱内的<bunks>名奴隶，随即将<payment>甩进你的结算终端。`
+		`在<planet>着陆后，海盗接走舱内<bunks>名奴隶并向你支付了<payment>。`
 
 phrase "generic aborted pirate slave mission"
 	word
-		`那批人口货物没能运抵<destination>。这种失手足够让黑道买家对你的信用大打折扣。`
+		`奴隶未能抵达<destination>。这可无助于你树立可靠且从不多问的声誉。`
 
 phrase "free worlds failed"
 	word
-		`自由世界主线战役的关键委托已告失败或被中止。若欲延续该段星际史诗进程，请回滚读档至自动存档或早先的航程快照。`
+		`你已失败或放弃了一项自由世界核心任务。若欲继续主线剧情，请读取自动存档或更早的存档。`
 
 phrase "free worlds declined"
 	word
-		`你已回绝了一项事关自由世界主线走向的关键邀约。若有意继起后续战役，请载入自动存档或早先备份的航程快照。`
+		`你已拒绝了一项自由世界核心任务。若欲开启后续剧情，请读取自动存档或更早的存档。`
 
 phrase "tribute pacifist undefined"
 	word
 		`这片狭小的星系容不下战火与杀戮。`
 		`何苦要掀起无谓的流血冲突？`
-		`我们拒绝应战。若愿携手共存，本港随时以和平相迎。`
-		`我方既无力与你开战，也绝不选择动武。愿星海安宁常伴于你。`
+		`我们无意开战，愿与你和平共处。`
+		`我方既无力也不愿与你为敌，请保持和平。`
 		`祝你平安，舰长——实在没有必要用炮火撕裂这片穹宇。`
 		`我们不会开火，也不会加害于你，但一个信用点的贡金也不会交。`
-		`区区微薄之利，何至于酿成满城劫灰与生灵涂炭？`
-		`恳请三思，收回这轻率的勒索通牒。`
+		`何苦为微末钱财开启无谓杀戮与浩劫？`
+		`恳请你收回这鲁莽的决定。`

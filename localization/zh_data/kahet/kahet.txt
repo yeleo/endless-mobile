@@ -257,7 +257,7 @@ phrase "friendly ka'het"
 		"驻防"
 		"警戒"
 	word
-		"。威胁排查结果：无异常。任务完成进度估值：百分之"
+		"。识别威胁：无。预估任务进度："
 	phrase
 		"digit"
 	phrase
@@ -391,7 +391,7 @@ phrase "friendly ka'het"
 	phrase
 		"digit"
 	word
-		"。未收到新增指令回波。末次收包记录距今："
+		"%。未接获新增遥测数据。末次收包距今："
 	word
 		""
 		"1"
@@ -598,7 +598,7 @@ phrase "hostile disabled ka'het"
 		"信号惨被拒接"
 		"四野毫无应答"
 	word
-		"。强行向母巢主站发送高优紧急增援调令："
+		"。正在向以下母巢站点请求增援："
 	word
 		"帕里站"
 		"塞利站"

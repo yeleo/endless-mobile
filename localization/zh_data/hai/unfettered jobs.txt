@@ -14,19 +14,19 @@
 
 phrase "unfettered tribute payment dialog"
 	word
-		"安安稳稳妥帖把这一大批珍贵救荒加餐进贡口粮全数移交至北疆接收使者——那帮素来眼高于顶倔强自由海伊清点满意后倒也痛快绝不拖欠，立即打发清账付清了整笔约定运费<payment>。"
+		"你将岁贡物资交予放逐派，对方支付了<payment>。"
 
 phrase "unfettered tribute pickup dialog"
 	word
-		"当你轻声向这群勤恳平和码头工说明自己恰是受托专门前来提取预备送赴北疆叛逆自由海伊手中‘保护费年度岁贡大物资’之时……出乎全部人预料的是这帮温和纯朴海伊居然不仅毫无半丝悲愤不甘委屈反而露出一种令人捉摸不透奇异惊人高效率暨隐约溢于言表的莫名轻松喜悦热切劲头飞快帮着扛箱往船内死命装填！！"
-		"几名身强力壮温和海伊大汉默默往返搬抬那几十袋装满沉甸甸白面香谷杂粮纸包码入你的底舱——居中那位长相慈悲稳重中年老哥临起手关板前轻叹了一声悠长叹息低声向你掏心喃喃恳道：“拜托行行好一定完整带进去给北面挨饥受寒的娃娃们呐……不管他们平时喊多少口号狂野无理……咱宁可多吃两顿亏干苦工也不愿干看着自家人亲血亲同胞活活饿死变白骨在冷土地上啊。”"
-		"正紧忙着用升降小吊臂齐心协力将整托盘装满珍贵‘岁贡大粮食’平稳稳稳推进黑洞洞船舱内部之瞬间……一名看似上了年纪眉须苍苍老老码头工人悄悄凑贴船门栏杆用含着深切眷恋悲恸苍老声线郑重嘱咐了一句贴心话语：“若是在那边撞见咱那帮远方吃苦受罪弟弟妹妹们……有空替俺老头儿捎句话过去罢：无论在外头闹得多狠多久、碰了多大南墙……只要他们哪天转过心肠肯放弃冷硬刀剑回头诚恳悔悟……这老家门口随时敞着暖融融炭炉热汤等游子回头归来呀！！”"
+		"当你说明自己是来代收运往放逐派岁贡物资时，海伊码头工人们竟然流露出几分反常的欣喜与麻利，飞快将货物装进了你的船舱。"
+		"海伊工人们将岁贡装入货舱。其中一人临关门前低声对你说：“谢谢你。看着骨肉同胞挨饿，谁心里都不好受。”"
+		"海伊工人装船时，一人说道：“请捎信给我们的同胞，只要他们肯回头，家园随时敞开。”"
 
 mission "Unfettered Tribute 1"
-	name "自<planet stopovers>收押运回自由海伊大军指定岁贡重粮"
+	name "来自<planet stopovers>的海伊岁贡"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land with the tribute from the other Hai."
+	clearance "向放逐派空管说明身份并申报随船递送的海伊物资后，对方准予着陆。"
 	description "奉北疆之托赶赴富裕南境<stopovers>大仓稳稳装接足重达<tons>救饥保命贡粮并安全赶运送往强横自由海伊根据地<destination>发落入库。分润到手高额运费回馈为<payment>。"
 	to offer
 		has "Unfettered Jump Drive 2: offered"
@@ -47,10 +47,10 @@ mission "Unfettered Tribute 1"
 		dialog phrase "unfettered tribute pickup dialog"
 
 mission "Unfettered Tribute 2"
-	name "自<planet stopovers>收押运回自由海伊大军指定岁贡重粮"
+	name "来自<planet stopovers>的海伊岁贡"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land with the tribute from the other Hai."
+	clearance "向放逐派空管说明身份并申报随船递送的海伊物资后，对方准予着陆。"
 	description "奉北疆之托赶赴富裕南境<stopovers>大仓稳稳装接足重达<tons>救饥保命贡粮并安全赶运送往强横自由海伊根据地<destination>发落入库。分润到手高额运费回馈为<payment>。"
 	to offer
 		has "Unfettered Jump Drive 2: offered"
@@ -71,10 +71,10 @@ mission "Unfettered Tribute 2"
 		dialog phrase "unfettered tribute pickup dialog"
 
 mission "Unfettered Tribute 3"
-	name "自<planet stopovers>收押运回自由海伊大军指定岁贡重粮"
+	name "来自<planet stopovers>的海伊岁贡"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land with the tribute from the other Hai."
+	clearance "向放逐派空管说明身份并申报随船递送的海伊物资后，对方准予着陆。"
 	description "奉北疆之托赶赴富裕南境<stopovers>大仓稳稳装接足重达<tons>救饥保命贡粮并安全赶运送往强横自由海伊根据地<destination>发落入库。分润到手高额运费回馈为<payment>。"
 	to offer
 		has "Unfettered Jump Drive 2: offered"
@@ -99,7 +99,7 @@ mission "Unfettered Jump Drive 4"
 	job
 	repeat
 	name "趁手高价脱手稀世‘空间跃迁引擎’"
-	description "顺道割舍出手手头主舰装备抑或仓库现躺着的一枚极罕见稀世“空间跃迁核心”直接换取滚烫大钞巨款——或假若刚好驻地内部备有特许军火黑武库开放货架……亦可爽快拿去直折兑换换取整套暴烈极品前沿顶级超级武器！！"
+	description "可选择将旗舰上或货舱中的一台空间跃迁引擎变卖换钱；若停靠港设有整备库，亦可直接换取强力武器。"
 	source
 		attributes "unfettered"
 	to offer
@@ -118,23 +118,23 @@ mission "Unfettered Jump Drive 4"
 				has "flagship planet: Darkcloak"
 			action
 				payment 1000000
-			"一如往昔无数回老套路般——饥渴迫切之极北自由海伊依然二话不说爽朗爽快奉予整整一百万天价纯足金巨钞一口吃下阁下带来的宝贵“空间跃迁引擎”；遗憾此番双方照例仅就一手交钱一手交货痛快点清账目罢了，压根没能从守口如瓶傲慢铁嘴手里再多撬走半丝有关后续行动隐密大机密情报。"
+			"照旧例，放逐派爽快地付给你一百万信用点买下这台空间跃迁引擎，但你依旧没能打听出任何多余情报。"
 				goto trade
 
 			label "want outfits"
-			"早前自由海伊工坊老板曾经郑重其事私下许予阁下的那项‘用珍贵核心直接换取稀世凶狠实验新大兵器’绝妙特殊交易大门此刻照常大大咧咧敞开亮灯迎候着大金主！！"
+			"放逐派先前定下的引擎换武器交易依然有效。"
 			choice
-				"	（二话不说直接咬牙换回两门狂暴极致顶尖“三联脉冲撕裂炮”！！）"
-				"	（还是更加踏实迷恋黄灿灿真金现钞——这回我照旧打算只换领那一百万现钞拿手里安心！）"
+				"	（换取两门三联脉冲撕裂炮。）"
+				"	（还是换钱吧。）"
 					goto money
 			action
 				outfit "Tripulse Shredder" 2
-			"	手脚利索如流水般干练兵工立刻抬出两门闪着死亡金属光泽全新“三联脉冲撕裂炮”严密稳固定安放进了你的战备兵器舱库里面作为换取珍贵空间核心之等值回报。"
+			"	两门三联脉冲撕裂炮随即平稳吊装入库，抵作换取空间跃迁引擎的报酬。"
 				goto trade
 			label money
 			action
 				payment 1000000
-			"	自由海伊主事官员豪爽无比毫不含糊当场划拨打满一百万大额纯金融票据入账以此换购下了您宝贵的跃迁宝心。"
+			"	放逐海伊为此购下一台跃迁引擎，付你百万信用点。"
 				goto trade
 
 			label trade
@@ -146,12 +146,12 @@ mission "Unfettered Jump Drive 4"
 			action
 				outfit "Jump Drive" -1
 				outfit "Hyperdrive" 1
-			"	临走道别那一瞬，那名手艺人还极为周到干脆顺手替您空洞引擎舱安回去一套可靠平常稳定型通用标准超空间跳跃发动机方始满意离去。"
+			"	临走前，放逐派工程师顺手替你将原先的空间跃迁引擎换回了标准超空间引擎。"
 				accept
 			label spareJD
 			action
 				outfit "Jump Drive" -1
-			"	办完手续自由大师顺手拿过那块珍稀跃迁神器核心之后随即彬彬有礼微笑道别自去忙活去了。"
+			"	离开前，放逐派工程师取走了你的空间跃迁引擎。"
 				accept
 
 
@@ -160,11 +160,11 @@ phrase "unfettered mining payment dialog"
 		"一大帮围集码头"
 		"几名急步奔至坡口"
 	word
-		"正手脚麻利忙着往仓库里面搬卸下来一袋袋您亲自硬从漫天流石险阵里挖回来的精良矿晶碎块之强硬自由海伊汉子们 "
+		" 放逐派工兵搬卸这些矿物时"
 	word
-		"方才流汗亲手破开碎石采刨返来这船珍贵矿物"
-		"老远跑空辛劳收集带到门前这堆上品原石矿块"
-		"千里辛劳特地护送回营这大把宝贵紧缺矿材"
+		" 你开采的"
+		" 你采集的"
+		" 你运来的"
 	word
 		"面上都隐隐显出颇为 "
 		"明显看得出来分外 "
@@ -174,13 +174,13 @@ phrase "unfettered mining payment dialog"
 		"宽心满意安稳多了。"
 		"欢欣雀跃如沐春风。"
 	word
-		" “哈哈继续保持着这股狠劲拼命多多朝北面运货过来！！不消多日咱大工坊保准咔咔哐哐攒出大批新锐雄壮铁甲神舰下水杀敌！！"
-		" “有了这堆救命好铜铁铝沙……前线挨破打碎那些老伙计终于赶得上敲敲打打拼补焊死继续活蹦乱跳上阵顶住啦！！"
+		" “保持这股干劲，很快我们就能批量造出新战舰了！"
+		" “这下能把我们的战舰修好了！"
 	word
-		" 不少懒惰没耐性的暴躁船长光拿绝壁冰冷顽石块子当作白痴练炮活靶子发泄猛轰……偏生嫌麻烦压根懒得弯腰停火耐烦收拣掉落矿渣，实乃暴殄天物蠢货尔！”"
-		" 这世道当真少见着如同大兄长这般耐得住性子苦苦贴在碎石林里一点一点细心打捞矿宝好汉喽！！大多数短视莽夫一缺油钱便只会动歪脑筋持刀跑去堵路打劫商船——像阁下这般老实挖矿挣安全钱偏又切实救急才正正叫咱们全营心服口服呀！”"
+		" 若干急性子船长拿小行星练炮，却懒得拾取碎矿——实在可惜。”"
+		" 很少有船长能像你这么有耐心亲自采掘小行星。大多数人都想靠抢敌舰掠夺资源，你的法子可稳妥多了！”"
 	word
-		" 领头管事汉子一边爽朗大赞一边顺溜 "
+		" 其中一人这样夸赞道 "
 	word
 		"微笑抬起双手递奉过 "
 		"随手痛快点算清递上 "
@@ -189,30 +189,30 @@ phrase "unfettered mining payment dialog"
 
 phrase "unfettered mining payment dialog"
 	word
-		"驻地一伙满身黑灰强壮自由海伊麻利扛着筐卸空你腹舱那堆矿宝，其中一位干炼管理汉子随即迈近手脚干脆将<payment>满额红票交入你掌心叹言感慨道：“北境好多蠢疯汉整天拿漫天石头蛋子狂轰乱炸单纯练手取乐却偏偏懒得伸爪打捞起那许多金贵碎金属搬回来换血换粮吃……实在败家极了！”"
-		"一队静默无声、个个肌肉隆起健壮自由战士闷头一气把你亲力采摘出来原矿一筐框搬运清理下甲板，自始至终没乱多扯半句闲白废话——直搬完最后一颗方由当中领班走近闷声不响塞妥<payment>赏格交付过手便干脆摆手离开。"
-		"当地驻守自由海伊地勤欢天喜地跑上前仔细点收清卸全部紧缺矿物箱随后笑逐颜开顺爽把约妥足额<payment>诚恳大钞稳交至你手里。"
+		"当地放逐派接卸了这批矿物，一名负责人将<payment>交给你时感慨道：“好多放逐派只把小行星当炮靶，肯把宝贵矿石拉回来交差的实在太少。”"
+		"几名放逐派沉默而迅速地卸下了你采集的矿石，完事后领班一言不发将<payment>塞到你手里。"
+		"当地放逐派仔细清点接过矿物后，喜悦地将<payment>交付给你。"
 
 phrase "unfettered mining payment dialog"
 	word
-		"负责领班监督这回矿包搬运装卸自由军总管大员在众人散去后大步走上前向你正式郑重抱拳立正招呼致意。"
-		"待这批如山救命好原矿终致一丝不落尽数稳运至库区卸妥……一位平易近人自由工头快步凑靠至梯下，原本傲慢冷僵脸色陡然流露出罕见无比赤诚谦逊与真诚感恩之光。"
+		"领头卸货的放逐派管理员走到你跟前。"
+		"矿物尽数入库后，一名放逐派汉子神情诚恳而谦卑地向你走来。"
 	word
 		` "`
 	word
-		"“……有了这大堆上好实在硅钢材砖矿……咱们不仅拿去修铁战舰——总算更腾得出空料去抢修那群破破漏风的平民破陋屋、千疮百孔战区冷医院乃至孩子冻手冻脚连房盖都在漏风老学校啰！！为此老兄大恩我全村百姓真心欠您一个磕头致谢呀！！”"
-		"“千恩万谢侠肝义胆大恩人呐！！实不敢瞒哥们——咱们如今在这片穷绝冰土上苦苦撑着……对这类救急救命基础建材暨诸般外界援手之饥渴渴望度……简直远远超出傲气面子所肯开口表露那份万千倍之巨啊！！”"
+		"这批材料不仅能修舰，总算还够我们修缮民房、医院甚至学校了。请收下我们由衷的谢意。"
+		"谢谢你，船长。我们需要这批建材和外界的援助——远比我们嘴上肯承认的迫切得多。"
 	word
 		`" `
 	word
-		"话罢随即诚恳双手奉上了这份来之不易血汗酬劳<payment>。"
+		"随后他们将报酬<payment>交给了你。"
 
 mission "Unfettered Silicon Asteroid Mining"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land and deliver the minerals."
+	clearance "向放逐派空管说明来意并申报矿产交割任务后，对方准予降落卸货。"
 	name "深入危空采炼纯净高纯硅矿返营"
-	description "火速穿入危险冰带亲自劈碎开采采集足额高达整整 50 吨纯良精细原‘硅矿’并及时护送交付到目标地界<destination>提取，全数劳务赏金计开<payment>。据悉‘瓦·尤特’星域茫茫小行星混乱石海之中广富藏此等上品硅矿脉。"
+	description "采掘收集 50 吨硅矿，运抵<destination>交付，报酬为<payment>。瓦尤特星系的小行星带富含此类矿石。"
 	source "Darkcloak"
 	to offer
 		random < 40
@@ -225,9 +225,9 @@ mission "Unfettered Silicon Asteroid Mining"
 mission "Unfettered Silicon Asteroid Mining 2"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land and deliver the minerals."
+	clearance "向放逐派空管说明来意并申报矿产交割任务后，对方准予降落卸货。"
 	name "深入危空采炼纯净高纯硅矿返营"
-	description "火速穿入危险冰带亲自劈碎开采采集足额高达整整 100 吨纯良精细原‘硅矿’并及时护送交付到目标地界<destination>提取，全数劳务赏金计开<payment>。据悉那‘瓦·尤特’星域茫茫小行星石云碎石海中大量富集此等优质晶硅矿床。"
+	description "采掘收集 100 吨硅矿，运抵<destination>交付，报酬为<payment>。瓦尤特星系的小行星带富含此类矿石。"
 	source "Darkcloak"
 	to offer
 		random < 10
@@ -241,9 +241,9 @@ mission "Unfettered Silicon Asteroid Mining 2"
 mission "Unfettered Silver Asteroid Mining"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land and deliver the minerals."
+	clearance "向放逐派空管说明来意并申报矿产交割任务后，对方准予降落卸货。"
 	name "孤身探进乱石阵开采纯银矿脉返交"
-	description "勇敢深入危机重重乱石暗带奋勇采集并满打满算收满足足 15 吨闪亮纯天然‘白银’原块矿渣然后一路飞回重地<destination>平稳移交入仓，总回馈厚金为<payment>。据悉极其寒冷‘埃马·提’星系广袤乱石圈带中充盈储有该项精良矿储。"
+	description "采掘收集 15 吨白银，运回<destination>交付，报酬为<payment>。埃玛蒂星系的小行星带富含此类矿石。"
 	source
 		attributes "unfettered"
 		not planet "Warfeed"
@@ -258,9 +258,9 @@ mission "Unfettered Silver Asteroid Mining"
 mission "Unfettered Silver Asteroid Mining 2"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land and deliver the minerals."
+	clearance "向放逐派空管说明来意并申报矿产交割任务后，对方准予降落卸货。"
 	name "孤身探进乱石阵开采纯银矿脉返交"
-	description "勇敢深入危机重重乱石暗带奋勇采集并满打满算收满足足 30 吨闪亮纯天然‘白银’原块矿渣然后一路飞回重地<destination>平稳移交入仓，总回馈厚金为<payment>。早查明位于凶险重地‘埃马·提’星域飘流大碎石堆群内部富含巨量纯净银矿。"
+	description "采掘收集 30 吨白银，运回<destination>交付，报酬为<payment>。埃玛蒂星系的小行星带富含此类矿石。"
 	source
 		attributes "unfettered"
 		not planet "Warfeed"
@@ -277,9 +277,9 @@ mission "Unfettered Silver Asteroid Mining 2"
 mission "Unfettered Lead Asteroid Mining"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land and deliver the minerals."
+	clearance "向放逐派空管说明来意并申报矿产交割任务后，对方准予降落卸货。"
 	name "绝地潜行开采防辐射铅矿交付军港"
-	description "冒死闯进飞石砸头冷寂碎石区努力切割挖掘捡凑满载沉甸甸整整 35 吨实打实纯净厚重‘铅矿’并火速护回<destination>换钱交付，丰厚辛苦奖赏为<payment>。据悉危机四伏‘瓦·尤特’边防碎石陨石大带里正极丰富游浮着大块天然黑重铅石。"
+	description "采掘收集 35 吨铅矿，运至<destination>交付，报酬为<payment>。瓦尤特星系的小行星带富含此类矿石。"
 	source
 		attributes "unfettered"
 		not planet "Warfeed"
@@ -295,9 +295,9 @@ mission "Unfettered Lead Asteroid Mining"
 mission "Unfettered Lead Asteroid Mining 2"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land and deliver the minerals."
+	clearance "向放逐派空管说明来意并申报矿产交割任务后，对方准予降落卸货。"
 	name "绝地潜行开采防辐射铅矿交付军港"
-	description "冒死闯进飞石砸头冷寂碎石区努力切割挖掘捡凑满载沉甸甸整整 70 吨实打实纯净厚重‘铅矿’并火速护回<destination>换钱交付，丰厚辛苦奖赏为<payment>。经探测位于极端高危‘瓦·尤特’乱石带广域中充溢着庞大丰沛高密度铅矿源储。"
+	description "采掘收集 70 吨铅矿，运至<destination>交付，报酬为<payment>。瓦尤特星系的小行星带富含此类矿石。"
 	source
 		attributes "unfettered"
 		not planet "Warfeed"
@@ -313,22 +313,22 @@ mission "Unfettered Lead Asteroid Mining 2"
 
 phrase "unfettered medicals pickup dialog"
 	word
-		"一如海伊社会一贯悲悯天地善良天性那般——温和南疆海伊民众甚至压根无需片刻迟疑便极其欣然积极大开库门替这群远行孤狼慷慨搬填出一整车急救保命药品！！‘替咱传声给北方受苦遭罪哥们姐们：千万咬稳牙关抗住伤病保重铁命别死掉！’一位热心满脸泪光壮实搬运工人边往货仓抬货边叮咛拜托道。"
-		"深明伤员生命生死不过一线之隔急如星火之海伊仁心同僚毫无废话耽搁哪怕半秒——麻利效率极高飞速将海量紧急战备药械全部码固推进贵舰舱腹并满怀祈祷欢送英雄快马加鞭平安抢飞启航！！"
-		"压根未有哪怕半丝犹豫惜售吝啬念头——这些大善善良之南疆和平海伊慷慨将这批足以拯救无数战死边缘重患宝贝药囊尽数大开大门相赠！！‘咱先顾得上保住北边离散兄弟姐妹不被伤痛病死绝命更要紧——自家那点微末需求搁后慢慢挨挤一挤全不打紧！’装好末尾几箱药箱那名慈和港监工稳重擦汗低语叮嘱道。"
+		"温和的海伊如常毫不迟疑地备齐了所需医疗物资。装船时一位工人叮嘱道：“转告北边的兄弟姐妹，一定保重挺住。”"
+		"深知伤病不等人，海伊同胞毫无繁文缛节，迅速将急需医疗物资装上船并祝你一路平安。"
+		"海伊工人毫无吝惜地将救命医疗箱尽数搬入你船舱。收尾时一人说道：“让北边的手足先救急，我们自己宽裕再缓缓也无妨。”"
 
 phrase "unfettered medicals payment dialog"
 	word
-		"翘首以盼几乎急白头发当地北境主治外科专员喜出望外欣慰长舒一口悬至半空老命重气——你果真赶在恶化死亡钟点倒数以前完美及时带回了救命医械医疗包！！当场万分欢喜拍出满额<payment>诚恳酬金递付感谢。"
-		"今日北境港前哨混乱忙乱简直像炸开蜂窝一般人人焦急窜跑忙作一团——甚至你只好憋屈靠岸耐着性子等了好一阵方勉强腾得出半队闲暇人力接应进战地医院。好一阵忙乱过后总算一名疲惫喘气港务小吏奔过来把那沉甸甸<payment>谢礼塞入你手里，随即飞手指明指定一处紧急收货战区斜坪让你直接卸车过交。"
-		"才刚打开舱板露出满载救星救急医药木盒箱瞬间——迎头早已经快绝望发狂一尊当地医院主管大急救圣医几乎流着热泪疾步迎冲扑上来感动呼喊道：‘真是恰恰掐在生死一微秒准得不能再准救命神兵天降！！再迟耽搁那么短短一两个小时……病房里面整排伤兵绝对非得活活痛死耗绝生机闹出大悲剧不可啦！’说话同时颤声抖手极其郑重递奉予阁下应得厚酬<payment>！"
+		"焦急守候多时的当地医疗官长舒了一口气，庆幸物资准时送到，随即将<payment>付给了你。"
+		"北境前哨人手忙得团团转，你等候许久才腾出空位将药物卸给战地医院。随后一名勤务员递给你<payment>，并指示了具体的卸货点。"
+		"你带着医疗物资甫一抵达，一名神情焦灼的驻地主治官立刻迎上前：“真是争分夺秒赶上了！再迟半步后果真是不堪设想。”他一边说着一边将<payment>交给你。"
 
 mission "Unfettered Small Medicals Rush"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land with the much-needed medical supplies."
+	clearance "向放逐派空管申报船载急需医疗物资并说明来意后，对方立即放行着陆。"
 	name "十万火急自<planet stopovers>飞翼急抢运急药箱"
-	description "惨烈交锋导致<destination>前线所有简陋北疆野战急救大医院救生药库瞬间宣告全盘红灯耗枯告罄急需抢命救急！！务必飞快火速扑往<stopovers>紧急装载足足满达<tons>紧缺珍贵医疗急救物资，绝不许延误赶在死期限<date>临届前飞递交割于热望盼救北疆自由军民！！特奖巨款<payment>！"
+	description "<destination>上的放逐派医院急需医疗补给！速往<stopovers>装载<tons>医疗物资，务请于<date>前抢运送达，报酬为<payment>。"
 	deadline 4 1
 	cargo "医疗救命急救特需用品箱" 10 2 .05
 	source
@@ -353,9 +353,9 @@ mission "Unfettered Small Medicals Rush"
 mission "Unfettered Big Medicals Rush"
 	job
 	repeat
-	clearance "After speaking with the Unfettered and explaining your presence, they give you permission to land with the much-needed medical supplies."
+	clearance "向放逐派空管申报船载急需医疗物资并说明来意后，对方立即放行着陆。"
 	name "自<planet stopovers>跨线调拨海量急需重度医疗药械包"
-	description "重创伤痕累累位于<destination>北境大营野战军医院正极其迫切渴求规模极巨大持续稳妥救生医疗物资海量补给输入！！火速前赴和平界南端仓库<stopovers>大把接管装填高达<tons>极其关键救人医药备品箱并抢在<date>末钟落闸之前平稳交接入北境自由战士手中！！重金打赏定额计为<payment>！"
+	description "<destination>上的放逐派医院亟需大批医疗补给。前往<stopovers>收集<tons>医疗物资，并在<date>前运达交付，报酬为<payment>。"
 	deadline 10 1
 	cargo "医疗救护特用耗材物什" 35 2 .05
 	source

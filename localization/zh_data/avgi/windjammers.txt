@@ -494,4 +494,4 @@ ship "Sprout"
 		"Pollen" 5
 
 	explode "pug tiny explosion" 2
-	description "比起自由飘荡、防不胜防的致命微花粉粒略显温驯那么一丁点……然这尊正萌发伸展庞大枝蔓的嫩芽大魔头依然万万轻视不得。"
+	description "相比四处飘浮防不胜防的微末花粉粒略显安分几分，但这尊舒展蔓延的萌芽魔头依然半点轻视不得。"

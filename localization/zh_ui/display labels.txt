@@ -988,7 +988,7 @@ tip "display label: Backspace"
 	"退格键"
 
 tip "display label: Delete"
-	"Delete"
+	"Delete 键"
 
 tip "display label:  and "
 	"与"
@@ -1752,5 +1752,86 @@ tip "display label: Talk to selected planet"
 
 tip "display label: Touchscreen"
 	"触控屏幕设置"
+
+tip "display label: Turrets focus fire"
+	"炮塔集中火控"
+
+tip "display label: Fighter crossfire immunity"
+	"己方战机误伤免疫"
+
+tip "display label: Spawn raid fleets"
+	"生成袭扰舰队"
+
+tip "display label: universal ammo restocking"
+	"通用弹药补给"
+
+tip "display label: (Not Set)"
+	"（未设定）"
+
+tip "display label: fighter bays:"
+	"歼击机舱位："
+
+tip "display label: drone bays:"
+	"无人战机舱位："
+
+tip "display label: unclassified minor bays:"
+	"小型特种机库："
+
+tip "display label: Mortgage"
+	"星际按揭"
+
+tip "display label: Fine"
+	"政权罚金"
+
+tip "display label: Debt"
+	"协议债务"
+
+tip "display label: ship"
+	"舰船"
+
+tip "display label: drone"
+	"无人战机"
+
+tip "display label: fighter"
+	"歼击机"
+
+tip "display label: planet"
+	"行星"
+
+tip "display label: moon"
+	"卫星"
+
+tip "display label: station"
+	"空间站"
+
+tip "display label: wormhole"
+	"虫洞"
+
+tip "display label: ringworld"
+	"环形世界"
+
+tip "display label: Asteroid"
+	"小行星"
+
+tip "display label: asteroid"
+	"小行星"
+
+tip "display label: Tree"
+	"巨树"
+
+tip "display label: Water Droplet"
+	"水滴"
+
+tip "display label: creature"
+	"星际生命体"
+
+tip "display label: entity"
+	"空间实体"
+
+tip "display label: flower"
+	"星际植物"
+
+tip "display label: genocidal maniac"
+	"灭绝体"
 
 

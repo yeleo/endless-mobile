@@ -651,7 +651,7 @@ outfit "Asteroid Weapon Small"
 		"hull damage" 600
 		"slowing damage" -28
 		"blast radius" 20
-	description "这件武器外观上颇似同类舰船搭载的近防系统，但设计初衷却截然不同，身兼双重使命：先将敌手死死拖慢在射程内，待其迫近后再以直接撕裂舰体的重击彻底结果性命。"
+	description "外观颇似同类舰艇之反导拦截系统，然其设计兼负双重使命：先滞缓敌舰使其无法脱身，再以重创舰体的直射炮火将其彻底摧毁。"
 
 outfit "Asteroid Circle Submunition"
 	weapon

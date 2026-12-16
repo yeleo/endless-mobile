@@ -335,8 +335,8 @@ event "remnant: ssil vida activation"
 	planet Fertriery
 		attributes "requires: gaslining" uninhabited
 		landscape land/nasa8
-		description "面对费特里里，连经验丰富的宇航员一时间也很难定义眼前这颗行星的真实质地——它既缺乏清晰凝实的地表轮廓边界，大气深处偏偏又积聚了足以轻易压扁常规非抗压商船舰壳的骇人剧压。更奇诡的是按此等致密质量推算本该产生强悍至极的引力中心……然而全船探测阵列死扫几轮下来却完全寻不到半分传统固态行星核的存在踪影。"
-		spaceport "进一步下潜切入滚滚翻腾的深厚云海后方才豁然明朗：整颗星球似乎压根便是由各层气体、气溶胶微滴与悬浮尘埃混合交织成的无底悬浊气团。怪诞之处在于——或许也正因如此奇特混杂环境——大批虚空精灵竟然在这片厚重云暴深处繁衍生息得极其旺盛，经常可见成群精灵在仿佛高能离子风暴般的奇异大气电流纹路之间舒展长翼翩跹共舞。"
+		description "面对费特里里，实难断定其物理形态：全星缺乏固态边界，大气压力却足以碾碎常规未加固船体。按理如此致密本该对应强引力源，然而传感阵列扫描再三竟寻不见任何固态行星内核。"
+		spaceport "进一步潜入翻涌云层后顿时明了：整颗行星竟完全由气体、气溶胶微滴与悬浮粒子混合构成。奇诡在于——或许正赖此环境——成群虚空精灵繁衍生息其中，翩然舞于宛如离子风暴的奇异电离气流之间。"
 		government "Ember Waste"
 		bribe 0
 		security 0
@@ -741,7 +741,7 @@ event "remnant: ssil vida deactivation"
 	planet Fertriery
 		attributes "requires: gaslining" uninhabited
 		landscape land/nasa8
-		description "费特里里算得上一颗规整却致密的行星，其浓密大气中混杂着极高比例的剧毒氯气与氟化物。唯一称得上反常的物理指标，在于那居高不下的异常高表温——大抵正是因为外圈极厚重致密气层死死兜住内热、阻止热量向周围深空散逸的温室滞留效应所致。"
+		description "费特里里算是一颗规整却大气极其致密的行星，混有高比例氯氟化合物。唯一反常之处在于居高不下的异常表温——大抵因极厚重气层牢牢锁住内热、阻绝散逸外太空所致。"
 		remove spaceport
 		government Uninhabited
 		bribe 0
@@ -1008,8 +1008,8 @@ event "remnant: ssil vida activation patir 3"
 	planet Fertriery
 		attributes "requires: gaslining" uninhabited
 		landscape land/nasa8
-		description "面对费特里里，连经验丰富的宇航员一时间也很难定义眼前这颗行星的真实质地——它既缺乏清晰凝实的地表轮廓边界，大气深处偏偏又积聚了足以轻易压扁常规非抗压商船舰壳的骇人剧压。更奇诡的是按此等致密质量推算本该产生强悍至极的引力中心……然而全船探测阵列死扫几轮下来却完全寻不到半分传统固态行星核的存在踪影。"
-		spaceport "进一步下潜切入滚滚翻腾的深厚云海后方才豁然明朗：整颗星球似乎压根便是由各层气体、气溶胶微滴与悬浮尘埃混合交织成的无底悬浊气团。怪诞之处在于——或许也正因如此奇特混杂环境——大批虚空精灵竟然在这片厚重云暴深处繁衍生息得极其旺盛，经常可见成群精灵在仿佛高能离子风暴般的奇异大气电流纹路之间舒展长翼翩跹共舞。"
+		description "面对费特里里，实难断定其物理形态：全星缺乏固态边界，大气压力却足以碾碎常规未加固船体。按理如此致密本该对应强引力源，然而传感阵列扫描再三竟寻不见任何固态行星内核。"
+		spaceport "进一步潜入翻涌云层后顿时明了：整颗行星竟完全由气体、气溶胶微滴与悬浮粒子混合构成。奇诡在于——或许正赖此环境——成群虚空精灵繁衍生息其中，翩然舞于宛如离子风暴的奇异电离气流之间。"
 		government "Ember Waste"
 		bribe 0
 		security 0
@@ -1414,7 +1414,7 @@ event "remnant: ssil vida deactivation patir 3"
 	planet Fertriery
 		attributes "requires: gaslining" uninhabited
 		landscape land/nasa8
-		description "费特里里算得上一颗规整却致密的行星，其浓密大气中混杂着极高比例的剧毒氯气与氟化物。唯一称得上反常的物理指标，在于那居高不下的异常高表温——大抵正是因为外圈极厚重致密气层死死兜住内热、阻止热量向周围深空散逸的温室滞留效应所致。"
+		description "费特里里算是一颗规整却大气极其致密的行星，混有高比例氯氟化合物。唯一反常之处在于居高不下的异常表温——大抵因极厚重气层牢牢锁住内热、阻绝散逸外太空所致。"
 		remove spaceport
 		government Uninhabited
 		bribe 0

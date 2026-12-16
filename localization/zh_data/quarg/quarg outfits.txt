@@ -446,7 +446,7 @@ outfit "Celestial Culverin"
 		"slowing damage" 4.5
 		"fuel damage" 9
 		"missile strength" 600
-	description "这门武器以人类难以理解的方式牵扯时间与维度结构，诱发引力场强行迟滞目标机动。弹体仿佛循着冥冥中早已写就的宿命自行导引寻敌，精准扰乱对方的燃料管路。加之其几近无法规避的弹道特性，这件兵器足以将远方的敌舰死死封锁在夸格族的掌控之中。"
+	description "此武器以人智难测之道搅动时空并生引力拖滞目标；弹体仿佛循宿命自行寻敌并扰乱燃料管路，几无从规避，足将远敌牢牢锁定于夸格掌中。"
 
 effect "culverin hit"
 	sprite "effect/skylance impact"
@@ -493,7 +493,7 @@ outfit "Astral Ribault"
 		"firing energy" 80
 		"firing heat" 5
 		"submunition" "ribault unguided" 2
-	description "这座炮塔倾泻出的疾速弹幕可在远距离上覆盖广袤宙域，宛如卷起一场负能量粒子风暴。吸引力场牵引着这片粒子洪流精准扑向目标，对近距敌舰倾注毁灭性的高额杀伤，同时将妄图逃逸之敌死死拉拽在夸格族的火力打击范围之内。"
+	description "这座炮塔于远距倾泻疾速弹幕，宛若卷起负能量风暴；引力场牵引粒子流精准扑向敌躯，在近距倾吐骇人伤害并阻绝其逃脱夸格射程。"
 
 outfit "ribault unguided"
 	weapon

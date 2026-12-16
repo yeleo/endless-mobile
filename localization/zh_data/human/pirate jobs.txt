@@ -1403,7 +1403,7 @@ mission "Wanted Passenger [0]"
 	description `这名通缉在逃要犯急欲避开星区执法机关耳目逃往<destination>，并坚持要求随身携行<cargo>。酬金为<payment>。`
 	passengers 1
 	cargo "染血战利品纪念物" 1
-	illegal 50000 `执法舰一轮穿透扫描立刻揪出了你藏在舱里的通缉犯！全副武装的治安队破舱冲入，发现那家伙缩在舱室墙角死死抱住战利品歇斯底里狂吼“休想从我手里抢走！”。一阵短暂对峙后，警察押走了犯人并顺手甩给你一张小额罚单——这对你在黑道中“绝不多问、包运到底”的名声实在算不上好广告。`
+	illegal 50000 `执法舰扫描发现了舱内逃犯。警员登舰拘捕时，犯人缩在角落紧抱战利品尖叫“别想抢走！”。短暂僵持后犯人被押走，给你留下一张小额罚单。这可无助于你树立可靠且从不多问的声誉。`
 	stealth
 	to offer
 		or
@@ -2652,7 +2652,7 @@ mission "Eliminating Law Enforcement (South, Large)"
 
 mission "Eliminating Competition (North, Small)"
 	name `铲除<system>周边的敌对帮派`
-	description `一伙不知天高地厚的敌对小帮派竟敢跑来<system>星系近旁抢地盘惹事。于<day>前替这帮蠢货物理销号并返抵<planet>，领赏<payment>。`
+	description `<system> 星系近旁有股敌对小帮派滋事。将其剪除并于 <day> 前返回 <planet>，酬金 <payment>。`
 	repeat
 	job
 	deadline 20
@@ -2705,7 +2705,7 @@ mission "Eliminating Competition (North, Large)"
 
 mission "Eliminating Competition (Core, Small)"
 	name `铲除<system>周边的敌对帮派`
-	description `一伙不知天高地厚的敌对小帮派竟敢跑来<system>星系近旁抢地盘惹事。于<day>前替这帮蠢货物理销号并返抵<planet>，领赏<payment>。`
+	description `<system> 星系近旁有股敌对小帮派滋事。将其剪除并于 <day> 前返回 <planet>，酬金 <payment>。`
 	repeat
 	job
 	deadline 20
@@ -2758,7 +2758,7 @@ mission "Eliminating Competition (Core, Large)"
 
 mission "Eliminating Competition (South, Small)"
 	name `铲除<system>周边的敌对帮派`
-	description `一伙不知天高地厚的敌对小帮派竟敢跑来<system>星系近旁抢地盘惹事。于<day>前替这帮蠢货物理销号并返抵<planet>，领赏<payment>。`
+	description `<system> 星系近旁有股敌对小帮派滋事。将其剪除并于 <day> 前返回 <planet>，酬金 <payment>。`
 	repeat
 	job
 	deadline 14

@@ -85,8 +85,8 @@ ship "Flycatcher"
 	turret 0 4
 	explode "tiny explosion" 30
 	explode "small explosion" 20
-	description "‘捕蝇鸟’防空小蜂日常专门巡弋于漫游者天穹外轨维护星门太平。标准出厂配置下它压根不装半分主动害人之炮口，唯有背脊孤零零架着一门专打偷袭导弹的冷峻近防拦射激光炮台替队友掩护遮挡风雨。"
-	description "	此类袖珍无人机出厂即无独立跨星际跃迁跳跃引擎——倘若你的船队里没有任何具备专属无人母舱空间的主力战船，便绝无法将其随行纳入编队远航。"
+	description "“捕蝇鸟”防空无人机专司漫游者领空守卫。出厂配置不带常规进攻炮口，仅搭载近防炮台以掩护友舰。"
+	description "	无人机不配装超空间引擎，除非编队中有具备机库泊位的母舰，否则无法随舰带走。"
 
 
 
@@ -137,7 +137,7 @@ ship "Summer Leaf"
 	explode "small explosion" 20
 	explode "medium explosion" 10
 	"final explode" "final explosion small"
-	description "灵巧如轻羽的‘夏叶’平时多半在漫游者星际航道间充当轻快邮政急递舟，然而真被逼急了拉上前线厮杀，这灵活泼辣小身板爆出来的缠斗战力亦绝对不容半点低估。"
+	description "“夏叶”平时多在漫游者航道间充当轻快运输舰，真临阵对敌时亦具备不俗格斗实力。"
 
 
 
@@ -260,7 +260,7 @@ ship "Strong Wind"
 	explode "medium explosion" 40
 	explode "large explosion" 20
 	"final explode" "final explosion medium"
-	description "‘烈风’级原本诞生之初纯粹立项为远海深空科考探险巨轮——唯因近期狼烟四起，逼得手忙脚乱的漫游者仓促往原本装着仪器的位置焊死重型武装、就地强行改成主力巡洋舰顶缺。"
+	description "“烈风”原本专为深空科考探险而造，然近期战事迫使漫游者仓促为其加装重火力以当战舰。"
 
 
 
@@ -650,7 +650,7 @@ ship "Hurricane"
 	explode "large explosion" 70
 	explode "huge explosion" 30
 	"final explode" "final explosion large" 1
-	description "‘飓风’造物之时压根没有半分贪图风驰电掣的狂飙妄念、亦全不介意笨重呆板少欠优雅多功能性——满腔绝决唯一只为达成一个铁石使命：靠着宛如移动山岳般死砸不烂的恐怖厚盾龟壳，死死顶在战线最前锋替身后惨败溃撤的全族船队活生生扛住漫天炮火洗礼。"
+	description "“飓风”全非为极速、优雅或多用途而建，其造物之唯一目标即充当钢铁殿后——厚甲硬扛炮火，掩护整支舰队平安撤离。"
 
 ship "Hurricane" "Hurricane (Turret)"
 	outfits
@@ -946,7 +946,7 @@ ship "Deep River"
 	explode "large explosion" 30
 	explode "huge explosion" 20
 	"final explode" "final explosion large"
-	description "‘深流’乃专为星际大宗流水运输打造之精巧模块化标准干货大舰，通过体外挂脱式巨型集装箱吊舱从容吞吐海量化工原料与粮产。"
+	description "“深流”乃模块化专用散货巨舰，可借助外挂可拆货舱吊舱稳定运载海量物资。"
 
 ship "Deep River" "Deep River 0"
 	sprite "ship/deep river 0"
@@ -1032,7 +1032,7 @@ ship "Deep River Transport"
 	explode "large explosion" 30
 	explode "huge explosion" 20
 	"final explode" "final explosion large"
-	description "这正是把常规‘深流’散货巨舟拆除大铁箱子、塞满密密麻麻简易双层救生折叠床仓促改造而成的逃生难民转运船。"
+	description "这是一艘拆改后的深流货舰，内部货舱已悉数加装隔舱改造成难民撤离客运船。"
 
 
 

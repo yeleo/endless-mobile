@@ -321,7 +321,7 @@ outfit "Cloaking Device"
 	"cloaked repair multiplier" -1
 	"unique" 1
 	"unplunderable" 1
-	description "你明知那台隐蔽力场装置就稳稳铆在舱室里的某处——可无论怎么擦亮眼睛去看，眼前唯有一片空荡。"
+	description "你确信隐形装置就在这儿某处，却看不见它。"
 
 
 outfit "Outfits Expansion"
@@ -349,7 +349,7 @@ outfit "Cargo Expansion"
 	"cargo space" 15
 	"outfit space" -20
 	"unplunderable" 1
-	description "若你眼里运货吨位远比火炮或护盾要紧，拆出部分设备舱室改造成扩容货舱，便能实打实扩充出大截商运承载力。"
+	description "若重装货舱比配备高级武装更重要，扩容货舱能大幅提升载货量。"
 
 outfit "Bunk Room"
 	category "Systems"
@@ -511,7 +511,7 @@ outfit "Old Man's Sword"
 	"unplunderable" 1
 	"unique" 1
 	"can jettison" 1
-	description "数千年前火药统治战场之后，长剑早已退化为仪仗摆设与古董玩意；可眼前这柄古剑却截然不同：剑身看似宽厚沉重，上手却轻盈如羽，刃脊更蚀刻着一列明显不属于任何已知人类语系的幽微铭文。"
+	description "几千年前火药统治战场后，刀剑已沦为古玩与纪念品，但眼前这柄绝非寻常。它外表厚重，入手却轻如无物，刃身刻满不属于任何已知人类语言的铭文。"
 
 outfit "Puny"
 	category "Unique"
@@ -522,7 +522,7 @@ outfit "Puny"
 	"unique" 1
 	"can jettison" 1
 	description `一只你从自由星那个鱼龙混杂的赛犬场救出来的小贵宾犬。小家伙似乎已跟你生出深厚依恋，寸步不离守在甲板身侧。`
-	description `	身世来历分明与“波奇（Pookie）”如出一辙，对方主人却坚称“小不点”不是她家那只；再者这小家伙显然受过黑心赛场严格的定点如厕训练，在甲板上乖巧省心得多。`
+	description `	它的来历与“波奇”如出一辙，但对方主人坚称“小不点”不是她家那只。再者它绝不随地便溺，你怀疑赛事主办方专门训练过它定点如厕。`
 
 outfit "Tear of Skade"
 	category "Unique"
@@ -543,7 +543,7 @@ outfit "Blood of Surtr"
 	"heat generation" 4
 	"unique" 1
 	"can jettison" 1
-	description "伊尔迪科·德里法赠予你的炽光奇石。捧在掌中时，仿佛能听见内部正脉动着灼热高能的微弱嗡鸣。"
+	description "伊尔迪科·德里法赠予的炽光奇石，在手中隐隐带着余温嗡鸣。"
 
 
 outfit "Local Map"

@@ -51,7 +51,7 @@ outfit "Ka'het Nullifier"
 		"scrambling damage" 10
 		"hit force" 75
 		"blast radius" 20
-	description "‘能量湮灭射线’乃筑造者军火库史上曾锻造出体型最为庞大恐怖、专司装配于巨人级霸主战体“瓦雷蒂”前线冲锋之终极毁灭重兵。虽则其直击削磨护盾表皮或撕裂实体装甲之硬伤微不足道到近乎可忽略不计……偏生只要被这束死光哪怕微擦中毫厘，目标船只内嵌之几乎任何常规能源反应堆心都会在短短数秒之内瞬间瘫痪断绝熄火、活活沦为呆任宰割废铁。"
+	description "能量湮灭射线乃筑造者所造最庞大的舰载兵器之一，专供瓦雷蒂重型母体于战阵使用；虽对护盾与船体几乎全无直接杀伤，一击却足以在数秒间彻底瘫痪绝大多数反应堆。"
 
 effect "ionball spark"
 	sprite "effect/ion impact"
@@ -135,7 +135,7 @@ outfit "Ka'het Ravager Beam"
 		"firing heat" 1.5
 		"shield damage" 1.8
 		"hull damage" 4.3
-	description "此束高温掠夺热融光束当年原本纯粹乃是筑造者工程师们专用于轰碎小行星岩核开矿采金的工业钻具。可悲在于这帮傲慢宗师一直迟熬到自家兵器反叛调转枪口猛撕自家人皮甲那一夜，方才痛切领悟它在真实星战血场之上究能砍出何等骇人杀伤效率！"
+	description "此型高能光束原系筑造者专为破碎小行星采矿而造；可惜直到这些武器调转炮口袭向自身，他们才惊觉其在实战中的恐怖威能。"
 
 outfit "Ka'het Ravager Turret"
 	category "Turrets"
@@ -163,7 +163,7 @@ outfit "Ka'het Ravager Turret"
 		"firing heat" 1.5
 		"shield damage" 1.8
 		"hull damage" 4.3
-	description "加装于全向敏捷旋转机械炮塔基座之‘掠夺热融光束’升级变种——毫无疑问傲居当前凶残卡赫特全军最强悍猛烈主力武器之一宝座。"
+	description "加装于旋转炮塔基座之掠夺热融光束，堪称卡赫特手中最具毁灭性的主力火炮之一。"
 
 effect "ravager impact"
 	sprite "effect/ravager impact"
@@ -195,7 +195,7 @@ outfit "Ka'het Annihilator"
 		"firing heat" 8
 		"shield damage" 43
 		"hull damage" 12
-	description "远在极为漫长之太古纪元，筑造者先驱首度为了暴力轰穿刚研发出世之新型敌军强护盾矩阵矩阵而特意立项铸成了‘卡赫特湮灭主炮’；继而历经数百寒暑不计成本持续迭代推演完善，终于凝固成型为眼前这尊极致巅峰最终成熟杀神定型版本。"
+	description "远在太古年代，筑造者初遇新型护盾矩阵之际便着手研制湮灭主炮；历经数百年不断改进，方演进为眼下这一终极型式。"
 
 outfit "Ka'het Annihilator Turret"
 	category "Turrets"
@@ -222,7 +222,7 @@ outfit "Ka'het Annihilator Turret"
 		"firing energy" 62
 		"firing heat" 16
 		"submunition" "Annihilator Projectile" 2
-	description "筑造者匠人干脆在一座重型万向回转基座上齐齐并架装设起双门全威力主炮——令这座‘卡赫特湮灭炮塔’拥有极高效率撕穿崩溃一切敌对保护力场护盾屏障惊人效能。"
+	description "筑造者将两门湮灭主炮并架于同一炮塔之上，使之具备极为高效的破盾效能。"
 
 outfit "Annihilator Projectile"
 	weapon
@@ -281,8 +281,8 @@ outfit "Ka'het EMP Deployer"
 		"scrambling damage" 48
 		"hit force" 135
 		"missile strength" 80
-	description "隔着遥远岁月无法考证究竟几百万年前……筑造者帝国曾冷不防遭到一支不知来路外星异族凶残突袭：那些天外来客竟诡异操控着一批能彻底无视坚厚外甲护盾直接穿透隔空灼毁船内供能核心堆之鬼魅神秘妖兵！！纵使英勇拼杀最终连半片敌人真武器残渣都未能打捞缴获半根……这群固执骄傲天才依旧闷头死熬经年攻关逆向强推——竟然生生仅凭实战惨烈受伤弹坑记录硬生生自行复刻研发出了具有如出一辙诡谲透甲灼芯异效神兵！"
-	description "	此类特制消耗性实弹武器所需配套弹药筒，皆可于各地常规开放装备港站轻易随时出资采购补满库存。"
+	description "无尽岁月前，筑造者曾遭不名异族战舰突袭——彼辈兵器竟可无视护盾与外甲直接毁伤反应堆。纵未曾缴获半件原物，经年攻关后他们仍独立复现出了近似杀伤机理。"
+	description "	此类实弹武器之配属弹药，皆可于各地舾装厂随时补充。"
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -320,7 +320,7 @@ outfit "Ka'het Emergency Deployer"
 		"heat damage" 4920
 		"hit force" 2400
 		"missile strength" 280
-	description "昔日筑造者麾下成千上万劳作无人杂役小机绝大多数均严令禁装任何火炮——毕竟省出空间塞多几吨矿物才最划算；却偏生由此沦作宇宙大盗随时截道强抢之肥美大软柿子！为了教那些贪心贼尝尝偷鸡蚀把米死滋味而不致缩水宝贵载货腹腔……巧手先贤索性发明出这套阴毒绝伦的‘卡赫特应急布设器’：危急一刻直接按令触发船内自有“磁流体发电主核”陷入疯狂失控连锁剧烈爆反应并随之将其整颗一脚踹弹射迎头扑向逼近敌舰——甫一触碰半厘硬物即刻原地爆发犹如一颗迷你太阳毁灭级惨烈大聚爆将贪婪歹徒炸个粉身碎骨！！"
+	description "昔年筑造者绝大数无人舰艇全无武装，极易遭劫；为免加装火炮大幅侵占宝贵货舱，他们另辟蹊径创制了应急布设器：强行引爆磁流体发电机连锁反应并向来敌抛射整台核心，一旦触碰便引发猛烈大爆炸。"
 
 effect "mhd spark"
 	sprite "effect/mhd spark"
@@ -356,7 +356,7 @@ outfit "Ka'het Support Cooling"
 	"outfit space" -8
 	"active cooling" 32
 	"cooling energy" 3.1
-	description "不同于寻常人造飞船的温控仅仅需费心照顾起居舱以及引擎舱几个小旮旯凉快舒适即可——每一具庞大‘卡赫特’全舰本身根本活脱脱便是一座移动超级恒温冰柜！！从头至尾每寸金属骨架皆必须分秒不差死守极其苛刻窄窄低温带……否则哪怕稍热飙高一丁点儿……藏身在冷铁背壳里面的那头大生物‘赫特’巨蛞蝓立马就得活活中暑熟透死于非命！"
+	description "寻常战舰温控仅须顾及少数船员舱室舒适，然卡赫特战舰实乃一整座低温维生铁壳——唯有全舰严守苛刻低温，内部栖居的赫特生命体方能存活。"
 
 
 outfit "Ka'het Primary Cooling"
@@ -369,7 +369,7 @@ outfit "Ka'het Primary Cooling"
 	"outfit space" -14
 	"active cooling" 65
 	"cooling energy" 5.9
-	description "构成整条‘卡赫特’巨怪全身最为核心之核心制冷中枢心脏模块！！尽管耗用电能犹如无底黑洞贪得无厌……偏偏论起实打实暴力降温制冷神力却堪称傲视全星域，甚至往往单凭区区一只单机便足以咬牙硬扛下整头小型‘赫特’生命全天巨额热负！"
+	description "卡赫特战舰之核心制冷中枢；虽极耗电能，冷却效能却极为惊人，单台便足担起部分小型赫特全舰散热重任。"
 
 # Shield:
 
@@ -383,7 +383,7 @@ outfit "Ka'het Shield Restorer"
 	"outfit space" -17
 	"shield generation" 1.02
 	"energy consumption" 1.53
-	description "原本秉持着厚重装甲崇拜之筑造者一向不太看得起浮夸轻飘的护盾矩阵能量屏，向来习惯靠死命加厚实在实体铁皮挨打！然而残酷无情的血火实战铁血教育彻底逼着他们含泪承认护盾之绝对生死价值——遂催生出此种被许多后期卡赫特星舰大量密嵌植入肌体之内极高效率能量护盾修复心脏单元！"
+	description "筑造者向来轻盾重甲，唯有战火残酷逼迫使其奋力钻研高能护盾之学，终令若干后期赫特战舰普遍密布此型自愈模块。"
 
 outfit "Ka'het Grand Restorer"
 	category "Systems"
@@ -396,8 +396,8 @@ outfit "Ka'het Grand Restorer"
 	"delayed shield generation" 7.08
 	"energy consumption" 10.62
 	"depleted shield delay" 350
-	description "这具巍峨沉重构件几乎登临了整个卡赫特护盾神学造诣绝对最高极巅顶峰——一门完全不是在漫长岁月里慢工出细活细细磨炼、而纯粹是在灭族逼近灭顶绝境之下狠砸一切不惜代价疯狂急攻爆种催生出奇葩奇迹神科技！！论实效，这尊巨大无比之‘卡赫特巨构体修复中枢’足足可替代拆掉浑身大把寒酸零散低阶修复器、独力扛起哪怕体积最为惊人巨兽母舰浑厚铁盾防线重任！"
-	description "	有别于星海普遍常见温和连续平滑充能护盾器，这套怪异极端的修复器官偏偏带有一项令人抓狂致命脾气：一旦母舰外层防御光盾遭敌炮彻彻底底轰穿归零……它往往得呆傻歇菜卡死静默整整好几秒钟喘气重置方才重新爬起吐出半口盾丝！！"
+	description "此巨构体修复中枢堪称卡赫特护盾科技绝巅——虽非久经打磨而是灭族绝境下急功催生之产物，单机仍足以为巨型赫特母舰支撑坚不可摧的强护盾，取代此前所有小型修复器。"
+	description "	异于常规稳态充能器，一旦全舰护盾遭击穿归零，此中枢需静默数秒方可重新恢复运作。"
 
 # Power:
 
@@ -422,7 +422,7 @@ outfit "Ka'het Reserve Accumulator"
 	"mass" 2
 	"outfit space" -3
 	"energy capacity" 2400
-	description "原本作为极高危断电死境兜底保命险阀，专门精简微型制作成给跑腿劳工无人机‘卡马尔’配套随身携带备用蓄电池小包——免得这帮高能耗主星级装备一旦把可怜主炉吸垮以后瞬间瞎火死于半空。"
+	description "昔年专为卡马尔无人矿舰研制的微型应急蓄电池，防备系统瞬时峰值功耗压垮主发电核心。"
 
 outfit "Ka'het Ion Trap"
 	category "Power"
@@ -436,7 +436,7 @@ outfit "Ka'het Ion Trap"
 	"ion resistance energy" -3
 	"heat generation" 0.8
 	"energy capacity" 600
-	description "这具怪异无比神秘能源核心展现着颠覆常人之神奇拿手好戏：依靠精准扭曲塑造一圈极为强悍复杂定向极性磁场将四面八方狂乱肆虐劈砸下来高速高能离群带电离子生生偏转遏制吞纳降速、硬生生在这场电磁驯化磨擦之间直接榨取转化出海啸般可观纯净电能！！换言之……只要附近刚好狂舞着足够疯狂致命高能离子飓风或同等毁天灭地辐射风暴——这玩意儿非但不惧怕暴雷瘫痪反而摇身一变为贪得无厌生吃闪电之狂热永久发电永动机！！"
+	description "此核心机理奇异，能凭精密塑形的强大磁场偏转并骤降外来离子流速，化狂暴电能为己用——换言之，只要置身足够猛烈的离子风暴中，此器非但不惧瘫痪反倒源源不断泵出巨量纯净电能。"
 
 # Engines:
 
@@ -462,7 +462,7 @@ outfit "Maeri Engine Nacelles"
 	"steering flare sprite" "effect/ka'het flare/large"
 		"frame rate" 30
 	"steering flare sound" "plasma medium"
-	description "卡赫特麾下推进引擎怀揣着一套极其怪诞反常工作哲学：无论战船停在港口发呆还是静止不动，这套引擎均永无止境地贪婪抽吞消耗海量基础稳态电能……偏偏等到真正发狠加速飙飞或者原地疯转调头那一秒却反倒一微安多余启动耗电也不再另讨一毫！！如此荒诞怪脾气固然导致日常必须腾出更大电池余额供养而不免稍微扣瘪了其余火炮系统余电……却奇妙换回来了略胜常见喷口一筹之超高能量推进推重比、加之令人惊奇之极微发热量输出！"
+	description "卡赫特引擎运行诡异：无论航行抑或悬停皆持续吞吐巨额基础供电，唯独真正加速转向时反不索取任何额外启动功耗——此举虽压减其余子系统余电，却换来卓越能效与极低热辐射。"
 
 outfit "Ka'het Sustainer Nacelles"
 	plural "Ka'het Sustainer Nacelles"
@@ -486,7 +486,7 @@ outfit "Ka'het Sustainer Nacelles"
 	"steering flare sprite" "effect/ka'het flare/medium"
 		"frame rate" 30
 	"steering flare sound" "plasma small"
-	description "虽说绝大多数卡赫特舰早已妥妥背挂上了硕大无朋主推引擎……偏偏笨重巨大主架压根玩不转战场瞬息万变近身格斗微转向！！因此几乎每条巨怪身旁仍旧少不了外挂一两具精巧灵敏之‘维生推进短舱’，替庞大僵硬躯体提供足以在战阵拼杀中扭腰闪避起码够格机动性。遵循一脉相承之玄妙老祖宗设计规律：这组辅舵开转半点不需要额外吞耗瞬间爆发峰值电流，代价同样唯有那永无止境抽血般恒定常驻持续基础能耗。"
+	description "大型卡赫特战舰固已装备主力推器，在近身海战仍显笨拙，往往需外挂一两具维生推进短舱提升转角机动；一脉相承的是，开启运转不额外耗电，仅凭恒定静态功耗维系。"
 
 outfit "Telis Engine Nacelles"
 	plural "Telis Engine Nacelles"
@@ -510,7 +510,7 @@ outfit "Telis Engine Nacelles"
 	"steering flare sprite" "effect/ka'het flare/large"
 		"frame rate" 30
 	"steering flare sound" "plasma medium"
-	description "曾经完整构成了整艘高敏‘特里斯赫特’主力炮舰核心机动组！！别看它单看身段显得比别家巨兽庞然推进阵矮小一截毫无威慑感……偏生若是老老实实搭配一两套‘卡赫特维生短舱’协奏运转，这套完美兼具主推兼矢量舵向的奇才短舱立刻能爆发出极其骇人惊天伟力！"
+	description "这套短舱旧日曾独力撑起全艘特里斯赫特之机动；单观体量并不起眼，若与一两具维生推进短舱协同，却能兼顾强劲推力与敏捷转向。"
 
 outfit "Vareti Engine Block"
 	category "Engines"
@@ -533,7 +533,7 @@ outfit "Vareti Engine Block"
 	"steering flare sprite" "effect/ka'het flare/large"
 		"frame rate" 30
 	"steering flare sound" "plasma large"
-	description "筑造者帝国有史以来胆敢亲自建造、专供其手底下最为硕大恐怖灭世级庞然巨舰驱动前行之有史以来第一巨大孤单超级引擎巨无霸！！正因单块体型过于震撼庞大到彻底抛弃了一切精巧模块化组装余地，反而奇迹般凭借绝对纯粹巨大尺度赢来了比全系小弟更绝顶强劲暴力狂推兼极高效能源转换率。"
+	description "筑造者史无前例造出的最大型单体引擎，专供麾下最庞巨的战舰驱动；因体量浩大而舍弃模块化便利，换来更胜小型的极致推重效率与澎湃推力。"
 
 outfit "Ka'het Compact Engine"
 	category "Engines"
@@ -558,7 +558,7 @@ outfit "Ka'het Compact Engine"
 	"steering flare sprite" "effect/ka'het flare/medium"
 		"frame rate" 30
 	"steering flare sound" "plasma small"
-	description "远在卡赫特巨兽诞生以及推进短舱规格被严丝合缝统一定型不知多少漫长万年以前……这套极致迷你的推进小模块便早早作为主力推进器伴陪着初代‘卡马尔’自动矿虫兢兢业业穿梭太空！诚然历经无尽岁月的不断技术改良勉强令其保住了一线不至太过落伍之尚可转化比；然而不像后来出炉大号继任后辈，这枚老古董不仅照样带有筑造者系顽疾之永不间断恒定基础抽血暗流，更悲催的是每逢真正用力喷火启动一秒还得伸手额外再狠抓一笔启动耗电！"
+	description "此微型引擎诞于卡赫特问世、短舱制式一统之前的远古岁月，原充卡马尔矿舰主动力。历经改良仍能效不俗，唯不同于后世标准短舱，启动喷射时仍须在基础耗流之上额外汲电。"
 
 # Hand to Hand:
 
@@ -570,4 +570,4 @@ outfit "Ka'het Electric Stunner"
 	"capture defense" 8.5
 	"unplunderable" 1
 	"can jettison" 1
-	description "造型奇异违和到极其明显的单兵防卫枪器——显而易见在雕刻模具一始压根没考虑过什么五指人类手掌舒适度！极其有限惨痛可怜近距离短射程注定了此枪毫无在深邃海战场上放冷枪之用，唯独极其适合借着你自个儿对爱船每一道熟门熟路狭小铁走廊弯道绝对主场地形死角伏击强敌登舰悍匪。"
+	description "一眼便知绝非依人类掌型所铸的奇异防卫枪械——极短射程令其毫无野战之功，唯独绝佳适于依托本舰错综幽暗廊道迎击强登跳帮敌兵。"

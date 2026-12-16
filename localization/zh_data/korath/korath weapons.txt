@@ -50,7 +50,7 @@ outfit "Grab-Strike Turret"
 		"shield damage" 108
 		"hull damage" 32
 		"hit force" -240
-	description "科拉斯“擒拿”引力牵引炮发射出的沉重高能脉冲束意在把试图开溜逃生的猎物活生生朝自己战舰怀抱硬生生拖扯拉近过来，彻底斩断任何跑路的指望。"
+	description "科拉斯“擒拿”引力牵引炮意在将试图逃遁的目标硬生生拖扯拉近己方炮口之下，彻底封死一切退路。"
 
 effect "grab-strike impact"
 	sprite "effect/grab-strike impact"
@@ -105,8 +105,8 @@ outfit "Shunt-Strike Turret"
 		"piercing" 0.1
 		"missile strength" 80
 		"safe"
-	description "此门歹毒兵器朝敌阵疯狂倾吐出一团团带着寻的追踪逻辑的微机械暴乱蜂群：这批邪门虫群能诡异地彻底无视并滑穿敌人耀眼防御护盾，像一窝饿红眼的饥荒蝗虫般狠狠咬死敌船硬壳并疯了似的企图立刻当场把好端端钢船拆吃拆碎成生矿渣或者甚至拆解拼凑成有用的热能分流器等实用零件搬回己用！万幸流亡匠人到底还算清醒留了最后一分理智防线——微机械体内预埋了严密自断死锁安全回路，一旦断离母船自家系统综合核心场域太远撑不过区区几秒便会主动集体短路自绝断气，绝不至于跑出来闹翻全宇宙……然而即便仅仅这短短几秒死前的发疯啃咬也早够把任何倒霉靶船扒掉一大块外壳鲜肉！"
-	description "	切记一条铁打不动的物理双刃剑定理：那道赋于这群小工蜂穿墙透甲绕过敌方护盾如入无人之境的高频诡异相干波动特性，反过来在出膛瞬间亦照样猛烈紊乱灼伤冲击着己方开火战舰自家原本稳如磐石的能量防护罩！故而任何理智正常的船长绝不敢在缺少极其庞大足额的系统综合核心强力稳压兜底状态下胡乱猛摁发射钮……不过只要你真阔气到配得起足量雄厚盾能储备作为靠山，放出去啃咬冰冷岩石小行星矿带时这群小虫子简直化身为银河界效率绝顶、免人工还顺手帮打包的全自动绝世采矿神兵！"
+	description "此器发射寻的微机械狂蜂群，竟能无视敌方护盾直接穿透至船体，大口啃蚀钢甲企图就地拆作生矿或热能分流器；幸好流亡工匠为其预埋安全自毁限制，断连系统核心场域数秒即集体失能，然短瞬间足以对敌舰造下触目可怖之重创。"
+	description "	必须谨记一条双刃物理法则：正因这群微虫凭独特波动悄无声息滑过敌方防御力场，其在出膛瞬间亦同时猛烈紊乱灼伤己舰护盾；因此若无庞大系统综合核心稳压托底，万万不可贸然开火。可只要护盾充沛，派其深入矿区全自动挖矿堪称奇效。"
 
 effect "shunt-strike hit"
 	sprite "effect/shunt-strike-hit"
@@ -151,7 +151,7 @@ outfit "Banisher Grav-Turret"
 		"shield damage" 2.8
 		"hull damage" .9
 		"hit force" 60
-	description "科拉斯海盗素来极其热衷把肥肉猎物强行留困在眼前一伸爪就抓得着的地方……不过万事讲究分寸，可也不想真贴着脸上让敌人拿破片糊满自己船鼻。"
+	description "科拉斯喜将猎物留近……唯切忌过近。"
 
 outfit "Expeller Grav-Ray"
 	category "Guns"
@@ -177,7 +177,7 @@ outfit "Expeller Grav-Ray"
 		"shield damage" 1.4
 		"hull damage" .45
 		"hit force" 37.5
-	description "这套缩水弱化轻量版的“放逐者”引力斥推炮通常装配在灵活娇小的科拉斯小战机翼下，旨在关键时刻帮忙把企图趁乱靠近补刀袭扰己方巨型母航母或呆笨运粮民船的猛狼恶狗稳稳推搡甩远。"
+	description "这款轻量缩减版“放逐者”引力斥推炮通常挂于灵巧的科拉斯小战机翼下，用于将逼近母航或民船的恶敌稳稳推开。"
 
 effect "banisher impact"
 	sprite "effect/banisher impact"
@@ -208,7 +208,7 @@ outfit "Warder Anti-Missile"
 		"reload" 5
 		"firing energy" 24
 		"firing heat" 10
-	description "这套兢兢业业高速旋转的近距离自动导弹拦截系统时刻睁大警惕电眼，只为护卫科拉斯庞大战列舰不遭敌人藏在暗处放出来的远程导弹冷箭撕伤皮毛。"
+	description "此套近防反导系统可卫护科拉斯巨舰免遭远程偷袭。"
 
 effect "korath warder"
 	sprite "effect/warder"
@@ -246,7 +246,7 @@ outfit "Fire-Lance"
 		"hull damage" 1.5
 		"heat damage" 8
 		"burn damage" .15
-	description "科拉斯炽炎等离子光矛是一种杀伤凛冽的中近程集束熔融高热光束武器，最早专程针对流亡军小巧歼击机狭小机腹定制瘦身打造。"
+	description "科拉斯炽炎光矛乃专为战机设计的中程光束武器。"
 
 effect "fire-lance impact"
 	sprite "effect/fire-lance impact"
@@ -284,7 +284,7 @@ outfit "Blaze-Pike Turret"
 		"hull damage" 3.1
 		"heat damage" 18
 		"burn damage" 0.4
-	description "科拉斯全族从基因深处流传下来的狂热原始拜火宗教崇拜情结几乎一滴不漏、活生生融进了这具杀器每一道焊纹之内！把两具同款炙炎光矛并肩精密锁死焊于一座双管回转炮座上绝非一加一等于二那么简单平庸——在某种神秘磁束场精密干涉聚焦之下，两道暴烈火焰流在出膛霎那竟奇异地共鸣融合为一股超越物理相加常识之“整体大势”——凝炼成一柱更加修长、热度骇人倍增、宛若令生者沉迷眩晕般璀璨夺目之催眠死亡烈焰圣柱！"
+	description "科拉斯从基因深处流淌出的拜火狂热几近完整熔铸进了此器之中：将两支炙炎光矛并肩锁死焊在一座双管炮塔内，绝非简单一加一——磁场干涉竟令两束光焰出膛瞬间交融凝作一柱更修长炽热、耀眼夺目到几乎催眠的死亡火柱。"
 
 effect "blaze-pike hit"
 	sprite "effect/blaze-pike hit"
@@ -324,7 +324,7 @@ outfit "Korath Inferno"
 		"hull damage" 4.8
 		"heat damage" 30
 		"burn damage" 0.75
-	description "无数醉心热能艺术的科拉斯狂热战将至今仍推崇“炼狱”实乃流亡兵器库顶峰无与伦比之艺术绝响：将整整三支炙炎光矛依着极其苛刻精微之几近几何玄学黄金角度三角咬合架立聚火，其间引动的等离子协同共振竟能在宇宙里射出一柱比三根散装单矛孤零零扫射还要修长霸道、连战列厚甲都能一路切穿融化如融黄油般的惊天炎柱！"
+	description "部分科拉斯狂热战将至今仍推崇“炼狱”乃流亡武器库绝巅之作：整整三柄炽炎光矛依极其精准苛刻的几何夹角同炉齐射，引发协同共振，凝就一柱远胜三矛散射之修长暴烈极炎圣枪。"
 
 effect "korath inferno hit"
 	sprite "effect/korath inferno hit"
@@ -365,7 +365,7 @@ outfit "Thermal Repeater"
 		"shield damage" 26
 		"hull damage" 22
 		"heat damage" 33
-	description "这是科拉斯庞大暴力火器谱系当中最袖珍、结构亦最粗糙朴素的实弹抛射小火炮，通常丢给不值钱的随舰小战机和无人巡检机打打下手充当牙齿。一如万变不离其宗的科拉斯臭脾气，它开火射出来那一股股沸腾滚热照样惊世骇俗——常常连扣短短一通连射便不得不喘着粗气干脆彻底卡壳顿住凉快歇好一阵方才不至于烧烂炮膛。"
+	description "这是科拉斯兵器族系中体格最迷你、结构最朴素的实弹喷火炮，多充作护航战机及无人机之轻牙；如出一辙的是那滚滚吓人的惊天热排放——往往才连扣几轮便须短暂顿停吹凉散热。"
 
 effect "repeater impact"
 	sprite "effect/repeater impact"
@@ -409,7 +409,7 @@ outfit "Thermal Repeater Turret"
 		"shield damage" 26
 		"hull damage" 22
 		"heat damage" 33
-	description "热能高能连发炮塔朝着锁定猎物冷酷不断地泼洒着一颗颗紧致浓缩、烫得足以融化装甲的超临界过热等离子弹丸。凡船身每咬牙多挂上一座这种沸腾滚烫的大家伙，机长往往就老老实实得在腹内多填上一套昂贵沉重的高效辅助强散冷循环机组去替它擦屁股压惊降温。"
+	description "热能高能连发炮塔朝着目标连绵倾泻颗颗紧致滚烫的超临界过热等离子丸。凡船体每挂多一座此等沸腾炮塔，往往便须在舱腹内多塞入一台高效散热机组以压制烈火。"
 
 
 outfit "Piercer Missile"
@@ -469,8 +469,8 @@ outfit "Piercer Missile Launcher"
 		"hit force" 144
 		"missile strength" 23
 		"stream"
-	description "科拉斯毒辣精妙的“破盾者”飞弹内部巧妙藏匿着串联前后双阶复合杀伤战斗部：打头阵躲在弹头最尖端那小枚先导起爆微型炸药会在迎头猛撞上敌船力场障壁一刹率先悍然起爆、当场震裂轰穿出一道短短数微秒微裂漏孔——好紧接着让后半截紧咬着冲进来的主力超大威力核心爆破药头长驱直入一头扎进赤裸裸无防护的内装甲引爆出毁天灭地的血肉内伤！！"
-	description "	此类常见制式弹药但在任何略具规模的军械补给商铺皆可随时顺手花钱填买补满。"
+	description "科拉斯“破盾者”飞弹内置串联前后双阶战斗部：最尖端的小枚先导药包在撞击敌方护盾霎那率先爆破、震裂出一瞬空隙，紧随其后的重主爆轰部趁隙长驱直入在赤裸裸的内层钢甲上炸出重创。"
+	description "	该武器的弹药可在任意装备商铺补充。"
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -560,7 +560,7 @@ outfit "Korath Detainer"
 		"hull damage" 240
 		"slowing damage" 40
 		"blast radius" 20
-	description "论及单发绝对撕裂破甲破坏数值，这尊冷峻巨炮在同等庞大体量家族里其实压根不算最残暴骇人的头名猛兽——偏生整个深空行者圈子只要一听见“科拉斯空间禁锢重炮”大号却无一不吓得脸色惨白！全因它手握着两大令人绝对抓狂的绝命必杀技：第一是夸张到几乎超越肉眼视线边界的变态超长有效射程，第二则是弹着瞬间便能邪恶狠狠死锁冻结瘫痪任何遭命中的倒霉星舰常规喷射推进动力的绝世赖皮死缠术！正凭这般傲视群雄令所有逃亡之徒闻风丧胆的震世威名，科拉斯人破格极其骄傲地直接拿本民族最高尊称亲自给它赐号冠礼！"
+	description "虽在同体量巨炮中未必拔得绝对单发破坏力头筹，冷酷的科拉斯空间禁锢重炮却凭两项绝技令全星系闻风丧胆：超越视野的超长射程，以及击中霎那可强行锁瘫目标引擎推进系统的霸道绝活；科拉斯甚至直接以本族圣号为之正名。"
 
 effect "detainer sparks"
 	sprite "effect/detainer sparks"
@@ -600,7 +600,7 @@ outfit "Cluster Mine"
 	thumbnail "outfit/korath mine"
 	"mass" .4
 	"minelayer capacity" -1
-	description "此物乃集束星雷布设发射器专用投送母弹药体：一旦抛放出膛稳定滑停至预设伏击坐标点，每一枚沉睡母雷都会骤然炸开散化成整整十一颗漂浮闪烁着蓝冷恶光的感应死亡子雷阵。"
+	description "此乃集束布雷器专用弹药，部署后每枚母雷分裂为十一颗子雷。"
 
 outfit "Cluster Mine Rack"
 	category "Ammunition"
@@ -655,8 +655,8 @@ outfit "Cluster Mine Layer"
 		"hull damage" -2400
 		"hit force" -225
 		"stream"
-	description "这套阴险布雷器往空旷战区甩出一串接着一串大威力母雷，随即原地悄然撑散化作一大片幽灵般悬浮滞留死寂的夺命密集死水雷云阵！任何粗心鲁莽撞进去的星舰一旦引爆一枚便得当场承受惊天动地狠狠一记猛轰；不过若赶在母弹尚未彻底张网裂散开花前便恰好让眼尖倒霉蛋直接脸贴着闷头撞个正着，那点尚没全速张裂的哑火伤害倒会仁慈减损好一大截。"
-	description "	此类常见制式弹药但在任何略具规模的军械补给商铺皆可随时顺手花钱填买补满。"
+	description "该布雷发射器甩出一串大号母雷，随后静静撑散成一大片滞留悬浮的密集死亡雷阵，凡撞上者莫不受猛烈爆炸洗礼；不过倘若敌舰赶在母雷张开裂散前便迎头狠撞，爆炸损毁倒会大减。"
+	description "	该武器的弹药可在任意装备商铺补充。"
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -740,7 +740,7 @@ outfit "Shield Disruptor Turret"
 		"shield damage" 3.8
 		"hull damage" .5
 		"disruption damage" .24
-	description "护盾频率瓦解炮塔射出的高频异质能量流旨在精准打乱瘫痪敌舰原本有序稳定的防御护盾晶格场结构——纵然敌方护盾读数表面依旧坚挺健在，照样强行撕出漏缝让各种冷箭直接啃蚀撕裂其后脆弱钢甲船身！只是别太指望单靠它自己这点薄弱直伤就能把对手活活敲碎——它从来天生只管当那个无情扯破敌人护罩棉袄的阴狠开罐器。"
+	description "护盾频率瓦解炮塔干扰敌方护盾，令未破盾之船体仍遭损毁，唯自身对船壳直伤甚微。"
 
 effect "disruptor impact"
 	sprite "effect/static"
@@ -778,7 +778,7 @@ outfit "Husk-Slice"
 		"firing heat" 17.8
 		"shield damage" 6.3
 		"hull damage" 16.7
-	description "这套雄浑笨重的巨型聚能激光束炮打在冰冷滑溜的防护力场盾面上虽略显疲软无力得像棉花刮玻璃……然一旦切中赤条条暴露出来的死硬物理装甲壳，那股恐怖高温瞬间简直如同烧红滚烫电焊刀狠划脆纸般丝滑干脆一刀两断！！"
+	description "此巨型光束武器破盾乏力，切割舰体装甲却宛如切纸般锋利。"
 
 outfit "Husk-Slice Turret"
 	category "Turrets"
@@ -809,7 +809,7 @@ outfit "Husk-Slice Turret"
 		"firing heat" 17.8
 		"shield damage" 6.3
 		"hull damage" 16.7
-	description "此炮塔射出一束紧聚到了近乎微米级恐怖高密度能量微束，专挑暴露失去屏蔽保护的金属外板大口狂咬切穿！但凡有眼光狠毒的船长给战舰把这尊切甲狂魔稳稳搭配在一旁不断掀开敌盾面纱的瓦解干扰塔并排同开……眼前立马就是一套令人魂飞魄散、瞬间化敌舰为切碎铁条的绝死杀人组合技！"
+	description "该炮塔射出高聚能光束专蚀装甲；若与瓦解炮塔并肩齐射，威力尤为致命。"
 
 effect "slicer impact"
 	sprite "effect/slicer impact"
@@ -852,7 +852,7 @@ outfit "Digger Mining Turret"
 		"minable damage" 5.2
 		"prospecting" 4.2
 		"disruption damage" .08
-	description "当年流落蛮荒的科拉斯流亡采矿苦力急需一套皮实便宜、砸石头不心疼的新一代挖矿切割强激光束以喂饱庞大的矿运巨兽——他们索性顺手捞出当年那门老实古朴却万古长青耐操得要命的古经典工程蓝图回炉改加了套可万向灵活回旋的炮塔万向基座！没想到连带顺带出来那一丁点儿原本用于碎裂晶岩脉路的弱微护盾震荡瓦解奇效，在被盗匪截胡急眼抄家伙搏命时刻竟然还挺顺手凑合能上台干一架！"
+	description "当年迫切需要廉价耐用的大号采矿激光以喂饱巨型矿船的科拉斯流亡民工，顺手翻出这款古经典皮实老蓝图加装回转底座；没想到原本用来振碎坚固岩脉的那点弱微破盾余威，紧急时居然还够格拿来防身打上一仗。"
 
 outfit "Digger Mining Beam"
 	category "Guns"
@@ -881,7 +881,7 @@ outfit "Digger Mining Beam"
 		"minable damage" 4.6
 		"prospecting" 3.7
 		"disruption damage" .06
-	description "这款拿去拆掉了厚实旋转大底座改为直接焊正死锁进小船船首的古法纯血正射采矿激光束，彻底允许高大威严如母王蜂巢般笨重的主采矿大船舒舒服服蹲在大安全界外稳稳乘凉，反手甩放一大群轻灵小巧的蜂群小采矿机如漫天流萤般狂冲扑进飞石滚滚、随时能拍扁巨舰的死亡危险碎石云阵里大把收割珍宝！"
+	description "这套卸掉厚重炮座、直接硬焊进小船船首的正射采矿激光允许笨重采矿母舰安稳停留安全界外，甩出一大群敏捷灵活的采矿轻机钻进滚石横飞的高危矿带大把捞宝。"
 
 effect "korath digger hit"
 	sprite "effect/korath digger hit"
@@ -926,8 +926,8 @@ outfit "Langrage Hyper-Heaver"
 		"hull damage" -342
 		"hit force" 5400
 		submunition "Heaver Shard" 20
-	description "“朗格拉格超距抛射巨炮”简直把捡破烂废品拿来当致命重炮弹药打出去的穷鬼美学升华到了叹为观止的艺术殿堂巅峰高度！！这座骇人听闻的古怪炮塔能顺道直接抓来废钢烂铁、飘零碎石块、压扁垃圾箱甚至沿途随便捞着的各种太空渣滓强行搅成一大坨高频毁灭高速废铁冰雹暴雨！里头究竟凭啥非人类空间鬼法门瞬间加速抛飞虽然迄今云遮雾绕……拆解内里那套精密扭曲管网倒隐约透露着几分酷似传统超空间跃迁引擎兼夹“放逐者”引力震荡发生器杂交融合的高端玄学影踪。"
-	description "	近身贴面吃上一发刚喷吐出膛尚未定性的超距破烂霰弹至多仅仅觉得仿佛挨了大汉一巴掌硬推狠撞退飞开一段安全距离……然而紧随其后就在那团裹挟着无数锯齿铁块的高能奇异加速场陡然崩溃解体、将那整大坨压缩废铁狠狠抛回咱们常规平直四维时空那电光火石一霎——死物刹那炸开爆成一片呈爆炸级向外疯狂撕散飙飞的绝对致命超高音速碎铁弹雨死亡阴云！！"
+	description "朗格拉格超距抛射巨炮将捡破烂废铁充当重炮炮弹的穷鬼巧思升华到了出神入化的境界：废钢、碎石、压缩垃圾乃至任何随手拾得太空碎渣皆可投入炮膛化作毁天灭地的高速碎雹弹雨；内里隐约藏着类似超空间引擎兼及“放逐者”引力场干涉的黑魔法机理。"
+	description "	近距时该抛射仅将敌舰推远；然当加速场崩塌、散铁重返常规空间之际，即刻爆散为高速致命弹云。"
 
 effect "heaver hyperspace hit"
 	sprite "effect/heaver hyperspace hit"
@@ -996,7 +996,7 @@ outfit "Firelight Storage Rack"
 	"outfit space" -8
 	"firelight missile capacity" 6
 	ammo "Firelight Missile"
-	description "这座冷酷精钢弹架用来额外多码存一大堆致命流火诱导飞弹，随时喂进流火发射组里痛打远敌。"
+	description "此弹架用于加储流火飞弹，以供发射组连续倾泻。"
 
 outfit "Firelight Missile"
 	category "Ammunition"
@@ -1008,7 +1008,7 @@ outfit "Firelight Missile"
 	"firelight missile capacity" -1
 	"energy generation" 0.02
 	"heat generation" 0.1
-	description "为了时刻保证一旦按下发射键、尾焰无需繁琐死慢热机就能在百分之一秒内立时爆发升空抢命——每一枚静静待发在储槽内的流火飞弹核心内置微核小反应堆必须全年无休保持最低限度微弱怠速运转预热。尽管单论经济性价比堪称浪费糟蹋能源至极……若肯动点巧手焊上接驳电网线巧妙搭个线头导出来，倒也不失为一份稳稳当当白赚进来贴补全船水电费的微小顺道电源小彩蛋。"
+	description "为确保按下火键霎那瞬间无延迟抢射出膛，每一枚静卧弹架内的“流火”飞弹内置微核反应核心必须常年维持在最低限度怠速微燃；虽然这般浪费能源效率惨不忍睹，若能巧妙搭接线头倒也可替全舰悄悄蹭回一丝微弱副电补给。"
 
 outfit "Firelight Missile Bank"
 	category "Secondary Weapons"
@@ -1046,9 +1046,9 @@ outfit "Firelight Missile Bank"
 		"missile strength" 33
 		submunition "Firelight Turning"
 		"stream"
-	description "眼见老迈庞大如油桶般的“火风暴重型鱼雷”压根用不着那套占地方又沉重拖累的厚实护罩外衣和安全死锁保险机构——手痒大胆的科拉斯核武工程疯子索性拿过原本就疯狂简化的“裸奔版反应炉”再狠狠缩小裁剪一大圈狠塞进了秀珍轻灵的普通战术弹壳之中，造就了专门针对并挂载于高机动轻小战机之上痛揍中小灵巧目标的全新“流火”小死神！"
-	description "	有别于传统老古董飞弹尾后那根长长的自燃固体火药火箭筒子——这套冷漠高效、连射如暴雨倾盆的现代化飞弹连发组，其深藏炮膛内发射推进弹射核心竟然与著名“放逐者”引力斥推大炮共用了套一脉相承的空间无后坐力强磁斥推推射原理！"
-	description "	此类常见制式弹药但在任何略具规模的军械补给商铺皆可随时顺手花钱填买补满。"
+	description "既然“火风暴”鱼雷本就无需全套护罩与安全联锁，科拉斯工程师索性将极简核心进一步缩小塞入轻巧弹壳——由此诞生的“流火”专用于搭载及迎战小型舰船。"
+	description "	不同于自带推进剂的传统火箭，这座速射飞弹组依凭与放逐者同源的斥力原理抛射弹体。"
+	description "	该武器的弹药可在任意装备商铺补充。"
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -1142,7 +1142,7 @@ outfit "Microbot Grinder"
 		"firing hull" -100
 		"piercing" 0.1
 		"safe"
-	description "这尊令人望而生畏、寒毛瞬间根根立起的巨无霸“微机械集群撕碎机”，简直就是一头只为了借助无穷贪婪微虫彻底生吃消化世间一切飞近钢铁物资而诞生的地狱巨口！！其大张黑漆漆如深渊巨洞般的吞噬主进料口门足以轻轻松松把整架全尺寸护卫无人机一口连壳带骨吞入腹内！沿口森然密布的精钢重钳巨爪拥有着撕碎重装主力战列舰坚实外壳如撕烂纸箱的狂暴蛮力！外加里面那团恨不能把全宇宙一切跌落其口内的宏观造物彻彻底底咀嚼解体还原成一团团孤独散乱分子尘埃、好似怀抱着灭世仇怨般的无穷饿狼微机械军团——莫说哪位神智还算正常的船长，哪怕疯子见着它也断然绝不敢糊里糊涂傻飞近半里危险吞吸域之内！"
+	description "这尊令船长寒毛倒竖的巨型“微机械集群撕碎机”几乎是一口吞尽近前一切金属物质的地狱深渊：敞开如渊的进料喉口足堪生吞一整架无人战机，密排精钢巨钳足以生生扯裂重战列甲板，内里更有誓要将一切宏物彻底拆碎还原成分子尘埃的无穷微虫狂潮——哪怕最狂妄船长亦断不敢冒然飞近半步。"
 
 
 outfit "Firestorm Torpedo"
@@ -1156,7 +1156,7 @@ outfit "Firestorm Torpedo"
 	"firestorm torpedo capacity" -1
 	"energy generation" 0.06
 	"heat generation" 0.3
-	description "身姿如铁塔般惊人的体量加上毁天灭地般宽广骇人的惊天爆炸毁灭半径——纵使体内早已缺乏如今科拉斯新秀科技那般高精尖灵巧花哨设计，老当益壮的“火风暴重型鱼雷”依仗绝对压迫力照旧稳稳坐在诸多巨无霸主力旗舰深层武库最核心尊贵一席！该鱼雷专供挂载装载到火风暴聚能连射重炮槽位开火倾泻。"
+	description "身形惊人兼之拥有近乎摧枯拉朽的超广爆炸杀伤半径——即便缺乏近年种种巧思设计，老派“火风暴重型鱼雷”凭着绝对蛮暴威压依然稳踞许多庞然旗舰的头牌重武库席位；专配予火风暴聚能连射炮倾泻毁灭。"
 
 outfit "Firestorm Torpedo Rack"
 	category "Ammunition"
@@ -1168,7 +1168,7 @@ outfit "Firestorm Torpedo Rack"
 	"outfit space" -20
 	"firestorm torpedo capacity" 6
 	ammo "Firestorm Torpedo"
-	description "这套宛若巨大铁牢笼般焊满钢铁护栏的巨型支架专门用于稳稳锁住几枚脾气暴躁危险透顶的火风暴超重核聚变鱼雷。"
+	description "此座巨型笼架专为收储多枚致命的火风暴鱼雷而设。"
 
 outfit "Firestorm Battery"
 	plural "Firestorm Batteries"
@@ -1218,8 +1218,8 @@ outfit "Firestorm Battery"
 		"burn damage" 40
 		"hit force" 6000
 		"missile strength" 115
-	description "纵然制作精细工艺远逊色于小巧时髦的后辈“流火”小老弟……这发粗糙原始的恐怖巨雷肚子里实打实塞入了一颗被疯狂武器工匠硬生生把一切厚实核辐射屏蔽防护装甲罩以及全套预防事故安全锁闸彻头彻尾扒得一根毛不剩的增强暴走版科拉斯等离子核心大反应堆！！但凡起爆引信触碰即燃——霎时间爆发出一场排山倒海般恐怖高温高压毁天灭地激波暴爆，不仅狠狠将庞大舰队瞬间吹飞推远，那恐怖炼狱高热甚至能将幸存靠近的厚实钢质外甲活活熔成漫天飞溅的铁浆铁水！"
-	description "	此类常见制式弹药但在任何略具规模的军械补给商铺皆可随时顺手花钱填买补满。"
+	description "虽不如新秀“流火”般细腻精巧，这发粗犷巨雷腹中实实在在塞进了一颗彻底扒净全部防辐射装甲与安全保命锁具的增强版科拉斯等离子核心堆！一旦起爆引燃，顷刻化作排山倒海的高热激波狂潮，将邻近战舰狠狠推飞甚至直接烤熔其冰冷外甲。"
+	description "	该武器的弹药可在任意装备商铺补充。"
 		to display
 			has "gamerule: universal ammo restocking"
 

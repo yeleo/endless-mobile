@@ -141,7 +141,7 @@ public class ESActivity extends SDLActivity
             }
             catch(IOException e)
             {
-                Toast.makeText(this, "Endless-mobile unable to save file to " + uri.getEncodedPath(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "无法保存文件至 " + uri.getEncodedPath(), Toast.LENGTH_SHORT).show();
             }
         }
         else if(requestCode == GET_FILE)
@@ -165,7 +165,7 @@ public class ESActivity extends SDLActivity
                 catch(IOException e)
                 {
                     loaded_file_content = null;
-                    Toast.makeText(this, "Endless-mobile unable to open " + uri.getEncodedPath(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "无法打开文件 " + uri.getEncodedPath(), Toast.LENGTH_SHORT).show();
                 }
             }
             // unblock the getFile function
@@ -297,7 +297,7 @@ public class ESActivity extends SDLActivity
                 {
                     Log.e("SDL-Debug", "IOException", e);
                     status = 2; // failure
-                    Toast.makeText(this, "Endless-mobile unable to open " + uri.getEncodedPath(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "无法读取或解压文件 " + uri.getEncodedPath(), Toast.LENGTH_SHORT).show();
                 }
             }
             else

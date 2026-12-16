@@ -831,7 +831,7 @@ outfit "Flamethrower"
 		"firing energy" .1
 		"firing fuel" .15
 		"firing heat" 4
-	description "原理粗糙却场面暴烈的邪门武备：直接引燃本舰超空间跃迁燃料化作高热喷流扫向敌舰。直接物理毁伤十分有限，但在紧逼热极限的拉锯战中往往足以成为压垮敌舰散热系统的最后一根稻草，迫使敌手过热宕机、暂失战力。"
+	description "喷火器虽构造粗糙却威势惊人，它引燃超空间燃料向敌舰喷射烈焰。其直接物理伤害不大，但足以迫使接近热极限的敌舰过热宕机、暂失战力。"
 
 outfit "Flamethrower Projectile"
 	weapon

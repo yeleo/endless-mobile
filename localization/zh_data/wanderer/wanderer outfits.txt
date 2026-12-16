@@ -111,7 +111,7 @@ outfit "Dual Sunbeam Turret"
 		"shield damage" 14.4
 		"hull damage" 6.0
 		"heat damage" 24.2
-	description "这套厚重威武的双联全向炮塔座上并排架设了两门威名赫赫的漫游者‘阳炎’高能聚变光束炮——但凡座舰反应堆供电充沛足敷暴虐吸能所需，便是堪称神挡杀神之绝世主炮。"
+	description "此炮塔搭载双联漫游者阳炎光束。凡能源足以支撑其海量耗能的座舰，均可凭此发挥可怖毁伤。"
 
 outfit "Moonbeam"
 	category "Guns"
@@ -192,7 +192,7 @@ outfit "Moonbeam Turret"
 		"firing heat" 1.8
 		"shield damage" 4.8
 		"hull damage" 8.4
-	description "本炮塔虽然单座内里仅只吊装区区一门月华聚焦光束炮本体，不过借由彻底改良的冷却脉冲稳压回路大幅拔高了占空出束时长，足令持续烧灼伤害暴增百分之五十以上！"
+	description "此炮塔虽仅架设一门月华光束，然通过大幅抬高工作占空比，持续输出足比固定型高出五成。"
 
 outfit "Wanderer Anti-Missile"
 	category "Turrets"
@@ -216,7 +216,7 @@ outfit "Wanderer Anti-Missile"
 		"reload" 20
 		"firing energy" 50
 		"firing heat" 12
-	description "为死死盯防粉碎海伊放逐派屡试不爽的追踪毒蜂飞弹蜂群攻势，漫游者专门研制了这型指哪打哪、打击势若重锤之尖端近防光束防空阵——哪怕再剽悍重甲导弹往往亦是一枪点落、片甲不留。"
+	description "为抗衡放逐派海伊惯用的追踪飞弹蜂群，漫游者研制了这套单发即可击落绝大多数飞弹的重锤拦截系统。"
 
 effect "wanderer anti-missile"
 	sprite "effect/wanderer anti-missile"
@@ -358,7 +358,7 @@ outfit "Large Biochemical Cell"
 	"energy generation" 4.96
 	"heat generation" 3.92
 	"energy capacity" 30000
-	description "漫游者乃玩转非寻常尖端环保黑科技的无双行家——眼前这座静默运转的生物反应堆芯内里养满万亿特殊工程微生物阵群，只要维持给养便能昼夜不停悄无声息吐露稳定电流。"
+	description "漫游者精于高效生态巧技。这座生物反应堆由特殊微生物群落供能，可持续输出稳健电流。"
 
 outfit "Red Sun Reactor"
 	category "Power"
@@ -373,7 +373,7 @@ outfit "Red Sun Reactor"
 	"energy generation" 8.3
 	"heat generation" 13
 	"energy capacity" 1100
-	description "自全面卫国战事骤紧，漫游者设计局被迫加班加点掏出这套小巧精悍的新款超密反应堆心，专为了从捉襟见肘的舰腹缝隙间榨取出几分额外救命电功率。"
+	description "自战事爆发，漫游者急造这款紧凑反应堆，力求为战舰挤出每一分额外供电。"
 
 outfit "Yellow Sun Reactor"
 	category "Power"
@@ -418,7 +418,7 @@ outfit "Blue Sun Reactor"
 	"energy generation" 31.3
 	"heat generation" 39
 	"energy capacity" 8900
-	description "随着一艘艘遮天蔽日重型攻坚主战舰纷纷排上造船龙骨架，迫在眉睫的舰队动力饥渴终于催生了这等功率恐怖如微缩太阳般不断放大的宏伟动力心脏。"
+	description "重型主战舰陆续上马之际，舰队迫切需要愈发庞大的反应堆核心以维系动力。"
 
 
 outfit "Bright Cloud Shielding"
@@ -474,7 +474,7 @@ outfit "Wanderer Heat Sink"
 	"mass" 12
 	"outfit space" -12
 	"cooling" 19
-	description "绝大多数日常漫游者机械设计本就完美契合热力学守恒神髓，往往冷清克制到根本不需多加散热片——是以待被迫仓促往粗蠢笨重军用巨舰肚子上补打外挂排热大铁块时，这套临时拼凑的拙劣装置未免显得透着几分生涩土气。"
+	description "漫游者机械素来极其高效而无需辅助降温，故仓促为重型战舰添置的散热器略显简陋生硬。"
 
 
 outfit "Type 1 Radiant Thruster"
@@ -495,7 +495,7 @@ outfit "Type 1 Radiant Thruster"
 	"flare sprite" "effect/wanderer flare/tiny"
 		"frame rate" 12
 	"flare sound" "plasma tiny"
-	description "漫游者军工目录上身材最为迷你娇小的姿态引擎。一如该民族全部神妙推力机构祖传看家本领，该机能一边靠喷射光压推动躯体、一边顺势把浑身多余废热辐射抛泄进无垠深空，兼当绝佳散热冷机！"
+	description "此乃漫游者最为袖珍的推进组件。同家族其余引擎一样，它可兼作辐射废热的船体冷却器。"
 
 outfit "Type 2 Radiant Thruster"
 	category "Engines"
@@ -515,7 +515,7 @@ outfit "Type 2 Radiant Thruster"
 	"flare sprite" "effect/wanderer flare/small"
 		"frame rate" 14
 	"flare sound" "plasma small"
-	description "漫游者引擎向来奉行一套独门奇技：巧借加速通道内高能粒子流顺手将整条飞船积攒的火燥废热悉数吞吐扫出尾喷浆流之中——即便此刻压根停机漂浮不动，那通体流转结构照旧化作一座勤勤恳恳降温风冷大塔！"
+	description "漫游者引擎借由将多余舰热转入尾焰等离子流实现散热；即便停机不推，仍可持续冷却整船。"
 
 outfit "Type 3 Radiant Thruster"
 	category "Engines"
@@ -555,7 +555,7 @@ outfit "Type 4 Radiant Thruster"
 	"flare sprite" "effect/wanderer flare/large"
 		"frame rate" 18
 	"flare sound" "plasma large"
-	description "漫游者现有造船工艺所能锻造而出的最强澎湃庞大辐射主推巨擎！凭仗堪称鬼斧神工之极致热能转换效率，即使全程全速满负荷喷火狂飙，反倒还能顺手帮全船狂降内温！"
+	description "此乃漫游者迄今造就的最强辐射推进系统，能效极高——甚至全速运转期间亦可持续降温。"
 
 outfit "Type 1 Radiant Steering"
 	category "Engines"
@@ -635,14 +635,14 @@ outfit "Type 4 Radiant Steering"
 	"steering flare sprite" "effect/wanderer flare/large"
 		"frame rate" 18
 	"steering flare sound" "plasma large"
-	description "漫游者军工大铺公开面向外部盟友敞开供货列表里体积最为硕大豪迈之极品姿态转向巨擎。"
+	description "此乃漫游者对外公开发售的最高规格姿态转向引擎。"
 
 outfit "Wanderer Outfits License"
 	category "Licenses"
 	series "Licenses"
 	index 09010
 	thumbnail "outfit/wanderer outfits license"
-	description "这只造型奇特幽雅的瓷碟内小心密封盛放着几粒完好如初的‘哨兵裙草’种子——正是漫游者初次涉足荒芜行星唤醒大地时必先播撒测试生态呼应的娇弱却又无比顽强之先锋拓荒灵草。每粒草籽基因链深处皆死死预先写好传代死限，历经寥寥数个生长季后自会准时枯绝消逝、绝不妄图霸占挤兑后续繁衍之原生态土著芳草。这份既是治世开端亦象征莫逆善意之沉甸甸信物，准许持证者畅通购入漫游者各式顶尖制式装备。"
+	description "瓷盘中封存着几粒“哨兵裙草”之种——此草娇敏而顽韧，用于星表初改造阶段勘验土壤生机。草籽基因中严格内建传代限期，数代后即自行绝灭而不挤占原生植物。这份兼具开端与善意之信物，赋予持有人采购漫游者制式装备之资格。"
 
 outfit "Wanderer License"
 	category "Licenses"

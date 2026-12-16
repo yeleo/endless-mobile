@@ -241,7 +241,7 @@ news "merchant on post-fw Deneb"
 	message
 		word
 			"你简直不敢相信"
-			"我压根没想到"
+			"实在未曾料想"
 		word
 			"这里竟有如此"
 		word
@@ -346,7 +346,7 @@ news "worker on pug-occupied planet after fw"
 			"——比如地球上的"
 			"——就是我认识的那几个"
 			"——比如这儿本地的"
-			"——就是咱们如今常遇上的那批"
+			"——正是现今常见之流"
 		word
 			"."
 

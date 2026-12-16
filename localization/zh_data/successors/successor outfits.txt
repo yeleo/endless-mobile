@@ -249,7 +249,7 @@ outfit `"Ryuit" Fusion Core`
 	"shield energy multiplier" -0.14
 	"hull energy multiplier" -0.14
 	description "一如大多数继业者技术，当代反应堆同样脱胎于先驱旧帝国覆灭时各大门阀悄悄私藏带出的古型范本。纵然今人造物仍远够不到太古先辈那般毁天灭地的出力巅峰，整具机芯却依旧保留着一缕令人敬畏的高贵气质——内部等离子束如烈焰优雅盘旋，伴着低沉能量嗡鸣缓缓律动。"
-	description "	每念及此，任谁亦难忍住心头揣测：那极少数被各家高贵门阀死死锁在金库最深处、静候风云再起的太古原装真品反应堆，此刻究竟封存着何等威仪。"
+	description "	人们也难免揣测那些极少数原装反应堆的下落——多半仍封存于高贵门阀的私人密库之中，悉心养护，只待有朝一日重启再用。"
 
 outfit `"Uoret" Fusion Core`
 	category "Power"

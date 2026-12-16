@@ -113,7 +113,7 @@ phrase "predecessor researchers out"
 	word
 		"数小时后，他们整装准备返航回家。"
 		"数个钟头过去，一行人终于收工准备返程。"
-		"折腾良久之后，众人总算满意收拾妥当准备回家。"
+		"不久后，众人准备动身返乡。"
 
 phrase "successor researchers out"
 	word
@@ -141,7 +141,7 @@ phrase "successor researchers out"
 	word
 		"数小时后，他们整装准备返航回家。"
 		"数个钟头过去，一行人终于收工准备返程。"
-		"折腾良久之后，众人总算满意收拾妥当准备回家。"
+		"不久后，众人准备动身返乡。"
 
 phrase "successor researchers in"
 	word
@@ -769,7 +769,7 @@ mission "Successors: Researchers Transfer"
 mission "Successors: Old Houses Rush Delivery"
 	job
 	repeat
-	clearance "After a moment of checking your delivery ID against their manifests, flight control clears you for landing."
+	clearance "空管中心将你的承运识别码与舱单逐一核对无误后，下达了着陆放行指令。"
 	name "旧贵族盟急件直抵<planet>"
 	description "旧贵族盟需于<date>前将<tons>高级物资自<origin>送往<planet>，妥交后奉上<payment>。"
 	cargo random 5 10 .2
@@ -797,7 +797,7 @@ mission "Successors: Old Houses Rush Delivery"
 mission "Successors: New Houses Rush Delivery"
 	job
 	repeat
-	clearance "After a moment of checking your delivery ID against their manifests, flight control clears you for landing."
+	clearance "空管中心将你的承运识别码与舱单逐一核对无误后，下达了着陆放行指令。"
 	name "新贵族盟急件直抵<planet>"
 	description "新贵族盟亟须于<date>前将<tons>高级物资自<origin>急运至<planet>，妥交即付<payment>。"
 	cargo random 5 10 .2

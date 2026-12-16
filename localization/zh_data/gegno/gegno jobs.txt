@@ -24,7 +24,7 @@ mission "Gegno Asteroid Mining - Aluminum"
 	to accept
 		"cargo space" > 10
 	on visit
-		dialog "兴冲冲跑回<origin>港停稳打开货舱却直抓瞎——舱里压根连 10 吨纯铝矿都没凑齐呢！赶紧抽空重飞出太空港挖满整整十吨纯铝收进肚囊再来交付收工吧。"
+		dialog "你飞返<origin>后才发现货舱里未满 10 吨纯铝。请先采满 10 吨铝矿再前来降落。"
 	on complete
 		"gegno: mining jobs" ++
 		payment 36000
@@ -84,7 +84,7 @@ mission "Gegno Asteroid Mining - Lead"
 	to accept
 		"cargo space" > 10
 	on visit
-		dialog "抵达<origin>停妥才惊觉腹内压根未装满 10 吨足额铅矿！先去外空深岩采掘收妥整 10 吨纯铅再来此地结算交付吧。"
+		dialog "你飞返<origin>后才发现货舱里未满 10 吨纯铅。请先采满 10 吨铅矿再前来降落。"
 	on complete
 		"gegno: mining jobs" ++
 		payment 18000

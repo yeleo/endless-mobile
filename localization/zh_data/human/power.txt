@@ -135,7 +135,7 @@ outfit "nGVF-CC Fuel Cell"
 	"outfit space" -40
 	"energy generation" 2.6
 	"heat generation" 3.8
-	description "这具中等规格燃料电池组专为大中型民用货客船及轻型巡逻艇标定，能在维系可观电力的同时将购舰预算死死摁在常规裂变堆以下。"
+	description "这套中型燃料电池足以供应大型民用船及小型战舰电力，同时造价仍远低于精密反应堆方案。"
 
 outfit "nGVF-DD Fuel Cell"
 	category "Power"

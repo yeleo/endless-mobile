@@ -36,10 +36,10 @@ mission "Avgi: Aberrant Blockade"
 		attributes "aberrant siege"
 	on offer
 		conversation
-			"恰当你降低速度正欲滑降停稳跑道之瞬，警报器骤然尖厉拉起大红防卫警告灯柱！！扫描图显示在 <origin> 天空那端正猛扑出一群张牙舞爪绝不怀半分好意嗜血畸变怪兽团——看势头分明打算连锅端毁任何试图进出跑道活物！不先把这帮拦路疯狗彻底屠净休想平安踏实挨着地板半分。"
+			"正当你的飞船下降着陆时，传感器骤然警报——天际尽头正有一小群畸变体直扑而来，显是企图摧毁一切接近或试图飞离 <origin> 的船只。不先肃清这批拦路之敌，休想平安降落。"
 				launch
 	on complete
-		dialog "总算硬顶枪火劈空天穹清空最后一尾发疯畸变怪物残渣——趁着强敌短暂时隙你抓紧切角完美穿过封锁圈终于稳妥踏实地降落在 <origin> 跑道停稳矣！"
+		dialog "清除盘踞上空的畸变体残敌后，你顺利穿透封锁线在 <origin> 降落停稳。"
 
 	npc kill
 		government "Aberrant"

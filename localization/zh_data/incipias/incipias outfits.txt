@@ -131,7 +131,7 @@ outfit "Star Tail"
 		ammo "Star Tail Cell"
 		"submunition" "Star Tail Projectile" 1
 	description "关于这门武器的信息几乎从未向外界公开。坊间传闻它所发射的是极不稳定的高能等离子团块。"
-	description "	曾动用过该武器的舰长们声称，它射出的弹体能够在飞行途中自主变向——即便目标竭力规避闪躲，弹体依然能死死咬住猎物不放。"
+	description "	曾御此兵器的舰长称其射出弹体竟能于半途改道，任敌舰几般规避仍穷追不舍。"
 	description "	此武器的弹药可在任意整备库补充。"
 		to display
 			has "gamerule: universal ammo restocking"

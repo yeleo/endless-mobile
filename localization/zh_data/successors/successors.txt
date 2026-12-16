@@ -495,7 +495,7 @@ phrase "successor commodities (2-syllable)"
 
 phrase "successor media name"
 	word
-		"${shakespeare play}" "4"
+		"${shakespeare play}" 4
 		"《深渊之下》"
 		"《大张旗鼓的夸格》"
 		"《追逐伊雷特》"

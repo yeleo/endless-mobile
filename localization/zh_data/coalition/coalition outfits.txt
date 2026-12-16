@@ -23,7 +23,7 @@ outfit "Small Collector Module"
 	"outfit space" -6
 	"solar collection" .8
 	"solar heat" .4
-	description "太阳能光电阵列乃联合体民用商船体系得以维系运转之动力根基。经历千百年绵延不绝之工匠精研打磨，此款受光面板之光电转换率早已臻于出神入化之境，一代更胜一代苛刻省能。"
+	description "太阳能光电板乃联合体民用商船体系之动力根本。经历千百年持续精进改良，其光电转换效率已臻极致。"
 
 outfit "Large Collector Module"
 	category "Power"
@@ -51,8 +51,8 @@ outfit "Small Reactor Module"
 	"outfit space" -42
 	"energy generation" 9.8
 	"heat generation" 19
-	description "温吞稳妥的太阳能诚然足以胜任寻常商业航运，然在刀光剑影生死一线之星海战场之上，过分吝啬算计供能绝非制胜良策。正因如此，凡必须维持澎湃稳定输出以驱动毁天灭地舰炮之执政官团主力战舰，皆无一例外严装高功率紧凑型核聚变反应堆。"
-	description "	利用一束经过精微聚束引导的反质子粒子轰击注入微粒聚变靶丸，从而瞬间触发近乎零残留之极致彻底核燃耗，其净输出工效之高绝非寻常热核反应炉可同日而语。"
+	description "太阳能虽足供商业航运，过度节俭在战场上却罕为良策；故驱动舰炮的执政官战舰悉数改配紧凑型聚变反应堆。"
+	description "	利用精准引导的反质子束引燃注入微粒燃料，从而达成近乎完全之高效聚变燃耗。"
 
 outfit "Large Reactor Module"
 	category "Power"
@@ -66,7 +66,7 @@ outfit "Large Reactor Module"
 	"outfit space" -98
 	"energy generation" 24.2
 	"heat generation" 45
-	description "虽则至今仍未能参透并完美复现夸格族反应炉底层的终极物理原理，执政官团顶尖工程院团队却一刻不曾停下推演尝试验证最新假说之脚步。就这尊放大规格大型模组而言，工程师通过将一缕平稳精准的反质子流源源不断注入严格磁约束聚变等离子体环核心进行深度催化聚变，硬生生压榨出在当前物理学边界内所能想象之极限澎湃能量。"
+	description "尽管仍未能复刻夸格供能技术，执政官科研团队从未停止验证前沿假说。此大型模块以稳定反质子流注入严格磁约束聚变等离子体催化反应，压榨出物理极限之能量输出。"
 	description "	这套尖端聚变堆原本正是专为执政官团麾下体格最巍峨凶悍的重型战舰量身打造。虽则总体核心拓扑构架历经与夸格族首场独立血战迄今数千载岁月依然大致一脉相承，然而每一代微调迭代之改进型号，均稳步将反应堆能效比推向全新极致高峰。"
 
 outfit "Small Cogeneration Module"
@@ -81,8 +81,8 @@ outfit "Small Cogeneration Module"
 	"outfit space" -11
 	"energy generation" 1.15
 	"heat generation" .85
-	description "基梅克先贤昔日最早研创此款热电联产模组时，原是为那几座高耸入云的都市“饥馑塔”构筑巨型集中供热与后备电站，体型规模庞大无比。"
-	description "	经过极度浓缩瘦身重构之后，这套紧凑型模块能够极其高效地将传统反应设备原本白白耗散于宇宙真空中的大量废热尽数捕集回用转作电能，由此造就出一种堪称能耗奇迹的超高效率热电能源包。"
+	description "基梅克最初设计出体积更巨的原型机组，专门用于向高耸入云的都市“饥馑塔”集中供能。"
+	description "	此款紧凑设计可大量回收原本耗散的废热，使之成为效能极高的微型燃料电池。"
 
 outfit "Large Cogeneration Module"
 	category "Power"
@@ -96,7 +96,7 @@ outfit "Large Cogeneration Module"
 	"outfit space" -46
 	"energy generation" 5.3
 	"heat generation" 3.45
-	description "百无聊赖却又不乏奇思妙想的漫长和平年代里，无数闲得手痒的联合体机械师总爱窝在船坞里对着现役成熟定型部件反复敲敲打打微调构型，一心只想从边角缝隙里多榨出半分实打实的高效增幅。"
+	description "漫长和平岁月中罕有战事，许多联合体工程师便专心打磨改良既有设备，以求极致能效。"
 
 outfit "Small Battery Module"
 	category "Power"
@@ -109,7 +109,7 @@ outfit "Small Battery Module"
 	"mass" 4
 	"outfit space" -4
 	"energy capacity" 3600
-	description "正因为联合体民用船队命脉系于日照充沛程度不等的恒星光能之上，它们自身必须具备极其充裕可靠的高效储电余度。单就能量密度与充放电损耗而言，这小巧紧凑的储能电池组远远碾压同时代人类民用蓄电技术。"
+	description "鉴于联合体民船高度依赖太阳能，势必配置充裕的蓄能容器；此款小型电池组的储电效率远胜同期人类同类造物。"
 
 outfit "Large Battery Module"
 	category "Power"
@@ -122,7 +122,7 @@ outfit "Large Battery Module"
 	"mass" 18
 	"outfit space" -18
 	"energy capacity" 18000
-	description "此款大型储能电池组内部蕴藏之惊人电力储备极其充沛，足可担保一艘联合体商业舰在背光巡航、乃至恒星光电面板发电率惨跌至峰值极小零头之苛刻工况下，依旧维持高灵活度机动舵向与主推进器连续运转游刃有余。"
+	description "这款大容量储能电池组足以保障联合体飞船在太阳能面板输出远低于峰值时，依然从容维持机动。"
 
 
 outfit "Small Shield Module"
@@ -138,7 +138,7 @@ outfit "Small Shield Module"
 	"shield generation" .28
 	"shield energy" .28
 	"shield heat" .1
-	description "尽管联合体平素星海昇平、正经实弹空战几乎闻所未闻，然而出于居安思危的星际航海传统，绝大部分联合体船舰依旧常备有在必要时刻足以迅速重整拉起偏转能量护盾的应急能力。"
+	description "尽管联合体境内几乎绝无空战可言，几乎所有飞船仍装配着以备不时之需的护盾充能装置。"
 
 outfit "Large Shield Module"
 	category "Systems"
@@ -153,7 +153,7 @@ outfit "Large Shield Module"
 	"shield generation" 1.3
 	"shield energy" 1.3
 	"shield heat" .5
-	description "尽管疆内风平浪静，联合体兵工体系依然照常制造并储备这类厚重沉稳的重型护盾发生装置——一切只为防备有朝一日夸格族挥师卷土重来，抑或突然撞上另一支怀敌意之外星霸主。"
+	description "联合体仍维持重型护盾发生器的制造与储备，以防有朝一日再遭夸格族或他方势力进犯。"
 
 outfit "Overcharged Shield Module"
 	category "Systems"
@@ -169,7 +169,7 @@ outfit "Overcharged Shield Module"
 	"shield energy" 4.6
 	"shield heat" 1.4
 	"energy consumption" .5
-	description "该款模块化高能护盾发生装置实乃全联合体空域迄今能够造出的防护峰值最强悍之能量投射系统，正因威力过人而惨遭严密军管、历来专供执政官团精锐部队使用。相比常规大型模块版本，工程师在核心圈施加的多重增压绕组一举将护盾生发速率拔高了三倍有余——唯独为此付出的代偿，是这头能耗怪兽必须时刻吞吐海量稳定电流维持矩阵不致过载崩塌。"
+	description "此模块化护盾乃联合体最强防护设备，受严格军管专供执政官团使用；在大型模块基础上增配的稳压系统令护盾恢复速率倍增逾三倍，代价则是须持续消耗大量电力维稳。"
 
 outfit "Small Repair Module"
 	category "Systems"
@@ -184,7 +184,7 @@ outfit "Small Repair Module"
 	"hull repair rate" .12
 	"hull energy" .12
 	"hull heat" .1
-	description "向来信奉硬壳抗揍胜过花哨护盾的蛛族商用舰队，素来热衷在货舱角落里塞进哪怕一台此类模块——只消航行途中外层装甲遭流石刮伤磕凹，不靠船坞也能随时就地自动焊补复原。"
+	description "向来重装甲轻护盾的蛛族商船常备此款修补模块，即便身在航途亦能随时就地弥合受损外甲。"
 
 outfit "Large Repair Module"
 	category "Systems"
@@ -199,7 +199,7 @@ outfit "Large Repair Module"
 	"hull repair rate" .57
 	"hull energy" .57
 	"hull heat" .5
-	description "这座中心机库内静静蛰伏着一整支整编微型自主修护工程机器人蜂群；一旦船体警铃大作，它们便可成群结队爬出舱口遍布四面舰壳焊补受损部位——哪怕身处炮火横飞的生死恶战当中亦丝毫不曾停歇。"
+	description "这座机库容纳了一支微型维修机器人蜂群，即使在激烈交火中也能沿舰壳爬行抢修损伤。"
 
 outfit "Overclocked Repair Module"
 	category "Systems"
@@ -215,7 +215,7 @@ outfit "Overclocked Repair Module"
 	"hull energy" 1.4
 	"hull heat" 1.2
 	"heat generation" .6
-	description "这套傲视群雄的高阶舰体修复系统专配执政官团一线主战军舰，其惊人的战场实时抢修续航能力放眼全联合体无人能出其右。然而为了方便成百上千台微缩维修蜂群一秒钟内迅速飙窜全船任何角落补漏，设计团队不得不沿主龙骨穿凿铺设了错综密布的高速检修轨网——而恰恰这套无孔不入的管道布线，偏生不可避免会略微挤压干扰到整船自身的导热冷却散热风道流通效能。"
+	description "此款高阶维修模块专为执政官团战舰配发，舰体抢修速率冠绝联合体。只是海量维修机械虫往来穿梭所需铺设的密集内部通道，难免会略微干扰全舰冷却散热系统的正常流通。"
 
 outfit "Cooling Module"
 	category "Systems"
@@ -229,7 +229,7 @@ outfit "Cooling Module"
 	"outfit space" -5
 	"active cooling" 21
 	"cooling energy" 1.4
-	description "这套标准化主动散热模块工作时须消耗持续电力。好在系统内植了极其精明的节能控温逻辑：只要舰体核心温度尚处于安全余量之内便自动低功耗静默待机，直待整舰距离过热融毁仅差一线之际方才彻底全负荷狂飙散热。"
+	description "该散热模块工作时需持续耗电。为节约能源，唯有在船体接近过热临界时它才会全功率运转。"
 
 outfit "Fuel Module"
 	category "Systems"
@@ -243,8 +243,8 @@ outfit "Fuel Module"
 	"outfit space" -19
 	"fuel capacity" 400
 	"fuel protection" .25
-	description "当年尚处于驾驶初级太空船勇敢试探外海之蒙昧年代，萨里德先驱专门发明了这款外挂副油箱模块——免得飞船在远离母星萨罗斯星的无垠暗渊深处突然陷入燃料耗尽、抑或微陨石击穿主油箱导致瞬间漏光绝望困死的惨剧。"
-	description "	及至今日，联合体几乎每一座星系港站都早已配齐完备高效的星际加注油设施，依然有不少精明慎重老船长死心塌地钟爱这种能多攒几跳战略安全余度的附加油囊模块。"
+	description "早年涉足深空探索之际，萨里德人研制了这款燃料模块，以防飞船远航萨罗斯星外时燃料枯竭或突发泄漏而陷入绝境。"
+	description "	时至今日，联合体几乎所有星系均已普及补给设施，不少船长仍偏爱这类多备数跳战略余度的附加油箱。"
 
 outfit "Decoy Plating"
 	category "Systems"
@@ -256,8 +256,8 @@ outfit "Decoy Plating"
 	"outfit space" -7
 	"scan interference" 2
 	"radar jamming" 5
-	description "这层构思巧妙的伪装假甲板能实时截取并篡改回放周遭路过过往船只的官方特征扫描码数据——如同替飞船套上一层变色龙幻影外壳，极其狡猾地骗过一切试图透视货舱真实走私货单及违禁装备的远程安检扫描光束。"
-	description "	为求从令人生畏的执政官团毁灭重雷铁蹄下硬生生抠出一线生机，月隐会鬼才工匠们咬牙在每一块假甲板底层夹缝里硬塞入微型独立射频干扰机阵列——即便无法长久作壁上观，至少亦足堪充作危急关头拖延锁定的最后保命底牌。"
+	description "此种欺骗镀层可截取并仿冒邻近船只的扫描回波记录，从而掩盖自身真实的货单与配置，骗过远程检查。"
+	description "	为求从极具摧毁力的执政官鱼雷打击下觅得一线生机，月隐会在每片伪装甲板下皆独立嵌装了微型射频干扰器充作末道防线。"
 
 outfit "Refueling Module"
 	category "Systems"
@@ -270,8 +270,8 @@ outfit "Refueling Module"
 	"fuel capacity" -100
 	"fuel generation" .05
 	"energy consumption" .11
-	description "为避免靠港补油之际被神出鬼没的执政官团宪兵盘查出舱里暗藏的补给私货抑或黑市赃物武装，精明的月隐会暗哨船长纷纷抢装此等外挂特种模块掩人耳目。"
-	description "	然则此装置的内部欺骗稳压回路非得强行从全船燃料总库里划拨封死固定容积之纯洁工质方可维持顺畅运转——是以若哪艘船贪心叠装过多此模块，到头来反倒会可笑地发现自己剩余可用燃料居然再也凑不够进行一次哪怕最短距离的超空间跳跃。"
+	description "为免着陆补油时遭执政官盘查出舱内私货或盗来军械，月隐会船长常以此组件掩人耳目。"
+	description "	此套扰频机制须划拨部分专用燃料隔离封存，故若在一艘船上叠装过多，剩余可用燃料反而不足以完成星系间跳跃。"
 
 outfit "Shield Refactor Module"
 	category "Systems"
@@ -286,8 +286,8 @@ outfit "Shield Refactor Module"
 	"shield heat" .32
 	"shield generation multiplier" .2
 	"hull repair multiplier" -.2
-	description "依纯粹理论公式推演，世上几乎任何一台护盾发生器倘若豁出去逼至物理极限运转，皆能迸发出远超常规设计标定值的惊人复充功率。可惜真到了生死搏杀的火拼战场，持续强行超负荷重塑护盾矩阵瞬间便会将精密发生器内部绕组烧得支离破碎。月隐会机匠独辟蹊径地将专责补铁壳的局部微型自修机彻底转行改写——专一精准焊补发生器过载崩损的元器件，这才令看似平庸的老式护盾彻底突破禁锢、发挥出理论极限的澎湃效能。"
-	description "	面对执政官团手里堪称舰甲粉碎机的“终结者”飞雷重创威胁，一套顶用可靠的能量盾无疑是决定生死的救命稻草——也正因如此，月隐会上下不惜重金死命赶制这笔造价极其高昂、性能却稳稳压倒诸般普通盾组一头的保命精品。"
+	description "理论上一切护盾若逼至极限皆可加速重塑，然激烈接火时的持续超载极易烧毁发生器本体；此微型设备独辟蹊径地专司即时修复发生器内部过载损伤，令护盾得以彻底释放真实潜能。"
+	description "	面对执政官终结者重雷对船体的毁灭性打击，月隐会即便倾资亦优先赶制此型昂贵组件，盖因护盾增益远胜普通制品。"
 
 outfit "Small Recovery Module"
 	category "Systems"
@@ -303,7 +303,7 @@ outfit "Small Recovery Module"
 	"hull repair rate" .43
 	"hull energy" .97
 	"hull heat" .07
-	description "凭借别出心裁将联合体本就堪称一绝的能量护盾同舰体自修黑科技合二为一、互为表里，月隐会终究在逆境中锻造出令单一功效相得益彰的防卫绝品——令脆弱地下抗争舰队面对执政官团如狼似虎的狂暴武器，总算具备了正面对抗叫板的厚实底气。"
+	description "通过将联合体原有的护盾发生与舰体自修技术熔于一炉，月隐会令二者效能倍增，使其舰只总算具备与执政官武备正面抗衡的资本。"
 
 outfit "Scanning Module"
 	category "Systems"
@@ -320,7 +320,7 @@ outfit "Scanning Module"
 	"cargo scan power" 25
 	"cargo scan efficiency" 18
 	"tactical scan power" 25
-	description "这套精密全向雷达阵列赋予执政官团官舰近乎全知之透视眼光，能够透过厚重舰壳精确捕获周边船只暗藏的每一件违禁重火力武器或是走私违禁物什。"
+	description "这套扫描阵列可令执政官团官舰近距彻查周边飞船，从而精准揪出暗藏武器或违禁货物。"
 
 outfit "Outskirts Gauger"
 	category "Systems"
@@ -333,8 +333,8 @@ outfit "Outskirts Gauger"
 	"unique" 1
 	"tactical scan power" 169
 	"energy consumption" .2
-	description "融合了自那颗失散九千载古老星际探测器核心里抢救提取出的珍稀演化谱图数据，伊德里斯家族新近出炉的这台集大成扫描仪对捕捉极遥远宙域之外微茫能量特征的敏锐度早已臻至神鬼莫测的巅峰境界。"
-	description "	然则这双望远锐眼亦是有代价的——为了在广袤得出奇的侦察半径内对每一丝捕捉到的微尘信号即时完成浩瀚演算分析，测绘扫描仪必须源源不断汲取稳定强劲的全船电网供能方可勉强睁眼。"
+	description "依托遗失古探测器传回的演化谱图数据，伊德里斯家族新近落成的这型扫描仪极其擅长捕捉超远距外的基础能量特征。"
+	description "	为在广袤侦测半径内实时演算每一处捕获讯号，该测绘仪需持续消耗大量电能维持运转。"
 
 outfit "Small Thrust Module"
 	category "Engines"
@@ -353,7 +353,7 @@ outfit "Small Thrust Module"
 	"flare sprite" "effect/coalition flare/small"
 		"frame rate" 10
 	"flare sound" "atomic tiny"
-	description "别看这枚微型推进器个头小巧得不起眼，全力点燃之际飙出的惊人推力足令老行家啧啧称奇……代价么，自然是同时伴随那几乎同样叫人直冒冷汗的猛烈排热滚浪。"
+	description "这台袖珍推进器推力相当可观……唯独产生的废热亦同样不容小觑。"
 
 outfit "Large Thrust Module"
 	category "Engines"
@@ -372,7 +372,7 @@ outfit "Large Thrust Module"
 	"flare sprite" "effect/coalition flare/large"
 		"frame rate" 7
 	"flare sound" "atomic small"
-	description "向来崇尚化繁为简、讲究全系部件通配百搭的联合体造船宗师们，宁可将全副精力死磕打磨几款万能基本型组件，亦不愿搞出五花八门繁琐型号凑数。这款主推组件能量转化率稳妥出色，唯独若要推动巨型大船飙出高航速，船东便得多叠装几枚并列串联共推方可凑足浩大推力。"
+	description "联合体工程师崇尚把少数通用设计打磨到极致，而非徒增繁杂型号。此款推进器能效卓著，只是大型船只需并联安装多台方能提供足够推力。"
 
 outfit "Small Reverse Module"
 	category "Engines"
@@ -391,8 +391,8 @@ outfit "Small Reverse Module"
 	"reverse flare sprite" "effect/coalition flare/small"
 		"frame rate" 10
 	"reverse flare sound" "atomic tiny"
-	description "许多精明算计电费每一度消耗的联合体货船及客船东家，惯爱往自己船鼻最前段加装一两只如此微型反向制动口——借助温和高效推力反向制动省电省热，于依赖光伏供能的商队而言收益简直堪称无本万利。"
-	description "	鉴于反推制动发动机必须死死朝向舰体正前方才能发挥刹停功效，装配之时只得无奈占用原本留给前端武器挂点的宝贵槽位，而无法像寻常引擎般塞进尾舱动力空间。"
+	description "在货客船前端加装此型微型反推喷口，可使依赖太阳能的联合体商队大幅节省制动功耗与热量。"
+	description "	因反推发动机必须朝向舰体正前方安置，只得无奈占用武器槽位而非尾部引擎舱。"
 
 outfit "Large Reverse Module"
 	category "Engines"
@@ -411,8 +411,8 @@ outfit "Large Reverse Module"
 	"reverse flare sprite" "effect/coalition flare/large"
 		"frame rate" 7
 	"reverse flare sound" "atomic small"
-	description "反正联合体太平民用大型货轮与客船平时依法全数拆光了炮塔、前部武器舱室多半空空如也闲着长草，精明的船东索性一股脑塞满大型反向制动模块——既能在临近港湾时一脚狠刹迅速拉停十万吨巨躯，又能大幅省下宝贵燃料时间两全其美。"
-	description "	鉴于反推制动发动机必须死死朝向舰体正前方才能发挥刹停功效，装配之时只得无奈占用原本留给前端武器挂点的宝贵槽位，而无法像寻常引擎般塞进尾舱动力空间。"
+	description "太平年代联合体大型民船武器槽多闲置无用，船东正可借安装大型反向制动模块以极速减速，兼省耗时与能耗。"
+	description "	因反推发动机必须朝向舰体正前方安置，只得无奈占用武器槽位而非尾部引擎舱。"
 
 outfit "Small Steering Module"
 	category "Engines"
@@ -431,7 +431,7 @@ outfit "Small Steering Module"
 	"steering flare sprite" "effect/coalition flare/small"
 		"frame rate" 10
 	"steering flare sound" "atomic tiny"
-	description "这套精悍的转向模组纵使单论能效比傲人无比，绝对推力终归有限，真要单挂一具仅仅推得动最娇小的袖珍飞艇。是以从图纸定型头一天起，工程师便预先算准了绝大部分船东都会一次成对乃至三机并联成阵共舞转向。"
+	description "纵使能效出众，此微型转向模块单挂一具亦仅足驱动极袖珍飞船；设计之初便预期多台并联协同工作。"
 
 outfit "Large Steering Module"
 	category "Engines"
@@ -450,7 +450,7 @@ outfit "Large Steering Module"
 	"steering flare sprite" "effect/coalition flare/large"
 		"frame rate" 7
 	"steering flare sound" "atomic small"
-	description "正因百年如一日坚持专精轻量化标准化小模块、借自由排列组合替代他族动辄研发天价庞然大物般巨舰一体引擎的做法，联合体固然在推动超万吨超级巨舰时略微牺牲了几分巅峰物理效率，换来的却是放眼整片银河都罕有其匹的恐怖模块化改装适应弹性。"
+	description "联合体专精模块化小型推进器而舍弃巨舰一体引擎，虽令万吨巨轮微损极致能效，却换来无与伦比的装配灵活性。"
 
 outfit "Enforcer Confrontation Gear"
 	category "Hand to Hand"
@@ -464,7 +464,7 @@ outfit "Enforcer Confrontation Gear"
 	"capture defense" 4.9
 	"unplunderable" 1
 	"can jettison" 1
-	description "凝结了执政官团军事工业几千年心血结晶之最巅峰造物——此款重型武器专擅倾泻高度聚能凝练之致命粒子激流，誓将任何胆敢妄图撼动联合体安稳根基之狂徒就地蒸发湮灭。"
+	description "堪称执政官武备工业之巅峰造物，此门重炮倾泻高度凝练的能量轰击，誓灭一切敢于危及联合体者。"
 
 outfit "Enforcer Riot Staff"
 	category "Hand to Hand"
@@ -478,7 +478,7 @@ outfit "Enforcer Riot Staff"
 	"capture defense" 3.5
 	"unplunderable" 1
 	"can jettison" 1
-	description "原本专门研造出来以非致命高压电晕震慑之法、顺手清理处置联合体境内偶发闹事异见分子之治安专武——正经太空舰队厮杀罕用得着它，可凡船出海多半照带不误，专备万一遇上疯子跳帮接舷近身白刃搏命之需。"
+	description "专为非致命制服联合体偶发乱党而制，正经海战极少动用；然执政官官兵出行必佩于身，以备强登跳帮之需。"
 
 outfit "Guardian Turret"
 	category "Hand to Hand"
@@ -492,9 +492,9 @@ outfit "Guardian Turret"
 	"outfit space" -1
 	"capture defense" 19
 	"unplunderable" 1
-	description "无论死守地面军事基地要冲，抑或安设于太空星舰关键过道防御，执政官团工匠竟生生参照复原昔日缴获的夸格族防接舷守备机关原理，造出了此等小巧森冷的自动化防卫机枪塔！激活开火之际，一缕缕锋利如微米光刃的高能激光束稳稳紧锁入侵者身形持续切割——直待彻底确认生命体征永久归零前，死神般细光决不休止。"
-	description "	每座自动防卫炮塔底座皆精妙整合了一具袖珍局部偏导护盾投射核，撑开一片恰好笼罩护住底座核心的微缩防护穹顶。尽管早期试制攻坚一度令研发小组抓破头皮，这项创举最终不仅彻底挫败了贼匪远距狙击点拆机塔的阴谋，更实打实拯救了成百上千原本势必惨遭穿胸爆头厄运的执政官团忠勇兵卒性命。"
-	description "	硬要挑出半分瑕瑜微疵的话，无非每当整备出海或轮换岗哨之前，管理员非得老老实实逐一将船上每名友军官兵生物特征录入炮塔白名单核验系统不可——否则真打起混战白刃接舷来，这毫无感情之杀戮铁塔可认不出谁是自家弟兄。"
+	description "此款借鉴夸格防接舷技术仿造的紧凑自动防御塔通用于基地与舰艇；一经激活，数道细若发丝的高能光束即直锁入侵者，直至彻底清除为止。"
+	description "	每座塔基更附设袖珍护盾发生器，用以抵御狙击点拆——早期研发固然历尽坎坷，终究挽救了无数本将惨死的执政官性命。"
+	description "	唯一美中不足之处，在于须预先将全舰官兵生物编码逐一录入白名单，以免近身接舷混战中误伤友军。"
 
 outfit "Anti-Materiel Gun"
 	category "Hand to Hand"
@@ -506,7 +506,7 @@ outfit "Anti-Materiel Gun"
 	"capture defense" 1.9
 	"unplunderable" 1
 	"can jettison" 1
-	description "上手极为简单、且大规模流水线量产成本极低廉之实战利器——其诞生意颇具几分废物利用巧思：研发组直接拿执政官团官兵日常最趁手熟悉的传统镇暴佩枪大动手术、重新换装高聚束特种稳压枪管，竟一举将原本敲晕人用的脉冲波束拧塑成了瞬息熔穿世上绝大部分重型步兵护甲之夺命杀器！"
+	description "此型单兵武器极易上手且造价低廉——乃是在执政官军警惯用旧枪基础上加换特种聚束枪管改造而成，能量束可轻易熔穿各类重型步兵护甲。"
 
 outfit "Coalition License"
 	category "Licenses"
@@ -514,14 +514,14 @@ outfit "Coalition License"
 	index 08010
 	thumbnail "outfit/coalition license"
 	description "一枚造型精巧酷似徽章的数字加密存储芯片——凡持此证者，即正式获准在联合体疆域之内阅览采购清单、列装使用及合法通商交易全套民用级联合体技术装备。"
-	description "	关于到底符合何等苛刻标准方有资格获颁这张公民凭证，过去数千年来执政官团朝堂之上围绕各项法案条文反复扯皮博弈了不知多少个回合！这场漫长法理拉锯战早在独立战争胜利甫定不过数十年后、第三版《民生物品及客运法》颁布伊始便已轰轰烈烈拉响——一直绵延折腾到距今不过区区两百年前最新通过的那版《第九商贸通商整顿法典第二条第二十六款补充修正案》方告一段落，总算大笔一挥大幅放宽了获证门槛。"
+	description "	自独立战争后第三版《民生物品及客运法》颁布以来，执政官议事会围绕获颁此证的条件反复修订数千年，直至两百年前《第九商贸通商整顿法典》最新修正案出炉，方才大为放宽。"
 
 outfit "Heliarch License"
 	category "Licenses"
 	series "Licenses"
 	index 08020
 	thumbnail "outfit/heliarch license"
-	description "一顶由精纯黄金与铂金错综熔铸而成的华贵头冠金环——它既是位阶权柄的至高象征，亦是步入执政官团绝密禁区与军械总库之专属密钥。此环显然系专照人类头颅曲率贴身精工定制，戴在头上轻若无物且贴合得舒坦无比。"
+	description "这顶由金铂错铸而成的华美环冠既是显赫职衔信物，亦是开启执政官核心设施的钥匙；依人类头型贴合精制，佩戴极为轻巧舒适。"
 
 outfit "Beyond the Hyperdrive"
 	category "Unique"
@@ -529,5 +529,5 @@ outfit "Beyond the Hyperdrive"
 	index 11
 	thumbnail "outfit/beyond the hyperdrive"
 	"unique" 1
-	description "由曾于人类世界落魄蹉跎、最终偏偏在联合体大放异彩的科幻女作家安娜·方文亲手赠予你的一册纪念珍本——扉页尚带有作家亲笔题签墨宝。"
-	description "	全书娓娓道来一名孤胆人类船长如何冒天下之大不韪、从高高在上的夸格族手中生生盗取空间跃迁引擎并勇敢踏破既定超空间航道藩篱，最终揭开宇宙深海重重异星奇谭真相的传奇冒险。"
+	description "曾于人类世界落魄的作家安娜·方文终在联合体成名后，亲手签赠予你的珍藏本。"
+	description "	全书述及一名人类船长自夸格族手中盗走空间跃迁引擎，驰出既定航道窥见银河外族风貌之传奇历程。"

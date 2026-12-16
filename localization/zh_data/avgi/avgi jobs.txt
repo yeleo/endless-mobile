@@ -522,7 +522,7 @@ phrase "avgi specialists complete"
 mission "Avgi: Specialized Workers 1"
 	job
 	repeat
-	name "护送专业技术人员前往 <planet>"
+	name "送往 <planet> 的专家"
 	description "将这 <bunks> 位专业人员送往 <destination> 开展技术指导工作，报酬为 <payment>。"
 	source
 		attributes "avgi diaspora"
@@ -541,7 +541,7 @@ mission "Avgi: Specialized Workers 1"
 mission "Avgi: Specialized Workers 2"
 	job
 	repeat
-	name "护送专业技术人员前往 <planet>"
+	name "送往 <planet> 的专家"
 	description "将这 <bunks> 位专业人员送往 <destination> 开展技术指导工作，报酬为 <payment>。"
 	source
 		attributes "avgi diaspora"
@@ -621,7 +621,7 @@ mission "Avgi: Outpost Diplomats 1"
 	source "Peripheria"
 	destination
 		attributes "dissonance sympathies"
-	clearance "The diplomats have a short conversation with the spaceport operator and manage to get you permission to dock."
+	clearance "随行外交官与太空港调度员简短交涉后，为你协调到了着陆停泊许可。"
 	passengers 1 3 .6
 	to offer
 		random < 15
@@ -639,7 +639,7 @@ mission "Avgi: Outpost Diplomats 2"
 	source "Peripheria"
 	destination
 		attributes "dissonance sympathies"
-	clearance "The diplomats have a short conversation with the spaceport operator and manage to get you permission to dock."
+	clearance "随行外交官与太空港调度员简短交涉后，为你协调到了着陆停泊许可。"
 	passengers 1 9 .9
 	to offer
 		random < 30
@@ -657,7 +657,7 @@ mission "Avgi: Outpost Diplomats 3"
 	source "Peripheria"
 	destination
 		attributes "dissonance sympathies"
-	clearance "The diplomats have a short conversation with the spaceport operator and manage to get you permission to dock."
+	clearance "随行外交官与太空港调度员简短交涉后，为你协调到了着陆停泊许可。"
 	passengers 3 6 .6
 	to offer
 		random < 30
@@ -674,7 +674,7 @@ phrase "avgi doctors complete"
 	word
 		"医生"
 	word
-		"送达 <planet>，他们下船后立刻匆匆奔赴岗位开展救治。"
+		" 送达 <planet>，他们下船后立即奔赴一线救治。"
 	word
 		"你收到了 <payment> 报酬。"
 
@@ -1114,7 +1114,7 @@ phrase "avgi twilight guards relief complete"
 mission "Avgi: Twilight Guard Relief 1"
 	job
 	repeat
-	name "护送官兵前往 <planet> 休假"
+	name "前往 <planet> 休假"
 	description "将这 <bunks> 名刚从前线轮换退下的暮光守卫官兵送往 <destination> 休养恢复，报酬为 <payment>。"
 	source "Feo Platform"
 	destination
@@ -1133,7 +1133,7 @@ mission "Avgi: Twilight Guard Relief 1"
 mission "Avgi: Twilight Guard Relief 2"
 	job
 	repeat
-	name "护送官兵前往 <planet> 休假"
+	name "前往 <planet> 休假"
 	description "将这 <bunks> 名刚从前线轮换退下的暮光守卫官兵送往 <destination> 休养恢复，报酬为 <payment>。"
 	source "Feo Platform"
 	destination
@@ -1152,7 +1152,7 @@ mission "Avgi: Twilight Guard Relief 2"
 mission "Avgi: Twilight Guard Relief 3"
 	job
 	repeat
-	name "护送官兵前往 <planet> 休假"
+	name "前往 <planet> 休假"
 	description "将这 <bunks> 名刚从前线轮换退下的暮光守卫官兵送往 <destination> 休养恢复，报酬为 <payment>。"
 	source "Feo Platform"
 	destination

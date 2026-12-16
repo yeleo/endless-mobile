@@ -280,10 +280,10 @@ phrase "efreti: miscellaneous rambling"
 # two they heard before to say, "Don't gas us!"
 phrase "exile mixed: Please don't do terrible things to us while we are disabled."
 	word
-		"你 应 该" "3"
-		"可 以 拿" "3"
-		"你 将" "3"
-		"必 须 你" "3"
+		"你 应 该" 3
+		"可 以 拿" 3
+		"你 将" 3
+		"必 须 你" 3
 
 		"Ratami'"
 		"Asra 'olap"
@@ -292,10 +292,10 @@ phrase "exile mixed: Please don't do terrible things to us while we are disabled
 	word
 		" "
 	word
-		"你 放 麻 毒 气。" "4"
-		"你 别 毒 气。" "4"
-		"不 毒 气 我 们。" "4"
-		"毒 气 不 放。" "4"
+		"你 放 麻 毒 气。" 4
+		"你 别 毒 气。" 4
+		"不 毒 气 我 们。" 4
+		"毒 气 不 放。" 4
 
 		"ranrav rataron 'an jala'."
 		"ranrav 'an ifat."
@@ -572,35 +572,35 @@ phrase "exile: and we will let you live."
 phrase "exile humanika: non-luxury foodstuffs"
 	word
 		# General terms for food have a high probability
-		"吃 喝 粮 食" "2"
-		"吃 食 儿" "2"
-		"口 粮" "2"
-		"伙 食" "2"
+		"吃 喝 粮 食" 2
+		"吃 食 儿" 2
+		"口 粮" 2
+		"伙 食" 2
 
 		# Terms for categories of food have a high probability
-		"咸 鱼 干" "2"
-		"水 果 冻" "2"
-		"素 青 菜" "2"
-		"坚 果 仁" "2"
-		"大 肉 块" "2"
+		"咸 鱼 干" 2
+		"水 果 冻" 2
+		"素 青 菜" 2
+		"坚 果 仁" 2
+		"大 肉 块" 2
 
 		# Individual foods are less likely
-		"三 文 鱼 排" "1"
-		"鸡 肉" "1"
-		"牛 排 肉" "1"
-		"脆 生 菜" "1"
-		"小 害 虫" "1"
-		"甜 果 子" "1"
-		"蓝 浆 豆" "1"
-		"酥 脆 虫" "1"
-		"烤 甲 虫" "1"
-		"甜 浆 蜜" "1"
-		"鲜 鱼 块" "1"
-		"星 辰 莓" "1"
-		"肥 鸟 肉" "1"
-		"甜 浆 果" "1"
-		"烤 肉 底" "1"
-		"蠕 虫 干" "1"
+		"三 文 鱼 排" 1
+		"鸡 肉" 1
+		"牛 排 肉" 1
+		"脆 生 菜" 1
+		"小 害 虫" 1
+		"甜 果 子" 1
+		"蓝 浆 豆" 1
+		"酥 脆 虫" 1
+		"烤 甲 虫" 1
+		"甜 浆 蜜" 1
+		"鲜 鱼 块" 1
+		"星 辰 莓" 1
+		"肥 鸟 肉" 1
+		"甜 浆 果" 1
+		"烤 肉 底" 1
+		"蠕 虫 干" 1
 
 phrase "exile humanika: raw materials"
 	word
@@ -688,10 +688,10 @@ phrase "exile humanika: open source games"
 		"《奈特哈克地牢》"
 		"《韦诺西征记》"
 		"《科米乌姆秘传》"
-		"《自由机器人 RPG》"
+		"“《自由机》阿匹吉”"
 		"《自由猎户星图》"
 		"《跳蚤大文明》"
-		"《M.A.R.S. 星战》"
+		"“艾梅·阿·艾斯”"
 		"《刺猬大乱斗》"
 		"《开源运输大亨》"
 		"《超级企鹅赛车》"
@@ -759,7 +759,7 @@ phrase "exile: Our ship's"
 	word
 		"我 舰 的"
 		"我 船 上"
-		"咱 的"
+		"我的"
 		"本 舰"
 
 # These outfit names are just supposed to be good enough for hails.

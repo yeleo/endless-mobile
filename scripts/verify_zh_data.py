@@ -191,6 +191,15 @@ def strip_non_translatable(records: list[tuple[int, int, str, list[str]]], path:
         # Standard prose keys under missions/ships/outfits/planets/starts/persons
         if head in ("description", "spaceport", "dialog", "fail", "blocked", "plural", "display name", "text"):
             sig.append(("TEXT_KEY", indent, head))
+            if head in ("description", "spaceport", "dialog") and len(toks) >= 2 and toks[1] != "phrase":
+                in_translatable_block = True
+                translatable_indent = indent
+            continue
+        if head == "clearance":
+            if toks == ["clearance", "auto"]:
+                sig.append(("CLEARANCE_AUTO", indent))
+            else:
+                sig.append(("TEXT_KEY", indent, head))
             continue
         if head == "name" and root_key in ("mission", "start"):
             sig.append(("TEXT_KEY", indent, head))

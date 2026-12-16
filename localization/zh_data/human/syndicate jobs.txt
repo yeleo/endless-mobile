@@ -109,7 +109,7 @@ mission "Corporate espionage"
 				"Bounder"
 		dialog `你成功捕获了“<npc>”号货舱的全部详尽扫描波形！动身赶往<planet>交差吧。`
 	on complete
-		dialog `你刚传出扫描数据包便收获对方一阵欣喜若狂的赞叹，同时到账<payment>报酬。正要切断通信频道时，话筒背景隐约传来一句雀跃欢呼：“太值了！这下至少省掉咱们几个月的研发试错工期！”`
+		dialog `你传出扫描数据后收获热情致谢与 <payment> 酬金。断开音频链路前，背景隐约传来一句：“这下能省我们好几个月工期！”`
 		payment 50000
 
 
@@ -504,7 +504,7 @@ mission "Return Syndicate Prisoners [0]"
 		dialog phrase "generic cargo and passenger on visit"
 	on complete
 		payment 20000 200
-		dialog `那名高管脸上挂着志得意满的冷笑，大摇大摆穿过VIP快速通关通道扬长而去。怀抱一摞厚厚公文的律师停步向你交付了<payment>酬劳。`
+		dialog `那名高管得意洋洋大步迈入贵宾快捷通道。一名抱满卷宗的律师向你支付了 <payment> 酬金。`
 
 
 mission "Return Syndicate Prisoners [1]"
