@@ -1,0 +1,1857 @@
+# Copyright (c) 2016 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+fleet "Heliarch"
+	government "Heliarch"
+	names "heliarch"
+	fighters
+		names "heliarch fighter"
+	cargo 1
+	personality
+		heroic opportunistic
+	variant 40
+		"Heliarch Neutralizer"
+	variant 30
+		"Heliarch Judicator"
+		"Heliarch Pursuer" 2
+		"Heliarch Rover" 2
+		"Heliarch Stalker" 2
+	variant 20
+		"Heliarch Breacher"
+	variant 20
+		"Heliarch Interdictor"
+	variant 15
+		"Heliarch Hunter"
+	variant 10
+		"Heliarch Punisher"
+	variant 4
+		"Heliarch Neutralizer (Missile)"
+	variant 4
+		"Heliarch Neutralizer (Nimble)"
+	variant 4
+		"Heliarch Neutralizer (Scrappy)"
+	variant 8
+		"Heliarch Judicator (Attractor)"
+		"Heliarch Stalker" 6
+		"Heliarch Judicator (Repulsor)"
+		"Heliarch Pursuer (Scrappy)" 3
+		"Heliarch Rover" 3
+	variant 2
+		"Heliarch Judicator (Ions)"
+		"Heliarch Pursuer" 2
+		"Heliarch Rover (Ions)" 2
+		"Heliarch Stalker" 2
+	variant 2
+		"Heliarch Judicator (Missile)"
+		"Heliarch Stalker (Scrappy)" 6
+	variant 1
+		"Heliarch Judicator (Scrappy)"
+		"Heliarch Rover" 3
+		"Heliarch Stalker (Scrappy)" 3
+	variant 1
+		"Heliarch Breacher (Ions)"
+	variant 1
+		"Heliarch Breacher (Missile)"
+	variant 1
+		"Heliarch Breacher (Scrappy)"
+	variant 2
+		"Heliarch Interdictor (Bombardment)"
+	variant 12
+		"Heliarch Interdictor (Burst Fire)"
+	variant 8
+		"Heliarch Interdictor (Ions)"
+	variant 1
+		"Heliarch Interdictor (Missile)"
+	variant 1
+		"Heliarch Interdictor (Scrappy)"
+	variant 10
+		"Heliarch Hunter (Burst Fire)"
+	variant 2
+		"Heliarch Hunter (Interdicting)"
+	variant 2
+		"Heliarch Hunter (Ions)"
+	variant 1
+		"Heliarch Hunter (Missile)"
+	variant 4
+		"Heliarch Hunter (Scrappy)"
+	variant 10
+		"Heliarch Punisher (Burst Fire)"
+	variant 1
+		"Heliarch Punisher (Interdicting)"
+	variant 7
+		"Heliarch Punisher (Ions)"
+	variant 1
+		"Heliarch Punisher (Missile)"
+	variant 1
+		"Heliarch Punisher (Pure Finishers)"
+	variant 1
+		"Heliarch Punisher (Scrappy)"
+
+fleet "Small Arach"
+	government "Coalition"
+	names "arach"
+	cargo 3
+	personality
+		timid
+	variant 20
+		"Arach Transport"
+		"Arach Courier"
+	variant 20
+		"Arach Freighter"
+		"Arach Courier"
+	variant 30
+		"Arach Courier" 2
+	variant 20
+		"Arach Courier"
+	variant 10
+		"Arach Freighter" 2
+	variant 5
+		"Arach Freighter"
+		"Kimek Thorn" 2
+	variant 5
+		"Arach Transport"
+		"Saryd Runabout"
+	variant 5
+		"Arach Courier"
+		"Saryd Runabout"
+
+fleet "Large Arach"
+	government "Coalition"
+	names "arach"
+	cargo 3
+	personality
+		timid
+	variant 30
+		"Arach Hulk"
+	variant 20
+		"Arach Spindle"
+	variant 40
+		"Arach Freighter"
+		"Arach Transport"
+		"Arach Courier" 2
+	variant 10
+		"Arach Hulk"
+		"Arach Spindle"
+	variant 10
+		"Arach Spindle"
+		"Arach Freighter"
+	variant 5
+		"Arach Freighter"
+		"Arach Transport"
+		"Kimek Thistle"
+	variant 5
+		"Arach Spindle"
+		"Kimek Briar"
+		"Saryd Visitor"
+
+fleet "Small Kimek"
+	government "Coalition"
+	names "kimek"
+	cargo 3
+	personality
+		timid
+	variant 40
+		"Kimek Thorn"
+	variant 30
+		"Kimek Thorn" 2
+	variant 20
+		"Kimek Thorn" 3
+	variant 20
+		"Kimek Briar"
+		"Kimek Thorn"
+	variant 10
+		"Kimek Thistle"
+	variant 10
+		"Kimek Thistle"
+		"Kimek Thorn"
+	variant 10
+		"Kimek Briar" 2
+	variant 5
+		"Kimek Briar"
+		"Saryd Runabout"
+	variant 5
+		"Kimek Thistle"
+		"Arach Courier"
+
+fleet "Large Kimek"
+	government "Coalition"
+	names "kimek"
+	cargo 3
+	personality
+		timid
+	variant 40
+		"Kimek Spire"
+	variant 30
+		"Kimek Spire"
+		"Kimek Thorn" 2
+	variant 20
+		"Kimek Thistle"
+		"Kimek Briar"
+		"Kimek Thorn"
+	variant 10
+		"Kimek Thistle" 3
+	variant 10
+		"Kimek Spire"
+		"Kimek Thistle"
+		"Kimek Briar"
+		"Kimek Thorn"
+	variant 5
+		"Kimek Spire" 2
+	variant 5
+		"Kimek Spire"
+		"Saryd Traveler"
+	variant 5
+		"Kimek Thistle"
+		"Kimek Thorn" 2
+		"Saryd Visitor"
+
+fleet "Small Saryd"
+	government "Coalition"
+	names "saryd"
+	cargo 3
+	personality
+		timid
+	variant 60
+		"Saryd Runabout"
+	variant 40
+		"Saryd Visitor"
+	variant 20
+		"Saryd Runabout" 2
+	variant 20
+		"Saryd Visitor"
+		"Saryd Runabout"
+	variant 10
+		"Saryd Visitor"
+		"Saryd Runabout" 2
+	variant 5
+		"Saryd Visitor"
+		"Kimek Thorn" 2
+	variant 5
+		"Saryd Visitor"
+		"Arach Courier"
+
+fleet "Large Saryd"
+	government "Coalition"
+	names "saryd"
+	cargo 3
+	personality
+		timid
+	variant 60
+		"Saryd Traveler"
+	variant 40
+		"Saryd Sojourner"
+	variant 30
+		"Saryd Traveler"
+		"Saryd Visitor"
+	variant 20
+		"Saryd Traveler"
+		"Saryd Visitor"
+		"Saryd Runabout"
+	variant 10
+		"Saryd Visitor" 3
+	variant 10
+		"Saryd Sojourner"
+		"Saryd Traveler"
+	variant 10
+		"Saryd Sojourner"
+		"Saryd Visitor" 2
+	variant 5
+		"Saryd Sojourner"
+		"Kimek Thorn" 4
+	variant 5
+		"Saryd Traveler"
+		"Arach Courier" 2
+		"Kimek Briar"
+
+fleet "Arach Miners"
+	government "Coalition"
+	names "arach"
+	cargo 0
+	personality
+		confusion "miner"
+		pacifist timid mining harvests
+	variant 5
+		"Arach Courier (Miner)"
+	variant 2
+		"Arach Freighter (Miner)"
+	variant 2
+		"Arach Transport (Miner)"
+	variant 1
+		"Kimek Thorn (Miner)"
+	variant 1
+		"Saryd Runabout (Miner)"
+	variant 1
+		"Arach Spindle (Miner)"
+	variant 1
+		"Arach Hulk (Miner)"
+
+fleet "Kimek Miners"
+	government "Coalition"
+	names "kimek"
+	cargo 0
+	personality
+		confusion "miner"
+		pacifist timid mining harvests
+	variant 5
+		"Kimek Thorn (Miner)"
+	variant 3
+		"Kimek Briar (Miner)"
+	variant 2
+		"Kimek Thistle (Miner)"
+	variant 1
+		"Arach Courier (Miner)"
+	variant 1
+		"Saryd Runabout (Miner)"
+	variant 1
+		"Kimek Spire (Miner)"
+
+fleet "Saryd Miners"
+	government "Coalition"
+	names "saryd"
+	cargo 0
+	personality
+		confusion "miner"
+		pacifist timid mining harvests
+	variant 4
+		"Saryd Runabout (Miner)"
+	variant 3
+		"Saryd Visitor (Miner)"
+	variant 3
+		"Saryd Traveler (Miner)"
+	variant 1
+		"Arach Courier (Miner)"
+	variant 1
+		"Kimek Thorn (Miner)"
+	variant 1
+		"Saryd Sojourner (Miner)"
+
+
+outfitter "Coalition Basics"
+	"Small Collector Module"
+	"Small Cogeneration Module"
+	"Small Battery Module"
+	"Small Shield Module"
+	"Small Repair Module"
+	"Cooling Module"
+	"Small Thrust Module"
+	"Small Reverse Module"
+	"Small Steering Module"
+	"Cargo Expansion"
+	"Outfits Expansion"
+	"Small Bunk Room"
+	"Bunk Room"
+	"Fuel Module"
+	"Hyperdrive"
+	"Local Map"
+
+outfitter "Coalition Advanced"
+	"MCS Extractor"
+	"Small Collector Module"
+	"Large Collector Module"
+	"Small Cogeneration Module"
+	"Large Cogeneration Module"
+	"Small Battery Module"
+	"Large Battery Module"
+	"Small Shield Module"
+	"Large Shield Module"
+	"Small Repair Module"
+	"Large Repair Module"
+	"Cooling Module"
+	"Small Thrust Module"
+	"Large Thrust Module"
+	"Small Reverse Module"
+	"Large Reverse Module"
+	"Small Steering Module"
+	"Large Steering Module"
+	"Cargo Expansion"
+	"Outfits Expansion"
+	"Luxury Accommodations"
+	"Small Bunk Room"
+	"Bunk Room"
+	"Fuel Module"
+	"Hyperdrive"
+	"Local Map"
+
+outfitter "Heliarch"
+	"Small Reactor Module"
+	"Large Reactor Module"
+	"Scanning Module"
+	"Bombardment Cannon"
+	"Bombardment Turret"
+	"Finisher Pod"
+	"Finisher Torpedo"
+	"Heliarch Attractor"
+	"Heliarch Repulsor"
+	"Ion Rain Gun"
+	"Scram Drive"
+	"Local Map"
+
+outfitter "Heliarch Basics"
+	"Ion Rain Gun"
+	"Ion Hail Turret"
+	"Brig"
+	"Scanning Module"
+	"Enforcer Confrontation Gear"
+	"Enforcer Riot Staff"
+	"Guardian Turret"
+	"Scram Drive"
+	"Local Map"
+
+outfitter "Lunarium Basics"
+	"Refueling Module"
+	"Decoy Plating"
+	"Shield Refactor Module"
+	"Small Recovery Module"
+	"Anti-Materiel Gun"
+	"Local Map"
+
+shipyard "Arach"
+	"Arach Courier"
+	"Arach Freighter"
+	"Arach Hulk"
+	"Arach Spindle"
+	"Arach Transport"
+
+shipyard "Kimek"
+	"Kimek Briar"
+	"Kimek Spire"
+	"Kimek Thistle"
+	"Kimek Thorn"
+
+shipyard "Saryd"
+	"Saryd Runabout"
+	"Saryd Sojourner"
+	"Saryd Traveler"
+	"Saryd Visitor"
+
+shipyard "Coalition Basics"
+	"Arach Courier"
+	"Kimek Thorn"
+	"Saryd Runabout"
+
+
+phrase "arach start"
+	word
+		"Mug"
+		"Glub"
+		"Blog"
+		"Blop"
+		"Blub"
+		"Mog"
+		"Mob"
+		"Dub"
+		"Drub"
+		"Lub"
+		"Log"
+		"Lug"
+		"Bloog"
+		"Loob"
+		"Bloob"
+		"Moog"
+		"Mup"
+		"Plug"
+		"Ploog"
+		"Plort"
+		"Pot"
+		"Put"
+		"Plub"
+		"Ploot"
+		"Toop"
+		"Tup"
+		"Tug"
+		"Tum"
+		"Flug"
+		"Floot"
+		"Flut"
+		"Flop"
+phrase "arach middle"
+	word
+		"alug"
+		"abug"
+		"glug"
+		"glop"
+		"alop"
+		"ploot"
+		"plug"
+		"glub"
+		"blug"
+		"mug"
+		"mog"
+		"amug"
+		"amog"
+		"ap"
+		"ug"
+		"at"
+		"oot"
+		"up"
+		"ub"
+		"moog"
+		"goom"
+		"goot"
+		"poot"
+		"put"
+		"blut"
+		"glob"
+		"blag"
+		"talug"
+		"atug"
+		"tup"
+		"ptup"
+		"blot"
+		"arub"
+		"oob"
+		"root"
+		"rup"
+		"rub"
+phrase "arach next"
+	word
+		" "
+	phrase
+		"arach start"
+phrase "arach empty"
+	word
+		""
+phrase "arach"
+	phrase
+		"arach start"
+	phrase
+		"arach middle"
+	phrase
+		"arach middle"
+		"arach empty"
+		"arach next"
+	phrase
+		"arach middle"
+		"arach empty"
+		
+phrase "kimek start"
+	word
+		"I"
+		"Ie"
+		"Ee"
+		"A"
+		"Ka"
+		"Ki"
+		"Chi"
+		"Ky"
+		"Ri"
+		"Ry"
+		"Ree"
+		"Pai"
+		"Pa"
+		"Pi"
+phrase "kimek middle"
+	word
+		"ka"
+		"cha"
+		"pa"
+		"rra"
+		"ki"
+		"chi"
+		"pri"
+		"rri"
+		"ry"
+		"kee"
+		"chee"
+		"ree"
+		"kie"
+		"rrie"
+		"'a"
+		"'i"
+		"'ee"
+		"'ie"
+		"yee"
+		"ya"
+		"yi"
+phrase "kimek next"
+	word
+		" "
+	phrase
+		"kimek start"
+phrase "kimek"
+	phrase
+		"kimek start"
+	phrase
+		"kimek middle"
+	phrase
+		"kimek next"
+		"kimek middle"
+	phrase
+		"kimek next"
+		"kimek middle"
+	phrase
+		"kimek middle"
+		
+phrase "saryd start"
+	word
+		"Lo"
+		"Ip"
+		"Do"
+		"Sit"
+		"A"
+		"Con"
+		"Ad"
+		"El"
+		"Sed"
+		"Eius"
+		"Tem"
+		"In"
+		"Ut"
+		"Lab"
+		"Et"
+		"Mag"
+		"Ali"
+		"En"
+		"Mi"
+		"Ve"
+		"Quis"
+		"Nos"
+		"Exer"
+		"Ul"
+		"Nisi"
+		"Ex"
+		"Com"
+		"Au"
+		"I"
+		"Rep"
+phrase "saryd middle"
+	word
+		"rem"
+		"sum"
+		"lor"
+		"met"
+		"sec"
+		"tu"
+		"e"
+		"tur"
+		"lit"
+		"mod"
+		"por"
+		"cid"
+		"bor"
+		"na"
+		"qua"
+		"lam"
+		"mod"
+		"red"
+		"lup"
+		"tat"
+		"la"
+		"par"
+		"pi"
+		"dat"
+		"fic"
+		"ser"
+		"lit"
+phrase "saryd middle"
+	word
+		""
+phrase "saryd end"
+	word
+		"um"
+		"i"
+		"o"
+		"orum"
+		"is"
+		"as"
+		"a"
+		"ae"
+		"am"
+		"arum"
+		"o"
+		"est"
+		"et"
+		"umus"
+		"unt"
+		"ibus"
+		"us"
+		"um"
+		"u"
+		"ui"
+		"es"
+		"em"
+		"e"
+		"ebus"
+		"erum"
+		"or"
+		"aris"
+		"atur"
+		"amur"
+		"ar"
+		"aris"
+		"atur"
+phrase "saryd"
+	phrase
+		"saryd start"
+	phrase
+		"saryd middle"
+	phrase
+		"saryd end"
+	word
+		" "
+	phrase
+		"saryd start"
+	phrase
+		"saryd middle"
+	phrase
+		"saryd end"
+
+phrase "heliarch"
+	word
+		"敏锐"
+		"坚毅"
+		"仁厚"
+		"热忱"
+		"友善"
+		"务实"
+		"周密"
+		"审慎"
+		"专注"
+		"明察"
+		"机警"
+		"恪守"
+		"严谨"
+		"清醒"
+		"明断"
+		"慎思"
+		"稳重"
+		"警醒"
+		"沉思"
+		"肃整"
+		"精细"
+		"勤勉"
+		"护持"
+		"庇护"
+		"强健"
+		"干练"
+		"精锐"
+		"恒久"
+		"雄劲"
+		"沉稳"
+		"顽强"
+		"笃实"
+		"雄武"
+		"冷峻"
+		"忠贞"
+		"刚毅"
+		"雄浑"
+		"磐石"
+		"不屈"
+		"铁骨"
+		"森严"
+		"无懈"
+		"凛然"
+		"铁律"
+		"折而不弯"
+		"果决"
+		"笃定"
+		"炽诚"
+		"长胜"
+		"韧毅"
+		"不动如山"
+		"清正"
+		"果敢"
+		"老练"
+		"寡言"
+		"百折不挠"
+		"虔诚"
+		"赤诚"
+		"严明"
+		"执着"
+		"热切"
+		"孜孜"
+	word
+		" "
+	word
+		"守护者"
+		"护卫者"
+		"益友"
+		"传译使"
+		"专员"
+		"宣谕使"
+		"盟友"
+		"卫士"
+		"管护者"
+		"盾牌"
+		"捍卫者"
+		"扶助者"
+		"寻觅者"
+		"护航使"
+		"典狱官"
+		"哨卫"
+		"哨兵"
+		"监护者"
+		"守望者"
+		"典藏官"
+		"镇守官"
+		"军官"
+		"督察官"
+		"巡防使"
+		"牧守"
+		"斗士"
+		"首领"
+		"上官"
+		"主管"
+		"巡察使"
+		"裁断者"
+		"司事"
+		"维系者"
+		"守护人"
+		"铁壁"
+		"堡垒"
+		"颁令使"
+		"召集使"
+		"协理使"
+		"仲裁使"
+		"阐道使"
+		"先导"
+		"领航者"
+		"评议使"
+		"宿将"
+		"纠察使"
+		"侍从官"
+		"执事官"
+
+
+phrase "heliarch fighter"
+	word
+		"怀志"
+		"热望"
+		"雄心"
+		"奋进"
+		"祈愿"
+		"渴求"
+		"忠诚"
+		"尽职"
+		"信义"
+		"报国"
+		"追随"
+		"堪托"
+		"敬重"
+		"端直"
+		"可靠"
+		"忠厚"
+		"笃责"
+		"高义"
+		"凛正"
+		"公正"
+		"甘愿"
+		"无畏"
+	word
+		" "
+	word
+		"同袍"
+		"盟员"
+		"后援"
+		"助手"
+		"陪护"
+		"扈从"
+		"同伴"
+		"学员"
+		"新兵"
+		"学徒"
+		"后进"
+		"受业生"
+		"斥候"
+		"巡逻兵"
+		"协从"
+		"支援者"
+		"协作者"
+		"新锐"
+		"后生"
+		"求道者"
+
+
+phrase "friendly heliarch"
+	word
+		"凡百智慧众生"
+		"万物有灵生灵"
+		"宇内一切睿智生灵"
+		"一切有智种族"
+		"吾等诸族众人"
+		"吾辈全体"
+		"每一族群"
+		"各支智慧种族"
+		"所有贤明同胞"
+		"凡抱深思之物种"
+		"我联合体诸族每一脉"
+		"吾辈全部同盟物种"
+	word
+		" "
+	word
+		"期能安居共处"
+		"志在和平并存"
+		"立志勠力同心"
+		"唯愿携手并肩"
+		"致力同舟共济"
+		"共缔星海连盟"
+		"共建恒久联合体"
+		"共守同一阵线"
+		"宛若一体同胞"
+		"以图归心一统"
+		"期许加盟联合体"
+		"冀能同行共事"
+		"旨在安稳度日"
+		"旨在融洽共荣"
+		"旨在守望同行"
+		"旨在并立于世"
+		"旨在凝聚为一"
+	word
+		" "
+	word
+		"怀抱太平安宁"
+		"秉持敦睦友谊"
+		"持守宽厚善意"
+		"为着共同大业"
+		"共筑公平社会"
+		"共创富足荣景"
+		"以平等伴侣之礼"
+		"相互扶持谋福祉"
+		"绵延广袤银河间"
+		"齐驱外敌掠夺者"
+		"亲手把握自身前程"
+		"为令苍生尽得福泽"
+		"共赴兴旺繁盛"
+		"臻于和睦万象"
+	word
+		" "
+	word
+		"皆堪成就此功"
+		"自当矢志企及"
+		"均当竭力践行"
+		"理应孜孜追寻"
+		"正该果断抉择"
+		"足可彼此学习"
+		"天赋其能所系"
+		"亦理所应当如是"
+		"诚该奋勉尝试"
+		"足以辛勤耕耘"
+		"均可各尽所能"
+		"正是为此受召"
+		"俱皆担得此任"
+	word
+		"."
+
+phrase "friendly heliarch"
+	word
+		"护佑黎民安泰"
+		"周全护卫同胞"
+		"只因镇守护防"
+		"为替弱者遮风挡雨"
+		"唯以他人福祉为念"
+		"为使联合体永固不倾"
+		"力抗高压欺凌"
+		"愿尔等得享真正安澜"
+		"笃守正义大旗"
+		"矢志大公之利"
+		"恪守肩头神圣天职"
+	word
+		" "
+	word
+		"而断然不"
+		"绝非图谋"
+		"亦不以此取巧"
+		"超脱一己私欲之外"
+		"丝毫不带半点贪婪"
+		"更永世不求"
+		"决计不屑于"
+	word
+		" "
+	word
+		"中饱私囊掠取富贵"
+		"单谋己身安乐"
+		"偏顾自我私利"
+		"空贪独断荣光"
+		"妄逐浮荣与霸权"
+		"贪图区区身外虚名"
+		"顺从私心享乐"
+		"妄用手中重器"
+		"迎合旁人浮夸喝彩"
+		"指望换取半分封赏酬庸"
+	word
+		" "
+	word
+		"乃吾辈效命之真义"
+		"吾等诚意以待诸君"
+		"吾侪庄严立誓于此"
+		"吾等受命当仁不让"
+		"此诚吾等铁血誓言"
+		"吾等早已竭诚许身"
+		"实乃吾等恪尽之职分"
+		"吾等誓死奉行无悔"
+	word
+		"."
+
+phrase "friendly disabled heliarch"
+	word
+		"抢修急救，我舰迫切需要"
+		"重伤失能，本舰已陷入危境"
+		"失去控制，我方飞船瘫痪在即"
+	word
+		". "
+	word
+		"跳帮援护，诚盼迅速登舱"
+		"出手搭救，烦请施以援手"
+		"铭感肺腑，若赐大助不胜感激"
+	word
+		"."
+
+phrase "hostile heliarch phrase 1 (the+our)"
+	word
+		"那至圣"
+		"吾辈所护之"
+	word
+		" "
+	word
+		"联合体"
+		"神圣联盟"
+		"万民合众"
+		"一切智慧生灵情谊"
+		"全境忠良公民"
+		"广大无辜子民"
+		"联合体"
+		"神圣联盟"
+		"万民合众"
+
+phrase "hostile heliarch phrase 1 (our only)"
+	word
+		"吾辈所护之"
+	word
+		" "
+	word
+		"手足友爱之情"
+		"清正廉明政府"
+		"尚贤治世机制"
+		"唯贤是从良政"
+		"安和有序社会"
+
+phrase "hostile heliarch"
+	word
+		"妄图摧毁"
+		"悍然背叛"
+		"肆意亵渎"
+		"蓄意破坏"
+		"贸然侵犯"
+		"狂妄扑击"
+		"野心侵吞"
+		"企图凌虐"
+		"卑鄙暗算"
+	word
+		" "
+	phrase
+		"hostile heliarch phrase 1 (the+our)"
+		"hostile heliarch phrase 1 (our only)"
+	word
+		" "
+	word
+		"尔等休想"
+		"狂徒决计"
+	word
+		" "
+	word
+		"毫无疑问难"
+		"永世绝无可能"
+	word
+		" "
+	word
+		"如愿得逞半步"
+	word
+		"."
+		"!"
+
+phrase "hostile heliarch"
+	word
+		"痴心妄想"
+		"绝无胜机"
+		"几无可能"
+		"谈何容易"
+		"可谓登天还难"
+		"万难如愿"
+	word
+		" "
+	word
+		"诚属休想妄谈 "
+	word
+		"击垮"
+		"覆灭"
+		"挫败士气"
+		"凌驾于"
+		"胜过"
+		"超越"
+	word
+		" "
+	word
+		"那至圣"
+		"吾辈所护之"
+	word
+		" "
+	word
+		"坚不可摧的"
+		"矢志不移的"
+		"锐意超前的"
+		"纪纲森严的"
+		"恪守重誓的"
+		"镇护和平的"
+		"威猛强横的"
+		"屹立千古的"
+		"赫赫名扬的"
+	word
+		" "
+	word
+		"执政官团"
+	word
+		" "
+	word
+		"虎狼铁军"
+		"执法铁卫"
+		"主力舰队"
+	word
+		"."
+
+phrase "hostile heliarch phrase 2 (the+our)"
+	word
+		"那至圣"
+		"吾辈所护之"
+	word
+		" "
+	word
+		"联合体"
+		"手足友爱之情"
+		"一切智慧生灵情谊"
+		"万民合众"
+		"神圣联盟"
+
+phrase "hostile heliarch phrase 2 (the only)"
+	word
+		"那至圣"
+	word
+		" "
+	word
+		"反抗压迫之师"
+
+phrase "hostile heliarch phrase 2 (our only)"
+	word
+		"吾辈所护之"
+	word
+		" "
+	word
+		"安和有序社会"
+		"崇高立世纲领"
+
+phrase "hostile heliarch"
+	word
+		"世世千秋万载"
+		"直至时间尽头"
+		"直抵生灵湮灭之日"
+	word
+		" "
+	phrase
+		"hostile heliarch phrase 2 (the+our)"
+		"hostile heliarch phrase 2 (the only)"
+		"hostile heliarch phrase 2 (our only)"
+	word
+		" "
+	word
+		"必将"
+		"终将"
+	word
+		" "
+	word
+		"绵延存续永昌"
+		"断不致摧毁覆灭"
+		"绝不沦为陈迹过往"
+		"傲然屹立绝不熄灭"
+		"断无消亡断绝之时"
+	word
+		"!"
+
+phrase "hostile disabled heliarch"
+	word
+		"你这"
+		"快些给我退散滚远，你这"
+		"最好祈祷这辈子别再狭路相逢，你这"
+		"惹恼本座实在没你半分好果吃，你这"
+		"我辈同袍定会替我讨还血债，你这"
+		"给老子离得越远越好，你这"
+		"有种就放马登船一试，你这"
+	word
+		" "
+	phrase
+		"shakespearean insults"
+	word
+		"."
+		"!"
+
+phrase "hostile disabled heliarch"
+	word
+		"真是好一个"
+	phrase
+		"shakespearean insults"
+	word
+		" "
+	word
+		"，说的恰正是尔等本身"
+		"落入这等鼠辈掌心，实难令人置信"
+	word
+		"."
+		"!"
+
+phrase "hostile disabled heliarch"
+	word
+		"("
+	word
+		"那艘执政官团战舰正朝你接通通讯，可对方用的竟是一种全然陌生无法听懂的外星语。"
+		"船舱里的执政官士兵正隔着屏幕冲你高声厉叱一长串全然听不懂的外族语言。"
+	word
+		" "
+	word
+		"多半是他们的随身译音盒刚刚被炮火震坏了"
+		"你只能干瞪眼瞎猜那伙愤怒的大兵到底在骂些什么"
+	word
+		".)"
+
+phrase "heliarch test dummy"
+	word
+		"祝君本场切磋武运亨通、各展神通。"
+		"务请收敛心神全副精力盯紧眼下交手对局，舰长。"
+		"战阵相逢之际切忌分心旁骛，以免有失准头。"
+		"阁下那套新颖诡谲之战术打法着实教我受益匪浅。"
+		"这还是鄙人头一回领教这路稀罕天外武器威力哩。"
+		"今日每分切磋所得，皆堪称来日真枪实弹之无价前车。"
+
+phrase "disabled heliarch test dummy"
+	word
+		"技高一筹，吾等实乃心悦诚服认负。"
+		"此场对决确系阁下胜得光明磊落。"
+		"真是好一场痛快淋漓的对阵佳局。"
+		"君当真是一位令人生畏的硬茬强敌。"
+	word
+		" "
+	word
+		"好一番行云流水高明绝伦之星战真功夫。"
+		"待归营之后定须抓紧潜心补强战术细节才行。"
+		"谨向大获全胜之胜者道贺，舰长！"
+		"见好即收万勿再补炮追击！一俟狠手彻底击沉本舰，君立时便将沦为全执政官团不赦之死敌。"
+		"此等炉火纯青战阵妙技若能投效入我执政官团麾下效力，实乃大军之福。"
+
+phrase "friendly coalition"
+	word
+		"听说联合体星际运动大会"
+		"一座辽阔长角牛牧场"
+		"细雨绵星那片葱茏雨林"
+		"萨罗斯星几颗静谧卫月"
+		"贝鲁格特庇护所"
+		"冷冽地平线"
+		"天蓝二号"
+		"深藏宝矿五彩珊瑚礁群"
+		"苍穹三号连绵农场"
+		"翠绿二号巨大生态穹城"
+	word
+		", "
+	word
+		"去年这时我刚巧曾"
+		"真巴不得找机会去"
+		"往后攒足盘缠定当"
+	word
+		" "
+	word
+		"亲身走访一遭"
+		"远游观光一趟"
+		"亲眼瞧上几眼"
+		"买票入席看个痛快"
+		"饱览盛景风光"
+		"安静细细体味观摩"
+	word
+		"."
+
+phrase "friendly coalition"
+	word
+		"承蒙盛情赞助出自"
+		"特别惠赠鸣谢来自"
+		"全数厚礼受赐于"
+		"巨资全程扶助依托"
+		"历来重金资助属意于"
+	word
+		" "
+	word
+		"马洛布家族"
+		"阿布洛马布家族"
+		"德布多家族"
+		"伊德里斯家族"
+		"加尔巴拉格家族"
+		"查姆加尔家族"
+		"贝布利斯家族"
+	word
+		", "
+	word
+		"我脚下这艘飞船正由该宗打造而成"
+		"我家整支商队全靠那门子照拂维系"
+		"此艘小船便是其门下出产"
+		"我当年上一条老座驾原亦出自此门"
+		"我最初入行购置第一条老破船便属该家手笔"
+		"我家胞兄现在驾着那条船亦属此家"
+		"我家小妹手头驾驶那艘坐舰正归彼家制造"
+	word
+		"."
+
+phrase "friendly coalition"
+	word
+		"当年在一处喧闹长角牛牧场之内"
+		"参与修护宏伟古环世界工程时期"
+		"在星空大港设施维检工段上"
+		"在一家飘香基梅克有机农业农庄中"
+		"在一座幽暗深邃蛛族矿脉深井里"
+		"于一间窗明几净萨里德实验研究所里"
+		"在基梅克高耸摩天温饱救济塔楼中"
+		"在一家花香鸟语萨里德高龄颐养苑间"
+		"在某处山清水秀蛛族豪华度假胜地内"
+	word
+		", "
+	word
+		"鄙人早先倒真也曾历练供职几载"
+		"俺阖家老小眼下正于彼处安稳营生"
+		"我双亲老人家当年一辈子兢兢业业劳作于此"
+		"现在那位领航副驾昔日同样出身彼处谋生"
+	word
+		"."
+
+phrase "hostile coalition"
+	word
+		"等着悔恨到五内俱裂吧"
+		"迟早教尔等付出加倍血本代价"
+		"终有严惩狠狠拍落头上之时"
+		"早晚悔恨当初不该伸手招惹此患"
+	word
+		", "
+	word
+		"尔等休想"
+	word
+		", "
+	word
+		""
+		"尔这"
+	word
+		"可怜虫般的"
+		"蠢钝透顶的"
+		"令人生厌的"
+		"卑鄙无耻的"
+		"窝囊龌龊的"
+		"可悲至极的"
+	word
+		" "
+	word
+		"人类"
+		"异乡蠢贼"
+		"星际劫匪"
+		"宇宙海盗"
+		"在逃罪犯"
+		"社会渣滓"
+		"无赖恶霸"
+	word
+		"."
+		"!"
+
+phrase "hostile disabled coalition"
+	word
+		"("
+	word
+		"（那艘联合体商船向你接通了求援频段，可惜对方口中说着一套全无头绪、全然晦涩难懂的陌生土著外语。）"
+		"（对方船长正冲着扬声器声嘶力竭高喊着一大串听不清一字涵义的外星语调。）"
+	word
+		" "
+	word
+		"你只能干瞪眼瞎猜那伙愤怒的大兵到底在骂些什么"
+	word
+		".)"
+
+phrase "friendly lunarium"
+	word
+		"誓欲"
+	word
+		" "
+	word
+		"彻彻底底解放"
+		"还以光明自由之身"
+		"斩碎沉重铁链解放"
+		"唤醒沉睡万民并解放"
+		"拔除高压枷锁松绑"
+		"抢救困于暗牢之中"
+		"拼死营救保卫"
+		"打碎专制黑枷救出"
+	word
+		" "
+	word
+		"吾辈所护之"
+	word
+		" "
+	word
+		"无比伟大的"
+		"崇高不屈的"
+		"纯良淳朴的"
+		"气象万千的"
+		"光明磊落的"
+		"公正磊落的"
+	word
+		" "
+	word
+		"联合体"
+		"万民合众"
+	word
+		", "
+	word
+		"吾等全体战士"
+	word
+		" "
+	word
+		"誓为之赴汤蹈火血战到底"
+		"矢志务必早日亲手建成此业"
+		"孜孜矻矻舍身以求共克大艰"
+	word
+		"."
+		"!"
+
+phrase "friendly lunarium"
+	word
+		"誓欲"
+	word
+		" "
+	word
+		"彻底倾覆推翻"
+		"堂堂正正彻底击败"
+		"尽数肃清剪除"
+		"轰然粉碎铲除"
+		"一举掀翻颠覆"
+		"果断拉下高台罢免"
+		"褫夺篡夺权柄撵走"
+	word
+		" "
+	word
+		"那至圣"
+	word
+		" "
+	word
+		"高踞民脂民膏之无耻压迫者"
+		"傲慢独裁之冷酷执政官集团"
+		"巧立恶律盘剥苍生之奸暴统治者"
+		"僭越傲物之腐朽“暴君家族”"
+		"高高在上恣意横行之伪神霸主"
+	word
+		" "
+	word
+		"吾等全体战士"
+	word
+		" "
+	word
+		"誓为之赴汤蹈火血战到底"
+		"矢志务必早日亲手建成此业"
+		"孜孜矻矻舍身以求共克大艰"
+		"为此流血牺牲挣扎奋搏"
+	word
+		"."
+		"!"
+
+phrase "friendly disabled lunarium"
+	word
+		"抢修急救，我舰迫切需要"
+		"重伤失能，本舰已陷入危境"
+		"失去控制，我方飞船瘫痪在即"
+	word
+		". "
+	word
+		"跳帮援护，诚盼迅速登舱"
+		"出手搭救，烦请施以援手"
+		"铭感肺腑，若赐大助不胜感激"
+	word
+		"."
+
+phrase "hostile lunarium"
+	word
+		"竟敢公然挥戈猛攻"
+		"悍然阻挠逆历史公道而立敌对"
+		"冷血出卖背叛"
+		"冒天下大不韪悍然扼阻"
+		"狠手踏碎玷污"
+	word
+		" "
+	word
+		"那至圣"
+	word
+		" "
+	word
+		"全联合体挚盼之宝贵自由"
+		"整个联合体苍生之解脱自由"
+		"千万万苦难同胞最终光明希望"
+		"全宇黎民共享公义长远福祉"
+		"整座联合体之黎明曙光希望"
+	word
+		", "
+	word
+		"此实乃君之弥天重罪"
+	word
+		"."
+		"!"
+	word
+		" "
+	word
+		"血战到底"
+		"生死较量"
+		"寸步不让死磕"
+		"决一死雌雄"
+		"正面死拼硬杠"
+	word
+		"直至万事皆休终了时刻"
+		"直到干尽最后半口呼吸"
+		"哪怕血尽骨枯赴死瞬间"
+		"直到生命彻底燃尽最后一瞬"
+	word
+		", "
+	word
+		"吾辈亦决不畏缩"
+		"大伙必将并肩顶上绝不退步"
+	word
+		"."
+		"!"
+
+phrase "hostile lunarium"
+	word
+		"竟然厚颜甘心助纣为虐倒贴附从"
+		"毅然选择结成狼狈为奸死党靠拢"
+		"愚蠢麻木地充当忠顺走卒勾连投靠"
+	word
+		" "
+	word
+		"惨无人道暗无天日之沉重暴政"
+		"盘踞百世残害黎元之冷血高压压迫"
+		"傲慢压迫苍生之毒蛇酷吏群"
+		"巧立恶律盘剥苍生之奸暴统治者"
+		"那群腐朽傲慢之老“暴君家族”"
+		"那伙贪权狂悖之执政官铁军"
+	word
+		", "
+	word
+		"此实乃君之弥天重罪"
+	word
+		". "
+	word
+		"此生唯为"
+		"誓死护全保住"
+		"务必拼死争回保障"
+	word
+		" "
+	word
+		"安详康乐归属的"
+		"崭新曙光闪亮之未来"
+		"真正昂首挺胸之大自由"
+	word
+		" "
+	word
+		"那伟大联合体"
+		"咱们热爱的自家联合体"
+		"咱千疮百孔之文明社会"
+		"千千万万骨肉挚亲同胞"
+	word
+		", "
+	word
+		"阻击反抗"
+		"狠揍迎击"
+		"堂堂正正彻底击败"
+		"轰然粉碎铲除"
+	word
+		" "
+	word
+		"尔这助桀叛徒"
+	word
+		", "
+	word
+		"区区微躯我"
+		"吾等全体战士"
+	word
+		" "
+	word
+		"矢志务必早日亲手建成此业"
+		"终将"
+	word
+		"."
+		"!"
+
+phrase "hostile disabled lunarium"
+	word
+		"("
+	word
+		"（对面那艘月隐会飞船正呼出一段电波通话，可惜全系你完全听不懂的外星方言口音。）"
+		"（通讯频道对面的月隐会成员正用外族语言声嘶力竭朝你怒吼咆哮着。）"
+	word
+		" "
+	word
+		"多半是他们的随身译音盒刚刚被炮火震坏了"
+		"你只能干瞪眼瞎猜那伙愤怒的大兵到底在骂些什么"
+	word
+		".)"
+
+phrase "hostile disabled lunarium"
+	word
+		"星火绝不会轻易断绝延传下去"
+		"正义步伐断然持续迈进不息"
+		"苦战抗争定会坚韧撑扛续写"
+		"崇高事业早晚有人接手扛下去"
+		"哪怕残灯微弱亦死紧攀抓不放"
+	word
+		", "
+	word
+		"吾辈所护之"
+	word
+		" "
+	word
+		"狠揍迎击"
+		"百折不回义举搏杀"
+		"九死未悔反抗之仗"
+		"拯救万民光荣大业"
+	word
+		" "
+	word
+		"必将"
+		"终将"
+	word
+		", "
+	word
+		"纵令"
+	word
+		" "
+	word
+		"身归黄土彻底消逝"
+		"舰毁骨销化为流灰"
+		"力战身死饮恨闭眼"
+		"惨遭无情扫灭肃清"
+	word
+		" "
+	word
+		"哪怕只剩吾一人独斗"
+		"就算咱这一伙战友全军尽墨"
+	word
+		"."
+		"!"
+
+phrase "hostile disabled lunarium"
+	word
+		"誓欲"
+	word
+		" "
+	word
+		"清清楚楚彻头彻尾知晓明白"
+		"死死牢记刻骨深信无疑"
+	word
+		" "
+	word
+		"尔这助桀叛徒"
+		"那伙贪权狂悖之执政官铁军"
+		"傲慢压迫苍生之毒蛇酷吏群"
+		"那帮丧尽天良大独裁暴君"
+		"那群腐朽傲慢之老“暴君家族”"
+		"你们对绝对霸权永无止境之丑陋贪婪嘴脸"
+	word
+		" "
+	word
+		"必将"
+	word
+		" "
+	word
+		"迟早必定难逃宿命"
+		"万无幸理合该如数清算"
+		"无可逃遁铁案如山"
+		"必然百发百中彻底"
+	word
+		" "
+	word
+		"坍塌坠入灭顶烂泥深渊"
+		"全军溃败一败涂地落幕"
+		"遭觉醒苍生揭竿斩碎彻底掀翻垮台"
+	word
+		", "
+	word
+		"此身残生"
+		"吾辈所护之"
+	word
+		" "
+	word
+		"唯一卑微却坚如金石的"
+		"临终闭眼之际最后一点"
+	word
+		" "
+	word
+		"苦尽甘来灵魂解脱之安慰"
+		"黑暗深夜里最光亮希望火苗"
+		"抚平满身疮痍血肉的一缕宽慰"
+		"令吾得以含笑九泉之最后欣慰"
+		"总算长舒郁气痛快之无上解脱"
+	word
+		"便恰系此理"
+	word
+		"."
+		"!"
+
+trade
+	commodity "coalition cargo"
+		"阳极氧化钛合金蹄铁"
+		"蛛族传统多钮手风琴"
+		"蛛族甲胄工艺仿制品"
+		"生态穹城微缩建筑模型"
+		"防寒绒毯"
+		"天蓝慈善义工制服"
+		"甲壳护理抛光蜡"
+		"公益救济物资"
+		"外骨骼甲壳抛光膏"
+		"热电联产模块零配件"
+		"恒星集能器吸光板材"
+		"复合电解质功能饮料"
+		"便携折叠座椅"
+		"棘刺狮长羽"
+		"阿布洛马布家族古董器物"
+		"贝布利斯家族古董器物"
+		"普卢姆塔布家族古董器物"
+		"基梅克新鲜农副果蔬"
+		"长角牛颈铜铃"
+		"长角牛皮浮雕挂毯"
+		"风干长角牛全张熟皮"
+		"精选长角牛厚切牛排"
+		"宽檐长角牛仔帽"
+		"熏制长角牛风味香肠"
+		"下颚利齿抛光护理剂"
+		"多用途园艺修剪农具"
+		"淘汰陈旧电子仪器"
+		"执政官维和防暴头盔"
+		"执政官维和常服外套"
+		"精制腐殖菌落有机肥"
+		"环世界主题金属钥匙扣"
+		"萨里德风味酥饼礼盒"
+		"萨里德陡壁攀岩装备"
+		"校园标准文具耗材"
+		"防刮擦加强型甲壳抛光膏"
+		"缠绕式丝绸晚礼服"
+		"星际体育运动器材"
+		"不锈钢耐磨萨里德蹄铁"
+		"益智手工儿童玩具"
+		"标准跨语种同声翻译盒"
+		"工艺小饰件"
+		"原生态粗加工腐殖花肥"
+		"极地御寒防冻物资"
+		"镀铝防锈特种钢材"
+		"高纯冶炼工业铝锭"
+		"轻质战略稀有金属铍"
+		"无火花高强度铍青铜"
+		"黄铜精密管道接固件"
+		"大块头非晶态金属玻璃"
+		"工业提纯精镉锭"
+		"高敏光电碲化镉晶体"
+		"高碳工业灰铸铁"
+		"耐蚀金属硬铬"
+		"无缝拉制紫铜输液管"
+		"高导电退火漆包铜线"
+		"精炼电解纯紫铜"
+		"耐海蚀白铜合金"
+		"高韧球墨铸铁件"
+		"液态稀散金属镓"
+		"高频芯片级砷化镓晶圆"
+		"热浸镀锌建筑耐腐钢板"
+		"超纯稀土微电子金属铟"
+		"透明导电氧化铟锡靶材"
+		"标准冶炼精铁锭"
+		"高硬合金添加用电解锰"
+		"超轻多孔工业金属泡沫"
+		"航空减重用高纯镁锭"
+		"高温炉膛耐热稀有金属钼"
+		"耐强酸抗腐蚀蒙乃尔合金"
+		"电池暨特种钢原料纯镍"
+		"超导合金精炼金属铌"
+		"未分选高品位原生态铁矿砂"
+		"超重超高密贵重铂族金属锇"
+		"炼钢基础粗生铁块"
+		"催化化工用超细铂金属丝棉"
+		"战略稀有贵金属纯铂锭"
+		"高抗拉螺纹建筑钢筋"
+		"待回炉废旧锈蚀旧铁料"
+		"稀土微调高强元素金属钪"
+		"标准滚压精轧金属薄板"
+		"耐磨精密硅青铜铸坯"
+		"标准化银库储备标准银锭"
+		"工业级高反射导热纯银"
+		"高温粉末冶金烧结含油青铜"
+		"奥氏体耐酸防锈不锈钢"
+		"标准规格冷拔精轧钢棒"
+		"超强多股合捻重型钢索"
+		"巨型重负荷建筑工字钢梁"
+		"装甲舱壁用加厚高韧钢甲板"
+		"无铅精细焊接高纯锡锭"
+		"航天宇航级钛金属锭"
+		"高硬渗碳切削工具钢毛坯"
+		"特种合金强化元素高纯钒"
+		"工业牺牲阳极防锈纯锌"
+		"高纯度工业有机溶剂丙酮"
+		"铺路用耐候高温改性沥青"
+		"绝缘耐热电工酚醛电木粉"
+		"重型流体防漏储运桶"
+		"高模量纳米碳管特种复合管材"
+		"未精炼工业原生重质原油"
+		"军工高强耐拉涤纶编织维"
+		"高燃值重型压燃动力柴油"
+		"双组分航天级强力环氧树脂"
+		"高精密热融工业合成丝纤维"
+		"精细提纯高辛烷内燃机汽油"
+		"极高抗拉芳纶类特种纤维束"
+		"航空专用精馏低凝点喷气燃料"
+		"高光工业防护硝基清漆"
+		"有机工业涂层硝基稀料"
+		"标准化基础甲醛化工水溶液"
+		"双向拉伸高阻隔聚酯薄膜"
+		"耐磨工程聚酰胺锦纶长丝"
+		"合成高分子工程塑料共聚物"
+		"防锈耐候多用途工业调和漆"
+		"石油裂解基础芳烃烯烃原料"
+		"分馏提取重质合成石油烃"
+		"通用热塑性粒子成型塑料"
+		"注塑成型标准塑料原生粒子"
+		"热风焊接用高压塑料焊条"
+		"大宗货运防潮热缩缠绕塑料膜"
+		"民用上下水热熔塑料管道管件"
+		"高密度高压通用聚乙烯管材"
+		"高分子可控合成反应引发剂"
+		"缓冲防震闭孔聚苯乙烯泡沫"
+		"分选再生造粒环保回料塑料"
+		"通用改性复合材料基底合成树脂"
+		"强粘结耐候间苯二酚胶黏剂"
+		"高弹耐磨工业硫化合成橡胶"
+		"耐高压防腐大型密封储液罐"
+		"塑料工业基料精馏苯乙烯单体"
+		"建筑加厚硬质抗压未增塑PVC"
+		"高耐温高韧乙烯基酯耐蚀树脂"
+		"基础芳烃有机化工溶剂二甲苯"
+		"涉核精密特用重锕系放射性金属"
+		"医疗暨重钻井液加权金属钡"
+		"低融无毒安全合金金属铋"
+		"超高密度装甲贫化铀配重块"
+		"精密封装民用及工业核燃料棒"
+		"微电子触点精密压延金箔片"
+		"高纯微芯片键合专用极细金丝"
+		"高纯宇航镀层黄金原料块"
+		"光电暨高磁材稀土镧系金属组"
+		"重型防辐射密闭屏蔽粗铅锭"
+		"精密仪表用高纯液态金属汞"
+		"强永磁核心配方稀有金属钕"
+		"人工核素过渡放射性金属镎"
+		"战略稀有贵金属纯铂锭"
+		"极严管裂变能源暨高精钚同位素"
+		"强阿尔法放射热源稀有金属钋"
+		"高放射性天然沥青铀矿石原矿"
+		"标准快堆用高丰度核反应级钚"
+		"发电站核堆标定纯度浓缩铀燃料"
+		"四代高温熔盐堆特供战略金属钍"
+		"超耐高温军工硬质稀有金属钨"

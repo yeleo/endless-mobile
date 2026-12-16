@@ -1,0 +1,490 @@
+# Copyright (c) 2016 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+outfit "Bombardment Cannon"
+	category "Guns"
+	series "Guns"
+	index 08010
+	licenses
+		Heliarch
+	cost 437000
+	thumbnail "outfit/bombardment cannon"
+	"mass" 12
+	"outfit space" -12
+	"weapon capacity" -12
+	"gun ports" -1
+	weapon
+		sprite "projectile/bombardment"
+			"frame rate" 3.2
+			"no repeat"
+		sound "bombardment"
+		"hit effect" "bombardment impact"
+		"inaccuracy" 4
+		"velocity" 6
+		"random velocity" 1
+		"lifetime" 150
+		"reload" 9
+		"firing energy" 17
+		"firing heat" 14
+		"shield damage" 22
+		"hull damage" 25
+	description "这套令人闻风丧胆的“执政官轰击加农炮”乃于当年独立卫国抗夸战争最胶着之际抢造出来的！原本是想给皮薄馅软的民间征召武装船硬塞进一把足以在夸格重舰射程外隔空偷袭点杀的远距重炮——然至今日和平世道之下，正如一切联盟武器般，它的装备许可早已彻底收回执政官团主力战舰专属独有。"
+
+outfit "Bombardment Turret"
+	category "Turrets"
+	series "Turrets"
+	index 08010
+	licenses
+		Heliarch
+	cost 1845000
+	thumbnail "outfit/bombardment turret"
+	"mass" 43
+	"outfit space" -43
+	"weapon capacity" -43
+	"required crew" 1
+	"turret mounts" -1
+	weapon
+		sprite "projectile/bombardment"
+			"frame rate" 3.2
+			"no repeat"
+		"hardpoint sprite" "hardpoint/bombardment turret"
+		"hardpoint offset" 10.
+		sound "bombardment"
+		"hit effect" "bombardment impact"
+		"inaccuracy" 4
+		"turret turn" 2.6
+		"velocity" 6
+		"random velocity" 1
+		"lifetime" 150
+		"reload" 3
+		"firing energy" 17
+		"firing heat" 14
+		"shield damage" 22
+		"hull damage" 25
+	description "单讲近身正面轰杀爆破的绝命破坏力，“执政官轰击炮塔”倒算不得执政官团武库里最为嗜血凶悍的一款；偏偏它握有难以取代的一招看家绝活——能够在叫大多数寻常战舰射程绝望的惊人超远空距外便稳稳打响精确先发炮火！"
+
+effect "bombardment impact"
+	sprite "effect/bombardment impact"
+		"no repeat"
+		"frame rate" 40
+	"lifetime" 7
+	"random angle" 40
+	"random spin" 20
+	"random velocity" 2
+	"velocity scale" -.2
+
+
+outfit "Finisher Pod"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 08010
+	licenses
+		Heliarch
+	cost 1370000
+	thumbnail "outfit/finisher pod"
+	"mass" 16
+	"outfit space" -36
+	"weapon capacity" -36
+	"gun ports" -1
+	"finisher capacity" 40
+	weapon
+		sprite "projectile/finisher activating"
+			"frame rate" 1
+			"no repeat"
+		sound "finisher"
+		ammo "Finisher Torpedo"
+		icon "icon/finisher"
+		"fire effect" "finisher sparks" 8
+		"hit effect" "finisher impact" 1
+		"hit effect" "finisher fragment" 12
+		"die effect" "finisher fragment" 6
+		"inaccuracy" 5
+		"velocity" 10
+		"lifetime" 60
+		"reload" 80
+		"firing energy" 120
+		"firing heat" 20
+		"acceleration" .8
+		"drag" .1
+		"turn" 0.1
+		"homing"
+		"radar tracking" .8
+		"missile strength" 50
+		"submunition" "Active Finisher" 1
+	description "“终结者重型攻坚鱼雷”堪称执政官团庞大军械库中令敌手最为魂飞魄散的夺命杀器！毫不夸张地说，执政官团战舰身上林林总总其他各色辅助牵引与干扰炮塔之所以存在，说到底千方百计只为把倒霉猎物死死按在原地喘不上气、直到足以让一轮毁灭性的终结者暴雨弹群砸烂它！"
+	description "	此款制式重型武器耗损掉的配用实弹弹药，可在任意一处常规舾装厂随时付钱补齐满仓。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+outfit "Finisher Maegrolain"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 08020
+	licenses
+		Heliarch
+	cost 7260000
+	thumbnail "outfit/finisher maegrolain"
+	"mass" 58
+	"outfit space" -88
+	"weapon capacity" -88
+	"gun ports" -1
+	"finisher capacity" 60
+	weapon
+		sprite "projectile/finisher activating"
+			"frame rate" 1
+			"no repeat"
+		sound "finisher"
+		ammo "Finisher Torpedo"
+		icon "icon/finisher"
+		"fire effect" "finisher sparks" 8
+		"hit effect" "finisher impact" 1
+		"hit effect" "finisher fragment" 12
+		"die effect" "finisher fragment" 6
+		"inaccuracy" 6
+		"velocity" 9
+		"lifetime" 60
+		"reload" 60
+		"burst reload" 15
+		"burst count" 20
+		"firing energy" 184
+		"firing heat" 76
+		"acceleration" .8
+		"drag" .1
+		"turn" 0.1
+		"homing"
+		"radar tracking" .8
+		"missile strength" 50
+		"submunition" "Active Finisher" 1
+	description "以萨里德古语中寓意“狂暴震天雷霆风暴”一词正式受洗冠名的这座超级发射巨荚，从来不是为了缠斗消耗战抑或塞进轻小脆皮护卫舰准备的——它的唯一宿命便是轰然打出寥寥数轮却足以撕碎天地的绝望终结者齐射狂澜！论单轮瞬间倾泻毁灭峰值，远非小巧单发常规发射架所能比拟万一。"
+	description "	此款制式重型武器耗损掉的配用实弹弹药，可在任意一处常规舾装厂随时付钱补齐满仓。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+outfit "Active Finisher"
+	weapon
+		sprite "projectile/finisher"
+			"frame rate" 2.4
+		"live effect" "finisher trail" 50
+		"hit effect" "finisher impact" 1
+		"hit effect" "finisher fragment" 12
+		"die effect" "small explosion"
+		"lifetime" 500
+		"acceleration" 1
+		"drag" .1
+		"turn" 2
+		"homing"
+			"leading"
+			"throttle control"
+		"radar tracking" .8
+		"optical tracking" .5
+		"missile strength" 50
+		"shield damage" 1500
+		"hull damage" 1900
+		"hit force" 1125
+
+outfit "Finisher Storage Tube"
+	category "Ammunition"
+	series "Ammunition"
+	index 08011
+	cost 58800
+	thumbnail "outfit/finisher storage"
+	"mass" 4
+	"outfit space" -15
+	"energy capacity" 120
+	"finisher capacity" 20
+	ammo "Finisher Torpedo"
+	description "为了方便自家人能在寸土寸金的主战舰体内硬多塞进几根硕大无朋的终结者储弹长管，执政官团精明务实的军工大师们竟然顺手在每一根储弹管壁夹层里巧妙塞进了一块小巧储能电芯——一举令己方战舰哪怕满腹塞满死沉鱼雷也能同时收获一笔相当可观的额外备用电容总余量。"
+
+outfit "Finisher Torpedo"
+	plural "Finisher Torpedoes"
+	category "Ammunition"
+	series "Ammunition"
+	index 08010
+	cost 32000
+	thumbnail "outfit/finisher"
+	"mass" .5
+	"finisher capacity" -1
+	description "执政官团庞大森严军工联合体的半壁江山，常年都在为严密监管核燃料提纯、浓缩及可控增殖产线昼夜全速运转。靠着这份稳如磐石的充沛原材供给链，军方得以大规模秘炼出几类物理性质极为诡谲奇异之特制高纯裂变同位素；正是凭借此等临界质量微小得难以置信、兼之优异绝伦之中子倍增特性，才生生把终结者重鱼雷腹内那枚微型核弹头塞进了令人窒息的毁天灭地威能，成为威慑一切胆敢图谋进犯联合体狂敌之定海神针！"
+	description "	这一枚造价高昂却又霸道绝伦之高能主动诱导向导弹体，正是专门装填进执政官团“终结者鱼雷外挂发射舱”中升空诛敌的头号重雷。"
+
+effect "finisher sparks"
+	sprite "effect/finisher sparks"
+		"no repeat"
+		"frame rate" 10
+	"lifetime" 19
+	"random angle" 30
+	"random spin" 100
+	"random velocity" 4
+
+effect "finisher trail"
+	sprite "effect/finisher trail"
+		"no repeat"
+		"frame rate" 5
+	"lifetime" 37
+	"random spin" 1
+	"random velocity" 1
+	"velocity scale" .8
+
+effect "finisher impact"
+	sprite "effect/finisher impact"
+		"no repeat"
+		"frame rate" 20
+	sound "torpedo hit"
+	"lifetime" 18
+	"random spin" 20
+	"random velocity" 2
+	"velocity scale" -.2
+
+effect "finisher fragment"
+	sprite "effect/finisher trail"
+		"no repeat"
+		"frame rate" 8
+	"lifetime" 23
+	"random angle" 360
+	"random spin" 1
+	"random velocity" 10
+	"velocity scale" -.1
+
+outfitter "Finisher Torpedo Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: Finisher Pod"
+			has "outfit: Finisher Maegrolain"
+			has "outfit: Finisher Storage Tube"
+	location
+		attributes "outfitter"
+	stock
+		"Finisher Torpedo"
+
+
+
+outfit "Heliarch Attractor"
+	category "Turrets"
+	series "Turrets"
+	index 08030
+	licenses
+		Heliarch
+	cost 2187000
+	thumbnail "outfit/heliarch attractor"
+	"mass" 49
+	"outfit space" -49
+	"weapon capacity" -49
+	"required crew" 1
+	"turret mounts" -1
+	weapon
+		sprite "projectile/attractor"
+			"frame rate" 5.2
+			"random start frame"
+		"hardpoint sprite" "hardpoint/heliarch attractor"
+		"hardpoint offset" 9.
+		sound "heliarch attractor"
+		"hit effect" "attractor impact"
+		"inaccuracy" 2
+		"turret turn" 3.6
+		"velocity" 640
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 4.8
+		"firing heat" 4.5
+		"shield damage" 5.4
+		"hull damage" 4.2
+		"firing force" -45
+		"hit force" -45
+	description "当年同夸格族惨烈交锋之时，执政官团很快察觉到一个棘手规律：一旦夸格战舰陷入难以全身而退的劣势，便会毫不犹豫脱离接触。作为应对，执政官团转而倾注心血研发能死死压制敌舰动量、使其无法停稳充能并启动空间跃迁引擎的特种武器。"
+
+effect "attractor impact"
+	sprite "effect/attractor impact"
+		"no repeat"
+		"frame rate" 20
+	"lifetime" 13
+	"random angle" 20
+	"random spin" 20
+	"random velocity" -10
+	"velocity scale" -.01
+
+
+outfit "Heliarch Repulsor"
+	category "Turrets"
+	series "Turrets"
+	index 08040
+	licenses
+		Heliarch
+	cost 2549000
+	thumbnail "outfit/heliarch repulsor"
+	"mass" 56
+	"outfit space" -56
+	"weapon capacity" -56
+	"required crew" 1
+	"turret mounts" -1
+	weapon
+		sprite "projectile/repulsor"
+			"frame rate" 3.2
+			"random start frame"
+		"hardpoint sprite" "hardpoint/heliarch repulsor"
+		"hardpoint offset" 9.
+		sound "heliarch repulsor"
+		"hit effect" "repulsor impact"
+		"inaccuracy" 3
+		"turret turn" 2.6
+		"velocity" 560
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 5.9
+		"firing heat" 1.2
+		"shield damage" 3.6
+		"hull damage" 5.8
+		"firing force" 90
+		"hit force" 90
+		"slowing damage" .1
+	description "这种集束射线炮塔能将敌舰牢牢推拒在安全距离之外，使其近战重火力根本无从发挥。"
+
+effect "repulsor impact"
+	sprite "effect/repulsor impact"
+		"no repeat"
+		"frame rate" 10
+	"lifetime" 20
+	"random angle" 360
+	"random spin" 10
+	"random velocity" 4
+	"velocity scale" .01
+
+
+outfit "Ion Hail Turret"
+	category "Turrets"
+	series "Turrets"
+	index 08020
+	licenses
+		Heliarch
+	cost 1268000
+	thumbnail "outfit/ion hail turret"
+	"mass" 26
+	"outfit space" -26
+	"weapon capacity" -26
+	"required crew" 1
+	"turret mounts" -1
+	weapon
+		"hardpoint sprite" "hardpoint/ion hail turret"
+		"hardpoint offset" 10.
+		sound "ion rain"
+		"inaccuracy" 3
+		"turret turn" 3.5
+		"velocity" 12
+		"reload" 15
+		"burst reload" 3
+		"burst count" 5
+		"firing energy" 48
+		"firing heat" 24
+		"submunition" "ion hail" 4
+	description "执政官团并未满足于简单把离子暴雨速射炮搬上旋转炮座——他们彻底重构了射击脉冲周期，令每一轮齐射的毁伤效能成倍跃升、有效射程也大为延伸，只是代价在于每轮连射后需要短暂装填间歇。"
+
+outfit "ion hail"
+	weapon
+		sprite "projectile/ion rain"
+			"frame rate" 7
+			"random start frame"
+		"hit effect" "ion rain impact"
+		"inaccuracy" 1
+		"random velocity" 3
+		"lifetime" 40
+		"random lifetime" 4
+		"hit force" 1
+		"shield damage" 12
+		"hull damage" 5
+		"ion damage" .3
+		"scrambling damage" .3
+
+
+outfit "Ion Rain Gun"
+	category "Guns"
+	series "Guns"
+	index 08020
+	licenses
+		Heliarch
+	cost 798000
+	thumbnail "outfit/ion rain gun"
+	"mass" 17
+	"outfit space" -17
+	"weapon capacity" -17
+	"gun ports" -1
+	weapon
+		sprite "projectile/ion rain"
+			"frame rate" 7
+			"random start frame"
+		sound "ion rain"
+		"hit effect" "ion rain impact"
+		"inaccuracy" 4.5
+		"velocity" 16
+		"random velocity" 2
+		"lifetime" 25
+		"random lifetime" 5
+		"reload" 4
+		"firing energy" 12
+		"firing heat" 4
+		"shield damage" 12
+		"hull damage" 5
+		"ion damage" .2
+		"scrambling damage" .2
+	description "执政官团主力舰主要担负星际执法巡警之职。这款特种武器旨在迅速瘫痪嫌疑目标的进攻火控系统，为后续援军战舰围拢合围争取充裕时间。"
+
+effect "ion rain impact"
+	sprite "effect/ion rain impact"
+		"no repeat"
+		"frame rate" 60
+	"lifetime" 5
+	"random angle" 360
+	"random spin" 2
+	"random velocity" 10
+	"velocity scale" -.1
+
+
+
+outfit "MCS Extractor"
+	category "Guns"
+	series "Guns"
+	index 08030
+	licenses
+		Coalition
+	cost 106000
+	thumbnail "outfit/mcs extractor"
+	"mass" 18
+	"outfit space" -18
+	"weapon capacity" -18
+	"asteroid scan power" 18
+	"gun ports" -1
+	weapon
+		sound "drill"
+		"hit effect" "drilling"
+		"velocity" 10
+		"lifetime" 1
+		"reload" 1
+		"firing energy" .78
+		"firing heat" .68
+		"shield damage" .2
+		"hull damage" 1.4
+		"minable damage" 8.2
+		"prospecting" 9
+	description "在执政官团严苛军火法典定义下并不算作“武器”的这台“物质采集与分选（MCS）萃取仪”，主体由一组锐利耐磨的工业级特种合金高速剥离刃阵构成，专为迅速劈裂富含矿脉的小行星而造；机身同时整合有高敏成矿扫描探头，便于直接锁定高丰度富矿区展开作业。"
+	description "	凭借稳定耐用的高效采掘表现与极低维保门槛，这具萃取仪数千年来一直是联合体矿业界新手飞行员赚足首桶信用点、尽快还清买船按揭的心头首选利器。"
+
+effect "drilling"
+	sprite effect/smoke
+		"no repeat"
+		scale 0.5
+	sound "explosion tiny"
+	lifetime 12
+	"velocity scale" -0.05
+	"random angle" 360
+	"random velocity" 2
+	"random spin" 2
+	"random frame rate" 2

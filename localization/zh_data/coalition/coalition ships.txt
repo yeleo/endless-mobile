@@ -1,0 +1,2210 @@
+# Copyright (c) 2016 by Michael Zahniser
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+ship "Arach Courier"
+	sprite "ship/arach courier"
+	thumbnail "thumbnail/arach courier"
+	"administrative cost" 1
+	attributes
+		category "Light Freighter"
+		licenses
+			Coalition
+		"cost" 723000
+		"shields" 1200
+		"hull" 2000
+		"required crew" 1
+		"bunks" 1
+		"mass" 125
+		"drag" 3.2
+		"heat dissipation" .6
+		"fuel capacity" 300
+		"cargo space" 94
+		"outfit space" 148
+		"weapon capacity" 39
+		"engine capacity" 40
+		weapon
+			"blast radius" 20
+			"shield damage" 200
+			"hull damage" 100
+			"hit force" 300
+	outfits
+		"Small Collector Module"
+		"Small Battery Module"
+		"Small Repair Module"
+		
+		"Small Thrust Module" 2
+		"Small Reverse Module" 2
+		"Small Steering Module" 2
+		"Hyperdrive"
+		
+	engine -27 58 .6
+	engine -15 58 .8
+	engine 15 58 .8
+	engine 27 58 .6
+	gun -14 -38
+	gun 14 -38
+	explode "tiny explosion" 10
+	explode "small explosion" 10
+	"final explode" "final explosion small"
+	description "此等皮实耐造的小巧货船，恰是为初入星海怀揣远大抱负、梦想有朝一日独立攒起自家商业船队的青年蛛族创业者量身打造的完美起步座驾——当然啦，若是打小投对胎降生在某支显赫望族豪门之内，多半轻易就能找家族长老金主出钱直接给配上一条体格巨硕十倍的大船起步。"
+
+ship "Arach Courier" "Arach Courier (Miner)"
+	outfits
+		"MCS Extractor" 2
+		
+		"Small Cogeneration Module" 2
+		"Small Collector Module" 2
+		"Small Battery Module" 2
+		"Small Repair Module"
+		
+		"Small Thrust Module" 2
+		"Small Steering Module" 3
+		"Hyperdrive"
+
+ship "Arach Freighter"
+	sprite "ship/arach freighter"
+	thumbnail "thumbnail/arach freighter"
+	"administrative cost" 3
+	attributes
+		category "Light Freighter"
+		licenses
+			Coalition
+		"cost" 4580000
+		"shields" 3400
+		"hull" 8500
+		"required crew" 3
+		"bunks" 10
+		"mass" 672
+		"drag" 14.8
+		"heat dissipation" .4
+		"fuel capacity" 500
+		"cargo space" 372
+		"outfit space" 349
+		"weapon capacity" 132
+		"engine capacity" 92
+		weapon
+			"blast radius" 80
+			"shield damage" 800
+			"hull damage" 400
+			"hit force" 1200
+	outfits
+		"Small Collector Module" 3
+		"Small Battery Module" 2
+		"Small Shield Module"
+		"Small Repair Module" 2
+		
+		"Large Thrust Module"
+		"Large Reverse Module"
+		"Small Thrust Module" 2
+		"Small Reverse Module" 2
+		"Large Steering Module"
+		"Small Steering Module" 2
+		"Hyperdrive"
+		
+	engine -18 141 .7
+	engine 0 143 1
+	engine 18 141 .7
+	gun -19 -112
+	gun 19 -112
+	turret -41 37
+	turret 41 37
+	explode "tiny explosion" 10
+	explode "small explosion" 15
+	explode "medium explosion" 15
+	"final explode" "final explosion medium"
+	description "蛛族民用货船那身铜墙铁壁般坚固耐用的船壳早已在盟内传为传奇佳话。经常可见某个多子多孙的大家族干脆直接把一艘跑到极限年限、再也飞不动太空的退役老货船吊回陆地略加改造，当场充作遮风挡雨的家族大宅！哪怕置身狂暴风沙酸雨肆虐之恶劣外星荒野，这帮老硬骨头改出的“飞船老宅”照旧能稳稳伫立好几百年不用怎么大修。"
+
+ship "Arach Freighter" "Arach Freighter (Miner)"
+	outfits
+		"MCS Extractor" 2
+		
+		"Small Cogeneration Module" 2
+		"Small Collector Module" 3
+		"Small Battery Module" 2
+		"Small Shield Module"
+		"Small Repair Module" 2
+		
+		"Large Thrust Module"
+		"Large Reverse Module"
+		"Large Steering Module"
+		"Small Thrust Module" 2
+		"Small Reverse Module" 2
+		"Small Steering Module" 2
+		"Hyperdrive"
+
+ship "Arach Hulk"
+	sprite "ship/arach hulk"
+	thumbnail "thumbnail/arach hulk"
+	"administrative cost" 4
+	attributes
+		category "Heavy Freighter"
+		licenses
+			Coalition
+		"cost" 9978000
+		"shields" 5700
+		"hull" 13800
+		"required crew" 8
+		"bunks" 14
+		"mass" 1325
+		"drag" 29.3
+		"heat dissipation" .33
+		"fuel capacity" 500
+		"cargo space" 688
+		"outfit space" 520
+		"weapon capacity" 208
+		"engine capacity" 148
+		weapon
+			"blast radius" 120
+			"shield damage" 1200
+			"hull damage" 600
+			"hit force" 1800
+	outfits
+		"Large Collector Module"
+		"Large Battery Module"
+		"Small Battery Module"
+		"Small Shield Module" 2
+		"Large Repair Module"
+		
+		"Large Thrust Module" 2
+		"Large Reverse Module" 2
+		"Small Thrust Module" 2
+		"Small Reverse Module" 2
+		"Large Steering Module" 2
+		"Small Steering Module" 2
+		"Hyperdrive"
+		
+	engine -13 198 .7
+	engine 0 199 1
+	engine 13 198 .7
+	gun -27 -88
+	gun 27 -88
+	turret 0 -65
+	turret -90 88
+	turret 90 88
+	turret 0 189
+	explode "small explosion" 10
+	explode "medium explosion" 20
+	explode "large explosion" 30
+	explode "huge explosion" 10
+	"final explode" "final explosion large"
+	description "崇尚务实致用的蛛族骨子里始终奉行“极致功能本身即是最高美学”——而放眼全族船谱，再没有哪款造物比外形蠢笨丑陋却实用到了极点的“蛛族重型散货巨舰”更能诠释这份铁律：船身两侧挂载着多组可迅捷拆卸分离的独立巨型货荚，哪怕船长赶着赶下一趟死线工期，靠港后只消短短几分钟工夫便能整体剥离旧荚换装满舱新荚，拔锚就走半秒不误。"
+
+ship "Arach Hulk" "Arach Hulk (Miner)"
+	outfits
+		"MCS Extractor" 2
+		
+		"Large Cogeneration Module"
+		"Large Collector Module"
+		"Large Battery Module"
+		"Small Collector Module"
+		"Small Battery Module"
+		"Small Shield Module" 2
+		"Large Repair Module"
+		
+		"Large Thrust Module" 2
+		"Large Reverse Module" 2
+		"Large Steering Module" 2
+		"Small Thrust Module" 2
+		"Small Reverse Module" 2
+		"Small Steering Module" 2
+		"Hyperdrive"
+
+ship "Arach Spindle"
+	sprite "ship/arach spindle"
+	thumbnail "thumbnail/arach spindle"
+	"administrative cost" 3
+	attributes
+		category "Heavy Freighter"
+		licenses
+			Coalition
+		"cost" 6652000
+		"shields" 5000
+		"hull" 9700
+		"required crew" 4
+		"bunks" 14
+		"mass" 766
+		"drag" 16.7
+		"heat dissipation" .36
+		"fuel capacity" 500
+		"cargo space" 392
+		"outfit space" 434
+		"weapon capacity" 138
+		"engine capacity" 148
+		weapon
+			"blast radius" 100
+			"shield damage" 1000
+			"hull damage" 500
+			"hit force" 1500
+	outfits
+		"Large Collector Module"
+		"Large Battery Module"
+		"Small Battery Module"
+		"Small Shield Module" 2
+		"Small Repair Module" 3
+		"Cooling Module"
+		
+		"Large Thrust Module" 2
+		"Large Reverse Module" 2
+		"Small Thrust Module" 3
+		"Small Reverse Module" 3
+		"Large Steering Module" 2
+		"Small Steering Module" 1
+		"Hyperdrive"
+		
+	engine -13 198 .7
+	engine 0 199 1
+	engine 13 198 .7
+	gun -27 -88
+	gun 27 -88
+	turret 0 -65
+	turret 0 189
+	explode "small explosion" 10
+	explode "medium explosion" 20
+	explode "large explosion" 20
+	"final explode" "final explosion large"
+	description "如果说满载巨荚状态的蛛族巨舰活像一头步履蹒跚、蠢重得令人生厌的工业怪兽，一旦卸载剥离掉两侧外挂巨型货荚，“纺锤轻型勤务船”立刻便蜕变成一艘灵活矫健得判若两船的快艇！奈何失了货荚之后其肚腹空间少得可怜——是以寻常商队编队里若还能瞥见单飞跑路的纺锤船，多半只可能是正空腹急赶往下一站直接套上待装新货荚。"
+
+ship "Arach Spindle" "Arach Spindle (Miner)"
+	outfits
+		"MCS Extractor" 2
+		
+		"Large Collector Module"
+		"Large Battery Module"
+		"Small Cogeneration Module" 2
+		"Small Collector Module" 2
+		"Small Battery Module"
+		"Cooling Module"
+		"Small Shield Module" 2
+		"Small Repair Module" 3
+		
+		"Large Thrust Module" 2
+		"Large Reverse Module" 2
+		"Large Steering Module" 2
+		"Small Thrust Module" 3
+		"Small Reverse Module" 3
+		"Small Steering Module"
+		"Hyperdrive"
+
+ship "Arach Spindle" "Arach Spindle (Plasma)"
+	outfits
+		"Hyperdrive"
+		"Outfits Expansion" 3
+		"Small Shield Module"
+		"Small Repair Module" 2
+		"Large Repair Module"
+		"Cooling Module" 5
+		"Small Thrust Module" 3
+		"Large Thrust Module" 2
+		"Small Steering Module"
+		"Small Battery Module"
+		"Large Battery Module"
+		"Large Steering Module" 2
+		"Fusion Reactor"
+		"Plasma Turret" 2
+
+ship "Arach Spindle" "Arach Spindle (Jump Drive)"
+	outfits
+		"Large Collector Module" 3
+		"Small Collector Module" 2
+		"Large Battery Module"
+		"Large Shield Module"
+		"Small Shield Module"
+		"Large Repair Module"
+		"Small Repair Module" 2
+		"Cooling Module" 2
+		"Fuel Module" 4
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module" 3
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Jump Drive"
+
+
+ship "Arach Transport"
+	sprite "ship/arach transport"
+	thumbnail "thumbnail/arach transport"
+	"administrative cost" 1
+	attributes
+		category "Light Freighter"
+		licenses
+			Coalition
+		"cost" 2772000
+		"shields" 2300
+		"hull" 4800
+		"required crew" 2
+		"bunks" 5
+		"mass" 420
+		"drag" 9
+		"heat dissipation" .48
+		"fuel capacity" 400
+		"cargo space" 228
+		"outfit space" 281
+		"weapon capacity" 96
+		"engine capacity" 70
+		weapon
+			"blast radius" 40
+			"shield damage" 400
+			"hull damage" 200
+			"hit force" 600
+	outfits
+		"Small Collector Module" 2
+		"Small Battery Module"
+		"Small Shield Module"
+		"Small Repair Module"
+		
+		"Large Thrust Module"
+		"Large Reverse Module"
+		"Large Steering Module"
+		"Small Steering Module"
+		"Hyperdrive"
+		
+	engine -14 117 .4
+	engine -7 117 .9
+	engine 7 117 .9
+	engine 14 117 .4
+	gun -22 13
+	gun 22 13
+	turret 0 -77
+	explode "small explosion" 10
+	explode "medium explosion" 30
+	explode "large explosion" 5
+	"final explode" "final explosion medium"
+	description "蛛族客运航船乃是该族造舰谱系中资历最老迈的活化石——早在当年三族尚未统一、初试并肩掀翻夸格族暴政夺占环世界那段烽火岁月便已服役苍穹。遥想彼时，不少重改型客运航船亦曾被迫披挂土炮客串战舰一线搏杀；然时过境迁数千载后的今朝，面对执政官团寒光闪闪的新式军舰方阵，它早已成了名副其实的过气古董。"
+
+ship "Arach Transport" "Arach Transport (Miner)"
+	outfits
+		"MCS Extractor" 2
+		
+		"Small Cogeneration Module" 2
+		"Small Collector Module" 3
+		"Small Battery Module" 2
+		"Small Shield Module"
+		"Small Repair Module"
+		
+		"Large Thrust Module"
+		"Large Reverse Module"
+		"Large Steering Module"
+		"Small Steering Module"
+		"Hyperdrive"
+
+
+ship "Heliarch Breacher"
+	sprite "ship/heliarch breacher"
+	thumbnail "thumbnail/heliarch breacher"
+	"administrative cost" 5
+	attributes
+		category "Light Warship"
+		licenses
+			Heliarch
+		"cost" 17659000
+		"shields" 24400
+		"hull" 21500
+		"required crew" 11
+		"bunks" 15
+		"mass" 343
+		"drag" 4.0
+		"heat dissipation" .62
+		"ion protection" .1
+		"scramble protection" .1
+		"fuel capacity" 800
+		"cargo space" 13
+		"outfit space" 372
+		"weapon capacity" 112
+		"engine capacity" 106
+		weapon
+			"blast radius" 150
+			"shield damage" 1200
+			"hull damage" 600
+			"hit force" 1500
+	outfits
+		"Bombardment Cannon" 2
+		"Bombardment Turret"
+		"Finisher Pod"
+		"Finisher Torpedo" 40
+		
+		"Small Reactor Module" 2
+		"Small Battery Module"
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module"
+		"Enforcer Riot Staff" 8
+		"Enforcer Confrontation Gear" 6
+		"Guardian Turret"
+		
+		"Large Thrust Module" 2
+		"Small Steering Module"
+		"Hyperdrive"
+	
+	engine 0 85 .9
+	engine -19 78 .7
+	engine 19 79 .7
+	gun 0 -87 "Finisher Pod"
+	gun -20 -33 "Bombardment Cannon"
+	gun 20 -33 "Bombardment Cannon"
+	turret 0 -23.5 "Bombardment Turret"
+	explode "small explosion" 30
+	explode "medium explosion" 40
+	explode "large explosion" 20
+	"final explode" "final explosion medium" 1
+	description "“执政官团破阵战舰”或许并非我方阵中皮最厚实耐揍的钢铁堡垒，然而它那股令敌人防不胜防的高速前冲爆发力，配上一身以同等体积论可谓极其凶猛骇人的火炮阵，活脱脱就是为高速掠袭俯冲强攻量身定制的绝佳空中刺刀。"
+
+ship "Heliarch Breacher" "Heliarch Breacher (Ions)"
+	outfits
+		"Ion Hail Turret"
+		"Ion Rain Gun" 3
+		
+		"Small Reactor Module" 2
+		"Small Battery Module" 2
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module" 2
+		"Enforcer Riot Staff" 8
+		"Enforcer Confrontation Gear" 7
+		
+		"Large Thrust Module"
+		"Small Thrust Module"
+		"Large Steering Module" 2
+		"Hyperdrive"
+
+ship "Heliarch Breacher" "Heliarch Breacher (Missile)"
+	outfits
+		"Finisher Pod" 3
+		"Finisher Storage Tube" 2
+		"Finisher Torpedo" 160
+		
+		"Small Reactor Module"
+		"Small Battery Module"
+		"Large Shield Module"
+		"Large Repair Module"
+		"Cooling Module"
+		"Scanning Module" 2
+		"Enforcer Riot Staff" 9
+		"Enforcer Confrontation Gear" 7
+		"Guardian Turret"
+		
+		"Large Thrust Module" 2
+		"Large Steering Module"
+		"Small Steering Module"
+		"Hyperdrive"
+
+ship "Heliarch Breacher" "Heliarch Breacher (Scrappy)"
+	outfits
+		"Bombardment Cannon" 3
+		"Bombardment Turret"
+		
+		"Small Reactor Module" 2
+		"Small Battery Module" 2
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module"
+		"Enforcer Riot Staff" 8
+		"Enforcer Confrontation Gear" 8
+		"Guardian Turret"
+		
+		"Large Thrust Module"
+		"Small Thrust Module"
+		"Large Steering Module" 2
+		"Hyperdrive"
+
+
+ship "Heliarch Hunter"
+	sprite "ship/heliarch hunter"
+	thumbnail "thumbnail/heliarch hunter"
+	"administrative cost" 8
+	attributes
+		category "Medium Warship"
+		licenses
+			Heliarch
+		"cost" 32985000
+		"shields" 54900
+		"hull" 45300
+		"required crew" 26
+		"bunks" 41
+		"mass" 860
+		"drag" 7.7
+		"heat dissipation" .5
+		"ion protection" .2
+		"scramble protection" .2
+		"fuel capacity" 1500
+		"cargo space" 27
+		"outfit space" 552
+		"weapon capacity" 201
+		"engine capacity" 141
+		weapon
+			"blast radius" 200
+			"shield damage" 2700
+			"hull damage" 1200
+			"hit force" 3000
+	outfits
+		"Finisher Pod" 3
+		"Finisher Torpedo" 120
+		"Bombardment Turret"
+		"Heliarch Attractor"
+		
+		"Large Reactor Module"
+		"Small Battery Module" 3
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module" 2
+		"Enforcer Riot Staff" 25
+		"Enforcer Confrontation Gear" 13
+		"Guardian Turret"
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module"
+		"Large Steering Module"
+		"Small Steering Module" 3
+		"Scram Drive"
+	
+	engine -5.5 103 .1
+	engine 5.5 103 .1
+	engine -25 113 .8
+	engine 25 113 .8
+	gun 0 -117 "Finisher Pod"
+	gun -17.5 -72.5 "Finisher Pod"
+	gun 17.5 -72.5 "Finisher Pod"
+	turret 0 -39.5 "Heliarch Attractor"
+	turret 0 33 "Bombardment Turret"
+	explode "small explosion" 30
+	explode "medium explosion" 50
+	explode "large explosion" 25
+	explode "huge explosion" 5
+	"final explode" "final explosion large" 1
+	description "虽则在漫长太平岁月里“执政官团猎手巡洋舰”绝大多数时候无非充当些枯燥的日常星域巡弋警车，然追根溯源，它的诞生意旨本就是为了快马加鞭死咬追缉法外狂徒、第一时间将逆贼绳之以法。"
+
+ship "Heliarch Hunter" "Heliarch Hunter (Burst Fire)"
+	outfits
+		"Finisher Maegrolain" 2
+		"Finisher Storage Tube" 2
+		"Finisher Torpedo" 160
+		
+		"Large Reactor Module"
+		"Small Battery Module" 2
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module"
+		"Outfits Expansion"
+		"Enforcer Riot Staff" 12
+		"Enforcer Confrontation Gear" 35
+		"Guardian Turret"
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module" 2
+		"Large Steering Module"
+		"Small Steering Module" 4
+		"Scram Drive"
+		
+	gun
+	gun "Finisher Maegrolain"
+	gun "Finisher Maegrolain"
+	
+ship "Heliarch Hunter" "Heliarch Hunter (Interdicting)"
+	outfits
+		"Finisher Pod" 2
+		"Finisher Storage Tube"
+		"Finisher Torpedo" 100
+		"Heliarch Attractor"
+		"Heliarch Repulsor"
+		
+		"Large Reactor Module"
+		"Large Battery Module"
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module" 3
+		"Outfits Expansion"
+		"Enforcer Riot Staff" 26
+		"Enforcer Confrontation Gear" 14
+		"Guardian Turret" 4
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module"
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Scram Drive"
+	
+	gun
+	gun "Finisher Pod"
+	gun "Finisher Pod"
+	turret "Heliarch Repulsor"
+	turret "Heliarch Attractor"
+
+ship "Heliarch Hunter" "Heliarch Hunter (Ions)"
+	outfits
+		"Ion Hail Turret" 2
+		"Ion Rain Gun" 3
+		
+		"Large Reactor Module"
+		"Small Reactor Module"
+		"Large Battery Module"
+		"Overcharged Shield Module" 2
+		"Overclocked Repair Module"
+		"Cooling Module" 3
+		"Scanning Module"
+		"Outfits Expansion"
+		"Enforcer Riot Staff" 28
+		"Enforcer Confrontation Gear" 16
+		"Guardian Turret"
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module"
+		"Large Steering Module" 2
+		"Small Steering Module" 2
+		"Scram Drive"
+
+ship "Heliarch Hunter" "Heliarch Hunter (Missile)"
+	outfits
+		"Finisher Pod" 3
+		"Finisher Storage Tube" 6
+		"Finisher Torpedo" 240
+		
+		"Large Reactor Module"
+		"Small Battery Module" 2
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module" 2
+		"Outfits Expansion"
+		"Enforcer Riot Staff" 27
+		"Enforcer Confrontation Gear" 17
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module" 3
+		"Large Steering Module" 2
+		"Scram Drive"
+
+ship "Heliarch Hunter" "Heliarch Hunter (Scrappy)"
+	outfits
+		"Bombardment Cannon" 3
+		"Bombardment Turret" 2
+		
+		"Large Reactor Module"
+		"Small Reactor Module"
+		"Large Battery Module"
+		"Overcharged Shield Module"
+		"Overclocked Repair Module" 2
+		"Cooling Module" 3
+		"Scanning Module"
+		"Outfits Expansion"
+		"Enforcer Riot Staff" 26
+		"Enforcer Confrontation Gear" 18
+		"Guardian Turret"
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module"
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Scram Drive"
+
+
+ship "Heliarch Interdictor"
+	sprite "ship/heliarch interdictor"
+	thumbnail "thumbnail/heliarch interdictor"
+	"administrative cost" 8
+	attributes
+		category "Medium Warship"
+		licenses
+			Heliarch
+		"cost" 35487000
+		"shields" 65300
+		"hull" 54600
+		"required crew" 42
+		"bunks" 70
+		"mass" 1052
+		"drag" 11.1
+		"heat dissipation" .47
+		"ion protection" .2
+		"scramble protection" .2
+		"fuel capacity" 800
+		"cargo space" 79
+		"outfit space" 544
+		"weapon capacity" 179
+		"engine capacity" 135
+		weapon
+			"blast radius" 250
+			"shield damage" 3000
+			"hull damage" 1500
+			"hit force" 3800
+	outfits
+		"Finisher Pod" 2
+		"Finisher Storage Tube"
+		"Finisher Torpedo" 100
+		"Heliarch Attractor"
+		"Heliarch Repulsor"
+		
+		"Large Reactor Module"
+		"Small Battery Module" 4
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module" 3
+		"Enforcer Riot Staff" 28
+		"Enforcer Confrontation Gear" 30
+		"Guardian Turret" 2
+		
+		"Large Thrust Module" 2
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Hyperdrive"
+	
+	engine -30 163 .5
+	engine -20 163 .85
+	engine 20 163 .85
+	engine 30 163 .5
+	gun -20 -98 "Finisher Pod"
+	gun 20 -98 "Finisher Pod"
+	turret -8 -63 "Heliarch Attractor"
+	turret 8 -63 "Heliarch Repulsor"
+	explode "small explosion" 20
+	explode "medium explosion" 50
+	explode "large explosion" 30
+	explode "huge explosion" 10
+	"final explode" "final explosion large" 1
+	description "但凡胆敢触怒执政官团天威之人，趁早打消逃逸溜之大吉的痴心妄想罢——迎头堵死你全盘逃生念想的，正是配备了成对引力牵引与斥力偏转射线的“执政官团拦截重舰”！这头冷酷猎犬最擅稳稳将猎物架死在绝佳安全射程之外，一路野蛮拽偏搅乱其姿态轴线，彻底粉碎敌舰企图稳住身形校准跳出超空间航道的最后侥幸。"
+
+ship "Heliarch Interdictor" "Heliarch Interdictor (Bombardment)"
+	outfits
+		"Finisher Pod" 2
+		"Finisher Storage Tube" 2
+		"Finisher Torpedo" 120
+		"Bombardment Turret" 2
+		
+		"Large Reactor Module"
+		"Small Battery Module" 3
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module" 3
+		"Enforcer Riot Staff" 31
+		"Enforcer Confrontation Gear" 27
+		"Guardian Turret"
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module"
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Hyperdrive"
+
+ship "Heliarch Interdictor" "Heliarch Interdictor (Burst Fire)"
+	outfits
+		"Finisher Maegrolain" 2
+		"Finisher Storage Tube" 4
+		"Finisher Torpedo" 200
+		
+		"Large Reactor Module"
+		"Small Battery Module" 4
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module"
+		"Outfits Expansion" 3
+		"Enforcer Riot Staff" 20
+		"Enforcer Confrontation Gear" 63
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module"
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Hyperdrive"
+
+ship "Heliarch Interdictor" "Heliarch Interdictor (Ions)"
+	outfits
+		"Ion Hail Turret" 2
+		"Ion Rain Gun" 2
+
+		"Large Reactor Module"
+		"Small Reactor Module"
+		"Small Battery Module" 4
+		"Overcharged Shield Module" 2
+		"Overclocked Repair Module" 2
+		"Cooling Module" 3
+		"Scanning Module" 3
+		"Outfits Expansion"
+		"Enforcer Riot Staff" 36
+		"Enforcer Confrontation Gear" 33
+
+		"Large Thrust Module" 2
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Hyperdrive"
+
+ship "Heliarch Interdictor" "Heliarch Interdictor (Missile)"
+	outfits
+		"Finisher Pod" 2
+		"Finisher Storage Tube" 13
+		"Finisher Torpedo" 340
+
+		"Small Reactor Module" 2
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module"
+		"Scanning Module" 2
+		"Outfits Expansion" 3
+		"Enforcer Riot Staff" 25
+		"Enforcer Confrontation Gear" 28
+		"Guardian Turret"
+
+		"Large Thrust Module" 3
+		"Small Thrust Module"
+		"Large Steering Module"
+		"Hyperdrive"
+
+ship "Heliarch Interdictor" "Heliarch Interdictor (Scrappy)"
+	outfits
+		"Bombardment Cannon" 2
+		"Bombardment Turret" 2
+
+		"Large Reactor Module"
+		"Small Reactor Module"
+		"Large Battery Module"
+		"Overcharged Shield Module"
+		"Small Shield Module"
+		"Overclocked Repair Module" 2
+		"Small Repair Module"
+		"Cooling Module" 3
+		"Scanning Module" 5
+		"Outfits Expansion" 2
+		"Enforcer Riot Staff" 29
+		"Enforcer Confrontation Gear" 29
+		"Guardian Turret"
+
+		"Large Thrust Module" 2
+		"Small Thrust Module"
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Hyperdrive"
+
+
+ship "Heliarch Judicator"
+	sprite "ship/heliarch judicator"
+	thumbnail "thumbnail/heliarch judicator"
+	"administrative cost" 7
+	attributes
+		category "Medium Warship"
+		licenses
+			Heliarch
+		"cost" 33953000
+		"shields" 47700
+		"hull" 41900
+		"required crew" 31
+		"bunks" 110
+		"mass" 982
+		"drag" 11.9
+		"heat dissipation" .45
+		"ion protection" .2
+		"scramble protection" .2
+		"fuel capacity" 900
+		"cargo space" 136
+		"outfit space" 524
+		"weapon capacity" 164
+		"engine capacity" 114
+		weapon
+			"blast radius" 250
+			"shield damage" 2800
+			"hull damage" 1400
+			"hit force" 3800
+	outfits
+		"Finisher Pod" 2
+		"Finisher Torpedo" 140
+		"Finisher Storage Tube" 3
+		"Ion Hail Turret"
+		
+		"Large Reactor Module"
+		"Small Battery Module" 2
+		"Overcharged Shield Module"
+		"Overclocked Repair Module" 2
+		"Cooling Module" 2
+		"Scanning Module" 4
+		"Enforcer Riot Staff" 83
+		"Enforcer Confrontation Gear" 49
+		"Guardian Turret"
+		
+		"Small Thrust Module" 2
+		"Small Steering Module"
+		"Large Thrust Module" 2
+		"Large Steering Module"
+		"Scram Drive"
+	
+	engine -33 108 .5
+	engine -17 163 .7
+	engine 17 163 .7
+	engine 33 108 .5
+	gun -13 -124.5 "Finisher Pod"
+	gun 13 -124.5 "Finisher Pod"
+	turret 0 45 "Ion Hail Turret"
+	bay "Fighter" -34.5 -82
+		"launch effect" "coalition launch"
+	bay "Fighter" 34.5 -82
+		"launch effect" "coalition launch"
+	bay "Fighter" -67.5 35
+		"launch effect" "coalition launch"
+	bay "Fighter" -67.5 35
+		"launch effect" "coalition launch"
+	bay "Fighter" 67.5 35
+		"launch effect" "coalition launch"
+	bay "Fighter" 67.5 35
+		"launch effect" "coalition launch"
+	explode "small explosion" 20
+	explode "medium explosion" 50
+	explode "large explosion" 20
+	explode "huge explosion" 10
+	"final explode" "final explosion large" 1
+	description "昔年同夸格族死磕正酣的惨烈战争年景里，联合体上下满脑子只想砸锅卖铁造出最皮厚抗揍、火力最狂暴的无敌重战列舰，区区单座弱不禁风的轻型舰载战机根本排不上号。然时至今日，随着联合体高能护盾阵列与舰体材料刚度双双取得跨代突进，兵工局总算重新试水重启重型载机研发计划——而巍峨如山岳般的“执政官团裁决无畏舰”，正是为了承载运送这批新生空中利剑而横空出世。"
+	description "	除却腹舱内并排塞下多达六个宽阔舰载机库停位外，裁决无畏舰同时兼具惊人的官兵住舱容积及远超寻常主力战舰之庞大货舱净重——由此顺理成章客串充当起跨星海兵员投送兼战地重装补给的多面手后勤巨擘。"
+
+ship "Heliarch Judicator" "Heliarch Judicator (Attractor)"
+	outfits
+		"Ion Rain Gun" 2
+		"Heliarch Attractor"
+		
+		"Large Reactor Module"
+		"Small Reactor Module"
+		"Large Battery Module"
+		"Small Battery Module" 2
+		"Overcharged Shield Module" 2
+		"Overclocked Repair Module" 2
+		"Cooling Module" 3
+		"Scanning Module" 3
+		"Outfits Expansion" 3
+		"Enforcer Riot Staff" 87
+		"Enforcer Confrontation Gear" 42
+		
+		"Large Thrust Module" 2
+		"Large Steering Module" 2
+		"Scram Drive"
+
+ship "Heliarch Judicator" "Heliarch Judicator (Ions)"
+	outfits
+		"Ion Rain Gun" 2
+		"Ion Hail Turret"
+		
+		"Large Reactor Module"
+		"Small Reactor Module"
+		"Large Battery Module"
+		"Overcharged Shield Module" 2
+		"Overclocked Repair Module" 3
+		"Cooling Module" 3
+		"Scanning Module" 4
+		"Outfits Expansion" 3
+		"Enforcer Riot Staff" 90
+		"Enforcer Confrontation Gear" 31
+		
+		"Large Thrust Module"
+		"Small Thrust Module" 3
+		"Large Steering Module" 2
+		"Scram Drive"
+
+ship "Heliarch Judicator" "Heliarch Judicator (Missile)"
+	outfits
+		"Finisher Pod" 2
+		"Finisher Storage Tube" 14
+		"Finisher Torpedo" 360
+		
+		"Small Reactor Module" 2
+		"Small Battery Module"
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module" 5
+		"Outfits Expansion" 6
+		"Enforcer Riot Staff" 81
+		"Enforcer Confrontation Gear" 36
+		"Guardian Turret"
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module" 3
+		"Small Steering Module" 3
+		"Scram Drive"
+
+ship "Heliarch Judicator" "Heliarch Judicator (Repulsor)"
+	outfits
+		"Finisher Pod" 2
+		"Finisher Storage Tube" 3
+		"Finisher Torpedo" 140
+		"Heliarch Repulsor"
+		
+		"Large Reactor Module"
+		"Large Battery Module"
+		"Overcharged Shield Module" 2
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module" 3
+		"Outfits Expansion" 3
+		"Enforcer Riot Staff" 87
+		"Enforcer Confrontation Gear" 42
+		"Guardian Turret" 2
+		
+		"Large Thrust Module"
+		"Small Thrust Module" 3
+		"Large Steering Module" 2
+		"Scram Drive"
+
+ship "Heliarch Judicator" "Heliarch Judicator (Scrappy)"
+	outfits
+		"Bombardment Cannon" 2
+		"Bombardment Turret"
+		
+		"Large Reactor Module"
+		"Small Reactor Module"
+		"Large Battery Module"
+		"Overcharged Shield Module"
+		"Small Shield Module"
+		"Overclocked Repair Module" 3
+		"Cooling Module" 3
+		"Scanning Module"
+		"Outfits Expansion"
+		"Enforcer Riot Staff" 83
+		"Enforcer Confrontation Gear" 33
+		"Guardian Turret"
+		
+		"Large Thrust Module"
+		"Small Thrust Module" 2
+		"Large Steering Module" 2
+		"Small Steering Module" 2
+		"Scram Drive"
+
+
+ship "Heliarch Neutralizer"
+	sprite "ship/heliarch neutralizer"
+	thumbnail "thumbnail/heliarch neutralizer"
+	"administrative cost" 6
+	attributes
+		category "Light Warship"
+		licenses
+			Heliarch
+		"cost" 18847000
+		"shields" 36400
+		"hull" 32800
+		"required crew" 17
+		"bunks" 24
+		"mass" 429
+		"drag" 5.1
+		"heat dissipation" .6
+		"ion protection" .1
+		"scramble protection" .1
+		"fuel capacity" 1000
+		"cargo space" 36
+		"outfit space" 367
+		"weapon capacity" 72
+		"engine capacity" 102
+		weapon
+			"blast radius" 150
+			"shield damage" 1800
+			"hull damage" 900
+			"hit force" 2100
+	outfits
+		"Ion Rain Gun" 4
+		
+		"Small Reactor Module" 2
+		"Small Battery Module" 3
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module" 2
+		"Enforcer Riot Staff" 9
+		"Enforcer Confrontation Gear" 11
+		"Guardian Turret"
+		
+		"Large Thrust Module"
+		"Small Thrust Module" 2
+		"Large Steering Module"
+		"Small Steering Module" 2
+		"Hyperdrive"
+	
+	engine -17 82 .7
+	engine 0 74 1
+	engine 17 82 .7
+	gun -16 -59 "Ion Rain Gun"
+	gun 16 -59 "Ion Rain Gun"
+	gun -22 -57 "Ion Rain Gun"
+	gun 22 -57 "Ion Rain Gun"
+	explode "small explosion" 30
+	explode "medium explosion" 40
+	explode "large explosion" 20
+	"final explode" "final explosion medium" 1
+	description "作为联合体漫漫星疆里见光度最高的制式街头铁骑，“执政官团压制炮舰”从骨子里便是照着精准够用的务实标准造出来的——不求单挑瞬间撕碎敌人，只求咬住压制住任何可疑目标的全部退路、牢牢拖死在战场直到大批主力援兵呼啸合围赶至。"
+
+ship "Heliarch Neutralizer" "Heliarch Neutralizer (Missile)"
+	outfits
+		"Finisher Pod" 2
+		"Finisher Storage Tube" 4
+		"Finisher Torpedo" 160
+
+		"Small Reactor Module"
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module"
+		"Scanning Module" 3
+		"Outfits Expansion"
+		"Enforcer Riot Staff" 8
+		"Enforcer Confrontation Gear" 12
+
+		"Large Thrust Module" 2
+		"Small Thrust Module"
+		"Large Steering Module"
+		"Hyperdrive"
+	
+	gun "Finisher Pod"
+	gun "Finisher Pod"
+	gun
+	gun
+
+ship "Heliarch Neutralizer" "Heliarch Neutralizer (Nimble)"
+	outfits
+		"Ion Rain Gun" 4
+		
+		"Small Reactor Module" 2
+		"Small Battery Module" 2
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module"
+		"Scanning Module" 2
+		"Enforcer Riot Staff" 10
+		"Enforcer Confrontation Gear" 10
+		"Guardian Turret" 2
+		
+		"Large Thrust Module"
+		"Small Thrust Module"
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Hyperdrive"
+
+ship "Heliarch Neutralizer" "Heliarch Neutralizer (Scrappy)"
+	outfits
+		"Bombardment Cannon" 4
+		
+		"Large Reactor Module"
+		"Small Battery Module" 2
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 2
+		"Scanning Module" 2
+		"Enforcer Riot Staff" 11
+		"Enforcer Confrontation Gear" 9
+		"Guardian Turret"
+		
+		"Large Thrust Module"
+		"Small Thrust Module" 2
+		"Large Steering Module" 2
+		"Hyperdrive"
+
+
+ship "Heliarch Punisher"
+	sprite "ship/heliarch punisher"
+	thumbnail "thumbnail/heliarch punisher"
+	"administrative cost" 11
+	attributes
+		category "Heavy Warship"
+		licenses
+			Heliarch
+		"cost" 58487000
+		"shields" 108000
+		"hull" 85000
+		"required crew" 96
+		"bunks" 145
+		"mass" 2030
+		"drag" 21.3
+		"heat dissipation" .35
+		"ion protection" .3
+		"scramble protection" .3
+		"fuel capacity" 600
+		"cargo space" 94
+		"outfit space" 885
+		"weapon capacity" 352
+		"engine capacity" 187
+		weapon
+			"blast radius" 400
+			"shield damage" 4800
+			"hull damage" 2400
+			"hit force" 6000
+	outfits
+		"Ion Rain Gun" 4
+		"Finisher Pod" 2
+		"Finisher Torpedo" 80
+		"Bombardment Turret" 4
+		
+		"Large Reactor Module" 2
+		"Large Battery Module"
+		"Overcharged Shield Module" 2
+		"Overclocked Repair Module" 2
+		"Cooling Module" 4
+		"Scanning Module" 4
+		"Enforcer Riot Staff" 78
+		"Enforcer Confrontation Gear" 44
+		"Guardian Turret" 2
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module" 2
+		"Large Steering Module" 2
+		"Small Steering Module" 3
+		"Hyperdrive"
+	
+	engine -24 184 .6
+	engine 0 187 1.1
+	engine 24 184 .6
+	gun -21 -121 "Ion Rain Gun"
+	gun 21 -121 "Ion Rain Gun"
+	gun -27 -118 "Ion Rain Gun"
+	gun 27 -118 "Ion Rain Gun"
+	gun -43 -43 "Finisher Pod"
+	gun 43 -43 "Finisher Pod"
+	turret -13 -42 "Bombardment Turret"
+	turret 13 -42 "Bombardment Turret"
+	turret 0 -35 "Bombardment Turret"
+	turret 0 164 "Bombardment Turret"
+	explode "small explosion" 20
+	explode "medium explosion" 60
+	explode "large explosion" 40
+	explode "huge explosion" 20
+	"final explode" "final explosion large" 1
+	description "单比绝对体积威压抑或硬钢巅峰爆发输出，固然尚未必能稳压当年所欲抗衡之夸格古战舰一头；偏偏“执政官团惩戒战列舰”胜在全能百搭且顽强抗揍到了令人发指的境地！坊间更盛传执政官团暗地里密藏着一小批当年缴获封存的夸格原装“天矛聚能粒子炮塔”绝密库存——只待生死存亡大战重燃一日，便悉数插上惩戒战列舰的背脊决战苍穹！"
+
+ship "Heliarch Punisher" "Heliarch Punisher (Burst Fire)"
+	outfits
+		"Finisher Maegrolain" 4
+		"Finisher Storage Tube" 4
+		"Finisher Torpedo" 320
+		
+		"Large Reactor Module"
+		"Small Reactor Module"
+		"Large Battery Module"
+		"Overcharged Shield Module" 2
+		"Overclocked Repair Module" 2
+		"Cooling Module" 3
+		"Scanning Module"
+		"Outfits Expansion" 4
+		"Enforcer Riot Staff" 29
+		"Enforcer Confrontation Gear" 113
+		
+		"Large Thrust Module" 3
+		"Small Thrust Module" 2
+		"Large Steering Module" 2
+		"Small Steering Module" 3
+		"Hyperdrive"
+	
+	gun "Finisher Maegrolain"
+	gun "Finisher Maegrolain"
+	gun
+	gun
+	gun "Finisher Maegrolain"
+	gun "Finisher Maegrolain"
+
+ship "Heliarch Punisher" "Heliarch Punisher (Fuel)"
+	outfits
+		"Finisher Pod" 2
+		"Finisher Torpedo" 80
+		"Bombardment Turret" 4
+		
+		"Large Reactor Module" 2
+		"Large Battery Module"
+		"Overcharged Shield Module" 2
+		"Overclocked Repair Module" 2
+		"Cooling Module" 4
+		"Scanning Module" 4
+		"Fuel Module" 4
+		"Enforcer Riot Staff" 160
+		"Enforcer Confrontation Gear" 150
+		"Guardian Turret"
+	
+		"Large Thrust Module" 2
+		"Small Thrust Module" 2
+		"Large Steering Module" 2
+		"Small Steering Module" 2
+		"Jump Drive"
+
+ship "Heliarch Punisher" "Heliarch Punisher (Interdicting)"
+	outfits
+		"Bombardment Cannon" 4
+		"Finisher Pod" 2
+		"Finisher Torpedo" 80
+		"Heliarch Attractor" 2
+		"Heliarch Repulsor"
+		"Bombardment Turret"
+		
+		"Large Reactor Module" 2
+		"Small Battery Module" 3
+		"Overcharged Shield Module" 2
+		"Overclocked Repair Module" 2
+		"Cooling Module" 4
+		"Scanning Module" 4
+		"Enforcer Riot Staff" 80
+		"Enforcer Confrontation Gear" 42
+		"Guardian Turret"
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module" 3
+		"Large Steering Module" 2
+		"Small Steering Module" 2
+		"Hyperdrive"
+	
+	gun "Bombardment Cannon"
+	gun "Bombardment Cannon"
+	gun "Bombardment Cannon"
+	gun "Bombardment Cannon"
+	gun "Finisher Pod"
+	gun "Finisher Pod"
+	turret "Heliarch Attractor"
+	turret "Heliarch Attractor"
+	turret "Heliarch Repulsor"
+	turret "Bombardment Turret"
+
+ship "Heliarch Punisher" "Heliarch Punisher (Ions)"
+	outfits
+		"Ion Hail Turret" 4
+		"Ion Rain Gun" 6
+
+		"Large Reactor Module" 2
+		"Small Reactor Module"
+		"Large Battery Module"
+		"Overcharged Shield Module" 3
+		"Overclocked Repair Module" 3
+		"Cooling Module" 5
+		"Scanning Module" 4
+		"Outfits Expansion" 2
+		"Enforcer Riot Staff" 96
+		"Enforcer Confrontation Gear" 48
+		"Guardian Turret"
+
+		"Large Thrust Module" 3
+		"Large Steering Module" 2
+		"Small Steering Module" 3
+		"Hyperdrive"
+
+ship "Heliarch Punisher" "Heliarch Punisher (Missile)"
+	outfits
+		"Finisher Pod" 6
+		"Finisher Torpedo" 240
+		"Heliarch Repulsor"
+		
+		"Large Reactor Module" 2
+		"Small Battery Module" 3
+		"Overcharged Shield Module" 3
+		"Overclocked Repair Module" 2
+		"Cooling Module" 4
+		"Scanning Module" 4
+		"Outfits Expansion" 2
+		"Enforcer Riot Staff" 85
+		"Enforcer Confrontation Gear" 40
+		"Guardian Turret" 2
+		
+		"Large Thrust Module" 4
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Hyperdrive"
+	
+	turret
+	turret
+	turret "Heliarch Repulsor"
+	turret
+
+ship "Heliarch Punisher" "Heliarch Punisher (Pure Finishers)"
+	outfits
+		"Finisher Pod" 6
+		"Finisher Storage Tube" 21
+		"Finisher Torpedo" 660
+
+		"Large Reactor Module"
+		"Overcharged Shield Module"
+		"Overclocked Repair Module"
+		"Cooling Module" 4
+		"Scanning Module" 4
+		"Outfits Expansion" 4
+		"Enforcer Riot Staff" 71
+		"Enforcer Confrontation Gear" 40
+		"Guardian Turret"
+
+		"Large Thrust Module" 4
+		"Small Thrust Module"
+		"Large Steering Module" 2
+		"Hyperdrive"
+
+ship "Heliarch Punisher" "Heliarch Punisher (Scrappy)"
+	outfits
+		"Bombardment Cannon" 6
+		"Bombardment Turret" 4
+		
+		"Large Reactor Module" 2
+		"Small Reactor Module"
+		"Large Battery Module"
+		"Overcharged Shield Module" 2
+		"Overclocked Repair Module" 3
+		"Cooling Module" 5
+		"Scanning Module" 4
+		"Outfits Expansion" 3
+		"Enforcer Riot Staff" 77
+		"Enforcer Confrontation Gear" 45
+		"Guardian Turret" 2
+		
+		"Large Thrust Module" 2
+		"Small Thrust Module"
+		"Large Steering Module" 4
+		"Small Steering Module" 2
+		"Hyperdrive"
+
+
+ship "Heliarch Pursuer"
+	sprite "ship/heliarch pursuer"
+	thumbnail "thumbnail/heliarch pursuer"
+	"administrative cost" 0
+	attributes
+		category "Fighter"
+		licenses
+			Heliarch
+		"cost" 1029000
+		"shields" 2200
+		"hull" 1600
+		"required crew" 1
+		"bunks" 1
+		"mass" 31
+		"drag" 0.8
+		"heat dissipation" 0.99
+		"outfit space" 105
+		"weapon capacity" 19
+		"engine capacity" 36
+		weapon
+			"blast radius" 15
+			"shield damage" 150
+			"hull damage" 200
+			"hit force" 350
+	outfits
+		"Ion Rain Gun"
+		
+		"Large Collector Module"
+		"Small Collector Module" 2
+		"Small Battery Module"
+		"Small Shield Module"
+		"Small Repair Module"
+		
+		"Small Steering Module" 2
+		"Small Thrust Module" 2
+	
+	engine 0 34.5
+	engine 7 33.5
+	engine -7 33.5
+	gun 0 -35.5
+	explode "tiny explosion" 20
+	explode "small explosion" 10
+	description "偶或遇上哪位在空战全息模拟舱里杀出惊艳战绩的军校天之骄子，执政官学院教官便会破例赐予他独驾单舰纵横试飞的殊荣——那正是娇小敏捷的“执政官团追猎护卫舰”。"
+	description "	单论抗打击能力固然算不得联合体舰载战斗机群中最皮糙肉厚的一员，偏偏这套出自基梅克鬼才工匠之手的小巧机体制造成本极其平易近人，更夸张的是全速狂飙起来居然连联合体任何一条现役星舰都只能望其尾焰生叹！"
+	description "	护卫舰载机机体狭小未装超空间跃迁引擎——除非你的随行主舰队里配有专门挂载舰载战机的航母停泊甲板，否则决无法直接携带此类机艇远航跃迁。"
+
+ship "Heliarch Pursuer" "Heliarch Pursuer (Scrappy)"
+	outfits
+		"Bombardment Cannon"
+		
+		"Large Collector Module"
+		"Small Collector Module" 3
+		"Small Battery Module"
+		"Small Shield Module"
+		"Small Repair Module"
+		
+		"Small Thrust Module" 2
+		"Small Steering Module" 2
+
+
+ship "Heliarch Rover"
+	sprite "ship/heliarch rover"
+	thumbnail "thumbnail/heliarch rover"
+	"administrative cost" 0
+	attributes
+		category "Fighter"
+		licenses
+			Heliarch
+		"cost" 1238000
+		"shields" 3300
+		"hull" 3100
+		"required crew" 1
+		"bunks" 1
+		"mass" 37
+		"drag" 1.19
+		"heat dissipation" .96
+		"outfit space" 125
+		"weapon capacity" 24
+		"engine capacity" 32
+		weapon
+			"blast radius" 15
+			"shield damage" 150
+			"hull damage" 200
+			"hit force" 350
+	outfits
+		"Bombardment Cannon" 2
+		
+		"Large Collector Module"
+		"Small Battery Module" 2
+		"Small Cogeneration Module"
+		"Small Shield Module"
+		"Small Repair Module" 3
+		
+		"Small Thrust Module" 2
+		"Small Steering Module" 2
+	
+	engine 7 28
+	engine -7 28
+	gun 5 -30
+	gun -5 -30
+	explode "tiny explosion" 25
+	explode "small explosion" 15
+	description "作为联合体兵工史册上破天荒首款自主研发之正统重型护航战机，“执政官团巡弋艇”性能极其扎实均衡、皮实百搭，直至今日依然在执政官团各常规驻防中队里身居不可或缺的铁杆主力之席。"
+	description "	护卫舰载机机体狭小未装超空间跃迁引擎——除非你的随行主舰队里配有专门挂载舰载战机的航母停泊甲板，否则决无法直接携带此类机艇远航跃迁。"
+
+ship "Heliarch Rover" "Heliarch Rover (Ions)"
+	outfits
+		"Ion Rain Gun"
+		
+		"Large Collector Module"
+		"Small Collector Module" 3
+		"Small Battery Module"
+		"Small Shield Module"
+		"Large Repair Module"
+		
+		"Small Thrust Module" 2
+		"Small Steering Module" 2
+
+
+ship "Heliarch Stalker"
+	sprite "ship/heliarch stalker"
+	thumbnail "thumbnail/heliarch stalker"
+	"administrative cost" 0
+	attributes
+		category "Fighter"
+		licenses
+			Heliarch
+		"cost" 1358000
+		"shields" 5700
+		"hull" 5200
+		"required crew" 1
+		"bunks" 2
+		"mass" 101
+		"drag" 2.3
+		"heat dissipation" 0.59
+		"outfit space" 133
+		"weapon capacity" 43
+		"engine capacity" 16
+		weapon
+			"blast radius" 15
+			"shield damage" 150
+			"hull damage" 200
+			"hit force" 350
+	outfits
+		"Ion Hail Turret"
+		
+		"Large Collector Module"
+		"Small Collector Module"
+		"Small Battery Module"
+		"Large Shield Module"
+		"Large Repair Module"
+		
+		"Small Steering Module"
+		"Small Thrust Module"
+	
+	engine 0 40 .8
+	turret 0 -1.5
+	explode "tiny explosion" 25
+	explode "small explosion" 15
+	description "单看这娇小个头谁也料不到，“执政官团潜行侦察舰”腹内竟暗藏着近乎令人骇异的抗摧毁韧度！这副袖珍移动铜墙铁壁足以硬吃下远超常理之狂轰滥炸而不散架、甚至还能在激战余波里比大型战舰更早喘过气恢复战力——唯独为此付出的些许尴尬代价，便是那慢吞吞实在算不上灵便的航速与笨重回转。"
+	description "	护卫舰载机机体狭小未装超空间跃迁引擎——除非你的随行主舰队里配有专门挂载舰载战机的航母停泊甲板，否则决无法直接携带此类机艇远航跃迁。"
+
+ship "Heliarch Stalker" "Heliarch Stalker (Scrappy)"
+	outfits
+		"Bombardment Turret"
+		
+		"Small Reactor Module"
+		"Small Battery Module"
+		"Small Shield Module"
+		"Small Repair Module" 2
+		"Cooling Module"
+		
+		"Small Thrust Module"
+		"Small Steering Module"
+
+
+ship "Kimek Briar"
+	sprite "ship/kimek briar"
+	thumbnail "thumbnail/kimek briar"
+	"administrative cost" 1
+	attributes
+		category "Transport"
+		licenses
+			Coalition
+		"cost" 1532000
+		"shields" 3600
+		"hull" 1700
+		"required crew" 3
+		"bunks" 38
+		"mass" 286
+		"drag" 4.8
+		"heat dissipation" .6
+		"fuel capacity" 700
+		"cargo space" 23
+		"outfit space" 245
+		"weapon capacity" 89
+		"engine capacity" 60
+		weapon
+			"blast radius" 34
+			"shield damage" 340
+			"hull damage" 170
+			"hit force" 510
+	outfits
+		"Small Collector Module" 2
+		"Small Battery Module" 2
+		"Small Shield Module" 2
+		
+		"Large Thrust Module"
+		"Large Reverse Module"
+		"Large Steering Module"
+		"Hyperdrive"
+		
+	engine -12 85 .5
+	engine 0 89 1.2
+	engine 12 85 .5
+	gun -10 -52
+	gun 10 -52
+	turret 0 -14
+	explode "tiny explosion" 5
+	explode "small explosion" 20
+	explode "medium explosion" 5
+	"final explode" "final explosion medium"
+	description "仗着总人口数竟然稳超萨里德、蛛族两国联手总和整整两倍有余的庞大基数，忙碌奔波的基梅克文明简直无时无刻不陷在渴求大批高载客量远航运兵级大客轮的饥渴之中。"
+
+ship "Kimek Briar" "Kimek Briar (Miner)"
+	outfits
+		"MCS Extractor" 2
+		
+		"Small Cogeneration Module" 2
+		"Small Collector Module" 3
+		"Small Battery Module" 2
+		"Small Shield Module" 2
+		
+		"Large Thrust Module"
+		"Large Reverse Module"
+		"Large Steering Module"
+		"Hyperdrive"
+
+ship "Kimek Spire"
+	sprite "ship/kimek spire"
+	thumbnail "thumbnail/kimek spire"
+	"administrative cost" 5
+	attributes
+		category "Space Liner"
+		licenses
+			Coalition
+		"cost" 9375000
+		"shields" 14200
+		"hull" 4900
+		"required crew" 19
+		"bunks" 296
+		"mass" 1152
+		"drag" 13
+		"heat dissipation" .39
+		"fuel capacity" 800
+		"cargo space" 70
+		"outfit space" 489
+		"weapon capacity" 256
+		"engine capacity" 129
+		weapon
+			"blast radius" 140
+			"shield damage" 1400
+			"hull damage" 700
+			"hit force" 2100
+	outfits
+		"Large Collector Module"
+		"Small Collector Module"
+		"Large Battery Module"
+		"Large Shield Module"
+		"Small Shield Module"
+		
+		"Large Thrust Module" 2
+		"Large Reverse Module" 2
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Hyperdrive"
+		
+	engine -22 221 .6
+	engine -10 219 .8
+	engine 10 219 .8
+	engine 22 221 .6
+	gun -14 -183
+	gun 14 -183
+	turret 0 -153
+	turret 0 -43
+	turret -42 131
+	turret 42 131
+	explode "small explosion" 10
+	explode "medium explosion" 30
+	explode "large explosion" 20
+	explode "huge explosion" 5
+	"final explode" "final explosion large"
+	description "号称联合体宇航民用客运载量天花板之王的“基梅克尖塔大型邮轮”，一趟足以惊人塞下将近三百号旅人一同远行……当然前提条件是你受得了钻进那些几乎纯粹拿基梅克体格标准量身抠出来的狭小鸽子笼铺位！对高大萨里德客商而言绝大部分走廊矮得根本直不起腰背；至于对长足舒展的蛛族游客来说，睡床更是短窄得八条腿怎么蜷都叫苦不迭。"
+
+ship "Kimek Spire" "Kimek Spire (Miner)"
+	outfits
+		"MCS Extractor" 2
+		
+		"Large Cogeneration Module"
+		"Large Collector Module"
+		"Large Battery Module"
+		"Small Collector Module" 2
+		"Large Shield Module"
+		"Small Shield Module"
+		
+		"Large Thrust Module" 2
+		"Large Reverse Module" 2
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Hyperdrive"
+
+ship "Kimek Thistle"
+	sprite "ship/kimek thistle"
+	thumbnail "thumbnail/kimek thistle"
+	"administrative cost" 3
+	attributes
+		category "Transport"
+		licenses
+			Coalition
+		"cost" 2904000
+		"shields" 7500
+		"hull" 2800
+		"required crew" 7
+		"bunks" 78
+		"mass" 506
+		"drag" 8.1
+		"heat dissipation" .5
+		"fuel capacity" 700
+		"cargo space" 32
+		"outfit space" 321
+		"weapon capacity" 118
+		"engine capacity" 87
+		weapon
+			"blast radius" 60
+			"shield damage" 600
+			"hull damage" 300
+			"hit force" 900
+	outfits
+		"Large Collector Module"
+		"Small Battery Module"
+		"Small Shield Module" 3
+		
+		"Large Thrust Module"
+		"Large Reverse Module"
+		"Small Thrust Module" 2
+		"Small Reverse Module" 2
+		"Large Steering Module"
+		"Small Steering Module"
+		"Hyperdrive"
+		
+	engine -13 120 .7
+	engine 0 123 1
+	engine 13 120 .7
+	gun -11 -92
+	gun 11 -92
+	turret -13 3
+	turret 13 3
+	explode "small explosion" 10
+	explode "medium explosion" 30
+	explode "large explosion" 10
+	"final explode" "final explosion medium"
+	description "偏生生性极爱集群远游蹿门子的基梅克人自己丝毫不觉遭罪，大伙甚至乐呵呵甘愿挤在如此规模巨轮里漂泊消磨好几个月长途时光——漫漫星航散伙靠岸之时，整船几百号乘客往往早就熟络抱团成了一个密不可分的小小微型共同体社区。"
+
+ship "Kimek Thistle" "Kimek Thistle (Miner)"
+	outfits
+		"MCS Extractor" 2
+		
+		"Large Collector Module"
+		"Small Cogeneration Module" 2
+		"Small Collector Module"
+		"Small Battery Module" 2
+		"Small Shield Module" 3
+		
+		"Large Thrust Module"
+		"Large Reverse Module"
+		"Large Steering Module"
+		"Small Thrust Module" 2
+		"Small Reverse Module" 2
+		"Small Steering Module"
+		"Hyperdrive"
+
+ship "Kimek Thistle" "Kimek Thistle (Torpedoes)"
+	outfits
+		"Hyperdrive"
+		"Small Shield Module" 2
+		"Small Repair Module" 2
+		"Cooling Module" 2
+		"Small Thrust Module" 2
+		"Small Steering Module"
+		"Large Thrust Module"
+		"Small Battery Module"
+		"Large Steering Module"
+		"Heavy Anti-Missile Turret"
+		"Torpedo Launcher" 2
+		Torpedo 60
+		"Breeder Reactor"
+
+ship "Kimek Thorn"
+	sprite "ship/kimek thorn"
+	thumbnail "thumbnail/kimek thorn"
+	"administrative cost" 1
+	attributes
+		category "Transport"
+		licenses
+			Coalition
+		"cost" 440000
+		"shields" 1400
+		"hull" 800
+		"required crew" 1
+		"bunks" 10
+		"mass" 90
+		"drag" 1.9
+		"heat dissipation" .77
+		"fuel capacity" 600
+		"cargo space" 13
+		"outfit space" 133
+		"weapon capacity" 40
+		"engine capacity" 38
+		weapon
+			"blast radius" 14
+			"shield damage" 140
+			"hull damage" 70
+			"hit force" 210
+	outfits
+		"Small Collector Module"
+		"Small Battery Module"
+		"Small Shield Module"
+		
+		"Small Thrust Module" 2
+		"Small Reverse Module" 2
+		"Small Steering Module" 2
+		"Hyperdrive"
+		
+	engine -8 41 .7
+	engine 0 43 1
+	engine 8 41 .7
+	gun -8 -23
+	gun 8 -23
+	explode "tiny explosion" 10
+	explode "small explosion" 5
+	"final explode" "final explosion small"
+	description "造型短小精悍的“基梅克芒刺快艇”，恰恰充当了基梅克星海版万能摆渡穿梭艇！凭籍极其灵巧的身段及爽快飙速能力，它在整片联合体各大小港湾轨道间几乎无处不在，专跑母舰接驳转客与地表升空短驳微循环。"
+
+ship "Kimek Thorn" "Kimek Thorn (Miner)"
+	outfits
+		"MCS Extractor" 2
+		
+		"Small Cogeneration Module" 2
+		"Small Collector Module"
+		"Small Battery Module"
+		"Small Shield Module"
+		
+		"Small Thrust Module" 2
+		"Small Steering Module" 2
+		"Hyperdrive"
+
+
+ship "Saryd Runabout"
+	sprite "ship/saryd runabout"
+	thumbnail "thumbnail/saryd runabout"
+	"administrative cost" 1
+	attributes
+		category "Transport"
+		licenses
+			Coalition
+		"cost" 942000
+		"shields" 2000
+		"hull" 1400
+		"required crew" 2
+		"bunks" 14
+		"mass" 190
+		"drag" 3.2
+		"heat dissipation" .61
+		"fuel capacity" 400
+		"cargo space" 46
+		"outfit space" 172
+		"weapon capacity" 44
+		"engine capacity" 42
+		weapon
+			"blast radius" 22
+			"shield damage" 220
+			"hull damage" 110
+			"hit force" 330
+	outfits
+		"Small Collector Module" 2
+		"Small Battery Module"
+		"Small Shield Module"
+		
+		"Small Thrust Module" 2
+		"Small Reverse Module" 2
+		"Small Steering Module" 3
+		"Hyperdrive"
+		
+	engine -14 52 1
+	engine 14 52 1
+	gun -21 -4
+	gun 21 -4
+	explode "tiny explosion" 10
+	explode "small explosion" 10
+	"final explode" "final explosion small"
+	description "萨里德文化骨子里奇异地同时兼重独处清修与守望互助——正因如此，哪怕他们族中最袖珍轻便的星海民船也硬性规定必须由双人搭档方能协同起飞！寻常岁月里，常可见一名落单萨里德商贩热情邀约一位基梅克或蛛族老友共任副驾，借长途联航悄然缔结一段段跨种族深厚挚友之谊。"
+
+ship "Saryd Runabout" "Saryd Runabout (Miner)"
+	outfits
+		"MCS Extractor" 2
+		
+		"Small Cogeneration Module" 2
+		"Small Collector Module" 3
+		"Small Battery Module" 2
+		"Small Shield Module"
+		
+		"Small Thrust Module" 2
+		"Small Steering Module" 3
+		"Hyperdrive"
+
+ship "Saryd Sojourner"
+	sprite "ship/saryd sojourner"
+	thumbnail "thumbnail/saryd sojourner"
+	"administrative cost" 5
+	attributes
+		category "Utility"
+		licenses
+			Coalition
+		"cost" 11075000
+		"shields" 13000
+		"hull" 7700
+		"required crew" 17
+		"bunks" 101
+		"mass" 1304
+		"drag" 20
+		"heat dissipation" .33
+		"fuel capacity" 800
+		"cargo space" 312
+		"outfit space" 568
+		"weapon capacity" 202
+		"engine capacity" 156
+		weapon
+			"blast radius" 200
+			"shield damage" 2000
+			"hull damage" 1000
+			"hit force" 3000
+	outfits
+		"Large Collector Module"
+		"Small Collector Module" 3
+		"Large Battery Module"
+		"Large Shield Module"
+		"Small Repair Module" 2
+		
+		"Large Thrust Module" 2
+		"Large Reverse Module" 2
+		"Small Thrust Module" 3
+		"Small Reverse Module" 3
+		"Large Steering Module" 2
+		"Small Steering Module"
+		"Hyperdrive"
+		
+	engine -24 176 .6
+	engine -11 181 .8
+	engine 11 181 .8
+	engine 24 176 .6
+	gun -23 -104
+	gun 23 -104
+	turret -17 -104
+	turret 17 -104
+	turret 0 -96
+	turret 0 157
+	explode "small explosion" 20
+	explode "medium explosion" 30
+	explode "large explosion" 10
+	explode "huge explosion" 10
+	"final explode" "final explosion large"
+	description "当年联合体同夸格族爆发起第一轮血火抗争之际，萨里德一族其实早已经在群星间纵横航行逾越一万地球载之久、所掌握的宇航底座工艺远远甩开基梅克与蛛族不知多少代——彼时形同今日“萨里德旅者重货舰”这般体型规制的宏伟巨舰，恰恰便是整个联合体起义军手中敢与霸主叫板的头号主力战列舰！"
+
+ship "Saryd Sojourner" "Saryd Sojourner (Miner)"
+	outfits
+		"MCS Extractor" 2
+		
+		"Large Cogeneration Module"
+		"Large Collector Module"
+		"Large Battery Module"
+		"Small Cogeneration Module"
+		"Small Collector Module" 3
+		"Small Battery Module" 2
+		"Large Shield Module"
+		"Small Repair Module" 2
+		
+		"Large Thrust Module" 2
+		"Large Reverse Module" 2
+		"Large Steering Module" 2
+		"Small Thrust Module" 3
+		"Small Reverse Module" 3
+		"Small Steering Module"
+		"Hyperdrive"
+
+ship "Saryd Sojourner" "Saryd Sojourner (Bombardments)"
+	outfits
+		"Hyperdrive"
+		"Bombardment Turret" 3
+		"Ion Rain Gun" 2
+		"Large Reactor Module"
+		"Small Battery Module"
+		"Large Battery Module" 2
+		"Cooling Module" 3
+		"Small Thrust Module" 3
+		"Large Thrust Module" 2
+		"Small Steering Module" 2
+		"Large Steering Module" 2
+		"Overclocked Repair Module"
+		"Overcharged Shield Module"
+
+ship "Saryd Traveler"
+	sprite "ship/saryd traveler"
+	thumbnail "thumbnail/saryd traveler"
+	"administrative cost" 3
+	attributes
+		category "Utility"
+		licenses
+			Coalition
+		"cost" 3385000
+		"shields" 6500
+		"hull" 4000
+		"required crew" 10
+		"bunks" 54
+		"mass" 676
+		"drag" 7.7
+		"heat dissipation" .43
+		"fuel capacity" 600
+		"cargo space" 164
+		"outfit space" 466
+		"weapon capacity" 177
+		"engine capacity" 79
+		"asteroid scan power" 36
+		"atmosphere scan" 100
+		weapon
+			"blast radius" 72
+			"shield damage" 720
+			"hull damage" 360
+			"hit force" 1080
+	outfits
+		"Small Collector Module" 3
+		"Small Battery Module" 2
+		"Small Shield Module" 2
+		"Small Repair Module"
+		
+		"Large Thrust Module"
+		"Large Reverse Module"
+		"Small Thrust Module"
+		"Small Reverse Module"
+		"Large Steering Module"
+		"Small Steering Module"
+		"Hyperdrive"
+		
+	engine -30 87 .7
+	engine -21 86 .7
+	engine 21 86 .7
+	engine 30 87 .7
+	gun -32 -18
+	gun 32 -18
+	gun -22 -18
+	gun 22 -18
+	turret -41 9
+	turret 41 9
+	explode "small explosion" 30
+	explode "medium explosion" 20
+	explode "large explosion" 10
+	"final explode" "final explosion medium"
+	description "早在好几千年前萨里德先贤尚在埋头挨个测绘普查联合体每一颗行星的奇异物候生态之时，最早的“萨里德行者多用途舰”原本是当作全能科学探测船设计问世的。时至今日，依然有大把骨子里向往苍穹放牧的萨里德公社族群拒绝在任何固定陆地星球扎根建城，干脆世世代代以整艘行者舰为共同家园，拖家带口漫无目的地在浩瀚星海间逐星游牧。"
+
+ship "Saryd Traveler" "Saryd Traveler (Miner)"
+	outfits
+		"MCS Extractor" 4
+		
+		"Large Cogeneration Module"
+		"Small Collector Module" 3
+		"Small Battery Module" 3
+		"Small Shield Module" 2
+		"Small Repair Module"
+		
+		"Large Thrust Module"
+		"Large Reverse Module"
+		"Large Steering Module"
+		"Small Thrust Module"
+		"Small Reverse Module"
+		"Small Steering Module"
+		"Hyperdrive"
+
+ship "Saryd Visitor"
+	sprite "ship/saryd visitor"
+	thumbnail "thumbnail/saryd visitor"
+	"administrative cost" 2
+	attributes
+		category "Transport"
+		licenses
+			Coalition
+		"cost" 1982000
+		"shields" 4000
+		"hull" 2400
+		"required crew" 5
+		"bunks" 32
+		"mass" 418
+		"drag" 5.5
+		"heat dissipation" .52
+		"fuel capacity" 400
+		"cargo space" 108
+		"outfit space" 320
+		"weapon capacity" 90
+		"engine capacity" 57
+		weapon
+			"blast radius" 42
+			"shield damage" 420
+			"hull damage" 210
+			"hit force" 630
+	outfits
+		"Small Collector Module" 2
+		"Small Battery Module" 2
+		"Small Shield Module"
+		"Small Repair Module"
+		
+		"Small Thrust Module" 3
+		"Small Reverse Module" 3
+		"Large Steering Module"
+		"Hyperdrive"
+		
+	engine -23 75 .6
+	engine -11 78 .8
+	engine 11 78 .8
+	engine 23 75 .6
+	gun -15 -51
+	gun 15 -51
+	turret 0 26
+	explode "tiny explosion" 20
+	explode "small explosion" 30
+	explode "medium explosion" 5
+	"final explode" "final explosion medium"
+	description "不同于另两族习惯死盯纯粹运人或纯粹装货走了两个极端，萨里德工程师更偏爱把自家飞船调校得方方面面平衡实用、八面玲珑。“萨里德访客轻型运输舰”恰是其中典型代表——干惯这一行的老机组船员，每逢新一周启航多半都摸不准这趟究竟是拉旅客还是拉矿石。"
+
+ship "Saryd Visitor" "Saryd Visitor (Miner)"
+	outfits
+		"MCS Extractor" 2
+		
+		"Small Cogeneration Module" 2
+		"Small Collector Module" 4
+		"Small Battery Module" 2
+		"Small Shield Module"
+		"Small Repair Module"
+		
+		"Large Steering Module"
+		"Small Thrust Module" 3
+		"Small Reverse Module" 3
+		"Hyperdrive"
