@@ -1,0 +1,673 @@
+# Copyright (c) 2023 by Azure
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+# Systems:
+
+outfit "Radiative Lamina"
+	plural "Radiative Laminae"
+	category "Systems"
+	series "Special Systems"
+	index 07010
+	cost 120000
+	thumbnail "outfit/radiative lamina"
+	"mass" 12
+	"anchor point" -1
+	"heat dissipation" 0.3
+	"solar heat" 3
+	description "这套模块化石墨烯微通道散热片可紧贴舰船外壳共形安装，显著增强废热向真空辐射排散的能力。由于辐射散热功率随排热温度的升高而剧增，‘辐射薄片散热阵’在高热工况下运行的舰船上效率尤为卓著。"
+	description "	这种轻薄阵片巧妙利用了绝大多数阿夫吉舰船外部预留的专用外挂接点，因此装机时完全不占用任何舰内设备空间；但相应的代价是，裸露在外的漆黑共形涂层也会使船体吸收更多来自附近恒星的辐射热能。"
+
+
+outfit "Concealment Lamina"
+	plural "Concealment Laminae"
+	category "Systems"
+	series "Special Systems"
+	index 07020
+	licenses
+		"Twilight Guard"
+	cost 3000000
+	thumbnail "outfit/concealment lamina"
+	"mass" 6
+	"anchor point" -1
+	"scan interference" 6
+	"radar jamming" 12
+	"optical jamming" 1.2
+	"solar heat" 6
+	description "由量子点相控阵天线逐分子精密生长而成的特种共形薄膜，能精准干扰并压制一切企图探测或扫描舰船的雷达与传感束。全阵协同运作时，它还能从更远距离外致盲或诱偏来袭导弹的导引头。然而维持此等量子点密度不仅造价高昂，还会大幅增加飞船在恒星光照下吸收的热量。"
+	description "	这种轻薄阵片巧妙利用了绝大多数阿夫吉舰船外部预留的专用外挂接点，因此装机时完全不占用任何舰内设备空间；但相应的代价是，裸露在外的漆黑共形涂层也会使船体吸收更多来自附近恒星的辐射热能。"
+
+
+outfit "Magnetic Scoop"
+	category "Systems"
+	series "Ramscoops"
+	index 07010
+	cost 720000
+	thumbnail "outfit/magnetic scoop"
+	"mass" 9
+	"outfit space" -9
+	"ramscoop" 6
+	"fuel generation" 0.03
+	"energy consumption" 1.2
+	"solar heat" 2.4
+	description "对于阿夫吉而言，舰载燃料与推进工质的可靠自持供应始终是生死攸关的头等大事。早在超空间引擎尚未发明的年代，电磁冲压吸氢勺便赋予了远航舰船超越常规极限的惊人续航力，使其得以横跨昔日绝不可能征服的星际荒原。时至超光速航行已成常态的今天，冲压勺的价值依然分毫未减——借此阿夫吉舰队方能畅通穿梭于无数根本无缘修筑燃料加注站的偏远星路之间。"
+	description "	一组高功率激光器首先电离飞船周围的稀薄星际介质，从而协助‘磁约束冲压勺’额外捕集并压缩远超自然太阳风通量的电离粒子流。即便面对太阳风中氘含量极其贫瘠的恒星，舰船依然能保持稳定充沛的燃料入账。只是那组高能电离激光阵功耗颇为可观，压缩等离子体亦会带来相当的热负荷。"
+
+
+outfit "Plasmadyne Scoop"
+	category "Systems"
+	series "Ramscoops"
+	index 07020
+	cost 30000000
+	thumbnail "outfit/plasmadyne scoop"
+	"mass" 60
+	"outfit space" -120
+	"gun ports" -1
+	"spinal mount" -1
+	"ramscoop" 90
+	"fuel generation" 0.6
+	"energy consumption" 9
+	"solar heat" 9
+	"drag" 3
+	weapon
+		"hardpoint sprite" "hardpoint/plasmadyne scoop"
+	description "‘等离子磁体冲压勺’以无与伦比的虚拟磁捕集截面积，赋予舰船近乎无穷无尽的采氢效率。它借助一对垂直于太阳风掠过方向的超导线圈输入相位差交变电流，在虚空弥漫的稀薄等离子体中激发初始磁场；该磁场进而拖动自由电子形成直径动辄数百公里之巨的虚电流大环，借此感生出规模惊人的准静磁场。"
+	description "	这圈由太空等离子体自身托举出的无形磁网，其捕获半径远远超越任何实体超导导线盘卷所能企及的极限，还让星舰彻底省下了背负巨型超导绕组所需的惊人死重。不过维系激发电流依然消耗可观电力，而庞大磁帆与星际介质等离子体的剧烈交互亦会产生不可忽视的气动阻力。"
+
+
+outfit "Deuterium Slush Tank"
+	category "Systems"
+	series "Fuel"
+	index 07010
+	cost 240000
+	thumbnail "outfit/deuterium slush tank"
+	"mass" 3
+	"outfit space" -12
+	"fuel capacity" 300
+	"energy consumption" 0.6
+	"heat generation" 0.6
+	description "这套轻量级压力容器以‘氘冰浆（液态氘与固相氘冰晶混合的流体浆料）’形态高密度储藏可观的超空间燃料。此工艺令储氢密度突破常规极限，但维系‘零蒸发’恒温所需的深冷制冷机亦需持续消耗少许电能泵走渗透入罐的漏热。"
+
+
+outfit "Cryogenic Deuterium Tank"
+	category "Systems"
+	series "Fuel"
+	index 07020
+	cost 120000
+	thumbnail "outfit/cryogenic deuterium tank"
+	"mass" 12
+	"outfit space" -6
+	"cargo space" -30
+	"fuel capacity" 600
+	description "这座专门隔绝漏热的低温高压罐体旨在满足大宗超空间燃料的长途运输之需。尽管单位体积能效略逊于精致的氘冰浆槽，但它被刻意设计为可直接塞进货舱格子之中而不挤占核心功能系统空间，令运输船得以一次并排塞满多组罐体却无需配套复杂深冷机群。"
+
+
+outfit "Heatsink Partition"
+	category "Systems"
+	series "Fuel"
+	index 07030
+	cost 60000
+	thumbnail "outfit/heatsink partition"
+	"mass" 9
+	"outfit space" -3
+	"fuel capacity" -100
+	"heat capacity" 240
+	description "这套极轻量级改装件利用一面耐温绝热膜片将部分燃料箱划出独立隔腔，随后灌入具备极高比热容的氢化锂纳米流体，供全舰液冷管路盘绕其旁换热。作为纯粹的蓄热热沉，它本身并不直接向太空排热，却能让舰船在极端高负载下从容熬过暂时的热量峰涌而保住安全温区。"
+
+
+outfit "Multispectral Scanner"
+	category "Systems"
+	series "Scanners"
+	index 07010
+	cost 360000
+	thumbnail "outfit/multispectral scanner"
+	"mass" 6
+	"outfit space" -12
+	"tactical scan power" 144
+	"energy consumption" 0.45
+	"heat generation" 1.8
+	description "一套集大成的综合感测仪阵：将主动相控阵扫描雷达、红外/光学/紫外全波段复合望远镜、半导体伽马射线探头阵以及一束氦-3中子计数管尽数浓缩于同一舱体。借助这般全谱段侦测眼力，无论来敌如何隐匿行迹，皆可在超远距外一举被捕获、定距并死死锁定航迹。"
+	description "	为榨出探测元件的极致灵敏度，阵内核心超导探测器必须借助超低温热泵被持续制冷至数微开尔文级别。维持这片接近绝对零度深寒所需的热泵能耗惊人，同时还会向外排出数量不容忽视的废热。"
+
+
+outfit "Spectrometer Array"
+	category "Systems"
+	series "Scanners"
+	index 07020
+	cost 450000
+	thumbnail "outfit/spectrometer array"
+	"mass" 9
+	"outfit space" -18
+	"outfit scan power" 72
+	"outfit scan efficiency" 18
+	"cargo scan power" 72
+	"cargo scan efficiency" 18
+	"asteroid scan power" 90
+	"atmosphere scan" 90
+	"energy consumption" 0.12
+	description "这组光谱分析仪阵可精确解构物质特征光谱线以反推目标成分。对付小行星时，只需用一束小激光打下一缕表层气化微粒便可秒测矿脉构成；惜乎面对装有能量护盾的战舰，激光烧蚀法便无从触及内部装具了。"
+	description "	惜乎此类光谱仪虽精于测定物质的元素构成与基本理化参数，可一旦企图透过外壳与数据推演敌人深层功能模块与货舱清单，庞大的光谱解算量便会拖慢整套扫描流程。"
+
+
+outfit "Diffuse Deflector"
+	category "Systems"
+	series "Shields"
+	index 07010
+	cost 450000
+	thumbnail "outfit/diffuse deflector"
+	"mass" 48
+	"outfit space" -48
+	"energy capacity" 14400
+	"delayed shield generation" 0.6
+	"delayed shield energy" 1.8
+	"delayed shield heat" 4.8
+	"shield delay" 3
+	description "阿夫吉文明历史上从未独立摸索出能量护盾原理——真正敲开这扇大门的，是几年前意外流落此地的一支‘深空区’人类失联探险小队。出于两族基础物理学底层理论的鸿沟，阿夫吉学者始终难以吃透人类原生护盾那套晦涩奇术，只得另辟蹊径：强行借用自身早已驾轻就熟的大容量超导储能线圈，在舰外生硬撬起一层似是而非的护盾畸变效应。"
+	description "	遗憾的是，以这组装置占用的庞大舱室而言，其实际产出的护盾强度实在相形见绌。它的体积已逼近人类重型护盾发生器，产效却仅有前者的一半上下，耗电更远高于同类竞品——投入的绝大多数电能最终只是化作废热白白散发，堪称一座相当‘贫血’的力场堆。"
+
+
+outfit "Specular Deflector"
+	category "Systems"
+	series "Shields"
+	index 07020
+	cost 1200000
+	thumbnail "outfit/specular deflector"
+	"mass" 72
+	"outfit space" -72
+	"energy capacity" 25920
+	"delayed shield generation" 1.2
+	"delayed shield energy" 3.6
+	"delayed shield heat" 9.6
+	"shield delay" 3
+	description "由阿夫吉工匠铸造出的这型最大规格护盾发生器本身颇具里程碑意义——只凭对半吊子外星物理图景的顽强吃透与极致工程堆料，阿夫吉便将其性能硬生生推到了既有认知边界的尽头。然而只要底座上的基础物理仍然残缺不全，再惊艳的巧思也终有撞上天花板的一刻，而它恰已立于极限之巅。"
+	description "	阿夫吉护盾仿制工程虽算不上大获全胜，但那几圈体积庞巨的超导主线圈至少顺便储藏了极为可观的备用电能——使这座大型发生器兼职成一台边慢慢修复护盾、边能充当后备电源的巨型超导磁储能电站。"
+
+
+# Power:
+
+
+outfit "Concentrating Solar Cell"
+	category "Power"
+	series "Solar"
+	index 07010
+	cost 12000
+	thumbnail "outfit/concentrating solar cell"
+	"mass" 1
+	"outfit space" -3
+	"solar collection" 0.3
+	"solar heat" 0.12
+	description "这片小巧的聚光光伏阵可高效率捕集恒星光芒转化为可用电力。轻薄曲面反射镜将漫射星光聚集照射至少数高性能薄膜光伏结上，大幅压低死重并推高转换效率——当然高能集光光伏单元亦免不了产生相当明显的废热需要及时疏导。"
+
+
+outfit "Concentrating Solar Array"
+	category "Power"
+	series "Solar"
+	index 07020
+	cost 90000
+	thumbnail "outfit/concentrating solar array"
+	"mass" 3
+	"outfit space" -18
+	"solar collection" 2.4
+	"solar heat" 1.02
+	description "这套大型太阳帆板借薄型聚光反射镜将四散阳光聚拢投向小片高性能薄膜光电池，在压轻整翼重量的同时高效收割恒星光照能量。"
+	description "	虽然集光光伏方阵效率远远碾压单片光电元件，但它同样无可避免地伴随着偏高的热量堆积。"
+
+
+outfit "Photoelectric Lamina"
+	plural "Photoelectric Laminae"
+	category "Power"
+	series "Solar"
+	index 07030
+	cost 420000
+	thumbnail "outfit/photoelectric lamina"
+	"mass" 24
+	"anchor point" -1
+	"solar collection" 6
+	"solar heat" 1.8
+	description "这组共形聚光光伏薄膜可直接沿船体表皮弧面平整铺设，随航收集倾泻在舰壳上的恒星辐射。"
+	description "	‘光伏薄片阵’巧妙借助大多数阿夫吉舰船外壳预埋的专用共形接口装机，完全无需挤占舰内有限设备空间；然其漆黑吸光表层同时亦会使飞船更容易被恒星烈焰烘烤升温。"
+
+
+outfit "Lantern Fission Core"
+	category "Power"
+	series "Generators"
+	index 07010
+	cost 1500000
+	thumbnail "outfit/lantern fission core"
+	"mass" 24
+	"outfit space" -24
+	"energy generation" 6
+	"heat generation" 48
+	"overheat damage rate" 3
+	description "绝大多数阿夫吉星舰往往习惯在日光帆板与火炬尾流感应取电之间权衡取舍，可有时候一台旱涝保收的稳定独立热堆却无可替代。‘提灯’即是一款极其紧凑的静电约束气相核裂变反应堆：电离铀等离子体与高速流动的氢气在同一堆芯中充分混合，外加静电场死死钳制住铀离子留在堆心反应，而受热奔腾的超高温氢气则直冲入袖珍磁流体发电机高效做功——极高的堆芯工作温差令这盏小巧‘提灯’获得了令人惊艳的热力学效率，尽管也免不了狂吐废热。"
+	description "	常年贴着热力学耐受极限飙车运转的‘提灯’核堆，绝容不得冷却回路有丝毫过热阻塞——一旦冷却失灵持续太久，堆芯便可能引发灾难性熔毁。"
+
+
+outfit "Ultracapacitor Cell"
+	category "Power"
+	series "Batteries"
+	index 07010
+	cost 14400
+	thumbnail "outfit/ultracapacitor cell"
+	"mass" 1
+	"outfit space" -3
+	"energy capacity" 1500
+	"ion protection" -0.01
+	description "这套看似轻若无物的电容器单体内部宛如一簇层层咬合的分子级石墨烯分形薄片，伴随电荷充盈而微微舒张。若按单位容积计，它或许不算最省空间的储能块；可若换算成能量质量比，它的储能密度高到惊人——这是阿夫吉在亚光速星际远航年代‘克克必争’死磕出的传世遗产。"
+	description "	遗憾的是，如此精微娇弱的分形碳片内构极易在外部漏电流或高能电离粒子轰击下诱发自激泄放。幸好研发团队为其配足了牢靠的接地旁路与安全联锁装置，方才将突发放电死死锁死在不至于彻底炸毁整舱的安全范围之内。"
+	
+	
+outfit "Ultracapacitor Bank"
+	category "Power"
+	series "Batteries"
+	index 07020
+	cost 72000
+	thumbnail "outfit/ultracapacitor bank"
+	"mass" 6
+	"outfit space" -18
+	"energy capacity" 10800
+	"ion protection" -0.03
+	description "这套由六组高密度超导石墨烯分形电容单体并联绞合而成的储能方阵，不惜干脆拆掉沉重的安全联锁机构与一切冗余壳体来极限榨出空间利用率——换取同体积下最高一截的可观电能吞吐。"
+	description "	正如那些单体原型一般，这座电容阵列在电离武器攻击下依然十分脆弱；不过凭借大大收窄的整机比表面积，它在对抗外部电磁透入时反而显出略胜单体的屏蔽稳健性。"
+
+
+# Engines:
+
+outfit "Magnetoplasma Drive"
+	category "Engines"
+	series "Engines"
+	index 07010
+	"cost" 27000
+	thumbnail "outfit/magnetoplasma drive"
+	"mass" 12
+	"outfit space" -12
+	"engine capacity" -12
+	"thrust" 4.5
+	"thrusting energy" 1.2
+	"thrusting heat" 0.6
+	"reverse thrust" 4.5
+	"reverse thrusting energy" 1.2
+	"reverse thrusting heat" 0.6
+	"turn" 180
+	"turning energy" 1.2
+	"turning heat" 0.6
+	"drag reduction" 0.3
+	"flare sprite" "effect/wanderer flare/tiny"
+		"frame rate" 5
+	"flare sound" "plasma tiny"
+	"steering flare sprite" "effect/wanderer flare/tiny"
+		"frame rate" 5
+	"steering flare sound" "plasma tiny"
+	"reverse flare sprite" "effect/wanderer flare/tiny"
+		"frame rate" 5
+	"reverse flare sound" "plasma tiny"
+	description "在繁重的客货大宗运输航线上，兼顾廉价与全能的电推进技术一直是阿夫吉船东的心头好。这套紧凑的磁等离子体动力推进器只要给予充足的加速时长，便能将轻型飞船一步步推向可观巡航高速度，只是相当耗电。由于工质宽容度极广，船东们往往直接灌注廉价清水或液氨作为推进剂上路，省心至极。"
+	description "	全向聚类构型令推进喷口可朝空间任意方位部署，赋予飞船完整的六轴平动与全向姿态控制力，机动灵巧流畅。"
+
+
+outfit "Vapor Nuclear Rocket"
+	category "Engines"
+	series "Engines"
+	index 07010
+	"cost" 900000
+	thumbnail "outfit/vapor nuclear rocket"
+	"mass" 24
+	"outfit space" -24
+	"engine capacity" -24
+	"thrust" 24
+	"thrusting energy" 1.5
+	"thrusting heat" -6
+	"energy generation" 1.5
+	"heat generation" 9
+	"overheat damage rate" 3
+	"drag reduction" 0.6
+	"flare sprite" "effect/avgi flare/ntr"
+		"frame rate" 15
+	"flare sound" "atomic small"
+	description "聚变火炬虽在推力效率上所向披靡，却也极其庞大笨重且难于等比例缩小。面对那些既嫌电推进软弱无力、体格又塞不下数百吨重聚变巨炉的中小型船舶，阿夫吉人选用了气相核裂变热火箭作为绝妙中庸之选。依托铀-233乃至镅-242m等高能裂变核素加持，它们在紧凑尺幅下榨出了惊人的比功率——代价自然是极其肉痛的高昂造价。"
+	description "	‘蒸汽气相核热火箭’由‘提灯’堆芯同宗架构剔除沈重发电转化单元与厚重辐射屏蔽改造而来。二者皆依靠几伏特弱静电场约束堆芯内的电离铀核浆而放任高温氢流自由贯通喷出；与此同时，热离子转换环还能在日常待机期间顺手榨出一丝涓涓细流般的小股电能，只不过常伴的持续余热亦无法停歇。"
+
+
+outfit `A-3600 "Beam" Amat Drive`
+	category "Engines"
+	series "Engines"
+	index 07080
+	"cost" 300000000
+	thumbnail "outfit/beam antimatter drive"
+	"mass" 3600
+	"outfit space" -360
+	"engine capacity" -360
+	"thrust" 600
+	"thrusting energy" 15
+	"thrusting heat" 90
+	"thrusting fuel" 0.3
+	"drag reduction" 9
+	"flare sprite" "effect/avgi flare/antimatter"
+		"frame rate" 15
+	"flare sound" "fusion torch"
+	"turn" 6000
+	"turning energy" 9
+	"turning heat" 54
+	"steering flare sprite" "effect/avgi flare/rcs"
+		"frame rate" 15
+		"scale" 0.5
+	"steering flare sound" "remnant afterburner"
+	"magnetic nozzle" 18
+	linked "Remass Injector"
+	linked "Inductive Extractor"
+	description "巅峰时代最快的阿夫吉星际探险船并非仅靠内置引擎加速，而是背靠部署在阿纳克斯星系的巨型轨道激光阵与粒子束阵列，一口气推飙至突破零点二倍光速的高速之后，再展开磁帆与等离子磁体刹车入港。就在超空间引擎意外横空出世前夜，阿夫吉刚把这座束流核心反物质引擎打磨成熟——一旦装够反物质燃料，它足以令星舰一举冲向零点四倍光速乃至更高极限！为满足这种吞金巨兽胃口，阿纳克斯近轨诸如安蒂夫利站那样的反物质牧场本该超负荷极限量产；谁知一夜之间超空间跃迁技术大白于天下，这台昔日凝结了全族最高智慧的昂贵神机眨眼间便成了博物馆里的旧古董。"
+
+
+outfit `Z-333 "Spark" Fusion Torch`
+	plural `Z-333 "Spark" Fusion Torches`
+	category "Engines"
+	series "Engines"
+	index 07050
+	licenses
+		"Avgi Torch"
+	"cost" 3600000
+	thumbnail "outfit/spark fusion torch"
+	"mass" 333
+	"outfit space" -33
+	"engine capacity" -33
+	"thrust" 120
+	"thrusting energy" 9
+	"thrusting heat" 60
+	"thrusting fuel" 0.15
+	"drag reduction" 1
+	"flare sprite" "effect/avgi flare/fusion"
+		"frame rate" 15
+		"scale" 0.75
+	"flare sound" "fusion torch"
+	"afterburner effect" "small remass injection"
+	"magnetic nozzle" 3
+	linked "Remass Injector"
+	linked "Inductive Extractor"
+	description "阿夫吉系列核聚变火炬家族中体型最小的一号‘火花’，诞生年代反而最为晚近——只因将受控核聚变设施硬塞进微型船壳内本就是一项逆天工程难题。设计师们以激光先行深度冷却核燃料，再驱使其穿越极强磁体阵完成‘核自旋极化’排列，令氘核自旋矢量高度整齐划一：此举不仅大幅压低了聚变点火门槛，更巧妙地引导部分中子流射向远离船身的方位。虽说全系阿夫吉聚变火炬如今均普及了自旋极化工艺，然正是这项黑科技令‘火花’省去大把笨重磁箍与铅硼屏蔽装甲，变得分外紧凑轻量。"
+	description "	火炬尾端这组宽口磁喷管天生按标准模块接口打造，可供舰长依据任务需求自由插拔各式外挂模块——从注加额外工质硬飙瞬时巨推力，到反向从烈焰喷流之中感应汲取高能电能，悉听尊便。"
+
+
+outfit `Z-666 "Zap" Fusion Torch`
+	plural `Z-666 "Zap" Fusion Torches`
+	category "Engines"
+	series "Engines"
+	index 07060
+	licenses
+		"Avgi Torch"
+	"cost" 9000000
+	thumbnail "outfit/zap fusion torch"
+	"mass" 666
+	"outfit space" -66
+	"engine capacity" -66
+	"thrust" 270
+	"thrusting energy" 18
+	"thrusting heat" 120
+	"thrusting fuel" 0.3
+	"drag reduction" 2
+	"flare sprite" "effect/avgi flare/fusion"
+		"frame rate" 15
+	"flare sound" "fusion torch"
+	"afterburner effect" "medium remass injection"
+	"magnetic nozzle" 6
+	linked "Remass Injector"
+	linked "Inductive Extractor"
+	description "阿夫吉工匠最为推崇的受控聚变方案是一种‘Z箍缩’变体：沿着氘等离子体柱轴线狂飙强电流，以此激发出环向极强磁压将燃料柱死命掐挤至核聚变暴发所需之极温极密态，并在外周裹上一层高速旋流保护层死死托稳箍缩柱直至几乎耗尽聚变才冲出尾部磁喷管。整套构造彻底甩脱了极其沉重脆弱的磁体阵与占地方的激光点火林，炼成轻巧高能的聚变神机，雄霸阿夫吉宇航推进领域长达数百年。"
+	description "	火炬尾端这组宽口磁喷管天生按标准模块接口打造，可供舰长依据任务需求自由插拔各式外挂模块——从注加额外工质硬飙瞬时巨推力，到反向从烈焰喷流之中感应汲取高能电能，悉听尊便。"
+
+
+outfit `Z-999 "Arc" Fusion Torch`
+	plural `Z-999 "Arc" Fusion Torches`
+	category "Engines"
+	series "Engines"
+	index 07070
+	licenses
+		"Avgi Torch"
+	"cost" 14400000
+	thumbnail "outfit/arc fusion torch"
+	"mass" 999
+	"outfit space" -99
+	"engine capacity" -99
+	"thrust" 450
+	"thrusting energy" 27
+	"thrusting heat" 180
+	"thrusting fuel" 0.45
+	"drag reduction" 3
+	"flare sprite" "effect/avgi flare/fusion"
+		"frame rate" 15
+		"scale" 2
+	"flare sound" "fusion torch"
+	"afterburner effect" "large remass injection"
+	"magnetic nozzle" 9
+	linked "Remass Injector"
+	linked "Inductive Extractor"
+	description "作为阿夫吉常规聚变火炬系谱中资格最老也最庞大的一款巨无霸，‘电弧’原本脱胎自远古亚光速星际巨舰主驱，经降额改型并牺牲部分比冲换取暴烈推力以专门迎合恒星系内高机动航线。受益于超长等离子体加速区间的充裕约束时间，‘电弧’不仅能将氘熔融为氦-3与氚，更顺势把这些新出炉聚变产物拉着残余氘一并二次焚烧彻底释放能量！这等名曰‘催化氘-氘聚变’的极致反应机制赋予了‘电弧’远超小兄弟们的卓越燃料经济性。"
+	description "	火炬尾端这组宽口磁喷管天生按标准模块接口打造，可供舰长依据任务需求自由插拔各式外挂模块——从注加额外工质硬飙瞬时巨推力，到反向从烈焰喷流之中感应汲取高能电能，悉听尊便。"
+
+
+effect "small remass injection"
+	sprite "effect/avgi flare/remass"
+		"frame rate" 30
+		"scale" 0.75
+	zooms
+	sound "flamethrower"
+	"sound category" "afterburner"
+
+effect "medium remass injection"
+	sprite "effect/avgi flare/remass"
+		"frame rate" 30
+	zooms
+	sound "flamethrower"
+	"sound category" "afterburner"
+
+effect "large remass injection"
+	sprite "effect/avgi flare/remass"
+		"frame rate" 30
+		"scale" 2
+	zooms
+	sound "flamethrower"
+	"sound category" "afterburner"
+
+
+outfit "Remass Injector"
+	category "Engines"
+	series "Engines"
+	index 07099
+	licenses
+		"Avgi Torch"
+	"cost" 90000
+	thumbnail "outfit/remass injector"
+	"mass" 6
+	"outfit space" -6
+	"engine capacity" -6
+	"afterburner thrust" 90
+	"afterburner energy" 3
+	"afterburner heat" -18
+	"afterburner fuel" 0.6
+	"magnetic nozzle" -1
+	description "一台功率强横的涡轮泵将滚滚液氢强行喷注入聚变火炬的磁喷管喉道之内，牺牲相当可观的工质消耗换取瞬时推力成倍暴涨；与此同时，绕着炽热聚变核心奔涌而过的巨量补充冷工质还能顺手卷走大半原本滞留于引擎壁上的废热一起喷出宇宙，变相帮火炬减了高烧。"
+	description "	这套工质注入组件可无缝嵌入阿夫吉聚变火炬尾部，为战舰赋予关键时刻强行开加力的决胜手段。安装前须预留标准磁喷管模块卡槽。"
+
+
+outfit "Inductive Extractor"
+	category "Engines"
+	series "Engines"
+	index 07098
+	licenses
+		"Avgi Torch"
+	"cost" 120000
+	thumbnail "outfit/inductive extractor"
+	"mass" 12
+	"outfit space" -12
+	"engine capacity" -6
+	"energy generation" 1.5
+	"heat generation" 1.5
+	"thrust" -30
+	"thrusting energy" -24
+	"thrusting heat" 6
+	"magnetic nozzle" -1
+	description "一对加强超导大环配上巨型整流二极管与调理单元，能在高温等离子体喷流穿过磁喷管竭力推开磁场线的刹那，以电磁感应凭空榨出澎湃巨额电力。虽然抽走能量难免折损尾流末段的一部分实际推力，但借火炬顺带发电实在效率高到惊人——至今仍是高性能阿夫吉主力战舰最依赖的首选供能骨干。"
+	description "这台感应取电装置可直插阿夫吉聚变火炬预留扩展口，将富余的尾流推力转化为纯净电能。安装此模块同样需要占用一个磁喷管卡位。"
+
+
+outfit "R-180 RCS Thrusters"
+	plural "R-180 RCS Thrusters"
+	category "Engines"
+	series "Engines"
+	index 07020
+	"cost" 54000
+	thumbnail "outfit/rcs small"
+	"mass" 18
+	"outfit space" -18
+	"engine capacity" -18
+	"turn" 750
+	"turning energy" 1.5
+	"turning heat" -3
+	"reverse thrust" 9
+	"reverse thrusting energy" 1.5
+	"reverse thrusting heat" -3
+	"steering flare sprite" "effect/avgi flare/rcs"
+		"frame rate" 30
+		"scale" 0.0625
+	"steering flare sound" "plasma small"
+	"reverse flare sprite" "effect/avgi flare/rcs"
+		"frame rate" 30
+		"scale" 0.125
+	"reverse flare sound" "plasma small"
+	description "阿夫吉的姿态控制喷组是一套混合了热能与电能的精巧反推阵列，专职负责飞船在太空中的全向精细平移。它巧妙借用反应堆废热将清水蒸腾为超高温水蒸气向外狂喷，从而顺便帮助全船散去积热——相应地，若船体本身冷冰冰没有余热可挪，它便也就哑了火。"
+
+
+outfit "R-360 RCS Thrusters"
+	plural "R-360 RCS Thrusters"
+	category "Engines"
+	series "Engines"
+	index 07030
+	"cost" 126000
+	thumbnail "outfit/rcs medium"
+	"mass" 36
+	"outfit space" -36
+	"engine capacity" -36
+	"turn" 1710
+	"turning energy" 3
+	"turning heat" -6
+	"reverse thrust" 18
+	"reverse thrusting energy" 3
+	"reverse thrusting heat" -6
+	"steering flare sprite" "effect/avgi flare/rcs"
+		"frame rate" 30
+		"scale" 0.125
+	"steering flare sound" "plasma small"
+	"reverse flare sprite" "effect/avgi flare/rcs"
+		"frame rate" 30
+		"scale" 0.25
+	"reverse flare sound" "plasma small"
+	description "阿夫吉工程师刻意将这组姿态推力器与聚变火炬联动统筹，直接分流高温反应余热把冷水源源不断蒸爆成超高温水汽；并在每只微小喷口外围加套一圈磁流体加速器拔高比冲——代价是电耗略微惊人。依靠这套温和干净的系统，核辐射惊人的聚变火炬巨舰得以轻松稳稳贴靠空间站或友船对接而不至于当场烤融整座太空港。"
+
+
+outfit "R-720 RCS Thrusters"
+	plural "R-720 RCS Thrusters"
+	category "Engines"
+	series "Engines"
+	index 07040
+	"cost" 270000
+	thumbnail "outfit/rcs large"
+	"mass" 72
+	"outfit space" -72
+	"engine capacity" -72
+	"turn" 3690
+	"turning energy" 6
+	"turning heat" -9
+	"reverse thrust" 36
+	"reverse thrusting energy" 6
+	"reverse thrusting heat" -9
+	"steering flare sprite" "effect/avgi flare/rcs"
+		"frame rate" 30
+		"scale" 0.25
+	"steering flare sound" "plasma small"
+	"reverse flare sprite" "effect/avgi flare/rcs"
+		"frame rate" 30
+		"scale" 0.5
+	"reverse flare sound" "plasma small"
+	description "这套庞大无比的‘水壶煮沸’式姿态控制喷阵列令最硕大笨重的阿夫吉旗舰都能如同轻燕般丝滑变向，甚至不必辛苦大转弯掉头便能直接逆喷制动减速。靠着强力电磁再加速的超高温蒸汽喷吐，它们亦能帮大舰顺带排掉一笔相当扎眼的巨额废热。"
+
+
+# Special:
+
+
+outfit "Optical Laser Rifle"
+	category "Hand to Hand"
+	series "H2H"
+	index 07010
+	cost 12000
+	thumbnail "outfit/optical laser rifle"
+	"capture attack" 0.9
+	"capture defense" 1.8
+	"unplunderable" 1
+	"can jettison" 1
+	description "这把修长纤巧的激光步枪支持跨越广阔波段的自由跳频输出，从野战攻防到跳帮近战无往不利。那块固态发光晶芯可在近红外直至蓝绿波段间自如切换功率与脉宽。尽管低功率红外端尚不至晃瞎眼睛，但可见光波段的哪怕一缕漫反射杂光亦足可致人瞬间永久失明——正因如此，射手必须随时佩戴强光瞬间变暗的护目镜。相对地，这也就使光学激光步枪成了对付毫无防护措施、仓促登船的敌人或外星入侵者的噩梦利器。"
+	description "	这套瞄准光镜与激光主发射口共用同一面精密主聚光反射镜，打根儿上彻底消除瞄具视差误差——凡在十字准星正中清晰的任何目标，无论远近，高能激光皆能指哪打哪分毫不偏。"
+
+
+outfit "Trefoil Board"
+	category "Unique"
+	series "Functional Unique"
+	index 07010
+	cost 69000
+	thumbnail "outfit/trefoil board"
+	"capture attack" 0.3
+	"capture defense" 0.9
+	"unique" 1
+	"unplunderable" 1
+	"can jettison" 1
+	description "这副精雕细琢的三叶棋棋盘以极其稀罕的珍材整块实木手工琢磨而成，乃是资深老议长紫藤亲自赠予你的谢礼。硬木边沿精巧镶嵌了银质细带，而三色棋子则分别选用打磨温润的青金石、翡翠与石榴石细琢而成，历经无数局对弈早已摩挲出岁月的包浆光华。"
+	description "	照你想来，若遇紧急危难时刻，抡起这块沉甸甸硬木棋盘权作冷兵器砸人多半也还趁手——虽说真若拿如此雅致艺术品去干血肉横飞的混战砸架实在有些暴殄天物。"
+
+
+outfit "Damselflyman"
+	thumbnail "outfit/void sprite parts"
+	"capture attack" 30
+	"capture defense" 60
+	"unplunderable" 1
+	"can jettison" 1
+	description "这团透着莫名其妙微光的放射性肉瘤虽属良性，却毫无道理地正生生盘踞在你胸骨正中，勾勒出一片如同发光蜻蜓般的诡异幽蓝光斑。凡在接舷争夺战场上瞥见这片诡光之敌兵，往往胆破心碎魂飞魄散而逃——当然按理说你在常规装备栏里根本不该瞧得见这个见鬼的‘配件’才对。"
+
+
+outfit "Lancet Adamant"
+	category "Unique"
+	series "Functional Unique"
+	index 07020
+	cost 3000000
+	thumbnail "outfit/unknown"
+	"capture attack" 3
+	"capture defense" 6
+	"unplunderable" 1
+	"can jettison" 1
+	description "这柄纯作礼仪仪仗之用的修长短矛通体以一根整料金刚质纳米金刚石一次成型雕就。虽说放在枪林弹雨的现代星战接舷战里压根派不上几分真用场，但握在手里撑门面倒是着实威风凛凛、熠熠生辉。"
+
+
+outfit "Twilight Guard License"
+	category "Licenses"
+	series "Licenses"
+	index 07010
+	thumbnail "outfit/unknown"
+
+outfit "Avgi Torch License"
+	category "Licenses"
+	series "Licenses"
+	index 07020
+	thumbnail "outfit/unknown"
+
+outfit "Avgi Atomics License"
+	category "Licenses"
+	series "Licenses"
+	index 07020
+	thumbnail "outfit/unknown"

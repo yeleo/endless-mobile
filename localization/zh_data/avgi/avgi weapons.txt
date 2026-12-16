@@ -1,0 +1,1028 @@
+# Copyright (c) 2023 by Azure
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+# Kinetic Weapons:
+
+outfit "Speck Round"
+	category "Ammunition"
+	series "Ammunition"
+	index 07010
+	cost 6
+	thumbnail "outfit/speck round"
+	"mass" 0.003
+	"speck capacity" -1
+	description "这枚绕扎成极度致密金属玻璃合金材质的重型短弹丸专为以超高速动能贯穿硬甲而生——虽面对各类能量动量抵消偏折护盾几乎乏善可陈，一旦撞破外罩砸上实打实的生铁壳子便会爆发出极其致命之撕裂破甲创伤。"
+
+
+outfit "Speck Magazine"
+	category "Ammunition"
+	series "Ammunition"
+	index 07011
+	cost 12000
+	thumbnail "outfit/speck magazine"
+	"mass" 2.4
+	"outfit space" -6
+	"speck capacity" 1200
+	ammo "Speck Round"
+	description "虽说‘斑点’线圈炮自身弹仓原本已容得下颇为充裕的基数储备弹药，可面对需要脱离港湾深入绝域长时间拉锯苦战、或肩负前线战地伴随急救补给之远征军舰而言，备上这具结构极其紧实合理的专用备弹箱依旧至关重要。"
+
+
+outfit "Speckle Coilgun"
+	category "Guns"
+	series "Guns"
+	index 07010
+	cost 32000
+	thumbnail "outfit/speckle coilgun"
+	"mass" 6.3
+	"outfit space" -9
+	"weapon capacity" -9
+	"energy capacity" 90
+	"gun ports" -1
+	"speck capacity" 900
+	weapon
+		"sound" "speckle"
+		ammo "Speck Round"
+		"fire effect" "speckle fire"
+		"inaccuracy" 0.9
+		"velocity override" 30
+		"reload" 18
+		"burst reload" 6
+		"burst count" 3
+		"cluster"
+		"firing energy" 36
+		"firing heat" 30
+		"firing force" 12
+		"submunition" "Speck"
+	description "这款体积精致灵巧、专门填满小口径短弹丸的电磁线圈炮依托多级并联电容依次极速放涌出滚滚澎湃行波磁场，将重合金弹芯推至极端超高初速凌空撕射而出。起初专为搭载在娇小轻型无人机暨轻快截击小艇身上打造的‘斑点’，固然构造极尽精简粗粝，贴近喷吐起钢铁暴雨来却凶残无比。"
+	description "	唯受制于无制导高速铁弹在太空远交距极易规避之天生命门，‘斑点’唯有凭着高机动身法鬼魅潜行抢抵敌舰怀中近身狂扫方才大展凶威——瞬间将傲慢对手厚实甲板割拆得千疮百孔；惜乎面对装有澎湃厚盾的新锐大舰时，单纯硬砸动能实弹终究颇感费力讨不到多少便宜。"
+	description "	该型武器配套的耗材弹丸可在各常规太空港武装装备店随时补充补满。"
+		to display
+			has "gamerule: universal ammo restocking"
+	
+
+outfit "Speckle Turret"
+	category "Turrets"
+	series "Turrets"
+	index 07020
+	cost 90000
+	thumbnail "outfit/speckle turret"
+	"mass" 18.6
+	"outfit space" -24
+	"weapon capacity" -24
+	"energy capacity" 180
+	"turret mounts" -1
+	"speck capacity" 1800
+	weapon
+		"sound" "speckle"
+		ammo "Speck Round" 2
+		"hardpoint sprite" "hardpoint/speckle turret"
+		"hardpoint offset" 9
+		"fire effect" "speckle fire"
+		"inaccuracy" 1.2
+		"velocity override" 30
+		"reload" 18
+		"burst reload" 6
+		"burst count" 3
+		"cluster"
+		"turret turn" 3
+		"firing energy" 72
+		"firing heat" 60
+		"firing force" 24
+		"submunition" "Speck"
+			"offset" -3 0
+		"submunition" "Speck"
+			"offset" 3 0
+	description "专门面向中小型主力护卫舰乃至重型武装商船开发之改良变种版‘斑点’兵器：将一对凶猛高射速线圈小炮巧妙共轴并架安装在一台转速敏捷精悍之小尺寸回转炮塔底盘之上。精致极简的身段使不少瘦弱轻船亦得以轻松加装，化作中近交锋火网中最受欢迎的实用猛牙。"
+	description "	当然受制于老实巴交机械抛射原理与先天短促有效杀伤射程所限，‘斑点双联炮塔’比起阿夫吉武器库里头那些纵横万里的大杀器实属近战短刀——然而那股贴脸暴泼倾泻出来之恐怖持续火力倾泻量，足以教任何敢大意靠太近的轻狂来敌当场饮恨化筛。"
+	description "	该型武器配套的耗材弹丸可在各常规太空港武装装备店随时补充补满。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+
+outfit "Speck"
+	weapon
+		sprite "projectile/speck"
+			"scale" 0.5
+			"frame rate" 30
+			"no repeat"
+		"hit effect" "speck impact"
+		"velocity" 30
+		"random velocity" 0.6
+		"lifetime" 24
+		"random lifetime" 3
+		"shield damage" 24
+		"hull damage" 48
+		"hit force" 18
+
+
+effect "speckle fire"
+	sprite "effect/emp torpedo fire"
+		"scale" 0.75
+		"random start frame"
+		"frame rate" 60
+	"lifetime" 3
+	"random angle" 30
+
+effect "speck impact"
+	sprite "effect/bullet impact"
+		"no repeat"
+		"frame rate" 60
+	"lifetime" 9
+	"random angle" 30
+	"velocity scale" -.06
+
+outfitter "Speck Round Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: Speckle Coilgun"
+			has "outfit: Speckle Turret"
+			has "outfit: Speck Magazine"
+	location
+		attributes "outfitter"
+	stock
+		"Speck Round"
+
+
+
+# Energy Weapons:
+
+
+outfit "Optical Lasing Generator"
+	category "Systems"
+	series "Special Systems"
+	index 07010
+	cost 1200000
+	thumbnail "outfit/optical lasing generator"
+	"mass" 30
+	"outfit space" -30
+	"lasing power" 3
+	linked "Green Optical Laser"
+	linked "Blue Optical Laser"
+	description "一整块高能单晶半导体激光二极管整列充当狂猛抽运泵源，源源不绝向盘绕其内、总长度动辄延展数百公里之特种掺杂稀土光学石英纤维巨卷疯狂泵浦注能。整团被高密度激发进入受激辐射极境的长纤维盘管充作极致猛烈激光主增益介质，更可依调谐切换实现多档超高频脉冲光强精准释放。生成后涵盖多重不同精准光波长之超高纯净度毁灭激光光束，甚至根本无需紧贴庞大笨重的主激发炉摆在露面甲板——只需靠纤细柔和耐热传导光纤或精细小折射镜组四通八达拐弯埋藏传运至全舰各个不起眼角落回转激光炮塔即可随时吐出死神锋刃！"
+	description "	仅需抽换调整不同元素的掺杂光纤芯与激发二极管，这套精巧‘光学激光发生器’即可自如调换输出波长规格——既可稳定并联驱动多达三座轻量防空‘绿光光学激光炮塔’，抑或孤注一掷集中全炉功力强力供能一座高能破甲‘蓝光光学激光主炮’。"
+
+
+outfit "Green Optical Laser"
+	category "Turrets"
+	series "Anti-Missile"
+	index 07010
+	cost 90000
+	thumbnail "outfit/green optical laser"
+	"mass" 6
+	"outfit space" -6
+	"weapon capacity" -6
+	"turret mounts" -1
+	"optical jamming" .6
+	"lasing power" -1
+	weapon
+		"hardpoint sprite" "hardpoint/green optical laser"
+		"hardpoint offset" 3
+		"sound" "optical laser"
+		"fire effect" "green laser glare"
+		"die effect" "laser ejecta" 4
+		"die effect" "green laser reflection" 30
+		"die effect" "green laser scattering"
+		"anti-missile" 2
+		"velocity" 1200
+		"lifetime" 1
+		"firing energy" 3
+		"firing heat" 6
+	description "这套体态轻盈纤细的小型光学炮台只负责接过主发生器悄悄输运过来的高纯光柱，随后借精绝非球面镜片合成聚焦为一束细若发丝却能量密集惊人之精确激光线专职凌空点名摧毁来袭高速导引飞弹。迥异于常规人族那套短急爆闪脉冲点射拦截系统，阿夫吉科学家精心锻造了这组极端耐烧高精度光学转镜：主打以极致稳定的精密追踪机构死死紧咬牢极超远距离目标并持续稳稳黏灼数拍，极擅替远处友军撑起密不透风天网保护伞。"
+	description "	这座纤巧炮塔壳子里头其实空荡得仅仅安装着汇聚、调校与瞄准锁死光束的光学反射机构组件，所有真正发光发热笨重能源核心皆稳稳收拢于甲板底仓深处。因此必须在船舱另配一台‘光学激光发生器’为其输光赋魂——每一套标准主发生器足可从容同时喂饱整整三门此型绿光反导塔。"
+
+effect "green laser glare"
+	sprite "effect/green optical laser glare"
+		"frame rate" 3
+		"random start frame"
+		"rewind"
+	"lifetime" 1
+	"absolute angle" 0
+
+effect "green laser reflection"
+	sprite "effect/typhoon fire"
+		"frame rate" 30
+		"random start frame"
+		scale 0.25
+	"lifetime" 3
+	"random lifetime" 3
+	"random velocity" -24
+
+effect "green laser scattering"
+	sprite "effect/heavy laser impact"
+		"frame rate" 30
+		"random start frame"
+	"lifetime" 1
+	"velocity scale" 0
+
+
+outfit "Blue Optical Laser"
+	category "Turrets"
+	series "Turrets"
+	index 07010
+	licenses
+		"Twilight Guard"
+	cost 120000
+	thumbnail "outfit/blue optical laser"
+	"mass" 12
+	"outfit space" -12
+	"weapon capacity" -12
+	"turret mounts" -1
+	"lasing power" -2
+	weapon
+		"hardpoint sprite" "hardpoint/blue optical laser"
+		"hardpoint offset" 3
+			"frame rate" 3
+		"sound" "optical laser"
+		"fire effect" "blue laser glare"
+		"hit effect" "laser ejecta" 6
+		"hit effect" "blue laser reflection" 60
+		"hit effect" "blue laser scattering"
+		"velocity" 1500
+		"lifetime" 1
+		"reload" 1
+		"inaccuracy" 0.6
+		"turret turn" 6
+		"firing energy" 6
+		"firing heat" 12
+		"shield damage" 4.2
+		"hull damage" 6
+		"heat damage" 6
+		"damage dropoff" 0 1500
+		"dropoff modifier" 0
+	description "轻巧敏捷的小口径全向激光炮塔，全靠隐藏于舰体腹中主激光发生核心通过耐高温光路源源泵入纯净极光，经精密高稳聚焦镜头锁成一线炽烈蓝焰专攻敌舰坚壳。借每逢一秒急频狂闪高达数千次极限极短高能光脉冲锤击金属表面产生剧烈热冲击与机械微震剥蚀效应，令穿甲凿孔效率陡升！固然受限于宇宙天然波动衍射物理铁律——与某些神级科技物种手中那些无视距离常数杀伤死光大相径庭——这束激光不仅肉眼微不可见，更随距离无情散弱削减；然靠着无与伦比精密自适应聚焦镜，纵然在极限最远射程角落火力微弱得略显刮痧，它依然能在敌人压根不敢想的万里之外先声夺人刺出第一道寒芒。"
+	description "	炮塔外罩内真正安放着的仅止一套极尽精微之合束、准直兼高精度指向随动光镜——真真正正榨出巨量高光能的主力核心早已安全深藏船舱内部。唯有船内配合安装了一台强劲‘光学激光发生器’，方始具备供养一座全力开火蓝光主炮所需之磅礴能量底气。"
+
+effect "blue laser glare"
+	sprite "effect/blue optical laser glare"
+		"frame rate" 3
+		"random start frame"
+		"rewind"
+	"lifetime" 1
+	"absolute angle" 0
+
+effect "blue laser reflection"
+	sprite "effect/skylance impact"
+		"random start frame"
+		"scale" 0.125
+	"lifetime" 1
+	"random lifetime" 3
+	"random velocity" -90
+	"velocity scale" -0.0003
+
+effect "blue laser scattering"
+	sprite "effect/skylance impact"
+		"frame rate" 3
+		"scale" 0.5
+	"lifetime" 3
+	"velocity scale" 0
+
+
+outfit "Ultraviolet Excimer Laser"
+	series "Avgi: Beams"
+	index 30
+	category "Turrets"
+	licenses
+		"Twilight Guard"
+	cost 120000
+	thumbnail "outfit/unknown"
+	"mass" 120
+	"outfit space" -60
+	"weapon capacity" -30
+	"engine capacity" -30
+	"thrusting heat" 24
+	"turret mounts" -1
+	"magnetic nozzle" -2
+	weapon
+		# "hardpoint sprite" "hardpoint/uv excimer laser"
+		"hardpoint offset" 3
+			"frame rate" 3
+		"sound" "optical laser"
+		"fire effect" "uv laser glare"
+		"hit effect" "laser ejecta" 6
+		"hit effect" "laser explosion"
+		"hit effect" "uv laser reflection" 60
+		"hit effect" "uv laser scattering"
+		"velocity" 2100
+		"lifetime" 1
+		"reload" 1
+		"inaccuracy" 1.8
+		"turret turn" 0.9
+		"firing energy" 24
+		"firing heat" 60
+		"firing fuel" 0.24
+		"shield damage" 24
+		"hull damage" 18
+		"heat damage" 18
+		"hit force" 3
+		"damage dropoff" 0 2100
+		"dropoff modifier" 0
+
+effect "uv laser glare"
+	sprite "effect/uv excimer laser glare"
+		"frame rate" 3
+		"random start frame"
+		"rewind"
+	"lifetime" 0
+	"absolute angle" 0
+
+effect "uv laser reflection"
+	sprite "effect/skylance impact"
+		"start frame" 2
+		"no repeat"
+		"scale" 0.25
+	"lifetime" 1
+	"random lifetime" 3
+	"random velocity" -90
+	"velocity scale" -0.0003
+
+effect "uv laser scattering"
+	sprite "effect/distancer"
+		"frame rate" 3
+		"scale" 0.5
+	"lifetime" 3
+	"velocity scale" 0
+
+effect "laser ejecta"
+	sprite "effect/static"
+		"no repeat"
+		"frame rate" 20
+		scale 0.75
+	"random lifetime" 3
+	"random angle" 30
+	"random spin" 15
+	"random velocity" -12
+	"velocity scale" -0.003
+
+effect "laser explosion"
+	sprite "effect/pwave impact"
+		"no repeat"
+		"frame rate" 12
+	sound "explosion tiny"
+	"lifetime" 18
+	"random angle" 9
+	"random spin" 3
+	"velocity scale" -.0003
+
+
+outfit "Ultrarelativistic Electron Beam"
+	category "Guns"
+	series "Guns"
+	index 07020
+	cost 3000000
+	thumbnail "outfit/unknown"
+	"mass" 90
+	"outfit space" -90
+	"weapon capacity" -90
+	"gun ports" -1
+	weapon
+		sound "slicer"
+		"fire effect" "electron flare"
+		"firing energy" 540
+		"firing heat" 180
+		"firing scramble" 4.5
+		"reload" 18
+		"burst count" 1
+		"inaccuracy" 3
+			"narrow"
+		"velocity override" 300
+		"piercing" 0.3
+		"submunition" "TeV Electron Bunch" 180
+
+outfit "TeV Electron Bunch"
+	weapon
+		sprite "effect/mhd spark"
+			"frame rate" 15
+			"no repeat"
+		"hit effect" "bremsstrahlung"
+		"hit effect" "nuclear spallation"
+		"velocity" 300
+		"random velocity" -240
+		"lifetime" 9
+		"random lifetime" 3
+		"inaccuracy" 0.6
+		"shield damage" 1.2
+		"hull damage" 1.8
+		"scrambling damage" 0.006
+		"piercing" 0.3
+		"penetration count" 3
+
+
+outfit "UREB Turret"
+	category "Turrets"
+	series "Turrets"
+	index 07010
+	cost 3000000
+	thumbnail "outfit/ureb turret"
+	"mass" 60
+	"outfit space" -45
+	"weapon capacity" -60
+	"turret mounts" -1
+	weapon
+		"hardpoint sprite" "hardpoint/ureb turret"
+		"hardpoint offset" 21
+		sound "slicer"
+		"fire effect" "electron flare"
+		"firing energy" 60
+		"firing heat" 90
+		"turret turn" 0.3
+		"reload" 6
+		"burst reload" 3
+		"burst count" 30
+		"inaccuracy" 3
+			"narrow"
+		"velocity override" 300
+		"piercing" 0.15
+		"submunition" "GeV Electron Bunch" 180
+
+outfit "GeV Electron Bunch"
+	weapon
+		sprite "effect/mhd spark"
+			"frame rate" 15
+			"no repeat"
+		"hit effect" "bremsstrahlung"
+		"hit effect" "nuclear spallation"
+		"velocity" 300
+		"random velocity" -210
+		"lifetime" 12
+		"random lifetime" 3
+		"inaccuracy" 0.6
+		"shield damage" 0.12
+		"hull damage" 0.15
+		"scrambling damage" 0.003
+		"piercing" 0.15
+		"penetration count" 3
+
+
+effect "bremsstrahlung"
+	sprite "effect/skylance impact"
+		"frame rate" 30
+		"no repeat"
+		scale 0.5
+	"random lifetime" 6
+	"velocity scale" 0.3
+
+effect "nuclear spallation"
+	sprite "effect/detainer sparks"
+		"frame rate" 60
+		"no repeat"
+		scale 0.5
+	"random angle" 15
+	"random spin" 15
+	"random lifetime" 12
+	"random velocity" -6
+	"velocity scale" -0.03
+
+effect "electron flare"
+	sprite "effect/pwaveflare"
+		"frame rate" 60
+		"random start frame"
+	"lifetime" 1
+	"velocity scale" 1
+
+
+# Missiles:
+
+
+outfit "External Launch Rail"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 07010
+	licenses
+		"Avgi Atomics"
+	cost 90000
+	thumbnail "outfit/external launch rail"
+	"mass" 6
+	"outfit space" -9
+	"weapon capacity" -9
+	"gun ports" -1
+	"ophrys capacity" 1
+	weapon
+		sprite "projectile/orchid terminal"
+			"scale" 0.5
+		sound "nuke"
+		ammo `"Ophrys" Nuclear Torpedo`
+		"stream"
+		icon "icon/orchid"
+		"fire effect" "torpedo fire"
+		"firing energy" 30
+		"firing heat" 15
+		"firing force" 600
+		"reload" 360
+		"velocity" 6
+		"lifetime" 3
+		"turn" 90
+		"homing"
+		"optical tracking" 0.72
+		"range override" 600
+		"stream"
+		"submunition" "Ophrys Terminal"
+	description "这套结构粗犷简练的外露导轨挂架在舰体脊背或机腹外部凌空悬吊挂载一枚重型核鱼雷；开火瞬间靠着滑轨两侧微型电磁弹射滑块猛力发力加速，将沉重雷体狠狠弹甩脱离母机直射近前顽敌。"
+
+
+outfit "External Launch Tube"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 07020
+	licenses
+		"Twilight Guard"
+	cost 450000
+	thumbnail "outfit/external launch tube"
+	"mass" 6
+	"outfit space" -24
+	"weapon capacity" -24
+	"gun ports" -1
+	"orchid capacity" 6
+	weapon
+		sprite "projectile/orchid inactive"
+			"scale" 0.5
+		sound "nuke"
+		ammo `"Orchid" Nuclear Missile`
+		icon "icon/orchid"
+		"fire effect" "sidewinder fire"
+		"fire effect" "speckle fire"
+		"inaccuracy" 1.2
+		"velocity" 6
+		"lifetime" 15
+		"range override" 6000
+		"reload" 180
+		"firing energy" 60
+		"firing heat" 30
+		"drag" 3
+		"radar tracking" 0.9
+		"homing"
+			"leading"
+			"throttle control"
+		"missile strength" 18
+		"stream"
+		"submunition" "Orchid Active"
+	description "一具尺度惊人的重装巨型发射箱，专用于装载并发射搭载大型核聚变火炬主驱的超级远程深空突击导弹或重磅鱼雷。采用大议会统一标准化内膛尺幅，全面兼容几乎全谱系阿夫吉聚变火炬重型制导兵器；内置强力线圈弹射助推滑道，确保巨大导弹一出箱口便带着骇人初速度呼啸奔袭。"
+
+
+outfit "Tiny VLS"
+	"display name" "Vertical Launch Array (9)"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 07030
+	licenses
+		"Twilight Guard"
+	cost 54000
+	thumbnail "outfit/tiny vls"
+	"mass" 3
+	"outfit space" -9
+	"weapon capacity" -9
+	"turret mounts" -1
+	"nettle capacity" 27
+	weapon
+		"hardpoint sprite" "hardpoint/tiny vls"
+		sprite "projectile/nettle"
+			"scale" 0.5
+		sound "bounce"
+		ammo `"Nettle" KKV`
+		icon "icon/nettle"
+		"fire effect" "sidewinder fire"
+		"inaccuracy" 360
+		"velocity" 3
+		"lifetime" 30
+		"range override" 3600
+		"reload" 60
+		"burst reload" 9
+		"burst count" 3
+		"turret turn" 0.000001
+		"firing energy" 3
+		"firing heat" 1.5
+		"drag" .024
+		"infrared tracking" 0.6
+		"optical tracking" 0.6
+		"homing"
+			"leading"
+			"throttle control"
+		"missile strength" 9
+		"submunition" "Nettle Active"
+	description "这套袖珍紧凑型垂直发射单元在一个整齐的模块化框架内精巧密布着九座互不干涉的独立单发竖井储弹格——每一发隔舱严丝合缝各占区区一吨整船内宝贵空间！兼容全族现役主流中小口径常规与特化战略飞弹，任务前可依战区敌情随心自由抽换弹种。精悍紧凑的体格连纤巧无人机与轻战斗机都能勉强挂上一组——唯独仍必须挪用一座炮塔安装口位供向上仰角冷抛抛射。"
+	description "	一体化模块化垂直发射阵列既兼顾极速齐射泼洒与多功能高密装填之便，自身即同时扮演发射箱与内置弹库双重身份，是以毋需也无法另配常规副弹舱扩充库存。"
+	description "	该型武器配套的耗材弹丸可在各常规太空港武装装备店随时补充补满。"
+
+outfit "Small VLS"
+	"display name" "Vertical Launch Array (18)"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 07031
+	licenses
+		"Twilight Guard"
+	cost 108000
+	thumbnail "outfit/small vls"
+	"mass" 6
+	"outfit space" -18
+	"weapon capacity" -18
+	"turret mounts" -1
+	"nettle capacity" 54
+	weapon
+		"hardpoint sprite" "hardpoint/small vls"
+		sprite "projectile/nettle"
+			"scale" 0.5
+		sound "bounce"
+		ammo `"Nettle" KKV`
+		icon "icon/nettle"
+		"fire effect" "sidewinder fire"
+		"inaccuracy" 360
+		"velocity" 3
+		"lifetime" 30
+		"range override" 3600
+		"reload" 30
+		"burst reload" 9
+		"burst count" 6
+		"turret turn" 0.000001
+		"firing energy" 3
+		"firing heat" 1.5
+		"drag" .024
+		"infrared tracking" 0.6
+		"optical tracking" 0.6
+		"homing"
+			"leading"
+			"throttle control"
+		"missile strength" 9
+		"submunition" "Nettle Active"
+	description "这组规整呈矩形布局的小型垂直发射阵内部密排整整一十八座独立单元竖井。为迎合变幻莫测的战场需要，每一个发射方筒都能敏捷混塞装入多种尺寸各异之中小型阿夫吉制导兵器。然鉴于方阵铺陈在船壳顶面占地着实颇广，必须腾占一个完整标准炮塔开口位以求发射腾空刹那无遮挡安全升空。"
+	description "	一体化模块化垂直发射阵列既兼顾极速齐射泼洒与多功能高密装填之便，自身即同时扮演发射箱与内置弹库双重身份，是以毋需也无法另配常规副弹舱扩充库存。"
+	description "	该型武器配套的耗材弹丸可在各常规太空港武装装备店随时补充补满。"
+
+outfit "Medium VLS"
+	"display name" "Vertical Launch Array (36)"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 07032
+	licenses
+		"Twilight Guard"
+	cost 216000
+	thumbnail "outfit/medium vls"
+	"mass" 12
+	"outfit space" -36
+	"weapon capacity" -36
+	"turret mounts" -1
+	"nettle capacity" 108
+	weapon
+		"hardpoint sprite" "hardpoint/medium vls"
+		sprite "projectile/nettle"
+			"scale" 0.5
+		sound "bounce"
+		ammo `"Nettle" KKV`
+		icon "icon/nettle"
+		"fire effect" "sidewinder fire"
+		"inaccuracy" 360
+		"velocity" 3
+		"lifetime" 30
+		"range override" 3600
+		"reload" 15
+		"burst reload" 9
+		"burst count" 12
+		"turret turn" 0.000001
+		"firing energy" 3
+		"firing heat" 1.5
+		"drag" .024
+		"infrared tracking" 0.6
+		"optical tracking" 0.6
+		"homing"
+			"leading"
+			"throttle control"
+		"missile strength" 9
+		"submunition" "Nettle Active"
+	description "这座体积更为阔绰的中型垂直冷发射阵列平行并排林立着整整三十六口独立导弹发射井，兼容各型中小型主力战术对空对舰打击导弹且随手可调换装填配方。因为需要足够充裕无遮蔽甲板天窗确保多弹齐发毫秒级强喷不至于彼此干扰擦碰，安放时须占用一个标准大型炮塔安装座位。"
+	description "	一体化模块化垂直发射阵列既兼顾极速齐射泼洒与多功能高密装填之便，自身即同时扮演发射箱与内置弹库双重身份，是以毋需也无法另配常规副弹舱扩充库存。"
+	description "	该型武器配套的耗材弹丸可在各常规太空港武装装备店随时补充补满。"
+		to display
+			has "gamerule: universal ammo restocking"
+
+
+outfit `"Nettle" KKV`
+	category "Ammunition"
+	series "Ammunition"
+	index 07020
+	cost 450
+	thumbnail "outfit/nettle kkv"
+	"mass" 0.15
+	"nettle capacity" -1
+	description "‘荨麻’堪称阿夫吉冷血实用主义工业美学的极简代表作——一种压榨成本至极点之单级纯净动能破片杀伤飞行器，专为‘用不着白费昂贵核爆头杀鸡、拿廉价重金属实心铁杆照样砸碎小船’之琐碎清理战场而生。整个导弹身世简朴到令人发笑：一捆特制高纯高密度钨钢破甲重长钉、塞上一具采用高能八氮杂立方烷强劲冷推进剂的微型变轨尾引擎、再加上鼻锥一粒廉价寻的小探头便大功告成，流水线开起来成本低得跟压塑料玩具无异！待接近目标最末瞬间，‘荨麻’自动撕开壳衣抛散出数十根疾速旋转狂飙的沉重钨钢标枪簇在前方织就一枚致命死亡圆锥面！固然真正直接咬实命中的寥寥几根铁针仅占一小撮比例，然那股遮天蔽日、令点防激光塔顾头难顾尾之密麻钢针海简直极难被彻彻底底拦净扫空。"
+	description "	‘荨麻动能杀伤弹’须直接配装于‘垂直发射阵列’之独立弹井中存贮并激发——若舰体尚未加装任何兼容的垂直发射阵列单元，即使手握货款亦无法采购、储存或倾泻这种散弹。"
+
+
+outfit "Nettle Active"
+	weapon
+		sprite "projectile/nettle"
+			"scale" 0.5
+		"hit effect" "missile hit"
+		"die effect" "nettle split" 30
+		"lifetime" 300
+		"split range" 180
+		"acceleration" 0.27
+		"drag" .03
+		"turn" 6
+		"homing"
+			"leading"
+			"throttle control"
+		"infrared tracking" 0.6
+		"optical tracking" 0.6
+		"shield damage" -81
+		"hull damage" -108
+		"missile strength" 12
+		"submunition" "Nettle Flecks" 18
+
+outfit "Nettle Flecks"
+	plural "Nettle Flecks"
+	weapon
+		sprite "projectile/fleck"
+			"frame rate" 15
+			"no repeat"
+			scale 0.5
+		"die effect" "missile death"
+		"hit effect" "fleck impact"
+		"inaccuracy" 15
+			narrow
+		"lifetime" 60
+		"random lifetime" 30
+		"random velocity" 6
+		"shield damage" 9
+		"hull damage" 12
+		"hit force" 36
+
+effect "nettle split"
+	sprite "effect/emp spark"
+		"no repeat"
+		"frame rate" 60
+	sound "clink"
+	"lifetime" 60
+	"random angle" 180
+	"random velocity" 15
+
+effect "fleck impact"
+	sprite "effect/bombardment impact"
+		"no repeat"
+		"frame rate" 30
+	"lifetime" 9
+	"random angle" 30
+	"random spin" 30
+	"random velocity" 3
+	"velocity scale" -.12
+
+outfitter "Nettle Restock"
+	to sell
+		has "gamerule: universal ammo restocking"
+		or
+			has "outfit: Tiny VLS"
+			has "outfit: Small VLS"
+			has "outfit: Medium VLS"
+	location
+		attributes "outfitter"
+	stock
+		`"Nettle" KKV`
+
+
+outfit `"Orchid" Nuclear Missile`
+	category "Ammunition"
+	series "Ammunition"
+	index 07030
+	licenses
+		"Avgi Atomics"
+	cost 300000
+	thumbnail "outfit/orchid missile"
+	"mass" 9
+	"orchid capacity" -1
+	description "与打从内战废墟里惊恐爬出、从此视原子火光如魔鬼诅咒的人类社会大相径庭——在漫长星史之中，阿夫吉文明从未对太空使用核武立下过任何心理忌讳或宗教禁忌。对阿夫吉而言，核裂变兼热核聚变武器本质上无非只是另一种刚好具备超高能量密度与极致实用效率的工程工具罢了，但凡遇上正经需要硬拆的铜墙铁壁，该搬出来用便干脆坦荡用上去！而这场惨烈绝望的自卫大战更证明：若不是手里攥着核装药这张绝杀王牌，在常规炮火几乎挠不动畸变体邪门重盾与妖异生物钢甲的死地当中，阿夫吉早就不知覆灭了几回！"
+	description "	眼前这枚沉甸甸的‘兰花’特化长程飞弹心脏处暗藏着颗经过精密小型化优化的多级热核大当量弹头，哪怕放眼阿夫吉全盛老底亦称得上单位死重能量当量比攀至顶峰之工业宝石！对比那些数百年来死死束手自我阉割核武科研的地球同行……这枚小小飞弹浑身上下正无声诉说着阿夫吉漫长几世纪毫不停步打磨死神艺术的骇人底蕴。"
+	description "	‘兰花导弹’只配装于‘外挂发射管’之内待命出击；若未在座舰武装格内安装妥当配套发射管组件，则既无从在装备港采购装填，亦无法于星海临阵击发。"
+
+
+outfit "Orchid Active"
+	weapon
+		sprite "projectile/orchid inactive"
+			"scale" 0.5
+		"hit effect" "thermonuclear flash"
+		"hit effect" "prompt radiation" 30
+		"hit effect" "fission fragments" 240
+		"die effect" "missile death"
+		"lifetime" 15
+		"drag" 3
+		"turn" 3
+		"homing"
+		"radar tracking" 0.9
+		"submunition" "Orchid Boost"
+		"missile strength" 36
+
+outfit "Orchid Boost"
+	weapon
+		sprite "projectile/orchid boost"
+			"scale" 0.5
+			"frame rate" 3
+			"rewind"
+		"hit effect" "thermonuclear flash"
+		"hit effect" "prompt radiation" 30
+		"hit effect" "fission fragments" 240
+		"die effect" "nettle split" 30
+		"lifetime" 180
+		"acceleration" 0.3
+		"drag" 0.018
+		"turn" 3
+		"homing"
+			"leading"
+			"throttle control"
+		"radar tracking" 0.9
+		"split range" 300
+		"submunition" "Orchid Coast"
+		"submunition" "Orchid Boost Stage Expended"
+		"missile strength" 36
+
+outfit "Orchid Coast"
+	weapon
+		sprite "projectile/orchid coast"
+			"scale" 0.5
+		"hit effect" "thermonuclear flash"
+		"hit effect" "prompt radiation" 30
+		"hit effect" "fission fragments" 240
+		"die effect" "missile death"
+		"lifetime" 180
+		"acceleration" 0.03
+		"drag" 0.006
+		"turn" 1.5
+		"homing"
+			"leading"
+			"throttle control"
+		"radar tracking" 0.9
+		"split range" 1200
+		"submunition" "Orchid Divert"
+		"missile strength" 24
+
+outfit "Orchid Divert"
+	weapon
+		sprite "projectile/orchid divert"
+			"scale" 0.5
+			"frame rate" 3
+			"rewind"
+		"hit effect" "thermonuclear flash"
+		"hit effect" "prompt radiation" 30
+		"hit effect" "fission fragments" 240
+		"die effect" "nettle split" 30
+		"lifetime" 300
+		"acceleration" 0.3
+		"drag" 0.018
+		"turn" 3
+		"homing"
+			"leading"
+			"throttle control"
+		"radar tracking" 0.9
+		"split range" 600
+		"submunition" "Orchid Terminal"
+		"submunition" "Orchid Divert Stage Expended"
+		"missile strength" 24
+
+outfit "Orchid Terminal"
+	weapon
+		sprite "projectile/orchid terminal"
+			"scale" 0.5
+		"hit effect" "thermonuclear flash"
+		"hit effect" "prompt radiation" 30
+		"hit effect" "fission fragments" 240
+		"die effect" "missile death"
+		"lifetime" 180
+		"acceleration" 0.12
+		"drag" 0.012
+		"trigger radius" 90
+		"blast radius" 180
+		"shield damage" 12000
+		"hull damage" 18000
+		"hit force" 6000
+		"missile strength" 18
+
+outfit "Orchid Boost Stage Expended"
+	weapon
+		sprite "projectile/orchid boost stage"
+			"scale" 0.5
+		"die effect" "missile death"
+		"lifetime" 300
+		"fade out" 60
+		"velocity" -18
+		"random velocity" 3
+		"inaccuracy" 30
+		"drag" 1.2
+		"shield damage" 300
+		"hull damage" 600
+		"hit force" 900
+		"missile strength" 12
+
+outfit "Orchid Divert Stage Expended"
+	weapon
+		sprite "projectile/orchid divert stage"
+			"scale" 0.5
+		"die effect" "missile death"
+		"lifetime" 300
+		"fade out" 60
+		"velocity" -12
+		"random velocity" 3
+		"inaccuracy" 30
+		"drag" 1.2
+		"shield damage" 300
+		"hull damage" 600
+		"hit force" 900
+		"missile strength" 12
+
+
+outfit `"Ophrys" Nuclear Torpedo`
+	category "Ammunition"
+	series "Ammunition"
+	index 07040
+	licenses
+		"Avgi Atomics"
+	cost 90000
+	thumbnail "outfit/ophrys torpedo"
+	"mass" 3
+	"ophrys capacity" -1
+	description "‘眉兰’乃是由‘兰花’热核巨弹惨遭狠心切头截尾砍改出来的微制导重磅近战突击核鱼雷。本质上无非就是抓起一颗老‘兰花’的末段热核毁伤弹头部段、再于锋锐雷鼻迎面粗暴焊上一大块极其厚实耐烧的烧蚀复合强甲罢了——靠这般亡命徒打法，居然连巴掌大一架单薄无人炸机亦敢飞身冲阵威胁主力大舰安危！"
+	description "	有别于自带漫长燃料巨罐一路自力巡航远袭的正经导弹，‘眉兰’鱼雷肚子里仅仅塞了一丁点只够最末数秒微调砸向弹道的贫寒冷推进剂；它全指望着前段搭载它的高速轰炸机拿命贴近炮网飙出那极骇人的基础冲刺初速！舍弃了傲慢独立续航大引擎换来的全部空间体重，皆化作那一身旨在死扛敌舰反导密火洗礼、咬牙撞进最后十公里零点爆破圈而不至于中途散架之厚甲护皮。"
+	description "	‘眉兰鱼雷’只得填挂在‘外挂发射轨’之下或静置在航母‘眉兰备弹库’内供机群取用；未曾安装发射挂架或专职备弹库者，无缘选购更无从发射。"
+
+
+outfit "Ophrys Stockpile"
+	category "Ammunition"
+	series "Ammunition"
+	index 07041
+	licenses
+		"Avgi Atomics"
+	cost 210000
+	thumbnail "outfit/ophrys stockpile"
+	"mass" 6
+	"outfit space" -24
+	"cargo space" -18
+	"required crew" 3
+	"ophrys capacity" 12
+	ammo `"Ophrys" Nuclear Torpedo`
+	description "这座高度精密全自动远控热核备弹整备库专为航空母舰机腹舱室打造，可在惨烈大战间歇以极快流水线臂速源源不断地替返回起降甲板的各架战机暨轰炸蜂迅速重新吊装挂满重磅‘眉兰鱼雷’。充沛宽余的深腹存储量足以保障一艘主力母舰在必须回头大港之前从容连打多波毁天灭地狂轰出击。"
+	description "	操控如斯密集林立多枚高能核鱼雷之危险装填机械臂，全程必须另驻一小队经过严格安规认证的高阶核军械技师随时监控以绝任何致命磕碰擦火隐患。"
+
+
+outfit "Ophrys Terminal"
+	weapon
+		sprite "projectile/orchid terminal"
+			"scale" 0.5
+		"hit effect" "thermonuclear flash"
+		"hit effect" "prompt radiation" 30
+		"hit effect" "fission fragments" 240
+		"die effect" "missile death"
+		"lifetime" 240
+		"acceleration" 0.006
+		"drag" 0.0003
+		"turn" 6
+		"homing"
+		"optical tracking" 0.72
+		"trigger radius" 30
+		"blast radius" 90
+		"shield damage" 12000
+		"hull damage" 18000
+		"hit force" 6000
+		"missile strength" 72
+
+effect "avgi missile exhaust"
+	sprite "effect/avgi flare/rcs"
+		"random start frame"
+		"scale" 0.5
+
+effect "thermonuclear flash"
+	sprite "effect/explosion/nuke"
+		"no repeat"
+		"frame rate" 20
+		"scale" 2.5
+	sound "explosion nuke"
+	"lifetime" 15
+	"random angle" 360
+	"random spin" 5
+	"random velocity" 1
+	"velocity scale" .3
+
+effect "prompt radiation"
+	sprite "effect/explosion/huge"
+		"no repeat"
+		"frame rate" 15
+	"lifetime" 36
+	"random angle" 360
+	"random spin" 6
+	"random velocity" 12
+	"velocity scale" 0.3
+
+effect "fission fragments"
+	sprite "effect/finisher sparks"
+		"no repeat"
+		"frame rate" 10
+	"lifetime" 60
+	"random angle" 360
+	"random spin" 6
+	"random velocity" 6
+	"velocity scale" 0.3

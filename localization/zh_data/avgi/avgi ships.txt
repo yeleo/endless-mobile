@@ -1,0 +1,2791 @@
+# Copyright (c) 2023 by Azure
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+# Transports
+
+ship "Koryfi"
+	sprite "ship/avgi koryfi/koryfi"
+		"frame rate" 24
+	thumbnail "thumbnail/avgi koryfi"
+	"administrative cost" 1
+	attributes
+		category "Transport"
+		"cost" 600000
+		"shields" 300
+		"hull" 1800
+		"required crew" 2
+		"bunks" 24
+		"mass" 180
+		"drag" 3
+		"heat dissipation" 0.72
+		"fuel capacity" 900
+		"cargo space" 60
+		"outfit space" 144
+		"weapon capacity" 36
+		"engine capacity" 42
+		"solar collection" 6
+		"solar heat" 2.4
+		"anchor point" 1
+		weapon
+			"blast radius" 240
+			"shield damage" 360
+			"hull damage" 240
+			"hit force" 240
+	outfits
+		"Ultracapacitor Cell" 3
+		"Luxury Accommodations"
+		"Multispectral Scanner"
+		"Optical Laser Rifle" 2
+
+		"Magnetoplasma Drive" 3
+		"Hyperdrive"
+
+	engine -101.5 -11
+	engine 101.5 -11
+	engine -94.5 -11
+	engine 94.5 -11
+	engine -88.5 -11
+	engine 88.5 -11
+	engine -83 -11
+	engine 83 -11
+	"reverse engine" -101.5 -23
+	"reverse engine" 101.5 -23
+	"reverse engine" -94.5 -23
+	"reverse engine" 94.5 -23
+	"reverse engine" -88.5 -23
+	"reverse engine" 88.5 -23
+	"reverse engine" -83 -23
+	"reverse engine" 83 -23
+	"steering engine" -101.5 -23
+		angle 180
+		left
+	"steering engine" 101.5 -23
+		angle 180
+		right
+	"steering engine" -94.5 -23
+		angle 180
+		left
+	"steering engine" 94.5 -23
+		angle 180
+		right
+	"steering engine" -88.5 -23
+		angle 180
+		left
+	"steering engine" 88.5 -23
+		angle 180
+		right
+	"steering engine" -83 -23
+		angle 180
+		left
+	"steering engine" 83 -23
+		angle 180
+		right
+	"steering engine" -101.5 -11
+		right
+	"steering engine" 101.5 -11
+		left
+	"steering engine" -94.5 -11
+		right
+	"steering engine" 94.5 -11
+		left
+	"steering engine" -88.5 -11
+		right
+	"steering engine" 88.5 -11
+		left
+	"steering engine" -83 -11
+		right
+	"steering engine" 83 -11
+		left
+	gun 0 -27
+	turret 0 -12
+
+	leak "leak" 60 60
+	leak "flame" 60 60
+	explode "tiny explosion" 15
+	explode "small explosion" 12
+	explode "medium explosion" 9
+	"final explode" "final explosion medium"
+
+	description "‘冠顶’是一艘设计历史比超空间引擎还要早的轻型客运飞船。当年只跑恒星系内航线时，自带的自旋离心重力舱早在反重力片诞生前便替旅客提供了安稳舒坦的旅程。至今它仍凭借极佳的维保便利性与敞亮起居空间深受独立船东喜爱——不少人干脆直接以船为家长住其间。"
+	description "	脑子活络的船长们常吃透‘冠顶’与‘航槽’两级船通用构件极多的门道，索性拆掉模块化的旋转重力离心舱，换装一整套标准货运集装箱模块跑起货运。"
+	description "	虽说标配的磁等离子体动力推进器赋予‘冠顶’的加速度实在慢得几乎可称作‘磨蹭’，但凭借恒定推力长程巡航飞行体制，只要给够时间积攒，它终究能一路飙出相当可观的巡航速度。"
+
+
+ship "Melodikos"
+	plural "Melodikos"
+	sprite "ship/avgi melodikos/melodikos"
+		"frame rate" 30
+	thumbnail "thumbnail/avgi melodikos"
+	"administrative cost" 2
+	attributes
+		category "Space Liner"
+		"cost" 1200000
+		"shields" 600
+		"hull" 2400
+		"required crew" 6
+		"bunks" 144
+		"mass" 360
+		"drag" 4.5
+		"heat dissipation" 0.72
+		"fuel capacity" 1200
+		"cargo space" 120
+		"outfit space" 180
+		"weapon capacity" 42
+		"engine capacity" 90
+		"solar collection" 15
+		"solar heat" 6.9
+		"anchor point" 1
+		weapon
+			"blast radius" 360
+			"shield damage" 600
+			"hull damage" 360
+			"hit force" 270
+	outfits
+		"Green Optical Laser" 2
+
+		"Ultracapacitor Bank"
+		"Optical Lasing Generator"
+		"Luxury Accommodations"
+		"Multispectral Scanner"
+		"Optical Laser Rifle" 6
+
+		"Magnetoplasma Drive" 2
+		"Hyperdrive"
+
+	engine -92 1.5
+	engine 92 1.5
+	engine -88 1.5
+	engine 88 1.5
+	engine -84 1.5
+	engine 84 1.5
+	engine -80 1.5
+	engine 80 1.5
+	engine -76 1.5
+	engine 76 1.5
+	engine -72 1.5
+	engine 72 1.5
+	"reverse engine" -92 -7
+	"reverse engine" 92 -7
+	"reverse engine" -88 -7
+	"reverse engine" 88 -7
+	"reverse engine" -84 -7
+	"reverse engine" 84 -7
+	"reverse engine" -80 -7
+	"reverse engine" 80 -7
+	"reverse engine" -76 -7
+	"reverse engine" 76 -7
+	"reverse engine" -72 -7
+	"reverse engine" 72 -7
+	"steering engine" -92 -7
+		angle 180
+		left
+	"steering engine" 92 -7
+		angle 180
+		right
+	"steering engine" -88 -7
+		angle 180
+		left
+	"steering engine" 88 -7
+		angle 180
+		right
+	"steering engine" -84 -7
+		angle 180
+		left
+	"steering engine" 84 -7
+		angle 180
+		right
+	"steering engine" -80 -7
+		angle 180
+		left
+	"steering engine" 80 -7
+		angle 180
+		right
+	"steering engine" -76 -7
+		angle 180
+		left
+	"steering engine" 76 -7
+		angle 180
+		right
+	"steering engine" -72 -7
+		angle 180
+		left
+	"steering engine" 72 -7
+		angle 180
+		right
+	"steering engine" -92 1.5
+		right
+	"steering engine" 92 1.5
+		left
+	"steering engine" -88 1.5
+		right
+	"steering engine" 88 1.5
+		left
+	"steering engine" -84 1.5
+		right
+	"steering engine" 84 1.5
+		left
+	"steering engine" -80 1.5
+		right
+	"steering engine" 80 1.5
+		left
+	"steering engine" -76 1.5
+		right
+	"steering engine" 76 1.5
+		left
+	"steering engine" -72 1.5
+		right
+	"steering engine" 72 1.5
+		left
+	gun -96 -3
+		angle -90
+		parallel
+	gun 96 -3
+		angle 90
+		parallel
+	turret -9 -3
+	turret 9 -3
+
+	leak "leak" 30 60
+	leak "flame" 30 60
+	explode "tiny explosion" 18
+	explode "small explosion" 18
+	explode "medium explosion" 15
+	"final explode" "final explosion large"
+
+	description "‘旋律’是一款大型星际客船，其基础结构桁架与主推力系统直接沿袭放大了‘冠顶’暨‘航槽’构型，只不过把太阳能光伏帆板放大了数倍，又塞进了一座无比阔绰的大型离心重力生活环。昔日它充当行星际往返摆渡循环巨轮，如今则是往返各星系之间的主力客运巨舰。"
+	description "	尽管模块化程度略逊于‘冠顶’或‘航槽’，但‘旋律’依然与同尺寸的‘谐波’大货船共用同一套主架暨巨型太阳能方阵。若是肯下工夫动手拆卸离心生活环，勉强也能改出一副敞亮货舱架来。"
+	description "	尽管标配的那组磁等离子体动力推力组推重比低到堪称缓如蜗牛，然而凭借全航程不间断恒流加速体制，假以时日‘旋律’同样能一步步拉升到令人刮目相看的惊人高航速。"
+
+
+# Freighters
+
+ship "Avlaki"
+	sprite "ship/avgi avlaki"
+		"frame rate" 30
+	thumbnail "thumbnail/avgi avlaki"
+	"administrative cost" 1
+	attributes
+		category "Light Freighter"
+		"cost" 450000
+		"shields" 300
+		"hull" 1800
+		"required crew" 2
+		"bunks" 6
+		"mass" 180
+		"drag" 3
+		"heat dissipation" 0.72
+		"fuel capacity" 900
+		"cargo space" 240
+		"outfit space" 144
+		"weapon capacity" 36
+		"engine capacity" 42
+		"solar collection" 6
+		"solar heat" 2.4
+		"anchor point" 1
+		weapon
+			"blast radius" 240
+			"shield damage" 360
+			"hull damage" 240
+			"hit force" 240
+	outfits
+		"Ultracapacitor Bank"
+		"Multispectral Scanner"
+		"Optical Laser Rifle" 2
+
+		"Magnetoplasma Drive" 3
+		"Hyperdrive"
+
+	engine -101.5 -11
+	engine 101.5 -11
+	engine -94.5 -11
+	engine 94.5 -11
+	engine -88.5 -11
+	engine 88.5 -11
+	engine -83 -11
+	engine 83 -11
+	"reverse engine" -101.5 -23
+	"reverse engine" 101.5 -23
+	"reverse engine" -94.5 -23
+	"reverse engine" 94.5 -23
+	"reverse engine" -88.5 -23
+	"reverse engine" 88.5 -23
+	"reverse engine" -83 -23
+	"reverse engine" 83 -23
+	"steering engine" -101.5 -23
+		angle 180
+		left
+	"steering engine" 101.5 -23
+		angle 180
+		right
+	"steering engine" -94.5 -23
+		angle 180
+		left
+	"steering engine" 94.5 -23
+		angle 180
+		right
+	"steering engine" -88.5 -23
+		angle 180
+		left
+	"steering engine" 88.5 -23
+		angle 180
+		right
+	"steering engine" -83 -23
+		angle 180
+		left
+	"steering engine" 83 -23
+		angle 180
+		right
+	"steering engine" -101.5 -11
+		right
+	"steering engine" 101.5 -11
+		left
+	"steering engine" -94.5 -11
+		right
+	"steering engine" 94.5 -11
+		left
+	"steering engine" -88.5 -11
+		right
+	"steering engine" 88.5 -11
+		left
+	"steering engine" -83 -11
+		right
+	"steering engine" 83 -11
+		left
+	gun 0 -27
+	turret 0 -12
+
+	leak "leak" 60 60
+	leak "flame" 60 60
+	explode "tiny explosion" 15
+	explode "small explosion" 12
+	explode "medium explosion" 9
+	"final explode" "final explosion medium"
+
+	description "‘航槽’是一艘中型散货船，血统直承自超空间时代之前那批古朴的太阳能电推太空拖船。凭着低廉造价和广受交口称赞的高易修性，它硬是历经百年风霜依然驰骋在星空之中，至今仍是最受个体商船主信赖的热门船型。"
+	description "	许多心思活络的船主总爱钻‘冠顶’跟‘航槽’共架通配之空子，一纸改单便把后部的标准集装箱架拧下来，直接替换挂上一圈离心重力居住舱改跑客运生意。"
+	description "	虽然原配的磁等离子体电推系统跑起路来实在缓滞得宛如老牛拉破车，不过只要沿途持续恒推不断档，漫长巡航过后‘航槽’终将积攒起令人意外的可观冲刺巡航速度。"
+
+
+ship "Harmonikos"
+	plural "Harmonikos"
+	sprite "ship/avgi harmonikos"
+		"frame rate" 30
+	thumbnail "thumbnail/avgi harmonikos"
+	"administrative cost" 2
+	attributes
+		category "Heavy Freighter"
+		"cost" 900000
+		"shields" 600
+		"hull" 2400
+		"required crew" 6
+		"bunks" 12
+		"mass" 360
+		"drag" 4.5
+		"heat dissipation" 0.72
+		"fuel capacity" 1200
+		"cargo space" 600
+		"outfit space" 180
+		"weapon capacity" 42
+		"engine capacity" 90
+		"solar collection" 15
+		"solar heat" 6.9
+		"anchor point" 1
+		weapon
+			"blast radius" 360
+			"shield damage" 600
+			"hull damage" 360
+			"hit force" 270
+	outfits
+		"Green Optical Laser" 2
+
+		"Ultracapacitor Bank"
+		"Optical Lasing Generator"
+		"Multispectral Scanner"
+		"Optical Laser Rifle" 6
+
+		"Magnetoplasma Drive" 2
+		"Hyperdrive"
+
+	engine -92 1.5
+	engine 92 1.5
+	engine -88 1.5
+	engine 88 1.5
+	engine -84 1.5
+	engine 84 1.5
+	engine -80 1.5
+	engine 80 1.5
+	engine -76 1.5
+	engine 76 1.5
+	engine -72 1.5
+	engine 72 1.5
+	"reverse engine" -92 -7
+	"reverse engine" 92 -7
+	"reverse engine" -88 -7
+	"reverse engine" 88 -7
+	"reverse engine" -84 -7
+	"reverse engine" 84 -7
+	"reverse engine" -80 -7
+	"reverse engine" 80 -7
+	"reverse engine" -76 -7
+	"reverse engine" 76 -7
+	"reverse engine" -72 -7
+	"reverse engine" 72 -7
+	"steering engine" -92 -7
+		angle 180
+		left
+	"steering engine" 92 -7
+		angle 180
+		right
+	"steering engine" -88 -7
+		angle 180
+		left
+	"steering engine" 88 -7
+		angle 180
+		right
+	"steering engine" -84 -7
+		angle 180
+		left
+	"steering engine" 84 -7
+		angle 180
+		right
+	"steering engine" -80 -7
+		angle 180
+		left
+	"steering engine" 80 -7
+		angle 180
+		right
+	"steering engine" -76 -7
+		angle 180
+		left
+	"steering engine" 76 -7
+		angle 180
+		right
+	"steering engine" -72 -7
+		angle 180
+		left
+	"steering engine" 72 -7
+		angle 180
+		right
+	"steering engine" -92 1.5
+		right
+	"steering engine" 92 1.5
+		left
+	"steering engine" -88 1.5
+		right
+	"steering engine" 88 1.5
+		left
+	"steering engine" -84 1.5
+		right
+	"steering engine" 84 1.5
+		left
+	"steering engine" -80 1.5
+		right
+	"steering engine" 80 1.5
+		left
+	"steering engine" -76 1.5
+		right
+	"steering engine" 76 1.5
+		left
+	"steering engine" -72 1.5
+		right
+	"steering engine" 72 1.5
+		left
+	gun -96 -3
+		angle -90
+		parallel
+	gun 96 -3
+		angle 90
+		parallel
+	turret -9 -3
+	turret 9 -3
+
+	leak "leak" 30 60
+	leak "flame" 30 60
+	explode "tiny explosion" 18
+	explode "small explosion" 18
+	explode "medium explosion" 15
+	"final explode" "final explosion large"
+
+	description "‘谐波’是一艘巨型货轮，沿袭与大修放大了‘冠顶’及‘航槽’家族的通用桁架和电推基盘，再加配整片遮天蔽日的超级太阳能矩阵，尾部主梁后方更绵延拖拽着一整串望不到尽头的集装箱巨阵。它在前超空间时代曾任行星际大宗矿石穿梭主力，如今更是扛起整个星海大宗货物跨星往返的重担。"
+	description "	虽然在结构互换上不如轻量级老祖‘冠顶’跟‘航槽’来得丝滑便捷，但‘谐波’依然同‘旋律’客轮共架同方阵。偶尔也能见到急于转行接客的老板往它那空旷货肚里硬塞进一堆铺位与简易设施改跑廉价客运，只是比起‘旋律’终归少了那分舒服旋转重力罢了。"
+	description "	哪怕那套标配电推组提速慢得让人直打哈欠，但借助持久不歇恒推长航剖面，待足足积累起几段推力加速时长后，‘谐波’照旧能跑出令同侪称赞的高速巡航成绩。"
+
+
+ship "Phononos"
+	plural "Phononos"
+	sprite "ship/avgi phononos"
+	thumbnail "thumbnail/avgi phononos"
+	"administrative cost" 1
+	attributes
+		category "Light Freighter"
+		"cost" 180000
+		"hull" 1500
+		"automaton" 1
+		"mass" 72
+		"drag" 0.72
+		"heat dissipation" 0.6
+		"fuel capacity" 300
+		"cargo space" 240
+		"outfit space" 72
+		"engine capacity" 24
+		"radar jamming" 6
+		weapon
+			"blast radius" 24
+			"shield damage" 420
+			"hull damage" 360
+			"hit force" 180
+	outfits
+		"Concentrating Solar Array"
+		"Ultracapacitor Cell"
+		
+		"Magnetoplasma Drive" 2
+		"Hyperdrive"
+
+	engine -9 -19
+		angle 15
+	engine 9 -19
+		angle -19
+	"reverse engine" -9 -19
+		angle -15
+		zoom 0.5
+	"reverse engine" 9 -19
+		angle 15
+		zoom 0.5
+	"steering engine" -9 -19
+		angle 15
+		zoom 0.5
+		right
+	"steering engine" 9 -19
+		angle -15
+		zoom 0.5
+		left
+	"steering engine" -9 -19
+		angle 165
+		zoom 0.5
+		left
+	"steering engine" 9 -19
+		angle 195
+		zoom 0.5
+		right
+
+	leak "leak" 30 60
+	explode "tiny explosion" 12
+
+	description "这艘由退役‘光子’核鱼雷轰炸机狠心阉割改拆出来的廉价无人货船，简直就是在老式炸机机头生硬拼挂上一排货运集装箱架——原用来挂载对舰武器与雷架的外挂点如今通通腾作装盒架；好不容易在狭窄机身肚腹内紧巴巴塞进一只大号超空间燃料箱，结果把内舱屏蔽与装甲挤兑得薄如脆饼。受此先天贫弱限制，‘声子’面对不谐和派劫掠或畸变体袭扰几乎毫无招架之力，只能老老实实随大船队抱团挪行。即便如此，纯自动化航行导致其在深空中事故率暨折损率居高不下——正因如此，诸如‘航槽’之类配备活人船员的老式商船反而在商海中越战越勇、毫未淘汰。"
+	description "	别看身板单薄，‘声子’竟能凭着跟‘航槽’及‘谐波’完全通用的模块化标准集装箱体系吞下惊人载货量——抵港后甚至不必开箱零散卸货，整套箱笼一把脱扣直接吊换成空箱就能转身回航。"
+
+
+ship "Frequentia"
+	sprite "ship/avgi frequentia"
+	thumbnail "thumbnail/avgi frequentia"
+	"administrative cost" 1
+	attributes
+		category "Light Freighter"
+		"cost" 1200000
+		"shields" 600
+		"hull"	1800
+		"required crew" 2
+		"bunks" 6
+		"mass" 300
+		"drag" 4.5
+		"heat dissipation" 1.2
+		"solar heat" 2.7
+		"fuel capacity" 2400
+		"cargo space" 240
+		"outfit space" 186
+		"engine capacity" 66
+		"anchor point" 1
+		weapon
+			"blast radius" 360
+			"shield damage" 1800
+			"hull damage" 1200
+			"hit force" 2400
+	outfits
+		"Lantern Fission Core"
+		"Ultracapacitor Cell" 3
+		"Heatsink Partition"
+		"Multispectral Scanner"
+		"Cryogenic Deuterium Tank" 6
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 2
+
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector"
+		"R-180 RCS Thrusters"
+		"Hyperdrive"
+
+	engine 0 75
+		gimbal 6
+		zoom 0.6
+	"reverse engine" -3 75
+		angle -30
+	"reverse engine" 3 75
+		angle 30
+	"steering engine" -36 -52
+		angle 90
+		right
+	"steering engine" 36 -52
+		angle -90
+		left
+	"steering engine" -3 75
+		angle 90
+		left
+	"steering engine" 3 75
+		angle -90
+		right
+
+	leak "leak" 30 90
+	leak "flame" 30 90
+	leak "big leak" 15 90
+	explode "tiny explosion" 18
+	explode "small explosion" 30
+	explode "medium explosion" 45
+	explode "large explosion" 12
+	"final explode" "final explosion medium"
+
+	description "‘频率’级特种运输船最常见的差事，便是在浩浩荡荡大船队中充当忠实的舰队燃料奶妈——全靠肚皮中间那个硕大臃肿丑陋巨型球罐装满深冷液氘，足够喂饱整支中小编队跑完漫漫远征。虽说必要时抽干圆腹球罐改塞普通干货也未尝不可，但那扇设计小气到令人发指的球门小舱口会让任何无法用管道泵吸流通的大件货物在装卸工嘴里被诅咒上整整八辈子。"
+
+
+# Utility
+
+ship "Polari"
+	sprite "ship/avgi polari"
+	thumbnail "thumbnail/avgi polari"
+	"administrative cost" 2
+	attributes
+		category "Utility"
+		"cost" 1800000
+		"shields" 600
+		"hull"	2100
+		"required crew" 6
+		"bunks" 12
+		"mass" 240
+		"drag" 3.6
+		"heat dissipation" 0.9
+		"solar heat" 2.4
+		"fuel capacity" 1800
+		"cargo space" 42
+		"outfit space" 312
+		"weapon capacity" 36
+		"engine capacity" 66
+		"asteroid scan power" 72
+		"tactical scan power" 72
+		"anchor point" 1
+		weapon
+			"blast radius" 90
+			"shield damage" 600
+			"hull damage" 360
+			"hit force" 480
+	outfits
+		"Green Optical Laser" 2
+
+		"Photoelectric Lamina"
+		"Ultracapacitor Cell" 3
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Multispectral Scanner" 3
+		"Spectrometer Array" 3
+		"Heatsink Partition"
+		"Deuterium Slush Tank"
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 9
+
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector"
+		"R-180 RCS Thrusters"
+		"Hyperdrive"
+
+	engine 0 69
+		gimbal 6
+		zoom 0.6
+	"reverse engine" -6 66
+		angle -30
+	"reverse engine" 6 66
+		angle 30
+	"steering engine" -3 -87
+		angle 90
+		right
+	"steering engine" 3 -87
+		angle -90
+		left
+	"steering engine" -6 66
+		angle 90
+		left
+	"steering engine" 6 66
+		angle -90
+		right
+	turret -14 27 "Green Optical Laser"
+	turret 14 27 "Green Optical Laser"
+	bay "Drone" -9 -25
+		"launch effect" "avgi internal"
+	bay "Drone" 9 -25
+		"launch effect" "avgi internal"
+	bay "Fighter" 0 48
+		"launch effect" "avgi internal"
+
+	leak "leak" 30 30
+	leak "flame" 30 60
+	explode "tiny explosion" 12
+	explode "small explosion" 9
+	"final explode" "final explosion medium"
+
+	description "‘偏振星’级勘测船堪称一套历久弥新之传世名舰：正因科考测绘天职向来很少拼刺刀强攻，这套古早布局得以一路跨过年代更迭至今仍居主力一席。作为正统专业科学探查船，舰体坐拥无比敞亮的物质剖析化验室暨全套多频谱深空感测矩阵；两侧机腹双挂‘光学’探测无人机母舱，外挂架更能稳牢卡住一辆供活人探险员出舱采样的‘声学工作艇’深入绝境。"
+	description "	然而放在大入侵之后烽火连天、处处杀机四伏的新锐战场之上，昔日风雅端庄的‘偏振星’早已愈发显得左支右绌、捉襟见肘。随着愈来愈多科研团队被迫领命带队硬闯险恶的沦陷母星核心做死地侦测，前线强烈呼唤一款生存率更高、耐打可靠的新锐科考护航神舰的呼声也日益直冲暮光守卫军政中枢。"
+
+
+ship "Entasi"
+	sprite "ship/avgi entasi"
+	thumbnail "thumbnail/avgi entasi"
+	"administrative cost" 2
+	attributes
+		category "Utility"
+		"cost" 2400000
+		"shields" 1500
+		"hull" 3600
+		"required crew" 6
+		"bunks" 12
+		"mass" 720
+		"drag" 6
+		"heat dissipation" 0.72
+		"fuel capacity" 1200
+		"cargo space" 240
+		"outfit space" 420
+		"weapon capacity" 120
+		"engine capacity" 42
+		"solar collection" 18
+		"solar heat" 7.2
+		"anchor point" 1
+		weapon
+			"blast radius" 360
+			"shield damage" 1800
+			"hull damage" 1200
+			"hit force" 1200
+	outfits
+		"Blue Optical Laser" 2
+
+		"Ultracapacitor Bank" 3
+		"Diffuse Deflector"
+		"Optical Lasing Generator" 2
+		"Multispectral Scanner" 2
+		"Spectrometer Array" 6
+		"Optical Laser Rifle" 9
+
+		"Magnetoplasma Drive" 3
+		"Hyperdrive"
+
+	engine -45 45
+		zoom 0.9
+	engine 45 45
+		zoom 0.9
+	engine -39 45
+		zoom 0.9
+	engine 39 45
+		zoom 0.9
+	engine -33 45
+		zoom 0.9
+	engine 33 45
+		zoom 0.9
+	engine -30 45
+		zoom 0.9
+	engine 30 45
+		zoom 0.9
+	"reverse engine" -21 51
+		zoom 0.7
+	"reverse engine" 21 51
+		zoom 0.7
+	"reverse engine" -18 51
+		zoom 0.7
+	"reverse engine" 18 51
+		zoom 0.7
+	"steering engine" 12 -69
+		zoom 0.7
+		angle 270
+		left
+	"steering engine" 12 -63
+		zoom 0.7
+		angle 270
+		left
+	"steering engine" -12 -69
+		zoom 0.7
+		angle 90
+		right
+	"steering engine" -12 -63
+		zoom 0.7
+		angle 90
+		right
+	"steering engine" 9 87
+		zoom 0.7
+		angle 270
+		right
+	"steering engine" 9 90
+		zoom 0.7
+		angle 270
+		right
+	"steering engine" -9 87
+		zoom 0.7
+		angle 90
+		left
+	"steering engine" -9 90
+		zoom 0.7
+		angle 90
+		left
+	gun -36 9
+	gun 36 9
+	gun -36 9
+	gun 36 9
+	turret -10 72 "Blue Optical Laser"
+	turret 10 72 "Blue Optical Laser"
+	turret 0 -4
+	bay "Fighter" 0 -30
+		"launch effect" "avgi external"
+		over
+	bay "Fighter" 0 -30
+		"launch effect" "avgi external"
+		under
+	bay "Drone" -18 -45
+		"launch effect" "avgi internal"
+		angle 270
+	bay "Drone" 18 -45
+		"launch effect" "avgi internal"
+		angle 90
+	bay "Drone" -18 -18
+		"launch effect" "avgi internal"
+		angle 270
+	bay "Drone" 18 -18
+		"launch effect" "avgi internal"
+		angle 90
+	bay "Drone" -18 72
+		"launch effect" "avgi internal"
+		angle 270
+	bay "Drone" 18 72
+		"launch effect" "avgi internal"
+		angle 90
+
+	leak "leak" 60 60
+	leak "flame" 60 60
+	explode "tiny explosion" 15
+	explode "small explosion" 12
+	explode "medium explosion" 9
+	"final explode" "final explosion large"
+
+	description "中型采矿船‘张力’极易辨识——两翼展翅舒张开一对无比庞大的太阳能集热发电帆翼。充沛至极的能量预算与宽阔炮台位使其得以轻松驱动高能采矿死光直接劈切高硬度陨铁巨岩，而后方涌出的一群‘声波’采矿运输蜂则会将破碎碎矿悉数精准捡收归仓。"
+	description "	尽管天生防护装甲偏于脆薄，‘张力’腹内惊人的空间与冗余能源依然足以将其轻易改装为一艘火力猛暴的改装武装船——江湖传言早就流传着许多暗中同情不谐和派的矿船老油条，暗地里早把成箱重炮偷偷锁进舱底暗格只待风云有变。"
+
+
+ship "Undsyni"
+	sprite "ship/avgi undsyni"
+	thumbnail "thumbnail/avgi undsyni"
+	"administrative cost" 5
+	attributes
+		category "Utility"
+		"cost" 12000000
+		"shields" 2400
+		"hull" 15000
+		"required crew" 12
+		"bunks" 60
+		"cargo space" 600
+		"mass" 2100
+		"drag" 15
+		"heat dissipation" 1.2
+		"solar heat" 21
+		"fuel capacity" 2400
+		"outfit space" 636
+		"weapon capacity" 153
+		"engine capacity" 168
+		"spinal mount" 1
+		"anchor point" 1
+		weapon
+			"blast radius" 540
+			"shield damage" 3600
+			"hull damage" 2400
+			"hit force" 4800
+	outfits
+		"Green Optical Laser" 3
+		"Speckle Turret" 2
+		"Speck Round" 4800
+		"Optical Laser Rifle" 24
+
+		"Lantern Fission Core"
+		"Ultracapacitor Bank" 3
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Multispectral Scanner"
+		"Magnetic Scoop"
+		"Spectrometer Array" 2
+		"Cargo Expansion" 12
+
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	engine 0 239
+		gimbal 6
+	"reverse engine" -6 240
+		angle -30
+	"reverse engine" 6 240
+		angle 30
+	"steering engine" -42 -138
+		angle 90
+		right
+	"steering engine" 42 -138
+		angle -90
+		left
+	"steering engine" -6 240
+		angle 90
+		left
+	"steering engine" 6 240
+		angle -90
+		right
+	gun 0 -213
+		over
+	gun -42 -139
+		angle -90
+		parallel
+	gun 42 -139
+		angle 90
+		parallel
+	turret -33 -138 "Speckle Turret"
+	turret 33 -138 "Speckle Turret"
+	turret 0 -30 "Green Optical Laser"
+	turret 0 42 "Green Optical Laser"
+	turret 0 186 "Green Optical Laser"
+	bay "Drone" -65.5 3
+		"launch effect" "avgi internal"
+		angle 270
+	bay "Drone" 65.5 3
+		"launch effect" "avgi internal"
+		angle 90
+	bay "Drone" 65.5 29
+		"launch effect" "avgi internal"
+		angle 90
+	bay "Drone" -65.5 29
+		"launch effect" "avgi internal"
+		angle 270
+
+	leak "leak" 30 90
+	leak "flame" 30 90
+	leak "big leak" 30 90
+	explode "tiny explosion" 18
+	explode "small explosion" 30
+	explode "medium explosion" 60
+	explode "large explosion" 30
+	explode "huge explosion" 9
+	"final explode" "final explosion large"
+
+	description "‘并波’级辅助武装货舰绝非随风即倒的脆壳民船，而是在图纸初笔便按足以单挑小型来犯敌艇硬仗准则筑就的硬派主力运输舰。虽说载重费效比不免稍逊于身姿细弱的‘航槽’和‘谐波’之流，但‘并波’硬朗扎实的龙骨壳体加上尾端怒吼的那台聚变火炬主驱，令它在劫难时刻既扛得住重击、更能甩开强敌狂飙脱身，还大幅砍短了跨星漫长奔波耗日。"
+	description "	甚至早在那场毁灭大入侵尚未爆发之前的和平混战世代，凭借结实耐揍的装甲加上极其豪横的充裕内舱空间，无数弄不到正经制式主力军舰的草莽山头与反叛组织便最爱抢着把‘并波’拉过来充作自家舰队的镇山老旗舰。"
+	description "	一道顺着整条舰体从头贯穿至尾的加固重型脊梁骨架，撑起了‘并波’肚腹之下挂载超大号‘等离子磁体冲压勺’所需的极端磁应张力——以油船特化型编队出阵时，一艘奶妈舰即可生生养活跨越几十个星系的整大队饥渴战舰机群。"
+
+
+ship "Undsyni" "Undsyni (Tanker)"
+	outfits
+		"Green Optical Laser" 3
+		"Speckle Turret" 2
+		"Speck Round" 4800
+		"Optical Laser Rifle" 24
+
+		"Lantern Fission Core" 3
+		"Ultracapacitor Bank"
+		"Ultracapacitor Cell" 3
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Magnetic Scoop"
+		"Cryogenic Deuterium Tank" 18
+		"Deuterium Slush Tank" 12
+		"Multispectral Scanner"
+		"Spectrometer Array"
+		"Outfits Expansion"
+
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	turret "Speckle Turret"
+	turret "Speckle Turret"
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+
+ship "Undsyni" "Undsyni (Plasmadyne)"
+	outfits
+		"Green Optical Laser" 3
+		"Speckle Turret" 2
+		"Speck Round" 4800
+		"Optical Laser Rifle" 24
+
+		"Lantern Fission Core" 3
+		"Ultracapacitor Bank"
+		"Ultracapacitor Cell" 3
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Plasmadyne Scoop"
+		"Cryogenic Deuterium Tank" 18
+		"Multispectral Scanner"
+		"Spectrometer Array"
+
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	gun "Plasmadyne Scoop"
+	turret "Speckle Turret"
+	turret "Speckle Turret"
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+
+
+ship "Modified Tachytia"
+	sprite "ship/avgi tachytia/tachytia"
+		"frame rate" 24
+	thumbnail "thumbnail/avgi tachytia"
+	"administrative cost" 12
+	attributes
+		category "Utility"
+		"cost" 99000000
+		"shields" 6000
+		"hull" 36000
+		"required crew" 600
+		"bunks" 900
+		"mass" 6000
+		"drag" 6
+		"heat dissipation" 0.66
+		"solar heat" 60
+		"fuel capacity" 60000
+		"hull repair rate" 0.3
+		"hull repair energy" 3
+		"cargo space" 1200
+		"outfit space" 1800
+		"weapon capacity" 180
+		"engine capacity" 450
+		"self destruct" 0.9
+		"spinal mount" 1
+		"anchor point" 3
+		weapon
+			"blast radius" 1200
+			"shield damage" 42000
+			"hull damage" 24000
+			"hit force" 12000
+	outfits
+		"Blue Optical Laser" 6
+		"Green Optical Laser" 3
+		"Plasmadyne Scoop"
+
+		"Lantern Fission Core" 3
+		"Photoelectric Lamina"
+		"Ultracapacitor Bank" 6
+		"Specular Deflector" 2
+		"Optical Lasing Generator" 5
+		"Multispectral Scanner" 9
+		"Spectrometer Array" 6
+		"Magnetic Scoop" 3
+		"Concealment Lamina"
+		"Radiative Lamina"
+		"Optical Laser Rifle" 900
+		
+		`A-3600 "Beam" Amat Drive`
+		"Inductive Extractor" 6
+		"Hyperdrive"
+
+	engine -204 -456
+		angle 12
+		zoom 2
+	engine 204 -456
+		angle -12
+		zoom 2
+	engine -177 -426
+		angle 9
+		zoom 2
+	engine 177 -426
+		angle -9
+		zoom 2
+	"steering engine" -6 450
+		angle 90
+		left
+	"steering engine" 6 450
+		angle -90
+		right
+	"steering engine" -36 -324
+		angle 90
+		right
+	"steering engine" 36 -324
+		angle -90
+		left
+	gun 0 -384 "Plasmadyne Scoop"
+	turret -27 162 "Blue Optical Laser"
+	turret 27 162 "Blue Optical Laser"
+	turret -27 -324 "Blue Optical Laser"
+	turret 27 -324 "Blue Optical Laser"
+	turret -42 330 "Blue Optical Laser"
+	turret 42 330 "Blue Optical Laser"
+	turret 0 -3 "Green Optical Laser"
+	turret 0 -360 "Green Optical Laser"
+	turret 0 450 "Green Optical Laser"
+	bay "Drone" -18 420
+		"launch effect" "avgi internal"
+	bay "Drone" 18 420
+		"launch effect" "avgi internal"
+	bay "Drone" -18 432
+		"launch effect" "avgi internal"
+	bay "Drone" 18 432
+		"launch effect" "avgi internal"
+	bay "Drone" -18 447
+		"launch effect" "avgi internal"
+	bay "Drone" 18 447
+		"launch effect" "avgi internal"
+	bay "Drone" -18 459
+		"launch effect" "avgi internal"
+	bay "Drone" 18 459
+		"launch effect" "avgi internal"
+	bay "Fighter" -21 432
+		"launch effect" "avgi internal"
+	bay "Fighter" 21 432
+		"launch effect" "avgi internal"
+	bay "Fighter" -21 420
+		"launch effect" "avgi internal"
+	bay "Fighter" 21 420
+		"launch effect" "avgi internal"
+	bay "Fighter" -21 447
+		"launch effect" "avgi internal"
+	bay "Fighter" 21 447
+		"launch effect" "avgi internal"
+	bay "Fighter" -21 459
+		"launch effect" "avgi internal"
+	bay "Fighter" 21 459
+		"launch effect" "avgi internal"
+
+	leak "leak" 60 15
+	leak "flame" 60 15
+	explode "tiny explosion" 15
+	explode "small explosion" 12
+	explode "medium explosion" 9
+	explode "large explosion" 9
+	explode "huge explosion" 9
+	explode "nuke explosion" 3
+	"final explode" "nuke explosion" 6
+	"final explode" "nuke residue fast" 90
+
+	description "眼前这尊巨舰曾是一艘纯正阿夫吉亚光速远航方舟，亦恰是在超空间引擎惊世破壁前夕建造完成的末代极速巨作。那个世代的大多数深空巨舟多仰赖冲压辅助聚变推进维持约莫零点二五倍光速漫步；而唯有高傲的‘超速’级野心勃勃地搭载了极其奢华的反物质核心燃源来猛爆点亮从巨型吸氢勺汇集的星际氢流，誓要将巨舰一口气逼近零点四倍光速狂飙踏星！"
+	description "	幸运的是，这条船恰恰赶在刚刚下水整装待发之际碰上划时代超空间引擎意外问世——原定耗时数百年的枯燥长征瞬间被一纸捷报彻底扫进故纸堆。于是工匠们干脆拆光绝大部分漫长推进所需燃料巨槽，见缝插针硬填进一台崭新超空间引擎、大堆功能改建隔室乃至数座战机收放机库；原本森严寂寞的冬眠冷冻棺阵亦改建为敞亮舒心的生态滚筒生活街区，彻底蜕变为一座游走星海的移动浮空城。"
+
+
+# Interceptors
+
+ship "Tremoros"
+	plural "Tremoros"
+	sprite "ship/avgi tremoros"
+	thumbnail "thumbnail/avgi tremoros"
+	"administrative cost" 1
+	attributes
+		category "Interceptor"
+		"cost" 600000
+		"shields" 600
+		"hull" 2400
+		"automaton" 1
+		"crew equivalent" 1
+		"threshold percentage" 0.15
+		"mass" 90
+		"drag" 1.5
+		"heat dissipation" 0.72
+		"fuel capacity" 900
+		"cargo space" 12
+		"outfit space" 216
+		"weapon capacity" 60
+		"engine capacity" 69
+		"anchor point" 1
+		weapon
+			"blast radius" 90
+			"shield damage" 720
+			"hull damage" 360
+			"hit force" 720
+	outfits
+		"Speckle Coilgun" 4
+		"Speck Round" 3600
+		"Tiny VLS"
+		`"Nettle" KKV` 27
+		
+		"Ultracapacitor Bank" 5
+		"Multispectral Scanner"
+		
+		"Vapor Nuclear Rocket"
+		"R-180 RCS Thrusters"
+		"Hyperdrive"
+
+	engine 0 51
+		gimbal 6
+		zoom 0.75
+	"reverse engine" -3 -33
+		angle 30
+	"reverse engine" 3 -33
+		angle -30
+	"steering engine" -3 -33
+		angle 90
+		right
+	"steering engine" 3 -33
+		angle -90
+		left
+	"steering engine" -6 45
+		angle 90
+		left
+	"steering engine" 6 45
+		angle -90
+		right
+	gun -6.5 -18 "Speckle Coilgun"
+	gun 6.5 -18 "Speckle Coilgun"
+	gun -6.5 -18 "Speckle Coilgun"
+	gun 6.5 -18 "Speckle Coilgun"
+	turret 0 39 "Tiny VLS"
+
+	leak "flame" 30 90
+	explode "tiny explosion" 12
+	explode "small explosion" 9
+	"final explode" "final explosion small"
+
+	description "‘震颤’级拦截机是一型专精巡防与前沿截击任务的轻量无人自动驾驶战机。血脉直承高超音速跨大气圈歼击机设计的它，能在近空大气层内与真空星海间自如切换驰骋。整机极致偏科压榨至巅的极速与高加速性能，使其足以一边疾掠扑绕过蠢笨强敌侧腹、一边持续喷吐暴烈弹雨而几乎令敌人火控系统捕捉不到尾影。"
+	description "	在漫长护航线上，‘震颤’亦常被征调作为轻便商船队的护卫急先锋——赶在危险迫近手无寸铁的脆皮民船射程边缘前先行强行迎上截杀一切企图作祟之徒。"
+
+
+# Light Warships
+
+ship "Prismaios"
+	plural "Prismaios"
+	sprite "ship/avgi prismaios"
+	thumbnail "thumbnail/avgi prismaios"
+	"administrative cost" 2
+	attributes
+		category "Light Warship"
+		licenses
+			"Twilight Guard"
+			"Avgi Torch"
+		"cost" 3600000
+		"shields" 1800
+		"hull" 7200
+		"required crew" 2
+		"bunks" 6
+		"mass" 420
+		"drag" 2.4
+		"heat dissipation" 1.2
+		"solar heat" 4.5
+		"fuel capacity" 1200
+		"cargo space" 36
+		"outfit space" 360
+		"weapon capacity" 120
+		"engine capacity" 105
+		"anchor point" 1
+		weapon
+			"blast radius" 240
+			"shield damage" 1500
+			"hull damage" 900
+			"hit force" 1200
+	outfits
+		"Speckle Turret" 2
+		"Speck Round" 4800
+		"Small VLS"
+		`"Nettle" KKV` 54
+		"Green Optical Laser"
+
+		"Ultracapacitor Bank"
+		"Diffuse Deflector"
+		"Multispectral Scanner"
+		"Magnetic Scoop"
+		"Optical Lasing Generator"
+		"Optical Laser Rifle" 6
+		
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	engine 0 108
+		gimbal 6
+	"reverse engine" -6 99
+		angle -45
+	"reverse engine" 6 99
+		angle 45
+	"steering engine" -6 -66
+		angle 90
+		right
+	"steering engine" 6 -66
+		angle -90
+		left
+	"steering engine" -3 99
+		angle 90
+		left
+	"steering engine" 3 99
+		angle -90
+		right
+	gun 0 -111
+	gun -9 33
+		angle -90
+		parallel
+	gun 9 33
+		angle 90
+		parallel
+	turret 0 -48 "Small VLS"
+	turret -9 18 "Speckle Turret"
+	turret 9 18 "Speckle Turret"
+	turret 0 90 "Green Optical Laser"
+
+	leak "leak" 30 60
+	leak "flame" 30 90
+	explode "tiny explosion" 12
+	explode "small explosion" 15
+	explode "medium explosion" 15
+	"final explode" "final explosion medium"
+
+	description "‘棱镜’级护卫舰乃是一型诞生没几年、行线如刀锋般流畅凌厉的新锐主力战舰，备受无数暮光守卫舰长交口赞誉。划时代的新式高强桁架建造法赋于这座苗条修长身躯难以置信的抗压韧性，令这型轻巧灵动的护卫舰得以昂首立于抗击畸变体最惨烈一线，担纲高速多面突击锋刃。"
+
+
+ship "Prismaios" "Prismaios (Laserstar)"
+	outfits
+		"Green Optical Laser" 2
+		"Blue Optical Laser" 2
+
+		"Lantern Fission Core"
+		"Ultracapacitor Bank" 2
+		"Diffuse Deflector"
+		"Optical Lasing Generator" 2
+		"Multispectral Scanner"
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 6
+		
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor" 2
+		"Remass Injector"
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	turret "Green Optical Laser"
+	turret "Blue Optical Laser"
+	turret "Blue Optical Laser"
+	turret "Green Optical Laser"
+
+
+ship "Prismaios" "Prismaios (Orchid)"
+	outfits
+		"Green Optical Laser" 2
+		"Speckle Turret" 2
+		"Speck Round" 4800
+		"External Launch Tube" 2
+		`"Orchid" Nuclear Missile` 12
+
+		"Ultracapacitor Bank"
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Multispectral Scanner"
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 6
+		
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	gun
+	gun "External Launch Tube"
+	gun "External Launch Tube"
+	turret "Green Optical Laser"
+	turret "Speckle Turret"
+	turret "Speckle Turret"
+	turret "Green Optical Laser"
+
+
+ship "Interferos"
+	plural "Interferos"
+	sprite "ship/avgi interferos"
+	thumbnail "thumbnail/avgi interferos"
+	"administrative cost" 1
+	attributes
+		category "Light Warship"
+		"cost" 1500000
+		"shields" 900
+		"hull" 4500
+		"automaton" 1
+		"crew equivalent" 3
+		"mass" 270
+		"drag" 5.4
+		"heat dissipation" 0.9
+		"solar heat" 2.7
+		"fuel capacity" 600
+		"cargo space" 12
+		"outfit space" 294
+		"weapon capacity" 102
+		"engine capacity" 66
+		"anchor point" 1
+		weapon
+			"blast radius" 210
+			"shield damage" 900
+			"hull damage" 450
+			"hit force" 900
+	outfits
+		"Green Optical Laser"
+		"Speckle Turret" 2
+		"Speck Round" 4800
+
+		"Ultracapacitor Bank" 2
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Magnetic Scoop"
+		
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector"
+		"R-180 RCS Thrusters"
+		"Hyperdrive"
+
+	engine 0 99
+		gimbal 6
+	"reverse engine" -6 99
+		angle -30
+	"reverse engine" 6 99
+		angle 30
+	"steering engine" -9 -108
+		angle 90
+		right
+	"steering engine" 9 -108
+		angle -90
+		left
+	"steering engine" -6 99
+		angle 90
+		left
+	"steering engine" 6 99
+		angle -90
+		right
+	gun 0 -114
+	gun -33 -57
+		angle -60
+		parallel
+	gun 33 -57
+		angle 60
+		parallel
+	gun -33 -42
+		angle -60
+		parallel
+	gun 33 -42
+		angle 60
+		parallel
+	turret -21.5 -81 "Speckle Turret"
+	turret 21.5 -81 "Speckle Turret"
+	turret 0 -48 "Green Optical Laser"
+
+	leak "flame" 60 90
+	explode "tiny explosion" 15
+	explode "small explosion" 9
+	explode "medium explosion" 6
+	"final explode" "final explosion medium"
+
+	description "‘干涉’级护卫舰是一件专为压榨低廉造价、方便战时大规模工业暴兵量产而拍板立项的无人自动护航工具。只因大议会急欲从繁重却毫无止境的乱流帷幕护航杂务中抽身释放出紧缺宝贵的正规一线主力舰队，遂拍板授权下放此图供广大跑商船东特许购用。凭着同吨位上算得上嚣张狂暴的外挂炮火阵列，它一时间几乎红遍四海——只可惜实战里颇显惨淡的返航生存率多少算美中不足。"
+
+
+ship "Interferos" "Interferos (KKV)"
+	outfits
+		"Green Optical Laser"
+		"Medium VLS" 2
+		`"Nettle" KKV` 216
+
+		"Ultracapacitor Cell" 3
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Magnetic Scoop"
+		
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector"
+		"R-180 RCS Thrusters"
+		"Hyperdrive"
+
+	turret "Medium VLS"
+	turret "Medium VLS"
+	turret "Green Optical Laser"
+
+
+ship "Interferos" "Interferos (Orchid)"
+	outfits
+		"Green Optical Laser"
+		"External Launch Tube" 4
+		`"Orchid" Nuclear Missile` 24
+
+		"Ultracapacitor Cell" 3
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Magnetic Scoop"
+		
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector"
+		"R-180 RCS Thrusters"
+		"Hyperdrive"
+
+	gun
+	gun "External Launch Tube"
+	gun "External Launch Tube"
+	gun "External Launch Tube"
+	gun "External Launch Tube"
+	turret
+	turret
+	turret "Green Optical Laser"
+
+# Medium Warships
+
+ship "Diaspersi"
+	sprite "ship/avgi diaspersi"
+	thumbnail "thumbnail/avgi diaspersi"
+	"administrative cost" 4
+	attributes
+		category "Medium Warship"
+		licenses
+			"Twilight Guard"
+			"Avgi Torch"
+		"cost" 4200000
+		"shields" 2400
+		"hull" 14400
+		"required crew" 15
+		"bunks" 36
+		"mass" 810
+		"drag" 6
+		"heat dissipation" 1.2
+		"solar heat" 8.1
+		"fuel capacity" 2400
+		"cargo space" 120
+		"outfit space" 432
+		"weapon capacity" 96
+		"engine capacity" 114
+		"anchor point" 1
+		weapon
+			"blast radius" 360
+			"shield damage" 2400
+			"hull damage" 1800
+			"hit force" 2400
+	outfits
+		"Green Optical Laser" 2
+		"Medium VLS" 2
+		`"Nettle" KKV` 216
+		
+		"Ultracapacitor Bank"
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Multispectral Scanner" 4
+		"Concealment Lamina"
+		"Deuterium Slush Tank" 3
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 36
+		
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	engine 0 144
+		gimbal 6
+	"reverse engine" -3 141
+		angle -35
+	"reverse engine" 3 141
+		angle 35
+	"steering engine" -9 -135
+		angle 90
+		right
+	"steering engine" 9 -135
+		angle -90
+		left
+	"steering engine" -3 141
+		angle 90
+		left
+	"steering engine" 3 141
+		angle -90
+		right
+	gun 0 -156
+	gun -18 -9
+		angle -90
+		parallel
+	gun 18 -9
+		angle 90
+		parallel
+	turret 0 -12 "Medium VLS"
+	turret -9 9 "Green Optical Laser"
+	turret 9 9 "Green Optical Laser"
+	turret 0 51 "Medium VLS"
+	bay "Fighter" 0 -63
+		"launch effect" "avgi external"
+		over
+	bay "Fighter" -36 18
+		"launch effect" "avgi external"
+		under
+	bay "Fighter" 36 18
+		"launch effect" "avgi external"
+		under
+	bay "Drone" -21 -75
+		"launch effect" "avgi internal"
+		angle 270
+	bay "Drone" 21 -75
+		"launch effect" "avgi internal"
+		angle 90
+	bay "Drone" -21 -54
+		"launch effect" "avgi internal"
+		angle 270
+	bay "Drone" 21 -54
+		"launch effect" "avgi internal"
+		angle 90
+	bay "Drone" -24 -30
+		"launch effect" "avgi internal"
+		angle 270
+	bay "Drone" 24 -30
+		"launch effect" "avgi internal"
+		angle 90
+	
+	leak "leak" 60 60
+	leak "flame" 60 90
+	leak "big leak" 90 30
+	explode "tiny explosion" 9
+	explode "small explosion" 21
+	explode "medium explosion" 21
+	explode "large explosion" 9
+	"final explode" "final explosion medium"
+
+	description "‘色散’级护航航母是一座身段灵巧紧凑的轻量载机母舰：无论替中小商队撑起移动防空护伞，还是在最少伴航掩护下独闯敌后执行游击突袭，全都称得上得心应手。如今常可见到它率领两支无人突击机蜂群外加一中队精干重型战斗机贴身护卫大型商团或小型守卫分舰。"
+
+
+ship "Diaspersi" "Diaspersi (Orchid)"
+	outfits
+		"Green Optical Laser" 2
+		"Speckle Turret"
+		"Speck Round" 2400
+		"External Launch Tube" 2
+		`"Orchid" Nuclear Missile` 12
+		"Ophrys Stockpile" 3
+		`"Ophrys" Nuclear Torpedo` 36
+		
+		"Ultracapacitor Bank"
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Multispectral Scanner" 3
+		"Concealment Lamina"
+		"Deuterium Slush Tank"
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 36
+		
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	gun
+	gun "External Launch Tube"
+	gun "External Launch Tube"
+	turret
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+	turret "Speckle Turret"
+
+
+ship "Diaspersi" "Diaspersi (UREB)"
+	outfits
+		"UREB Turret"
+		"Green Optical Laser" 2
+		"Small VLS"
+		`"Nettle" KKV` 54
+		
+		"Ultracapacitor Bank"
+		"Specular Deflector"
+		"Optical Lasing Generator"
+		"Multispectral Scanner" 4
+		"Concealment Lamina"
+		"Deuterium Slush Tank" 3
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 36
+		
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	turret "Small VLS"
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+	turret "UREB Turret"
+
+
+ship "Refraktos"
+	plural "Refraktos"
+	sprite "ship/avgi refraktos"
+	thumbnail "thumbnail/avgi refraktos"
+	"administrative cost" 4
+	attributes
+		category "Medium Warship"
+		licenses
+			"Twilight Guard"
+			"Avgi Torch"
+		"cost" 4500000
+		"shields" 3600
+		"hull" 12600
+		"required crew" 12
+		"bunks" 24
+		"mass" 810
+		"drag" 6
+		"heat dissipation" 1.44
+		"solar heat" 8.1
+		"fuel capacity" 1800
+		"cargo space" 60
+		"outfit space" 516
+		"weapon capacity" 150
+		"engine capacity" 180
+		"anchor point" 1
+		weapon
+			"blast radius" 420
+			"shield damage" 880
+			"hull damage" 440
+			"hit force" 1320
+	outfits
+		"Blue Optical Laser" 4
+		"Green Optical Laser" 3
+
+		"Photoelectric Lamina"
+		"Ultracapacitor Bank" 2
+		"Diffuse Deflector"
+		"Optical Lasing Generator" 4
+		"Multispectral Scanner" 2
+		"Magnetic Scoop" 2
+		"Heatsink Partition" 3
+		"Optical Laser Rifle" 24
+		
+		`Z-666 "Zap" Fusion Torch`
+		"Inductive Extractor" 5
+		"Remass Injector" 1
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	engine 0 150
+		gimbal 6
+	"reverse engine" -9 162
+		angle -30
+	"reverse engine" 9 162
+		angle 30
+	"steering engine" -12 -108
+		angle 90
+		right
+	"steering engine" 12 -108
+		angle -90
+		left
+	"steering engine" -9 162
+		angle 90
+		left
+	"steering engine" 9 162
+		angle -90
+		right
+	gun 0 -162
+	gun -18 -84
+	gun 18 -84
+	gun -24 -33
+		angle -90
+		parallel
+	gun 24 -33
+		angle 90
+		parallel
+	gun -24 -9
+		angle -90
+		parallel
+	gun 24 -9
+		angle 90
+		parallel
+	turret -18 -81 "Blue Optical Laser"
+	turret 18 -81 "Blue Optical Laser"
+	turret -18 -72 "Blue Optical Laser"
+	turret 18 -72 "Blue Optical Laser"
+	turret -21 -60 "Green Optical Laser"
+	turret 21 -60 "Green Optical Laser"
+	turret 0 54 "Green Optical Laser"
+
+	leak "leak" 60 60
+	leak "flame" 60 90
+	leak "big leak" 30 60
+	explode "tiny explosion" 12
+	explode "small explosion" 18
+	explode "medium explosion" 18
+	explode "large explosion" 6
+	"final explode" "final explosion medium"
+
+	description "‘折射星’级激光巡洋舰是一款直到离散大流亡后方始拍板上马的偏科极端驱逐舰新锐——整艘舰存在的唯一哲学，便是极端纯粹的定向能激光毁伤美学。尽管壳甲跟护盾都清减到略显寒酸单薄，然而船身遍布那片壮观展开的散热翼足以喂饱一整片多如刺猬的远攻与防空高能激光炮海，从极端安全距离之外点杀截碎漫天导弹海乃至脆皮小艇。"
+	description "	一道贯通整条船肋的修长骨架直连舰尾那台规模骇人的巨大镜面磁约束聚变火炬主驱——给予了‘折射星’始终拉扯交战距离风筝滑步的傲慢资本，直至远远用冷漠无形光刃将强敌一步步气化成一缕炽热残烟。"
+	description "	惜乎较之阿夫吉自家拿手的动能杀伤穿甲与重磅核飞弹体系，激光炮阵那略显贫弱刮痧的纯对舰破甲威力终究有点拿不上台面——于是多数场合下，‘折射星’总会被妥善编入大编队中轴线充任坚实专职反导护伞，护持全队免受长波导弹雨覆盖灭顶。"
+
+
+ship "Refraktos" "Refraktos (UREB)"
+	outfits
+		"UREB Turret" 2
+		"Green Optical Laser" 3
+
+		"Photoelectric Lamina"
+		"Ultracapacitor Bank" 3
+		"Specular Deflector"
+		"Optical Lasing Generator"
+		"Multispectral Scanner" 2
+		"Magnetic Scoop" 2
+		"Heatsink Partition" 3
+		"Optical Laser Rifle" 24
+		
+		`Z-666 "Zap" Fusion Torch`
+		"Inductive Extractor" 5
+		"Remass Injector" 1
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	turret "UREB Turret"
+	turret "UREB Turret"
+	turret
+	turret
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+
+
+ship "Refraktos" "Refraktos (Excimer)"
+	outfits
+		"Ultraviolet Excimer Laser"
+		"Green Optical Laser" 6
+
+		"Photoelectric Lamina"
+		"Ultracapacitor Bank" 3
+		"Specular Deflector"
+		"Optical Lasing Generator" 2
+		"Multispectral Scanner" 2
+		"Magnetic Scoop" 2
+		"Heatsink Partition"
+		"Optical Laser Rifle" 24
+		
+		`Z-666 "Zap" Fusion Torch`
+		"Inductive Extractor" 5
+		"Remass Injector" 1
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+	turret "Ultraviolet Excimer Laser"
+
+
+ship "Difraktos"
+	plural "Difraktos"
+	sprite "ship/avgi difraktos"
+	thumbnail "thumbnail/avgi difraktos"
+	"administrative cost" 5
+	attributes
+		category "Medium Warship"
+		licenses
+			"Twilight Guard"
+			"Avgi Torch"
+		"cost" 6000000
+		"shields" 6000
+		"hull" 18000
+		"required crew" 15
+		"bunks" 42
+		"mass" 1200
+		"drag" 7.2
+		"heat dissipation" 1.2
+		"solar heat" 1.2
+		"fuel capacity" 1800
+		"cargo space" 60
+		"outfit space" 540
+		"weapon capacity" 252
+		"engine capacity" 144
+		"anchor point" 1
+		weapon
+			"blast radius" 420
+			"shield damage" 4800
+			"hull damage" 3600
+			"hit force" 3600
+	outfits
+		"Green Optical Laser" 2
+		"Speckle Turret" 4
+		"Speck Round" 9600
+		"Medium VLS" 2
+		`"Nettle" KKV` 216
+
+		"Lantern Fission Core"
+		"Ultracapacitor Bank"
+		"Specular Deflector"
+		"Optical Lasing Generator"
+		"Multispectral Scanner" 3
+		"Concealment Lamina"
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 42
+
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-180 RCS Thrusters"
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	engine 0 141
+		gimbal 6
+	"reverse engine" -9 138
+		angle -35
+	"reverse engine" 9 138
+		angle 35
+	"steering engine" -18 -132
+		angle 90
+		right
+	"steering engine" 18 -132
+		angle -90
+		left
+	"steering engine" -9 138
+		angle 90
+		left
+	"steering engine" 9 138
+		angle -90
+		right
+
+	gun 0 -156
+	gun -21 -75
+		angle -90
+		parallel
+	gun 21 -75
+		angle 90
+		parallel
+	gun -21 -63
+		angle -90
+		parallel
+	gun 21 -63
+		angle 90
+		parallel
+	turret -9 -111 "Speckle Turret"
+	turret 9 -111 "Speckle Turret"
+	turret -9 -87 "Speckle Turret"
+	turret 9 -87 "Speckle Turret"
+	turret -9 -66 "Medium VLS"
+	turret 9 -66 "Medium VLS"
+	turret 0 36 "Green Optical Laser"
+	turret 0 90 "Green Optical Laser"
+	bay "Drone" -21 -21
+		"launch effect" "avgi internal"
+		angle 270
+	bay "Drone" 21 -21
+		"launch effect" "avgi internal"
+		angle 90
+	
+	leak "leak" 60 60
+	leak "flame" 30 90
+	leak "big leak" 60 30
+	explode "tiny explosion" 9
+	explode "small explosion" 24
+	explode "medium explosion" 24
+	explode "large explosion" 12
+	"final explode" "final explosion large"
+
+	description "‘衍射星’级重型巡洋舰是一座极其全能百搭的重装作战核心平台：无论重装动能弹幕战巡配置、重型制导核弹巡洋舰布局，还是混搭双修阵式，都能游刃有余地严丝合缝扛起大梁。强劲狂暴的主火炬推动着一套厚重到令人发指的铁甲重壳稳步平推——它从不依赖风骚躲闪逃生，哪怕陷入惨烈近距绞肉狗斗战亦稳稳屹立不倒。"
+
+
+ship "Difraktos" "Difraktos (KKV)"
+	outfits
+		"Green Optical Laser" 2
+		"Speckle Turret" 2
+		"Speck Round" 4800
+		"Medium VLS" 4
+		`"Nettle" KKV` 432
+
+		"Ultracapacitor Bank"
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Multispectral Scanner" 3
+		"Concealment Lamina"
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 42
+		
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-180 RCS Thrusters"
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	turret "Speckle Turret"
+	turret "Speckle Turret"
+	turret "Medium VLS"
+	turret "Medium VLS"
+	turret "Medium VLS"
+	turret "Medium VLS"
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+
+
+ship "Difraktos" "Difraktos (Orchid)"
+	outfits
+		"Green Optical Laser" 3
+		"Speckle Turret" 2
+		"Speck Round" 9600
+		"External Launch Tube" 4
+		`"Orchid" Nuclear Missile` 24
+
+		"Ultracapacitor Bank"
+		"Specular Deflector"
+		"Optical Lasing Generator"
+		"Multispectral Scanner" 3
+		"Concealment Lamina"
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 42
+
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-180 RCS Thrusters"
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+
+	gun
+	gun "External Launch Tube"
+	gun "External Launch Tube"
+	gun "External Launch Tube"
+	gun "External Launch Tube"
+	turret "Speckle Turret"
+	turret "Speckle Turret"
+	turret
+	turret
+	turret
+	turret
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+
+
+ship "Difraktos" "Difraktos (UREB + Orchid)"
+	outfits
+		`"Orchid" Nuclear Missile` 24
+		"Concealment Lamina"
+		"External Launch Tube" 4
+		"Green Optical Laser" 2
+		Hyperdrive
+		"Inductive Extractor"
+		"Lantern Fission Core"
+		"Magnetic Scoop"
+		"Multispectral Scanner" 3
+		"Optical Laser Rifle" 42
+		"Optical Lasing Generator"
+		"R-180 RCS Thrusters"
+		"R-360 RCS Thrusters"
+		"Remass Injector" 2
+		"Specular Deflector"
+		"UREB Turret" 2
+		"Ultracapacitor Bank"
+		`Z-333 "Spark" Fusion Torch`
+
+	gun
+	gun "External Launch Tube"
+	gun "External Launch Tube"
+	gun "External Launch Tube"
+	gun "External Launch Tube"
+	turret "UREB Turret"
+	turret "UREB Turret"
+	turret
+	turret
+	turret
+	turret
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+
+
+ship "Difraktos" "Difraktos (UREB)"
+	outfits
+		"Concealment Lamina"
+		"Green Optical Laser" 2
+		"Inductive Extractor" 2
+		"Jump Drive"
+		"Lantern Fission Core"
+		"Magnetic Scoop"
+		"Multispectral Scanner" 3
+		"Optical Laser Rifle" 42
+		"Optical Lasing Generator"
+		"R-180 RCS Thrusters"
+		"R-360 RCS Thrusters"
+		"Remass Injector"
+		"Specular Deflector"
+		"UREB Turret" 4
+		"Ultracapacitor Bank" 2
+		`Z-333 "Spark" Fusion Torch`
+
+	turret "UREB Turret"
+	turret "UREB Turret"
+	turret "UREB Turret"
+	turret "UREB Turret"
+	turret
+	turret
+	turret "Green Optical Laser"
+	turret "Green Optical Laser"
+
+
+# Heavy Warships
+
+ship "Atenuatia"
+	sprite "ship/avgi atenuatia"
+	thumbnail "thumbnail/avgi atenuatia"
+	"administrative cost" 8
+	attributes
+		category "Heavy Warship"
+		licenses
+			"Twilight Guard"
+			"Avgi Torch"
+		"cost" 14400000
+		"shields" 4200
+		"hull" 30000
+		"required crew" 60
+		"bunks" 90
+		"mass" 2700
+		"drag" 18
+		"heat dissipation" 1.2
+		"solar heat" 2.7
+		"fuel capacity" 2400
+		"cargo space" 120
+		"outfit space" 696
+		"weapon capacity" 180
+		"engine capacity" 186
+		"anchor point" 1
+		weapon
+			"blast radius" 540
+			"shield damage" 6400
+			"hull damage" 4800
+			"hit force" 4200
+	outfits
+		"Speckle Turret"
+		"Speck Round" 2400
+		"Blue Optical Laser" 2
+		"Green Optical Laser" 3
+		"Medium VLS" 2
+		`"Nettle" KKV` 216
+		
+		"Ultracapacitor Bank" 3
+		"Specular Deflector"
+		"Optical Lasing Generator" 3
+		"Multispectral Scanner" 6
+		"Deuterium Slush Tank" 3
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 90
+		
+		`Z-666 "Zap" Fusion Torch`
+		"Inductive Extractor" 3
+		"Remass Injector" 3
+		"R-720 RCS Thrusters"
+		"Hyperdrive"
+
+	engine 0 250
+		gimbal 6
+	"reverse engine" -9 264
+		angle -30
+	"reverse engine" 9 264
+		angle 30
+	"steering engine" -90 -252
+		angle 60
+		right
+	"steering engine" 90 -252
+		angle -60
+		left
+	"steering engine" -9 264
+		angle 120
+		left
+	"steering engine" 9 264
+		angle -120
+		right
+	gun 0 -288
+	gun -18 -132
+		angle -90
+		parallel
+	gun 18 -132
+		angle 90
+		parallel
+	gun -15 -114
+		angle -90
+		parallel
+	gun 15 -114
+		angle 90
+		parallel
+	turret 0 -252 "Green Optical Laser"
+	turret 63 -195 "Blue Optical Laser"
+	turret -63 -195 "Blue Optical Laser"
+	turret 0 -105 "Medium VLS"
+	turret 0 -36 "Speckle Turret"
+	turret 0 30 "Medium VLS"
+	turret 0 96 "Green Optical Laser"
+	turret 0 160 "Green Optical Laser"
+	bay "Drone" -24 -234
+		"launch effect" "avgi internal"
+		angle 160
+	bay "Drone" 24 -234
+		"launch effect" "avgi internal"
+		angle 200
+	bay "Drone" -42 -225
+		"launch effect" "avgi internal"
+		angle 160
+	bay "Drone" 42 -225
+		"launch effect" "avgi internal"
+		angle 200
+	bay "Drone" -63 -219
+		"launch effect" "avgi internal"
+		angle 160
+	bay "Drone" 63 -219
+		"launch effect" "avgi internal"
+		angle 200
+	bay "Drone" -18 -216
+		"launch effect" "avgi internal"
+		angle 260
+	bay "Drone" 18 -216
+		"launch effect" "avgi internal"
+		angle 100
+	bay "Drone" -24 -175
+		"launch effect" "avgi internal"
+		angle 160
+	bay "Drone" 24 -175
+		"launch effect" "avgi internal"
+		angle 200
+	bay "Drone" -24 -175
+		"launch effect" "avgi internal"
+		angle 160
+	bay "Drone" 24 -175
+		"launch effect" "avgi internal"
+		angle 200
+	bay "Drone" -46 -165
+		"launch effect" "avgi internal"
+		angle 160
+	bay "Drone" 46 -165
+		"launch effect" "avgi internal"
+		angle 200
+	bay "Drone" -46 -165
+		"launch effect" "avgi internal"
+		angle 160
+	bay "Drone" 46 -165
+		"launch effect" "avgi internal"
+		angle 200
+	bay "Drone" -18 -150
+		"launch effect" "avgi internal"
+		angle 260
+	bay "Drone" 18 -150
+		"launch effect" "avgi internal"
+		angle 100
+	bay "Fighter" 0 -216
+		"launch effect" "avgi external"
+		over
+	bay "Fighter" 0 -216
+		"launch effect" "avgi external"
+		under
+	bay "Fighter" 0 -150
+		"launch effect" "avgi external"
+		over
+	bay "Fighter" 0 -150
+		"launch effect" "avgi external"
+		under
+	bay "Fighter" 0 -117
+		"launch effect" "avgi external"
+		over
+	bay "Fighter" 0 -117
+		"launch effect" "avgi external"
+		under
+
+	leak "leak" 30 60
+	leak "flame" 30 90
+	leak "big leak" 30 30
+	explode "tiny explosion" 36
+	explode "small explosion" 42
+	explode "medium explosion" 45
+	explode "large explosion" 36
+	explode "huge explosion" 6
+	"final explode" "final explosion large"
+
+	description "‘衰减’正是阿夫吉海军中压阵定鼎的舰队主力大航母，历来高踞每一支特混突击集群核心交椅。腹中能一举放飞六中队无人战机兼两支核鱼雷重轰中队的壮观规模，足可令这尊空中巨无霸瞬息吐出吞天蔽日之毁灭风暴。自然地，将如此庞大机腹悉数供奉给舰载机联队之后，这尊庞大母舰自身留给直瞄重炮的空间便难免显得捉襟见肘。"
+
+
+ship "Atenuatia" "Atenuatia (Orchid)"
+	outfits
+		"Speckle Turret"
+		"Speck Round" 2400
+		"Blue Optical Laser" 2
+		"Green Optical Laser" 2
+		"External Launch Tube" 2
+		`"Orchid" Nuclear Missile` 12
+		"Ophrys Stockpile" 3
+		`"Ophrys" Nuclear Torpedo` 36
+		
+		"Ultracapacitor Bank"
+		"Specular Deflector"
+		"Optical Lasing Generator" 2
+		"Magnetic Scoop"
+		"Multispectral Scanner" 6
+		"Optical Laser Rifle" 90
+		
+		`Z-666 "Zap" Fusion Torch`
+		"Inductive Extractor" 2
+		"Remass Injector" 4
+		"R-720 RCS Thrusters"
+		"Hyperdrive"
+
+	gun
+	gun "External Launch Tube"
+	gun "External Launch Tube"
+	turret "Green Optical Laser"
+	turret "Blue Optical Laser"
+	turret "Blue Optical Laser"
+	turret
+	turret "Speckle Turret"
+	turret
+	turret
+	turret "Green Optical Laser"
+
+
+# Fighters
+
+ship "Akoustiki"
+	sprite "ship/avgi akoustiki"
+	thumbnail "thumbnail/avgi akoustiki"
+	"administrative cost" 0
+	attributes
+		category "Fighter"
+		"cost" 120000
+		"shields" 180
+		"hull" 1200
+		"required crew" 1
+		"bunks" 6
+		"mass" 60
+		"drag" 1.8
+		"heat dissipation" 0.66
+		"fuel capacity" 120
+		"cargo space" 30
+		"outfit space" 96
+		"weapon capacity" 24
+		"engine capacity" 24
+		weapon
+			"blast radius" 12
+			"shield damage" 240
+			"hull damage" 180
+			"hit force" 120
+	outfits
+		"Speckle Coilgun"
+		"Speck Round" 900
+		
+		"Concentrating Solar Array"
+		"Ultracapacitor Cell" 3
+		"Multispectral Scanner"
+		"Spectrometer Array"
+		"Optical Laser Rifle" 2
+		
+		"Magnetoplasma Drive" 2
+
+	engine -12 18
+	engine 12 18
+	"reverse engine" -9 -15
+		angle -30
+		zoom 0.5
+	"reverse engine" 9 -15
+		angle 30
+		zoom 0.5
+	"steering engine" -9 -15
+		angle 120
+		zoom 0.5
+		right
+	"steering engine" 9 -15
+		angle -120
+		zoom 0.5
+		left
+	"steering engine" -15 12
+		angle 60
+		zoom 0.5
+		left
+	"steering engine" 15 12
+		angle -60
+		zoom 0.5
+		right
+	gun -18 -15 "Speckle Coilgun"
+	gun 18 -15
+
+	leak "leak" 30 60
+	explode "tiny explosion" 9
+
+	description "‘声学工作艇’堪称古老工业工程胶囊舱的现代化精干变体——一架小巧干练、随招随走的单人实用作业穿梭艇，专司各大空间站日常维护、母舰舰体检修及护航小舰之间接驳勤务。日常总见它如工蜂般成群穿梭环绕在庞大太空环轨道与各类卫星间轻快忙碌，更是低重力小行星间便利轻快之私人小渡轮。近来磁等离子体微电推之跨步跃进甚至令这小家伙兼顾起轻量矿工差事，可惜小小兜肚实难装下多少贵重矿砂。"
+	description "	舰载战斗机本身并未装配超空间跃迁引擎；只有当你的舰队里停有具备足够战斗机停机坪容量的航母级座舰时，你才能携带并投放它们参战。"
+
+
+ship "Photikon"
+	sprite "ship/avgi photikon"
+	thumbnail "thumbnail/avgi photikon"
+	"administrative cost" 0
+	attributes
+		category "Fighter"
+		licenses
+			"Twilight Guard"
+		"cost" 180000
+		"shields" 240
+		"hull" 2100
+		"automaton" 1
+		"crew equivalent" 1
+		"threshold percentage" 0.15
+		"mass" 45
+		"drag" 0.6
+		"heat dissipation" 0.72
+		"fuel capacity" 90
+		"outfit space" 90
+		"weapon capacity" 27
+		"engine capacity" 24
+		"radar jamming" 6
+		weapon
+			"blast radius" 24
+			"shield damage" 420
+			"hull damage" 360
+			"hit force" 180
+	outfits
+		"Speckle Turret"
+		"Speck Round" 4800
+		
+		"Concentrating Solar Array"
+		"Ultracapacitor Cell" 3
+		"Multispectral Scanner"
+		
+		"Magnetoplasma Drive"
+
+	engine -9 -15
+		angle 15
+	engine 9 -15
+		angle -15
+	"reverse engine" -9 -15
+		angle -15
+		zoom 0.5
+	"reverse engine" 9 -15
+		angle 15
+		zoom 0.5
+	"steering engine" -9 -15
+		angle 15
+		zoom 0.5
+		right
+	"steering engine" 9 -15
+		angle -15
+		zoom 0.5
+		left
+	"steering engine" -9 -15
+		angle 165
+		zoom 0.5
+		left
+	"steering engine" 9 -15
+		angle 195
+		zoom 0.5
+		right
+	gun -6 -30
+	gun 0 -30
+	gun 6 -30
+	turret 0 -21 "Speckle Turret"
+
+	leak "flame" 30 60
+	explode "tiny explosion" 15
+	"final explode" "final explosion small"
+
+	description "‘光子’鱼雷轰炸机始终稳坐阿夫吉海军反舰航母战术信条绝对中轴线之席。虽说成群结队的‘振动’战机暨常规截击蜂同样也能缠斗啃咬敌方主力舰，然真正能把足以一击拆碎厚盾裂甲掀翻铁壳巨无霸的核装药重磅雷稳妥送上家门的，唯有硬闯死线的‘光子’。贴着敌方炮火绝境抢抵最近点抛投核鱼雷，使得这记致命绝杀存活穿透严密拦截火力网的生机比起笨重远射导弹暴增何止一倍。"
+	description "	此外，工匠们亦常改掉原配两枚‘眉兰’重核雷挂架，干脆往‘光子’腹下塞进一座紧凑双联斑点线圈炮塔改当轻型重炮艇使唤。"
+	description "	舰载战斗机本身并未装配超空间跃迁引擎；只有当你的舰队里停有具备足够战斗机停机坪容量的航母级座舰时，你才能携带并投放它们参战。"
+
+
+ship "Photikon" "Photikon (KKV)"
+	outfits
+		"Small VLS"
+		`"Nettle" KKV` 54
+		
+		"Concentrating Solar Array"
+		"Ultracapacitor Cell" 3
+		"Multispectral Scanner"
+		
+		"Magnetoplasma Drive"
+
+
+ship "Photikon" "Photikon (Ophrys)"
+	outfits
+		"External Launch Rail" 3
+		`"Ophrys" Nuclear Torpedo` 3
+		
+		"Concentrating Solar Array"
+		"Ultracapacitor Cell" 3
+		"Multispectral Scanner"
+		
+		"Magnetoplasma Drive"
+
+
+# Drones
+
+ship "Vibratia"
+	plural "Vibratia"
+	sprite "ship/avgi vibratia"
+	thumbnail "thumbnail/avgi vibratia"
+	"administrative cost" 0
+	attributes
+		category "Drone"
+		licenses
+			"Twilight Guard"
+		"cost" 90000
+		"hull" 1200
+		"automaton" 1
+		"crew equivalent" 1
+		"threshold percentage" 0.12
+		"mass" 24
+		"drag" 0.3
+		"heat dissipation" 0.9
+		"outfit space" 75
+		"weapon capacity" 18
+		"engine capacity" 24
+		"radar jamming" 3
+		weapon
+			"blast radius" 12
+			"shield damage" 240
+			"hull damage" 150
+			"hit force" 120
+	outfits
+		"Speckle Coilgun"
+		"Speck Round" 900
+	
+		"Concentrating Solar Array"
+		"Ultracapacitor Cell"
+		"Multispectral Scanner"
+	
+		"Magnetoplasma Drive"
+
+	engine 0 27
+	"reverse engine" -5 -12
+		zoom 0.5
+	"reverse engine" 5 -12
+		zoom 0.5
+	"steering engine" -5 -12
+		angle 90
+		zoom 0.5
+		right
+	"steering engine" 5 -12
+		angle -90
+		zoom 0.5
+		left
+	"steering engine" -3 24
+		angle 90
+		zoom 0.5
+		left
+	"steering engine" 3 24
+		angle -90
+		zoom 0.5
+		right
+	gun 0 -27 "Speckle Coilgun"
+	gun 0 -27
+
+	explode "tiny explosion" 9
+
+	description "‘振动’截击机是阿夫吉航空兵数量最多、最为信赖的主力前沿制空轻战斗机。单飞一只或许略显皮薄命脆，可一旦铺天盖地拉起集群黑压压机阵俯冲突刺，那股快到抓狂的鬼魅小身法连重火密集防空弹雨往往都难以沾身半寸。"
+	description "	舰载无人机自身并未加装超空间引擎；你的编队中必须拥有搭载足够无人机母舱停位的舰船，方可将它们纳入出战行列。"
+
+
+
+ship "Undulon"
+	sprite "ship/avgi undulon"
+	thumbnail "thumbnail/avgi undulon"
+	"administrative cost" 0
+	attributes
+		category "Drone"
+		licenses
+			"Twilight Guard"
+			"Avgi Atomics"
+		"cost" 36000
+		"hull" 600
+		"automaton" 1
+		"crew equivalent" 1
+		"mass" 60
+		"drag" 15
+		"heat dissipation" .45
+		"fuel capacity" 60
+		"outfit space" 84
+		"weapon capacity" 42
+		"engine capacity" 18
+		weapon
+			"blast radius" 12
+			"shield damage" 180
+			"hull damage" 120
+			"hit force" 90
+	outfits
+		"External Launch Tube"
+		`"Orchid" Nuclear Missile` 6
+
+		"Concentrating Solar Cell" 3
+		"Ultracapacitor Cell"
+		"Multispectral Scanner"
+
+		"Magnetoplasma Drive"
+
+	engine -15 3
+		angle 15
+		zoom 0.5
+	engine 15 3
+		angle -15
+		zoom 0.5
+	"reverse engine" -15 -18
+		angle -15
+		zoom 0.5
+	"reverse engine" 15 -18
+		angle 15
+		zoom 0.5
+	"steering engine" -15 -18
+		angle 165
+		zoom 0.5
+		left
+	"steering engine" 15 -18
+		angle 195
+		zoom 0.5
+		right
+	"steering engine" -15 3
+		angle 15
+		zoom 0.5
+		right
+	"steering engine" 15 3
+		angle -15
+		zoom 0.5
+		left
+	gun 0 -29 "External Launch Tube"
+
+	explode "tiny explosion" 12
+
+	description "‘波动’轨道发射井早先构想不过是一座廉价寒酸的固定太空轨防卫星：无非是一截空心直筒子里塞紧几发随时待命的点火核导弹罢了。日久天长，设计师索性把这份极端特化不断拓宽翻新——如今现代版的‘波动’已能在一截粗管内既装上一挺固定大口径直射火炮、又能顺便背起满满当当能源槽随行游击！那近乎空壳般极简空心结构令其塞下了超乎想象的内部装填容积，当然一巴掌拍下去也分外易碎。"
+	description "	寻常日子里，总能见成排沉默冷峻的‘波动’无人井卫拱卫在关键母星要塞与星门要害四周，只待半只敌船跃入视距当场便泼天甩出核爆洗地大餐。"
+	description "	舰载无人机自身并未加装超空间引擎；你的编队中必须拥有搭载足够无人机母舱停位的舰船，方可将它们纳入出战行列。"
+
+
+ship "Optikon"
+	sprite "ship/avgi optikon"
+	thumbnail "thumbnail/avgi optikon"
+	"administrative cost" 0
+	attributes
+		category "Drone"
+		"cost" 54000
+		"hull" 600
+		"automaton" 1
+		"crew equivalent" 1
+		"mass" 30
+		"drag" 1.2
+		"heat dissipation" .9
+		"fuel capacity" 300
+		"outfit space" 60
+		"engine capacity" 24
+		"atmosphere scan" 36
+		"outfit scan power" 42
+		"outfit scan efficiency" 12
+		"cargo scan power" 42
+		"cargo scan efficiency" 12
+		"tactical scan power" 144
+		"asteroid scan power" 36
+		weapon
+			"blast radius" 9
+			"shield damage" 150
+			"hull damage" 90
+			"hit force" 60
+	outfits
+		"Concentrating Solar Cell" 3
+		"Ultracapacitor Cell" 3
+		"Multispectral Scanner"
+		"Spectrometer Array"
+
+		"Magnetoplasma Drive"
+
+	engine 0 21
+	"steering engine" -6 12
+		angle 90
+		left
+	"steering engine" 6 12
+		angle -90
+		right
+
+	explode "tiny explosion" 6
+
+	description "‘光学’传感器平台正是超空间引擎刚打破星海藩篱那阵子兴起的一长串探路先锋谱系之最终精炼版。遥想更早以前，阿夫吉探秘深空靠的乃是利用星光巨炮一次轰出数以千计、重仅几百克之超微型光压‘星缕’微探针！超空间跃迁技术一夜改天换地：族人首次得以造出真正塞得满正经探测仪器的扎实中型无人侦查船疾驰跳星开图；随着多年演化淘汰，跨越漫长无尽星路奔波重任尽数移交回诸如‘偏振星’级母舰背在背上长途托运——于是今时今日摆在甲板上的‘光学’，终成一台既适科学考据亦兼情报侦知之精巧全能侦察母蜂。"
+	description "	舰载无人机自身并未加装超空间引擎；你的编队中必须拥有搭载足够无人机母舱停位的舰船，方可将它们纳入出战行列。"
+
+
+ship "Sonikis"
+	plural "Sonikis"
+	sprite "ship/avgi sonikis"
+	thumbnail "thumbnail/avgi sonikis"
+	"administrative cost" 0
+	attributes
+		category "Drone"
+		"cost" 60000
+		"hull" 600
+		"automaton" 1
+		"crew equivalent" 1
+		"mass" 24
+		"drag" 0.9
+		"heat dissipation" .72
+		"fuel capacity" 120
+		"cargo space" 60
+		"outfit space" 69
+		"weapon capacity" 18
+		"engine capacity" 24
+		weapon
+			"blast radius" 9
+			"shield damage" 180
+			"hull damage" 120
+			"hit force" 90
+	outfits
+		"Concentrating Solar Array"
+		"Ultracapacitor Cell" 2
+
+		"Magnetoplasma Drive"
+
+	engine -39 -6
+	engine 39 -6
+	"reverse engine" -39 -6
+	"reverse engine" 39 -6
+	"steering engine" -39 -6
+		angle 180
+		left
+	"steering engine" 39 -6
+		angle 180
+		right
+	"steering engine" -39 -6
+		right
+	"steering engine" 39 -6
+		left
+	gun 0 -6
+
+	leak "leak" 30 60
+	explode "tiny explosion" 9
+
+	description "‘声波’多功能工作无人机起初作为廉价轨道搬运小蜜蜂立项研制，专职替大型空间站与低重力卫星之间来回搬卸制式模块货箱。时至今日，但凡稍大些的货运巨舰皆喜备上这么一群勤恳小工蜂帮忙抢卸货箱或进矿区捡矿助采。"
+	description "	舰载无人机自身并未加装超空间引擎；你的编队中必须拥有搭载足够无人机母舱停位的舰船，方可将它们纳入出战行列。"
+
+
+ship "Sonikis" "Sonikis (Armed)"
+	outfits
+		"Speckle Coilgun"
+		"Speck Round" 900
+
+		"Concentrating Solar Array"
+		"Ultracapacitor Cell" 2
+		"Spectrometer Array"
+
+		"Magnetoplasma Drive"
+
+
+ship "Sonikis" "Sonikis (Tanker)"
+	outfits
+		"Concentrating Solar Array"
+		"Ultracapacitor Cell" 2
+		"Cryogenic Deuterium Tank" 2
+
+		"Magnetoplasma Drive"
