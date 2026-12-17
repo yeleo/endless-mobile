@@ -56,7 +56,7 @@ ship "Arach Courier"
 	explode "tiny explosion" 10
 	explode "small explosion" 10
 	"final explode" "final explosion small"
-	description "此等皮实耐造的小巧货船，恰是为初入星海怀揣远大抱负、梦想有朝一日独立攒起自家商业船队的青年蛛族创业者量身打造的完美起步座驾——当然啦，若是打小投对胎降生在某支显赫望族豪门之内，多半轻易就能找家族长老金主出钱直接给配上一条体格巨硕十倍的大船起步。"
+	description "这类皮实耐用的小巧货船，正适合初入星海、立志日后组建自己商业船队的年轻蛛族创业者作为起步座驾——当然，若是出身显赫大宗族的幸运儿，大可请家族金主出资直接购置一艘体格庞大得多的旗舰级货船。"
 
 ship "Arach Courier" "Arach Courier (Miner)"
 	outfits
@@ -197,7 +197,7 @@ ship "Arach Hulk"
 	explode "large explosion" 30
 	explode "huge explosion" 10
 	"final explode" "final explosion large"
-	description "蛛族奉实用效能为至高美学，其中最典型者莫过于造型奇丑却无比实用的“蛛族重型散货巨舰”：船侧挂载的可拆式货荚能在数分钟内于地面港埠整批替换，极大缩短急航停港耗时。"
+	description "蛛族奉实用效能为最高美学，其中最典型的莫过于造型粗糙却无比实用的“蛛族重型散货巨舰”：船侧挂载的可拆式货荚能在数分钟内于地面港埠整批替换，大幅缩短急航停港耗时。"
 
 ship "Arach Hulk" "Arach Hulk (Miner)"
 	outfits
@@ -380,7 +380,7 @@ ship "Arach Transport"
 	explode "medium explosion" 30
 	explode "large explosion" 5
 	"final explode" "final explosion medium"
-	description "蛛族客运航船乃是该族造舰谱系中资历最老迈的活化石——早在当年三族尚未统一、初试并肩掀翻夸格族暴政夺占环世界那段烽火岁月便已服役苍穹。遥想彼时，不少重改型客运航船亦曾被迫披挂土炮客串战舰一线搏杀；然时过境迁数千载后的今朝，面对执政官团寒光闪闪的新式军舰方阵，它早已成了名副其实的过气古董。"
+	description "蛛族客运航船是该族造舰谱系中历史最悠久的设计——早在三族联合推翻夸格、夺取环世界的年代便已服役。彼时客运航船也曾偶尔充当战舰投入战斗；但数千年后的今天，与执政官团的新式军舰相比，它早已显得过时。"
 
 ship "Arach Transport" "Arach Transport (Miner)"
 	outfits
@@ -776,7 +776,7 @@ ship "Heliarch Interdictor"
 	explode "large explosion" 30
 	explode "huge explosion" 10
 	"final explode" "final explosion large" 1
-	description "但凡胆敢触怒执政官团天威之人，趁早打消逃逸溜之大吉的痴心妄想罢——迎头堵死你全盘逃生念想的，正是配备了成对引力牵引与斥力偏转射线的“执政官团拦截重舰”！这头冷酷猎犬最擅稳稳将猎物架死在绝佳安全射程之外，一路野蛮拽偏搅乱其姿态轴线，彻底粉碎敌舰企图稳住身形校准跳出超空间航道的最后侥幸。"
+	description "任何触怒执政官团的目标都别指望轻易脱逃——配备成对引力牵引与斥力偏转射线的“执政官团拦截重舰”专门用于封锁逃逸路线。它能将敌舰死死架在安全射程外侧，并持续扰乱其姿态轴线，使其无法完成超空间跃迁锁定的校准。"
 
 ship "Heliarch Interdictor" "Heliarch Interdictor (Bombardment)"
 	outfits
@@ -1617,7 +1617,7 @@ ship "Heliarch Stalker"
 	turret 0 -1.5
 	explode "tiny explosion" 25
 	explode "small explosion" 15
-	description "执政官团潜行侦察舰体积小巧却具备骇人的生存韧性，宛如一座袖珍移动堡垒，不仅能硬受重创，自修速率甚至胜过某些主力军舰；唯独其巡航速度与机动回转略显迟缓。"
+	description "执政官团潜行侦察舰体积小巧却具备惊人的生存韧性，宛如一座袖珍移动堡垒，不仅能硬受重创，自修速率甚至胜过某些主力军舰；只是航速与机动回转略显迟缓。"
 	description "	战机并未装配超空间引擎。若麾下主力舰队中无配备停机甲板之航母，便无法随舰携行战机远征。"
 
 ship "Heliarch Stalker" "Heliarch Stalker (Scrappy)"

@@ -161,14 +161,13 @@ PreferencesPanel::PreferencesPanel(PlayerInfo &player)
 	controlTypeDropdown->SetFontSize(14);
 	controlTypeDropdown->SetOptions({
 		SHOW_KEYS,
-		SHOW_GESTURES,
 		SHOW_GAMEPAD
 	});
 	controlTypeDropdown->SetBgColor(*GameData::Colors().Get("conversation background"));
 	AddChild(controlTypeDropdown);
 
 #ifdef __ANDROID__
-	controlTypeDropdown->SetText(SHOW_GESTURES);
+	controlTypeDropdown->SetText(SHOW_KEYS);
 #endif
 
 	// Set the initial plugin list and description scroll ranges.
@@ -650,7 +649,9 @@ void PreferencesPanel::Resize()
 
 bool PreferencesPanel::Gesture(Gesture::GestureEnum gesture)
 {
-	if(editingGesture >= 0 && editingGesture < static_cast<ssize_t>(zones.size()))
+	// The gesture view is hidden from the dropdown; ignore strokes unless it is already shown.
+	if(controlTypeDropdown->Text() == SHOW_GESTURES
+		&& editingGesture >= 0 && editingGesture < static_cast<ssize_t>(zones.size()))
 	{
 		Command::SetGesture(zones[editingGesture].Value(), gesture);
 		controlTypeDropdown->SetText(SHOW_GESTURES);

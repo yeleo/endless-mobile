@@ -37,7 +37,7 @@ outfit "Sunbeam"
 		"shield damage" 7.2
 		"hull damage" 3.0
 		"heat damage" 12.1
-	description "喜好恬静和平的漫游者素来罕于深究兵器之道，甘愿将全副心血倾注在育林造物之上；然而一旦被迫亮出少数几型传世利器，其出奇制胜的精巧效能与冷酷威力却往往令轻敌者亡魂丧胆。"
+	description "漫游者向来极少投入精力研发武器技术，更愿将心血倾注于生态改造等建设性领域。然而一旦被迫造出少数武器，其设计与效能便会极其致命。"
 
 effect "sunbeam impact"
 	sprite "effect/sunbeam impact"
@@ -79,7 +79,7 @@ outfit "Sunbeam Turret"
 		"shield damage" 7.2
 		"hull damage" 3.0
 		"heat damage" 12.1
-	description "自打被迫从悠然田园岁月紧急切入抵御海伊放逐派漫长拉锯苦战，漫游者终于着手起造足以挂载重型全向炮塔的大型军舰。受限于‘阳炎’光束主炮体量庞硕惊人，此款轻型转塔内中仅堪堪安置单门主炮。"
+	description "随着漫游者逐步从和平年代转入抵御海伊放逐派的长期战备，他们开始建造可搭载炮塔武器的大型战舰。由于“阳炎”光束炮体积庞大，这座轻型炮塔仅能容纳单门主炮。"
 
 outfit "Dual Sunbeam Turret"
 	category "Turrets"
@@ -142,7 +142,7 @@ outfit "Moonbeam"
 		"firing heat" 1.8
 		"shield damage" 4.8
 		"hull damage" 8.4
-	description "有感于‘阳炎’聚变射线面对披覆厚重装甲板甲之科拉斯冰冷杀人机器往往显得略微力不从心，漫游者匠师连夜针对性赶制出这款专克厚实硬甲表皮的穿甲切割新锐光线。"
+	description "由于“阳炎”射线面对科拉斯无人战舰的厚重装甲显得力不从心，漫游者研制了这种对船体装甲杀伤效率大幅提升的新型光束武器。"
 
 effect "moonbeam fleck"
 	sprite "effect/moonbeam fleck"
@@ -192,7 +192,7 @@ outfit "Moonbeam Turret"
 		"firing heat" 1.8
 		"shield damage" 4.8
 		"hull damage" 8.4
-	description "此炮塔虽仅架设一门月华光束，然通过大幅抬高工作占空比，持续输出足比固定型高出五成。"
+	description "这座炮塔仅搭载单门月华光束，但通过大幅提高工作占空比，持续伤害较固定版本高出 50%。"
 
 outfit "Wanderer Anti-Missile"
 	category "Turrets"
@@ -267,8 +267,8 @@ outfit "Thunderhead Launcher"
 		"infrared tracking" 1.
 		"radar tracking" .3
 		"missile strength" 12
-	description "堪称漫游者巧夺天工工程智慧之集中结晶：每一枚呼啸而去的‘雷暴云’母弹均内在五具各自拥有独立热追索敌头脑的微型高爆分导子导弹——就算狡猾目标施放诱饵甩脱或击毁其中一两枚，余下漏网饿狼照旧会死咬不放扑灭其心肺。"
-	description "	此款武备所需备用消耗弹药均可随时于各色常规星港军械整备铺补全。"
+	description "“雷暴云”导弹集中体现了漫游者的工程巧思：每枚母弹均搭载五枚具备独立追踪能力的高爆子导弹。即便目标击落或诱偏其中数枚，其余弹头仍会锁定并命中目标。"
+	description "	此类武器的弹药可在任意舰装整备库随时补充。"
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -280,7 +280,7 @@ outfit "Thunderhead Missile"
 	thumbnail "outfit/thunderhead"
 	mass .27
 	"thunderhead capacity" -1
-	description "漫游者专研远距狙杀之重型高敏多头集群空雷——一旦迫近预定猎物杀伤圈即刻凌空裂开、释放出五颗迅捷刁钻各自扑噬的分导小毒蜂。每台常规发射架内可装填高达四十发母弹储备。"
+	description "“雷暴云”集束导弹是漫游者研制的远程武器，接近目标后可裂解为五枚高速敏捷的分导子弹头。每具发射架最多可装填 40 枚导弹。"
 
 outfit "Thunderhead"
 	weapon
@@ -343,7 +343,7 @@ outfit "Small Biochemical Cell"
 	"energy generation" 1.28
 	"heat generation" 1.12
 	"energy capacity" 7500
-	description "这台娇小袖珍却巧妙绝伦的微型供电装置并不焚烧冰冷裂变燃料棒，而是纯粹汲取舱内漫游者工程师精心驯化培育之特殊合成菌群新陈代谢副产物，源源不断吐出澄净电能。"
+	description "这台小型发电装置由漫游者专门培育的工程微生物群落供能，通过提取其新陈代谢副产物来持续输出电力。"
 
 outfit "Large Biochemical Cell"
 	category "Power"
@@ -358,7 +358,7 @@ outfit "Large Biochemical Cell"
 	"energy generation" 4.96
 	"heat generation" 3.92
 	"energy capacity" 30000
-	description "漫游者精于高效生态巧技。这座生物反应堆由特殊微生物群落供能，可持续输出稳健电流。"
+	description "漫游者擅长别具一格的高效技术。这座生物反应堆由工程微生物群落供能，可持续输出稳健电力。"
 
 outfit "Red Sun Reactor"
 	category "Power"
@@ -388,7 +388,7 @@ outfit "Yellow Sun Reactor"
 	"energy generation" 15.2
 	"heat generation" 21
 	"energy capacity" 2600
-	description "一具精雕细琢出自漫游者巧匠手笔的紧致高效核能炉。除了平稳澎湃输出强悍电力之外，外壳顺带还集成了可观应急储能缓冲电容区。"
+	description "这是漫游者设计的一款紧凑型核聚变反应堆。除稳定发电外，还集成了小容量储能单元。"
 
 outfit "White Sun Reactor"
 	category "Power"
@@ -403,7 +403,7 @@ outfit "White Sun Reactor"
 	"energy generation" 24.85
 	"heat generation" 32
 	"energy capacity" 6700
-	description "‘白矮星’乃漫游者专为中流砥柱巡洋主力舰‘烈风’级量身锻造的大当量稳健聚变核心反应堆。"
+	description "“白矮星”是漫游者专为“烈风”级主力战舰设计的大型聚变反应堆。"
 
 outfit "Blue Sun Reactor"
 	category "Power"
@@ -418,7 +418,7 @@ outfit "Blue Sun Reactor"
 	"energy generation" 31.3
 	"heat generation" 39
 	"energy capacity" 8900
-	description "重型主战舰陆续上马之际，舰队迫切需要愈发庞大的反应堆核心以维系动力。"
+	description "随着漫游者开始建造重型战舰，舰队迫切需要功率更大的反应堆核心为其提供动力。"
 
 
 outfit "Bright Cloud Shielding"
@@ -433,7 +433,7 @@ outfit "Bright Cloud Shielding"
 	"outfit space" -19
 	"shield generation" 1.5
 	"shield energy" 3.0
-	description "这款体格轻盈的漫游者高频护盾发生器擅长以惊人骇俗的高速狂暴填充修复受损护盾层——代价自然则是瞬间耗能功率远较庸俗平庸的友商同类略嫌豪奢几许。"
+	description "这台小型漫游者护盾发生器能够以极高速率恢复护盾强度，但充能时的瞬时功耗也显著高于常规同类产品。"
 
 outfit "Dark Storm Shielding"
 	category "Systems"
@@ -447,7 +447,7 @@ outfit "Dark Storm Shielding"
 	"outfit space" -41
 	"shield generation" 3.5
 	"shield energy" 7.0
-	description "其恢复与撑满舰载防御力场的恐怖飙升速率堪称全面超越当代人类一切常规军工水准——只是满载开火灌充之际，这只贪婪电老虎吮吸能源的恐怖胃口同样令人倒抽凉气。"
+	description "这台漫游者护盾发生器恢复护盾的速度远超现有人类护盾技术，但满负荷充能时会抽取极为庞大的电力。"
 
 outfit "Wanderer Ramscoop"
 	category "Systems"
@@ -460,7 +460,7 @@ outfit "Wanderer Ramscoop"
 	"mass" 7
 	"outfit space" -7
 	"ramscoop" 4
-	description "哪怕孤独漂泊于荒无人烟的绝域死星之间，漫游者星舰亦讲究绝对自给自足永动续航——眼前这套体格微缩却效率爆表的高敏星际氢能采集器正是维系此等潇洒底气的关键基石。"
+	description "漫游者星舰以在无人深空长期自持航行为设计准则，而这种结构紧凑、采集高效的星际冲压采集器正是其关键所在。"
 
 
 outfit "Wanderer Heat Sink"
@@ -474,7 +474,7 @@ outfit "Wanderer Heat Sink"
 	"mass" 12
 	"outfit space" -12
 	"cooling" 19
-	description "漫游者机械素来极其高效而无需辅助降温，故仓促为重型战舰添置的散热器略显简陋生硬。"
+	description "多数漫游者舰载系统能效极高，通常无需辅助散热，因此他们近期为重型战舰仓促加装的散热器略显简陋。"
 
 
 outfit "Type 1 Radiant Thruster"
@@ -495,7 +495,7 @@ outfit "Type 1 Radiant Thruster"
 	"flare sprite" "effect/wanderer flare/tiny"
 		"frame rate" 12
 	"flare sound" "plasma tiny"
-	description "此乃漫游者最为袖珍的推进组件。同家族其余引擎一样，它可兼作辐射废热的船体冷却器。"
+	description "这是漫游者最小巧的主推进器。与该系列所有引擎一样，它通过向外辐射多余废热工作，因此也可兼作飞船散热系统。"
 
 outfit "Type 2 Radiant Thruster"
 	category "Engines"
@@ -535,7 +535,7 @@ outfit "Type 3 Radiant Thruster"
 	"flare sprite" "effect/wanderer flare/medium"
 		"frame rate" 16
 	"flare sound" "plasma medium"
-	description "寻常同等体量的大功率庞然引擎运转起来无不滚烫灼手宛若大火炉，偏生冰雪聪明的漫游者愣是反转法则——索性将船体冗余热浪全部导入做工介质、白白转化为额外推力抛离舰尾，一石二鸟完美双赢！"
+	description "同尺寸的常规引擎往往会产生巨量废热，但漫游者另辟蹊径，将船体多余热能导入工质排放以换取额外推力，从而实现了推进与散热的双重效能。"
 
 outfit "Type 4 Radiant Thruster"
 	category "Engines"
@@ -555,7 +555,7 @@ outfit "Type 4 Radiant Thruster"
 	"flare sprite" "effect/wanderer flare/large"
 		"frame rate" 18
 	"flare sound" "plasma large"
-	description "此乃漫游者迄今造就的最强辐射推进系统，能效极高——甚至全速运转期间亦可持续降温。"
+	description "这是漫游者迄今研制的最大型辐射推进系统，能效极高——即便全功率喷射时也能持续为飞船降温。"
 
 outfit "Type 1 Radiant Steering"
 	category "Engines"
@@ -575,7 +575,7 @@ outfit "Type 1 Radiant Steering"
 	"steering flare sprite" "effect/wanderer flare/tiny"
 		"frame rate" 12
 	"steering flare sound" "plasma tiny"
-	description "此型迷你小巧灵动精悍的高敏姿态引擎，专用于驱动漫游者旗下一众不带人类或鸟儿驾驶的自动无人挖矿巡检小蜂。"
+	description "这台微型姿态引擎用于驱动漫游者旗下的无人采矿与勘测飞行器。"
 
 outfit "Type 2 Radiant Steering"
 	category "Engines"
@@ -595,7 +595,7 @@ outfit "Type 2 Radiant Steering"
 	"steering flare sprite" "effect/wanderer flare/small"
 		"frame rate" 14
 	"steering flare sound" "plasma small"
-	description "即便闲置不用之时亦可悄然往外渗泄散发舰内冗余废热的小巧灵活姿态推引擎，于方寸之间稳稳兼顾了宝贵的附加散热之功。"
+	description "这台小型漫游者姿态引擎即便在闲置时也能持续向外排出多余热量，从而兼作辅助散热系统。"
 
 outfit "Type 3 Radiant Steering"
 	category "Engines"
@@ -615,7 +615,7 @@ outfit "Type 3 Radiant Steering"
 	"steering flare sprite" "effect/wanderer flare/medium"
 		"frame rate" 16
 	"steering flare sound" "plasma medium"
-	description "泛用安装于漫游者广布全境各类中型主力舰之上的精致敏捷转向引擎——偏转腾挪身姿之余，亦绝不忘尽忠职守帮大船吞吐倾泄大股多余热能。"
+	description "漫游者中型舰船普遍配备的姿态引擎。除提供敏捷转向力矩外，还能高效排出舰体堆积的大量废热。"
 
 outfit "Type 4 Radiant Steering"
 	category "Engines"
@@ -635,25 +635,25 @@ outfit "Type 4 Radiant Steering"
 	"steering flare sprite" "effect/wanderer flare/large"
 		"frame rate" 18
 	"steering flare sound" "plasma large"
-	description "此乃漫游者对外公开发售的最高规格姿态转向引擎。"
+	description "这是漫游者对外提供的最高规格姿态引擎。"
 
 outfit "Wanderer Outfits License"
 	category "Licenses"
 	series "Licenses"
 	index 09010
 	thumbnail "outfit/wanderer outfits license"
-	description "瓷盘中封存着几粒“哨兵裙草”之种——此草娇敏而顽韧，用于星表初改造阶段勘验土壤生机。草籽基因中严格内建传代限期，数代后即自行绝灭而不挤占原生植物。这份兼具开端与善意之信物，赋予持有人采购漫游者制式装备之资格。"
+	description "瓷盘中封存着几粒“哨兵裙草”的种子——此草敏感而顽韧，用于星表改造初期评估土壤生机。草籽基因中严格内建传代限期，数代后即自行绝灭而不挤占原生植物。这份兼具开端与善意的信物，赋予持有人采购漫游者制式装备的资格。"
 
 outfit "Wanderer License"
 	category "Licenses"
 	series "Licenses"
 	index 09020
 	thumbnail "outfit/wanderer license"
-	description "稳稳封存于剔透千年黄金琥珀硬壳正中的是一截苍翠欲滴、传闻原产自漫游者万古发祥祖星的‘高贵守望木’嫩枝——在漫游者眼里，唯有重度凋零星辰被彻底扶植恢复至百花盛开之绝对完美圆满态，方值得以此至高圣树折枝志庆。虽体态巍峨巨阔宛如摩天穹塔，此圣树偏生对哪怕微乎其微之气温剧变亦挑剔骄弱万分，故凡某地居然能见其安稳长成参天巨冠，本身便是整颗生态圈大病痊愈的最佳铁证。此枝正仿佛地球古代传说中象征世界太平之橄榄枝般庄严圣洁，特许阁下购买漫游者民用序列各式佳舟。"
+	description "封存于琥珀外壳中的这截“高贵守望木”枝条——传闻源自漫游者最早的母星——象征着他们至高无上的骄傲：让一颗星球重归完整生机。此树体量巍峨却对气候微变极为敏感，唯有生态彻底痊愈的世界才能育其长成。一如地球文化中象征和平的橄榄枝，此信物赋予持有人购买漫游者民用飞船的资格。"
 
 outfit "Wanderer Military License"
 	category "Licenses"
 	series "Licenses"
 	index 09030
 	thumbnail "outfit/wanderer military license"
-	description "纵是温柔仁慈的漫游者亦曾步过无数淌满血泪悲辛之历史绝壁。封铸在冰冷青铜模具中这枚已然干瘪萎枯的僵死古枝，时刻拷问警醒全族莫忘那一回永远痛彻心扉之惨败——面对执意要凭无上强权横加毁灭的暴戾凶徒，纵然造林技术神乎其技亦根本保不住半寸青青故园。昔日高贵和平圣木的黯然枝折枯萎，如今早已淬炼成漫游者最高立国血誓：若温言止不了屠刀，吾等纵毁千年声名亦必奋起提戈迎战！唯愿立身共赴国难之绝对铁血挚友，凭此崇高血勋方有殊荣驶出其最强灭国重型主力舰队。"
+	description "漫游者的历史同样经历过挫折与溃败。铸封在青铜模具中的这枚枯萎枝条，铭记着漫游者未能保住一颗星球的往事——无论生态修复技艺何等精湛，面对实力远胜自身且执意毁灭一切的强敌时，依然无力回天。昔日圣木的凋零如今化作庄严的誓言：当和平之路断绝，他们也必须备战自卫。此项许可专为愿与漫游者并肩作战的盟友而设，赋予购买其最强大战舰的资格。"

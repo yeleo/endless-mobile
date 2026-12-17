@@ -92,7 +92,7 @@ tip "display name: system: Acnanjo"
 	"阿克南乔"
 
 tip "display name: system: Acrux"
-	"十字架二"
+	"南十字二"
 
 tip "display name: system: Actannka"
 	"阿克坦卡"
@@ -788,7 +788,7 @@ tip "display name: system: G-819"
 	"G-819"
 
 tip "display name: system: Gacrux"
-	"十字架一"
+	"南十字一"
 
 tip "display name: system: Gale"
 	"烈风"
@@ -1292,7 +1292,7 @@ tip "display name: system: Miblulub"
 	"米布卢卢布"
 
 tip "display name: system: Mimosa"
-	"十字架三"
+	"南十字三"
 
 tip "display name: system: Minkar"
 	"轸宿增一"

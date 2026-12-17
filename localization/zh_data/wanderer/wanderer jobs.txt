@@ -359,7 +359,7 @@ mission "Wanderer Botanists [1]"
 		dialog "你祝愿植物学家们在 <planet> 考察有成。他们将科考仪箱搬下甲板，临行致意并爽快递上 <payment> 报酬。"
 
 mission "Wanderer Harvest [0]"
-	name "<planet> 秋收采粮之役"
+	name "<planet> 粮食抢收任务"
 	job
 	repeat
 	description "搭载这 <bunks> 名漫游者赴 <destination> 支援抢收丰饶农粮。酬金为 <payment>。"
@@ -384,7 +384,7 @@ mission "Wanderer Harvest [0]"
 		dialog "你祝愿这批奔赴 <planet> 的漫游者好运连连，随即收妥对方结清的 <payment> 报酬。"
 
 mission "Wanderer Harvest [1]"
-	name "<planet> 秋收采粮之役"
+	name "<planet> 粮食抢收任务"
 	job
 	repeat
 	description "搭载这 <bunks> 名漫游者赴 <destination> 支援抢收丰饶农粮。酬金为 <payment>。"
@@ -412,7 +412,7 @@ mission "Wanderer Invasive Species [0]"
 	name "抢险隔离入侵物种"
 	job
 	repeat
-	description "这 <bunks> 名漫游者生态专员必须带齐 <cargo> 先行赶赴 <stopovers>，设法收容泛滥的外来入侵动物族群；复于 <date> 前把专员连同活体样本安全护送回 <origin>，方可得赏金 <payment>。"
+	description "这 <bunks> 名漫游者生态专员必须携带 <cargo> 先行赶赴 <stopovers>，设法收容泛滥的外来入侵动物族群；并于 <date> 前把专员连同活体样本安全护送回 <origin>，报酬 <payment>。"
 	passengers 4 4 .1
 	cargo "特制生态封存笼" 5 2 .1
 	deadline
@@ -428,18 +428,18 @@ mission "Wanderer Invasive Species [0]"
 		not attributes "evacuation"
 		government "Wanderer"
 	on stopover
-		dialog "抵港后，漫游者一行匆匆扛起抓捕装备涌出船舱展开围剿。约莫一个钟头光景，他们兴冲冲扛着几只塞满活物、牢靠密封的专用铁笼返归货舱。快返航 <origin> 领赏交差吧。"
+		dialog "抵港后，漫游者一行迅速带着装备离开飞船展开收容。大约一小时后，他们提着几只装有活体的密封笼返回货舱。现在返回 <origin> 领取报酬。"
 	on visit
 		dialog phrase "generic missing stopover or cargo and passengers"
 	on complete
 		payment 25000 200
-		dialog "圆满将捕获生物放归原境后，同船 <bunks> 位漫游者由衷感激你协助送它们重返 <planet> 之功，共同奉上 <payment> 谢银。"
+		dialog "将捕获生物放归原境后，同船 <bunks> 位漫游者衷心感谢你协助送它们重返 <planet>，并向你支付了 <payment> 报酬。"
 
 mission "Wanderer Invasive Species [1]"
 	name "抢险隔离入侵物种"
 	job
 	repeat
-	description "这 <bunks> 名漫游者生态专家须携全套 <cargo> 先飞抵 <stopovers>，赶在大规模肆虐前截获外来入侵植物物种；尔后须于 <date> 前携专员与封存样本平安返抵 <origin>，酬劳 <payment>。"
+	description "这 <bunks> 名漫游者生态专家须携带 <cargo> 飞抵 <stopovers>，控制泛滥的外来入侵植物；随后须于 <date> 前携专员与封存样本返抵 <origin>，报酬 <payment>。"
 	passengers 4 4 .1
 	cargo "特制生态封存笼" 5 2 .1
 	deadline
@@ -455,7 +455,7 @@ mission "Wanderer Invasive Species [1]"
 		not attributes "evacuation"
 		government "Wanderer"
 	on stopover
-		dialog "漫游者专员扛起专用采集器具奔赴山野查控入侵异植。约莫一个小时后，众人抱着数个密不透风的保鲜特制货箱折返舱室。立刻起飞返航 <origin> 领取赏格吧。"
+		dialog "漫游者专员带着采集器具离开飞船处理入侵植物。大约一小时后，他们将数个密封储运箱搬回货舱。现在返回 <origin> 领取报酬。"
 	on visit
 		dialog phrase "generic missing stopover or cargo and passengers"
 	on complete
@@ -785,7 +785,7 @@ mission "Wanderer Governor Transport"
 	name "护送总督前往 <planet>"
 	job
 	repeat
-	description "务必赶在 <date> 之前护卫地方行政长官尊驾抵达 <planet> 首府。长官沿途讲求体面舒畅，坐舰须配备相应豪华客舱礼遇。酬劳 <payment>。"
+	description "在 <date> 前将地方行政长官护送至 <planet> 首府。长官沿途要求舒适体面的行程，飞船须配备相应豪华客舱。报酬 <payment>。"
 	passengers 1
 	deadline
 	source
@@ -808,7 +808,7 @@ mission "Wanderer Kor Efreti: Equipment"
 	name "货物押运前往 <planet>"
 	job
 	repeat
-	description "运送本批 <cargo> 交付栖居 <destination> 的科尔·埃弗雷特友邦。酬金 <payment>。"
+	description "将本批 <cargo> 运往位于 <destination> 的科尔·埃弗雷特聚居地。报酬 <payment>。"
 	cargo "Equipment" 5 3 .15
 	to offer
 		has "wanderers sestor done"
@@ -829,7 +829,7 @@ mission "Wanderer Kor Efreti: Cargo [0]"
 	name "货物押运前往 <planet>"
 	job
 	repeat
-	description "运送本批 <cargo> 交付栖居 <destination> 的科尔·埃弗雷特友邦。酬金 <payment>。"
+	description "将本批 <cargo> 运往位于 <destination> 的科尔·埃弗雷特聚居地。报酬 <payment>。"
 	cargo random 5 4 .12
 	to offer
 		has "wanderers sestor done"
@@ -850,7 +850,7 @@ mission "Wanderer Kor Efreti: Cargo [1]"
 	name "货物押运前往 <planet>"
 	job
 	repeat
-	description "运送本批 <cargo> 交付栖居 <destination> 的科尔·埃弗雷特友邦。酬金 <payment>。"
+	description "将本批 <cargo> 运往位于 <destination> 的科尔·埃弗雷特聚居地。报酬 <payment>。"
 	cargo random 5 4 .10
 	to offer
 		has "wanderers sestor done"
@@ -868,10 +868,10 @@ mission "Wanderer Kor Efreti: Cargo [1]"
 		dialog phrase "generic cargo delivery payment"
 
 mission "Wanderers to Kor Efreti"
-	name "勘察科尔·埃弗雷特故土"
+	name "勘测科尔·埃弗雷特行星"
 	job
 	repeat
-	description "搭乘这支包含 <bunks> 名学者、植物学家暨星体改造专家的漫游者联合科考团往返 <stopovers> 这颗科尔·埃弗雷特领星。往返包干佣金 <payment>。"
+	description "搭载这支由 <bunks> 名学者、植物学家与星体改造专家组成的漫游者科考团往返科尔·埃弗雷特行星 <stopovers>。往返报酬 <payment>。"
 	passengers 5 1 .2
 	to offer
 		has "Wanderers: Tour 7: done"
@@ -885,7 +885,7 @@ mission "Wanderers to Kor Efreti"
 	on visit
 		dialog phrase "generic missing stopover or passengers"
 	on stopover
-		dialog "抵达后漫游者专家深入荒地细勘这颗科尔·埃弗雷特行星饱受摧残的生态顽疾。他们竭力指着眼前景象向随行科拉斯向导比划解释，惜乎语言隔阂甚深、收效颇微。数个时辰勘测完毕后，团员收足珍贵采样数据，终于整装待发返归故土。"
+		dialog "漫游者专家实地考察了这颗科尔·埃弗雷特行星面临的生态难题。他们竭力指着眼前景象向随行的科拉斯向导比划解释，但因语言隔阂收效甚微。数小时后，团员收集了足够数据，准备启程返航。"
 	on complete
 		payment 35000 300
-		dialog "平安折返母港之后，学究们纷纷诚恳致谢你跨界涉险保驾护航之德，并如约奉上 <payment> 旅费方才辞行下船。"
+		dialog "安全返航后，漫游者学者们感谢你送他们前往科尔·埃弗雷特星域，并向你支付了 <payment> 报酬。"

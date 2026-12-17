@@ -29,7 +29,7 @@ phrase "successor friendly hail" # Wary
 		"倘汝心怀奸邪污秽，请自重退避。"
 		"若阁下待我以诚，余亦必报以赤诚。"
 		"游弋吾等繁星之间所为何图？岂非恣意漫游？"
-		"阁下这身战力，究系效忠于何人何事？"
+		"阁下这身战力，究竟效忠于何人何事？"
 		"穿行于这片星海所为何来？袖手旁观，抑或插手生变？"
 		"踏足诸星究为何意？正当行商，抑或暗藏逆志？"
 
@@ -40,7 +40,7 @@ phrase "successor friendly hail" # Equipment
 		"余远行从不缺"
 		"切忌空手出行而不备"
 	word
-		" "
+		""
 	word
 		"可靠的深度扫描仪"
 		"余趁手的扫描仪"
@@ -81,17 +81,17 @@ phrase "successor friendly hail" # Regretful
 	word
 		"余本应"
 	word
-		" "
+		""
 	word
 		"命中注定"
 		"自幼受训"
 		"受师教诲"
 	word
-		" "
+		""
 	word
 		"成为一名"
 	word
-		" "
+		""
 	phrase
 		"successor occupation"
 	word
@@ -106,13 +106,13 @@ phrase "successor friendly hail" # Regretful
 	word
 		"而非沦为"
 	word
-		" "
+		""
 	word
 		"这般"
 		"如此"
 		"区区一介"
 	word
-		" "
+		""
 	word
 		"微末"
 		"卑微"
@@ -121,7 +121,7 @@ phrase "successor friendly hail" # Regretful
 		"可怜"
 		"孤单"
 	word
-		" "
+		""
 	word
 		"飞行员"
 	word
@@ -133,7 +133,7 @@ phrase "successor friendly hail" # Media
 	word
 		"阁下可曾"
 	word
-		" "
+		""
 	word
 		"赏味过"
 		"拜观过"
@@ -162,23 +162,23 @@ phrase "successor friendly hail" # Cargo
 		"余奉雇载运"
 		"余正护送"
 	word
-		" "
+		""
 	word
 		"区区一介"
 	word
-		" "
+		""
 	word
 		"批" 2
 		"箱"
 		"板箱"
 	word
-		" "
+		""
 	word
 		"名贵之"
 		"满盛之"
 		"鎏金之"
 	word
-		" "
+		""
 	phrase
 		"successor commodities (2-syllable)"
 	word
@@ -188,13 +188,13 @@ phrase "successor friendly hail" # Cargo
 		"余定将其"
 		"此物必当"
 	word
-		" "
+		""
 	word
 		"交割妥当"
 		"谨奉交收"
 		"卸船入库"
 	word
-		" "
+		""
 	word
 		"迅捷无误"
 		"安稳完好"
@@ -226,18 +226,18 @@ phrase "successor friendly hail" # Relation
 	word
 		"我的"
 	word
-		" "
+		""
 	phrase
 		"successor relation"
 	word
-		" "
+		""
 	word
 		"向来劝勉余立身当为一名"
 		"近来新近受封头衔："
 		"昔年曾结识一位颇友善的"
 		"尝助我寻获一位可靠的"
 		"前些日子刚迎娶了一位"
-		"常切齿戒我切莫轻信任何"
+		"常告诫我切勿轻信任何"
 		"年轻时曾是一名技艺精湛的"
 	word
 		" "
@@ -282,7 +282,7 @@ phrase "successor friendly hail" # Compliance
 		"倘若阁下遭遇盘检于"
 		"每当阁下受扫描于"
 	word
-		" "
+		""
 	word
 		"门阀直属商船"
 		"本星区地头门阀"
@@ -292,7 +292,7 @@ phrase "successor friendly hail" # Compliance
 		", / "
 	word
 		"即刻减速停泊"
-		"切莫妄动遁逃"
+		"切勿妄动遁逃"
 		"务必稳停船体"
 	word
 		"，切勿试图抵触"
@@ -308,7 +308,7 @@ phrase "successor friendly hail" # Careful
 	word
 		"切勿令阁下此番"
 	word
-		" "
+		""
 	word
 		"远航"
 		"征程"
@@ -316,7 +316,7 @@ phrase "successor friendly hail" # Careful
 		"重任"
 		"辛劳"
 	word
-		" "
+		""
 	word
 		"尽付东流"
 		"半途折损"
@@ -404,22 +404,22 @@ phrase "high houses friendly hail"
 	word
 		"好令阁下"
 	word
-		" "
+		""
 	word
 		"或许"
 		"得以"
 		"定能"
 		"自可"
 	word
-		" "
+		""
 	word
 		"畅享吾等惬意佳星"
-		"流连吾邦苍翠诸界"
+		"流连我族苍翠诸界"
 		"瞻仰吾族兴盛气象"
 		"共赏吾族繁荣喜乐"
 		"亲历吾民泰和之欢"
 		"领略此地秀丽江山"
-		"详观吾邦日新伟业"
+		"详观我族日新伟业"
 		"赞叹吾家千秋鸿基"
 	word
 		"." 3
@@ -461,21 +461,21 @@ phrase "high houses friendly hail"
 	word
 		"我方"
 	word
-		" "
+		""
 	word
 		"尊贵门阀"
 		"主力舰队"
 		"领航战舰"
 		"编队舟楫"
 	word
-		" "
+		""
 	word
 		"常年巡弋"
 		"悉心守护"
 		"静观守望"
 		"恩泽广被"
 	word
-		" "
+		""
 	word
 		"此片星宇"
 		"诸方世界"
@@ -489,7 +489,7 @@ phrase "high houses friendly hail"
 		"凡怀"
 		"凡存"
 	word
-		" "
+		""
 	word
 		"奸邪"
 		"怨毒"
@@ -500,20 +500,20 @@ phrase "high houses friendly hail"
 		"暴力"
 		"轻慢"
 	word
-		" "
+		""
 	word
 		"于胸臆之中者"
 		"以为向导者"
 		"而蓄意犯境者"
 	word
-		" "
+		""
 	word
 		"战栗"
 		"惊惶"
 		"逃遁"
 		"退散"
 	word
-		" "
+		""
 	word
 		"且脸色惨白颤抖"
 		"于吾等神威之前"
@@ -531,10 +531,10 @@ phrase "high houses friendly hail"
 
 phrase "high houses friendly hail"
 	word
-		"切莫拔出"
-		"切莫轻纵凶残之"
+		"切勿拔出"
+		"切勿轻纵凶残之"
 	word
-		" "
+		""
 	word
 		"利刃"
 		"长矛"
@@ -550,12 +550,12 @@ phrase "high houses friendly hail"
 		"暴力"
 		"轻慢"
 	word
-		" "
+		""
 	word
 		"于吾等注视之下"
 		"于我等视线之中"
 		"趁吾等犹存呼吸之际"
-		"于吾邦诸星世界间"
+		"于我族诸星世界间"
 		"于吾族善良庶民之上"
 	word
 		". / "
@@ -601,20 +601,20 @@ phrase "high houses friendly hail"
 		"凡此种种"
 		"如斯品格"
 	word
-		" "
+		""
 	word
 		"皆乃本门阀所宗之无上美德，隶属"
 	word
-		" "
+		""
 	word
 		"吾等"
 	word
-		" "
+		""
 	word
 		"尊贵"
 		"王者"
 	word
-		" "
+		""
 	word
 		"门阀。"
 
@@ -624,17 +624,17 @@ phrase "high houses friendly hail"
 		"欢迎漫步"
 		"敬请造访"
 	word
-		" "
+		""
 	word
 		"星表港埠"
 		"陆上世界"
 	word
-		" "
+		""
 	word
 		"亲眼一睹"
 		"亲腕轻触"
 	word
-		" "
+		""
 	word
 		"奥尔克拉轻快艇"
 		"塞伊泰吉载机舰"
@@ -642,7 +642,7 @@ phrase "high houses friendly hail"
 		"奥杰特双模磁轨炮"
 		"先驱制式磁轨线圈炮"
 	word
-		" "
+		""
 	word
 		"本尊风采"
 		"近距奇观"
@@ -706,7 +706,7 @@ phrase "high houses hostile disabled hail"
 		"即便身陷深渊怀抱，吾亦要刺出绝杀一剑！/ 纵出于至纯恨意，亦当吐出最后一口烈气唾面于汝！"
 		"懦夫未死之先已死多回，/ 唯有勇者平生仅尝一次死别！"
 		"哀痛、毁灭、倾颓与枯朽；/ 最惨莫过一死，而死亡终将按期赴约。"
-		"恶犬且退步，否则直扑死门；/ 切莫再踏入吾盛怒所能及之半步。"
+		"恶犬且退步，否则直扑死门；/ 切勿再踏入吾盛怒所能及之半步。"
 		"若借一场沉睡便足以了断 / 心头隐痛，并免去凡胎俗骨与生俱来之千万创伤。"
 
 # High Houses: Old Houses
@@ -715,7 +715,7 @@ phrase "old houses friendly hail" # Boast hails
 	word
 		"吾乃"
 	word
-		" "
+		""
 	word
 		"雄臂之所指，隶于"
 		"锐矛之锋芒，隶于"
@@ -724,7 +724,7 @@ phrase "old houses friendly hail" # Boast hails
 		"鼎盛之脊梁，隶于"
 		"精英之荟萃，隶于"
 	word
-		" "
+		""
 	word
 		"旧贵族盟；"
 	word
@@ -733,14 +733,14 @@ phrase "old houses friendly hail" # Boast hails
 		"且常怀"
 		"更伴"
 	word
-		" "
+		""
 	word
 		"欣悦"
 		"自豪"
 		"雄力"
 		"荣光"
 	word
-		" "
+		""
 	word
 		"而行；"
 	word
@@ -775,13 +775,13 @@ phrase "chydiyi friendly hail"
 		"此间"
 		"我方"
 	word
-		" "
+		""
 	word
 		"主力舰队"
 		"诸船舰"
 		"编队舟楫"
 	word
-		" "
+		""
 	word
 		"穿行于重重云海之中"
 		"巡游于群星花环之间"
@@ -800,7 +800,7 @@ phrase "myurej friendly hail"
 	word
 		"休再忍受"
 	word
-		" "
+		""
 	word
 		"潮起潮落"
 		"潮进潮退"
@@ -868,14 +868,14 @@ phrase "sioeora friendly hail"
 	word
 		"吾乃"
 	word
-		" "
+		""
 	word
 		"熠熠生辉之"
 		"璀璨明耀之"
 		"毫无瑕疵之"
 		"巧思奇绝之"
 	word
-		" "
+		""
 	word
 		"诸船舰"
 		"编队舟楫"
@@ -904,7 +904,7 @@ phrase "new houses friendly hail" # Boast hails
 	word
 		"吾乃"
 	word
-		" "
+		""
 	word
 		"雄臂之所指，隶于"
 		"锐矛之锋芒，隶于"
@@ -913,7 +913,7 @@ phrase "new houses friendly hail" # Boast hails
 		"鼎盛之脊梁，隶于"
 		"精英之荟萃，隶于"
 	word
-		" "
+		""
 	word
 		"新贵族盟；"
 	word
@@ -923,7 +923,7 @@ phrase "new houses friendly hail" # Boast hails
 		"自豪在胸"
 		"喜乐长随"
 	word
-		" "
+		""
 	word
 		"而行；"
 	word
@@ -950,7 +950,7 @@ phrase "kaatrij friendly hail"
 		"愿阁下亦能洞悉己身蕴藏之万千可能；"
 		"莫忘新旧历代陨落之英灵。"
 		"往昔如是，今朝亦如是，吾等生死相依共存至今。"
-		"无论今昔乃至恒常，切莫妄窥，勿要强求。"
+		"无论今昔乃至恒常，切勿妄窥，勿要强求。"
 		"吾等夜以继日守望维系，从不懈怠；"
 	word
 		" / "
@@ -964,7 +964,7 @@ phrase "kaatrij friendly hail"
 	word
 		"吾乃"
 	word
-		" "
+		""
 	word
 		"基杰拉"
 		"拼合共立"
@@ -991,14 +991,14 @@ phrase "kaatrij friendly hail"
 		"唯愿汝常得"
 		"但祈汝永享"
 	word
-		" "
+		""
 	word
 		"澄明"
 		"清明洞见"
 		"鸿运功成"
 		"廉直"
 	word
-		" "
+		""
 	word
 		"于漫漫星途之间。"
 		"于此番远征之中。"
@@ -1013,29 +1013,29 @@ phrase "seineq friendly hail"
 	word
 		"立于"
 	word
-		" "
+		""
 	word
 		"葱茏"
 		"恒久"
 		"璀璨明耀之"
 		"熠熠生辉之"
 	word
-		" "
+		""
 	word
 		"泰和"
 	word
-		" "
+		""
 	word
-		"暨"
+		"与"
 		"更伴"
 	word
-		" "
+		""
 	word
 		"炽亮"
 		"挚诚"
 		"清澄明眸之"
 	word
-		" "
+		""
 	word
 		"自豪"
 	word
@@ -1047,11 +1047,11 @@ phrase "seineq friendly hail"
 		"启明流派"
 		"重环古盟"
 	word
-		" "
+		""
 	word
 		"于世间"
 	word
-		" "
+		""
 	word
 		"屹立不倒、日益兴隆"
 		"屡传捷报、大告功成"
@@ -1073,12 +1073,12 @@ phrase "aqrabe friendly hail"
 		"莫轻视"
 		"勿怠慢"
 	word
-		" "
+		""
 	word
 		"吾族"
 		"吾等"
 	word
-		" "
+		""
 	word
 		"尊贵"
 		"王者"
@@ -1099,7 +1099,7 @@ phrase "aqrabe friendly hail"
 	word
 		": / "
 	word
-		"“切莫放任惰怠张口吞噬。”"
+		"“切勿放任惰怠张口吞噬。”"
 		"“富足兴旺自有其衍生之德行。”"
 		"“唯有力强，方能护持仁德施行。”"
 		"“坚韧乃孕育百胜之胎卵。”"
@@ -1125,13 +1125,13 @@ phrase "aqrabe friendly hail"
 		"奸邪歹类"
 		"狂悖宵小"
 	word
-		" "
+		""
 	word
 		"能"
 		"可"
 		"曾敢指望"
 	word
-		" "
+		""
 	word
 		"逃脱"
 		"规避"

@@ -2,7 +2,8 @@
   "schema_version": 1,
   "project": "endless-sky-mobile-cn",
   "style_reference": "D:\\document\\current\\game\\endless-sky\\fiction (Liu Cixin sci-fi corpus)",
-  "updated_at": "2026-12-15T12:15:00+08:00",
+  "updated_at": "2026-12-16T21:45:00+08:00",
+  "title": "沧茫星穹",
   "style_rules": {
     "second_person_pronoun": "UI、系统提示与说明书统一使用“你”；剧情对话按说话者身份与外交礼仪区分“你/您”。",
     "banned_patterns": [
@@ -13,7 +14,16 @@
       "状态叠加",
       "机会主义",
       "恐惧战士",
-      "不容小觑(重复)"
+      "不容小觑(重复)",
+      "皇家海军",
+      "帝国海军",
+      "联邦海军",
+      "尘土带",
+      "天国世界",
+      "天国星团",
+      "天国星域",
+      "新西藏",
+      "无垠星天"
     ],
     "engineering_invariants": [
       "严禁更改 data/ 中的内部查找键、政府名、星系名、飞船/装备原名及存档持久化键。",
@@ -159,7 +169,16 @@
     "board": "登舰接舷",
     "hail": "无线电呼叫",
     "park": "驻留封存",
-    "unpark": "解除封存"
+    "unpark": "解除封存",
+    "Paradise Worlds": "天堂星域",
+    "Dirt Belt": "尘埃带",
+    "Deep": "深空星区",
+    "Rim": "南缘星区",
+    "Core": "核心星区",
+    "New Tibet": "新雪岭",
+    "Nerve Gas": "强效神经麻痹气罐",
+    "Brig": "舰载禁闭舱",
+    "slaves_blackmarket": "非法契约劳工"
   },
   "damage_types": {
     "shield damage": "护盾损伤",

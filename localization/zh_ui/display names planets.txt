@@ -1091,7 +1091,7 @@ tip "display name: planet: New Switzerland"
 	"新瑞士"
 
 tip "display name: planet: New Tibet"
-	"新西藏"
+	"新雪岭"
 
 tip "display name: planet: New Tortuga"
 	"新托尔图加"
@@ -1139,7 +1139,7 @@ tip "display name: planet: Occupas"
 	"奥库帕斯"
 
 tip "display name: planet: Ochrescoop"
-	"赭杓月"
+	"赭勺月"
 
 tip "display name: planet: Ogmur"
 	"奥格穆尔"
@@ -1601,7 +1601,7 @@ tip "display name: planet: Thornlight"
 	"荆光星"
 
 tip "display name: planet: Thrall"
-	"奴仆星"
+	"附庸星"
 
 tip "display name: planet: Thshybothro"
 	"特希博斯罗"

@@ -146,11 +146,11 @@ phrase "generic aborted pirate cargo mission"
 
 phrase "generic completed pirate slave mission"
 	word
-		`在<planet>着陆后，海盗接走舱内<bunks>名奴隶并向你支付了<payment>。`
+		`在<planet>着陆后，海盗接收了舱内<bunks>名非法契约劳工并向你支付了<payment>。`
 
 phrase "generic aborted pirate slave mission"
 	word
-		`奴隶未能抵达<destination>。这可无助于你树立可靠且从不多问的声誉。`
+		`受押人员未能抵达<destination>。这可无助于你树立可靠且从不多问的声誉。`
 
 phrase "free worlds failed"
 	word

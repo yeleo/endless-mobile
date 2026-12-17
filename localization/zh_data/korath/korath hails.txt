@@ -101,7 +101,7 @@ phrase "exile humanika: If you board us, we will win."
 	phrase
 		"exile humanika: If you board our ship, then"
 	word
-		" "
+		""
 	phrase
 		"exile humanika: we will win the boarding mission"
 		"exile humanika: you will lose the boarding mission"
@@ -290,7 +290,7 @@ phrase "exile mixed: Please don't do terrible things to us while we are disabled
 		"Bati'leh tiah ras"
 		"Rattovroref ratiahet:"
 	word
-		" "
+		""
 	word
 		"你 放 麻 毒 气。" 4
 		"你 别 毒 气。" 4
@@ -337,7 +337,7 @@ phrase "exile humanika: Your ship sucks."
 	phrase
 		"exile humanika: Your ship or its contents or attributes"
 	word
-		" "
+		""
 	phrase
 		"exile humanika: are inferior to what we possess"
 		"exile humanika: are sub-par by any reasonable standards"
@@ -351,7 +351,7 @@ phrase "exile humanika: We are better than you."
 	phrase
 		"exile humanika: Our ship or its contents or attributes"
 	word
-		" "
+		""
 	phrase
 		"exile humanika: are superior to what you possess"
 		"exile humanika: are above par by any reasonable standards"
@@ -430,13 +430,13 @@ phrase "exile humanika: All of your [cargo] is ours now."
 	phrase
 		"exile humanika: All of your"
 	word
-		" "
+		""
 	phrase
 		"exile humanika: non-luxury foodstuffs" 3
 		"exile humanika: raw materials" 2
 		"exile humanika: tactical and strategic items"
 	word
-		" "
+		""
 	phrase
 		"exile humanika: is ours now."
 
@@ -444,13 +444,13 @@ phrase "exile humanika: You will give us [cargo] and we will let you live."
 	phrase
 		"exile humanika: You will give us"
 	word
-		" "
+		""
 	phrase
 		"exile humanika: non-luxury foodstuffs" 3
 		"exile humanika: raw materials" 2
 		"exile humanika: tactical and strategic items"
 	word
-		" "
+		""
 	phrase
 		"exile humanika: and we will let you live."
 

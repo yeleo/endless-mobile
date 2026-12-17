@@ -184,7 +184,7 @@ phrase "friendly ka'het"
 		"钨"
 		"铀"
 	word
-		" "
+		""
 	phrase
 		"ka'het mining"
 		"ka'het hauling"
@@ -441,7 +441,7 @@ phrase "friendly ka'het"
 		"强制肃清"
 		"甄别锁定"
 	word
-		" 潜藏可疑威胁源。"
+		"潜藏可疑威胁源。"
 
 phrase "friendly disabled ka'het"
 	word
@@ -494,7 +494,7 @@ phrase "hostile ka'het"
 		"钨"
 		"铀"
 	word
-		" "
+		""
 	word
 		"趁火拆解打捞"
 		"回收"

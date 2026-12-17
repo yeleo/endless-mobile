@@ -4037,7 +4037,7 @@ mission "Republic Navy Advisory System [volcanic]"
 		"<problem>" "特大地质火山异动"
 		"<problem>" "超级火山猛烈喷发"
 			"random" < 60
-		"<problem>" "剧毒火山毒气暴喷"
+		"<problem>" "剧毒火山烟尘暴喷"
 			"random" < 30
 	cargo "flames aid" 10 15 0.5
 	to offer

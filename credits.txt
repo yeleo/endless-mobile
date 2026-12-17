@@ -1,22 +1,20 @@
-Welcome to Endless Sky!
-version 0.11.4
+欢迎来到《沧茫星穹》！
+版本 0.11.4
 
-The player's manual and other
-resources are available at:
+本作基于开源太空探索项目 Endless Sky（GPL-3.0+）进行移动端整合与汉化。
+玩家手册及相关项目资料参见：
 https://endless-sky.github.io
 
-This game is open source.
-To report bugs, give feedback,
-or contribute to story writing,
-artwork, or programming, visit:
+本项目为开源软件。
+如欲反馈问题、提交建议，或参与剧情撰写、美术与程序开发，请访问：
 - https://endless-sky.github.io
-- The game's Steam forums
-- Discord (invite: ZeuASSx)
+- Steam 游戏社区论坛
+- Discord（邀请码：ZeuASSx）
 
-Creator and Lead Programmer
+原作统筹与首席程序
   Michael Zahniser
 
-Developers
+核心开发者
   Amazinite
   Anarchist2
   Benjamin Hauch
@@ -33,7 +31,7 @@ Developers
   W1zrad
   Zitchas
 
-Major Programming
+主力程序开发
   AdamKauffman
   Amazinite
   Benjamin Hauch
@@ -58,7 +56,7 @@ Major Programming
   TomGoodIdea
   warp-core
 
-Storyline & Faction Authors
+剧情设定与派系作者
   Amazinite
   Arachi-Lover
   Azure3141
@@ -74,7 +72,7 @@ Storyline & Faction Authors
   TheUnfetteredOne
   Zitchas
 
-Editors & Proofreaders
+文本校勘与审校
   Arrow2thekn33
   bene-dictator
   Bladewood
@@ -97,7 +95,7 @@ Editors & Proofreaders
   W1zrad
   Zearth Goh aka TheMarksman
 
-Artwork
+美术设计
   Michael Zahniser (CC-BY-SA-4.0)
   Maximilian Korber (CC-BY-SA-4.0)
   Iaz Poolar (CC-BY-SA-4.0)
@@ -118,18 +116,18 @@ Artwork
   Rising Leaf (CC-BY-SA-4.0)
   Unordered Sigh (CC-BY-SA-3.0)
 
-Photos from Wikimedia Commons
+维基共享摄影素材
   Berthold Werner (CC-BY-SA-3.0)
   Dmitry A. Mottl (CC-BY-SA-3.0)
   Myrabella (CC-BY-SA-3.0)
   Matthew Field (CC-BY-SA-3.0)
-and other photographers
+及其他摄影师
   Chris Pickel (CC-BY-SA-4.0)
   Michael Wilson (CC-BY-SA-4.0)
   @harro.eu (CC-BY-SA-4.0)
   @Iridium Ore (CC-BY-SA-4.0)
   Eric Denni (CC-BY-SA-4.0)
-and from public domain sources
+及公有领域素材来源
   NASA
   US Geological Survey
   Library of Congress
@@ -137,13 +135,12 @@ and from public domain sources
   morguefile.com
   unsplash.com
 
-Sounds from public domain sources
+公有领域音效来源
   freesound.org
 
-For a full list of attributions,
-see the "copyright" file.
+完整署名清单请参阅项目根目录 copyright 文件。
 
-Beta Testers
+Beta 测试人员
   Remi Verschelde
   Adam Borowski
   Greg Pettigrew
@@ -153,9 +150,7 @@ Beta Testers
   Mauricio Gomes
   Iaz Poolar
 
-Thank you to all the following
-people on GitHub who have
-contributed to Endless Sky:
+衷心感谢以下在 GitHub 上为上游项目 Endless Sky 做出贡献的开发者与创作者：
   10010101001
   1010todd
   3agleEmpire
@@ -547,8 +542,4 @@ contributed to Endless Sky:
   zlonghofer
   zwparchman
 
-Special thanks to MCOfficer for
-creating, managing, and hosting
-the ESLauncher, nightly, &
-continuous builds that make so
-much of this work possible.
+特别致谢 MCOfficer 为项目创建、维护并托管了 ESLauncher 启动器、每日构建及持续集成发布流水线。

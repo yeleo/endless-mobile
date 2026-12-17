@@ -293,7 +293,7 @@ phrase "remnant"
 		"暗影"
 		"沉黯"
 	word
-		" "
+		""
 	word
 		"山丘"
 		"歌谣"
@@ -327,7 +327,7 @@ phrase "remnant"
 		"柱石"
 		"矩阵"
 	word
-		" "
+		""
 	word
 		"起舞"
 		"飞跃"
@@ -364,24 +364,24 @@ phrase "remnant uncontacted"
 	word
 		"（对方发来一串你完全看不明白的未知手语电讯。）"
 		"（一段简短咏唱警示你：任何主动扫描均视为敌意。）"
-		"“若你还珍视全人类的继续存续，切莫扫描我们的舰船。”一阵奇异的宛若旋律般的嗓音传来。"
+		"“若你还珍视全人类的继续存续，请勿扫描我们的舰船。”一阵奇异的宛若旋律般的嗓音传来。"
 		"“如果你珍惜自己的身家性命，切勿扫描我等飞船。”对方的腔调仿佛在吟唱。"
 		"“我们极为看重自身隐秘行踪，面对任何扫描挑衅皆将以死相迎。”那道人声奇异地透出歌谣韵味。"
-		"有人向你唱道：“切莫扫描我方舰艇。”"
+		"有人向你唱道：“请勿扫描我方舰艇。”"
 
 phrase "remnant uncontacted"
 	word
 		"我正在"
 		"我们正在"
 	word
-		" "
+		""
 	word
 		"严密注视"
 		"冷静观察"
 		"仔细剖析"
 		"暗中监督"
 	word
-		" "
+		""
 	word
 		"你"
 		"你的一切举动"
@@ -411,7 +411,7 @@ phrase "remnant uncontacted hostile"
 		"我战友"
 		"我的直觉"
 	word
-		" "
+		""
 	word
 		"果然说中了"
 		"果然没有算错"
@@ -479,7 +479,7 @@ phrase "remnant preparations"
 		"这片空域竟冒出一大群科拉斯掠袭舰"
 		"我们面对着九死一生的生死关头"
 	word
-		" "
+		""
 	word
 		"上周"
 		"上个月"
@@ -498,7 +498,7 @@ phrase "remnant preparations"
 		"我的舰长"
 		"我们"
 	word
-		" "
+		""
 	word
 		"早已提前留足防备"
 		"早已暗中预作绸缪"
@@ -517,16 +517,16 @@ phrase "remnant no scan"
 	word
 		"请"
 	word
-		" "
+		""
 	word
 		"千万不要"
 		"尽量别试图"
 	word
-		" "
+		""
 	word
 		"扫描"
 	word
-		" "
+		""
 	word
 		"我们。"
 		"我方舰船。"
@@ -542,18 +542,18 @@ phrase "remnant scan"
 		"如果阁下愿意"
 		"倘若您方便协助"
 	word
-		" "
+		""
 	word
 		"你"
 	word
-		" "
+		""
 	word
 		"扫描一下"
 		"留神察看一番"
 		"帮着盯防留意"
 		"仔细检查一遍"
 	word
-		" "
+		""
 	word
 		"我的飞船。"
 		"我方舰船。"
@@ -565,18 +565,18 @@ phrase "remnant scan"
 		"认真执行一次"
 		"稳妥实施一次"
 	word
-		" "
+		""
 	word
 		"全传感器扫掠"
 		"空域筛查"
 		"彻查校验"
 		"扫描"
 	word
-		" "
+		""
 	word
 		"以排查"
 	word
-		" "
+		""
 	word
 		"偷渡潜入的搭便车客"
 		"贴附船壳的隐患物"
@@ -584,18 +584,18 @@ phrase "remnant scan"
 		"安防漏洞与渗透隐患"
 		"潜伏暗藏的敌对分子"
 	word
-		" "
+		""
 	word
 		"是否附在我船体上"
 		"是否藏在各舰之上"
 		"是否正附着于所有来往船只"
 	word
-		" "
+		""
 	word
 		"确属"
 		"往往能带来"
 	word
-		" "
+		""
 	word
 		"极其有益帮助。"
 		"非常实用见效。"
@@ -619,14 +619,14 @@ phrase "remnant outfit recommendations"
 	word
 		"只要"
 	word
-		" "
+		""
 	word
 		"阁下已经获得"
 		"督政批给了你"
 		"长老们准许了你"
 		"本邦政府授予了你"
 	word
-		" "
+		""
 	word
 		"合法许可证"
 		"专属采购特许"
@@ -639,12 +639,12 @@ phrase "remnant outfit recommendations"
 		"我军沙场老兵"
 		"我的挚友们"
 	word
-		" "
+		""
 	word
 		"都会诚恳建议"
 		"一致力荐你"
 	word
-		" "
+		""
 	word
 		"买下"
 		"换装"
@@ -652,7 +652,7 @@ phrase "remnant outfit recommendations"
 		"加装"
 		"给座船全面列装"
 	word
-		" "
+		""
 	phrase
 		"remnant inhibitor cannon"
 		"remnant thrasher cannon"
@@ -669,14 +669,14 @@ phrase "remnant outfit recommendations (trusted)"
 	word
 		"既然"
 	word
-		" "
+		""
 	word
 		"阁下已经获得"
 		"督政批给了你"
 		"长老们准许了你"
 		"本邦政府授予了你"
 	word
-		" "
+		""
 	word
 		"合法许可证"
 		"专属采购特许"
@@ -690,19 +690,19 @@ phrase "remnant outfit recommendations (trusted)"
 		"我的挚友们"
 		"我们"
 	word
-		" "
+		""
 	word
 		"都会诚恳建议"
 		"一致力荐你"
 	word
-		" "
+		""
 	word
 		"换装"
 		"配齐"
 		"加装"
 		"给座船全面列装"
 	word
-		" "
+		""
 	phrase
 		"remnant inhibitor cannon"
 		"remnant thrasher cannon"
@@ -726,24 +726,24 @@ phrase "remnant inhibitor cannon"
 		"它们"
 		"那批利器"
 	word
-		" "
+		""
 	word
 		"能够"
 		"足以轻易"
 	word
-		" "
+		""
 	word
 		"精准扰乱破坏"
 		"生生压制瘫痪"
 		"大幅迟滞减缓"
 	word
-		" "
+		""
 	word
 		"敌舰主推进器"
 		"锁定目标姿态转向阵"
 		"任何企图跑路飞船的引擎出力"
 	word
-		" "
+		""
 	word
 		"令他们连加力逃窜的空档都抽不出来"
 		"令对方彻底陷入绝境毫无半分生还指望"
@@ -757,7 +757,7 @@ phrase "remnant thrasher cannon"
 		"几门"
 		"若干门"
 	word
-		" "
+		""
 	word
 		"脱粒者高频速射炮"
 		"脱粒者火炮"
@@ -768,7 +768,7 @@ phrase "remnant thrasher cannon"
 		"若是对比"
 		"要放在一起对照比照"
 	word
-		" 你们常用的能量脉冲炮，"
+		"你们常用的能量脉冲炮，"
 	word
 		"它们的温控效率要高得多"
 		"我方火炮可助你打出更强火力"
@@ -788,18 +788,18 @@ phrase "remnant emp torpedo bay"
 		"只需发出一枚，即"
 		"仅仅一发爆雷也就"
 	word
-		" "
+		""
 	word
 		"足以轻易"
 		"能够"
 	word
-		" "
+		""
 	word
 		"精准扰乱破坏"
 		"生生压制瘫痪"
 		"耗尽"
 	word
-		" "
+		""
 	word
 		"敌舰主控各路电气电路"
 		"目标的蓄电池电量"
@@ -837,7 +837,7 @@ phrase "remnant alien inquiry"
 		"那群"
 		"那些"
 	word
-		" "
+		""
 	word
 		"奎尔格人"
 		"帕格人"
@@ -922,7 +922,7 @@ phrase "remnant hostile"
 		"像极了"
 		"正如同"
 	word
-		" "
+		""
 	word
 		"是个阿尔法"
 		"一名科拉斯恶徒"

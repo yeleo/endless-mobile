@@ -220,7 +220,7 @@ ship "Marauder Bounder" "Marauder Bounder (Weapons)"
 	gun 9 -84.5 "Modified Blaster"
 	turret -38 12 "Heavy Laser Turret"
 	turret 38 12 "Heavy Laser Turret"
-	description "堪称银河系中最致命也最优雅的截击利刃：由昔日跃界信使侦察艇魔改而来，却硬塞进了一身远超其身板比例的可怖重炮。"
+	description "堪称银河系中最致命也最优雅的截击利刃：由昔日跃界信使侦察艇深度改装而来，却硬塞进了一身远超其身板比例的可怖重炮。"
 
 
 
@@ -420,7 +420,7 @@ ship "Marauder Firebird"
 	explode "medium explosion" 24
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
-	description "只看这身大刀阔斧的魔改工艺，你甚至怀疑全船已没留下一颗原厂铆钉。增设护盾矩阵、补焊加厚装甲板与扩展设备舱容后，这具五百岁高龄的古老战舰蓝图焕发出令人胆寒的第二春。"
+	description "只看这身大刀阔斧的深度改装工艺，你甚至怀疑全船已没留下一颗原厂铆钉。增设护盾矩阵、补焊加厚装甲板与扩展设备舱容后，这具五百岁高龄的古老战舰蓝图焕发出令人胆寒的第二春。"
 
 
 ship "Marauder Firebird" "Marauder Firebird (Engines)"
@@ -450,7 +450,7 @@ ship "Marauder Firebird" "Marauder Firebird (Engines)"
 	engine -31.5 75.5
 	engine 31.5 75.5
 	engine 0 78
-	description "年轻飞行员最爱吐槽参宿四这代经典老将笨重迟缓。眼前这艘的前任主人显然深有同感——他不仅生生多焊出一座引擎喷口，还另辟了额外设备空间并补装崭新装甲带与护盾阵列，让这员老将再度轻盈转身。"
+	description "年轻飞行员常抱怨参宿四造船厂这款经典老将笨重迟缓。眼前这艘的前任主人显然深有同感——他不仅多焊出一座引擎喷口，还另辟了额外设备空间并加装新装甲带与护盾阵列，让这员老将再度轻盈转身。"
 
 
 ship "Marauder Firebird" "Marauder Firebird (Weapons)"
@@ -481,7 +481,7 @@ ship "Marauder Firebird" "Marauder Firebird (Weapons)"
 	gun 38.5 -18.5 "Particle Cannon"
 	turret 0 -44 "Quad Blaster Turret"
 	turret 0 -2.5 "Quad Blaster Turret"
-	description "火鸟级本就以同吨位级极致凶狠的火力著称，而这台魔改版更是将暴力美学推至极境。更宽裕的设备舱、巨型固定炮位、外挂加强甲与增配护盾阵列，能让这头昔日雷霆猛禽瞬间把敌舰轰成历史。"
+	description "火鸟级本就以同吨位级极致凶狠的火力著称，而这台改装版更是将重火力推至极致。更宽裕的设备舱、巨型固定炮位、外挂加强甲与增配护盾阵列，能让这头昔日雷霆猛禽瞬间把敌舰轰成历史。"
 
 
 
@@ -613,7 +613,7 @@ ship "Marauder Leviathan" "Marauder Leviathan (Weapons)"
 	turret 14.5 -11.5 "Heavy Laser Turret"
 	turret -26 11.5 "Heavy Laser Turret"
 	turret 26 11.5 "Heavy Laser Turret"
-	description "这艘利维坦曾归属于某位姓名已湮没于星海岁月里的传奇大盗。全身上下经受过如此铺天盖地的私有爆改，几乎已不能视作原本的制式舰体——尤其是武器载荷被不可思议地大幅拉高。"
+	description "这艘利维坦曾归属于某位姓名已湮没于星海岁月里的传奇大盗。全身上下经受过如此铺天盖地的私有改装，几乎已不能视作原本的制式舰体——尤其是武器载荷被不可思议地大幅拉高。"
 
 
 
@@ -828,7 +828,7 @@ ship "Marauder Quicksilver" "Marauder Quicksilver (Engines)"
 	engine -15.5 54
 	engine 0 57
 	engine 15.5 54
-	description "这艘水银不仅拓展出更宽裕的引擎空间，甚至硬多出了一具主推进喷口！加设护盾投射器、补焊加强甲、多塞一个铺位，还同样外挂全向炮塔对标“赏金猎手”。整台改件只写满一个字：以疯狗般的狂暴极速咬死每一头猎物。"
+	description "这艘水银不仅拓展出更宽裕的引擎空间，甚至硬多出了一具主推进喷口！加设护盾投射器、补焊加强甲、多塞一个铺位，还同样外挂全向炮塔对标“赏金猎手”。整台改装只写满一个字：以压倒性的狂暴极速锁死每一头猎物。"
 
 
 ship "Marauder Quicksilver" "Marauder Quicksilver (Engines) (Safe)"
@@ -855,7 +855,7 @@ ship "Marauder Quicksilver" "Marauder Quicksilver (Engines) (Safe)"
 	engine -16 52
 	engine 0 52
 	engine 16 52
-	description "这艘水银不仅拓展出更宽裕的引擎空间，甚至硬多出了一具主推进喷口！加设护盾投射器、补焊加强甲、多塞一个铺位，还同样外挂全向炮塔对标“赏金猎手”。整台改件只写满一个字：以疯狗般的狂暴极速咬死每一头猎物。"
+	description "这艘水银不仅拓展出更宽裕的引擎空间，甚至硬多出了一具主推进喷口！加设护盾投射器、补焊加强甲、多塞一个铺位，还同样外挂全向炮塔对标“赏金猎手”。整台改装只写满一个字：以压倒性的狂暴极速锁死每一头猎物。"
 
 
 ship "Marauder Quicksilver" "Marauder Quicksilver (Weapons)"

@@ -1,1 +1,1 @@
-Alternate layouts for small screens.
+适用于移动窄屏设备的紧凑界面布局。

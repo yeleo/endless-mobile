@@ -18,7 +18,7 @@ phrase "avgi civilian names"
 		"avgi virtues" 5
 		"avgi phases" 5
 	word
-		" "
+		""
 	phrase
 		"avgi nature" 3
 		"avgi celestial" 3
@@ -28,7 +28,7 @@ phrase "avgi military names"
 	phrase
 		"avgi virtues"
 	word
-		" "
+		""
 	phrase
 		"avgi physics"
 		"avgi elements" 3

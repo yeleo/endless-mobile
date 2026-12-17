@@ -384,7 +384,7 @@ outfit "Brig"
 	"mass" 3
 	"outfit space" -3
 	"unplunderable" 1
-	description "换装特种加厚防爆舱门、电子闭锁与全时监视终端后，普通客舱立刻摇身变为星际囚笼，可用作押运重犯或涉足遭严格取缔的黑市奴隶贩运。在赏金猎人、海盗以及共和国执法押解舰上可谓屡见不鲜。"
+	description "换装特种加厚防爆舱门、电子闭锁与全时监视终端后，普通客舱立刻摇身变为星际禁闭舱，可用作押运重犯或受胁迫的非法契约劳工。在赏金猎人、海盗以及共和国执法押解舰上可谓屡见不鲜。"
 
 outfit "Luxury Accommodations"
 	plural "Luxury Accommodations"
@@ -472,7 +472,7 @@ outfit "Nerve Gas"
 	"illegal" 1000000
 	"unplunderable" 1
 	"can jettison" 1
-	description "为星际公约严令禁绝的恶性化学武器。在执法星域一旦被查获携有神经毒气罐必遭巨额罚款甚至公审；然而若论在夺舰战中用最小自身伤亡以最短时间清空敌舰生命体征，它确实冷酷得无可匹敌……"
+	description "为星际公约严令禁绝的高危失能制剂。在执法星域一旦被查获携有强效神经麻痹气罐必遭巨额罚款甚至公审；然而若论在夺舰战中用最小自身伤亡、以最短时间令敌舰乘员彻底昏迷失能，它的效力确实冷酷得无可匹敌……"
 
 outfit "Mug"
 	category "Hand to Hand"

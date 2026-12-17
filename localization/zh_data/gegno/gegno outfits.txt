@@ -1085,14 +1085,14 @@ outfit "Gegno Civilian License"
 	series "Licenses"
 	index 06010
 	thumbnail "outfit/unknown"
-	description "你已获承认为格格诺荣誉平民，因惠及全族之举获准采购装配彼等基础民用科技。"
+	description "你已获承认为格格诺荣誉平民，因惠及全族之举获准采购装配其基础民用科技。"
 
 outfit "Gegno Driller License"
 	category "Licenses"
 	series "Licenses"
 	index 06020
 	thumbnail "outfit/unknown"
-	description "格格诺大朝如今正式肯定认同了阁下巧智多谋之实干本色与堪称远远超出合格及格线之上卓越辛勤矿工作业实绩！今特颁予正式授权，准许购置格格诺特色全套核心采掘开矿专用重装备。"
+	description "格格诺方面如今正式认可了你敏锐的实干能力与堪称卓越的矿业贡献！特此颁发正式授权，准许购置格格诺特色全套核心采掘开矿专用重装备。"
 
 outfit "Vi Lord License"
 	category "Licenses"

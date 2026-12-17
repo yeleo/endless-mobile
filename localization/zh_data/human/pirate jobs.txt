@@ -863,7 +863,7 @@ mission "Stealth Cargo Smuggling (South) [1]"
 	job
 	repeat
 	infiltrating
-	description `将<cargo>秘密偷运至<destination>。一旦被货舱扫描识破或被港警逮住，下场极其惨烈；务必远离主太空港悄悄降落，切莫自投罗网。酬金为<payment>。`
+	description `将<cargo>秘密偷运至<destination>。一旦被货舱扫描识破或被港警逮住，下场极其惨烈；务必远离主太空港悄悄降落，切勿自投罗网。酬金为<payment>。`
 	cargo "Highly Illegal Cargo" 5 2 .1
 	illegal 350000 `除巨额罚金外，所有极危违禁品尽遭当局扣留。海盗接头人绝不会轻饶此事。`
 	stealth
@@ -1437,7 +1437,7 @@ mission "Wanted Passengers [1]"
 	description `这群共 <bunks> 名的通缉重犯亟待避开星区官府天网潜逃至<destination>，且坚称必须随船带上<cargo>。酬金为<payment>。`
 	passengers 2 10 .9
 	cargo "赃款信用点筹码" 1
-	illegal 75000 `执法人员扫描穿舱即刻锁定了你搭载的通缉团伙！警队破门登舰时，这群悍匪正发狂般把成箱信用点筹码往气闸舱口胡乱铲倒，妄图谁也别想落得半分赃款。警员迅雷不及掩耳将人犯按倒连同余下筹码一锅端走，临走还不忘留下一笔不轻的罚单——这无疑砸了你在江湖上绝不翻车的金字招牌。`
+	illegal 75000 `执法人员扫描穿舱即刻锁定了你搭载的通缉团伙！警队破门登舰时，这群悍匪正发狂般把成箱信用点筹码往气闸舱口胡乱铲倒，妄图谁也别想落得半分赃款。警员迅雷不及掩耳将人犯按倒连同余下筹码一锅端走，临走还不忘留下一笔不轻的罚单——这无疑砸了你在黑市里绝不翻车的金字招牌。`
 	stealth
 	to offer
 		random < 75
@@ -1505,7 +1505,7 @@ mission "Wanted Passengers [3]"
 	description `这群共 <bunks> 名的通缉重犯亟待避开星区官府天网潜逃至<destination>，且坚称必须随船带上<cargo>。酬金为<payment>。`
 	passengers 2 10 .9
 	cargo "稀世年份陈酿" 1
-	illegal 75000 `扫描波束很快在执法终端亮起了红灯！冲进登舰抓捕的警员踢开舱门后哭笑不得——这群重犯竟早已把自己带船的佳酿喝了个底朝天，此刻全在卧铺里烂醉如泥不省人事。警察像拖死狗般将人犯扛走并留下一张不菲的罚单，你的江湖偷渡信誉也跟着蒙上污点。`
+	illegal 75000 `扫描波束很快在执法终端亮起了红灯！冲进登舰抓捕的警员踢开舱门后哭笑不得——这群重犯竟早已把自己带船的佳酿喝了个底朝天，此刻全在卧铺里烂醉如泥不省人事。警察像拖麻袋般将人犯扛走并留下一张不菲的罚单，你的黑市偷渡信誉也跟着蒙上污点。`
 	stealth
 	to offer
 		random < 25
@@ -1817,14 +1817,14 @@ mission "Highly Wanted Passenger (South)"
 
 
 mission "Slave Transport [0]"
-	name `转运奴隶至<planet>`
+	name `转运地下劳工至<planet>`
 	color selected "illegal job: selected"
 	color unselected "illegal job: unselected"
 	color unavailable "illegal job: unavailable"
 	job
 	repeat
 	infiltrating
-	description `盘踞<planet>的一名海盗头目刚从地方军阀手中买下这批 <bunks> 名奴隶，雇你使用严密防逃囚舱将其转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对贩奴处以极刑，接下这单交易无疑是在刀尖上行走。`
+	description `盘踞<planet>的一名海盗头目刚从地方军阀手中签下这批 <bunks> 名地下非法契约劳工，雇你使用严密禁闭舱将其秘密转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对非法拐骗转运劳工处以极刑，接下这单交易无疑是在刀尖上行走。`
 	passengers 2 10 .9
 	illegal -1
 	to offer
@@ -1851,14 +1851,14 @@ mission "Slave Transport [0]"
 		dialog phrase "generic completed pirate slave mission"
 
 mission "Slave Transport [1]"
-	name `转运奴隶至<planet>`
+	name `转运地下劳工至<planet>`
 	color selected "illegal job: selected"
 	color unselected "illegal job: unselected"
 	color unavailable "illegal job: unavailable"
 	job
 	repeat
 	infiltrating
-	description `盘踞<planet>的一名海盗头目刚从地方军阀手中买下这批 <bunks> 名奴隶，雇你使用严密防逃囚舱将其转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对贩奴处以极刑，接下这单交易无疑是在刀尖上行走。`
+	description `盘踞<planet>的一名海盗头目刚从地方军阀手中签下这批 <bunks> 名地下非法契约劳工，雇你使用严密禁闭舱将其秘密转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对非法拐骗转运劳工处以极刑，接下这单交易无疑是在刀尖上行走。`
 	passengers 2 10 .9
 	illegal -1
 	to offer
@@ -1885,14 +1885,14 @@ mission "Slave Transport [1]"
 		dialog phrase "generic completed pirate slave mission"
 
 mission "Slave Transport [2]"
-	name `转运奴隶至<planet>`
+	name `转运地下劳工至<planet>`
 	color selected "illegal job: selected"
 	color unselected "illegal job: unselected"
 	color unavailable "illegal job: unavailable"
 	job
 	repeat
 	infiltrating
-	description `盘踞<planet>的一名海盗头目刚从地方军阀手中买下这批 <bunks> 名奴隶，雇你使用严密防逃囚舱将其转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对贩奴处以极刑，接下这单交易无疑是在刀尖上行走。`
+	description `盘踞<planet>的一名海盗头目刚从地方军阀手中签下这批 <bunks> 名地下非法契约劳工，雇你使用严密禁闭舱将其秘密转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对非法拐骗转运劳工处以极刑，接下这单交易无疑是在刀尖上行走。`
 	passengers 2 10 .9
 	illegal -1
 	to offer
@@ -1921,14 +1921,14 @@ mission "Slave Transport [2]"
 
 
 mission "Bulk Slave Transport [0]"
-	name `转运奴隶至<planet>`
+	name `转运地下劳工至<planet>`
 	color selected "illegal job: selected"
 	color unselected "illegal job: unselected"
 	color unavailable "illegal job: unavailable"
 	job
 	repeat
 	infiltrating
-	description `盘踞<planet>的一名海盗头目刚从地方军阀手中买下这批 <bunks> 名奴隶，雇你使用严密防逃囚舱将其转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对贩奴处以极刑，接下这单交易无疑是在刀尖上行走。`
+	description `盘踞<planet>的一名海盗头目刚从地方军阀手中签下这批 <bunks> 名地下非法契约劳工，雇你使用严密禁闭舱将其秘密转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对非法拐骗转运劳工处以极刑，接下这单交易无疑是在刀尖上行走。`
 	passengers 10 4 .1
 	illegal -1
 	to offer
@@ -1955,14 +1955,14 @@ mission "Bulk Slave Transport [0]"
 		dialog phrase "generic completed pirate slave mission"
 
 mission "Bulk Slave Transport [1]"
-	name `转运奴隶至<planet>`
+	name `转运地下劳工至<planet>`
 	color selected "illegal job: selected"
 	color unselected "illegal job: unselected"
 	color unavailable "illegal job: unavailable"
 	job
 	repeat
 	infiltrating
-	description `盘踞<planet>的一名海盗头目刚从地方军阀手中买下这批 <bunks> 名奴隶，雇你使用严密防逃囚舱将其转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对贩奴处以极刑，接下这单交易无疑是在刀尖上行走。`
+	description `盘踞<planet>的一名海盗头目刚从地方军阀手中签下这批 <bunks> 名地下非法契约劳工，雇你使用严密禁闭舱将其秘密转运至<destination>，报酬为<payment>。全银河绝大部分政权皆对非法拐骗转运劳工处以极刑，接下这单交易无疑是在刀尖上行走。`
 	passengers 10 4 .1
 	illegal -1
 	to offer
@@ -3341,11 +3341,11 @@ mission "Cargo Theft (South)"
 
 
 mission "FW Assassination [1]"
-	name `暗杀政要人物`
+	name `截击敌对派系武装专舰`
 	color selected "illegal job: selected"
 	color unselected "illegal job: unselected"
 	color unavailable "illegal job: unavailable"
-	description `一名触动奴隶贩核心利益的自由世界政客正乘座舰“<npc>”号驶经<system>星系周边自由空域。于<day>前就地将其精准轰杀以儆效尤！报酬为<payment>。警告：目标身侧恐有护航舰艇贴身戒备。`
+	description `一艘损害地下航运利益的自由世界高价值武装专舰“<npc>”号正驶经<system>星系周边自由空域。于<day>前就地将其精准击毁以儆效尤！报酬为<payment>。警告：目标身侧恐有护航舰艇贴身戒备。`
 	repeat
 	job
 	deadline 14
@@ -3381,20 +3381,20 @@ mission "FW Assassination [1]"
 			variant 1
 				"Osprey"
 				"Blackbird"
-		dialog `目标要员已在冰冷真空中化作烟云。即刻返航<destination>领取染血赏金。`
+		dialog `目标武装专舰已在冰冷真空中化作残骸。即刻返航<destination>领取悬赏报酬。`
 	on complete
 		"pirate jobs" ++
 		payment 460000
-		dialog `几名阴险狡诈的奴贩头子冷笑着向你致意，随后兑现了买命钱<payment>。`
+		dialog `几名阴险狡诈的黑市头目冷笑着向你致意，随后兑现了悬赏金<payment>。`
 		"reputation: Free Worlds" -= 10
 		"reputation: Pirate" += 3
 		
 mission "FW Assassination [2]"
-	name `暗杀政要人物`
+	name `截击敌对派系武装专舰`
 	color selected "illegal job: selected"
 	color unselected "illegal job: unselected"
 	color unavailable "illegal job: unavailable"
-	description `一名屡次激怒大军阀的自由世界政坛人物已乘座驾“<npc>”号进入<system>星系周边自由空域。于<day>前就地绝杀灭口，以向自由世界当局敲响血色警钟！赏金<payment>，但对方周围极可能护卫森严。`
+	description `一艘屡次阻挠黑市航道的自由世界高价值武装专舰“<npc>”号已进入<system>星系周边空域。于<day>前就地拦截摧毁，以向自由世界当局敲响警钟！赏金<payment>，但对方周围极可能护卫森严。`
 	repeat
 	job
 	deadline 14
@@ -3436,20 +3436,20 @@ mission "FW Assassination [2]"
 				"Fury" 5
 				"Hawk" 4
 				"Blackbird"
-		dialog `目标要员已在冰冷真空中化作烟云。即刻返航<destination>领取染血赏金。`
+		dialog `目标武装专舰已在冰冷真空中化作残骸。即刻返航<destination>领取悬赏报酬。`
 	on complete
 		"pirate jobs" ++
 		payment 800000
-		dialog `那位阴鸷的海盗军阀对你毫不留情抹杀眼中钉大加赞赏，挥手划出<payment>报酬。`
+		dialog `那位阴鸷的海盗头目对你果断摧毁目标专舰大加赞赏，挥手划出<payment>报酬。`
 		"reputation: Free Worlds" -= 15
 		"reputation: Pirate" += 5
 		
 mission "Syndicate Assassination [1]"
-	name `暗杀政要人物`
+	name `截击敌对派系武装专舰`
 	color selected "illegal job: selected"
 	color unselected "illegal job: unselected"
 	color unavailable "illegal job: unavailable"
-	description `一名辛迪加高层官僚刚乘“<npc>”号驶近<system>星系辖区。请于<day>前将其公然蒸发在轨道之上以震慑辛迪加财团！报酬为<payment>，需提防其随行保镖护舰。`
+	description `一艘隶属辛迪加敌对派系的高价值武装专舰“<npc>”号刚驶近<system>星系辖区。请于<day>前将其拦截击毁在轨道之上以震慑辛迪加财团！报酬为<payment>，需提防其随行护航舰队。`
 	repeat
 	job
 	deadline 25
@@ -3491,20 +3491,20 @@ mission "Syndicate Assassination [1]"
 			variant 1
 				"Splinter"
 				"Bounder"
-		dialog `目标要员已在冰冷真空中化作烟云。即刻返航<destination>领取染血赏金。`
+		dialog `目标武装专舰已在冰冷真空中化作残骸。即刻返航<destination>领取悬赏报酬。`
 	on complete
 		"pirate jobs" ++
 		payment 460000
-		dialog `那位暗中下令的海盗军阀向你点头致谢，付清了刺杀悬赏<payment>。`
+		dialog `那位暗中下令的海盗头目向你点头致谢，付清了截击悬赏<payment>。`
 		"reputation: Syndicate" -= 10
 		"reputation: Pirate" += 3
 		
 mission "Syndicate Assassination [2]"
-	name `暗杀政要人物`
+	name `截击敌对派系武装专舰`
 	color selected "illegal job: selected"
 	color unselected "illegal job: unselected"
 	color unavailable "illegal job: unavailable"
-	description `一名正在推动严打海盗方案的辛迪加高官乘座驾“<npc>”号途经<system>星系周边疆域。于<day>前将其轰沉绝命以让辛迪加记痛长心！报酬<payment>，对方大概率随行重兵护卫。`
+	description `一艘搭载辛迪加反走私督查组的高价值武装专舰“<npc>”号正途经<system>星系周边疆域。于<day>前将其拦截击毁以让辛迪加有所忌惮！报酬<payment>，对方大概率随行重兵护卫。`
 	repeat
 	job
 	deadline 25
@@ -3556,20 +3556,20 @@ mission "Syndicate Assassination [2]"
 				"Bounder"
 			variant 1
 				"Arrow" 20
-		dialog `暗杀目标已确证灰飞烟灭。即刻返抵<destination>结账。`
+		dialog `目标武装专舰已确证彻底击毁。即刻返抵<destination>结账。`
 	on complete
 		"pirate jobs" ++
 		payment 800000
-		dialog `一帮肆无忌惮的海盗头目欢喜接过捷报，痛快兑付<payment>暗杀尾款。`
+		dialog `一帮肆无忌惮的海盗头目欢喜接过捷报，痛快兑付<payment>截击尾款。`
 		"reputation: Syndicate" -= 15
 		"reputation: Pirate" += 5
 		
 mission "Republic Assassination [1]"
-	name `暗杀政要人物`
+	name `截击敌对派系武装专舰`
 	color selected "illegal job: selected"
 	color unselected "illegal job: unselected"
 	color unavailable "illegal job: unavailable"
-	description `一名反复呼吁严剿海盗巢穴的共和国政要正乘“<npc>”号横穿<system>星系周边有人防区。务必于<day>前伏击将其彻底蒸发，替共和国当局敲一记重响警钟！赏银<payment>，目标身旁或许配有护航战舰。`
+	description `一艘多次主导清剿行动的共和国高价值武装专舰“<npc>”号正横穿<system>星系周边有人防区。务必于<day>前伏击将其彻底击毁，替共和国当局敲一记警钟！赏金<payment>，目标身旁或许配有护航战舰。`
 	repeat
 	job
 	deadline 20
@@ -3620,21 +3620,21 @@ mission "Republic Assassination [1]"
 				"Mule"
 			variant 1
 				"Star Queen"
-		dialog `目标要员已在冰冷真空中化作烟云。即刻返航<destination>领取染血赏金。`
+		dialog `目标武装专舰已在冰冷真空中化作残骸。即刻返航<destination>领取悬赏报酬。`
 	on complete
 		"pirate jobs" ++
 		payment 460000
-		dialog `幕后坐镇的海盗大枭对这票干脆利落的刺杀十分满意，随手掷出<payment>赏钱。`
+		dialog `幕后坐镇的海盗头目对这次干脆利落的截击十分满意，随手兑付了<payment>赏金。`
 		"reputation: Republic" -= 10
 		"reputation: Navy (Oathkeeper)" -= 10
 		"reputation: Pirate" += 3
 		
 mission "Republic Assassination [2]"
-	name `暗杀政要人物`
+	name `截击敌对派系武装专舰`
 	color selected "illegal job: selected"
 	color unselected "illegal job: unselected"
 	color unavailable "illegal job: unavailable"
-	description `一名企图断绝黑市毒枭命脉的共和国高官正乘“<npc>”号途经<system>星系邻近共和国腹地。务于<day>前予以无情截杀以示警告！酬金<payment>，但务必做足恶战重兵护卫编队的心理准备。`
+	description `一艘企图封锁黑市走私通道的共和国高价值武装专舰“<npc>”号正途经<system>星系邻近共和国腹地。务于<day>前予以强力截击摧毁以示警告！酬金<payment>，但务必做足恶战重兵护卫编队的心理准备。`
 	repeat
 	job
 	deadline 20
@@ -3699,11 +3699,11 @@ mission "Republic Assassination [2]"
 				"Lance" 8
 				"Combat Drone" 6
 				"Star Queen"
-		dialog `暗杀目标已确证灰飞烟灭。即刻返抵<destination>结账。`
+		dialog `目标武装专舰已确证彻底击毁。即刻返抵<destination>结账。`
 	on complete
 		"pirate jobs" ++
 		payment 800000
-		dialog `几名眼露狠光的毒贩大佬向你举杯示意，如数付清了<payment>买命黑款。`
+		dialog `几名眼露狠光的走私头目向你举杯示意，如数付清了<payment>截击酬金。`
 		"reputation: Republic" -= 15
 		"reputation: Navy (Oathkeeper)" -= 15
 		"reputation: Pirate" += 5

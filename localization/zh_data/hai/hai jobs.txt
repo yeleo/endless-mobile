@@ -296,7 +296,7 @@ mission "Hai Festival [3]"
 	name "<planet>年度大节狂欢庆典"
 	job
 	repeat
-	description "海伊岁末全族同欢大嘉年华近在咫尺——眼前恰凑在一块的<bunks>名海伊民众暨人族老乡们诚挚愿凑钱<payment>恳求趁<date>末日钟敲响之前，连同一大车共重<tons>欢腾物什送抵<planet>凑兴赴会！"
+	description "海伊族每年都会举办为期一个月的盛大节日庆典。这批共<bunks>名海伊与人类乘客愿出资<payment>，请你于<date>前将他们连同<tons>节庆物资运抵<planet>。"
 	deadline 0 2
 	passengers 10 20
 	cargo "节庆派对物料物资" 1 2

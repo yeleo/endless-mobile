@@ -213,7 +213,7 @@ phrase "gegno mining payment dialog"
 		"一大群格格诺"
 		"一对壮硕的格格诺"
 	word
-		" "
+		""
 	word
 		"有些畏缩迟疑手脚停滞地"
 		"干练麻利得手影翻飞地"
@@ -221,7 +221,7 @@ phrase "gegno mining payment dialog"
 		"毫不费力举重若轻如同甩羽毛般"
 		"毫无章法毛毛糙糙胡乱堆积着"
 	word
-		" "
+		""
 	word
 		"把船舱里塞得满满当当货物悉数搬清扫空，"
 		"逐件将全数精矿一筐不少卸离大货舱，"

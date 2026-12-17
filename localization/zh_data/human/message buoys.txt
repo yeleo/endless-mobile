@@ -204,7 +204,7 @@ mission "Message Buoy: Entering Deep space"
 			has "previous system: Algieba"
 	on offer
 		message
-			text `致全体过往舰船信标广播：欢迎抵达深空星区。愿和平、昌盛与文明进步常伴君侧。`
+			text `致全体过往舰船信标广播：欢迎抵达深空星区。愿和平、昌盛与文明进步常伴左右。`
 		fail
 
 
@@ -224,7 +224,7 @@ mission "Message Buoy: Martini Restricted"
 		not "martini recovers"
 	on offer
 		message
-			text `致全体过往舰船信标广播：鉴于3014年7月4日恐怖袭击事变，共和国马提尼星现已实施严格进港管制。`
+			text `致全体过往舰船信标广播：鉴于3014年7月4日极端破坏袭击事变，共和国马提尼星现已实施严格进港管制。`
 		fail
 
 mission "Message Buoy: Geminus Restricted"
@@ -241,7 +241,7 @@ mission "Message Buoy: Geminus Restricted"
 		not "geminus rebuilt"
 	on offer
 		message
-			text `致全体过往舰船信标广播：鉴于3014年7月4日恐怖袭击事变，共和国双子星现已全面限制外船着陆权限。`
+			text `致全体过往舰船信标广播：鉴于3014年7月4日极端破坏袭击事变，共和国双子星现已全面限制外船着陆权限。`
 		fail
 
 mission "Message Buoy: Graffias"

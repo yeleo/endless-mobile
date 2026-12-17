@@ -13,7 +13,7 @@
 
 phrase "free worlds scanner payment"
 	word
-		`方一着陆停稳，早有一位自由世界舰长在停机坪边恭候多时，麻利拷贝完你舰载扫描器原始侦察记录并当场兑清<payment>酬劳。`
+		`飞船刚一停稳，便有一名自由世界舰长在停机坪旁迎上来，拷贝完你的传感器扫描记录并当场结清<payment>酬金。`
 
 trade
 	commodity "Free Worlds Outfits"
@@ -62,7 +62,7 @@ mission "FW Scout Run [0]"
 		government "Republic"
 		not system "Graffias"
 	on visit
-		dialog `你虽已降落于<planet>，星图所标侦察空域却尚未遍历齐全！请先升空飞越全部标记目标星系后再行返港缴令。`
+		dialog `你已降落在<planet>，但星图标记的侦察星系尚未全部巡查完毕！请起飞遍历所有目标星系后再返港复命。`
 	on complete
 		payment 10000 180
 		dialog phrase "free worlds scanner payment"
@@ -90,7 +90,7 @@ mission "FW Scout Run [1]"
 		government "Republic"
 		not system "Graffias"
 	on visit
-		dialog `你虽已降落于<planet>，星图所标侦察空域却尚未遍历齐全！请先升空飞越全部标记目标星系后再行返港缴令。`
+		dialog `你已降落在<planet>，但星图标记的侦察星系尚未全部巡查完毕！请起飞遍历所有目标星系后再返港复命。`
 	on complete
 		payment 20000 180
 		dialog phrase "free worlds scanner payment"
@@ -118,7 +118,7 @@ mission "FW Scout Run [2]"
 		government "Republic"
 		not system "Graffias"
 	on visit
-		dialog `你虽已降落于<planet>，星图所标侦察空域却尚未遍历齐全！请先升空飞越全部标记目标星系后再行返港缴令。`
+		dialog `你已降落在<planet>，但星图标记的侦察星系尚未全部巡查完毕！请起飞遍历所有目标星系后再返港复命。`
 	on complete
 		payment 30000 180
 		dialog phrase "free worlds scanner payment"
@@ -127,7 +127,7 @@ mission "FW Scout Run [2]"
 
 phrase "free worlds convoy supplies payment"
 	word
-		`<npc>号船长连声诚谢一路铁血护航周全，船坞总办亦爽快拨清<payment>重酬以嘉勉此趟关键资材交付之功。`
+		`<npc>号船长感谢你一路护航，船坞总管也痛快结清了<payment>酬金，嘉勉你按时交付这批关键物资。`
 
 mission "FW Convoy Defense [0]"
 	job
@@ -191,7 +191,7 @@ mission "FW Convoy Defense [0]"
 		payment 270000
 		dialog phrase "free worlds convoy supplies payment"
 	on visit
-		dialog `你已独自飞抵<planet>，但受护航商船队仍有部属掉队落后尚未进港！先起飞离坪于恒星系轨外守候全队汇合后再同降。`
+		dialog `你已独自飞抵<planet>，但护航船队仍有部分飞船滞留在后！请起飞并在轨道等待全队汇合后再一同降落。`
 
 mission "FW Convoy Defense [1]"
 	job
@@ -255,7 +255,7 @@ mission "FW Convoy Defense [1]"
 		payment 270000
 		dialog phrase "free worlds convoy supplies payment"
 	on visit
-		dialog `你已独自飞抵<planet>，但受护航商船队仍有部属掉队落后尚未进港！先起飞离坪于恒星系轨外守候全队汇合后再同降。`
+		dialog `你已独自飞抵<planet>，但护航船队仍有部分飞船滞留在后！请起飞并在轨道等待全队汇合后再一同降落。`
 
 mission "FW Convoy Defense [2]"
 	job
@@ -319,7 +319,7 @@ mission "FW Convoy Defense [2]"
 		payment 270000
 		dialog phrase "free worlds convoy supplies payment"
 	on visit
-		dialog `你已独自飞抵<planet>，但受护航商船队仍有部属掉队落后尚未进港！先起飞离坪于恒星系轨外守候全队汇合后再同降。`
+		dialog `你已独自飞抵<planet>，但护航船队仍有部分飞船滞留在后！请起飞并在轨道等待全队汇合后再一同降落。`
 
 
 
@@ -737,7 +737,7 @@ mission "FW Bulk Frontline Resupply [2]"
 
 phrase "free worlds thanked care package"
 	word
-		`依址小心投递这件盛满牵挂的“<commodity>”跨线慰问邮包并细言寄主安康近况。收件人眼眶泛湿连声致谢不绝，你随后照约核收<payment>急递津贴。`
+		`你按址妥善投递了这份满载牵挂的“<commodity>”跨线慰问包裹，并转达了寄件人的安康近况。收件人眼眶微红，连声向你致谢；你随后按约结清了<payment>急递津贴。`
 
 mission "FW Care Package to Republic [0]"
 	job
@@ -831,7 +831,7 @@ mission "FW Care Package from Republic [1]"
 
 phrase "free worlds thanked refugee transport"
 	word
-		`仓皇逃出炮火阴影的旅客们涕泪零零纷纷俯首拜谢你冒死相载脱困！祝祷众人能在<planet>重启平安生活后，你接过结算的<payment>船费。`
+		`逃出战火阴影的旅客们纷纷向你道谢。祝愿他们能在<planet>重新安顿下来后，你接过结算的<payment>船费。`
 
 mission "FW Refugees [0]"
 	job

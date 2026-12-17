@@ -51,7 +51,7 @@ outfit "Ka'het Nullifier"
 		"scrambling damage" 10
 		"hit force" 75
 		"blast radius" 20
-	description "能量湮灭射线乃筑造者所造最庞大的舰载兵器之一，专供瓦雷蒂重型母体于战阵使用；虽对护盾与船体几乎全无直接杀伤，一击却足以在数秒间彻底瘫痪绝大多数反应堆。"
+	description "能量湮灭射线是筑造者研制的最大型舰载武器之一，专供瓦雷蒂重型母舰在战阵中使用。虽然对护盾与船体几乎没有直接杀伤，一击却足以在数秒内瘫痪绝大多数反应堆。"
 
 effect "ionball spark"
 	sprite "effect/ion impact"
@@ -135,7 +135,7 @@ outfit "Ka'het Ravager Beam"
 		"firing heat" 1.5
 		"shield damage" 1.8
 		"hull damage" 4.3
-	description "此型高能光束原系筑造者专为破碎小行星采矿而造；可惜直到这些武器调转炮口袭向自身，他们才惊觉其在实战中的恐怖威能。"
+	description "这种高能光束最初是筑造者专为破碎小行星采矿而设计的；直到这些武器调转炮口袭向自身，他们才意识到其在实战中的可怕威力。"
 
 outfit "Ka'het Ravager Turret"
 	category "Turrets"
@@ -163,7 +163,7 @@ outfit "Ka'het Ravager Turret"
 		"firing heat" 1.5
 		"shield damage" 1.8
 		"hull damage" 4.3
-	description "加装于旋转炮塔基座之掠夺热融光束，堪称卡赫特手中最具毁灭性的主力火炮之一。"
+	description "安装在旋转炮塔基座上的掠夺热融光束，是卡赫特舰队最具毁灭性的主力火炮之一。"
 
 effect "ravager impact"
 	sprite "effect/ravager impact"
@@ -195,7 +195,7 @@ outfit "Ka'het Annihilator"
 		"firing heat" 8
 		"shield damage" 43
 		"hull damage" 12
-	description "远在太古年代，筑造者初遇新型护盾矩阵之际便着手研制湮灭主炮；历经数百年不断改进，方演进为眼下这一终极型式。"
+	description "远古时期，筑造者在遭遇新型护盾矩阵后便开始研制湮灭主炮；历经数百年持续改进，最终定型为眼前这一版本。"
 
 outfit "Ka'het Annihilator Turret"
 	category "Turrets"
@@ -222,7 +222,7 @@ outfit "Ka'het Annihilator Turret"
 		"firing energy" 62
 		"firing heat" 16
 		"submunition" "Annihilator Projectile" 2
-	description "筑造者将两门湮灭主炮并架于同一炮塔之上，使之具备极为高效的破盾效能。"
+	description "筑造者将两门湮灭主炮并联架设于同一炮塔之上，使其具备极高的破盾效能。"
 
 outfit "Annihilator Projectile"
 	weapon
@@ -281,8 +281,8 @@ outfit "Ka'het EMP Deployer"
 		"scrambling damage" 48
 		"hit force" 135
 		"missile strength" 80
-	description "无尽岁月前，筑造者曾遭不名异族战舰突袭——彼辈兵器竟可无视护盾与外甲直接毁伤反应堆。纵未曾缴获半件原物，经年攻关后他们仍独立复现出了近似杀伤机理。"
-	description "	此类实弹武器之配属弹药，皆可于各地舾装厂随时补充。"
+	description "漫长纪元前，筑造者曾遭未知异星战舰突袭——对方的武器竟能无视船体与外甲，直接损伤反应堆。尽管未能缴获任何实物样本，历经多年攻关，他们仍独立复现出了近似的杀伤机理。"
+	description "	此类武器所配弹药可在各处舰装整备库随时补充。"
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -320,7 +320,7 @@ outfit "Ka'het Emergency Deployer"
 		"heat damage" 4920
 		"hit force" 2400
 		"missile strength" 280
-	description "昔年筑造者绝大数无人舰艇全无武装，极易遭劫；为免加装火炮大幅侵占宝贵货舱，他们另辟蹊径创制了应急布设器：强行引爆磁流体发电机连锁反应并向来敌抛射整台核心，一旦触碰便引发猛烈大爆炸。"
+	description "早年筑造者的多数无人舰艇并未配备武装，极易沦为袭击目标；为避免加装火炮挤占宝贵货舱，他们设计了这种应急布设器：强行引发磁流体发电机连锁反应并向来敌抛射整台核心，触碰即触发剧烈爆炸。"
 
 effect "mhd spark"
 	sprite "effect/mhd spark"
@@ -356,7 +356,7 @@ outfit "Ka'het Support Cooling"
 	"outfit space" -8
 	"active cooling" 32
 	"cooling energy" 3.1
-	description "寻常战舰温控仅须顾及少数船员舱室舒适，然卡赫特战舰实乃一整座低温维生铁壳——唯有全舰严守苛刻低温，内部栖居的赫特生命体方能存活。"
+	description "寻常战舰温控只需保障少数船员舱室的适宜环境，但卡赫特战舰本身就是一座巨大的低温维生躯壳——只有全舰维持严格的低温，栖居其中的赫特生命体才能存活。"
 
 
 outfit "Ka'het Primary Cooling"
@@ -369,7 +369,7 @@ outfit "Ka'het Primary Cooling"
 	"outfit space" -14
 	"active cooling" 65
 	"cooling energy" 5.9
-	description "卡赫特战舰之核心制冷中枢；虽极耗电能，冷却效能却极为惊人，单台便足担起部分小型赫特全舰散热重任。"
+	description "卡赫特战舰的核心制冷中枢。虽然耗电量极大，冷却效能却极为惊人，单台便足以承担部分小型赫特战舰的全舰散热需求。"
 
 # Shield:
 
@@ -383,7 +383,7 @@ outfit "Ka'het Shield Restorer"
 	"outfit space" -17
 	"shield generation" 1.02
 	"energy consumption" 1.53
-	description "筑造者向来轻盾重甲，唯有战火残酷逼迫使其奋力钻研高能护盾之学，终令若干后期赫特战舰普遍密布此型自愈模块。"
+	description "筑造者向来重甲轻盾，直到战事迫使他们全力投入高能护盾研发，才使部分后期赫特战舰普遍搭载了这种修复模块。"
 
 outfit "Ka'het Grand Restorer"
 	category "Systems"
@@ -396,8 +396,8 @@ outfit "Ka'het Grand Restorer"
 	"delayed shield generation" 7.08
 	"energy consumption" 10.62
 	"depleted shield delay" 350
-	description "此巨构体修复中枢堪称卡赫特护盾科技绝巅——虽非久经打磨而是灭族绝境下急功催生之产物，单机仍足以为巨型赫特母舰支撑坚不可摧的强护盾，取代此前所有小型修复器。"
-	description "	异于常规稳态充能器，一旦全舰护盾遭击穿归零，此中枢需静默数秒方可重新恢复运作。"
+	description "这座大型修复中枢代表了卡赫特护盾技术的巅峰——虽然并非从容打磨，而是危机之下仓促催生的产物，单机仍足以为巨型赫特母舰提供强韧的护盾屏障，取代此前所有小型修复器。"
+	description "	与常规稳态充能器不同，一旦全舰护盾归零，这台装置需静默数秒才能恢复运作。"
 
 # Power:
 
@@ -411,7 +411,7 @@ outfit "Ka'het MHD Generator"
 	"outfit space" -22
 	"energy generation" 3.8
 	"heat generation" 5.8
-	description "筑造者工匠们原本立项研发此型‘磁流体发电机’，本心纯粹是给那些小打小闹劳工无人机‘卡马尔’拿来充当主能源心脏；不曾想后来就像很多卡马尔零配件命运一般，阴差阳错顺道拿过来充当各种庞然赫特怪兽身上辅助副反应池，强行替本身出力略显乏味不振之天生生物发电细胞再打上一管鸡血！"
+	description "筑造者最初研发这台磁流体发电机，是将其作为卡马尔无人采矿船的主电源。正如许多卡马尔组件一样，它后来被复用在赫特战舰上充当辅助发电机，以弥补其内置生物发电系统出力不足的短板。"
 
 outfit "Ka'het Reserve Accumulator"
 	category "Power"
@@ -422,7 +422,7 @@ outfit "Ka'het Reserve Accumulator"
 	"mass" 2
 	"outfit space" -3
 	"energy capacity" 2400
-	description "昔年专为卡马尔无人矿舰研制的微型应急蓄电池，防备系统瞬时峰值功耗压垮主发电核心。"
+	description "早年专为卡马尔无人矿舰研制的微型应急蓄电池，用于防止瞬时峰值功耗压垮主发电核心。"
 
 outfit "Ka'het Ion Trap"
 	category "Power"
@@ -436,7 +436,7 @@ outfit "Ka'het Ion Trap"
 	"ion resistance energy" -3
 	"heat generation" 0.8
 	"energy capacity" 600
-	description "此核心机理奇异，能凭精密塑形的强大磁场偏转并骤降外来离子流速，化狂暴电能为己用——换言之，只要置身足够猛烈的离子风暴中，此器非但不惧瘫痪反倒源源不断泵出巨量纯净电能。"
+	description "这座装置机理奇特，能借助精密磁场偏转并衰减外来离子流，将多余电荷转化为可用电能——置身猛烈的离子风暴中，它不仅不会瘫痪，反而能持续输出充沛电力。"
 
 # Engines:
 
@@ -462,7 +462,7 @@ outfit "Maeri Engine Nacelles"
 	"steering flare sprite" "effect/ka'het flare/large"
 		"frame rate" 30
 	"steering flare sound" "plasma medium"
-	description "卡赫特引擎运行诡异：无论航行抑或悬停皆持续吞吐巨额基础供电，唯独真正加速转向时反不索取任何额外启动功耗——此举虽压减其余子系统余电，却换来卓越能效与极低热辐射。"
+	description "卡赫特引擎的运行逻辑颇为反常：无论航行还是悬停，都要持续消耗巨额基础供电，但在真正加速或转向时却不索取任何额外启动功耗——此举虽挤压了其余子系统的电力余量，却换来了卓越的推重能效与极低热辐射。"
 
 outfit "Ka'het Sustainer Nacelles"
 	plural "Ka'het Sustainer Nacelles"
@@ -486,7 +486,7 @@ outfit "Ka'het Sustainer Nacelles"
 	"steering flare sprite" "effect/ka'het flare/medium"
 		"frame rate" 30
 	"steering flare sound" "plasma small"
-	description "大型卡赫特战舰固已装备主力推器，在近身海战仍显笨拙，往往需外挂一两具维生推进短舱提升转角机动；一脉相承的是，开启运转不额外耗电，仅凭恒定静态功耗维系。"
+	description "大型卡赫特战舰虽然装备了主力推进器，在近距机动时仍显迟缓，往往需外挂一两具维生推进短舱提升转向敏捷度；一脉相承的是，开启运转不额外耗电，仅凭恒定静态功耗维系。"
 
 outfit "Telis Engine Nacelles"
 	plural "Telis Engine Nacelles"
@@ -510,7 +510,7 @@ outfit "Telis Engine Nacelles"
 	"steering flare sprite" "effect/ka'het flare/large"
 		"frame rate" 30
 	"steering flare sound" "plasma medium"
-	description "这套短舱旧日曾独力撑起全艘特里斯赫特之机动；单观体量并不起眼，若与一两具维生推进短舱协同，却能兼顾强劲推力与敏捷转向。"
+	description "这套短舱昔日曾独自撑起整艘特里斯赫特的机动；单看体积并不起眼，若与一两具维生推进短舱协同，便能兼顾强劲推力与敏捷转向。"
 
 outfit "Vareti Engine Block"
 	category "Engines"
@@ -533,7 +533,7 @@ outfit "Vareti Engine Block"
 	"steering flare sprite" "effect/ka'het flare/large"
 		"frame rate" 30
 	"steering flare sound" "plasma large"
-	description "筑造者史无前例造出的最大型单体引擎，专供麾下最庞巨的战舰驱动；因体量浩大而舍弃模块化便利，换来更胜小型的极致推重效率与澎湃推力。"
+	description "筑造者研制的最大型单体引擎，专为驱动麾下最庞大的战舰而造；因体量庞大而舍弃模块化便利，换取了超越小型引擎的极致推重比与澎湃推力。"
 
 outfit "Ka'het Compact Engine"
 	category "Engines"
@@ -558,7 +558,7 @@ outfit "Ka'het Compact Engine"
 	"steering flare sprite" "effect/ka'het flare/medium"
 		"frame rate" 30
 	"steering flare sound" "plasma small"
-	description "此微型引擎诞于卡赫特问世、短舱制式一统之前的远古岁月，原充卡马尔矿舰主动力。历经改良仍能效不俗，唯不同于后世标准短舱，启动喷射时仍须在基础耗流之上额外汲电。"
+	description "这台微型引擎诞生于卡赫特问世、短舱制式统一之前的早期年代，原是卡马尔矿舰的主动力。历经改良后能效依然出色，但不同于后世标准短舱，启动喷射时仍需在基础耗电之上额外汲取能量。"
 
 # Hand to Hand:
 
@@ -570,4 +570,4 @@ outfit "Ka'het Electric Stunner"
 	"capture defense" 8.5
 	"unplunderable" 1
 	"can jettison" 1
-	description "一眼便知绝非依人类掌型所铸的奇异防卫枪械——极短射程令其毫无野战之功，唯独绝佳适于依托本舰错综幽暗廊道迎击强登跳帮敌兵。"
+	description "一眼便可看出绝非为人类手掌设计的奇异防卫武器——极短的射程使其毫无外场作战价值，却非常适合依托本舰狭窄幽暗的廊道迎击强行接舷的敌兵。"

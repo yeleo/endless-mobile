@@ -453,14 +453,14 @@ mission "Syndicate Prisoner Transport [3]"
 		dialog phrase "generic passenger on visit"
 	on complete
 		payment 10000 150
-		dialog `被押下船时他们身上仍穿着普通市民衣衫，裸露的皮肤上清晰可见拘捕留下的青紫瘀伤。你冷冷清点收下了<payment>费用。`
+		dialog `被押下船时他们身上仍穿着普通市民衣衫，外露的皮肤上清晰可见拘捕留下的青紫瘀伤。你冷冷清点收下了<payment>费用。`
 
 
 mission "Syndicate Prisoner Transport [4]"
 	name `押送遭拘押劳工组织者`
 	job
 	repeat
-	description `将这批共计 <bunks> 名被捕劳工组织骨干押往<planet>，作为疑似恐怖分子接受“甄别审查”。途中须配足合标羁押监舱。酬金为<payment>。`
+	description `将这批共计 <bunks> 名被捕劳工组织骨干押往<planet>，作为疑似极端破坏分子接受“甄别审查”。途中须配足合标羁押监舱。酬金为<payment>。`
 	passengers 3 10 .56
 	source
 		government "Syndicate"

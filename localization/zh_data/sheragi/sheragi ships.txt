@@ -136,7 +136,7 @@ ship "Emerald Sword"
 	explode "nuke explosion" 2
 	"final explode" "nuke explosion" 2
 	"final explode" "nuke residue fast" 50
-	description "曾由逃避血腥内战的谢拉吉反战起义舰员夺船远遁、最终孤悬无名星轨至今之太古战列巨舰。依彼辈伟岸身躯筑就的体积庞硕骇人，中轴稳镇聚变伽马巨炮“苍龙炎啸”；虽子系统古朴原始，凭此雄浑吨位与巨炮仍堪称可怕战争凶兽。"
+	description "这艘古战列巨舰曾由逃避内战的谢拉吉反战舰员夺船远遁，最终孤悬于无名恒星轨道直至今日。顺应其高大身躯而建的舰体庞硕惊人，中轴贯穿聚变伽马巨炮“苍龙炎啸”；尽管其余子系统已显得古朴原始，仅凭厚重吨位与这门主炮，它仍堪称可怕的战争巨兽。"
 	description "依古龙族硕大身躯建造时此舰约可安居百名船员；若交由人类登舰接管，舱铺定额顷刻翻倍有余，容积足堪比肩最庞大的城市级巨母舰。"
 
 ship "Emerald Sword" "Emerald Sword (Fixed)"

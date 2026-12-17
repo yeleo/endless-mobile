@@ -69,7 +69,7 @@ phrase "friendly pug"
 		"我们意在"
 		"我们唯愿"
 	word
-		" "
+		""
 	word
 		"带来"
 		"促进"
@@ -85,7 +85,7 @@ phrase "friendly pug"
 		"致力于"
 		"促成"
 	word
-		" "
+		""
 	word
 		"和平"
 		"疗愈"
@@ -123,7 +123,7 @@ phrase "hostile pug"
 	word
 		"你"
 	word
-		" "
+		""
 	word
 		"已经做出"
 		"正在做出"
@@ -134,7 +134,7 @@ phrase "hostile pug"
 		"正在施行"
 		"正在延续"
 	word
-		" "
+		""
 	word
 		"令人遗憾的"
 		"可以理解的"
@@ -151,7 +151,7 @@ phrase "hostile pug"
 		"不明智的"
 		"糟糕的"
 	word
-		" "
+		""
 	word
 		"错误"
 		"谬误"

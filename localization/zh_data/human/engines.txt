@@ -155,7 +155,7 @@ outfit "X2700 Ion Thruster"
 	"flare sprite" "effect/ion flare/small"
 		"frame rate" 1.1
 	"flare sound" "ion small"
-	description "X2700 离子主推进器主要面向单双人轻型快艇与舰载歼击机，也常见于动力舱紧缺或发电能力贫弱的大型货船——代价就是那些巨舰飞起来迟缓得令人抓狂。"
+	description "X2700 离子主推进器主要面向单双人轻型快艇与舰载歼击机，也常见于动力舱紧缺或发电能力贫弱的大型货船——代价就是那些巨舰航行起来迟缓得令人焦躁。"
 	description "	同级出力下，离子引擎耗能更少、废热更低，但会占用更大的引擎舱容。"
 
 outfit "X3700 Ion Thruster"
@@ -575,7 +575,7 @@ outfit "A370 Atomic Thruster"
 	"flare sprite" "effect/atomic flare/medium"
 		"frame rate" 12
 	"flare sound" "atomic medium"
-	description "体量紧凑到轻型战舰或货船皆可轻松装配，出力却充沛得足以推动除了超巨型母舰之外的几乎所有舰型——当然，这等跨代性能的售价同样令人肉痛。"
+	description "体量紧凑到轻型战舰或货船皆可轻松装配，出力却充沛得足以推动除超巨型母舰之外的几乎所有舰型——当然，这等跨代性能的售价同样极为高昂。"
 
 outfit "A520 Atomic Thruster"
 	category "Engines"

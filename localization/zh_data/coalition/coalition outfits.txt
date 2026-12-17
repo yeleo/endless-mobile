@@ -23,7 +23,7 @@ outfit "Small Collector Module"
 	"outfit space" -6
 	"solar collection" .8
 	"solar heat" .4
-	description "太阳能光电板乃联合体民用商船体系之动力根本。经历千百年持续精进改良，其光电转换效率已臻极致。"
+	description "太阳能光电板是联合体民用商船体系的动力基石。历经千百年持续改进，其光电转换效率已臻成熟。"
 
 outfit "Large Collector Module"
 	category "Power"
@@ -37,7 +37,7 @@ outfit "Large Collector Module"
 	"outfit space" -21
 	"solar collection" 3.3
 	"solar heat" 1.5
-	description "仅需挂载区区单套此等集能面板，便足矣撑起一艘中等吨位联合体民船日常绝大部分功耗所需——固然亦得益于其配套引擎极佳之能源转化效率，加之依联盟祖制律法，民间船只一概严禁装配任何高耗能舰载武器之故。"
+	description "仅需单套此类集能面板，便足以支撑一艘中等吨位联合体民船的日常功耗——既得益于其推进引擎极佳的能源转化效率，也因依联合体律法，民船一概严禁装配耗能巨大的舰载武器。"
 
 outfit "Small Reactor Module"
 	category "Power"
@@ -169,7 +169,7 @@ outfit "Overcharged Shield Module"
 	"shield energy" 4.6
 	"shield heat" 1.4
 	"energy consumption" .5
-	description "此模块化护盾乃联合体最强防护设备，受严格军管专供执政官团使用；在大型模块基础上增配的稳压系统令护盾恢复速率倍增逾三倍，代价则是须持续消耗大量电力维稳。"
+	description "此模块化护盾是联合体最强防护设备，受严格军管并专供执政官团使用；在大型模块基础上增配的稳压系统令护盾恢复速率增至三倍以上，代价则是须持续消耗大量电力维稳。"
 
 outfit "Small Repair Module"
 	category "Systems"
@@ -287,7 +287,7 @@ outfit "Shield Refactor Module"
 	"shield generation multiplier" .2
 	"hull repair multiplier" -.2
 	description "理论上一切护盾若逼至极限皆可加速重塑，然激烈接火时的持续超载极易烧毁发生器本体；此微型设备独辟蹊径地专司即时修复发生器内部过载损伤，令护盾得以彻底释放真实潜能。"
-	description "	面对执政官终结者重雷对船体的毁灭性打击，月隐会即便倾资亦优先赶制此型昂贵组件，盖因护盾增益远胜普通制品。"
+	description "	面对执政官终结者鱼雷对船体的毁灭性打击，月隐会即便耗资巨大也优先赶制此型昂贵组件，只因护盾增益远胜普通制品。"
 
 outfit "Small Recovery Module"
 	category "Systems"
@@ -353,7 +353,7 @@ outfit "Small Thrust Module"
 	"flare sprite" "effect/coalition flare/small"
 		"frame rate" 10
 	"flare sound" "atomic tiny"
-	description "这台袖珍推进器推力相当可观……唯独产生的废热亦同样不容小觑。"
+	description "这台袖珍推进器推力相当可观……但产生的废热同样惊人。"
 
 outfit "Large Thrust Module"
 	category "Engines"
@@ -431,7 +431,7 @@ outfit "Small Steering Module"
 	"steering flare sprite" "effect/coalition flare/small"
 		"frame rate" 10
 	"steering flare sound" "atomic tiny"
-	description "纵使能效出众，此微型转向模块单挂一具亦仅足驱动极袖珍飞船；设计之初便预期多台并联协同工作。"
+	description "尽管能效出众，此微型转向模块单挂一具仍只够驱动极袖珍的飞船；设计之初便预期多台并联协同。"
 
 outfit "Large Steering Module"
 	category "Engines"
@@ -506,7 +506,7 @@ outfit "Anti-Materiel Gun"
 	"capture defense" 1.9
 	"unplunderable" 1
 	"can jettison" 1
-	description "此型单兵武器极易上手且造价低廉——乃是在执政官军警惯用旧枪基础上加换特种聚束枪管改造而成，能量束可轻易熔穿各类重型步兵护甲。"
+	description "此型单兵武器极易上手且造价低廉——它是在执政官军警惯用旧枪的基础上加换特种聚束枪管改造而成，能量束可轻易熔穿各类重型步兵护甲。"
 
 outfit "Coalition License"
 	category "Licenses"

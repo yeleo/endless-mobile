@@ -40,7 +40,7 @@ mission "Paradise Job: Birthday Supplies"
 	job
 	repeat
 	deadline
-	description `一对慈祥富贵老夫妇心血来潮想趁<date>前给孙辈位于<destination>的豪华生日派对添上<cargo>撑足排场。运费<payment>。`
+	description `一对慈祥富贵年迈夫妇心血来潮想趁<date>前给孙辈位于<destination>的豪华生日派对添上<cargo>撑足排场。运费<payment>。`
 	cargo "Luxury Goods" 1 3
 	to offer
 		random < 10

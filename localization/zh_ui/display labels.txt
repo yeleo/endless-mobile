@@ -184,7 +184,7 @@ tip "display label: Habitable arrival distance"
 	"宜居带折跃抵达半径"
 
 tip "display label: Hardcore Settings"
-	"硬核拟真选项"
+	"高拟真选项"
 
 tip "display label: Hide unexplored map regions"
 	"隐藏未探测星域"

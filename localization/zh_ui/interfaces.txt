@@ -384,7 +384,7 @@ interface "main menu"
 		center 435 155
 		dimensions 90 30
 	visible if "pilot dead"
-	button r "重载最近存档[_r]"
+	button r "重载存档[_r]"
 		center 435 155
 		dimensions 90 30
 	

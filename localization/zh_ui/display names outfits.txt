@@ -321,7 +321,7 @@ tip "display name: outfit: Luxury Accommodations"
 	"头等奢华客舱"
 
 tip "display name: outfit: Militia License"
-	"民兵暨自由世界许可"
+	"民兵与自由世界许可"
 
 tip "display name: outfit: Mug"
 	"金属马克杯"
@@ -339,7 +339,7 @@ tip "display name: outfit: Navy License"
 	"海军舰艇购买许可"
 
 tip "display name: outfit: Nerve Gas"
-	"神经毒气罐（违禁）"
+	"强效神经麻痹气罐（违禁）"
 
 tip "display name: outfit: Old Man's Sword"
 	"古铭文长剑"
@@ -496,7 +496,7 @@ tip "display name: outfit: Modified Blaster Turret"
 	"超频爆能双联炮塔"
 
 tip "display name: outfit: Nuclear Missile"
-	"战略核弹头导弹"
+	"重型聚变弹头导弹"
 
 tip "display name: outfit: Particle Cannon"
 	"高能粒子加农炮"
@@ -596,7 +596,7 @@ tip "display name: outfit: Prototype Fusion Cannon"
 	"原型聚变主炮"
 
 tip "display name: outfit: Tree Skeleton Key Stone"
-	"枯枝骸骨秘钥石"
+	"枯枝残骨秘钥石"
 
 # --- Minable Display Names (harvesting.txt, Batch 5) ---
 tip "display name: outfit: Amber Integral"
@@ -1492,10 +1492,10 @@ tip "display name: outfit: Kinetic Rail Rifle"
 	"动能磁轨单兵步枪"
 
 tip "display name: outfit: Korath Ark'parat Steering"
-	"科拉斯·阿克帕拉特姿态引擎（旧型）"
+	"科拉斯·阿克帕拉特姿控（旧）"
 
 tip "display name: outfit: Korath Ark'torbal Thruster"
-	"科拉斯·阿克托巴尔主推进器（旧型）"
+	"科拉斯·阿克托巴尔主推（旧）"
 
 tip "display name: outfit: Korath Banisher"
 	"科拉斯放逐引力炮（旧型）"
@@ -1519,10 +1519,10 @@ tip "display name: outfit: Korath Inferno"
 	"科拉斯炼狱聚能射线"
 
 tip "display name: outfit: Korath Jak'parat Steering"
-	"科拉斯·雅克帕拉特姿态引擎（旧型）"
+	"科拉斯·雅克帕拉特姿控（旧）"
 
 tip "display name: outfit: Korath Jak'torbal Thruster"
-	"科拉斯·雅克托巴尔主推进器（旧型）"
+	"科拉斯·雅克托巴尔主推（旧）"
 
 tip "display name: outfit: Korath Mine"
 	"科拉斯星雷（旧型）"

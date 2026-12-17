@@ -136,7 +136,7 @@ phrase "avgi polite playername"
 		"星辰"
 		"可托付"
 	word
-		" "
+		""
 	word
 		"同盟"
 		"特使"
@@ -181,7 +181,7 @@ phrase "avgi rude playername"
 		"卑劣无耻的"
 		"荒诞怪诞的"
 	word
-		" "
+		""
 	word
 		"异域"
 		"外来佬"
@@ -201,7 +201,7 @@ phrase "dissonance polite playername"
 		"可托付"
 		"意想不到的"
 	word
-		" "
+		""
 	word
 		"同盟"
 		"得力助手"
@@ -222,7 +222,7 @@ phrase "dissonance rude playername"
 		"吸血盗窃的"
 		"卖友求荣叛徒样的"
 	word
-		" "
+		""
 	word
 		"死敌"
 		"伪装骗子"
@@ -272,7 +272,7 @@ phrase "avgi warm acknowledgment"
 		"身份核认无误"
 		"谨奉星海最上诚问候"
 		"欢迎来到我方空域"
-		"大驾光临不胜荣幸"
+		"远道莅临不胜荣幸"
 		"萍水相逢有缘幸会"
 		"你的到来已获确认"
 
@@ -387,11 +387,11 @@ phrase "avgi warnings"
 		"; "
 	word
 		"千万留心严防提防"
-		"切莫掉以轻心谨防"
+		"千万不可掉以轻心谨防"
 		"火烧眉毛谨防"
 		"睁大双瞳死盯防备"
 	word
-		" "
+		""
 	word
 		"在乱流帷幕迷航" 3
 		"迷失方向" 3
@@ -449,14 +449,14 @@ phrase "dissonance warnings"
 	word
 		"千万留心严防提防"
 		"起来坚决抗争反对"
-		"切莫掉以轻心谨防"
+		"千万不可掉以轻心谨防"
 		"火烧眉毛谨防"
-		"切莫天真信靠半毫"
+		"切勿天真轻信半分"
 		"防微杜渐盯紧防范"
 		"休信半句漂亮官腔"
 		"万分堤防小心提防"
 	word
-		" "
+		""
 	word
 		"那些"
 	word
@@ -473,7 +473,7 @@ phrase "dissonance warnings"
 		"吸着平民膏血苟活的"
 		"专制走狗"
 	word
-		" "
+		""
 	word
 		"虚伪邦联总议会"
 		"协和同盟老爷政府"
@@ -517,7 +517,7 @@ phrase "avgi complaints"
 		"不知回报的"
 		"毫无半点大用之"
 	word
-		" "
+		""
 	word
 		"分裂抗令分子"
 		"顽固异见刺头"
@@ -527,7 +527,7 @@ phrase "avgi complaints"
 		"叛乱分子" 3
 		"蛆虫" 3
 	word
-		" "
+		""
 	word
 		"尚算懂事领受庇护援助"
 		"接受庇护"
@@ -551,7 +551,7 @@ phrase "avgi complaints"
 		"……偏偏这帮家伙依然"
 		"……而他们居然"
 	word
-		" "
+		""
 	word
 		"只顾自己"
 		"轻视暮光守卫"
@@ -653,7 +653,7 @@ phrase "avgi questions"
 		"人类视我们为威胁吗"
 		"银河间此刻和平吗"
 		"宇宙存在造物主吗"
-		"吾仿汝族古风拙诗可合卿意"
+		"我模仿人类古风作的小诗可合你心意"
 		"你们已在群星间航行了多久"
 		"曾有文明对邻邦发动过战争吗"
 		"曾有不同物种交战吗"
@@ -868,7 +868,7 @@ phrase "avgi friendly help"
 		"或许您可以"
 		"若蒙相助，我们将不胜感激——请"
 	word
-		" "
+		""
 	word
 		"协助"
 		"帮助"
@@ -881,17 +881,17 @@ phrase "avgi friendly help"
 		"保护"
 		"护卫"
 	word
-		" "
+		""
 	word
 		"我们的"
 		"我的"
 		"这艘"
 	word
-		" "
+		""
 	phrase
 		"avgi virtues"
 	word
-		" "
+		""
 	word
 		"舰船"
 		"飞船"
@@ -941,7 +941,7 @@ phrase "twilight guard friendly help"
 		"你应当"
 		"我部要求你"
 	word
-		" "
+		""
 	word
 		"协助"
 		"帮助"
@@ -950,19 +950,19 @@ phrase "twilight guard friendly help"
 		"抢修"
 		"支援"
 	word
-		" "
+		""
 	word
 		"我们的"
 		"这艘"
 	word
-		" "
+		""
 	word
 		"舰船"
 		"飞船"
 		"宇航船"
 		"战舰"
 	word
-		" "
+		""
 	word
 		"以便我们继续作战"
 		"以便我们守卫人民"

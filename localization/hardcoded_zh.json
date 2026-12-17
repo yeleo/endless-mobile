@@ -2462,7 +2462,7 @@
     {
       "file": "source/StartConditionsPanel.cpp",
       "line": "\t\t\t\"Make sure you installed Endless Sky (and any plugins) properly.\");",
-      "zh": "\t\t\t\"请检查 Endless Sky 游戏本体及各拓展模组资源是否完整。\");"
+      "zh": "\t\t\t\"请检查《沧茫星穹》游戏本体及各拓展模组资源是否完整。\");"
     },
     {
       "file": "source/LoadPanel.cpp",
@@ -3121,13 +3121,13 @@
     {
       "file": "source/PreferencesPanel.cpp",
       "line": "\t\t\tGetUI().Push(DialogPanel::CallFunctionIfOk(&GetUI(), &UI::Quit, \"Plugin installed. Endless Sky needs to be restarted.\"));",
-      "zh": "\t\t\tGetUI().Push(DialogPanel::CallFunctionIfOk(&GetUI(), &UI::Quit, \"模组已安装，需要重启 Endless Sky 生效。\"));",
+      "zh": "\t\t\tGetUI().Push(DialogPanel::CallFunctionIfOk(&GetUI(), &UI::Quit, \"模组已安装，需要重启《沧茫星穹》生效。\"));",
       "count": 1
     },
     {
       "file": "source/PreferencesPanel.cpp",
       "line": "\t\t\t\tGetUI().Push(DialogPanel::CallFunctionIfOk(&GetUI(), &UI::Quit, \"Plugin removed. Endless Sky needs to be restarted.\"));",
-      "zh": "\t\t\t\tGetUI().Push(DialogPanel::CallFunctionIfOk(&GetUI(), &UI::Quit, \"模组已移除，需要重启 Endless Sky 生效。\"));",
+      "zh": "\t\t\t\tGetUI().Push(DialogPanel::CallFunctionIfOk(&GetUI(), &UI::Quit, \"模组已移除，需要重启《沧茫星穹》生效。\"));",
       "count": 1
     },
     {
@@ -3169,7 +3169,7 @@
     {
       "file": "source/LoadPanel.cpp",
       "line": "\t\t\t\t\t\"endless-sky save game.\"));",
-      "zh": "\t\t\t\t\t\"Endless Sky 航行存档。\"));",
+      "zh": "\t\t\t\t\t\"《沧茫星穹》航行存档。\"));",
       "count": 1
     },
     {
@@ -3205,7 +3205,7 @@
     {
       "file": "source/GameLoadingPanel.cpp",
       "line": "\t\t\tGetUI().Push(DialogPanel::Info(\"Endless Sky crashed during a previously attempted load. \"",
-      "zh": "\t\t\tGetUI().Push(DialogPanel::Info(\"上次加载游戏时 Endless Sky 意外崩溃。\"",
+      "zh": "\t\t\tGetUI().Push(DialogPanel::Info(\"上次加载游戏时《沧茫星穹》意外崩溃。\"",
       "count": 1
     },
     {
@@ -3810,6 +3810,30 @@
       "file": "source/text/Format.cpp",
       "line": "\t\t\t\treturn \"%-I:%M:%S %p on %-d %b %Y\";",
       "zh": "\t\t\t\treturn \"%Y-%m-%d %H:%M:%S\";"
+    },
+    {
+      "file": "source/GameWindow.cpp",
+      "line": "\tmainWindow = SDL_CreateWindow(\"Endless Sky\", windowWidth, windowHeight, headless ? 0 : flags);",
+      "zh": "\tmainWindow = SDL_CreateWindow(\"沧茫星穹\", windowWidth, windowHeight, headless ? 0 : flags);",
+      "count": 1
+    },
+    {
+      "file": "source/GameWindow.cpp",
+      "line": "\tmainWindow = SDL_CreateWindow(\"Endless Sky\", SDL_WINDOWPOS_UNDEFINED,",
+      "zh": "\tmainWindow = SDL_CreateWindow(\"沧茫星穹\", SDL_WINDOWPOS_UNDEFINED,",
+      "count": 1
+    },
+    {
+      "file": "source/GameWindow.cpp",
+      "line": "\t\tout << \"Endless Sky requires OpenGL version 2.0 or higher, and 3.0 is recommended.\" << endl;",
+      "zh": "\t\tout << \"《沧茫星穹》需要 OpenGL 2.0 或更高版本（推荐 3.0 及以上）。\" << endl;",
+      "count": 1
+    },
+    {
+      "file": "source/GameWindow.cpp",
+      "line": "\t\tbox.title = \"Endless Sky: Error\";",
+      "zh": "\t\tbox.title = \"沧茫星穹：运行错误\";",
+      "count": 1
     }
   ]
 }

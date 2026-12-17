@@ -477,7 +477,7 @@ phrase "unknown entity"
 		"不明"
 		"未解析"
 	word
-		" "
+		""
 	word
 		"实体"
 		"生物"

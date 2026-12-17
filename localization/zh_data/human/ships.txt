@@ -753,7 +753,7 @@ ship "Boxwing"
 	leak "flame" 50 80
 	explode "tiny explosion" 15
 	explode "small explosion" 5
-	description `自从为拖运舰推出“F型”外挂携机舱后，精明的商船船长们很快发现：只要挂上一只带推进器的有翼集装箱，航母便能瞬间化作多面手。于是“F6-C 箱翼”诞生——一架寸铁不带、纯为吞吐货箱而造的奇葩战机。满载保鲜控温装置使其偏重且散热迟钝，飞行员圈里私下全叫它“飞天棺材”：不仅轮廓活脱似口棺椁、转向木讷，狭窄座舱里飞行座椅还得兼当睡觉行军床，逼仄得全靠一面全景沉浸投影舷窗才不至于把人逼疯。`
+	description `自从为拖运舰推出“F型”外挂携机舱后，精明的商船船长们很快发现：只要挂上一只带推进器的有翼集装箱，航母便能瞬间化作多面手。于是“F6-C 箱翼”诞生——一架寸铁不带、纯为吞吐货箱而造的另类战机。满载保鲜控温装置使其偏重且散热迟钝，飞行员圈里私下全叫它“飞天棺材”：不仅轮廓酷似棺椁、转向木讷，狭窄座舱里飞行座椅还得兼当行军床，逼仄得全靠一面全景沉浸投影舷窗才不至于令人窒息。`
 	description "	舰载歼击机本身未配备超空间引擎，须编入带有舰载机泊位的母舰方能随队跨星系航行。"
 
 
@@ -2099,7 +2099,7 @@ ship "Gunboat"
 	explode "small explosion" 20
 	explode "medium explosion" 15
 	"final explode" "final explosion small"
-	description "共和国海军常备轻型近距打击暨稽私查验舰：高速贴近可疑船队扫描违禁军械与货物，一旦对方心虚逃窜即刻以重炮予以强力拦截。"
+	description "共和国海军常备轻型近距打击与缉私查验舰：高速贴近可疑船队扫描违禁军械与货物，一旦对方心虚逃窜即刻以重炮予以强力拦截。"
 
 
 
@@ -2878,7 +2878,7 @@ ship "Modified Argosy"
 	explode "medium explosion" 30
 	explode "large explosion" 15
 	"final explode" "final explosion medium"
-	description "阿尔戈西级多年以来一直是各路海盗梦寐以求的骨干主力船壳，法外星港里历代改装技师早把怎么把它往纯血战舰上改的套路玩出了花。"
+	description "阿尔戈西级多年以来一直是各路海盗梦寐以求的骨干主力船壳，法外星港里历代改装技师早已将它的纯战舰化改装方案打磨得炉火纯青。"
 
 
 
@@ -3128,7 +3128,7 @@ ship "Nighthawk"
 	explode "medium explosion" 15
 	explode "large explosion" 2
 	"final explode" "final explosion small"
-	description "黑鹂高速客轮经过地下拆改的暗黑改型：狠砍原厂货舱腾出大量逼仄客位，多用于运载各色不法之徒与违禁奴隶贸易；又剥下部分护盾配重，替外板敷上加厚甲片与另一门炮塔，硬生生挤出黑鹂原本不敢奢望的正面火拼底气。"
+	description "黑鹂高速客轮经过地下拆改的改装型：大幅削减原厂货舱腾出大量逼仄客位，多用于运载各色法外之徒与违禁契约劳工；又剥下部分护盾配重，为外板敷上加厚甲片与另一门炮塔，硬生生挤出黑鹂原本不敢奢望的正面接战底气。"
 
 
 
@@ -4263,4 +4263,4 @@ ship "Wasp"
 	leak "leak" 60 50
 	explode "tiny explosion" 20
 	explode "small explosion" 10
-	description "辛迪加专为货舰伴航研发的中档巡逻截击舰。一如辛迪加其余产品，谈不上半点审美优雅可言，但在护航本职上踏实可靠、绝不掉链子。"
+	description "辛迪加专为货舰伴航研发的中档巡逻截击舰。一如辛迪加其余产品，谈不上半点审美优雅可言，但在护航本职上踏实可靠、极少故障失灵。"

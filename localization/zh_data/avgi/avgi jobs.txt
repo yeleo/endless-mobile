@@ -674,7 +674,7 @@ phrase "avgi doctors complete"
 	word
 		"医生"
 	word
-		" 送达 <planet>，他们下船后立即奔赴一线救治。"
+		"送达 <planet>，他们下船后立即奔赴一线救治。"
 	word
 		"你收到了 <payment> 报酬。"
 
