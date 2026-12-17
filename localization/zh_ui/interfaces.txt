@@ -612,14 +612,6 @@ interface "load menu"
 
 
 interface "controls"
-	# Box to hold supported gestures
-	uirect
-		center -344.5 -35
-		dimensions 161 96
-	box "supported gestures"
-		center -344.5 -30
-		dimensions 136 97
-	
 	# dropdown for displayed control type
 	uirect
 		center -344.5 170
@@ -663,7 +655,7 @@ interface "controls"
 	fill
 		from -400 48 to -270 49
 		color medium
-	"wrapped label" "在键位上按「X」可清除绑定；不同控制动作允许共用同一按键。"
+	"wrapped label" "在控制项上按「X」可清除绑定（触屏点击条目即可重设）；不同控制动作可共用同一按键。"
 		from -420 70 to -270 130
 		alignment right
 		color medium

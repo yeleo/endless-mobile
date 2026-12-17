@@ -3138,8 +3138,8 @@
     },
     {
       "file": "source/PreferencesPanel.cpp",
-      "line": "\tconst string gestureLabel = \"Supported Gestures\";",
-      "zh": "\tconst string gestureLabel = \"可用触控手势\";",
+      "line": "\t\tconst string gestureLabel = \"Supported Gestures\";",
+      "zh": "\t\tconst string gestureLabel = \"可用触控手势\";",
       "count": 1
     },
     {

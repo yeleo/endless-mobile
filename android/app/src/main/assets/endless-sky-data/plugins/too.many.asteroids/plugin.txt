@@ -1,0 +1,5 @@
+name "too.many.asteroids"
+about "移除所有恒星系中的不可开采装饰性小行星（保留可开采小行星与小行星带），显著降低同屏渲染负载并提升流畅度。"
+authors
+	"zuckung"
+version 1.0.5

@@ -44,7 +44,9 @@ namespace {
 					plugin->enabled = child.Value(1);
 					plugin->currentState = child.Value(1);
 
-					if (child.Token(0) != "compact_layout" && CrashState::HasCrashed())
+					if(child.Token(0) != "compact_layout"
+							&& child.Token(0) != "additional.command.buttons.radial"
+							&& CrashState::HasCrashed())
 						plugin->enabled = false;
 				}
 		}

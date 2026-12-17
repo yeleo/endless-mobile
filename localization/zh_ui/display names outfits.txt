@@ -2849,3 +2849,6 @@ tip "display name: outfit: wep8 print"
 
 tip "display name: outfit: wep9 print"
 	"畸变脉冲印记 9"
+
+tip "display name: outfit: Shield Disruptor Gun"
+	"护盾扰乱炮"

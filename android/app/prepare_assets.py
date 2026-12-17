@@ -132,9 +132,40 @@ def materialize_placeholders() -> None:
         print(f"  {rel} <- {target}")
 
 
+BUILTIN_PLUGIN_DEFAULTS = {
+    "android": {
+        "compact_layout": 1,
+        "additional.command.buttons.radial": 1,
+        "too.many.asteroids": 0,
+        "no.more.mereti.mines": 0,
+    },
+    "desktop": {
+        "compact_layout": 0,
+        "additional.command.buttons.radial": 0,
+        "too.many.asteroids": 0,
+        "no.more.mereti.mines": 0,
+    },
+    "web": {
+        "compact_layout": 0,
+        "additional.command.buttons.radial": 0,
+        "too.many.asteroids": 0,
+        "no.more.mereti.mines": 0,
+    },
+}
+
+
+def write_default_plugins_txt(dst: Path, platform: str) -> None:
+    defaults = BUILTIN_PLUGIN_DEFAULTS[platform]
+    lines = ["state"] + [f"\t{name} {state}" for name, state in defaults.items()]
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="组装打进 APK 的资源")
     parser.add_argument("--zh", type=Path, default=None, help="可选：外部译文 data 覆盖目录")
+    parser.add_argument("--platform", choices=sorted(BUILTIN_PLUGIN_DEFAULTS), default="android",
+                        help="目标平台，用于生成默认内置插件开关 plugins.txt（默认 android）")
     parser.add_argument("--skip-deps", action="store_true", help="跳过依赖包下载与解压，仅装配资源与占位符")
     args = parser.parse_args()
 
@@ -175,6 +206,9 @@ def main() -> int:
             dst_file.unlink()
         shutil.copy2(REPO_ROOT / name, dst_file)
         print(f"{name}: 已刷新")
+
+    write_default_plugins_txt(ASSETS / "plugins.txt", args.platform)
+    print(f"plugins.txt ({args.platform}): 已生成")
 
     return 0
 

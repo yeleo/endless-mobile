@@ -898,24 +898,27 @@ void PreferencesPanel::DrawControls()
 	// Draw gesture table for reference
 	auto* ui = GameData::Interfaces().Get("controls");
 	Rectangle gestureRect = ui->GetBox("supported gestures");
-	const string gestureLabel = "Supported Gestures";
-	const int lineWidth = FontSet::Get(14).Width(gestureLabel);
-	Table gestureTable;
-	gestureTable.AddColumn(gestureRect.Width(),   {static_cast<int>(gestureRect.Width()/2), Alignment::RIGHT});
-	gestureTable.AddColumn(gestureRect.Width() / 2 - 10, {static_cast<int>(gestureRect.Width()/2), Alignment::RIGHT});
-	gestureTable.SetUnderline(gestureRect.Width() - lineWidth, gestureRect.Width());
-	gestureTable.DrawAt(gestureRect.TopLeft());
-
-	gestureTable.DrawUnderline(medium);
-	gestureTable.Draw(gestureLabel, bright);
-	gestureTable.Draw("");
-	gestureTable.DrawGap(5);
-	for(int i = 1; ; ++i)
+	if(controlTypeDropdown->Text() == SHOW_GESTURES && gestureRect.Width() > 0)
 	{
-		auto& description = Gesture::Description(static_cast<Gesture::GestureEnum>(i));
-		if(description.empty())
-			break;
-		gestureTable.Draw(description, medium);
+		const string gestureLabel = "Supported Gestures";
+		const int lineWidth = FontSet::Get(14).Width(gestureLabel);
+		Table gestureTable;
+		gestureTable.AddColumn(gestureRect.Width(),   {static_cast<int>(gestureRect.Width()/2), Alignment::RIGHT});
+		gestureTable.AddColumn(gestureRect.Width() / 2 - 10, {static_cast<int>(gestureRect.Width()/2), Alignment::RIGHT});
+		gestureTable.SetUnderline(gestureRect.Width() - lineWidth, gestureRect.Width());
+		gestureTable.DrawAt(gestureRect.TopLeft());
+
+		gestureTable.DrawUnderline(medium);
+		gestureTable.Draw(gestureLabel, bright);
+		gestureTable.Draw("");
+		gestureTable.DrawGap(5);
+		for(int i = 1; ; ++i)
+		{
+			auto& description = Gesture::Description(static_cast<Gesture::GestureEnum>(i));
+			if(description.empty())
+				break;
+			gestureTable.Draw(description, medium);
+		}
 	}
 
 	// Dropdown for displayed control type
@@ -1424,9 +1427,9 @@ void PreferencesPanel::DrawPlugins()
 		if(displayed)
 			AddZone(zoneBounds, [&]() { PluginManager::TogglePlugin(plugin.name); });
 		if(isSelected)
-			table.Draw(plugin.name, bright);
+			table.Draw(CjkDisplay::Label(plugin.name), bright);
 		else
-			table.Draw(plugin.name, plugin.enabled ? medium : dim);
+			table.Draw(CjkDisplay::Label(plugin.name), plugin.enabled ? medium : dim);
 	}
 
 	// Switch back to normal opengl operations.
