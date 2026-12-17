@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "First Contact: Korati Efreti"
+	name "初次接触：科拉蒂·埃弗雷蒂"
 	landing
 	source "Korati Efreti"
 	to offer
@@ -22,6 +23,7 @@ mission "First Contact: Korati Efreti"
 				decline
 
 mission "First Contact: Laki Nemparu"
+	name "初次接触：拉基·内姆帕鲁"
 	landing
 	source "Laki Nemparu"
 	to offer
@@ -32,6 +34,7 @@ mission "First Contact: Laki Nemparu"
 				decline
 
 mission "First Contact: Karek Fornati"
+	name "初次接触：卡雷克·福纳蒂"
 	landing
 	source "Karek Fornati"
 	to offer
@@ -42,6 +45,7 @@ mission "First Contact: Karek Fornati"
 				decline
 
 mission "First Contact: Setar Fort"
+	name "初次接触：塞塔尔要塞"
 	landing
 	source "Setar Fort"
 	to offer

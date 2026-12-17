@@ -1307,6 +1307,7 @@ mission "FWC Pug 2B"
 
 
 mission "FWC Pug 2B: Pugglequat"
+	name "自由世界·帕格：帕格勒夸特"
 	landing
 	source Pugglequat
 	to offer

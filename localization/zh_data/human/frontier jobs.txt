@@ -189,6 +189,7 @@ mission "Disaster Relief"
 
 
 mission "Instruct Novice Pilot"
+	name "指导新手飞行员"
 	job
 	repeat
 	description `一名初出茅庐的新手飞行员渴求向经验丰富的星舰船长讨教实战门道，特请你护航同行至<stopovers>，随后伴飞返回<origin>，酬金为<payment>。`

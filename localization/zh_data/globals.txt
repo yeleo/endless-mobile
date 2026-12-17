@@ -21,6 +21,7 @@ mission "Ask the Hai about the Unfettered: global"
 		fail
 
 mission "Hai Start Unlocked"
+	name "解锁海伊开局"
 	landing
 	substitutions
 		<campaign> "自由世界"

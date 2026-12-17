@@ -305,6 +305,7 @@ mission "FW Southern Recon 1B (Turret)"
 
 
 mission "FW Southern Recon 1B: Alnasl Hint 1"
+	name "南疆侦察：箕宿一线索（一）"
 	landing
 	source
 		government "Free Worlds"
@@ -328,6 +329,7 @@ mission "FW Southern Recon 1B: Alnasl Hint 1"
 
 
 mission "FW Southern Recon 1B: Alnasl Hint 2"
+	name "南疆侦察：箕宿一线索（二）"
 	landing
 	source "Hope"
 	to offer
@@ -748,6 +750,7 @@ mission "FW Southern Prisoners - Kept"
 
 
 mission "FW Southern Break"
+	name "自由世界：南疆突围"
 	landing
 	source Dancer
 	autosave
@@ -1408,6 +1411,7 @@ mission "FW Alphas 1.1A"
 
 
 mission "FW Death of Nguyen"
+	name "自由世界：阮之殒落"
 	landing
 	source
 		near Sol 100
@@ -1615,6 +1619,7 @@ mission "FW Bloodsea 1.1B"
 
 
 mission "Ijs catches another ride"
+	name "艾斯再度搭船"
 	landing
 	to offer
 		has "fw bloodsea done"

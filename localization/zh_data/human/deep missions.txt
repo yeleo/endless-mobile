@@ -1708,6 +1708,7 @@ event "deep: scan log research"
 
 
 mission "Deep: Remnant Research"
+	name "深空：遗民研究"
 	landing
 	source
 		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
@@ -2052,6 +2053,7 @@ mission "Deep: Scientist Rescue 0"
 
 
 mission "Deep: Scientist Rescue 0: Prime"
+	name "深空：营救学者（主星）"
 	landing
 	source "Prime"
 	to offer
@@ -2066,6 +2068,7 @@ mission "Deep: Scientist Rescue 0: Prime"
 
 
 mission "Deep: Scientist Rescue 0: Farpoint"
+	name "深空：营救学者（远点星）"
 	landing
 	source "Farpoint"
 	to offer
@@ -2102,6 +2105,7 @@ mission "Deep: Scientist Rescue 0: Pirates"
 
 
 mission "Deep: Scientist Rescue 0: Haven"
+	name "深空：营救学者（避风港）"
 	landing
 	source "Haven"
 	to offer
@@ -3697,6 +3701,7 @@ event "the book"
 
 
 mission "Skadenga Call 3"
+	name "斯卡登加的呼唤（三）"
 	landing
 	source
 		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
@@ -3717,6 +3722,7 @@ event "asgard hjlod"
 
 
 mission "Skadenga Call 4"
+	name "斯卡登加的呼唤（四）"
 	landing
 	source "Nifel"
 	to offer
@@ -3736,6 +3742,7 @@ event "hjlod waits again"
 
 
 mission "Skadenga Call 5"
+	name "斯卡登加的呼唤（五）"
 	landing
 	to offer
 		has "event: asgard hjlod"
@@ -3771,6 +3778,7 @@ mission "Home for Skadenga 8"
 
 
 mission "Home for Skadenga 9"
+	name "归返斯卡登加（九）"
 	to offer
 		has "Home for Skadenga 8: done"
 	source "Muspel"
@@ -3978,6 +3986,7 @@ event "skadenga life"
 
 
 mission "Home for Skadenga 13"
+	name "归返斯卡登加（十三）"
 	source "Windblain"
 	to offer
 		or
@@ -4057,6 +4066,7 @@ mission "Home for Skadenga 13"
 
 
 mission "Homecoming to Skadenga"
+	name "携石归返斯卡登加"
 	description "护送满怀哀思的斯卡登加亲属携遗石返回<destination>履行先祖安灵归碑大典——全程酬资<payment>。"
 	source "Windblain"
 	destination "Nifel"
@@ -4162,6 +4172,7 @@ mission "Stones of Skadenga 2"
 
 
 mission "Stones of Skadenga 3"
+	name "斯卡登加圣石（三）"
 	source "Windblain"
 	to offer
 		has "Stones of Skadenga 2: done"
@@ -4174,6 +4185,7 @@ mission "Stones of Skadenga 3"
 
 
 mission "Stone-Bearers to Nifel"
+	name "送护石者至尼费尔"
 	description "载乘八名哀思族裔绕停<stopovers>履践祖碑归祭古仪后速返<planet>新港，单趟总酬<payment>。"
 	source "Windblain"
 	stopover "Nifel"
@@ -4260,6 +4272,7 @@ mission "Hjlod Remembers Nifel"
 
 
 mission "The Book of Skadenga"
+	name "斯卡登加典籍"
 	minor
 	source
 		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"

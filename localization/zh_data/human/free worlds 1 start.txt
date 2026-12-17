@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "Liberate Kornephoros"
+	name "解放箕宿二"
 	autosave
 	description "协同自由世界民兵舰队赶赴<system>星系，驱离正在封锁该星系的共和国海军主力。"
 	source "Longjump"
@@ -243,6 +244,7 @@ mission "FW Prisoner Parole 2"
 
 
 mission "oathkeepers founded"
+	name "誓约守卫成立"
 	landing
 	source
 		government "Free Worlds"
@@ -884,6 +886,7 @@ mission "FW Plasma Testing 1B"
 
 
 mission "plasma turret available"
+	name "等离子炮塔开放采购"
 	landing
 	source
 		near "Kraz" 100

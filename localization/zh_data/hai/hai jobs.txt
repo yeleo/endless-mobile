@@ -936,6 +936,7 @@ mission "Hai Family [1]"
 		dialog "乘船迁居的一家人平安下船离开，并向你结清了约定船费<payment>。"
 
 mission "Transport Hai miners to <planet>"
+	name "运送海伊矿工至<planet>"
 	job
 	repeat
 	description "这一大家子拢共<bunks>口老少矿工指望着迁居矿产富饶的<destination>重新下井觅条高薪谋生热路——大伙硬凑出了<payment>作为全家包船老底船费！"
@@ -962,6 +963,7 @@ mission "Transport Hai miners to <planet>"
 		dialog "着陆后你祝愿这户矿工家庭在<planet>前途顺遂，随手收讫<payment>运费。"
 
 mission "Transport Hai farmers to <planet>"
+	name "运送海伊农夫至<planet>"
 	job
 	repeat
 	description "眼前这群一共<bunks>名老老小小耕田农家满心向往迁居膏腴肥田<destination>另立庄园重新开垦新生活——合家倾尽积蓄奉予<payment>买此平安船票。"
@@ -988,6 +990,7 @@ mission "Transport Hai farmers to <planet>"
 		dialog "降落后你向这户农家道别并祝他们早日稳足<planet>，同时收齐了<payment>报酬。"
 
 mission "Transport Hai mill workers to <planet>"
+	name "运送海伊工匠至<planet>"
 	job
 	repeat
 	description "眼前这群共<bunks>名熟练加工坊手工业工匠举家准备南下北上赶赴<destination>那头大作坊谋求好出路活计——总计共同摊凑出了<payment>包船路费！"
@@ -1014,6 +1017,7 @@ mission "Transport Hai mill workers to <planet>"
 		dialog "抵达目的地后你祝愿工人们在<planet>前程顺遂，并点收了约定的<payment>报酬。"
 
 mission "Transport Hai workers to <planet>"
+	name "运送海伊工人至<planet>"
 	job
 	repeat
 	description "整整一大家子计<bunks>位标准大工矿流水线熟工男女盼望移居蓬勃重工星<destination>寻找高薪岗位安家落地——凑出车马安家运载银钱计<payment>。"

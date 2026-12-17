@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "First Contact: Quarg"
+	name "初次接触：夸格"
 	landing
 	source
 		attributes "hai quarg" "human quarg"
@@ -72,6 +73,7 @@ mission "First Contact: Quarg"
 
 
 mission "First Contact: Kuwaru Efreti"
+	name "初次接触：库瓦鲁·埃弗雷蒂"
 	landing
 	source "Kuwaru Efreti"
 	to offer
@@ -251,6 +253,7 @@ mission "Lagrange Ring: Cargo Job"
 
 
 mission "Ask Quarg About Coalition Early"
+	name "向夸格打听联合体"
 	landing
 	to offer
 		has "First Contact: Quarg: offered"
@@ -287,6 +290,7 @@ mission "Ask Quarg About Coalition Early"
 
 
 mission "Quarg Pug Arfecta Warning"
+	name "夸格对帕格方舟的警告"
 	minor
 	landing
 	source

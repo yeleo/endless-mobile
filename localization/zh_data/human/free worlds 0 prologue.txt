@@ -199,6 +199,7 @@ mission "Pact Recon 3"
 
 
 mission "Pact Questioning"
+	name "盟约质询"
 	landing
 	source
 		attributes "near earth" "paradise"

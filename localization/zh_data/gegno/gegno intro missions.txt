@@ -293,6 +293,7 @@ mission "Discover Hostile Quarg"
 			"	缺少夸格协助，短期内恐难与自号“格格诺”的族群展开沟通。"
 
 mission "Giaru Gegno: Quarg Contact"
+	name "吉亚鲁·格格诺：初遇夸格"
 	landing
 	source "Giaru Gegno"
 	to offer

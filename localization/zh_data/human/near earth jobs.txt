@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "Historical field trip to <planet>"
+	name "前往<planet>的历史研学"
 	job
 	repeat
 	description `这批共计 <bunks> 名的学生需在<date>前赶赴<destination>进行星际历史实地研学。校方将向你支付<payment>。`
@@ -232,6 +233,7 @@ mission "From Earth Day celebration [2]"
 
 
 mission "Transport farmers to Mars"
+	name "运送农夫至火星"
 	job
 	repeat
 	description `这群共计 <bunks> 名的工厂工人渴望辞去流水线营生，前往<planet>垦荒务农重启人生。他们凑出了<payment>路费雇你摆渡一程。`
@@ -250,6 +252,7 @@ mission "Transport farmers to Mars"
 
 
 mission "Transport tourists to Luna"
+	name "运送游客至月球"
 	job
 	repeat
 	description `这家人共 <bunks> 口人慕名想去月球瞻仰人类航天史上的古老圣地遗迹，愿支付<payment>作为往返星旅酬金。`
@@ -267,6 +270,7 @@ mission "Transport tourists to Luna"
 		dialog `你祝这家人于<planet>游览愉快，随即收下了<payment>旅费。`
 
 mission "Transport seasonal workers to Earth"
+	name "运送季节工返回地球"
 	job
 	repeat
 	description `这批共计 <bunks> 名的季节性农工忙完星外农季，正寻船买票返归故乡地球，他们愿付给你<payment>船费。`

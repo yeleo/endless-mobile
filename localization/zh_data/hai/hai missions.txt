@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "First Contact: Hai"
+	name "初次接触：海伊"
 	landing
 	source
 		government "Hai"
@@ -123,6 +124,7 @@ mission "Discovered Wormhole Alpha"
 
 
 mission "Assisting Hai"
+	name "援助海伊"
 	assisting
 	repeat
 	to offer
@@ -138,6 +140,7 @@ mission "Assisting Hai"
 
 
 mission "Ask the Hai about the Unfettered"
+	name "向海伊打听放逐派"
 	landing
 	source
 		government "Hai"
@@ -306,6 +309,7 @@ mission "Hai Sympathizer Warning"
 
 
 mission "Returning Home"
+	name "归乡"
 	description "护送六年前离家出走的青年艾略特返回<destination>，助他与日夜牵挂的亲人团聚。"
 	minor
 	source
@@ -427,6 +431,7 @@ mission "Unwanted Cargo Trigger"
 event "hai in cargo"
 
 mission "Unwanted Cargo"
+	name "意外来客"
 	minor
 	landing
 	description "将躲藏于货舱中的一名海伊幼童送返<destination>。"
@@ -892,6 +897,7 @@ mission "Expanding Business: shipyard complete"
 
 
 mission "Hiding in Plain Sight"
+	name "大隐于市"
 	description "务必赶在<date>前，将亚瑟与他的海伊挚友基鲁安全护送至<destination>参加电玩嘉年华。"
 	minor
 	source
@@ -930,6 +936,7 @@ mission "Hiding in Plain Sight"
 
 
 mission "Hai Honeymoon"
+	name "海伊蜜月行"
 	description "将新婚不久的跨族夫妻阿娜娅与图哈秘密送往偏远安全的<destination>欢度蜜月。"
 	minor
 	source "Skyfarm"
@@ -1624,6 +1631,7 @@ event "Nanachi: payment"
 
 
 mission "Nanachi: Payment"
+	name "娜娜奇：酬金"
 	landing
 	source
 		government "Hai"
@@ -1642,6 +1650,7 @@ event "Nanachi: Update"
 
 
 mission "Nanachi Meeting"
+	name "会见娜娜奇"
 	landing
 	source
 		government "Hai"
@@ -2036,6 +2045,7 @@ event "pond strider mass production v2"
 			"Flea (Pulse)" 8
 
 mission "Strider 3"
+	name "漫步者号（三）"
 	landing
 	source "Hai-home"
 	to offer

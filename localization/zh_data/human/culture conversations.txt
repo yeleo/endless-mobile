@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "Sad Gamblers - Republic"
+	name "失意投机客·共和国"
 	minor
 	source
 		government "Republic"
@@ -27,6 +28,7 @@ mission "Sad Gamblers - Republic"
 				decline
 
 mission "Sad Gamblers - Syndicate"
+	name "失意投机客·辛迪加"
 	minor
 	source
 		government "Syndicate"
@@ -43,6 +45,7 @@ mission "Sad Gamblers - Syndicate"
 
 
 mission "Foiled Kidnapping Witnessed"
+	name "目击绑架未遂"
 	minor
 	source
 		government "Syndicate"
@@ -59,6 +62,7 @@ mission "Foiled Kidnapping Witnessed"
 
 
 mission "Gift Store Interaction"
+	name "礼品店奇遇"
 	minor
 	source
 		government "Republic"
@@ -95,6 +99,7 @@ mission "Gift Store Interaction"
 
 
 mission "New China Mourners"
+	name "新中国星悼念者"
 	minor
 	source "New China"
 	"offer precedence" 5
@@ -109,6 +114,7 @@ mission "New China Mourners"
 
 
 mission "New Holland Foibles"
+	name "新荷兰星轶事"
 	minor
 	source "New Holland"
 	"offer precedence" 5
@@ -138,6 +144,7 @@ mission "New Holland Foibles"
 
 
 mission "Trash Fire Crops"
+	name "焚烧残渣的农田"
 	minor
 	source
 		government "Republic"
@@ -164,6 +171,7 @@ mission "Trash Fire Crops"
 
 
 mission "Worker's Occasion"
+	name "劳工庆典"
 	minor
 	source
 		government "Republic"
@@ -194,6 +202,7 @@ mission "Worker's Occasion"
 
 
 mission "Paradise Cleaner Incident"
+	name "天堂星域清洁工风波"
 	minor
 	source
 		government "Republic"
@@ -212,6 +221,7 @@ mission "Paradise Cleaner Incident"
 
 
 mission "Curious Waiter"
+	name "好奇的侍应"
 	minor
 	source
 		government "Syndicate"
@@ -240,6 +250,7 @@ mission "Curious Waiter"
 
 
 mission "Syndicated Security Troops"
+	name "辛迪加保安部队"
 	minor
 	source
 		government "Syndicate"
@@ -257,6 +268,7 @@ mission "Syndicated Security Troops"
 
 
 mission "Class Trip to Port"
+	name "港口研学之旅"
 	minor
 	source
 		attributes "south"
@@ -272,6 +284,7 @@ mission "Class Trip to Port"
 
 
 mission "Old Defense Turrets"
+	name "老旧防御炮塔"
 	minor
 	source
 		attributes "south"
@@ -288,6 +301,7 @@ mission "Old Defense Turrets"
 
 
 mission "Blind Landing"
+	name "盲降"
 	minor
 	landing
 	source
@@ -317,6 +331,7 @@ mission "Blind Landing"
 
 
 mission "Forest Fire"
+	name "林火"
 	minor
 	source
 		government "Free Worlds"
@@ -350,6 +365,7 @@ mission "Forest Fire"
 
 
 mission "Local Politics"
+	name "地方政局"
 	minor
 	source
 		attributes "frontier"
@@ -376,6 +392,7 @@ mission "Local Politics"
 
 
 mission "Military Response Test"
+	name "军备响应测试"
 	landing
 	minor
 	source
@@ -394,6 +411,7 @@ mission "Military Response Test"
 
 
 mission "Missed Mugging"
+	name "险遭劫掠"
 	minor
 	source
 		government "Free Worlds"
@@ -410,6 +428,7 @@ mission "Missed Mugging"
 
 
 mission "Sojourn Sunday Sales"
+	name "旅居星周日集市"
 	minor
 	source
 		government "Free Worlds"
@@ -426,6 +445,7 @@ mission "Sojourn Sunday Sales"
 
 
 mission "Tarazed Ship Christening"
+	name "塔拉泽德新舰命名礼"
 	minor
 	source "Wayfarer"
 	to offer
@@ -482,6 +502,7 @@ mission "Tarazed Ship Christening"
 
 
 mission "Masquerade Hanging"
+	name "化装舞会风波"
 	minor
 	source
 		government "Pirate"
@@ -496,6 +517,7 @@ mission "Masquerade Hanging"
 				decline
 
 mission "News Reporter - Paradise"
+	name "天堂星域新闻记者"
 	minor
 	source
 		government "Republic"
@@ -553,6 +575,7 @@ mission "News Reporter - Paradise"
 				decline
 
 mission "Scientists at the Pub after a Conference"
+	name "会后酒馆里的学者"
 	minor
 	source
 		government "Republic"
@@ -613,6 +636,7 @@ mission "Scientists at the Pub after a Conference"
 
 
 mission "Sol-Bound Shuttle"
+	name "驶向太阳系的穿梭艇"
 	minor
 	source
 		system "Sol"
@@ -649,6 +673,7 @@ mission "Sol-Bound Shuttle"
 # Hour be conflated with Earth Day as well, to demonstrate how people in a thousand years' time observe what we observe
 # today and how its meaning has changed.
 mission "Earth Day Blackout"
+	name "地球日熄灯"
 	minor
 	landing
 	source "Earth"
@@ -712,6 +737,7 @@ mission "Earth Day Blackout"
 				decline
 
 mission "Burthen Triathlon"
+	name "重担星铁人三项"
 	minor
 	source
 		planet "Burthen"
@@ -780,6 +806,7 @@ mission "Burthen Triathlon"
 				decline
 
 mission "CCOR Guerrilla Standoff"
+	name "外环共盟游击对峙"
 	minor
 	source "Gagarin"
 	"offer precedence" 5
@@ -810,6 +837,7 @@ mission "CCOR Guerrilla Standoff"
 			`	不过几分钟停摆之后诺大太空港如同重启巨轮缓慢恢复先前的汹涌喧闹；临转过走廊拐角时迎面撞见两辆浑身漆印地方官府徽印的起重重卡轰隆逆行驶入主厅——显然多半专程去吊拆那尊刚刚风干立起来的反叛徽座顺便彻底抹平游击队搅出来的废墟。`
 
 mission "Raider returning to Mordente-Bridi"
+	name "返航莫登特-布里迪的掠夺舰"
 	source "Mordente-Bridi"
 	"offer precedence" 5
 	to offer
@@ -821,6 +849,7 @@ mission "Raider returning to Mordente-Bridi"
 			`	仅仅不到一个钟点神速修补焊死全部大洞破甲后，工蜂修理艇如潮散去——那艘刚刚舔完血恢复生机的强盗堡垒级再次像一头横冲直撞的失控蛮牛般摇摇晃晃倒车轰飞离了泊坞。`
 
 mission "Militia returning to Solace"
+	name "返航慰藉星的民兵"
 	source "Solace"
 	"offer precedence" 5
 	to offer
@@ -832,6 +861,7 @@ mission "Militia returning to Solace"
 			`	果不其然片刻过后高音广场喇叭公关口吻清嗓喊道“刚刚不过一次虚惊无事请吃瓜朋友各自散回家中”。人群迟疑交头接耳磨蹭半天总算渐渐作鸟兽散去；偏你按兵不动留守一隅暗察，果然亲眼瞧着方才那艘满身弹孔的阿尔戈西悄没声息溜出私港重新拉起改停进了公共普通修理机场……`
 
 mission "Republic 300 Year Anniversary"
+	name "共和国三百周年庆典"
 	landing
 	source
 		government "Republic"
@@ -876,6 +906,7 @@ mission "Republic 300 Year Anniversary"
 				decline
 
 mission "Exotic Life: Buccaneer Bay"
+	name "奇异生态：海盗湾"
 	minor
 	source "Buccaneer Bay"
 	"offer precedence" 5
@@ -921,6 +952,7 @@ mission "Exotic Life: Buccaneer Bay"
 				decline
 
 mission "Exotic Life: New Greenland"
+	name "奇异生态：新格陵兰"
 	minor
 	source "New Greenland"
 	to offer
@@ -942,6 +974,7 @@ mission "Exotic Life: New Greenland"
 				decline
 
 mission "Exotic Life: Mainsail"
+	name "奇异生态：主帆星"
 	minor
 	source Mainsail
 	to offer
@@ -968,6 +1001,7 @@ mission "Exotic Life: Mainsail"
 				decline
 
 mission "Struggling Author Gone Missing"
+	name "失踪的落魄作家"
 	minor
 	landing
 	source "Zug"
@@ -990,6 +1024,7 @@ mission "Struggling Author Gone Missing"
 				decline
 
 mission "Exotic Life: Bloodsea"
+	name "奇异生态：血海星"
 	minor
 	source Bloodsea
 	to offer
@@ -1054,6 +1089,7 @@ mission "Exotic Life: Bloodsea"
 				decline
 
 mission "Exotic Life: Delve"
+	name "奇异生态：深掘星"
 	minor
 	source Delve
 	to offer
@@ -1091,6 +1127,7 @@ mission "Exotic Life: Delve"
 
 
 mission "Exotic Life: Ada"
+	name "奇异生态：阿达星"
 	minor
 	source Ada
 	to offer

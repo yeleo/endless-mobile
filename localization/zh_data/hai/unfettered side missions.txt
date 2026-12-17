@@ -13,6 +13,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "Unfettered returning home"
+	name "放逐派游子归乡"
 	minor
 	description "这名年轻海伊恳请你将他秘密带离放逐派疆域，送往<destination>。"
 	source

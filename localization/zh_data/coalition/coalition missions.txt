@@ -3857,6 +3857,7 @@ conversation "anna invites you to book signing"
 event "beyond the hyperdrive payment"
 
 mission "Beyond the Hyperdrive Gratitude Payment"
+	name "超空间引擎之外的酬谢"
 	landing
 	source
 		government "Coalition" "Heliarch"

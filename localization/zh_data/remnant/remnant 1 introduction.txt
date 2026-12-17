@@ -2174,6 +2174,7 @@ mission "Remnant: Travel Restrictions Patch"
 
 # "This mission is intended to serve as a notification that one timer has elapsed and how long to wait until the missions start again."
 mission "Remnant: Return the Samples 3 Exploration Hint"
+	name "遗民：归还样本探索线索"
 	landing
 	source "Aventine"
 	to offer

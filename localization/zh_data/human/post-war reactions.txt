@@ -24,6 +24,7 @@ mission "Main Plot Completed Date"
 
 
 mission "War Reactions: Asteroid Miners"
+	name "战后反响：小行星矿工"
 	minor
 	landing
 	source
@@ -95,6 +96,7 @@ mission "War Reactions: Asteroid Miners"
 
 
 mission "War Reactions: Navy and Free Worlds Captains"
+	name "战后反响：海军与自由世界舰长"
 	minor
 	source
 		government "Republic" "Syndicate" "Free Worlds"
@@ -180,6 +182,7 @@ mission "War Reactions: Navy and Free Worlds Captains"
 
 
 mission "War Reactions: Syndicate Orphan"
+	name "战后反响：辛迪加孤儿"
 	minor
 	landing
 	source

@@ -679,6 +679,7 @@ event "rim archaeology results"
 
 
 mission "Rim Archaeology 6"
+	name "南缘考古（六）"
 	landing
 	source
 		government "Republic" "Free Worlds" "Syndicate" "Independent" "Neutral"

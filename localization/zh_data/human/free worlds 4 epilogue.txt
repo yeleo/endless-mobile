@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "FW Epilogue: Ijs and Katya"
+	name "自由世界尾声：艾斯与卡佳"
 	landing
 	source "Winter"
 	to offer
@@ -56,6 +57,7 @@ mission "FW Epilogue: Ijs and Katya"
 
 
 mission "FW Epilogue: Alondo"
+	name "自由世界尾声：阿隆多"
 	landing
 	source "Bourne"
 	to offer
@@ -96,6 +98,7 @@ mission "FW Epilogue: Alondo"
 
 
 mission "FW Epilogue: Freya"
+	name "自由世界尾声：芙蕾雅"
 	landing
 	source "Pugglemug"
 	to offer
@@ -192,6 +195,7 @@ mission "FW Epilogue: Freya"
 
 
 mission "FW Epilogue: Danforth"
+	name "自由世界尾声：丹佛斯"
 	landing
 	source "Farpoint"
 	to offer

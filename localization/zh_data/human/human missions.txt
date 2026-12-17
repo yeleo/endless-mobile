@@ -192,6 +192,7 @@ mission "Hunted"
 
 
 mission "Immigrant Workers"
+	name "移民工人"
 	description "一对年轻夫妇渴望迁往<destination>重启新生，愿支付<payment>运费请你将他们及随身<cargo>一并捎带过去。"
 	minor
 	passengers 2
@@ -435,6 +436,7 @@ mission "Pookie, Part 3"
 
 
 mission "Pookie, Part 4"
+	name "普奇（四）"
 	repeat
 	landing
 	source
@@ -456,6 +458,7 @@ mission "Pookie, Part 4"
 
 
 mission "Pookie, Part 5"
+	name "普奇（五）"
 	landing
 	source "Hestia"
 	to offer
@@ -674,6 +677,7 @@ event "smuggler's den: payment"
 
 
 mission "Smuggler's Den: Payment"
+	name "走私巢穴：酬金"
 	landing
 	source
 		government "Republic" "Free Worlds" "Syndicate" "Quarg" "Neutral"
@@ -2482,6 +2486,7 @@ event "terraforming Tundra"
 event "terraforming timer 2"
 
 mission "Terraforming Follow-up"
+	name "星球改造后续"
 	landing
 	source
 		government "Republic" "Free Worlds" "Syndicate" "Independent" "Neutral"
@@ -2521,6 +2526,7 @@ event "terraforming follow-up"
 
 
 mission "A wolf, a goat, and a cabbage"
+	name "狼、羊与白菜"
 	job
 	description "稳妥把一头饥狼、一只绵羊外带一颗新鲜大白菜全须全尾一并交付去<destination>，包船资<payment>。"
 	"apparent payment" 100000
@@ -3402,6 +3408,7 @@ mission "Capture Smuggler"
 
 
 mission "Inheritance Redirection"
+	name "遗产改道"
 	description "赶去<destination>充任已故海盗军阀‘跛脚老爹’的名义头号遗产继承人。"
 	minor
 	source
@@ -3944,6 +3951,7 @@ mission "Spacediving amateurs"
 
 
 mission "Human to Hai Space - No Contact"
+	name "前往海伊星域（未接触）"
 	minor
 	source
 		government "Republic" "Syndicate" "Free Worlds"
@@ -3968,6 +3976,7 @@ mission "Human to Hai Space - No Contact"
 
 
 mission "Human to Hai Space"
+	name "前往海伊星域"
 	minor
 	description "载一名人类乘客前往海伊星域的<destination>。"
 	passengers 1
@@ -4067,6 +4076,7 @@ mission "Human to Hai Space"
 
 
 mission "Mafia Extortion"
+	name "黑帮勒索"
 	minor
 	source
 		government "Pirate"
@@ -4432,6 +4442,7 @@ mission "Spaceport Reminder Resetter"
 		fail
 
 mission "Spaceport Reminder"
+	name "太空港提示"
 	landing
 	source
 		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
@@ -4710,6 +4721,7 @@ mission "Laborer"
 event "laborer payment"
 
 mission "Laborer Payment"
+	name "劳工酬金"
 	landing
 	source
 		government "Republic" "Free Worlds" "Syndicate" "Independent" "Neutral"
@@ -4737,6 +4749,7 @@ mission "Block Hai Wormhole Warning"
 		fail
 
 mission "Hai Wormhole Warning"
+	name "海伊虫洞警示"
 	landing
 	source
 		government "Republic"
@@ -6484,6 +6497,7 @@ mission "Care Package to South 1"
 			`	果不其然不出五分钟，你的通讯器便滴响到账提示——账户里划入了<payment>。`
 
 mission "Care Package to South 2"
+	name "送往南境的慰问包裹（二）"
 	landing
 	source "Rust"
 	to offer
@@ -7187,6 +7201,7 @@ mission "Stranded In Paradise 1"
 			`	纵听那几声发泄略嫌小家子气自私，偏偏血淋淋事实铁证如山——大分裂与核云确实撕垮了亿万安稳家庭日夜。当平稳触地落地<planet>机坪时刻，达伦带着小儿子利连带长女艾琳早已疯狂冲向在停坪迎接的亲朋怀里欢哭成团！唯有女主人雪莉特意留后两步双手郑重捧过<payment>酬资并扯住话头极长久极温暖千感万谢全恩后，才快跑奔赴重圆天伦人群之中。`
 
 mission "Stranded In Paradise 2"
+	name "滞留天堂星域（二）"
 	minor
 	source
 		attributes "rim" "south"
@@ -7254,6 +7269,7 @@ mission "Southern Fiance 1"
 event "tom and carl's wedding"
 
 mission "Southern Fiance 2"
+	name "南境未婚夫（二）"
 	minor
 	landing
 	source
@@ -8929,6 +8945,7 @@ mission "Timothy Radrickson 2: mummy"
 
 
 mission "Timothy Radrickson 2: Interlude"
+	name "蒂莫西·拉德里克森（二）：间奏"
 	landing
 	to offer
 		has "Timothy Radrickson 1: Stowaway: failed"
@@ -10332,6 +10349,7 @@ mission "Timothy Radrickson 5d: Greenrock"
 
 
 mission "Timothy Radrickson 5e: Back to Oblivion"
+	name "蒂莫西·拉德里克森（五）：重归湮灭"
 	landing
 	source Oblivion
 	to offer
@@ -10381,6 +10399,7 @@ mission "Timothy Radrickson 5e: Back to Oblivion"
 
 
 mission "Timothy Radrickson 6: News of Death"
+	name "蒂莫西·拉德里克森（六）：噩耗"
 	source
 		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
 		attributes "urban"
@@ -10403,6 +10422,7 @@ event "timothy radrickson forever"
 
 
 mission "Timothy Radrickson 7: Monk"
+	name "蒂莫西·拉德里克森（七）：隐修"
 	minor
 	source "New Tibet"
 	to offer
@@ -10500,6 +10520,7 @@ mission "Timothy Radrickson 7: Monk"
 
 
 mission "Timothy Radrickson 7: Hospice"
+	name "蒂莫西·拉德里克森（七）：临终"
 	source "New Tibet"
 	to offer
 		"timothy radrickson zpreparedness" >= 6
@@ -10601,6 +10622,7 @@ mission "Timothy Radrickson 7: Hospice"
 
 
 mission "Timothy Radrickson 7: Grave"
+	name "蒂莫西·拉德里克森（七）：墓前"
 	source "Oblivion"
 	to offer
 		random < 25
@@ -11448,6 +11470,7 @@ mission "Ice Queen 8"
 
 
 mission "Ice Queen: News"
+	name "冰女王：新闻"
 	source
 		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
 		near "Arneb" 10
@@ -11465,6 +11488,7 @@ mission "Ice Queen: News"
 
 
 mission "Skadenga: Blood of Surtr"
+	name "斯卡登加：苏尔特之血"
 	landing
 	source "Windblain"
 	to offer
@@ -11533,6 +11557,7 @@ mission "Skadenga: Blood of Surtr"
 
 
 mission "Stone to Hope: Thanks"
+	name "希望之石：致谢"
 	source "Norn"
 	to offer
 		has "Stone to Ice Queen: offered"

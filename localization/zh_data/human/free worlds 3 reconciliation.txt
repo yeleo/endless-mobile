@@ -315,6 +315,7 @@ mission "FW Reconciliation 2"
 
 
 mission "FW Navy Out Of Rastaban"
+	name "驱离天棓三海军"
 	landing
 	destination "Dancer"
 	to offer
@@ -1053,6 +1054,7 @@ mission "FW Pug 1"
 
 
 mission "FW Pug 1 Tundra"
+	name "帕格之行：冻原星"
 	landing
 	source "Tundra"
 	to offer
@@ -1067,6 +1069,7 @@ mission "FW Pug 1 Tundra"
 
 
 mission "FW Pug 1 Arabia"
+	name "帕格之行：阿拉伯星"
 	landing
 	source Arabia
 	to offer
@@ -1081,6 +1084,7 @@ mission "FW Pug 1 Arabia"
 
 
 mission "FW Pug 1 Return"
+	name "帕格之行：返航"
 	landing
 	to offer
 		has "FW Pug 1: active"
@@ -1216,6 +1220,7 @@ mission "FW Pug 2A"
 
 
 mission "FW Pug 2A Visit"
+	name "探访帕格（甲）"
 	landing
 	source
 		near "Achernar" 1 100
@@ -1400,6 +1405,7 @@ mission "FW Pug 2C: Jump Drive"
 
 
 mission "FW Pug Jump Drive Check"
+	name "帕格跃迁引擎核查"
 	landing
 	to offer
 		has "fw given jump drive"
@@ -1414,6 +1420,7 @@ mission "FW Pug Jump Drive Check"
 
 
 mission "FW Pug 2C: Side"
+	name "帕格支线（丙）"
 	landing
 	source
 		government Pug
@@ -1480,6 +1487,7 @@ mission "FW Pug 2C: Side"
 
 
 mission "FW Pug 2C: Pugglequat"
+	name "帕格之行：帕格勒夸特"
 	landing
 	source Pugglequat
 	to offer

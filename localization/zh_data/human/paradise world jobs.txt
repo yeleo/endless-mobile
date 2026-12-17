@@ -373,6 +373,7 @@ mission "Paradise Job: Waste Disposal"
 
 
 mission "Transport high-class tourists"
+	name "运送高端观光客"
 	description `搭载 <bunks> 名财富惊人的顶级富豪前去<destination>那颗荒野异域风情星球进行“野趣观光”。这批贵族仅考虑配备全套顶级奢华客舱设施的座驾——当然，报酬亦高达<payment>。`
 	job
 	repeat
@@ -394,6 +395,7 @@ mission "Transport high-class tourists"
 
 
 mission "Transport high-class tourist group"
+	name "运送高端观光团"
 	description `搭载 <bunks> 名财富惊人的顶级富豪前去<destination>那颗荒野异域风情星球进行“野趣观光”。这批贵族仅考虑配备全套顶级奢华客舱设施的座驾——当然，报酬亦高达<payment>。`
 	job
 	repeat
@@ -416,6 +418,7 @@ mission "Transport high-class tourist group"
 
 
 mission "Pleasure cruise security"
+	name "豪华游轮护航"
 	description `为极尽奢华的观光游轮“<npc>”号护航同行，陪其搭载 <tons> 之众的<commodity>游历荒野异域风情胜地<stopovers>，随后伴送返航<destination>，酬金总额<payment>。`
 	job
 	repeat

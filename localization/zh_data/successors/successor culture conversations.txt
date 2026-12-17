@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "Successors: First Contact Exploration: Kua-Oa-Aava"
+	name "继业者初探：库阿-奥阿-阿瓦"
 	landing
 	minor
 	source "Kua-Oa-Aava"
@@ -24,6 +25,7 @@ mission "Successors: First Contact Exploration: Kua-Oa-Aava"
 				decline
 
 mission "Successors: First Contact Exploration: Raaqa-Kvelq-Ryuit"
+	name "继业者初探：拉卡-克维尔克-柳伊特"
 	minor
 	source "Raaqa-Kvelq-Ryuit"
 	to offer
@@ -51,6 +53,7 @@ mission "Successors: First Contact Exploration: Raaqa-Kvelq-Ryuit"
 				decline
 
 mission "Successors: First Contact Exploration: Iyra-Ijasa-Iret"
+	name "继业者初探：伊拉-伊贾萨-伊雷特"
 	minor
 	source "Iyra-Ijasa-Iret"
 	to offer
@@ -62,6 +65,7 @@ mission "Successors: First Contact Exploration: Iyra-Ijasa-Iret"
 				decline
 
 mission "Successors: First Contact Exploration: Mavra-Sol-Kvel"
+	name "继业者初探：马夫拉-索尔-克维尔"
 	minor
 	source "Mavra-Sol-Kvel"
 	to offer
@@ -85,6 +89,7 @@ mission "Successors: First Contact Exploration: Mavra-Sol-Kvel"
 				decline
 
 mission "Successors: First Contact Exploration: Mosaa-Oa-Vyret"
+	name "继业者初探：莫萨-奥阿-维雷特"
 	minor
 	source "Mosaa-Oa-Vyret"
 	to offer
@@ -101,6 +106,7 @@ mission "Successors: First Contact Exploration: Mosaa-Oa-Vyret"
 				decline
 
 mission "Successors: Buskers"
+	name "继业者：街头艺人"
 	minor
 	source
 		attributes "successor"
@@ -143,6 +149,7 @@ mission "Successors: Buskers"
 				decline
 
 mission "Successors: Graffiti"
+	name "继业者：涂鸦"
 	minor
 	source
 		attributes "successor"
@@ -205,6 +212,7 @@ mission "Successors: Graffiti"
 				decline
 
 mission "Successors: Stage Play"
+	name "继业者：舞台剧"
 	minor
 	source
 		attributes "successor"
@@ -257,6 +265,7 @@ mission "Successors: Stage Play"
 				decline
 
 mission "Successors: Sosrue"
+	name "继业者：索斯鲁"
 	minor
 	source
 		attributes "successor"
@@ -298,6 +307,7 @@ mission "Successors: Sosrue"
 				decline
 
 mission "Successors: Derelict Station Toy"
+	name "继业者：废弃空间站玩具"
 	minor
 	landing
 	source
@@ -326,6 +336,7 @@ mission "Successors: Derelict Station Toy"
 				decline
 
 mission "Successors: Pet Commemoration"
+	name "继业者：宠物纪念"
 	minor
 	source
 		attributes "successor"
@@ -340,6 +351,7 @@ mission "Successors: Pet Commemoration"
 				decline
 
 mission "Successors: Armor Reconfiguration"
+	name "继业者：装甲重构"
 	minor
 	source
 		government "House Aqrabe" "House Chydiyi"

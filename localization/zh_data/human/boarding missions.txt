@@ -20,6 +20,7 @@ conversation "assisting merchant hazardous"
 		decline
 
 mission "Assisting Merchant (Small)"
+	name "救援商船（小型）"
 	assisting
 	repeat
 	minor
@@ -37,6 +38,7 @@ mission "Assisting Merchant (Small)"
 	destination "Earth"
 
 mission "Assisting Merchant (Medium)"
+	name "救援商船（中型）"
 	assisting
 	repeat
 	minor
@@ -52,6 +54,7 @@ mission "Assisting Merchant (Medium)"
 	destination "Earth"
 
 mission "Assisting Merchant (Large)"
+	name "救援商船（大型）"
 	assisting
 	repeat
 	minor
@@ -418,6 +421,7 @@ conversation "boarding pirate"
 		decline
 
 mission "Boarding Pirate (Small)"
+	name "登船清剿（小型）"
 	boarding
 	repeat
 	minor
@@ -432,6 +436,7 @@ mission "Boarding Pirate (Small)"
 	destination "Earth"
 
 mission "Boarding Pirate (Medium)"
+	name "登船清剿（中型）"
 	boarding
 	repeat
 	minor
@@ -446,6 +451,7 @@ mission "Boarding Pirate (Medium)"
 	destination "Earth"
 
 mission "Boarding Pirate (Large)"
+	name "登船清剿（大型）"
 	boarding
 	repeat
 	minor
@@ -487,6 +493,7 @@ mission "Pirate Ambush"
 
 
 mission "Pirate Mutiny"
+	name "海盗哗变"
 	boarding
 	minor
 	description `搭载 <bunks> 名决意洗心革面脱匪求生的原海盗船员前往<destination>重寻新生。`
@@ -692,6 +699,7 @@ mission "Slave Crew Rescue"
 		payment 350000
 
 mission "Turn in Tarquin"
+	name "押送塔尔昆归案"
 	description `将塔尔昆船长扭送至最近一颗行星的执法机构。`
 	passengers 1
 	landing

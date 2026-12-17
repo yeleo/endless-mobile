@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "First Contact: Unfettered"
+	name "初次接触：放逐派"
 	landing
 	source
 		attributes "unfettered"

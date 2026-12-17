@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "Wanderers: Pre-Colony"
+	name "漫游者：殖民前夕"
 	landing
 	source "Spera Anatrusk"
 	to offer
@@ -1848,6 +1849,7 @@ mission "Wanderers: Sestor: Alnilam Fleet 1"
 
 
 mission "Wanderers: Sestor Search: Vara K'chrai"
+	name "漫游者·塞斯托搜寻：瓦拉·克柴"
 	landing
 	source "Vara K'chrai"
 	to offer
@@ -1860,6 +1862,7 @@ mission "Wanderers: Sestor Search: Vara K'chrai"
 
 
 mission "Wanderers: Sestor Search: Varu Tev'kei"
+	name "漫游者·塞斯托搜寻：瓦鲁·特夫凯"
 	landing
 	source "Varu Tev'kei"
 	to offer
@@ -1872,6 +1875,7 @@ mission "Wanderers: Sestor Search: Varu Tev'kei"
 
 
 mission "Wanderers: Sestor Search: Varu K'prai"
+	name "漫游者·塞斯托搜寻：瓦鲁·克普莱"
 	landing
 	source "Varu K'prai"
 	to offer
@@ -2787,6 +2791,7 @@ mission "Wanderers: Sestor: Kill Southern Remnant"
 
 
 mission "Wanderers: Sestor: Remnant Visit"
+	name "漫游者·塞斯托：造访遗民"
 	landing
 	source "Farpoint"
 	to offer

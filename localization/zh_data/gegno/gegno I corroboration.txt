@@ -567,6 +567,7 @@ mission "Full Vi Backlash"
 
 
 mission "Return to Giaru Gegno"
+	name "返回吉亚鲁·格格诺"
 	entering
 	description "封号‘阿德劳尼’的夸格使节正急召你立刻火速返回<destination>圣环。"
 	source

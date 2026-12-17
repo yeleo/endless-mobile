@@ -888,6 +888,7 @@ mission "Successors: Ghosts Cloak Prompt"
 
 
 mission "Successors: Ghosts 8"
+	name "继业者：幽灵（八）"
 	landing
 	source "Qasa-Sija-Iri"
 	to offer
@@ -922,6 +923,7 @@ mission "Successors: Ghosts 8"
 
 
 mission "Successors: Ghosts 9"
+	name "继业者：幽灵（九）"
 	landing
 	source
 		attributes "human quarg" "hai quarg"

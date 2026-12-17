@@ -13,6 +13,7 @@
 
 
 mission "Transport executive to <planet>"
+	name "运送高管至<planet>"
 	job
 	repeat
 	deadline
@@ -36,6 +37,7 @@ mission "Transport executive to <planet>"
 
 
 mission "Corporate retreat to <planet stopovers>"
+	name "企业团队赴<planet stopovers>团建"
 	job
 	repeat
 	deadline
@@ -86,6 +88,7 @@ mission "Large Corporate retreat"
 
 
 mission "Corporate espionage"
+	name "商业谍报扫描"
 	description `目标舰船“<npc>”不日即将跃迁进入本星系。请将其拦截并对其货舱执行精细扫描，取证数据后请于<date>前亲自送交<destination>的辛迪加研究员手中，报酬为<payment>。`
 	job
 	deadline 1 3
@@ -114,6 +117,7 @@ mission "Corporate espionage"
 
 
 mission "Document delivery to <planet>"
+	name "文件急件送至<planet>"
 	job
 	repeat
 	description `请将重达 <tons> 的寻常纸质档案文书运抵<destination>。报酬为<payment>。`
@@ -134,6 +138,7 @@ mission "Document delivery to <planet>"
 
 
 mission "Waste recycling on <planet>"
+	name "运送回收物至<planet>"
 	job
 	repeat
 	description `“辛迪加系统”诚募勇于担当的先锋船长加盟本公司“新绿行动计划”！请将重达 <tons> 的可再生<commodity>送往我方设于<destination>的专用生态处理基地。酬金为<payment>。`

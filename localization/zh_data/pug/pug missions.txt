@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "Ruin: Landing"
+	name "遗迹：着陆"
 	landing
 	source Ruin
 	
@@ -33,6 +34,7 @@ mission "Pug Cease Hostilities"
 		fail
 
 mission "Pug in Wanderer Space"
+	name "漫游者星域的帕格"
 	landing
 	to offer
 		has "main plot completed"

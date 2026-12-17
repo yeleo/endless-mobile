@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "First Contact: Wanderer (Before Hai)"
+	name "初次接触：漫游者（早于海伊）"
 	landing
 	source
 		attributes "wanderer"
@@ -92,6 +93,7 @@ event "label wanderer space"
 
 
 mission "Wanderers: Unfettered Diplomat"
+	name "漫游者：放逐派外交官"
 	landing
 	source
 		attributes "unfettered"
@@ -326,6 +328,7 @@ conversation "eruk cultural data"
 
 
 mission "Human Cultural Archives"
+	name "人类文化档案馆"
 	landing
 	description "位于 <origin> 的海伊技术学者埃鲁克已慨然应允：只要你能想办法从 <destination> 取得一份人类文化档案馆数据副本，便愿奉上声译装置。"
 	source "Greenwater"
@@ -346,6 +349,7 @@ mission "Human Cultural Archives"
 
 
 mission "Cultural Data to Greenwater"
+	name "将文化数据送往绿水星"
 	landing
 	description "携带着人类历史文化档案副本赶赴 <destination>，换取承诺中的跨语声译机。"
 	source "Alexandria"
@@ -360,6 +364,7 @@ mission "Cultural Data to Greenwater"
 
 
 mission "Visit Wanderers Again"
+	name "重访漫游者"
 	landing
 	description "带着那枚令双方得以畅所欲言的跨语译器，再度飞赴漫游者母星 <destination>。"
 	source "Greenwater"
@@ -411,6 +416,7 @@ mission "Wanderer Hail Patch"
 
 
 mission "Wanderers Conversation"
+	name "漫游者对话"
 	landing
 	source "Vara K'chrai"
 	to offer
@@ -505,6 +511,7 @@ mission "Wanderers: Outfit License Patch"
 
 
 mission "Tell Wanderers about the Pug"
+	name "向漫游者告知帕格"
 	landing
 	source "Vara K'chrai"
 	to offer
@@ -1176,6 +1183,7 @@ event "robbed the wanderers"
 
 
 mission "Wanderers: Alpha Surveillance C (Pug)"
+	name "漫游者：阿尔法监视（帕格）"
 	landing
 	source "Vara Pug"
 	to offer
@@ -1364,6 +1372,7 @@ mission "Wanderers: Alpha Surveillance D"
 
 
 mission "Wanderers: Alpha Surveillance D (Avalon)"
+	name "漫游者：阿尔法监视（阿瓦隆）"
 	landing
 	source "Avalon"
 	to offer
@@ -1990,6 +1999,7 @@ mission "Wanderers Invaded 3C"
 
 
 mission "Wanderers Invaded 3C (Pug)"
+	name "漫游者遭袭（帕格）"
 	landing
 	source "Vara Pug"
 	to offer
@@ -3030,6 +3040,7 @@ mission "Wanderers Ap'arak 3: Pug 2"
 		never
 
 mission "Wanderers Pug Hostile"
+	name "漫游者：帕格敌对"
 	landing
 	source
 		government "Wanderer"

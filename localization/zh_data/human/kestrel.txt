@@ -214,6 +214,7 @@ mission "Kestrel: More Bays"
 
 
 mission "Kestrel Available"
+	name "红隼级开放购买"
 	landing
 	source
 		near "Tarazed" 100

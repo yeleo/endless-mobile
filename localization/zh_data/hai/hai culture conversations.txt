@@ -12,6 +12,7 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 mission "Theater Chat"
+	name "剧院闲谈"
 	minor
 	source
 		government "Hai"
@@ -36,6 +37,7 @@ mission "Theater Chat"
 
 
 mission "Musical Entertainment Expo"
+	name "音乐演艺博览会"
 	minor
 	source
 		government "Hai"
@@ -72,6 +74,7 @@ mission "Musical Entertainment Expo"
 
 
 mission "The Meme Wars 1"
+	name "模因风波（一）"
 	minor
 	source
 		government "Hai"
@@ -108,6 +111,7 @@ mission "The Meme Wars 1"
 
 
 mission "Wrestling Star"
+	name "摔跤明星"
 	minor
 	source
 		government "Hai"
@@ -131,6 +135,7 @@ mission "Wrestling Star"
 
 
 mission "Fencing Star"
+	name "击剑明星"
 	minor
 	source
 		government "Hai"
@@ -154,6 +159,7 @@ mission "Fencing Star"
 
 
 mission "Mystery Sport Star"
+	name "神秘体坛新星"
 	minor
 	source
 		government "Hai"
@@ -177,6 +183,7 @@ mission "Mystery Sport Star"
 
 
 mission "Gambling Judgment"
+	name "博弈裁决"
 	minor
 	source
 		government "Hai"
@@ -214,6 +221,7 @@ mission "Gambling Judgment"
 
 
 mission "Academy Motto"
+	name "学院校训"
 	minor
 	source
 		government "Hai"
@@ -266,6 +274,7 @@ mission "Academy Motto"
 
 
 mission "Robotic Musical 1"
+	name "机械歌剧（一）"
 	minor
 	source
 		government "Hai"
@@ -309,6 +318,7 @@ mission "Robotic Musical 1"
 
 
 mission "Hai Film Release"
+	name "海伊电影首映"
 	minor
 	source
 		government "Hai"
@@ -333,6 +343,7 @@ mission "Hai Film Release"
 
 
 mission "Sick of Acorn Bread"
+	name "橡实面包之厌"
 	minor
 	source
 		government "Hai"

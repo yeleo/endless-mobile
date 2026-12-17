@@ -317,6 +317,7 @@ mission "Mystery Cube Retrieval Job"
 
 
 mission "Transport scientists"
+	name "护送科研团队"
 	job
 	repeat
 	description `一支共计 <bunks> 人的学者研究组须携带绝密观测原始数据赴<stopovers>科研中心化验分析，事毕接回<planet>。往返酬金<payment>。`
@@ -340,6 +341,7 @@ mission "Transport scientists"
 
 
 mission "Transport science department"
+	name "转运科研院所团队"
 	job
 	repeat
 	description `一支规模高达 <bunks> 人的整建制科研院所班底亟待赴<stopovers>大型实验基地汇总化验手稿数据，事竣返航<planet>，报酬<payment>。`
@@ -362,6 +364,7 @@ mission "Transport science department"
 
 
 mission "Escort science vessel"
+	name "护航科考船"
 	job
 	repeat
 	description `科考考察船“<npc>”号打算前往<stopovers>勘测一批异常天象与奇诡信号，现恳请武装伴飞护航并在考察完结后伴送返回<planet>。报酬为<payment>。`
@@ -413,6 +416,7 @@ phrase "academic conference recording payment"
 		`你将高清会议母带压缩加密回传至<origin>委托人终端，账户随即便入账了<payment>。`
 
 mission "Record academic conference"
+	name "录摄学术年会"
 	job
 	repeat
 	description `替几名因故无法抽身亲赴现场的大学教授前往<destination>全程录摄一场顶尖学术年会。媒体证照及全套摄录箱随船配齐，酬金为<payment>。`

@@ -455,7 +455,13 @@ def build_catalog() -> tuple[list[dict[str, Any]], Counter]:
         for en_node in en_nodes:
             npath = en_node["node_path"]
             en_text = en_node["text"]
-            zh_text = zh_by_path.get(npath, "")
+            is_fb = en_node.get("is_fallback_name", False)
+            match_path = npath
+            if is_fb and npath not in zh_by_path:
+                alt_path = npath[:-len("[fallback]")]
+                if alt_path in zh_by_path:
+                    match_path = alt_path
+            zh_text = zh_by_path.get(match_path, "")
             tier = classify_tier(rel_posix, en_node["root"], en_node["field"])
             status = classify_status(en_text, zh_text)
             tier_counts[tier] += 1
@@ -464,10 +470,10 @@ def build_catalog() -> tuple[list[dict[str, Any]], Counter]:
                 "file": rel_posix,
                 "node_path": npath,
                 "line": en_node["line"],
-                "zh_line": zh_line_by_path.get(npath),
+                "zh_line": zh_line_by_path.get(match_path),
                 "root": en_node["root"],
                 "field": en_node["field"],
-                "is_fallback_name": en_node.get("is_fallback_name", False),
+                "is_fallback_name": is_fb,
                 "mission_invisible": en_node.get("mission_invisible", False),
                 "mission_has_prose": en_node.get("mission_has_prose", False),
                 "en": en_text,

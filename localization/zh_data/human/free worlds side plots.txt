@@ -107,6 +107,7 @@ mission "FW Zug Expansion: Unassisted"
 
 
 mission "FW Pirates: Harmony"
+	name "自由世界海盗：和谐星"
 	landing
 	source "Harmony"
 	to offer
@@ -308,6 +309,7 @@ mission "FW Conservatory 2B"
 
 
 mission "FW Deep Memorial"
+	name "自由世界：深空纪念碑"
 	landing
 	source "Deep"
 	to offer
@@ -827,6 +829,7 @@ mission "FW Stack Core 1B"
 
 
 mission "FW Stack Core 1C"
+	name "自由世界：堆叠核心（一丙）"
 	minor
 	landing
 	source

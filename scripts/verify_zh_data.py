@@ -242,6 +242,33 @@ def strip_non_translatable(records: list[tuple[int, int, str, list[str]]], path:
     return sig, placeholders, errors
 
 
+def strip_added_mission_names(en_sig: list, zh_sig: list) -> tuple[list, Counter]:
+    """Allow newly inserted `\\tname "..."` child lines inside `mission` blocks when absent in EN.
+
+    Returns (filtered_zh_sig, allowed_extra_placeholders_from_mission_headers).
+    """
+    filtered: list = []
+    extra_phs: Counter[str] = Counter()
+    ei = 0
+    in_mission = False
+    cur_mission_id = ""
+    for item in zh_sig:
+        if item[0] == "ROOT":
+            in_mission = len(item[1]) >= 1 and item[1][0] == "mission"
+            cur_mission_id = item[1][1] if in_mission and len(item[1]) >= 2 else ""
+        if (
+            in_mission
+            and item == ("TEXT_KEY", 1, "name")
+            and (ei >= len(en_sig) or en_sig[ei] != item)
+        ):
+            for ph in PLACEHOLDER_RE.findall(cur_mission_id):
+                extra_phs[ph] += 1
+            continue
+        filtered.append(item)
+        ei += 1
+    return filtered, extra_phs
+
+
 def check_display_names(banned: list[str]) -> list[str]:
     """Verify tip syntax and glossary compliance for all display names*.txt files."""
     errors = []
@@ -333,19 +360,21 @@ def main() -> int:
         zh_sig, zh_ph, ban_err = strip_non_translatable(zh_rec, zh_path, allow_comm, banned)
         all_errors.extend(ban_err)
 
-        if en_sig != zh_sig:
+        zh_sig_cmp, extra_phs = strip_added_mission_names(en_sig, zh_sig)
+        if en_sig != zh_sig_cmp:
             # Locate first divergence for clear diagnostics
-            limit = min(len(en_sig), len(zh_sig))
-            diff_idx = next((idx for idx in range(limit) if en_sig[idx] != zh_sig[idx]), limit)
+            limit = min(len(en_sig), len(zh_sig_cmp))
+            diff_idx = next((idx for idx in range(limit) if en_sig[idx] != zh_sig_cmp[idx]), limit)
             all_errors.append(
                 f"{rel.as_posix()}: Structural mismatch at item #{diff_idx}: "
                 f"EN={en_sig[diff_idx] if diff_idx < len(en_sig) else '<EOF>'} vs "
-                f"ZH={zh_sig[diff_idx] if diff_idx < len(zh_sig) else '<EOF>'} "
-                f"(EN total={len(en_sig)}, ZH total={len(zh_sig)})"
+                f"ZH={zh_sig_cmp[diff_idx] if diff_idx < len(zh_sig_cmp) else '<EOF>'} "
+                f"(EN total={len(en_sig)}, ZH total={len(zh_sig_cmp)})"
             )
-        if en_ph != zh_ph:
+        zh_ph_adj = zh_ph - extra_phs
+        if en_ph != zh_ph_adj:
             all_errors.append(
-                f"{rel.as_posix()}: Placeholder mismatch: EN-ZH={en_ph - zh_ph}, ZH-EN={zh_ph - en_ph}"
+                f"{rel.as_posix()}: Placeholder mismatch: EN-ZH={en_ph - zh_ph_adj}, ZH-EN={zh_ph_adj - en_ph}"
             )
         checked += 1
 

@@ -1887,6 +1887,7 @@ mission "Passengers to Quarg [2]"
 		dialog phrase "generic passenger dropoff payment"
 
 mission "Transport miners to <planet>"
+	name "运送矿工至<planet>"
 	job
 	repeat
 	description `这户共 <bunks> 口人的矿工家庭盼望着前去<destination>的新矿区讨生活，愿支付<payment>搭船远行。`
@@ -1907,6 +1908,7 @@ mission "Transport miners to <planet>"
 		dialog `你向这户纯朴矿工一家送上诚挚祝福，收下了前往<planet>的<payment>船费。`
 
 mission "Transport farmers to <planet>"
+	name "运送农夫至<planet>"
 	job
 	repeat
 	description `这一家 <bunks> 口质朴农人带着行囊准备投奔<destination>开垦农田，他们愿付给你<payment>船费。`
@@ -1927,6 +1929,7 @@ mission "Transport farmers to <planet>"
 		dialog `你衷心祝愿这一家农人在<planet>落地顺遂、丰年有余，随后结收<payment>路费。`
 
 mission "Transport mill workers to <planet>"
+	name "运送磨坊工至<planet>"
 	job
 	repeat
 	description `这一户 <bunks> 口磨坊纺工盼望赴<destination>工坊谋个稳定岗位，凑出<payment>请你摆渡远行。`
@@ -1947,6 +1950,7 @@ mission "Transport mill workers to <planet>"
 		dialog `你祝愿这群踏实肯干的工人在<planet>一切顺意，随即收下了<payment>酬金。`
 
 mission "Transport workers to <planet>"
+	name "运送工人至<planet>"
 	job
 	repeat
 	description `这户共计 <bunks> 口的工厂技工全家决定迁往<destination>新工业区打工糊口，愿付<payment>船费。`

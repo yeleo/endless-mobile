@@ -17,6 +17,7 @@ event "remembrance day"
 
 
 mission "remembrance day"
+	name "阵亡将士纪念日"
 	landing
 	non-blocking
 	source
@@ -147,6 +148,7 @@ event "war begins"
 		description `	此外，伯恩星如今也是新成立的“自由世界”政权的中枢所在。`
 
 mission "event: war begins"
+	name "战端开启"
 	landing
 	non-blocking
 	source
@@ -653,6 +655,7 @@ event "central outfitters expansion"
 		add outfitter "Central Outfits Expansion"
 
 mission "Central Outfitters Expansion"
+	name "中央装备商扩张"
 	outfitter
 	source
 		planet "Earth" "Heartland" "Luna" "New China" "New Wales"
