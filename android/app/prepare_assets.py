@@ -103,6 +103,45 @@ def copy_tree(src: Path, dst: Path) -> int:
     return count
 
 
+def _image_base_key(filename: str) -> str:
+    """Strip extension and trailing Endless Sky blending suffix (+/-/=/~)."""
+    stem = Path(filename).stem
+    return stem.rstrip("+-=~")
+
+
+def overlay_zh_images(src: Path, dst: Path, dry_run: bool = False) -> tuple[int, int]:
+    """Overlay localized images from localization/zh_images/ onto assets/images/.
+
+    Removes shadowed .ktx/.png/.jpg siblings sharing the same sprite base key
+    (e.g. label/arachi=.ktx when overlaying label/arachi+.png).
+    Returns (overlaid_count, removed_shadow_count).
+    """
+    overlaid = 0
+    removed = 0
+    for entry in sorted(src.rglob("*")):
+        if not entry.is_file():
+            continue
+        rel = entry.relative_to(src)
+        target = dst / rel
+        base_key = _image_base_key(entry.name)
+        shadows: list[Path] = []
+        if target.parent.is_dir():
+            for sib in sorted(target.parent.iterdir()):
+                if sib.is_file() and sib != target and _image_base_key(sib.name) == base_key:
+                    shadows.append(sib)
+        if dry_run:
+            shadow_names = ", ".join(s.name for s in shadows) if shadows else "none"
+            print(f"  [dry-run] zh_images/{rel.as_posix()} -> {target.relative_to(REPO_ROOT).as_posix()} (replaces: {shadow_names})")
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            for sib in shadows:
+                sib.unlink()
+            shutil.copy2(entry, target)
+        overlaid += 1
+        removed += len(shadows)
+    return overlaid, removed
+
+
 def replace_with_dir(src: Path, dst: Path) -> int:
     if dst.is_symlink():
         dst.unlink()
@@ -167,7 +206,20 @@ def main() -> int:
     parser.add_argument("--platform", choices=sorted(BUILTIN_PLUGIN_DEFAULTS), default="android",
                         help="目标平台，用于生成默认内置插件开关 plugins.txt（默认 android）")
     parser.add_argument("--skip-deps", action="store_true", help="跳过依赖包下载与解压，仅装配资源与占位符")
+    parser.add_argument("--dry-run", action="store_true", help="仅校验并打印资源装配与 zh_images 覆盖路径，不修改工作区")
     args = parser.parse_args()
+
+    zh_images = REPO_ROOT / "localization" / "zh_images"
+    if args.dry_run:
+        print(f"[dry-run] skeleton={REPO_ROOT / 'data'} -> {ASSETS / 'data'}")
+        print(f"[dry-run] zh_data={REPO_ROOT / 'localization' / 'zh_data'}")
+        print(f"[dry-run] zh_ui={REPO_ROOT / 'localization' / 'zh_ui'}")
+        if zh_images.is_dir():
+            overlaid, removed = overlay_zh_images(zh_images, ASSETS / "images", dry_run=True)
+            print(f"[dry-run] zh_images: {overlaid} 张命中覆盖, {removed} 个旧纹理将被替换")
+        else:
+            print("[dry-run] zh_images: 目录不存在")
+        return 0
 
     if not args.skip_deps:
         prepare_dependencies()
@@ -191,6 +243,10 @@ def main() -> int:
     zh_ui = REPO_ROOT / "localization" / "zh_ui"
     if zh_ui.is_dir():
         copy_tree(zh_ui, out_data / "_ui")
+
+    if zh_images.is_dir():
+        overlaid, removed = overlay_zh_images(zh_images, ASSETS / "images", dry_run=False)
+        print(f"zh_images: 已覆盖 {overlaid} 张（清理旧纹理 {removed} 个）")
 
     for name in ASSET_DIRS:
         replace_with_dir(REPO_ROOT / name, ASSETS / name)
