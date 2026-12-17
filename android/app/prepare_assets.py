@@ -192,11 +192,6 @@ def main() -> int:
     if zh_ui.is_dir():
         copy_tree(zh_ui, out_data / "_ui")
 
-    # The desktop layout cannot replace Android's touch, gamepad and save controls.
-    interfaces_zh = APP_DIR / "interfaces.zh.txt"
-    if interfaces_zh.is_file():
-        shutil.copy2(interfaces_zh, out_data / "_ui" / "interfaces.txt")
-
     for name in ASSET_DIRS:
         replace_with_dir(REPO_ROOT / name, ASSETS / name)
         print(f"{name}: 已刷新")

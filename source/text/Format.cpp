@@ -443,6 +443,10 @@ string Format::CargoString(double amount, const string &cargo)
 // Converts the integer to string, and adds the noun, pluralized if needed.
 string Format::SimplePluralization(int amount, const string &noun)
 {
+	if(noun == "ton")
+		return to_string(amount) + " 吨";
+	if(noun == "bunk")
+		return to_string(amount) + " 舱位";
 	string result = to_string(amount) + ' ' + noun;
 	if(amount != 1 && amount != -1)
 		result += 's';

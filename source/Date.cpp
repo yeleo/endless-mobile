@@ -63,17 +63,10 @@ const string &Date::ToString() const
 		int month = Month();
 		int year = Year();
 
-		static const string MONTH[] = {
-				"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
-
-		const string &monthStr = MONTH[month - 1];
-
 		if(dateFormat == Preferences::DateFormat::YMD)
 			str = to_string(year) + "-" + ZeroPad(month) + "-" + ZeroPad(day);
-		else if(dateFormat == Preferences::DateFormat::MDY)
-			str = Weekday() + " " + monthStr + " " + to_string(day) + ", " + to_string(year);
-		else if(dateFormat == Preferences::DateFormat::DMY)
-			str = Weekday() + ", " + to_string(day) + " " + monthStr + " " + to_string(year);
+		else
+			str = to_string(year) + "-" + ZeroPad(month) + "-" + ZeroPad(day) + " " + Weekday();
 	}
 
 	return str;
@@ -362,6 +355,6 @@ int Date::WeekdayNumberOffset() const
 
 const string &Date::Weekday() const
 {
-	static const string DAY[] = {"Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"};
+	static const string DAY[] = {"周六", "周日", "周一", "周二", "周三", "周四", "周五"};
 	return DAY[WeekdayNumberOffset()];
 }

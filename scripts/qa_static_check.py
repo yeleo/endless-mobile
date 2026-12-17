@@ -20,7 +20,7 @@ DATA = ROOT / "data"
 ZH_DATA = LOC / "zh_data"
 ZH_UI = LOC / "zh_ui"
 UI_FILES = [
-    ROOT / "android/app/interfaces.zh.txt",
+    ZH_UI / "interfaces.txt",
     ROOT / "android/app/src/main/assets/endless-sky-data/plugins/compact_layout/data/interfaces.txt",
 ]
 FONTS = [DATA / "SourceHanSansCN-Regular.otf", DATA / "Ubuntu-Regular.ttf"]

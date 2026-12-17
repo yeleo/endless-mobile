@@ -85,3 +85,5 @@ __pycache__/
 *.pyc
 scripts/.injected_state.json
 android/app/dependencies/
+state/
+l10n_catalog.json
