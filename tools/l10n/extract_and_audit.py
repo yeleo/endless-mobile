@@ -72,6 +72,35 @@ L1_KEYS = {
     "action", "confirm", "blocked", "fail", "clearance",
 }
 
+DATAFILE_CONTROL_KEYWORDS = {
+    "decline", "accept", "defer", "launch", "die", "flee", "depart",
+    "split", "phrase", "replace", "or", "to display", "to offer",
+    "to complete", "to fail", "on offer", "on accept", "on complete",
+    "on fail", "on enter", "on visit", "on daily", "location", "message",
+}
+
+INTERFACE_KEYBIND_WORDS = {
+    "Return", "Escape", "Space", "Tab", "Backspace", "Delete",
+    "Up", "Down", "Left", "Right", "Page Up", "Page Down", "Home", "End",
+}
+
+ROMAN_NUMERAL_RE = re.compile(
+    r"^(?=[MDCLXVI]+$)M{0,4}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$"
+)
+MODEL_CODE_RE = re.compile(r"^[A-Za-z]{0,4}[-_]?\d+[A-Za-z0-9._-]*$|^[A-Z]{1,4}-\d+[A-Za-z0-9-]*$")
+UNIT_ABBR_SET = {
+    "km", "m/s", "kg", "MW", "GW", "kW", "kJ", "MJ", "HP", "XP",
+    "FPS", "CPU", "GPU", "MEM", "RAM", "HUD", "UI", "API", "ID",
+    "OK", "N/A", "ETA", "vs", "etc",
+}
+PUNCT_ONLY_RE = re.compile(r"^[\s.,!?:;\-–—'\"()\[\]/\\+*#]+$")
+ALIEN_WORD_RE = re.compile(r"^[A-Za-z][A-Za-z'-]{1,28}[!.?]?$")
+ALIEN_PATH_PREFIXES = (
+    "korath/", "kahet/", "gegno/", "bunrodea/", "successors/",
+    "coalition/", "hai/", "wanderer/", "pug/", "quarg/",
+    "remnant/", "avgi/", "sheragi/", "drak/", "rulei/", "whisper/",
+)
+
 
 def tokenize_line(line: str) -> tuple[int, list[str], str | None]:
     """Tokenize one Endless Sky DataFile line into (indent, tokens, error)."""
@@ -146,21 +175,30 @@ def extract_visible_nodes(path: Path, rel_posix: str) -> list[dict[str, Any]]:
     )
 
     path_occ: Counter[str] = Counter()
+    mission_entry_indices: list[int] = []
 
     def flush_mission() -> None:
         nonlocal mission_info
-        if mission_info is not None and not mission_info["has_name"]:
-            # Engine falls back to displaying the English mission ID when `name` is absent
-            m_id = mission_info["id"]
-            npath = f"mission:{m_id}/name[fallback]"
-            entries.append({
-                "node_path": npath,
-                "line": mission_info["line"],
-                "root": "mission",
-                "field": "name",
-                "is_fallback_name": True,
-                "text": m_id,
-            })
+        if mission_info is not None:
+            if not mission_info["has_name"]:
+                # Engine falls back to displaying the English mission ID when `name` is absent
+                m_id = mission_info["id"]
+                npath = f"mission:{m_id}/name[fallback]"
+                mission_entry_indices.append(len(entries))
+                entries.append({
+                    "node_path": npath,
+                    "line": mission_info["line"],
+                    "root": "mission",
+                    "field": "name",
+                    "is_fallback_name": True,
+                    "text": m_id,
+                })
+            inv = mission_info["invisible"]
+            has_prose = mission_info["has_desc_or_dialog"]
+            for idx in mission_entry_indices:
+                entries[idx]["mission_invisible"] = inv
+                entries[idx]["mission_has_prose"] = has_prose
+            mission_entry_indices.clear()
         mission_info = None
 
     def add_entry(node_base: str, line_no: int, field: str, text: str) -> None:
@@ -169,6 +207,8 @@ def extract_visible_nodes(path: Path, rel_posix: str) -> list[dict[str, Any]]:
         idx = path_occ[node_base]
         path_occ[node_base] += 1
         npath = node_base if idx == 0 else f"{node_base}#{idx}"
+        if cur_root == "mission" and mission_info is not None:
+            mission_entry_indices.append(len(entries))
         entries.append({
             "node_path": npath,
             "line": line_no,
@@ -206,6 +246,8 @@ def extract_visible_nodes(path: Path, rel_posix: str) -> list[dict[str, Any]]:
                     "id": cur_root_id,
                     "line": line_no,
                     "has_name": False,
+                    "invisible": False,
+                    "has_desc_or_dialog": False,
                 }
             if cur_root in ("conversation", "news", "phrase"):
                 in_conv_block = True
@@ -213,6 +255,12 @@ def extract_visible_nodes(path: Path, rel_posix: str) -> list[dict[str, Any]]:
             continue
 
         root_prefix = f"{cur_root}:{cur_root_id}" if cur_root_id else cur_root
+
+        if cur_root == "mission" and mission_info is not None:
+            if head == "invisible":
+                mission_info["invisible"] = True
+            elif head in ("description", "dialog"):
+                mission_info["has_desc_or_dialog"] = True
 
         # Commodities
         if cur_root == "trade" and head == "commodity":
@@ -414,6 +462,11 @@ def build_catalog() -> tuple[list[dict[str, Any]], Counter]:
                 "node_path": npath,
                 "line": en_node["line"],
                 "zh_line": zh_line_by_path.get(npath),
+                "root": en_node["root"],
+                "field": en_node["field"],
+                "is_fallback_name": en_node.get("is_fallback_name", False),
+                "mission_invisible": en_node.get("mission_invisible", False),
+                "mission_has_prose": en_node.get("mission_has_prose", False),
                 "en": en_text,
                 "en_sha256": hashlib.sha256(en_text.encode("utf-8")).hexdigest(),
                 "zh": zh_text,
@@ -424,12 +477,91 @@ def build_catalog() -> tuple[list[dict[str, Any]], Counter]:
     return catalog, tier_counts
 
 
+def triage_leak(entry: dict[str, Any]) -> tuple[bool, str]:
+    """Classify a leak entry into (is_actionable, category_or_fp_reason)."""
+    en = entry["en"].strip()
+    rel = entry["file"]
+    root = entry.get("root", "")
+    field = entry.get("field", "")
+    is_fb = entry.get("is_fallback_name", False)
+    m_inv = entry.get("mission_invisible", False)
+    m_prose = entry.get("mission_has_prose", False)
+
+    if not en or PUNCT_ONLY_RE.match(en):
+        return False, "datafile_control_keyword"
+    if en in DATAFILE_CONTROL_KEYWORDS:
+        return False, "datafile_control_keyword"
+
+    # Invisible background missions without description/dialog (or their fallback ID)
+    if root == "mission" and m_inv and (not m_prose or is_fb):
+        return False, "invisible_mission_no_prose"
+
+    # interfaces.txt keybinds / layout / anchor keys
+    if root == "interface":
+        if field == "button" and (len(en) == 1 or en in INTERFACE_KEYBIND_WORDS):
+            return False, "interface_layout_or_keybind"
+        if field in ("anchor", "from", "to"):
+            return False, "interface_layout_or_keybind"
+
+    # Pure Roman numerals, model codes, or unit abbreviations
+    if ROMAN_NUMERAL_RE.match(en) or MODEL_CODE_RE.match(en) or en in UNIT_ABBR_SET:
+        return False, "roman_model_unit_code"
+
+    # Alien untranslatable transliterated/onomatopoeic short words & procedural syllables
+    is_alien_or_names = rel.startswith(ALIEN_PATH_PREFIXES) or rel.endswith("hails.txt") or rel.endswith("names.txt")
+    if is_alien_or_names and field == "word" and len(en.split()) <= 2 and not CJK_RE.search(en):
+        return False, "alien_untranslatable_word"
+    if rel.startswith(ALIEN_PATH_PREFIXES) and rel.endswith("hails.txt") and ALIEN_WORD_RE.match(en):
+        return False, "alien_untranslatable_word"
+
+    # Actionable high-priority category 1: visible mission title
+    if root == "mission" and field == "name" and not m_inv:
+        return True, "visible_mission_title"
+
+    return True, "other_visible_leak"
+
+
+_SCRIPT_LINE_RE = re.compile(
+    r"^\s*(mission|phrase|has|not|set|clear|goto|label|branch|event|give|take|fail|require|condition|"
+    r"(?:dialog|description|spaceport)\s+phrase)\b"
+)
+_SCRIPT_OP_RE = re.compile(r"(\+\+|--|\s[<>!=]=?\s)")
+_VALID_PHRASE_VAR_RE = re.compile(r"^\$\{[A-Za-z0-9 _'/-]+\}$")
+
+
+def _classify_compliance_en(raw: str, match_start: int, match_end: int) -> tuple[bool, str]:
+    """Return (is_real_visible_leak, reason)."""
+    stripped = raw.strip()
+    if _SCRIPT_LINE_RE.match(stripped) or _SCRIPT_OP_RE.search(stripped):
+        return False, "internal_script_key"
+    # Inside ${...} phrase reference
+    before = raw[:match_start]
+    after = raw[match_end:]
+    if "${" in before and "}" in after and before.rfind("${") > before.rfind("}"):
+        return False, "phrase_var_reference"
+    # Standalone quoted phrase call like `"contraband"` or `"drugs"`
+    if re.fullmatch(r'"[A-Za-z0-9 _-]+"(\s+\d+)?', stripped):
+        return False, "standalone_phrase_call"
+    return True, "real_visible_compliance_en"
+
+
+def _classify_unexpanded_var(label: str, term: str) -> tuple[bool, str]:
+    """Return (is_real_broken_var, reason)."""
+    if not label.startswith("localization/zh_data/"):
+        return True, "non_datafile_var"
+    if _VALID_PHRASE_VAR_RE.match(term):
+        return False, "valid_native_phrase_var"
+    return True, "malformed_var"
+
+
 def audit_compliance_and_vars(banned_patterns: list[str]) -> dict[str, list[dict[str, Any]]]:
     """Scan zh_data/, zh_ui/, and hardcoded_zh.json for banned terms and unexpanded ${...}."""
     hits: dict[str, list[dict[str, Any]]] = {
         "compliance_en": [],
+        "compliance_en_fp": [],
         "banned_zh": [],
         "unexpanded_var": [],
+        "unexpanded_var_fp": [],
     }
 
     scan_roots: list[tuple[Path, str]] = []
@@ -446,8 +578,11 @@ def audit_compliance_and_vars(banned_patterns: list[str]) -> dict[str, list[dict
             if not stripped or stripped.startswith("#"):
                 continue
             for m in COMPLIANCE_EN_RE.finditer(raw):
-                hits["compliance_en"].append({
-                    "file": label, "line": line_no, "term": m.group(0), "snippet": stripped[:120]
+                is_real, reason = _classify_compliance_en(raw, m.start(), m.end())
+                bucket = "compliance_en" if is_real else "compliance_en_fp"
+                hits[bucket].append({
+                    "file": label, "line": line_no, "term": m.group(0),
+                    "reason": reason, "snippet": stripped[:120],
                 })
             for pat in banned_patterns:
                 if pat in raw:
@@ -455,35 +590,32 @@ def audit_compliance_and_vars(banned_patterns: list[str]) -> dict[str, list[dict
                         "file": label, "line": line_no, "term": pat, "snippet": stripped[:120]
                     })
             for m in UNEXPANDED_VAR_RE.finditer(raw):
-                hits["unexpanded_var"].append({
-                    "file": label, "line": line_no, "term": m.group(0), "snippet": stripped[:120]
+                is_real, reason = _classify_unexpanded_var(label, m.group(0))
+                bucket = "unexpanded_var" if is_real else "unexpanded_var_fp"
+                hits[bucket].append({
+                    "file": label, "line": line_no, "term": m.group(0),
+                    "reason": reason, "snippet": stripped[:120],
                 })
 
     if HARDCODED_ZH_PATH.is_file():
         hc = json.loads(HARDCODED_ZH_PATH.read_text(encoding="utf-8"))
         for idx, entry in enumerate(hc.get("entries", []), 1):
             zh_val = entry.get("zh", "")
+            hc_label = f"localization/hardcoded_zh.json ({entry.get('file')})"
             for m in COMPLIANCE_EN_RE.finditer(zh_val):
                 hits["compliance_en"].append({
-                    "file": f"localization/hardcoded_zh.json ({entry.get('file')})",
-                    "line": idx,
-                    "term": m.group(0),
-                    "snippet": zh_val.strip()[:120],
+                    "file": hc_label, "line": idx, "term": m.group(0),
+                    "reason": "real_visible_compliance_en", "snippet": zh_val.strip()[:120],
                 })
             for pat in banned_patterns:
                 if pat in zh_val:
                     hits["banned_zh"].append({
-                        "file": f"localization/hardcoded_zh.json ({entry.get('file')})",
-                        "line": idx,
-                        "term": pat,
-                        "snippet": zh_val.strip()[:120],
+                        "file": hc_label, "line": idx, "term": pat, "snippet": zh_val.strip()[:120],
                     })
             for m in UNEXPANDED_VAR_RE.finditer(zh_val):
                 hits["unexpanded_var"].append({
-                    "file": f"localization/hardcoded_zh.json ({entry.get('file')})",
-                    "line": idx,
-                    "term": m.group(0),
-                    "snippet": zh_val.strip()[:120],
+                    "file": hc_label, "line": idx, "term": m.group(0),
+                    "reason": "non_datafile_var", "snippet": zh_val.strip()[:120],
                 })
 
     return hits
@@ -562,68 +694,172 @@ def write_report(
     hc_total: int,
     hc_top10: list[tuple[str, int]],
     cpp_top_literals: list[tuple[str, int, list[str]]],
-) -> tuple[int, list[tuple[str, int]]]:
-    """Write state/l10n_leaks_report.md and return (leak_total, top10_leak_files)."""
+) -> dict[str, Any]:
+    """Write ../state/l10n_leaks_report.md and ../state/l10n_actionable_summary.json."""
     leaks = [r for r in catalog if r["status"] in ("untranslated", "partial_en")]
-    leaks_by_file: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for r in leaks:
-        leaks_by_file[r["file"]].append(r)
 
-    top10_leak_files = sorted(
-        ((f, len(items)) for f, items in leaks_by_file.items()),
+    visible_mission_titles: list[dict[str, Any]] = []
+    other_visible_leaks: list[dict[str, Any]] = []
+    fp_by_reason: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+    for r in leaks:
+        is_act, cat = triage_leak(r)
+        if is_act:
+            if cat == "visible_mission_title":
+                visible_mission_titles.append(r)
+            else:
+                other_visible_leaks.append(r)
+        else:
+            fp_by_reason[cat].append(r)
+
+    other_tier_counts = Counter(r["tier"] for r in other_visible_leaks)
+    other_by_file: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in other_visible_leaks:
+        other_by_file[r["file"]].append(r)
+    other_top10_files = sorted(
+        ((f, len(items)) for f, items in other_by_file.items()),
         key=lambda x: (-x[1], x[0]),
     )[:10]
 
+    vmt_fallback = sum(1 for r in visible_mission_titles if r.get("is_fallback_name"))
+    vmt_untranslated = sum(
+        1 for r in visible_mission_titles
+        if not r.get("is_fallback_name") and r["status"] == "untranslated"
+    )
+    vmt_partial = sum(
+        1 for r in visible_mission_titles
+        if not r.get("is_fallback_name") and r["status"] == "partial_en"
+    )
+    vmt_by_file = Counter(r["file"] for r in visible_mission_titles).most_common(10)
+
+    real_comp = compliance_hits["compliance_en"]
+    fp_comp = compliance_hits["compliance_en_fp"]
+    real_vars = compliance_hits["unexpanded_var"]
+    fp_vars = compliance_hits["unexpanded_var_fp"]
+    banned_zh = compliance_hits["banned_zh"]
+
+    fp_total = sum(len(v) for v in fp_by_reason.values())
+    actionable_total = len(visible_mission_titles) + len(other_visible_leaks)
+
+    summary: dict[str, Any] = {
+        "catalog_total": len(catalog),
+        "raw_leaks_total": len(leaks),
+        "actionable_text_leaks_total": actionable_total,
+        "false_positive_text_leaks_total": fp_total,
+        "high_priority_actionable": {
+            "visible_mission_titles": {
+                "total": len(visible_mission_titles),
+                "missing_name_fallback": vmt_fallback,
+                "untranslated_name": vmt_untranslated,
+                "partial_en_name": vmt_partial,
+                "top10_files": [{"file": f, "count": c} for f, c in vmt_by_file],
+            },
+            "real_compliance_en": {
+                "total": len(real_comp),
+                "filtered_false_positives": len(fp_comp),
+                "items": real_comp,
+            },
+            "real_unexpanded_var": {
+                "total": len(real_vars),
+                "filtered_valid_native_phrase_vars": len(fp_vars),
+                "items": real_vars,
+            },
+            "other_visible_leaks": {
+                "total": len(other_visible_leaks),
+                "by_tier": {
+                    "L1": other_tier_counts["L1"],
+                    "L2": other_tier_counts["L2"],
+                    "L3": other_tier_counts["L3"],
+                },
+                "files_affected": len(other_by_file),
+                "top10_files": [{"file": f, "count": c} for f, c in other_top10_files],
+            },
+        },
+        "banned_zh_total": len(banned_zh),
+        "false_positives_breakdown": {
+            reason: len(items) for reason, items in sorted(fp_by_reason.items())
+        },
+        "false_positives_compliance_and_vars": {
+            "compliance_internal_keys_or_refs": len(fp_comp),
+            "valid_native_phrase_vars": len(fp_vars),
+        },
+    }
+    SUMMARY_OUT.write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
     lines: list[str] = [
-        "# Endless Sky Mobile 中文文本漏翻与隐患审计报告",
+        "# Endless Sky Mobile 中文文本漏翻与隐患审计报告（分流版）",
         "",
-        "## 1. 抽取总览",
-        f"- 总玩家可见条目: **{len(catalog)}**",
-        f"- Tier 分布: L1={tier_counts['L1']}, L2={tier_counts['L2']}, L3={tier_counts['L3']}",
+        "## 1. 抽取与分流总览",
+        f"- 总玩家可见条目: **{len(catalog)}** (L1={tier_counts['L1']}, L2={tier_counts['L2']}, L3={tier_counts['L3']})",
         f"- 已翻译 (`translated`): **{sum(1 for r in catalog if r['status'] == 'translated')}**",
-        f"- 未翻译 (`untranslated`): **{sum(1 for r in catalog if r['status'] == 'untranslated')}**",
-        f"- 半中半英 (`partial_en`): **{sum(1 for r in catalog if r['status'] == 'partial_en')}**",
-        f"- 漏翻总计: **{len(leaks)}** (涉及 {len(leaks_by_file)} 个文件)",
+        f"- 原始漏翻命中 (`untranslated` + `partial_en`): **{len(leaks)}**",
+        f"- 分流后 **真实待修文本漏翻**: **{actionable_total}**（可见任务标题 {len(visible_mission_titles)} + 其余可见文本 {len(other_visible_leaks)}）",
+        f"- 分流后 **疑似假阳性/无需翻译**: **{fp_total}**",
         "",
-        "### 漏翻 Top 10 文件",
-        "| 文件 | 漏翻条数 |",
-        "|---|---:|",
+        "### 四类高优真实待修项总览",
+        f"1. **可见任务标题漏翻**: **{len(visible_mission_titles)}** (缺失 `name` 回退英文 ID: {vmt_fallback}, 未翻译: {vmt_untranslated}, 半中半英: {vmt_partial})",
+        f"2. **真实英文合规敏感词泄漏**: **{len(real_comp)}** (已剔除代码/内部键/phrase 引用假阳性 {len(fp_comp)} 条)",
+        f"3. **真实未展开变量异常**: **{len(real_vars)}** (已剔除原生合法 `${{phrase}}` 语法 {len(fp_vars)} 条)",
+        f"4. **其余真实玩家可见文本漏翻**: **{len(other_visible_leaks)}** (L1={other_tier_counts['L1']}, L2={other_tier_counts['L2']}, L3={other_tier_counts['L3']}, 涉及 {len(other_by_file)} 个文件)",
+        f"- 中文术语表禁用词命中 (`banned_patterns`): **{len(banned_zh)}**",
+        "",
+        "---",
+        "",
+        "## 2. 真实待修清单（Actionable）",
+        "",
+        f"### 2.1 可见任务标题漏翻 ({len(visible_mission_titles)} 条)",
     ]
-    for f, cnt in top10_leak_files:
-        lines.append(f"| `{f}` | {cnt} |")
+    if not visible_mission_titles:
+        lines.append("- 无命中。")
+    else:
+        for it in visible_mission_titles[:300]:
+            en_p = it["en"].replace("\n", " ")[:80]
+            zh_p = it["zh"].replace("\n", " ")[:80] if it["zh"] else "<MISSING_NAME_FALLBACK>"
+            lines.append(f"- `{it['file']}:L{it['line']}` [{it['tier']}][{it['status']}] `{it['node_path']}` | EN: `{en_p}` | ZH: `{zh_p}`")
+        if len(visible_mission_titles) > 300:
+            lines.append(f"- ... 其余 {len(visible_mission_titles) - 300} 条见 `l10n_catalog.json`。")
+    lines.append("")
 
-    lines.extend([
-        "",
-        "## 2. 合规与变量残留复扫",
-        f"- 英文合规敏感词命中 (`drugs`/`contraband` 等): **{len(compliance_hits['compliance_en'])}**",
-        f"- 中文术语表禁用词命中 (`banned_patterns`): **{len(compliance_hits['banned_zh'])}**",
-        f"- 未展开变量命中 (`${{...}}`): **{len(compliance_hits['unexpanded_var'])}**",
-        "",
-    ])
+    lines.append(f"### 2.2 真实英文合规敏感词泄漏 ({len(real_comp)} 条)")
+    if not real_comp:
+        lines.append("- 无真实玩家可见泄漏。")
+    else:
+        for it in real_comp[:200]:
+            lines.append(f"- `{it['file']}:{it['line']}` [`{it['term']}`]: `{it['snippet']}`")
+    lines.append("")
 
-    for key, title in (
-        ("compliance_en", "### 2.1 英文合规敏感词明细"),
-        ("banned_zh", "### 2.2 中文禁用词明细"),
-        ("unexpanded_var", "### 2.3 未展开变量明细"),
-    ):
-        items = compliance_hits[key]
-        lines.append(title)
-        if not items:
-            lines.append("- 无命中。")
-        else:
-            for it in items[:200]:
-                lines.append(f"- `{it['file']}:{it['line']}` [`{it['term']}`]: `{it['snippet']}`")
-            if len(items) > 200:
-                lines.append(f"- ... 其余 {len(items) - 200} 条已省略。")
+    lines.append(f"### 2.3 真实未展开变量异常 ({len(real_vars)} 条)")
+    if not real_vars:
+        lines.append("- 无异常变量。")
+    else:
+        for it in real_vars[:200]:
+            lines.append(f"- `{it['file']}:{it['line']}` [`{it['term']}`] ({it['reason']}): `{it['snippet']}`")
+    lines.append("")
+
+    if banned_zh:
+        lines.append(f"### 2.3b 中文术语表禁用词命中 ({len(banned_zh)} 条)")
+        for it in banned_zh[:100]:
+            lines.append(f"- `{it['file']}:{it['line']}` [`{it['term']}`]: `{it['snippet']}`")
         lines.append("")
 
     lines.extend([
-        "## 3. 可见文本漏翻清单（按文件分组）",
+        f"### 2.4 其余真实玩家可见文本漏翻 ({len(other_visible_leaks)} 条)",
+        f"- Tier 分布: L1={other_tier_counts['L1']}, L2={other_tier_counts['L2']}, L3={other_tier_counts['L3']}",
         "",
+        "#### Top 10 文件",
+        "| 文件 | 真实漏翻条数 |",
+        "|---|---:|",
     ])
-    for f in sorted(leaks_by_file.keys()):
-        items = leaks_by_file[f]
-        lines.append(f"### `{f}` ({len(items)} 条)")
+    for f, cnt in other_top10_files:
+        lines.append(f"| `{f}` | {cnt} |")
+    lines.append("")
+
+    for f in sorted(other_by_file.keys()):
+        items = other_by_file[f]
+        lines.append(f"#### `{f}` ({len(items)} 条)")
         for it in items:
             en_preview = it["en"].replace("\n", " ")[:80]
             zh_preview = it["zh"].replace("\n", " ")[:80] if it["zh"] else "<EMPTY>"
@@ -633,6 +869,32 @@ def write_report(
         lines.append("")
 
     lines.extend([
+        "---",
+        "",
+        "## 3. 疑似假阳性 / 无需翻译（False Positives）",
+        "| 类别 | 条数 | 说明 |",
+        "|---|---:|---|",
+        f"| `invisible_mission_no_prose` | {len(fp_by_reason['invisible_mission_no_prose'])} | 含 `invisible` 标记且无 `description`/`dialog` 的后台任务（含其回退 ID） |",
+        f"| `datafile_control_keyword` | {len(fp_by_reason['datafile_control_keyword'])} | DataFile 流程控制关键字/标点空白（如 `accept`/`decline`/`to display`/`phrase`） |",
+        f"| `interface_layout_or_keybind` | {len(fp_by_reason['interface_layout_or_keybind'])} | `interfaces.txt` 单键快捷键或布局/锚点键 |",
+        f"| `roman_model_unit_code` | {len(fp_by_reason['roman_model_unit_code'])} | 纯罗马数字、型号代码或单位缩写 |",
+        f"| `alien_untranslatable_word` | {len(fp_by_reason['alien_untranslatable_word'])} | 外星不可译音译/拟声短词或程序化词根 |",
+        f"| `compliance_internal_key` | {len(fp_comp)} | 合规词命中但属于代码/条件键/`${{...}}` 引用 |",
+        f"| `valid_native_phrase_var` | {len(fp_vars)} | `zh_data/` 中合法原生 `${{phrase}}` 替换语法 |",
+        "",
+    ])
+
+    for reason in sorted(fp_by_reason.keys()):
+        items = fp_by_reason[reason]
+        lines.append(f"### 3.x `{reason}` ({len(items)} 条，仅展示前 30 条示例)")
+        for it in items[:30]:
+            en_p = it["en"].replace("\n", " ")[:60]
+            lines.append(f"- `{it['file']}:L{it['line']}` `{it['node_path']}` | EN: `{en_p}`")
+        lines.append("")
+
+    lines.extend([
+        "---",
+        "",
         "## 4. C++ 硬编码普查与 `hardcoded_zh.json` 分布",
         f"- `hardcoded_zh.json` 规则总数: **{hc_total}**",
         "",
@@ -655,7 +917,7 @@ def write_report(
         lines.append(f"| `{safe_lit}` | {cnt} | {loc_str} |")
 
     REPORT_OUT.write_text("\n".join(lines), encoding="utf-8")
-    return len(leaks), top10_leak_files
+    return summary
 
 
 def main() -> int:
@@ -675,19 +937,21 @@ def main() -> int:
 
     compliance_hits = audit_compliance_and_vars(banned_patterns)
     hc_total, hc_top10, cpp_top_literals = audit_cpp_hardcoded()
-    leak_total, top10_leak_files = write_report(
+    summary = write_report(
         catalog, tier_counts, compliance_hits, hc_total, hc_top10, cpp_top_literals
     )
 
-    print(f"Catalog: {len(catalog)} entries (L1={tier_counts['L1']}, L2={tier_counts['L2']}, L3={tier_counts['L3']})")
-    print(f"Leaks: {leak_total} entries")
-    print(f"Top10 leak files: {top10_leak_files}")
+    hp = summary["high_priority_actionable"]
+    print(f"Catalog: {summary['catalog_total']} entries (raw leaks={summary['raw_leaks_total']})")
     print(
-        f"Compliance/Vars: compliance_en={len(compliance_hits['compliance_en'])}, "
-        f"banned_zh={len(compliance_hits['banned_zh'])}, "
-        f"unexpanded_var={len(compliance_hits['unexpanded_var'])}"
+        f"Actionable={summary['actionable_text_leaks_total']}, "
+        f"FalsePositives={summary['false_positive_text_leaks_total']}"
     )
-    print(f"Hardcoded_zh: {hc_total} entries, top10={hc_top10}")
+    print(f"1. Visible mission titles: {hp['visible_mission_titles']}")
+    print(f"2. Real compliance_en: {hp['real_compliance_en']['total']} (fp={hp['real_compliance_en']['filtered_false_positives']})")
+    print(f"3. Real unexpanded_var: {hp['real_unexpanded_var']['total']} (fp={hp['real_unexpanded_var']['filtered_valid_native_phrase_vars']})")
+    print(f"4. Other visible leaks: {hp['other_visible_leaks']['total']} {hp['other_visible_leaks']['by_tier']}")
+    print(f"   Top10: {hp['other_visible_leaks']['top10_files']}")
     return 0
 
 
