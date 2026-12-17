@@ -202,7 +202,7 @@ def extract_visible_nodes(path: Path, rel_posix: str) -> list[dict[str, Any]]:
         mission_info = None
 
     def add_entry(node_base: str, line_no: int, field: str, text: str) -> None:
-        if not text:
+        if text is None:
             return
         idx = path_occ[node_base]
         path_occ[node_base] += 1
@@ -280,7 +280,10 @@ def extract_visible_nodes(path: Path, rel_posix: str) -> list[dict[str, Any]]:
 
         if in_conv_block:
             if in_word_block:
-                add_entry(f"{root_prefix}/{translatable_key or 'word'}", line_no, translatable_key or "word", " ".join(toks))
+                if cur_root in ("phrase", "news") and len(toks) >= 2 and toks[-1].isdigit():
+                    add_entry(f"{root_prefix}/{translatable_key or 'word'}", line_no, translatable_key or "word", " ".join(toks[:-1]))
+                else:
+                    add_entry(f"{root_prefix}/{translatable_key or 'word'}", line_no, translatable_key or "word", " ".join(toks))
                 continue
             if head in ("label", "goto", "branch", "scene", "action", "apply", "condition",
                         "has", "not", "set", "clear", "event", "give", "take", "fail", "name"):
