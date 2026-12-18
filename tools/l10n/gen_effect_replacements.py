@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Generate sci-fi blue-white energy arc / micro-dust dissipation replacements
-for P0#4 blood-0.png..blood-6.png particles, plus a dark-background preview.
+"""Generate soft ice-cyan / pale blue-green harmless energy mist replacements
+for P0#4 blood-0.png..blood-6.png particles, respecting the original frames'
+centroids, expansion radii, and soft cloud-to-ring dissipation feel.
+
+Also outputs:
+- ../state/blood_effect_preview.png (top/bottom 7-frame comparison montage)
+- ../state/blood_effect_anim.gif (side-by-side looping 7-frame animation)
 """
 
 from __future__ import annotations
@@ -10,94 +15,149 @@ import math
 import random
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SRC_EFFECT_DIR = REPO_ROOT / "images" / "effect"
 DST_EFFECT_DIR = REPO_ROOT / "localization" / "zh_images" / "effect"
 DEFAULT_PREVIEW = REPO_ROOT.parent / "state" / "blood_effect_preview.png"
+DEFAULT_ANIM = REPO_ROOT.parent / "state" / "blood_effect_anim.gif"
+
+# Per-frame spatial specs derived from original blood-0..6.png centroids & radii:
+# (cx, cy, core_radius, outer_radius, max_alpha, ring_weight, aspect_y)
+FRAME_SPECS: list[tuple[float, float, float, float, float, float, float]] = [
+    (27.4, 18.1, 6.2, 11.5, 178.0, 0.00, 1.45),  # 0: elongated upper-center puff
+    (28.9, 20.3, 5.4, 8.8,  172.0, 0.00, 1.00),  # 1: compact soft orb
+    (29.7, 29.9, 7.0, 11.8, 190.0, 0.00, 0.95),  # 2: centered soft mist cluster
+    (28.0, 31.0, 8.2, 13.8, 178.0, 0.10, 1.00),  # 3: expanding soft cloud
+    (29.5, 28.1, 6.5, 19.5, 158.0, 0.48, 1.05),  # 4: core + diffuse outer wisps
+    (29.2, 31.0, 0.0, 22.0, 68.0,  0.88, 1.00),  # 5: soft annular mist ring
+    (29.3, 29.7, 0.0, 23.0, 42.0,  0.95, 1.00),  # 6: faint wide ring dissipation
+]
 
 
-def generate_energy_dissipation_frame(size: tuple[int, int], frame_idx: int, total_frames: int) -> Image.Image:
-    """Create one RGBA frame of blue-white energy arc & micro-dust dissipation."""
-    w, h = size
-    cx, cy = w / 2.0, h / 2.0
-    t = frame_idx / max(1, total_frames - 1)  # 0.0 -> 1.0
-    rng = random.Random(4200 + frame_idx * 137)
+def _make_mist_field(
+    w: int,
+    h: int,
+    frame_idx: int,
+    rng: random.Random,
+) -> np.ndarray:
+    """Build a normalized [0, 1] organic mist density field using multi-layer
+    Gaussian-blurred puffs and fine micro-dust (no hard lines or sparks).
+    """
+    cx, cy, core_r, outer_r, _, ring_w, aspect_y = FRAME_SPECS[frame_idx]
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
 
-    # Work at 2x supersampling for smooth arcs and particles, then downsample.
-    scale = 2
-    sw, sh = w * scale, h * scale
-    scx, scy = cx * scale, cy * scale
-    base = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
-    glow_layer = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    dx = xs - cx
+    dy = (ys - cy) / max(0.5, aspect_y)
+    dist = np.sqrt(dx * dx + dy * dy)
 
-    draw = ImageDraw.Draw(base)
-    gdraw = ImageDraw.Draw(glow_layer)
+    field = np.zeros((h, w), dtype=np.float32)
 
-    # Overall fade envelope: bright burst early, soft dissipation late.
-    fade = max(0.08, (1.0 - t) ** 1.15)
-    max_r = min(sw, sh) * 0.44
+    # 1. Soft central / core mist (strong in frames 0..4, fades out in 5..6)
+    if core_r > 0.1:
+        core_blob = np.exp(-0.5 * (dist / (core_r * 0.72)) ** 2)
+        field += core_blob * (1.0 - 0.55 * ring_w)
 
-    # 1. Central energy flash / expanding shock ring
-    if t < 0.7:
-        ring_r = (0.14 + t * 0.55) * max_r
-        ring_alpha = int(170 * (1.0 - t / 0.7) * fade)
-        bbox = [scx - ring_r, scy - ring_r, scx + ring_r, scy + ring_r]
-        gdraw.ellipse(bbox, outline=(120, 210, 255, ring_alpha), width=max(2, int(4 * (1.0 - t))))
-
-    if t < 0.45:
-        core_r = (0.18 * (1.0 - t / 0.45) + 0.05) * max_r
-        core_alpha = int(220 * (1.0 - t / 0.45))
-        gdraw.ellipse(
-            [scx - core_r, scy - core_r, scx + core_r, scy + core_r],
-            fill=(220, 245, 255, core_alpha),
-        )
-
-    # 2. Electric arc filaments radiating outward
-    num_arcs = max(2, int(7 - t * 4))
-    for i in range(num_arcs):
-        angle = (2.0 * math.pi * i / num_arcs) + rng.uniform(-0.35, 0.35) + t * 0.25
-        start_r = max_r * (0.08 + t * 0.30)
-        end_r = max_r * (0.42 + t * 0.52) * rng.uniform(0.75, 1.05)
-        steps = 4
-        pts: list[tuple[float, float]] = []
-        for s in range(steps + 1):
-            frac = s / steps
-            r = start_r + (end_r - start_r) * frac
-            jitter = rng.uniform(-0.22, 0.22) * (1.0 - abs(frac - 0.5))
-            a = angle + jitter
-            pts.append((scx + math.cos(a) * r, scy + math.sin(a) * r))
-
-        arc_alpha = int(235 * fade * rng.uniform(0.75, 1.0))
-        gdraw.line(pts, fill=(90, 195, 255, arc_alpha), width=4)
-        draw.line(pts, fill=(235, 250, 255, arc_alpha), width=2)
-
-    # 3. Micro-dust / ionized particles dispersing outward
-    num_particles = int(26 + t * 14)
-    for _ in range(num_particles):
+    # 2. Organic overlapping mist puffs (drawn on supersampled layer & blurred)
+    puff_img = Image.new("L", (w * 2, h * 2), 0)
+    pdraw = ImageDraw.Draw(puff_img)
+    num_puffs = 10 + frame_idx * 3
+    for _ in range(num_puffs):
         angle = rng.uniform(0.0, 2.0 * math.pi)
-        dist = max_r * (0.12 + 0.82 * (t ** 0.75)) * rng.uniform(0.25, 1.05)
-        px = scx + math.cos(angle) * dist
-        py = scy + math.sin(angle) * dist
-        pr = rng.uniform(1.0, 2.8) * (1.0 - 0.35 * t)
-        p_alpha = int(240 * fade * rng.uniform(0.45, 1.0))
-        # Mix of ice-blue and pure white-cyan sparks
-        if rng.random() < 0.45:
-            color = (235, 248, 255, p_alpha)
+        if ring_w > 0.4:
+            # Concentrate puffs into a soft annulus
+            r = rng.gauss(outer_r * 0.72, outer_r * 0.22)
         else:
-            color = (110, 205, 255, p_alpha)
-        draw.ellipse([px - pr, py - pr, px + pr, py + pr], fill=color)
-        gdraw.ellipse([px - pr * 1.8, py - pr * 1.8, px + pr * 1.8, py + pr * 1.8], fill=(80, 180, 255, p_alpha // 2))
+            r = rng.uniform(0.0, outer_r * 0.75)
+        px = (cx + math.cos(angle) * r) * 2.0
+        py = (cy + math.sin(angle) * r * aspect_y) * 2.0
+        pr = rng.uniform(3.5, 7.5 + frame_idx * 0.8) * 2.0
+        val = int(rng.uniform(70, 175))
+        pdraw.ellipse([px - pr, py - pr, px + pr, py + pr], fill=val)
 
-    # Soften glow layer and composite
-    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(radius=2.2))
-    combined = Image.alpha_composite(glow_layer, base)
-    return combined.resize(size, Image.Resampling.LANCZOS)
+    blur_r = 4.5 + frame_idx * 0.9
+    puff_blurred = puff_img.filter(ImageFilter.GaussianBlur(radius=blur_r)).resize(
+        (w, h), Image.Resampling.BILINEAR
+    )
+    puff_arr = np.asarray(puff_blurred, dtype=np.float32) / 255.0
+    field += puff_arr * (0.65 + 0.45 * ring_w)
+
+    # 3. Annular ring envelope for late frames (4..6)
+    if ring_w > 0.05:
+        ring_center = outer_r * 0.72
+        ring_sigma = max(3.5, outer_r * 0.28)
+        ring_env = np.exp(-0.5 * ((dist - ring_center) / ring_sigma) ** 2)
+        field = field * (1.0 - ring_w * 0.55) + ring_env * ring_w * 0.85
+
+    # 4. Subtle fine micro-dust texture (softly blurred, never sharp dots)
+    dust_img = Image.new("L", (w * 2, h * 2), 0)
+    ddraw = ImageDraw.Draw(dust_img)
+    num_dust = 22 + frame_idx * 6
+    for _ in range(num_dust):
+        angle = rng.uniform(0.0, 2.0 * math.pi)
+        if ring_w > 0.5:
+            r = rng.gauss(outer_r * 0.75, outer_r * 0.26)
+        else:
+            r = rng.uniform(0.1 * outer_r, outer_r * 1.05)
+        px = (cx + math.cos(angle) * r) * 2.0
+        py = (cy + math.sin(angle) * r * aspect_y) * 2.0
+        pr = rng.uniform(1.2, 2.6) * 2.0
+        ddraw.ellipse([px - pr, py - pr, px + pr, py + pr], fill=int(rng.uniform(80, 180)))
+
+    dust_blurred = dust_img.filter(ImageFilter.GaussianBlur(radius=2.0)).resize(
+        (w, h), Image.Resampling.BILINEAR
+    )
+    dust_arr = np.asarray(dust_blurred, dtype=np.float32) / 255.0
+    field += dust_arr * (0.18 + 0.20 * ring_w)
+
+    # Smooth radial edge falloff so nothing clips at the 60x60 border
+    edge_falloff = np.exp(-0.5 * (dist / max(8.0, outer_r * 1.15)) ** 4)
+    field *= edge_falloff
+
+    # Smooth low-frequency organic modulation (gentle wispy variation)
+    noise = rng.random()
+    _ = noise
+    np_rng = np.random.default_rng(7100 + frame_idx * 53)
+    wisp = Image.fromarray(
+        (np_rng.uniform(0.55, 1.0, size=(h, w)) * 255).astype(np.uint8), mode="L"
+    ).filter(ImageFilter.GaussianBlur(radius=2.8))
+    wisp_arr = np.asarray(wisp, dtype=np.float32) / 255.0
+    field *= (0.72 + 0.38 * wisp_arr)
+
+    peak = float(field.max())
+    if peak > 1e-5:
+        field /= peak
+    return np.clip(field, 0.0, 1.0)
+
+
+def generate_energy_mist_frame(size: tuple[int, int], frame_idx: int) -> Image.Image:
+    """Create one RGBA frame of soft ice-cyan / pale blue-green energy mist."""
+    w, h = size
+    rng = random.Random(5200 + frame_idx * 139)
+    _, _, _, _, max_alpha, _, _ = FRAME_SPECS[frame_idx]
+
+    density = _make_mist_field(w, h, frame_idx, rng)
+    alpha = np.clip(density * max_alpha, 0.0, 255.0)
+
+    # Color ramp: soft pale cyan-green outer mist -> bright ice-cyan core (zero red blood hue)
+    t = np.power(density, 0.85)
+    r = 65.0 + 115.0 * (t ** 1.6)    # 65 -> 180 (kept cool, never reddish)
+    g = 195.0 + 53.0 * t             # 195 -> 248 (icy cyan-green)
+    b = 220.0 + 35.0 * t             # 220 -> 255 (cool ice blue)
+
+    rgba = np.dstack([
+        np.clip(r, 0, 255),
+        np.clip(g, 0, 255),
+        np.clip(b, 0, 255),
+        alpha,
+    ]).astype(np.uint8)
+    return Image.fromarray(rgba, mode="RGBA")
 
 
 def build_preview_montage(frames_orig: list[Image.Image], frames_new: list[Image.Image], out_path: Path) -> None:
-    """Create a dark-background side-by-side / top-bottom comparison montage."""
+    """Create a dark-background top/bottom comparison montage."""
     cell_w, cell_h = 76, 82
     pad = 12
     cols = len(frames_orig)
@@ -107,16 +167,15 @@ def build_preview_montage(frames_orig: list[Image.Image], frames_new: list[Image
     canvas = Image.new("RGBA", (width, height), (11, 14, 23, 255))
     draw = ImageDraw.Draw(canvas)
 
-    draw.text((pad, 6), "Top: Original blood-0..6 | Bottom: New Blue-White Energy Arcs", fill=(200, 220, 240, 255))
+    draw.text((pad, 6), "Top: Original blood-0..6 | Bottom: New Soft Ice-Cyan Energy Mist", fill=(200, 225, 240, 255))
 
     for idx, (orig, new) in enumerate(zip(frames_orig, frames_new)):
         x = pad + idx * cell_w
         y_orig = 26
         y_new = 26 + cell_h + pad
 
-        # Subtle cell borders
         draw.rectangle([x, y_orig, x + cell_w - 4, y_orig + cell_h - 4], outline=(40, 48, 70, 255))
-        draw.rectangle([x, y_new, x + cell_w - 4, y_new + cell_h - 4], outline=(40, 75, 110, 255))
+        draw.rectangle([x, y_new, x + cell_w - 4, y_new + cell_h - 4], outline=(40, 85, 110, 255))
 
         ox = x + (cell_w - 4 - orig.width) // 2
         oy = y_orig + (cell_h - 4 - orig.height) // 2 - 4
@@ -126,15 +185,57 @@ def build_preview_montage(frames_orig: list[Image.Image], frames_new: list[Image
         nx = x + (cell_w - 4 - new.width) // 2
         ny = y_new + (cell_h - 4 - new.height) // 2 - 4
         canvas.alpha_composite(new.convert("RGBA"), (nx, ny))
-        draw.text((x + 4, y_new + cell_h - 18), f"new-{idx}", fill=(130, 210, 255, 255))
+        draw.text((x + 4, y_new + cell_h - 18), f"new-{idx}", fill=(120, 225, 240, 255))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     canvas.convert("RGB").save(out_path, format="PNG")
 
 
+def build_animation_gif(frames_orig: list[Image.Image], frames_new: list[Image.Image], out_path: Path) -> None:
+    """Create a looping 7-frame side-by-side GIF (left: original, right: new cyan mist)."""
+    scale = 3
+    box_w = frames_orig[0].width * scale
+    box_h = frames_orig[0].height * scale
+    pad = 16
+    header_h = 26
+    footer_h = 22
+    w = pad * 3 + box_w * 2
+    h = header_h + box_h + footer_h + pad
+
+    gif_frames: list[Image.Image] = []
+    for idx, (orig, new) in enumerate(zip(frames_orig, frames_new)):
+        canvas = Image.new("RGBA", (w, h), (10, 13, 22, 255))
+        draw = ImageDraw.Draw(canvas)
+
+        draw.text((pad, 6), "Original", fill=(210, 140, 140, 255))
+        draw.text((pad * 2 + box_w, 6), "New (Ice-Cyan Mist)", fill=(120, 230, 245, 255))
+
+        draw.rectangle([pad - 1, header_h - 1, pad + box_w, header_h + box_h], outline=(45, 52, 72, 255))
+        draw.rectangle([pad * 2 + box_w - 1, header_h - 1, pad * 2 + box_w * 2, header_h + box_h], outline=(40, 90, 115, 255))
+
+        orig_s = orig.convert("RGBA").resize((box_w, box_h), Image.Resampling.LANCZOS)
+        new_s = new.convert("RGBA").resize((box_w, box_h), Image.Resampling.LANCZOS)
+        canvas.alpha_composite(orig_s, (pad, header_h))
+        canvas.alpha_composite(new_s, (pad * 2 + box_w, header_h))
+
+        draw.text((pad, header_h + box_h + 6), f"Frame {idx}/6", fill=(180, 195, 215, 255))
+        gif_frames.append(canvas.convert("P", palette=Image.Palette.ADAPTIVE, colors=256))
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    gif_frames[0].save(
+        out_path,
+        save_all=True,
+        append_images=gif_frames[1:],
+        duration=160,
+        loop=0,
+        optimize=False,
+    )
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate sci-fi energy arc replacements for blood-0..6.png")
-    parser.add_argument("--preview", type=Path, default=DEFAULT_PREVIEW, help="Output path for dark-bg comparison PNG")
+    parser = argparse.ArgumentParser(description="Generate soft ice-cyan mist replacements for blood-0..6.png")
+    parser.add_argument("--preview", type=Path, default=DEFAULT_PREVIEW, help="Output path for comparison PNG")
+    parser.add_argument("--anim", type=Path, default=DEFAULT_ANIM, help="Output path for looping comparison GIF")
     args = parser.parse_args()
 
     DST_EFFECT_DIR.mkdir(parents=True, exist_ok=True)
@@ -153,7 +254,7 @@ def main() -> int:
             mode = im.mode
         frames_orig.append(orig)
 
-        new_im = generate_energy_dissipation_frame(size, i, total)
+        new_im = generate_energy_mist_frame(size, i)
         out_path = DST_EFFECT_DIR / f"blood-{i}.png"
         new_im.save(out_path, format="PNG")
         frames_new.append(new_im)
@@ -161,6 +262,8 @@ def main() -> int:
 
     build_preview_montage(frames_orig, frames_new, args.preview)
     print(f"Preview montage saved to: {args.preview}")
+    build_animation_gif(frames_orig, frames_new, args.anim)
+    print(f"Animation GIF saved to: {args.anim}")
     return 0
 
 
