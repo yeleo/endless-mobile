@@ -369,21 +369,43 @@ bool LoadPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 
 		if (!data.empty())
 		{
+			// Strip UTF-8 BOM if present.
+			if (data.size() >= 3 && static_cast<unsigned char>(data[0]) == 0xEF
+				&& static_cast<unsigned char>(data[1]) == 0xBB && static_cast<unsigned char>(data[2]) == 0xBF)
+			{
+				data.erase(0, 3);
+			}
 			// Validate the file, and load the pilot name
 			std::stringstream data_in(data);
 			DataFile imported(data_in);
 			// DataFile won't fail, even if being fed arbitrary garbage. Validate
 			// this file by checking for some specific keys
-			std::set<std::string> expected_keys{"pilot","date","system","planet","playtime"};
+			std::set<std::string> expected_keys{"pilot","date","system","planet"};
 			std::string pilot_name;
 			for (auto& node: imported)
 			{
 				expected_keys.erase(node.Token(0));
-				if (node.Token(0) == "pilot")
+				if (node.Token(0) == "pilot" && node.Size() >= 2)
 				{
-					pilot_name = node.Token(1) + " " + node.Token(2);
+					pilot_name = node.Token(1);
+					if (node.Size() >= 3 && !node.Token(2).empty())
+						pilot_name += " " + node.Token(2);
 				}
 			}
+			// Sanitize pilot_name for filesystem safety and snapshot delimiter ('~').
+			for (char &ch : pilot_name)
+			{
+				if (ch == '/' || ch == '\\' || ch == ':' || ch == '*' || ch == '?'
+					|| ch == '"' || ch == '<' || ch == '>' || ch == '|' || ch == '~')
+					ch = '_';
+			}
+			while (!pilot_name.empty() && pilot_name.front() == ' ')
+				pilot_name.erase(pilot_name.begin());
+			while (!pilot_name.empty() && pilot_name.back() == ' ')
+				pilot_name.pop_back();
+			if (pilot_name.empty())
+				pilot_name = "Imported Pilot";
+
 			if (expected_keys.empty())
 			{
 				// looks good. lets write it.
@@ -395,7 +417,30 @@ bool LoadPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 					++idx;
 				}
 				Files::Write(path, data);
-				UpdateLists();
+				if (Files::Exists(path))
+				{
+					const std::string importedFile = Files::Name(path);
+					selectedPilot.reset();
+					selectedFile.clear();
+					UpdateLists();
+					for (const auto &pilot : pilots)
+					{
+						if (pilot->HasFile(importedFile))
+						{
+							selectedPilot = pilot;
+							selectedFile = importedFile;
+							loadedInfo.Load(path);
+							break;
+						}
+					}
+					GetUI().Push(DialogPanel::Info(
+						"Save file imported successfully."));
+				}
+				else
+				{
+					GetUI().Push(DialogPanel::Info(
+						"Failed to write the imported save file."));
+				}
 			}
 			else
 			{

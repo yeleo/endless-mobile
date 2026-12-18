@@ -206,12 +206,18 @@ def render_save(
     visited_planets: list[str],
     conditions: list[str] | None = None,
 ) -> str:
+    pilot_parts = pilot.split(" ", 1)
+    if len(pilot_parts) == 2:
+        pilot_line = f"pilot {_quote_if_needed(pilot_parts[0])} {_quote_if_needed(pilot_parts[1])}"
+    else:
+        pilot_line = f"pilot {_quote_if_needed(pilot)} Debug"
     lines: list[str] = [
-        f"pilot {_quote_if_needed(pilot)}",
+        pilot_line,
         "date 16 11 3013",
         f"system {_quote_if_needed(system_name)}",
         f"planet {_quote_if_needed(planet_name)}",
         "clearance",
+        "playtime 0",
     ]
     for model, cname, add_jd in ships_spec:
         # Ship lines are indented by 0 in top-level save (build_ship_block uses 1 leading tab; strip 1 tab)
@@ -328,7 +334,7 @@ def main() -> int:
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     saves = {
-        "01_Rich_Explorer.txt": render_save(
+        "Rich Explorer.txt": render_save(
             catalog=catalog,
             pilot="Rich Explorer",
             system_name="Sol",
@@ -338,7 +344,7 @@ def main() -> int:
             visited_systems=human_systems,
             visited_planets=human_planets,
         ),
-        "02_FW_And_Compliance.txt": render_save(
+        "FW Compliance.txt": render_save(
             catalog=catalog,
             pilot="FW Compliance",
             system_name="Alcyone",
@@ -349,7 +355,7 @@ def main() -> int:
             visited_planets=["Freedom", "Clink", "Skillet", "Foundry", "Earth", "Wayfarer"],
             conditions=["Pookie, Part 2: done"],
         ),
-        "03_Alien_Tour.txt": render_save(
+        "Alien Tour.txt": render_save(
             catalog=catalog,
             pilot="Alien Tour",
             system_name="Ya Hai",
@@ -359,7 +365,7 @@ def main() -> int:
             visited_systems=alien_systems + ["Sol"],
             visited_planets=alien_planets + ["Earth"],
         ),
-        "04_Fleet_Combat.txt": render_save(
+        "Fleet Commander.txt": render_save(
             catalog=catalog,
             pilot="Fleet Commander",
             system_name="Tarazed",
@@ -390,20 +396,20 @@ def main() -> int:
     readme = """# Endless Sky Mobile (《沧茫星穹》) 真机直跳调试存档使用说明
 
 ## 存档清单
-1. `01_Rich_Explorer.txt`: 5亿信用点 + Bactrian 旗舰（含 Jump Drive）+ 人类全星区已探索（测星图中文标签、UI 宽度、船坞/装备店）。
-2. `02_FW_And_Compliance.txt`: 停靠于 Freedom（可直接去太空港触发 `Pookie, Part 3` 合规改写支线），旗舰配 Jump Drive，南下 Sargas/Clink 可触发自由世界序章 `Pact Recon 0`。
-3. `03_Alien_Tour.txt`: 停靠于 Hai 星区 Ya Hai / Greenwater，已标记 Hai / Remnant / Wanderer / Coalition / Korath 关键星系（10 分钟跃迁验收异星文本与显示名）。
-4. `04_Fleet_Combat.txt`: 1 艘 Bactrian 旗舰 + 6 艘护航舰（2x Leviathan, 2x Falcon, 2x Osprey），专门真机实测 `additional.command.buttons.radial` 环状舰队指令按钮与团战流畅度。
+1. `Rich Explorer.txt`: 5亿信用点 + Bactrian 旗舰（含 Jump Drive）+ 人类全星区已探索（测星图中文标签、UI 宽度、船坞/装备店）。
+2. `FW Compliance.txt`: 停靠于 Freedom（可直接去太空港触发 `Pookie, Part 3` 合规改写支线），旗舰配 Jump Drive，南下 Sargas/Clink 可触发自由世界序章 `Pact Recon 0`。
+3. `Alien Tour.txt`: 停靠于 Hai 星区 Ya Hai / Greenwater，已标记 Hai / Remnant / Wanderer / Coalition / Korath 关键星系（10 分钟跃迁验收异星文本与显示名）。
+4. `Fleet Commander.txt`: 1 艘 Bactrian 旗舰 + 6 艘护航舰（2x Leviathan, 2x Falcon, 2x Osprey），专门真机实测 `additional.command.buttons.radial` 环状舰队指令按钮与团战流畅度。
 
-## Android 导入方法（ADB 或文件管理器）
-1. 通过 ADB 推送到应用私有存档目录（包名以实际安装为准，通常为 `io.github.endlessmobile` 或 `com.endlesssky.mobile`）：
+## Android 导入方法（游戏内导入 / ADB / 文件管理器）
+1. **推荐（游戏内导入）**：在主菜单进入「读取存档」界面，点击左下角「导入」按钮，在系统文件选择器中直接选取上述任意 `.txt` 存档文件即可自动导入并刷新列表。
+2. **ADB 推送**（包名以实际安装为准，通常为 `com.github.thewierdnut.endless_mobile`）：
    ```powershell
-   adb push 01_Rich_Explorer.txt /sdcard/Android/data/<package_name>/files/saves/
-   adb push 02_FW_And_Compliance.txt /sdcard/Android/data/<package_name>/files/saves/
-   adb push 03_Alien_Tour.txt /sdcard/Android/data/<package_name>/files/saves/
-   adb push 04_Fleet_Combat.txt /sdcard/Android/data/<package_name>/files/saves/
+   adb push "Rich Explorer.txt" /sdcard/Android/data/com.github.thewierdnut.endless_mobile/files/saves/
+   adb push "FW Compliance.txt" /sdcard/Android/data/com.github.thewierdnut.endless_mobile/files/saves/
+   adb push "Alien Tour.txt" /sdcard/Android/data/com.github.thewierdnut.endless_mobile/files/saves/
+   adb push "Fleet Commander.txt" /sdcard/Android/data/com.github.thewierdnut.endless_mobile/files/saves/
    ```
-2. 或在手机文件管理器中将 `.txt` 复制到 `Android/data/<package_name>/files/saves/` 后重启游戏，在「读取存档」界面即可看到对应驾驶员存档。
 """
     (args.out_dir / "README.txt").write_text(readme, encoding="utf-8")
 

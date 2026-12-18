@@ -81,28 +81,75 @@ public class ESActivity extends SDLActivity
         startActivityForResult(intent, SAVE_FILE);
     }
 
+    private String getDisplayName(Uri uri)
+    {
+        if (uri == null)
+            return "";
+        String name = null;
+        if ("content".equals(uri.getScheme()))
+        {
+            Cursor cursor = null;
+            try
+            {
+                cursor = getContext().getContentResolver().query(uri, null, null, null, null);
+                if (cursor != null && cursor.moveToFirst())
+                {
+                    int idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                    if (idx >= 0)
+                        name = cursor.getString(idx);
+                }
+            }
+            catch (Exception ignored)
+            {
+            }
+            finally
+            {
+                if (cursor != null)
+                    cursor.close();
+            }
+        }
+        if (name == null || name.isEmpty())
+        {
+            name = uri.getPath();
+            if (name != null)
+            {
+                int cut = name.lastIndexOf('/');
+                if (cut != -1)
+                    name = name.substring(cut + 1);
+            }
+        }
+        return name != null ? name : "";
+    }
+
     // Call to request a file using an intent
     protected byte[] getFile(String prompt, String mime_type)
     {
-        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
-        intent.setType(mime_type);
+        if (mime_type == null || mime_type.isEmpty() || "text/plain".equals(mime_type))
+        {
+            intent.setType("*/*");
+            intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"text/plain", "application/octet-stream"});
+        }
+        else
+        {
+            intent.setType(mime_type);
+        }
         loaded_file_content = null;
         synchronized(load_file_lock)
         {
             load_file_lock[0] = 0;
-            startActivityForResult(Intent.createChooser(intent, prompt), GET_FILE);
-            //startActivityForResult(intent, GET_FILE);
-            // wait until intent finishes
             try
             {
+                startActivityForResult(intent, GET_FILE);
                 while (0 == load_file_lock[0])
                 {
                     load_file_lock.wait();
                 }
             }
-            catch(InterruptedException e)
+            catch(Exception e)
             {
+                Log.e("SDL-Debug", "Failed to open file picker", e);
                 return null;
             }
         }
@@ -161,33 +208,41 @@ public class ESActivity extends SDLActivity
         }
         else if(requestCode == GET_FILE)
         {
-            if (resultCode == Activity.RESULT_OK)
+            try
             {
-                Uri uri = data.getData();
-                try
+                if (resultCode == Activity.RESULT_OK && data != null && data.getData() != null)
                 {
-                    InputStream input = getContext().getContentResolver().openInputStream(uri);
-                    ByteArrayOutputStream bs = new ByteArrayOutputStream();
-                    byte[] buffer = new byte[4096];
-                    int n = 0;
-                    while ((n = input.read(buffer)) != -1)
+                    Uri uri = data.getData();
+                    String displayName = getDisplayName(uri);
+                    try (InputStream input = getContext().getContentResolver().openInputStream(uri))
                     {
-                        bs.write(buffer, 0, n);
+                        if (input == null)
+                            throw new IOException("无法打开文件流");
+                        ByteArrayOutputStream bs = new ByteArrayOutputStream();
+                        byte[] buffer = new byte[4096];
+                        int n = 0;
+                        while ((n = input.read(buffer)) != -1)
+                        {
+                            bs.write(buffer, 0, n);
+                        }
+                        loaded_file_content = bs.toByteArray();
                     }
-                    loaded_file_content = bs.toByteArray();
-                    input.close();
-                }
-                catch(IOException e)
-                {
-                    loaded_file_content = null;
-                    Toast.makeText(this, "无法打开文件 " + uri.getEncodedPath(), Toast.LENGTH_SHORT).show();
+                    catch(Exception e)
+                    {
+                        loaded_file_content = null;
+                        Log.e("SDL-Debug", "Failed to read selected file: " + displayName, e);
+                        Toast.makeText(this, "无法读取文件：" + (displayName.isEmpty() ? uri.getEncodedPath() : displayName), Toast.LENGTH_SHORT).show();
+                    }
                 }
             }
-            // unblock the getFile function
-            synchronized(load_file_lock)
+            finally
             {
-                load_file_lock[0] = 1;
-                load_file_lock.notify();
+                // Always unblock the getFile function to prevent deadlocking the SDL thread.
+                synchronized(load_file_lock)
+                {
+                    load_file_lock[0] = 1;
+                    load_file_lock.notifyAll();
+                }
             }
         }
         else if(requestCode == UNZIP_PLUGIN)

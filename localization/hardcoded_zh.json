@@ -3834,6 +3834,18 @@
       "line": "\t\tbox.title = \"Endless Sky: Error\";",
       "zh": "\t\tbox.title = \"沧茫星穹：运行错误\";",
       "count": 1
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\t\t\t\"Save file imported successfully.\"));",
+      "zh": "\t\t\t\t\t\t\"存档导入成功。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/LoadPanel.cpp",
+      "line": "\t\t\t\t\t\t\"Failed to write the imported save file.\"));",
+      "zh": "\t\t\t\t\t\t\"写入导入的存档文件失败。\"));",
+      "count": 1
     }
   ]
 }
