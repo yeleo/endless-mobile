@@ -16,6 +16,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "ConversationPanel.h"
 
 #include "text/Alignment.h"
+#ifdef __ANDROID__
+#include "AndroidTextInput.h"
+#endif
 #include "audio/Audio.h"
 #include "BoardingPanel.h"
 #include "text/Clipboard.h"
@@ -43,6 +46,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "image/SpriteSet.h"
 #include "shader/SpriteShader.h"
 #include "UI.h"
+#include "text/Utf8.h"
 #include <SDL2/SDL_keyboard.h>
 
 #include <array>
@@ -188,16 +192,34 @@ void ConversationPanel::Draw()
 			if(side != choice)
 			{
 				AddZone(Rectangle(center, fieldSize), [this, side](){
+					this->ClickName(side);
+#ifdef __ANDROID__
+					size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
+					const string &currentName = (side ? firstName : lastName);
+					const string &otherName = (side ? lastName : firstName);
+					int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
+					AndroidTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes);
+#else
 					SDL_StartTextInput(); // trigger the keyboard if needed
-					this->ClickName(side); });
+#endif
+				});
 				continue;
 			}
 			else
 			{
 				// If they click in the field that *is* selected, pop up the
 				// keyboard
-				AddZone(Rectangle(center, fieldSize), [](){
-					SDL_StartTextInput(); });
+				AddZone(Rectangle(center, fieldSize), [this, side](){
+#ifdef __ANDROID__
+					size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
+					const string &currentName = (side ? firstName : lastName);
+					const string &otherName = (side ? lastName : firstName);
+					int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
+					AndroidTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes);
+#else
+					SDL_StartTextInput();
+#endif
+				});
 			}
 
 			// Color selected text box, or flicker if user attempts an error.
@@ -311,20 +333,12 @@ bool ConversationPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comm
 		{
 			// Input handled by Clipboard.
 		}
-		else if(key >= ' ' && key <= '~')
+		else if(key >= ' ' && key <= '~' && !(mod & (KMOD_CTRL | KMOD_GUI)))
 		{
-			// Apply the shift or caps lock key.
-			char c = ((mod & KMOD_SHIFT) ? SHIFT[key] : key);
-			// Caps lock should shift letters, but not any other keys.
-			if((mod & KMOD_CAPS) && c >= 'a' && c <= 'z')
-				c += 'A' - 'a';
-			if(NameCharFilter(c) && (name.size() + otherName.size()) < maxSaveLength)
-				name += c;
-			else
-				flickerTime = 18;
+			// Printable characters are handled by TextInput.
 		}
 		else if((key == SDLK_DELETE || key == SDLK_BACKSPACE) && !name.empty())
-			name.erase(name.size() - 1);
+			name.erase(Utf8::CodePointStart(name, name.size() - 1));
 		else if(key == '\t' || ((key == SDLK_RETURN || key == SDLK_KP_ENTER) && otherName.empty()))
 		{
 			// One of the fields is blank. pop up the keyboard, and try again
@@ -383,6 +397,56 @@ bool ConversationPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comm
 		return false;
 
 	UI::PlaySound(sound);
+	return true;
+}
+
+
+
+bool ConversationPanel::TextInput(const string &text)
+{
+	if(node < 0 || !choices.empty())
+		return false;
+
+	string &name = (choice ? firstName : lastName);
+	string &otherName = (choice ? lastName : firstName);
+	size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
+	auto NameCharFilter = [](char32_t ch) -> bool { return Files::IsValidCharacter(ch) && ch != '~'; };
+
+	bool modified = false;
+	for(size_t pos = 0; pos < text.size(); )
+	{
+		size_t start = pos;
+		char32_t cp = Utf8::DecodeCodePoint(text, pos);
+		if(cp == 0xFFFFFFFF || cp < 0x20)
+			continue;
+		size_t len = (pos == string::npos ? text.size() : pos) - start;
+		if(len == 1 && !NameCharFilter(cp))
+		{
+			flickerTime = 18;
+			continue;
+		}
+		if(name.size() + otherName.size() + len <= maxSaveLength)
+		{
+			name.append(text, start, len);
+			modified = true;
+		}
+		else
+			flickerTime = 18;
+	}
+	return modified || !text.empty();
+}
+
+
+
+bool ConversationPanel::ReplaceText(const string &text)
+{
+	if(node < 0 || !choices.empty())
+		return false;
+
+	string &name = (choice ? firstName : lastName);
+	name.clear();
+	if(!text.empty())
+		TextInput(text);
 	return true;
 }
 

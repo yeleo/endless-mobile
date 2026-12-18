@@ -15,6 +15,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "DialogPanel.h"
 
+#ifdef __ANDROID__
+#include "AndroidTextInput.h"
+#endif
 #include "audio/Audio.h"
 #include "text/Clipboard.h"
 #include "Color.h"
@@ -36,6 +39,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "shader/SpriteShader.h"
 #include "TextArea.h"
 #include "UI.h"
+#include "text/Utf8.h"
 
 #include <cmath>
 #include <utility>
@@ -398,38 +402,14 @@ bool DialogPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
 	{
 		// Input handled by Clipboard.
 	}
-	else if((it != KEY_MAP.end() || (key >= ' ' && key <= '~')) && AcceptsInput() && !isCloseRequest)
+	else if((it != KEY_MAP.end() || (key >= ' ' && key <= '~')) && AcceptsInput() && !isCloseRequest
+			&& !(mod & (KMOD_CTRL | KMOD_GUI)))
 	{
-		int ascii = (it != KEY_MAP.end()) ? it->second : key;
-		char c = ((mod & KMOD_SHIFT) ? SHIFT[ascii] : ascii);
-		// Caps lock should shift letters, but not any other keys.
-		if((mod & KMOD_CAPS) && c >= 'a' && c <= 'z')
-			c += 'A' - 'a';
-
-		if(stringFun)
-		{
-			if(!filterCharFun || filterCharFun(input, c))
-				input += c;
-			else
-				Invalid();
-		}
-		else if(intFun || doubleFun)
-		{
-			// Numbers can start with a minus sign as their first character.
-			if((input.empty() && c == '-') || (c >= '0' && c <= '9'))
-				input += c;
-			// Doubles can contain a single decimal point.
-			else if(doubleFun && c == '.' && !std::count(input.begin(), input.end(), '.'))
-				input += c;
-			else
-				Invalid();
-		}
-
-		isOkDisabled = !ValidateInput();
+		// Printable characters are handled by TextInput.
 	}
 	else if((key == SDLK_DELETE || key == SDLK_BACKSPACE) && !input.empty())
 	{
-		input.erase(input.length() - 1);
+		input.erase(Utf8::CodePointStart(input, input.length() - 1));
 		isOkDisabled = !ValidateInput();
 	}
 	else if(key == SDLK_TAB)
@@ -447,9 +427,9 @@ bool DialogPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
 		if(activeButton > 1)
 			activeButton--;
 	}
-	else if(key == SDLK_RETURN || key == SDLK_KP_ENTER || key == SDLK_SPACE || isCloseRequest
+	else if(key == SDLK_RETURN || key == SDLK_KP_ENTER || (!AcceptsInput() && key == SDLK_SPACE) || isCloseRequest
 			|| (isMission && (key == 'a' || key == 'd'))
-			|| (numButtons == 3 && key == buttonThree.buttonKey))
+			|| (!AcceptsInput() && numButtons == 3 && key == buttonThree.buttonKey))
 	{
 		// Note: The key shortcuts only work when there is no stringFun defined, else they are being typed out.
 		if(key == 'a' || (!canCancel && isCloseRequest))
@@ -512,6 +492,90 @@ bool DialogPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
 
 
 
+bool DialogPanel::TextInput(const string &text)
+{
+	if(!AcceptsInput())
+		return false;
+
+	auto Invalid = [this]() {
+		flickerTime = 18;
+	};
+
+	bool modified = false;
+	for(size_t pos = 0; pos < text.size(); )
+	{
+		size_t start = pos;
+		char32_t cp = Utf8::DecodeCodePoint(text, pos);
+		if(cp == 0xFFFFFFFF || cp < 0x20)
+			continue;
+		size_t len = (pos == string::npos ? text.size() : pos) - start;
+		if(stringFun)
+		{
+			if(len == 1)
+			{
+				char c = static_cast<char>(cp);
+				if(!filterCharFun || filterCharFun(input, c))
+				{
+					input += c;
+					modified = true;
+				}
+				else
+					Invalid();
+			}
+			else
+			{
+				if(!filterCharFun || filterCharFun(input + string(len - 1, 'a'), 'a'))
+				{
+					input.append(text, start, len);
+					modified = true;
+				}
+				else
+					Invalid();
+			}
+		}
+		else if(intFun || doubleFun)
+		{
+			if(len == 1)
+			{
+				char c = static_cast<char>(cp);
+				if((input.empty() && c == '-') || (c >= '0' && c <= '9'))
+				{
+					input += c;
+					modified = true;
+				}
+				else if(doubleFun && c == '.' && !std::count(input.begin(), input.end(), '.'))
+				{
+					input += c;
+					modified = true;
+				}
+				else
+					Invalid();
+			}
+			else
+				Invalid();
+		}
+	}
+	if(modified)
+		isOkDisabled = !ValidateInput();
+	return modified || !text.empty();
+}
+
+
+
+bool DialogPanel::ReplaceText(const string &text)
+{
+	if(!AcceptsInput())
+		return false;
+
+	input.clear();
+	if(!text.empty())
+		TextInput(text);
+	isOkDisabled = !ValidateInput();
+	return true;
+}
+
+
+
 bool DialogPanel::Click(int x, int y, MouseButton button, int clicks)
 {
 	if(button != MouseButton::LEFT)
@@ -552,10 +616,14 @@ bool DialogPanel::Click(int x, int y, MouseButton button, int clicks)
 		}
 	}
 
-	if (hasInput)
+	if(hasInput)
 	{
+#ifdef __ANDROID__
+		AndroidTextInput::Open((intFun || doubleFun) ? "请输入数字" : "请输入内容", input, 0);
+#else
 		// Clicked on edit field. popup touchscreen keyboard if needed.
 		SDL_StartTextInput();
+#endif
 	}
 
 	return true;

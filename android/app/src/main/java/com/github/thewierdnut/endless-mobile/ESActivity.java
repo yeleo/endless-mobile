@@ -9,7 +9,22 @@ import java.io.BufferedInputStream;
 import android.net.Uri;
 import java.io.IOException;
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.os.Build;
+import android.text.InputFilter;
+import android.text.InputType;
+import android.text.Spanned;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import android.widget.Toast;
+import java.nio.charset.StandardCharsets;
 import java.io.ByteArrayOutputStream;
 import java.io.FileOutputStream;
 import java.io.File;
@@ -313,6 +328,124 @@ public class ESActivity extends SDLActivity
         }
     }
 
+    private native void nativeSubmitTextInput(String utf8Text);
+
+    public void openNativeTextInput(final String title, final String initialText, final int maxBytes)
+    {
+        runOnUiThread(new Runnable()
+        {
+            @Override
+            public void run()
+            {
+                if (isFinishing())
+                    return;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1 && isDestroyed())
+                    return;
+                if (activeTextDialog != null && activeTextDialog.isShowing())
+                    activeTextDialog.dismiss();
+
+                final EditText editText = new EditText(ESActivity.this);
+                editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+                editText.setSingleLine(true);
+                editText.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+
+                if (maxBytes > 0)
+                {
+                    editText.setFilters(new InputFilter[] {
+                        new InputFilter()
+                        {
+                            @Override
+                            public CharSequence filter(CharSequence source, int start, int end,
+                                Spanned dest, int dstart, int dend)
+                            {
+                                int keepBytes = maxBytes - (dest.toString().getBytes(StandardCharsets.UTF_8).length
+                                    - dest.subSequence(dstart, dend).toString().getBytes(StandardCharsets.UTF_8).length);
+                                if (keepBytes <= 0)
+                                    return "";
+                                String srcStr = source.subSequence(start, end).toString();
+                                if (srcStr.getBytes(StandardCharsets.UTF_8).length <= keepBytes)
+                                    return null;
+                                int outEnd = 0;
+                                int usedBytes = 0;
+                                while (outEnd < srcStr.length())
+                                {
+                                    int cp = srcStr.codePointAt(outEnd);
+                                    int charCount = Character.charCount(cp);
+                                    int cpBytes = srcStr.substring(outEnd, outEnd + charCount)
+                                        .getBytes(StandardCharsets.UTF_8).length;
+                                    if (usedBytes + cpBytes > keepBytes)
+                                        break;
+                                    usedBytes += cpBytes;
+                                    outEnd += charCount;
+                                }
+                                return srcStr.substring(0, outEnd);
+                            }
+                        }
+                    });
+                }
+
+                if (initialText != null)
+                {
+                    editText.setText(initialText);
+                    editText.setSelection(editText.getText().length());
+                }
+
+                FrameLayout container = new FrameLayout(ESActivity.this);
+                int padH = (int)(16 * getResources().getDisplayMetrics().density);
+                int padV = (int)(8 * getResources().getDisplayMetrics().density);
+                container.setPadding(padH, padV, padH, 0);
+                container.addView(editText);
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(ESActivity.this);
+                builder.setTitle(title != null ? title : "");
+                builder.setView(container);
+                builder.setPositiveButton("确定", new DialogInterface.OnClickListener()
+                {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which)
+                    {
+                        nativeSubmitTextInput(editText.getText().toString());
+                    }
+                });
+                builder.setNegativeButton("取消", null);
+
+                final AlertDialog dialog = builder.create();
+                activeTextDialog = dialog;
+
+                editText.setOnEditorActionListener(new TextView.OnEditorActionListener()
+                {
+                    @Override
+                    public boolean onEditorAction(TextView v, int actionId, KeyEvent event)
+                    {
+                        if (actionId == EditorInfo.IME_ACTION_DONE ||
+                            (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER
+                                && event.getAction() == KeyEvent.ACTION_DOWN))
+                        {
+                            nativeSubmitTextInput(editText.getText().toString());
+                            dialog.dismiss();
+                            return true;
+                        }
+                        return false;
+                    }
+                });
+
+                Window window = dialog.getWindow();
+                if (window != null)
+                {
+                    WindowManager.LayoutParams lp = window.getAttributes();
+                    lp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+                    lp.y = (int)(8 * getResources().getDisplayMetrics().density);
+                    window.setAttributes(lp);
+                    window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+                }
+
+                dialog.show();
+                editText.requestFocus();
+            }
+        });
+    }
+
+    AlertDialog activeTextDialog;
     byte[] save_file_content;
     byte[] loaded_file_content;
     int[] load_file_lock = new int[1];

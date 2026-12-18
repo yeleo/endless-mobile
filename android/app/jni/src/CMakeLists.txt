@@ -99,6 +99,7 @@ add_library(main SHARED
    ${CMAKE_SOURCE_DIR}/../../../source/AI.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/AlertLabel.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/AmmoDisplay.cpp
+   ${CMAKE_SOURCE_DIR}/../../../source/AndroidTextInput.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/Angle.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/Armament.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/AsteroidField.cpp

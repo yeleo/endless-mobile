@@ -130,6 +130,7 @@ protected:
 	virtual bool Release(int x, int y, MouseButton button);
 	virtual bool Scroll(double dx, double dy);
 	virtual bool TextInput(const std::string &text);
+	virtual bool ReplaceText(const std::string &text);
 	virtual bool FingerDown(int x, int y, int fid);
 	virtual bool FingerMove(int x, int y, int fid);
 	virtual bool FingerUp(int x, int y, int fid);
@@ -218,6 +219,7 @@ private:
 	bool DoRelease(int x, int y, MouseButton button);
 	bool DoScroll(double dx, double dy);
 	bool DoTextInput(const std::string &text);
+	bool DoReplaceText(const std::string &text);
 	bool DoFingerDown(int x, int y, int fid, int clicks);
 	bool DoFingerMove(int x, int y, double dx, double dy, int fid);
 	bool DoFingerUp(int x, int y, int fid);

@@ -22,6 +22,8 @@ target_sources(EndlessSkyLib PRIVATE
 	AlertLabel.h
 	AmmoDisplay.cpp
 	AmmoDisplay.h
+	AndroidTextInput.cpp
+	AndroidTextInput.h
 	Angle.cpp
 	Angle.h
 	Animate.h

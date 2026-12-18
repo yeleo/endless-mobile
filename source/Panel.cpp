@@ -441,6 +441,13 @@ bool Panel::TextInput(const string &text)
 
 
 
+bool Panel::ReplaceText(const string &text)
+{
+	return false;
+}
+
+
+
 void Panel::Resize()
 {
 }
@@ -749,7 +756,19 @@ bool Panel::DoTextInput(const string &text)
 		if(c->HasFocus())
 			return c->TextInput(text);
 	}
-	return Panel::TextInput(text);
+	return TextInput(text);
+}
+
+
+
+bool Panel::DoReplaceText(const string &text)
+{
+	for(auto &c : children)
+	{
+		if(c->HasFocus())
+			return c->ReplaceText(text);
+	}
+	return ReplaceText(text);
 }
 
 

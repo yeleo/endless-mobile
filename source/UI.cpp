@@ -16,6 +16,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "UI.h"
 
 #include "Angle.h"
+#ifdef __ANDROID__
+#include "AndroidTextInput.h"
+#endif
 #include "Color.h"
 #include "audio/Audio.h"
 #include "Command.h"
@@ -51,6 +54,11 @@ bool UI::Handle(const SDL_Event &event)
 	bool handled = false;
 	SDL_GameControllerAxis axisTriggered = SDL_CONTROLLER_AXIS_INVALID;
 	SDL_GameControllerAxis axisUnTriggered = SDL_CONTROLLER_AXIS_INVALID;
+#ifdef __ANDROID__
+	string androidText;
+	if(event.type == AndroidTextInput::EventID() && !AndroidTextInput::PopText(androidText))
+		return false;
+#endif
 
 	vector<shared_ptr<Panel>>::iterator it = stack.end();
 	while(it != stack.begin() && !handled)
@@ -132,6 +140,10 @@ bool UI::Handle(const SDL_Event &event)
 		}
 		else if(event.type == SDL_TEXTINPUT)
 			handled = (*it)->DoTextInput(event.text.text);
+#ifdef __ANDROID__
+		else if(event.type == AndroidTextInput::EventID())
+			handled = (*it)->DoReplaceText(androidText);
+#endif
 		else if(event.type == Command::EventID())
 		{
 			Command command(event);
