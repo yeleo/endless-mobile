@@ -20,6 +20,33 @@ WORKSPACE_ROOT = REPO_ROOT.parent
 FICTION_DIR = WORKSPACE_ROOT / "fiction"
 DEFAULT_INDEX_DIR = WORKSPACE_ROOT / "state" / "style_rag_index"
 
+# Curated core hard sci-fi whitelist (cold, cosmic, engineering-focused works;
+# excludes juvenile/satirical/fantasy/early-experimental pieces that skew tone).
+HARD_SCIFI_WHITELIST: frozenset[str] = frozenset({
+    "1999-2-微观尽头.txt",
+    "1999-3-宇宙坍缩.txt",
+    "1999-4-带上她的眼晴.txt",
+    "2000-1-地火.txt",
+    "2000-2-流浪地球.txt",
+    "2001-1-乡村教师.txt",
+    "2001-2-微纪元.txt",
+    "2001-5a-全频带阻塞干扰·中国版.txt",
+    "2001-5b-全频带阻塞干扰·俄罗斯版.txt",
+    "2002-3-中国太阳.txt",
+    "2002-5-朝闻道(爱因斯坦赤道).txt",
+    "2002-6-吞食者.txt",
+    "2003-3-地球大炮(深井).txt",
+    "2003-4-思想者.txt",
+    "2004-2-球状闪电.txt",
+    "2004-2-镜子.txt",
+    "2006-1-山.txt",
+    "2006-三体.txt",
+    "2008-三体2黑暗森林.txt",
+    "2010-3-时间移民.txt",
+    "2010-三体3死神永生.txt",
+    "2018-1-黄金原野.txt",
+})
+
 BOILERPLATE_RE = re.compile(
     r"(目录|版权所有|出版社|ISBN|字数[:：]|校对[:：]|排版[:：]|电子书|仅供试读|http://|https://|www\.|\.txt$)"
 )
@@ -170,8 +197,12 @@ def tag_chunk(text: str) -> list[str]:
     return tags
 
 
-def build_index(fiction_dir: Path, out_dir: Path) -> dict[str, Any]:
-    files = sorted(fiction_dir.rglob("*.txt"))
+def build_index(fiction_dir: Path, out_dir: Path, use_whitelist: bool = True) -> dict[str, Any]:
+    all_files = sorted(fiction_dir.rglob("*.txt"))
+    if use_whitelist:
+        files = [f for f in all_files if f.name in HARD_SCIFI_WHITELIST]
+    else:
+        files = all_files
     if not files:
         raise SystemExit(f"No .txt files found in {fiction_dir}")
 
@@ -251,6 +282,8 @@ def build_index(fiction_dir: Path, out_dir: Path) -> dict[str, Any]:
         json.dump(index_payload, fh, ensure_ascii=False)
 
     meta = {
+        "whitelist_enabled": use_whitelist,
+        "total_corpus_files": len(all_files),
         "source_files": len(files),
         "total_chunks": n_docs,
         "avg_char_len": round(sum(c["char_len"] for c in chunks) / max(1, n_docs), 1),
@@ -267,9 +300,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build offline BM25+TF-IDF index for fiction/ corpus")
     parser.add_argument("--fiction-dir", type=Path, default=FICTION_DIR)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_INDEX_DIR)
+    parser.add_argument(
+        "--no-whitelist",
+        action="store_true",
+        help="Disable hard sci-fi whitelist and index all fiction/*.txt files",
+    )
     args = parser.parse_args()
 
-    meta = build_index(args.fiction_dir, args.out_dir)
+    meta = build_index(args.fiction_dir, args.out_dir, use_whitelist=not args.no_whitelist)
     print(json.dumps(meta, ensure_ascii=False, indent=2))
     return 0
 
