@@ -19,6 +19,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "DataNode.h"
 #include "DataWriter.h"
 #include "GamePad.h"
+#include "text/DisplayLabel.h"
 #include "text/Format.h"
 
 #include "SDL.h"
@@ -144,7 +145,28 @@ string Command::ReplaceNamesWithKeys(const string &text)
 {
 	map<string, string> subs;
 	for(const auto &it : description)
-		subs['<' + it.second + '>'] = '"' + keyName[it.first] + '"';
+	{
+		const string &name = keyName[it.first];
+		if(!name.empty())
+			subs['<' + it.second + '>'] = '"' + name + '"';
+		else
+		{
+			string fallback;
+			if(it.first == MAP)
+				fallback = "右下角星图按钮";
+			else if(it.first == JUMP)
+				fallback = "右下角跃迁按钮";
+			else if(it.first == LAND)
+				fallback = "右下角着陆按钮";
+			else if(it.first == MENU)
+				fallback = "右下角菜单按钮";
+			else if(it.first == HELP)
+				fallback = "帮助按钮";
+			else
+				fallback = CjkDisplay::Label(it.second);
+			subs['<' + it.second + '>'] = "「" + fallback + "」";
+		}
+	}
 
 	return Format::Replace(text, subs);
 }

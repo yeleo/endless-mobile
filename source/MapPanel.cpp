@@ -1226,7 +1226,7 @@ void MapPanel::Find(const string &name)
 		const System &system = it.second;
 		if(system.IsValid() && !system.Inaccessible() && player.CanView(system))
 		{
-			int index = Format::Search(it.first, name);
+			int index = CjkDisplay::SearchObject("system", system.DisplayName(), name, it.first);
 			if(index >= 0 && index < bestIndex)
 			{
 				bestIndex = index;
@@ -1246,7 +1246,7 @@ void MapPanel::Find(const string &name)
 		const Planet &planet = it.second;
 		if(planet.IsValid() && player.CanView(*planet.GetSystem()))
 		{
-			int index = Format::Search(it.first, name);
+			int index = CjkDisplay::SearchObject("planet", planet.DisplayName(), name, it.first);
 			if(index >= 0 && index < bestIndex)
 			{
 				bestIndex = index;

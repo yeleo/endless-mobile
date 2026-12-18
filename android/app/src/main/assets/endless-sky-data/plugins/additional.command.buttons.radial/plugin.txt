@@ -1,5 +1,0 @@
-name "additional.command.buttons.radial"
-about "重构游戏界面右下角与左上角触控按键布局，新增环状快捷战术按键组并优化着陆界面视野，专为移动端触控操作设计。"
-authors 
-	"zuckung"
-version 1.0.30

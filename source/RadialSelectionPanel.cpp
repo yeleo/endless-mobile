@@ -29,6 +29,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include <SDL2/SDL.h>
+#include <unordered_map>
 
 
 namespace
@@ -64,6 +65,62 @@ namespace
 			a += 2 * PI;
 		}
 		return left <= a && a < right;
+	}
+
+	std::string ShortRadialLabel(const std::string &rawDescription)
+	{
+		std::string description = rawDescription;
+		if(description.compare(0, 7, "Fleet: ") == 0)
+			description = description.substr(7);
+		else if(description.compare(0, 9, "编队：") == 0 || description.compare(0, 9, "舰队：") == 0)
+			description = description.substr(9);
+
+		static const std::unordered_map<std::string, const char *> SHORT_LABELS = {
+			{"调出主菜单", "菜单"},
+			{"切换时间倍速", "倍速"},
+			{"战术暂停", "暂停"},
+			{"停船制动", "停船"},
+			{"查看指挥官与舰队档案", "档案"},
+			{"降落至行星 / 空间站", "着陆"},
+			{"对目标舰实施登舰接舷", "登船"},
+			{"调阅通信记录", "日志"},
+			{"向目标舰发出无线电呼叫", "呼叫"},
+			{"与选定星球通讯", "通讯"},
+			{"锁定最近小行星", "采矿"},
+			{"集火当前目标", "集火"},
+			{"向旗舰靠拢集结", "集结"},
+			{"原地待命", "驻守"},
+			{"打捞空间残骸", "打捞"},
+			{"切换弹药策略", "弹药"},
+			{"切换阵型", "阵型"},
+			{"发起舰队协同跃迁", "跃迁"},
+		};
+		auto it = SHORT_LABELS.find(description);
+		if(it != SHORT_LABELS.end())
+			return it->second;
+
+		// Fallback: up to 2 UTF-8 code points for multi-byte text, or first 2 non-space ASCII chars.
+		std::string result;
+		int count = 0;
+		for(size_t idx = 0; idx < description.size() && count < 2; )
+		{
+			unsigned char b = static_cast<unsigned char>(description[idx]);
+			size_t clen = 1;
+			if((b & 0xF8) == 0xF0) clen = 4;
+			else if((b & 0xF0) == 0xE0) clen = 3;
+			else if((b & 0xE0) == 0xC0) clen = 2;
+			if(idx + clen > description.size())
+				clen = 1;
+			if(clen == 1 && (b <= ' ' || b == ':' || b == '/'))
+			{
+				idx += clen;
+				continue;
+			}
+			result.append(description, idx, clen);
+			++count;
+			idx += clen;
+		}
+		return result.empty() ? "?" : result;
 	}
 }
 
@@ -362,7 +419,7 @@ void RadialSelectionPanel::Draw()
 		LineShader::Draw(m_position, m_cursor_pos, 1, *color);
 
 	const Font &font = FontSet::Get(18);
-	std::set<std::string> used_chars;
+	const Font &iconFont = FontSet::Get(14);
 
 	for(int i = 0; i < static_cast<int>(m_options.size()); ++i)
 	{
@@ -378,46 +435,16 @@ void RadialSelectionPanel::Draw()
 		}
 		else
 		{
-			// no icon. just draw a circle with the first letter of the command in it.
+			// No icon: draw a circle with a concise label (2 CJK chars or short prefix).
 			if(i == m_selected_idx)
-			{
 				RingShader::Draw(draw_position, 32, 28, *colorBright);
-			}
 			else
-			{
 				RingShader::Draw(draw_position, 32, 30, *color);
-			}
-			
-			std::string icon_label = "?";
 
-			// trim "Fleet: " / "编队：" off the front if it is present
-			std::string description = m_options[i].description;
-			if(description.substr(0, 7) == "Fleet: ")
-				description = description.substr(7);
-			else if(description.substr(0, 9) == "\xE7\xBC\x96\xE9\x98\x9F\xEF\xBC\x9A")
-				description = description.substr(9);
-
-			for(size_t idx = 0; idx < description.size(); )
-			{
-				unsigned char b = static_cast<unsigned char>(description[idx]);
-				size_t clen = 1;
-				if((b & 0xF8) == 0xF0) clen = 4;
-				else if((b & 0xF0) == 0xE0) clen = 3;
-				else if((b & 0xE0) == 0xC0) clen = 2;
-				if(idx + clen > description.size())
-					clen = 1;
-				auto result = used_chars.insert(description.substr(idx, clen));
-				if(result.second)
-				{
-					icon_label = *result.first;
-					break;
-				}
-				idx += clen;
-			}
-
-			float posx = draw_position.X() - font.Width(icon_label) / 2.0;
-			float posy = draw_position.Y() - font.Height() / 2.0;
-			font.DrawAliased(icon_label, posx, posy, i == m_selected_idx ? *colorBright : *color);
+			std::string icon_label = ShortRadialLabel(m_options[i].description);
+			float posx = draw_position.X() - iconFont.Width(icon_label) / 2.0;
+			float posy = draw_position.Y() - iconFont.Height() / 2.0;
+			iconFont.DrawAliased(icon_label, posx, posy, i == m_selected_idx ? *colorBright : *color);
 		}
 	}
 

@@ -1839,9 +1839,6 @@ tip "display label: genocidal maniac"
 tip "display label: compact_layout"
 	"紧凑触控布局（移动端）"
 
-tip "display label: additional.command.buttons.radial"
-	"移动端环状战术界面"
-
 tip "display label: too.many.asteroids"
 	"精简装饰小行星（性能减负）"
 

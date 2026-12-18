@@ -3,6 +3,7 @@
 #ifndef CJK_DISPLAY_LABEL_H_
 #define CJK_DISPLAY_LABEL_H_
 
+#include "Format.h"
 #include "../GameData.h"
 
 #include <string>
@@ -69,6 +70,26 @@ namespace CjkDisplay {
 		}
 
 		return text;
+	}
+
+	inline int SearchObject(const char *kind, const std::string &raw, const std::string &query,
+		const std::string &internalName = {})
+	{
+		int best = internalName.empty() ? -1 : Format::Search(internalName, query);
+		if(raw != internalName)
+		{
+			int rawIndex = Format::Search(raw, query);
+			if(rawIndex >= 0 && (best < 0 || rawIndex < best))
+				best = rawIndex;
+		}
+		std::string label = ObjectLabel(kind, raw);
+		if(label != raw && label != internalName)
+		{
+			int labelIndex = Format::Search(label, query);
+			if(labelIndex >= 0 && (best < 0 || labelIndex < best))
+				best = labelIndex;
+		}
+		return best;
 	}
 }
 
