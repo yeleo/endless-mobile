@@ -245,6 +245,9 @@ void Files::Init(const char *const *argv)
 
 	if(resources.empty())
 	{
+#ifdef __EMSCRIPTEN__
+		resources = "/";
+#else
 		// Find the path to the resource directory. This will depend on the
 		// operating system, and can be overridden by a command line argument.
 #ifdef ES_USE_SDL3
@@ -289,6 +292,7 @@ void Files::Init(const char *const *argv)
 		else if(IsParent(STANDARD_PATH, resources))
 			resources = STANDARD_PATH / RESOURCE_PATH;
 #endif
+#endif // !__EMSCRIPTEN__
 	}
 	// If the resources are not here, search in the directories containing this
 	// one. This allows, for example, a Mac app that does not actually have the
@@ -306,6 +310,10 @@ void Files::Init(const char *const *argv)
 
 	if(config.empty())
 	{
+#ifdef __EMSCRIPTEN__
+		config = "/saves";
+		CreateFolder(config);
+#else
 		// Create the directory for the saved games, preferences, etc., if necessary.
 		char *str = SDL_GetPrefPath(nullptr, "endless-sky");
 		if(!str)
@@ -329,6 +337,7 @@ void Files::Init(const char *const *argv)
 			CheckBug_104(old_path, config);
 		}
 #endif
+#endif // !__EMSCRIPTEN__
 	}
 
 	if(!Exists(config))

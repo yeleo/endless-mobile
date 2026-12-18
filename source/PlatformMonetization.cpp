@@ -15,20 +15,51 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "PlatformMonetization.h"
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
+
 
 
 namespace PlatformMonetization
 {
 	bool IsAvailable()
 	{
+#ifdef __EMSCRIPTEN__
+		return EM_ASM_INT({
+			return (typeof window !== 'undefined' && window.__esMinigameBridge && window.__esMinigameBridge.isAdAvailable()) ? 1 : 0;
+		}) != 0;
+#else
 		return false;
+#endif
 	}
 
 
 
-	void ShowRewardedAd(AdSlot /* slot */, std::function<void(bool)> callback)
+	void ShowRewardedAd(AdSlot slot, std::function<void(bool)> callback)
 	{
+#ifdef __EMSCRIPTEN__
+		auto *cbPtr = callback ? new std::function<void(bool)>(std::move(callback)) : nullptr;
+		EM_ASM({
+			var slotId = $0;
+			var cb = $1;
+			if (typeof window !== 'undefined' && window.__esMinigameBridge) {
+				window.__esMinigameBridge.showRewardedAd(slotId, function(ok) {
+					if (cb) {
+						// Fallback: invoke synchronous or queued callback hook if exported.
+						if (typeof Module !== 'undefined' && Module._esOnRewardedAdResult) {
+							Module._esOnRewardedAdResult(cb, ok ? 1 : 0);
+						}
+					}
+				});
+			}
+		}, static_cast<int>(slot), cbPtr);
+		if(!cbPtr)
+			return;
+#else
+		(void)slot;
 		if(callback)
 			callback(false);
+#endif
 	}
 }

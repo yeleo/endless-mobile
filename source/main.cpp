@@ -73,6 +73,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "TouchScreen.h"
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
+
 #ifdef _WIN32
 #define STRICT
 #define WIN32_LEAN_AND_MEAN
@@ -167,6 +171,23 @@ int main(int argc, char *argv[])
 	if(nWorkerThreads)
 		TaskQueue::SetWorkerThreadCount(nWorkerThreads);
 	printData = PrintData::IsPrintDataArgument(argv);
+#ifdef __EMSCRIPTEN__
+#ifndef ES_MINIGAME
+	EM_ASM({
+		try {
+			FS.mkdir('/saves');
+		} catch (e) {}
+		try {
+			FS.mount(IDBFS, {}, '/saves');
+			FS.syncfs(true, function(err) {
+				if (err) console.error('IDBFS initial sync error:', err);
+			});
+		} catch (e) {
+			console.warn('IDBFS mount skipped:', e);
+		}
+	});
+#endif
+#endif
 	Files::Init(argv);
 
 	Command::InitIcons(); // Mobile specific

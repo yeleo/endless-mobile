@@ -23,6 +23,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 using namespace std;
 
+#ifndef __EMSCRIPTEN__
 namespace {
 
 	// The main task queue used by the worker threads.
@@ -55,11 +56,13 @@ namespace {
 		vector<thread> threads;
 	} threads;
 }
+#endif // !__EMSCRIPTEN__
 
 
 
 void TaskQueue::SetWorkerThreadCount(uint64_t count)
 {
+#ifndef __EMSCRIPTEN__
 	if(count == 0 || threads.threads.size() == count)
 		return;
 
@@ -67,6 +70,9 @@ void TaskQueue::SetWorkerThreadCount(uint64_t count)
 	lock_guard<mutex> lock(asyncMutex);
 	shouldQuit = false;
 	new(&threads) WorkerThreads(count);
+#else
+	(void)count;
+#endif
 }
 
 
@@ -85,6 +91,28 @@ TaskQueue::~TaskQueue()
 // any main thread task that still need to be executed!
 shared_future<void> TaskQueue::Run(function<void()> asyncTask, function<void()> syncTask)
 {
+#ifdef __EMSCRIPTEN__
+	// In Emscripten, execute tasks synchronously on the calling thread.
+	if(asyncTask)
+	{
+		try {
+			asyncTask();
+		}
+		catch(...)
+		{
+			auto exception = current_exception();
+			syncTask = [exception] { rethrow_exception(exception); };
+		}
+	}
+	if(syncTask)
+	{
+		lock_guard<mutex> lock(syncMutex);
+		syncTasks.push(std::move(syncTask));
+	}
+	promise<void> p;
+	p.set_value();
+	return p.get_future().share();
+#else
 	shared_future<void> result;
 	{
 		lock_guard<mutex> lock(asyncMutex);
@@ -99,6 +127,7 @@ shared_future<void> TaskQueue::Run(function<void()> asyncTask, function<void()> 
 	}
 	asyncCondition.notify_one();
 	return result;
+#endif
 }
 
 
@@ -133,8 +162,12 @@ void TaskQueue::Wait()
 // Whether there are any outstanding async tasks left in this queue.
 bool TaskQueue::IsDone() const
 {
+#ifdef __EMSCRIPTEN__
+	return true;
+#else
 	lock_guard<mutex> lock(asyncMutex);
 	return futures.empty();
+#endif
 }
 
 
@@ -142,6 +175,7 @@ bool TaskQueue::IsDone() const
 // Thread entry point.
 void TaskQueue::ThreadLoop() noexcept
 {
+#ifndef __EMSCRIPTEN__
 	while(true)
 	{
 		unique_lock<mutex> lock(asyncMutex);
@@ -194,4 +228,5 @@ void TaskQueue::ThreadLoop() noexcept
 
 		asyncCondition.wait(lock, [] { return shouldQuit || !tasks.empty(); });
 	}
+#endif
 }

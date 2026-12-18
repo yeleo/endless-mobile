@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>沧茫星穹 V1.0</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #070b14; overflow: hidden; }
+    #canvas { display: block; width: 100vw; height: 100vh; }
+    #status { position: fixed; left: 16px; bottom: 16px; color: #9ecae8; font: 14px/1.4 sans-serif; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" oncontextmenu="event.preventDefault()"></canvas>
+  <div id="status">正在初始化《沧茫星穹》WASM 引擎...</div>
+  <script src="js/cdn_loader.js"></script>
+  <script src="js/minigame_adapter.js"></script>
+  <script>
+    var Module = {
+      canvas: document.getElementById('canvas'),
+      setStatus: function (text) {
+        var el = document.getElementById('status');
+        if (el) el.textContent = text || '';
+      }
+    };
+  </script>
+  {{{ SCRIPT }}}
+</body>
+</html>
