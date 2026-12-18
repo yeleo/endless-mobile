@@ -136,6 +136,26 @@ namespace {
 		{"alert volume", SoundCategory::ALERT}
 	};
 
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+	void SetMobileSfxVolume(double volume)
+	{
+		static const SoundCategory sfxCategories[] = {
+			SoundCategory::UI,
+			SoundCategory::ANTI_MISSILE,
+			SoundCategory::WEAPON,
+			SoundCategory::ENGINE,
+			SoundCategory::AFTERBURNER,
+			SoundCategory::JUMP,
+			SoundCategory::EXPLOSION,
+			SoundCategory::SCAN,
+			SoundCategory::ENVIRONMENT,
+			SoundCategory::ALERT
+		};
+		for(SoundCategory sfx : sfxCategories)
+			Audio::SetVolume(volume, sfx);
+	}
+#endif
+
 	// Control types
 	const string SHOW_KEYS = "Show Keys";
 	const string SHOW_GESTURES = "Show Gestures";
@@ -505,20 +525,7 @@ bool PreferencesPanel::FingerUp(int x, int y, int fid)
 #if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
 					if(category == SoundCategory::UI)
 					{
-						static const SoundCategory sfxCategories[] = {
-							SoundCategory::UI,
-							SoundCategory::ANTI_MISSILE,
-							SoundCategory::WEAPON,
-							SoundCategory::ENGINE,
-							SoundCategory::AFTERBURNER,
-							SoundCategory::JUMP,
-							SoundCategory::EXPLOSION,
-							SoundCategory::SCAN,
-							SoundCategory::ENVIRONMENT,
-							SoundCategory::ALERT
-						};
-						for(SoundCategory sfx : sfxCategories)
-							Audio::SetVolume(volume, sfx);
+						SetMobileSfxVolume(volume);
 						Audio::Play(Audio::Get("warder"), SoundCategory::UI);
 						return true;
 					}

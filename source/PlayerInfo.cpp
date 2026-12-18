@@ -4881,7 +4881,7 @@ void PlayerInfo::CreateMissions()
 void PlayerInfo::RefreshAvailableJobs()
 {
 	availableJobs.clear();
-	if(planet && !planet->GetPort().HasService(Port::ServicesType::JobBoard))
+	if(!planet || !planet->GetPort().HasService(Port::ServicesType::JobBoard))
 		return;
 
 	for(const auto &[name, mission] : GameData::Missions())

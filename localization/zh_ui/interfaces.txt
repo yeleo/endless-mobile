@@ -616,12 +616,13 @@ interface "load menu"
 		center 435 155
 		dimensions 90 30
 	active
-	visible if "gamerules unlocked"
+	visible if "!mobile minimal"
 	sprite "ui/wide button"
 		center 435 195
 	button g "规则[_g]"
 		center 435 195
 		dimensions 90 30
+	visible
 
 
 
@@ -924,7 +925,7 @@ interface "settings"
 		dimensions 90 30
 		color medium
 		hover bright
-	visible if "multiple settings pages"
+	visible if "!mobile minimal"
 	sprite "ui/dialog cancel"
 		center -115 210
 	active if "show next settings"
@@ -937,6 +938,7 @@ interface "settings"
 	button r "上一页[_r]"
 		center -210 210
 		dimensions 90 30
+	visible
 
 
 
