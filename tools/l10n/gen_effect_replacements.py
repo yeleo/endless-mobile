@@ -132,26 +132,34 @@ def _make_mist_field(
     return np.clip(field, 0.0, 1.0)
 
 
-def generate_energy_mist_frame(size: tuple[int, int], frame_idx: int) -> Image.Image:
-    """Create one RGBA frame of soft ice-cyan / pale blue-green energy mist."""
-    w, h = size
-    rng = random.Random(5200 + frame_idx * 139)
-    _, _, _, _, max_alpha, _, _ = FRAME_SPECS[frame_idx]
+def recolor_blood_to_teal(orig: Image.Image) -> Image.Image:
+    """Recolor original blood-0..6.png pixel-by-pixel to bioluminescent Teal/Cyan.
 
-    density = _make_mist_field(w, h, frame_idx, rng)
-    alpha = np.clip(density * max_alpha, 0.0, 255.0)
+    Preserves 100% of the original Alpha channel, pixel grain, droplet
+    silhouette, and 7-frame splash shape while completely removing the red hue.
+    """
+    arr = np.asarray(orig.convert("RGBA"), dtype=np.float32)
+    r = arr[:, :, 0]
+    g = arr[:, :, 1]
+    b = arr[:, :, 2]
+    a = arr[:, :, 3]
 
-    # Color ramp: soft pale cyan-green outer mist -> bright ice-cyan core (zero red blood hue)
-    t = np.power(density, 0.85)
-    r = 65.0 + 115.0 * (t ** 1.6)    # 65 -> 180 (kept cool, never reddish)
-    g = 195.0 + 53.0 * t             # 195 -> 248 (icy cyan-green)
-    b = 220.0 + 35.0 * t             # 220 -> 255 (cool ice blue)
+    # Perceived luminance + max-channel intensity so dark crimson droplets keep
+    # crisp contrast and bright highlights stay luminous in space.
+    lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0
+    val = np.maximum(np.maximum(r, g), b) / 255.0
+    intensity = np.clip(0.35 * lum + 0.65 * val, 0.0, 1.0)
+
+    # Bioluminescent Teal / Cyan ramp (zero red blood hue)
+    new_r = 255.0 * np.clip(0.14 * intensity + 0.28 * (intensity ** 2.2), 0.0, 1.0)
+    new_g = 255.0 * np.clip(0.88 * intensity + 0.10 * (intensity ** 1.4), 0.0, 1.0)
+    new_b = 255.0 * np.clip(0.95 * intensity + 0.08 * (intensity ** 1.2), 0.0, 1.0)
 
     rgba = np.dstack([
-        np.clip(r, 0, 255),
-        np.clip(g, 0, 255),
-        np.clip(b, 0, 255),
-        alpha,
+        np.clip(new_r, 0, 255),
+        np.clip(new_g, 0, 255),
+        np.clip(new_b, 0, 255),
+        np.clip(a, 0, 255),
     ]).astype(np.uint8)
     return Image.fromarray(rgba, mode="RGBA")
 
@@ -254,7 +262,7 @@ def main() -> int:
             mode = im.mode
         frames_orig.append(orig)
 
-        new_im = generate_energy_mist_frame(size, i)
+        new_im = recolor_blood_to_teal(orig)
         out_path = DST_EFFECT_DIR / f"blood-{i}.png"
         new_im.save(out_path, format="PNG")
         frames_new.append(new_im)

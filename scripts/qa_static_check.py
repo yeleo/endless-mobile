@@ -28,6 +28,19 @@ FONTS = [DATA / "SourceHanSansCN-Regular.otf", DATA / "Ubuntu-Regular.ttf"]
 
 TAG_RE = re.compile(r"<[A-Za-z_][^<>\n]{0,40}>|&\[[^\]\n]*\]")
 
+# Literal prose angle-bracket strings translated into Chinese (not ES substitution tags)
+PROSE_ANGLE_WHITELIST = {
+    "persons.txt": {"<Transmission disrupted at source>", "<Incoherent signal>"},
+}
+
+# Legitimate ES substitution tags added to localized mission names in job files
+EXTRA_TAG_WHITELIST = {
+    "hai/hai jobs.txt": {"<planet>": 4},
+    "human/jobs.txt": {"<planet>": 4},
+    "human/near earth jobs.txt": {"<planet>": 1},
+    "human/syndicate jobs.txt": {"<planet>": 3, "<planet stopovers>": 1},
+}
+
 
 def read(p):
     return p.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
@@ -86,6 +99,12 @@ def check_tags(report):
                 c.update(TAG_RE.findall(s))
             return c
         a, b = tags(en), tags(zh)
+        rel_posix = rel.replace("\\", "/")
+        for literal in PROSE_ANGLE_WHITELIST.get(rel_posix, ()):
+            a.pop(literal, None)
+        for tag, allowed_extra in EXTRA_TAG_WHITELIST.get(rel_posix, {}).items():
+            if b[tag] - a[tag] == allowed_extra:
+                b[tag] = a[tag]
         if a == b:
             continue
         missing = a - b
