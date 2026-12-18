@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "DelaunayTriangulation.h"
 #include "DialogPanel.h"
 #include "shader/FillShader.h"
+#include "text/DisplayLabel.h"
 #include "text/Format.h"
 #include "GameData.h"
 #include "GamePad.h"
@@ -520,7 +521,10 @@ bool Panel::DoHelp(const string &name, bool force) const
 		return false;
 
 	Preferences::Set(preference);
-	ui->Push(DialogPanel::Info(Format::Capitalize(name) + ":\n\n" + message));
+	string title = CjkDisplay::Label("help title: " + name);
+	if(title == "help title: " + name)
+		title = Format::Capitalize(name);
+	ui->Push(DialogPanel::Info(title + ":\n\n" + message));
 
 	return true;
 }

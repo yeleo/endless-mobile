@@ -3328,13 +3328,13 @@ interface "map: sales key"
 		color "map: sale marker: item stored"
 
 	visible if "is shipyards"
-	label "无造船厂",
+	label "无造船厂"
 		from 350 -72
 		align left
-	label "设有造船厂",
+	label "设有造船厂"
 		from 350 -52
 		align left
-	label "此港有售该舰型",
+	label "此港有售该舰型"
 		from 350 -32
 		align left
 	label "此港封存有舰只"
@@ -3342,13 +3342,13 @@ interface "map: sales key"
 		align left
 
 	visible if "is outfitters"
-	label "无整备库",
+	label "无整备库"
 		from 350 -72
 		align left
-	label "设有整备库",
+	label "设有整备库"
 		from 350 -52
 		align left
-	label "此港有售该装备",
+	label "此港有售该装备"
 		from 350 -32
 		align left
 	label "仓库封存装备"
@@ -3356,13 +3356,13 @@ interface "map: sales key"
 		align left
 
 	visible if "is outfitters w/ minerals"
-	label "无整备库",
+	label "无整备库"
 		from 350 -72
 		align left
-	label "设有整备库",
+	label "设有整备库"
 		from 350 -52
 		align left
-	label "可在此采掘",
+	label "可在此采掘"
 		from 350 -32
 		align left
 	label "仓库封存矿物"

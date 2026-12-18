@@ -44,7 +44,7 @@ SavedGame::SavedGame(const filesystem::path &path)
 
 SavedGame::SavedGame(const PlayerInfo &player)
 {
-	name = player.FirstName() + " " + player.LastName();
+	name = CjkDisplay::FormatPilotName(player.FirstName(), player.LastName());
 	date = player.GetDate().ToString();
 	if(player.GetSystem())
 		system = player.GetSystem()->DisplayName();
@@ -77,7 +77,7 @@ void SavedGame::Load(const filesystem::path &path)
 		const string &key = node.Token(0);
 		bool hasValue = node.Size() >= 2;
 		if(key == "pilot" && node.Size() >= 3)
-			name = node.Token(1) + " " + node.Token(2);
+			name = CjkDisplay::FormatPilotName(node.Token(1), node.Token(2));
 		else if(key == "date" && node.Size() >= 4)
 			date = Date(node.Value(1), node.Value(2), node.Value(3)).ToString();
 		else if(key == "system" && hasValue)

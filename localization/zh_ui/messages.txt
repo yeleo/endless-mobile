@@ -126,10 +126,10 @@ message "basics 1"
 	text `按 <View star map> 展开星图并选定目的星系，关闭星图后按 <Initiate hyperspace jump> 启动超空间跃迁；接近天体时按 <Land on planet / station> 执行着陆。`
 
 message "basics 2"
-	text `按 <Show main menu> 调出主菜单；各项控制键位可在“偏好设置”中查阅或调整。`
+	text `按 <Show main menu> 调出主菜单，可在“偏好设置”中调整系统设置与音频参数。`
 
 message "basics 3"
-	text `按 <Show help> 可随时重温当前提示。若需重置全部新手引导，请打开主菜单“偏好设置 -> 设置”，启用“重新激活首次帮助”。`
+	text `按 <Show help> 可随时重温当前提示。若需重置全部新手引导，请打开主菜单“偏好设置 -> 设置”，启用“重新激活首次航行引导”。`
 
 message "map received"
 	text "已接收周边星域星图数据。"

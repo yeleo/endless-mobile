@@ -1641,7 +1641,7 @@ void PreferencesPanel::DrawTooltips()
 
 void PreferencesPanel::Exit()
 {
-#ifndef __ANDROID__
+#if !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
 	if(Command::MENU.HasConflict() || !Command::MENU.HasBinding())
 	{
 		GetUI().Push(DialogPanel::Info("Menu keybind is not bound or has conflicts."));

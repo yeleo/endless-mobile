@@ -635,7 +635,7 @@ void PlayerInfoPanel::DrawPlayer(const Rectangle &bounds)
 	table.DrawAt(bounds.TopLeft() + Point(10., 8.));
 
 	CheckHover(table.GetRowBounds(), "player:");
-	table.DrawTruncatedPair("player:", dim, player.FirstName() + " " + player.LastName(),
+	table.DrawTruncatedPair("player:", dim, CjkDisplay::FormatPilotName(player.FirstName(), player.LastName()),
 		bright, Truncate::MIDDLE, true);
 	CheckHover(table.GetRowBounds(), "net worth:");
 	table.DrawTruncatedPair("net worth:", dim, Format::CreditString(player.Accounts().NetWorth()),

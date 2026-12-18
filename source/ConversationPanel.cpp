@@ -25,6 +25,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Color.h"
 #include "Command.h"
 #include "Conversation.h"
+#include "text/DisplayLabel.h"
 #include "text/DisplayText.h"
 #include "Endpoint.h"
 #include "Files.h"
@@ -357,7 +358,7 @@ bool ConversationPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comm
 		else if((key == SDLK_RETURN || key == SDLK_KP_ENTER) && !firstName.empty() && !lastName.empty())
 		{
 			// Display the name the player entered.
-			string name = "\t\tName: " + firstName + " " + lastName + ".\n";
+			string name = "\t\tName: " + CjkDisplay::FormatPilotName(firstName, lastName) + ".\n";
 			text.emplace_back(name);
 
 			player.SetName(firstName, lastName);

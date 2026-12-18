@@ -128,6 +128,26 @@ def run_structural_checks() -> list[str]:
     return errors
 
 
+def iter_txt_files() -> list[tuple[str, Path]]:
+    files: list[tuple[str, Path]] = []
+    for p in sorted(list(ZH_UI_DIR.glob("*.txt")) + list(ZH_DATA_DIR.rglob("*.txt"))):
+        files.append((p.relative_to(LOC_DIR).as_posix(), p))
+    plugins_root = REPO_ROOT / "android/app/src/main/assets/endless-sky-data/plugins"
+    for plugin_name in ("no.more.mereti.mines", "too.many.asteroids"):
+        pdir = plugins_root / plugin_name
+        if not pdir.is_dir():
+            continue
+        data_dir = pdir / "data"
+        if data_dir.is_dir():
+            for p in sorted(data_dir.rglob("*.txt")):
+                files.append((f"plugins/{plugin_name}/{p.relative_to(pdir).as_posix()}", p))
+        for meta in ("about.txt", "plugin.txt"):
+            mp = pdir / meta
+            if mp.is_file():
+                files.append((f"plugins/{plugin_name}/{meta}", mp))
+    return files
+
+
 def check_game_title() -> list[str]:
     issues: list[str] = []
     strings_xml = REPO_ROOT / "android/app/src/main/res/values/strings.xml"
@@ -158,8 +178,7 @@ def check_game_title() -> list[str]:
     if len(gw_entries) < 4:
         issues.append(f"hardcoded_zh.json: expected >=4 GameWindow.cpp entries for 沧茫星穹, found {len(gw_entries)}")
 
-    for p in sorted(list(ZH_UI_DIR.glob("*.txt")) + list(ZH_DATA_DIR.rglob("*.txt"))):
-        rel = p.relative_to(LOC_DIR).as_posix()
+    for rel, p in iter_txt_files():
         for ln, raw in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             if raw.lstrip().startswith("#"):
                 continue
@@ -169,8 +188,7 @@ def check_game_title() -> list[str]:
 
 
 def iter_localized_lines():
-    for p in sorted(list(ZH_UI_DIR.glob("*.txt")) + list(ZH_DATA_DIR.rglob("*.txt"))):
-        rel = p.relative_to(LOC_DIR).as_posix()
+    for rel, p in iter_txt_files():
         lines = p.read_text(encoding="utf-8").splitlines()
         for ln, raw in enumerate(lines, 1):
             if not raw.strip() or raw.lstrip().startswith("#"):
@@ -218,8 +236,7 @@ def check_quotes_and_glyphs() -> dict[str, list[str]]:
     cjk_re = re.compile(r"[\u4e00-\u9fff]")
     trad_re = re.compile(f"[{TRADITIONAL_VARIANT_CHARS}]")
 
-    for p in sorted(list(ZH_UI_DIR.glob("*.txt")) + list(ZH_DATA_DIR.rglob("*.txt"))):
-        rel = p.relative_to(LOC_DIR).as_posix()
+    for rel, p in iter_txt_files():
         lines = p.read_text(encoding="utf-8").splitlines()
         in_word = False
         word_indent = -1

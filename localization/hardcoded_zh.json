@@ -81,8 +81,8 @@
     },
     {
       "file": "source/PlayerInfoPanel.cpp",
-      "line": "\ttable.DrawTruncatedPair(\"player:\", dim, player.FirstName() + \" \" + player.LastName(),",
-      "zh": "\ttable.DrawTruncatedPair(\"指挥官：\", dim, player.FirstName() + \" \" + player.LastName(),"
+      "line": "\ttable.DrawTruncatedPair(\"player:\", dim, CjkDisplay::FormatPilotName(player.FirstName(), player.LastName()),",
+      "zh": "\ttable.DrawTruncatedPair(\"指挥官：\", dim, CjkDisplay::FormatPilotName(player.FirstName(), player.LastName()),"
     },
     {
       "file": "source/PlayerInfoPanel.cpp",
@@ -2040,8 +2040,8 @@
     },
     {
       "file": "source/ConversationPanel.cpp",
-      "line": "\t\t\tstring name = \"\\t\\tName: \" + firstName + \" \" + lastName + \".\\n\";",
-      "zh": "\t\t\tstring name = \"\\t\\t姓名：\" + firstName + \" \" + lastName + \"。\\n\";"
+      "line": "\t\t\tstring name = \"\\t\\tName: \" + CjkDisplay::FormatPilotName(firstName, lastName) + \".\\n\";",
+      "zh": "\t\t\tstring name = \"\\t\\t姓名：\" + CjkDisplay::FormatPilotName(firstName, lastName) + \"。\\n\";"
     },
     {
       "file": "source/Ship.cpp",
@@ -3875,6 +3875,24 @@
       "file": "source/LoadPanel.cpp",
       "line": "\t\t\t\t\t\t\"Failed to write the imported save file.\"));",
       "zh": "\t\t\t\t\t\t\"写入导入的存档文件失败。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/Mission.cpp",
+      "line": "\t\t\t\tui->Push(DialogPanel::Info(\"This is a stop for one of your missions, but you have left a ship behind.\"));",
+      "zh": "\t\t\t\tui->Push(DialogPanel::Info(\"此地是你某项任务的途经停靠点，但你还有一艘随行舰船掉队未至。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/PilotProfile.cpp",
+      "line": "\t\tui->Push(DialogPanel::Info(\"Deleting pilot files failed.\"));",
+      "zh": "\t\t\tui->Push(DialogPanel::Info(\"删除驾驶员存档文件失败。\"));",
+      "count": 1
+    },
+    {
+      "file": "source/ShipInfoPanel.cpp",
+      "line": "\t\tGetUI().Push(DialogPanel::Info(\"This outfit cannot be jettisoned while it is installed.\"));",
+      "zh": "\t\tGetUI().Push(DialogPanel::Info(\"该装备当前处于已装配状态，无法直接抛弃。\"));",
       "count": 1
     }
   ]

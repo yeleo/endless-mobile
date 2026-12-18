@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "audio/Audio.h"
 #include "Command.h"
 #include "Files.h"
+#include "text/DisplayLabel.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
@@ -159,7 +160,7 @@ void MenuPanel::Draw()
 			info.SetCondition("no pilot loaded");
 		else
 			info.SetCondition("pilot dead");
-		info.SetString("pilot", player.FirstName() + " " + player.LastName());
+		info.SetString("pilot", CjkDisplay::FormatPilotName(player.FirstName(), player.LastName()));
 		info.SetString("ship", "You have died.");
 	}
 	else
@@ -271,7 +272,9 @@ bool MenuPanel::Click(int x, int y, MouseButton button, int clicks)
 	{
 		if(clicks == 1)
 		{
-#ifdef ENDLESS_SKY_VERSION
+#ifdef GAME_DISPLAY_VERSION
+			SDL_SetClipboardText(GAME_DISPLAY_VERSION);
+#elif defined(ENDLESS_SKY_VERSION)
 			SDL_SetClipboardText(ENDLESS_SKY_VERSION);
 #endif
 		}

@@ -47,8 +47,8 @@ using namespace std;
 
 namespace {
 #if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-	// Strip keyboard shortcut suffixes like [X] or [_X] from mobile button labels.
-	string StripShortcutTags(string text)
+	// Strip keyboard shortcut suffixes like [X] or [_X] from mobile labels.
+	string StripShortcutTags(string text, bool requireUnderscore)
 	{
 		auto isAsciiAlnum = [](char c) {
 			return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9');
@@ -57,8 +57,14 @@ namespace {
 		while((pos = text.find('[', pos)) != string::npos)
 		{
 			size_t idx = pos + 1;
-			if(idx < text.size() && text[idx] == '_')
+			const bool hasUnderscore = (idx < text.size() && text[idx] == '_');
+			if(hasUnderscore)
 				++idx;
+			else if(requireUnderscore)
+			{
+				++pos;
+				continue;
+			}
 			if(idx + 1 < text.size() && isAsciiAlnum(text[idx]) && text[idx + 1] == ']')
 			{
 				text.erase(pos, idx + 2 - pos);
@@ -679,8 +685,8 @@ string Interface::TextElement::GetString(const Information &info) const
 {
 	string result = isDynamic ? info.GetString(str) : str;
 #if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-	if(buttonKey != 0 || command != Command::NONE)
-		result = StripShortcutTags(std::move(result));
+	const bool isButton = (buttonKey != 0 || command != Command::NONE);
+	result = StripShortcutTags(std::move(result), !isButton);
 #endif
 	return result;
 }

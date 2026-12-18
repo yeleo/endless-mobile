@@ -1,4 +1,3 @@
 too.many.asteroids
 author:
-	zuckung 
-	https://github.com/zuckung/endless-sky-plugins
+	zuckung

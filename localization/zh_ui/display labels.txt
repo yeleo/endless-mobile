@@ -811,10 +811,10 @@ tip "display label: visual"
 	"视觉提示"
 
 tip "display label: when firing"
-	"开火时显示"
+	"仅开火时"
 
 tip "display label: when free"
-	"空闲时自动"
+	"免费时自动"
 
 tip "display label: when jumping"
 	"跃迁前显示"
@@ -1937,3 +1937,123 @@ tip "display label: tracker capacity:"
 
 tip "display label: typhoon capacity:"
 	"台风鱼雷弹舱容量："
+
+tip "display label: help title: bank"
+	"星际银行"
+
+tip "display label: help title: bank advanced"
+	"星际银行（进阶）"
+
+tip "display label: help title: dead"
+	"舰船损毁"
+
+tip "display label: help title: disabled"
+	"舰船瘫痪"
+
+tip "display label: help title: hiring"
+	"舰员招募"
+
+tip "display label: help title: jobs"
+	"任务委托"
+
+tip "display label: help title: lost 1"
+	"航行指引"
+
+tip "display label: help title: lost 2"
+	"航行指引"
+
+tip "display label: help title: lost 3"
+	"深空迷航"
+
+tip "display label: help title: lost 4"
+	"星海启航"
+
+tip "display label: help title: lost 5"
+	"深空静谧"
+
+tip "display label: help title: lost 6"
+	"虚空禅意"
+
+tip "display label: help title: lost 7"
+	"群星低语"
+
+tip "display label: help title: map"
+	"全息星图"
+
+tip "display label: help title: map advanced"
+	"全息星图（进阶）"
+
+tip "display label: help title: map advanced ports"
+	"星港视图"
+
+tip "display label: help title: map advanced shops"
+	"星图商店视图"
+
+tip "display label: help title: map advanced stars"
+	"恒星光谱视图"
+
+tip "display label: help title: map advanced danger"
+	"星域威胁评估"
+
+tip "display label: help title: multiple ships"
+	"多舰编队"
+
+tip "display label: help title: shop with multiple ships"
+	"编队批量选舰"
+
+tip "display label: help title: player info"
+	"指挥官档案"
+
+tip "display label: help title: fleet management"
+	"舰队管理"
+
+tip "display label: help title: ship info"
+	"舰船信息"
+
+tip "display label: help title: multiple ship controls"
+	"护航编队指挥"
+
+tip "display label: help title: fleet asteroid mining"
+	"编队小行星采矿"
+
+tip "display label: help title: fleet asteroid mining shortcuts"
+	"小行星采矿快捷操作"
+
+tip "display label: help title: fleet harvest tutorial"
+	"编队打捞引导"
+
+tip "display label: help title: fighters transfer cargo"
+	"战机自动转运物资"
+
+tip "display label: help title: try out fighters transfer cargo"
+	"启用战机转运物资"
+
+tip "display label: help title: navigation"
+	"航行指引"
+
+tip "display label: help title: outfitter"
+	"舰装整备库"
+
+tip "display label: help title: shipyard"
+	"造船厂"
+
+tip "display label: help title: cargo management"
+	"货舱与装备调配"
+
+tip "display label: help title: uninstalling and storage"
+	"装备拆装与仓储"
+
+tip "display label: help title: outfitter with multiple ships"
+	"编队批量整备"
+
+tip "display label: help title: stranded"
+	"燃料耗尽"
+
+tip "display label: help title: trading"
+	"星际贸易"
+
+tip "display label: help title: friendly disabled"
+	"救援瘫痪友舰"
+
+tip "display label: help title: control ship with mouse"
+	"鼠标引导航向"

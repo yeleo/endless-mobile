@@ -129,6 +129,24 @@ namespace CjkDisplay {
 		}
 		return best;
 	}
+
+	inline std::string FormatPilotName(const std::string &first, const std::string &last)
+	{
+		if(first.empty())
+			return last;
+		if(last.empty())
+			return first;
+		auto hasNonAscii = [](const std::string &s)
+		{
+			for(unsigned char c : s)
+				if(c >= 0x80)
+					return true;
+			return false;
+		};
+		if(hasNonAscii(first) || hasNonAscii(last))
+			return last + first;
+		return first + " " + last;
+	}
 }
 
 #endif
