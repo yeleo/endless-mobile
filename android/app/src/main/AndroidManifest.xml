@@ -3,7 +3,6 @@
      com.gamemaker.game
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.github.thewierdnut.endless_mobile"
     android:installLocation="auto">
 
     <!-- OpenGL ES 3.0 -->

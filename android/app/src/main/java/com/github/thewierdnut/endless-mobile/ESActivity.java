@@ -349,39 +349,70 @@ public class ESActivity extends SDLActivity
                 editText.setSingleLine(true);
                 editText.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
 
-                if (maxBytes > 0)
+                InputFilter surrogateFilter = new InputFilter()
                 {
-                    editText.setFilters(new InputFilter[] {
-                        new InputFilter()
+                    @Override
+                    public CharSequence filter(CharSequence source, int start, int end,
+                        Spanned dest, int dstart, int dend)
+                    {
+                        boolean hasSurrogate = false;
+                        for (int i = start; i < end; ++i)
                         {
-                            @Override
-                            public CharSequence filter(CharSequence source, int start, int end,
-                                Spanned dest, int dstart, int dend)
+                            if (Character.isSurrogate(source.charAt(i)))
                             {
-                                int keepBytes = maxBytes - (dest.toString().getBytes(StandardCharsets.UTF_8).length
-                                    - dest.subSequence(dstart, dend).toString().getBytes(StandardCharsets.UTF_8).length);
-                                if (keepBytes <= 0)
-                                    return "";
-                                String srcStr = source.subSequence(start, end).toString();
-                                if (srcStr.getBytes(StandardCharsets.UTF_8).length <= keepBytes)
-                                    return null;
-                                int outEnd = 0;
-                                int usedBytes = 0;
-                                while (outEnd < srcStr.length())
-                                {
-                                    int cp = srcStr.codePointAt(outEnd);
-                                    int charCount = Character.charCount(cp);
-                                    int cpBytes = srcStr.substring(outEnd, outEnd + charCount)
-                                        .getBytes(StandardCharsets.UTF_8).length;
-                                    if (usedBytes + cpBytes > keepBytes)
-                                        break;
-                                    usedBytes += cpBytes;
-                                    outEnd += charCount;
-                                }
-                                return srcStr.substring(0, outEnd);
+                                hasSurrogate = true;
+                                break;
                             }
                         }
-                    });
+                        if (!hasSurrogate)
+                            return null;
+                        StringBuilder sb = new StringBuilder(end - start);
+                        for (int i = start; i < end; ++i)
+                        {
+                            char c = source.charAt(i);
+                            if (!Character.isSurrogate(c))
+                                sb.append(c);
+                        }
+                        return sb.toString();
+                    }
+                };
+
+                if (maxBytes > 0)
+                {
+                    InputFilter maxBytesFilter = new InputFilter()
+                    {
+                        @Override
+                        public CharSequence filter(CharSequence source, int start, int end,
+                            Spanned dest, int dstart, int dend)
+                        {
+                            int keepBytes = maxBytes - (dest.toString().getBytes(StandardCharsets.UTF_8).length
+                                - dest.subSequence(dstart, dend).toString().getBytes(StandardCharsets.UTF_8).length);
+                            if (keepBytes <= 0)
+                                return "";
+                            String srcStr = source.subSequence(start, end).toString();
+                            if (srcStr.getBytes(StandardCharsets.UTF_8).length <= keepBytes)
+                                return null;
+                            int outEnd = 0;
+                            int usedBytes = 0;
+                            while (outEnd < srcStr.length())
+                            {
+                                int cp = srcStr.codePointAt(outEnd);
+                                int charCount = Character.charCount(cp);
+                                int cpBytes = srcStr.substring(outEnd, outEnd + charCount)
+                                    .getBytes(StandardCharsets.UTF_8).length;
+                                if (usedBytes + cpBytes > keepBytes)
+                                    break;
+                                usedBytes += cpBytes;
+                                outEnd += charCount;
+                            }
+                            return srcStr.substring(0, outEnd);
+                        }
+                    };
+                    editText.setFilters(new InputFilter[] { surrogateFilter, maxBytesFilter });
+                }
+                else
+                {
+                    editText.setFilters(new InputFilter[] { surrogateFilter });
                 }
 
                 if (initialText != null)

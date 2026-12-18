@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.0)
+project(endless_mobile)
 
 # Strip the debug flags, as there isn't a great way to debug on a device,
 # and we have the option to build and debug on the host machine anyways. The

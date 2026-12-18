@@ -1,25 +1,45 @@
 mkdir -p dependencies
 cd dependencies 
 
-echo "Downloading libjpeg-turbo"
-curl -Lo libjpeg-turbo.tar.gz https://downloads.sourceforge.net/project/libjpeg-turbo/2.1.3/libjpeg-turbo-2.1.3.tar.gz
-echo "467b310903832b033fe56cd37720d1b73a6a3bd0171dbf6ff0b620385f4f76d0  libjpeg-turbo.tar.gz" | sha256sum -c - || exit
-tar xzf libjpeg-turbo.tar.gz -C ../jni/src
+fetch_dep() {
+  local name="$1"
+  local archive="$2"
+  local url="$3"
+  local sha256="$4"
+  local extracted_dir="$5"
 
-echo "Downloading libpng"
-curl -Lo libpng.tar.gz https://download.sourceforge.net/libpng/libpng-1.6.37.tar.gz
-echo "daeb2620d829575513e35fecc83f0d3791a620b9b93d800b763542ece9390fb4  libpng.tar.gz" | sha256sum -c - || exit
-tar xzf libpng.tar.gz -C ../jni/src
+  if [ -d "../jni/src/${extracted_dir}" ]; then
+    echo "${extracted_dir} already exists, skipping"
+    return 0
+  fi
 
-echo "Downloading SDL2"
-curl -Lo SDL2.tar.gz https://www.libsdl.org/release/SDL2-2.0.20.tar.gz
-echo "c56aba1d7b5b0e7e999e4a7698c70b63a3394ff9704b5f6e1c57e0c16f04dd06  SDL2.tar.gz" | sha256sum -c - || exit
-tar xzf SDL2.tar.gz -C ../jni/src
+  if [ ! -f "${archive}" ] || ! echo "${sha256}  ${archive}" | sha256sum -c -; then
+    echo "Downloading ${name}"
+    curl -Lo "${archive}" "${url}"
+    echo "${sha256}  ${archive}" | sha256sum -c - || exit 1
+  fi
+  tar xzf "${archive}" -C ../jni/src
+}
 
-echo "Downloading FreeType"
-curl -Lo freetype.tar.gz https://downloads.sourceforge.net/project/freetype/freetype2/2.13.2/freetype-2.13.2.tar.gz
-echo "1ac27e16c134a7f2ccea177faba19801131116fd682efc1f5737037c5db224b5  freetype.tar.gz" | sha256sum -c - || exit
-tar xzf freetype.tar.gz -C ../jni/src
+fetch_dep "libjpeg-turbo" "libjpeg-turbo.tar.gz" \
+  "https://downloads.sourceforge.net/project/libjpeg-turbo/2.1.3/libjpeg-turbo-2.1.3.tar.gz" \
+  "467b310903832b033fe56cd37720d1b73a6a3bd0171dbf6ff0b620385f4f76d0" \
+  "libjpeg-turbo-2.1.3"
+
+fetch_dep "libpng" "libpng.tar.gz" \
+  "https://download.sourceforge.net/libpng/libpng-1.6.37.tar.gz" \
+  "daeb2620d829575513e35fecc83f0d3791a620b9b93d800b763542ece9390fb4" \
+  "libpng-1.6.37"
+
+fetch_dep "SDL2" "SDL2.tar.gz" \
+  "https://www.libsdl.org/release/SDL2-2.0.20.tar.gz" \
+  "c56aba1d7b5b0e7e999e4a7698c70b63a3394ff9704b5f6e1c57e0c16f04dd06" \
+  "SDL2-2.0.20"
+
+fetch_dep "FreeType" "freetype.tar.gz" \
+  "https://downloads.sourceforge.net/project/freetype/freetype2/2.13.2/freetype-2.13.2.tar.gz" \
+  "1ac27e16c134a7f2ccea177faba19801131116fd682efc1f5737037c5db224b5" \
+  "freetype-2.13.2"
 
 # echo "Downloading OpenAL-Soft"
 # curl -kLo openal-soft.tar.bz2  https://openal-soft.org/openal-releases/openal-soft-1.22.0.tar.bz2

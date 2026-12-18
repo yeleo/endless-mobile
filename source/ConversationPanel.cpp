@@ -343,7 +343,14 @@ bool ConversationPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comm
 		{
 			// One of the fields is blank. pop up the keyboard, and try again
 			choice = !choice;
+#ifdef __ANDROID__
+			const string &nextName = (choice ? firstName : lastName);
+			const string &nextOther = (choice ? lastName : firstName);
+			int nextMaxBytes = static_cast<int>(maxSaveLength > nextOther.size() ? maxSaveLength - nextOther.size() : 0);
+			AndroidTextInput::Open(choice ? "请输入名字" : "请输入姓氏", nextName, nextMaxBytes);
+#else
 			SDL_StartTextInput();
+#endif
 		}
 		else if((key == SDLK_RETURN || key == SDLK_KP_ENTER) && (firstName.empty() || lastName.empty()))
 			flickerTime = 18;
