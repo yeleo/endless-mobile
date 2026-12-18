@@ -69,6 +69,44 @@ namespace CjkDisplay {
 			}
 		}
 
+		// Handle dynamic "<ammo> capacity" / "<ammo> capacity:" labels.
+		const bool endsWithColon = text.size() > 10 && text.compare(text.size() - 10, 10, " capacity:") == 0;
+		const bool endsWithCap = !endsWithColon && text.size() > 9 && text.compare(text.size() - 9, 9, " capacity") == 0;
+		if(endsWithColon || endsWithCap)
+		{
+			const size_t suffixLen = endsWithColon ? 10 : 9;
+			const std::string prefix = text.substr(0, text.size() - suffixLen);
+			std::string ammoName = LookupRaw(prefix);
+			if(ammoName.empty())
+			{
+				ammoName = ObjectLabel("outfit", prefix);
+				if(ammoName == prefix)
+				{
+					std::string titlePrefix = prefix;
+					bool newWord = true;
+					for(char &ch : titlePrefix)
+					{
+						if(ch == ' ' || ch == '-')
+							newWord = true;
+						else if(newWord && ch >= 'a' && ch <= 'z')
+						{
+							ch = static_cast<char>(ch - 'a' + 'A');
+							newWord = false;
+						}
+						else
+							newWord = false;
+					}
+					std::string titleTranslated = ObjectLabel("outfit", titlePrefix);
+					if(titleTranslated != titlePrefix)
+						ammoName = titleTranslated;
+					else
+						ammoName.clear();
+				}
+			}
+			if(!ammoName.empty())
+				return ammoName + " \xE5\xBC\xB9\xE8\x88\xB1\xE5\xAE\xB9\xE9\x87\x8F" + (endsWithColon ? "\xEF\xBC\x9A" : "");
+		}
+
 		return text;
 	}
 

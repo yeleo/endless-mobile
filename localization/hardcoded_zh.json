@@ -150,6 +150,36 @@
       "zh": "\tSortableColumn(\"型号\", 220, 347, {127, Truncate::BACK}, CompareModelName),"
     },
     {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\tSortableColumn(\"ship\", 0, 217, {217, Truncate::MIDDLE}, CompareName),",
+      "zh": "\tSortableColumn(\"舰船\", 0, 217, {217, Truncate::MIDDLE}, CompareName),"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\tSortableColumn(\"system\", 350, 487, {137, Truncate::BACK}, CompareSystem),",
+      "zh": "\tSortableColumn(\"所在星系\", 350, 487, {137, Truncate::BACK}, CompareSystem),"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\tSortableColumn(\"shields\", 550, 493, {57, Alignment::RIGHT, Truncate::BACK}, CompareShields),",
+      "zh": "\tSortableColumn(\"护盾\", 550, 493, {57, Alignment::RIGHT, Truncate::BACK}, CompareShields),"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\tSortableColumn(\"hull\", 610, 553, {57, Alignment::RIGHT, Truncate::BACK}, CompareHull),",
+      "zh": "\tSortableColumn(\"船体\", 610, 553, {57, Alignment::RIGHT, Truncate::BACK}, CompareHull),"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\tSortableColumn(\"fuel\", 670, 613, {57, Alignment::RIGHT, Truncate::BACK}, CompareFuel),",
+      "zh": "\tSortableColumn(\"燃料\", 670, 613, {57, Alignment::RIGHT, Truncate::BACK}, CompareFuel),"
+    },
+    {
+      "file": "source/PlayerInfoPanel.cpp",
+      "line": "\tSortableColumn(\"crew\", 730, 673, {57, Alignment::RIGHT, Truncate::BACK}, CompareRequiredCrew)",
+      "zh": "\tSortableColumn(\"船员\", 730, 673, {57, Alignment::RIGHT, Truncate::BACK}, CompareRequiredCrew)"
+    },
+    {
       "file": "source/OutfitterPanel.cpp",
       "line": "\tfont.Draw(\"Quantity:\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);",
       "zh": "\tfont.Draw(\"数量：\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);"

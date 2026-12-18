@@ -1847,3 +1847,93 @@ tip "display label: no.more.mereti.mines"
 
 tip "display label: Space_port"
 	"星港[_P]"
+
+tip "display label: Spaceport"
+	"星港[_P]"
+
+tip "display label: Spaceport?"
+	"星港？[_P]"
+
+tip "display label: Amat Plant"
+	"反物质工厂[_P]"
+
+tip "display label: Fuel Depot"
+	"燃料补给站[_P]"
+
+tip "display label: cargo capacity:"
+	"货舱容量："
+
+tip "display label: heat capacity:"
+	"热容上限："
+
+tip "display label: emp torpedo capacity:"
+	"电磁脉冲鱼雷弹舱容量："
+
+tip "display label: finisher capacity:"
+	"终结者鱼雷弹舱容量："
+
+tip "display label: firelight missile capacity:"
+	"火光导弹弹舱容量："
+
+tip "display label: firestorm torpedo capacity:"
+	"风暴鱼雷弹舱容量："
+
+tip "display label: gatling round capacity:"
+	"加特林机炮弹药容量："
+
+tip "display label: javelin capacity:"
+	"标枪火箭弹舱容量："
+
+tip "display label: meteor capacity:"
+	"流星导弹弹舱容量："
+
+tip "display label: minelayer capacity:"
+	"布雷器弹舱容量："
+
+tip "display label: nettle capacity:"
+	"荨麻微导弹弹舱容量："
+
+tip "display label: ophrys capacity:"
+	"眉兰导弹弹舱容量："
+
+tip "display label: orchid capacity:"
+	"兰花导弹弹舱容量："
+
+tip "display label: piercer capacity:"
+	"穿甲导弹弹舱容量："
+
+tip "display label: railgun slug capacity:"
+	"磁轨炮弹丸容量："
+
+tip "display label: rocket capacity:"
+	"重型火箭弹舱容量："
+
+tip "display label: sidewinder capacity:"
+	"响尾蛇导弹弹舱容量："
+
+tip "display label: speck capacity:"
+	"微粒弹丸容量："
+
+tip "display label: spike capacity:"
+	"尖刺导弹弹舱容量："
+
+tip "display label: star tail capacity:"
+	"星尾弹药容量："
+
+tip "display label: swarm capacity:"
+	"蜂群导弹弹舱容量："
+
+tip "display label: teciimach canister capacity:"
+	"特奇马赫弹舱容量："
+
+tip "display label: thunderhead capacity:"
+	"雷暴导弹弹舱容量："
+
+tip "display label: torpedo capacity:"
+	"鱼雷弹舱容量："
+
+tip "display label: tracker capacity:"
+	"追踪导弹弹舱容量："
+
+tip "display label: typhoon capacity:"
+	"台风鱼雷弹舱容量："
