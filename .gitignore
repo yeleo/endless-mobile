@@ -87,3 +87,12 @@ scripts/.injected_state.json
 android/app/dependencies/
 state/
 l10n_catalog.json
+
+# Softcopy temp & build artifacts
+softcopy*/
+*.apk
+*.aab
+web/build/
+web/dist/
+*.wasm
+*.worker.js
