@@ -266,7 +266,9 @@ void PreferencesPanel::Draw()
 		info.SetCondition("show previous settings");
 	if(currentSettingsPage + 1 < SETTINGS_PAGE_COUNT)
 		info.SetCondition("show next settings");
-#ifdef ENDLESS_SKY_VERSION
+#ifdef GAME_DISPLAY_VERSION
+	info.SetString("game version", GAME_DISPLAY_VERSION);
+#elif defined(ENDLESS_SKY_VERSION)
 	info.SetString("game version", ENDLESS_SKY_VERSION);
 #else
 	info.SetString("game version", "engineering build");

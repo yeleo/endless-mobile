@@ -90,6 +90,7 @@ if(DEFINED ENDLESS_SKY_VERSION_NAME)
 	set(ENDLESS_SKY_VERSION "${ENDLESS_SKY_VERSION_NAME}")
 endif()
 add_definitions(-DENDLESS_SKY_VERSION="${ENDLESS_SKY_VERSION}")
+add_definitions(-DGAME_DISPLAY_VERSION="V1.0")
 
 # This forces vanilla file api
 add_definitions(-DUSE_FILE32API=1)

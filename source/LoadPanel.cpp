@@ -148,7 +148,9 @@ void LoadPanel::Draw()
 
 	const Interface *loadPanel = GameData::Interfaces().Get("load menu");
 
-#ifdef ENDLESS_SKY_VERSION
+#ifdef GAME_DISPLAY_VERSION
+	info.SetString("game version", GAME_DISPLAY_VERSION);
+#elif defined(ENDLESS_SKY_VERSION)
 	info.SetString("game version", ENDLESS_SKY_VERSION);
 #else
 	info.SetString("game version", "engineering build");

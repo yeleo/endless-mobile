@@ -91,6 +91,7 @@ execute_process(COMMAND git describe --tags
 
 set(ENDLESS_SKY_VERSION "${version}-${mobile_version}")
 add_definitions(-DENDLESS_SKY_VERSION="${ENDLESS_SKY_VERSION}")
+add_definitions(-DGAME_DISPLAY_VERSION="V1.0")
 
 # Find the needed library dependencies.
 if(ES_USE_SDL3)

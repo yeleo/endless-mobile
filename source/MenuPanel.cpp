@@ -170,7 +170,9 @@ void MenuPanel::Draw()
 	if(player.IsLoaded() && !player.Pilot()->IsLocked() && !player.Pilot()->GetGamerules().LockGamerules())
 		info.SetCondition("gamerules unlocked");
 
-#ifdef ENDLESS_SKY_VERSION
+#ifdef GAME_DISPLAY_VERSION
+	info.SetString("game version", GAME_DISPLAY_VERSION);
+#elif defined(ENDLESS_SKY_VERSION)
 	info.SetString("game version", ENDLESS_SKY_VERSION);
 #else
 	info.SetString("game version", "engineering build");
