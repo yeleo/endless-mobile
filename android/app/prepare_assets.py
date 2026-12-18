@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import os
+import re
 import tarfile
 import urllib.request
 import shutil
@@ -104,8 +105,10 @@ def copy_tree(src: Path, dst: Path) -> int:
 
 
 def _image_base_key(filename: str) -> str:
-    """Strip extension and trailing Endless Sky blending suffix (+/-/=/~)."""
+    """Strip extension, @2x suffix, frame index (-0..N), and blending suffix (+/-/=/~)."""
     stem = Path(filename).stem
+    stem = re.sub(r"@\dx$", "", stem)
+    stem = re.sub(r"[+-=~]?\d+$", lambda m: "" if m.group(0)[0] in "+-=~" else m.group(0), stem)
     return stem.rstrip("+-=~")
 
 
