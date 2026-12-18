@@ -178,7 +178,10 @@
     "New Tibet": "新雪岭",
     "Nerve Gas": "强效神经麻痹气罐",
     "Brig": "舰载禁闭舱",
-    "slaves_blackmarket": "非法契约劳工"
+    "slaves_blackmarket": "非法契约劳工",
+    "Southern Mutual Defense Pact": "南部共同防御公约",
+    "Freya Winters": "芙蕾雅·温特斯",
+    "Tomek Voigt": "托梅克·沃伊特"
   },
   "damage_types": {
     "shield damage": "护盾损伤",

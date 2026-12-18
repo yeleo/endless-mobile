@@ -79,6 +79,12 @@ DATAFILE_CONTROL_KEYWORDS = {
     "on fail", "on enter", "on visit", "on daily", "location", "message",
 }
 
+CONV_CONTROL_KEYWORDS = {
+    "label", "goto", "branch", "scene", "action", "apply", "condition",
+    "has", "not", "set", "clear", "event", "give", "take", "fail", "name",
+    "accept", "decline", "defer", "launch", "flee", "depart", "die",
+}
+
 INTERFACE_KEYBIND_WORDS = {
     "Return", "Escape", "Space", "Tab", "Backspace", "Delete",
     "Up", "Down", "Left", "Right", "Page Up", "Page Down", "Home", "End",
@@ -180,7 +186,9 @@ def extract_visible_nodes(path: Path, rel_posix: str) -> list[dict[str, Any]]:
     def flush_mission() -> None:
         nonlocal mission_info
         if mission_info is not None:
-            if not mission_info["has_name"]:
+            inv = mission_info["invisible"]
+            has_prose = mission_info["has_desc_or_dialog"]
+            if not mission_info["has_name"] and not inv:
                 # Engine falls back to displaying the English mission ID when `name` is absent
                 m_id = mission_info["id"]
                 npath = f"mission:{m_id}/name[fallback]"
@@ -193,8 +201,10 @@ def extract_visible_nodes(path: Path, rel_posix: str) -> list[dict[str, Any]]:
                     "is_fallback_name": True,
                     "text": m_id,
                 })
-            inv = mission_info["invisible"]
-            has_prose = mission_info["has_desc_or_dialog"]
+            if inv and mission_entry_indices:
+                start_idx = mission_entry_indices[0]
+                entries[start_idx:] = [e for e in entries[start_idx:] if e["field"] != "name"]
+                mission_entry_indices[:] = list(range(start_idx, len(entries)))
             for idx in mission_entry_indices:
                 entries[idx]["mission_invisible"] = inv
                 entries[idx]["mission_has_prose"] = has_prose
@@ -285,8 +295,7 @@ def extract_visible_nodes(path: Path, rel_posix: str) -> list[dict[str, Any]]:
                 else:
                     add_entry(f"{root_prefix}/{translatable_key or 'word'}", line_no, translatable_key or "word", " ".join(toks))
                 continue
-            if head in ("label", "goto", "branch", "scene", "action", "apply", "condition",
-                        "has", "not", "set", "clear", "event", "give", "take", "fail", "name"):
+            if head in CONV_CONTROL_KEYWORDS:
                 # Inside conversation, these are control-flow ops (not player-visible prose)
                 continue
             if head in ("word", "sentence") and len(toks) == 1:
@@ -324,7 +333,7 @@ def extract_visible_nodes(path: Path, rel_posix: str) -> list[dict[str, Any]]:
             continue
 
         # Standard prose keys
-        if head in ("description", "spaceport", "dialog", "fail", "blocked", "plural", "display name", "text", "title"):
+        if head in ("description", "spaceport", "dialog", "blocked", "plural", "display name", "text", "title"):
             if len(toks) >= 2 and not (head in ("description", "spaceport", "dialog") and toks[1] == "phrase"):
                 add_entry(f"{root_prefix}/{head}", line_no, head, " ".join(toks[1:]))
             if head in ("description", "spaceport", "dialog") and (len(toks) == 1 or toks[1] != "phrase"):

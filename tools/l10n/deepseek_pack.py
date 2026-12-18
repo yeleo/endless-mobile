@@ -92,6 +92,25 @@ THREE_BODY_MEMES: list[str] = [
 
 TRADITIONAL_VARIANT_CHARS = "杓裏後發臺鬱"
 
+ENGINE_CONTROL_KEYWORDS = {
+    "accept", "decline", "defer", "launch", "flee", "depart", "die",
+    "goto", "label", "branch", "apply", "scene",
+    "action", "condition", "has", "not", "set", "clear", "event",
+    "give", "take", "fail", "name",
+}
+
+
+def is_non_text_engine_entry(entry: dict[str, Any]) -> bool:
+    """Return True if a catalog/manifest entry is a non-translatable engine node or keyword."""
+    field = entry.get("field", "")
+    if field == "fail":
+        return True
+    if entry.get("mission_invisible") and field == "name":
+        return True
+    if (entry.get("en") or "").strip() in ENGINE_CONTROL_KEYWORDS:
+        return True
+    return False
+
 STYLE_CONSTITUTION = """## 一、文风宪法与红线（必读）
 
 1. **核心语感（80% 冷静航天/社会学白描 + 20% 尺度反差）**：
@@ -105,7 +124,8 @@ STYLE_CONSTITUTION = """## 一、文风宪法与红线（必读）
    - 游戏名统一译为《沧茫星穹》（严禁出现“Endless Sky”或“无垠星天”）。
    - 严守国内合规红线：禁止政治敏感、现实宗教直译、血腥尸骸细节、色情低俗、毒品/贩奴/器官/恐袭/赌博及粗口脏话。
 4. **工程格式铁律**：
-   - **严禁改动任何尖括号或方括号占位符**（如 `<planet>`、`<first>`、`<last>`、`<payment>`、`<ship>`、`&[...]` 等），保持原样拼写与数量 100% 一致。
+   - **严禁改动任何尖括号或方括号占位符**（如 `<planet>`、`<first>`、`<last>`、`<payment>`、`<ship>`、`&[...]` 等），保持原样拼写与数量 100% 一致；**切勿在 `<planet>` 等占位符两侧随意添加多余半角空格**。
+   - 术语口径补充：`Pirate` 在正式文档/航海日志中译为「星际海盗」，人物日常口语对话中可自然简称为「海盗」。
    - 严格保留原文多行段落结构；中文引号使用全角 `“”` 且必须成对闭合；仅输出下方要求的 `<<<ID:xxxx>>> ... <<<END>>>` 块，不要遗漏或合并任何 ID。"""
 
 
@@ -241,8 +261,12 @@ def extract_block_name(node_path: str) -> str:
 def collect_arcs(catalog: list[dict[str, Any]], max_words: int = 3000) -> list[dict[str, Any]]:
     """Cluster mission/conversation entries by file and sort missions topologically."""
     by_file: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    filtered_by_file: Counter[str] = Counter()
     for entry in catalog:
         if entry["root"] in ("mission", "conversation"):
+            if is_non_text_engine_entry(entry):
+                filtered_by_file[entry["file"]] += 1
+                continue
             by_file[entry["file"]].append(entry)
 
     # Detect stem collisions
@@ -285,6 +309,7 @@ def collect_arcs(catalog: list[dict[str, Any]], max_words: int = 3000) -> list[d
             "node_count": len(ordered_entries),
             "total_words": total_words,
             "batch_count": len(batches),
+            "filtered_count": filtered_by_file[rel_file],
             "entries": ordered_entries,
             "batches": batches,
         })
@@ -652,15 +677,20 @@ def cmd_export(args: argparse.Namespace) -> int:
             include_old=args.include_old,
             outbox_dir=OUTBOX_DIR,
         )
-        print(f"Exported arc '{arc['arc_id']}' ({arc['file']}) -> {len(written)} batch(es):")
+        print(
+            f"Exported arc '{arc['arc_id']}' ({arc['file']}) -> {len(written)} batch(es) "
+            f"(filtered {arc.get('filtered_count', 0)} non-text engine entries):"
+        )
     else:
         rel_f = args.file.strip().replace("\\", "/")
         if rel_f.startswith("data/"):
             rel_f = rel_f[len("data/"):]
+        raw_entries = [e for e in catalog if e["file"] == rel_f]
         entries = sorted(
-            (e for e in catalog if e["file"] == rel_f),
+            (e for e in raw_entries if not is_non_text_engine_entry(e)),
             key=lambda e: e["line"],
         )
+        filtered_cnt = len(raw_entries) - len(entries)
         if not entries:
             raise SystemExit(f"No catalog entries found for file: {rel_f!r}")
         batches = split_into_batches(entries, max_words=args.max_words)
@@ -673,7 +703,7 @@ def cmd_export(args: argparse.Namespace) -> int:
             include_old=args.include_old,
             outbox_dir=OUTBOX_DIR,
         )
-        print(f"Exported file '{rel_f}' -> {len(written)} batch(es):")
+        print(f"Exported file '{rel_f}' -> {len(written)} batch(es) (filtered {filtered_cnt} non-text engine entries):")
 
     for p_path, m_path, words in written:
         print(f"  - {p_path} ({words} words) | manifest: {m_path.name}")
@@ -744,6 +774,11 @@ def validate_import(
 
         if en.strip() and not zh.strip():
             errors.append(f"[Gate 1: Empty] ID:{sid} ({it['node_path']}) has empty translation")
+            continue
+
+        # Backward compatibility: legacy manifests may contain non-text engine nodes/keywords;
+        # pass them through cleanly as long as translation stays identical to English.
+        if is_non_text_engine_entry(it) and zh.strip() == en.strip():
             continue
 
         # Gate 2: Placeholder 100% match
@@ -825,6 +860,8 @@ def cmd_import(args: argparse.Namespace) -> int:
         key = (it["file"], it["node_path"])
         entry = cat_index.get(key)
         if entry is None:
+            if is_non_text_engine_entry(it) and parsed[it["id"]].strip() == it["en"].strip():
+                continue
             raise SystemExit(f"Catalog entry missing for {key}")
         if entry["en_sha256"] != it["en_sha256"]:
             raise SystemExit(
