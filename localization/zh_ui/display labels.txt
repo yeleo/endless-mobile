@@ -1847,3 +1847,6 @@ tip "display label: too.many.asteroids"
 
 tip "display label: no.more.mereti.mines"
 	"禁用梅雷蒂星雷（团战优化）"
+
+tip "display label: Space_port"
+	"星港[_P]"

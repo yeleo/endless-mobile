@@ -177,7 +177,7 @@ def materialize_placeholders() -> None:
 BUILTIN_PLUGIN_DEFAULTS = {
     "android": {
         "compact_layout": 1,
-        "additional.command.buttons.radial": 1,
+        "additional.command.buttons.radial": 0,
         "too.many.asteroids": 0,
         "no.more.mereti.mines": 0,
     },

@@ -465,7 +465,7 @@ interface "menu start info"
 	image "thumbnail"
 		center 360 -105
 		dimensions 220 240
-	label "姓名："
+	label "名称："
 		from 250 -35
 		align left
 	string "name"

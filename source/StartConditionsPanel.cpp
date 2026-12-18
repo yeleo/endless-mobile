@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "Command.h"
 #include "ConversationPanel.h"
+#include "text/DisplayLabel.h"
 #include "text/DisplayText.h"
 #include "shader/FillShader.h"
 #include "text/Font.h"
@@ -342,8 +343,8 @@ void StartConditionsPanel::Select(StartConditionsList::iterator it)
 		info.SetSprite("thumbnail", startIt->GetThumbnail());
 	info.SetString("name", startIt->GetDisplayName());
 	info.SetString("description", startIt->GetDescription());
-	info.SetString("planet", startIt->GetPlanetName());
-	info.SetString("system", startIt->GetSystemName());
+	info.SetString("planet", CjkDisplay::ObjectLabel("planet", startIt->GetPlanetName()));
+	info.SetString("system", CjkDisplay::ObjectLabel("system", startIt->GetSystemName()));
 	info.SetString("date", startIt->GetDateString());
 	info.SetString("credits", startIt->GetCredits());
 	info.SetString("debt", startIt->GetDebt());

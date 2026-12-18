@@ -225,7 +225,9 @@ void PlanetPanel::Draw()
 		if(planet.HasNamedPort())
 		{
 			info.SetCondition("has port");
-			info.SetString("port name", CjkDisplay::ObjectLabel("planet", port.DisplayName()));
+			info.SetString("port name", port.DisplayName() == "Space_port"
+				? CjkDisplay::Label(port.DisplayName())
+				: CjkDisplay::ObjectLabel("planet", port.DisplayName()));
 		}
 
 		if(hasShipyard)

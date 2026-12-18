@@ -1103,13 +1103,13 @@
     },
     {
       "file": "source/ConversationPanel.cpp",
-      "line": "\t\tfont.Draw(\"First name:\", point + Point(40, 0), dim);",
-      "zh": "\t\tfont.Draw(\"名：\", point + Point(40, 0), dim);"
+      "line": "\t\tfont.Draw(\"Last name:\", point + Point(40, 0), dim);",
+      "zh": "\t\tfont.Draw(\"姓：\", point + Point(40, 0), dim);"
     },
     {
       "file": "source/ConversationPanel.cpp",
-      "line": "\t\tfont.Draw(\"Last name:\", point + Point(270, 0), dim);",
-      "zh": "\t\tfont.Draw(\"姓：\", point + Point(270, 0), dim);"
+      "line": "\t\tfont.Draw(\"First name:\", point + Point(270, 0), dim);",
+      "zh": "\t\tfont.Draw(\"名：\", point + Point(270, 0), dim);"
     },
     {
       "file": "source/ConversationPanel.cpp",

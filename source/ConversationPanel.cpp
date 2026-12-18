@@ -207,15 +207,15 @@ void ConversationPanel::Draw()
 			// Fill non-selected text box with dimmer color.
 			FillShader::Fill(unselected, fieldSize, dark);
 			// Draw the text cursor.
-			center.X() += font.FormattedWidth({choice ? lastName : firstName, layout}) - 67;
+			center.X() += font.FormattedWidth({choice ? firstName : lastName, layout}) - 67;
 			FillShader::Fill(center, Point(1., 16.), dim);
 		}
 
-		font.Draw("First name:", point + Point(40, 0), dim);
-		font.Draw({firstName, layout}, point + Point(120, 0), choice ? gray : bright);
+		font.Draw("Last name:", point + Point(40, 0), dim);
+		font.Draw({lastName, layout}, point + Point(120, 0), choice ? gray : bright);
 
-		font.Draw("Last name:", point + Point(270, 0), dim);
-		font.Draw({lastName, layout}, point + Point(350, 0), choice ? bright : gray);
+		font.Draw("First name:", point + Point(270, 0), dim);
+		font.Draw({firstName, layout}, point + Point(350, 0), choice ? bright : gray);
 
 		// Draw the OK button, and remember its location.
 		static const string ok = "[ok]";
@@ -299,8 +299,8 @@ bool ConversationPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comm
 	if(choices.empty())
 	{
 		// Right now we're asking the player to enter their name.
-		string &name = (choice ? lastName : firstName);
-		string &otherName = (choice ? firstName : lastName);
+		string &name = (choice ? firstName : lastName);
+		string &otherName = (choice ? lastName : firstName);
 		// Allow editing the text. The tab key toggles to the other entry field,
 		// as does the return key if the other field is still empty.
 		// Names must contain characters valid for use in file names. They also can't include '~', as that is

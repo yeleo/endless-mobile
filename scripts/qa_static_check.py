@@ -10,6 +10,7 @@ import argparse
 import random
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -341,6 +342,22 @@ def check_width(report):
     return len(rows), len(over), rows[:3], names[:3]
 
 
+# ---------------------------------------------------------------- check 5
+def check_credits(report, max_halfwidth=36):
+    credits_path = ROOT / "credits.txt"
+    over = []
+    for no, line in enumerate(read(credits_path).split("\n"), 1):
+        w = sum(2 if unicodedata.east_asian_width(c) in ("W", "F") else 1 for c in line)
+        if w > max_halfwidth:
+            over.append((no, w, line))
+    report.append("## 5. 主菜单 credits.txt 行宽门禁\n")
+    report.append(f"- 阈值: <= {max_halfwidth} 半角宽（约 {max_halfwidth // 2} 全角汉字）；超限行数: {len(over)}\n")
+    for no, w, line in over[:20]:
+        report.append(f"- `credits.txt:{no}` (w={w}): `{line}`")
+    report.append("")
+    return len(over), over
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=20261217)
@@ -352,6 +369,7 @@ def main():
     r2 = check_fonts(rep)
     r3 = check_phrases(rep, a.seed, a.samples)
     r4 = check_width(rep)
+    r5 = check_credits(rep)
     (STATE / "qa_static_report.md").write_text("\n".join(rep), encoding="utf-8")
     print(f"[1] tags: pairs={r1[0]} files_with_diff={r1[1]} missing={r1[2]} extra={r1[3]}")
     print(f"[2] fonts: unique_nonascii={r2[0]} unique_cjk={r2[1]} uncovered={r2[2]}")
@@ -364,7 +382,8 @@ def main():
     pa = PHRASE_ANOM
     print(f"[3+] phrase anomalies: spaced={len(pa['spaced'])} english={len(pa['english'])} empty={len(pa['empty'])} replace_en={len(pa['rep_en'])}/{pa['replaces']}")
     print(f"[4+] display names >12 hanzi: {len(LONG)}; top: {[(x[1], x[2]) for x in LONG[:3]]}")
-    return 1 if (r1[1] or r2[2]) else 0
+    print(f"[5] credits: over_max_width={r5[0]}")
+    return 1 if (r1[1] or r2[2] or r5[0]) else 0
 
 
 if __name__ == "__main__":

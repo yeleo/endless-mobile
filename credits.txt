@@ -1,12 +1,16 @@
 欢迎来到《沧茫星穹》！
 版本 0.11.4
 
-本作基于开源太空探索项目 Endless Sky（GPL-3.0+）进行移动端整合与汉化。
+本作基于开源太空探索项目
+Endless Sky（GPL-3.0+）
+进行移动端整合与汉化。
 玩家手册及相关项目资料参见：
 https://endless-sky.github.io
 
 本项目为开源软件。
-如欲反馈问题、提交建议，或参与剧情撰写、美术与程序开发，请访问：
+如欲反馈问题、提交建议，
+或参与剧情撰写、美术与程序开发，
+请访问：
 - https://endless-sky.github.io
 - Steam 游戏社区论坛
 - Discord（邀请码：ZeuASSx）
@@ -138,7 +142,8 @@ https://endless-sky.github.io
 公有领域音效来源
   freesound.org
 
-完整署名清单请参阅项目根目录 copyright 文件。
+完整署名清单请参阅项目根目录
+copyright 文件。
 
 Beta 测试人员
   Remi Verschelde
@@ -150,7 +155,9 @@ Beta 测试人员
   Mauricio Gomes
   Iaz Poolar
 
-衷心感谢以下在 GitHub 上为上游项目 Endless Sky 做出贡献的开发者与创作者：
+衷心感谢以下在 GitHub 上
+为上游项目 Endless Sky
+做出贡献的开发者与创作者：
   10010101001
   1010todd
   3agleEmpire
@@ -542,4 +549,6 @@ Beta 测试人员
   zlonghofer
   zwparchman
 
-特别致谢 MCOfficer 为项目创建、维护并托管了 ESLauncher 启动器、每日构建及持续集成发布流水线。
+特别致谢 MCOfficer 为项目创建、
+维护并托管了 ESLauncher 启动器、
+每日构建及持续集成发布流水线。
