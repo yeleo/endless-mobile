@@ -4878,6 +4878,29 @@ void PlayerInfo::CreateMissions()
 
 
 
+void PlayerInfo::RefreshAvailableJobs()
+{
+	availableJobs.clear();
+	if(planet && !planet->GetPort().HasService(Port::ServicesType::JobBoard))
+		return;
+
+	for(const auto &[name, mission] : GameData::Missions())
+	{
+		if(!mission.IsAtLocation(Mission::JOB))
+			continue;
+		if(mission.CanOffer(*this))
+		{
+			Mission newMission = mission.Instantiate(*this);
+			if(newMission.IsFailed())
+				continue;
+			newMission.RecalculateTrackedSystems();
+			availableJobs.push_back(std::move(newMission));
+		}
+	}
+}
+
+
+
 // Updates each mission upon landing, to perform landing actions (Stopover,
 // Visit, Complete, Fail), and remove now-complete or now-failed missions.
 void PlayerInfo::StepMissions(UI &ui)

@@ -244,6 +244,7 @@ public:
 	// Get mission information.
 	const std::list<Mission> &Missions() const;
 	const std::list<Mission> &AvailableJobs() const;
+	void RefreshAvailableJobs();
 	bool HasAvailableInflightMissions() const;
 
 	// For all active missions, cache information that can be requested often but does not change often,

@@ -254,14 +254,22 @@ void Preferences::Load()
 	settings["Confirm selling minables"] = true;
 	settings["Sell outfits without outfitter"] = true;
 	settings["Show buttons on map"] = false;
-#ifdef __ANDROID__
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
 	settings["fullscreen"] = true;
 	settings["Show buttons on map"] = true;
-	autoFireIndex = 1; // "on"
 	settings["Onscreen Joystick"] = false;
 	settings["Automatic chase"] = true;
-
-	// Default to "Reduced graphics" if the device has less than 2 gig of ram
+	autoAimIndex = 1; // "always on"
+	autoFireIndex = 1; // "on"
+	ammoRefillIndex = 2; // "when free"
+	settings["Interrupt fast-forward"] = true;
+	settings["Automatically unpark flagship"] = true;
+	settings["Rehire extra crew when lost"] = true;
+	settings[BLOCK_SCREEN_SAVER] = true;
+	dateFormatIndex = 2; // "yyyy-mm-dd"
+#endif
+#ifdef __ANDROID__
+	// Default to "Reduced graphics" if the device has less than 4 gig of ram
 	struct sysinfo si;
 	if (0 == sysinfo(&si))
 	{

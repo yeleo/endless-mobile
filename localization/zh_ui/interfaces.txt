@@ -394,9 +394,11 @@ interface "main menu"
 		dimensions 120 30
 	
 	# Left panel (credits):
+	visible if "!web minigame"
 	button q "退出游戏[_q]"
 		center -285 155
 		dimensions 90 30
+	visible
 	button p "偏好设置…[_p]"
 		center -420 155
 		dimensions 120 30
@@ -519,12 +521,14 @@ interface "start conditions menu"
 	button s "开启航程[_s]"
 		center -285 155
 		dimensions 90 30
+	visible if "!mobile minimal"
 	sprite "ui/wide button"
 		center -435 195
 	active
 	button g "规则[_g]"
 		center -435 195
 		dimensions 90 30
+	visible
 	
 	# The box that will contain the description text
 	box "start description"
@@ -572,6 +576,7 @@ interface "load menu"
 		center -285 155
 		dimensions 90 30
 
+	visible if "!web minigame"
 	sprite "ui/wide button"
 		center -435 195
 	button x "导出…[_x]"
@@ -583,7 +588,15 @@ interface "load menu"
 	button i "导入…[_i]"
 		center -285 195
 		dimensions 90 30
+	visible if "has ad service"
+	sprite "ui/wide button"
+		center -360 195
+	button c "云端同步"
+		center -360 195
+		dimensions 120 30
+	visible
 
+	visible if "!mobile minimal"
 	active if "can add snapshot"
 	button a "新建快照[_a]"
 		center -60 155
@@ -592,6 +605,7 @@ interface "load menu"
 	button R "删除[_R]"
 		center 75 155
 		dimensions 90 30
+	visible
 	
 	active
 	button b "返回主菜单[_b]"
@@ -887,20 +901,24 @@ interface "settings"
 		center 285 -82
 	sprite "ui/settings base panel"
 		center -1 -20
+	visible if "!mobile minimal"
 	button c "控制[_C]"
 		center -300 -230
 		dimensions 90 30
 		color medium
 		hover bright
+	visible
 	button s "设置[_s]"
 		center -300 -190
 		dimensions 90 30
 		color bright
+	visible if "!mobile minimal"
 	button p "插件[_p]"
 		center -300 -150
 		dimensions 90 30
 		color medium
 		hover bright
+	visible
 	button a "音频[_a]"
 		center -300 -110
 		dimensions 90 30
@@ -993,21 +1011,25 @@ interface "audio"
 		center 285 -82
 	sprite "ui/settings base panel"
 		center -1 -20
+	visible if "!mobile minimal"
 	button c "控制[_C]"
 		center -300 -230
 		dimensions 90 30
 		color medium
 		hover bright
+	visible
 	button s "设置[_s]"
 		center -300 -190
 		dimensions 90 30
 		color medium
 		hover bright
+	visible if "!mobile minimal"
 	button p "插件[_p]"
 		center -300 -150
 		dimensions 90 30
 		color medium
 		hover bright
+	visible
 	button a "音频[_a]"
 		center -300 -110
 		dimensions 90 30
@@ -1043,10 +1065,15 @@ interface "audio"
 	sprite "ui/audio max"
 		center -238 -208
 
-	visible
+	visible if "!mobile minimal"
 	label "界面音效"
 		center -129.5 -168
 		color bright
+	visible if "mobile minimal"
+	label "游戏音效"
+		center -129.5 -168
+		color bright
+	visible
 	fill
 		center -117.5 -148.5
 		dimensions 210 10.5
@@ -1073,7 +1100,7 @@ interface "audio"
 	sprite "ui/audio max"
 		center -238 -148
 
-	visible
+	visible if "!mobile minimal"
 	label "近防反导"
 		center -129.5 -108
 		color bright
@@ -1103,7 +1130,7 @@ interface "audio"
 	sprite "ui/audio max"
 		center -238 -88
 
-	visible
+	visible if "!mobile minimal"
 	label "武器声效"
 		center -129.5 -48
 		color bright
@@ -1133,7 +1160,7 @@ interface "audio"
 	sprite "ui/audio max"
 		center -238 -28
 
-	visible
+	visible if "!mobile minimal"
 	label "推进引擎"
 		center -129.5 12
 		color bright
@@ -1163,7 +1190,7 @@ interface "audio"
 	sprite "ui/audio max"
 		center -238 32
 
-	visible
+	visible if "!mobile minimal"
 	label "加力推进器"
 		center -129.5 72
 		color bright
@@ -1193,7 +1220,7 @@ interface "audio"
 	sprite "ui/audio max"
 		center -238 92
 
-	visible
+	visible if "!mobile minimal"
 	label "超空间引擎"
 		center -129.5 132
 		color bright
@@ -1223,7 +1250,7 @@ interface "audio"
 	sprite "ui/audio max"
 		center -238 152
 
-	visible
+	visible if "!mobile minimal"
 	label "爆炸声效"
 		center 129.5 -228
 		color bright
@@ -1253,7 +1280,7 @@ interface "audio"
 	sprite "ui/audio max"
 		center 238 -208
 
-	visible
+	visible if "!mobile minimal"
 	label "扫描回波"
 		center 129.5 -168
 		color bright
@@ -1283,7 +1310,7 @@ interface "audio"
 	sprite "ui/audio max"
 		center 238 -148
 
-	visible
+	visible if "!mobile minimal"
 	label "环境声效"
 		center 129.5 -108
 		color bright
@@ -1313,7 +1340,7 @@ interface "audio"
 	sprite "ui/audio max"
 		center 238 -88
 
-	visible
+	visible if "!mobile minimal"
 	label "警报音"
 		center 129.5 -48
 		color bright
@@ -1963,6 +1990,16 @@ interface "planet"
 		align left
 		pad 10 0
 	
+	visible if "has ad service"
+	sprite "ui/planet dialog button"
+		center -340 365
+	button r "后勤补给"
+		center -340 365
+		dimensions 140 40
+		size 18
+		align left
+		pad 10 0
+	
 	visible if "has shipyard"
 	sprite "ui/planet dialog button"
 		center 340 90
@@ -2063,6 +2100,16 @@ interface "planet (small screen)"
 		center -400 310
 	"dynamic button" p "port name"
 		center -400 310
+		dimensions 140 40
+		size 18
+		align left
+		pad 10 0
+	
+	visible if "has ad service"
+	sprite "ui/planet dialog button"
+		center -400 365
+	button r "后勤补给"
+		center -400 365
 		dimensions 140 40
 		size 18
 		align left
@@ -2740,6 +2787,12 @@ interface "mission" bottom
 	active if "can abort"
 	button A "中止放弃[_A]"
 		center 70 -25
+		dimensions 80 30
+	
+	visible if "has ad service"
+	active
+	button R "刷新委托"
+		center 155 -25
 		dimensions 80 30
 
 

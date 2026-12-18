@@ -115,7 +115,11 @@ namespace {
 
 	// How many pages of controls and settings there are.
 	const int CONTROLS_PAGE_COUNT = 2;
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+	const int SETTINGS_PAGE_COUNT = 1;
+#else
 	const int SETTINGS_PAGE_COUNT = 3;
+#endif
 
 	const map<string, SoundCategory> volumeBars = {
 		{"volume", SoundCategory::MASTER},
@@ -165,6 +169,7 @@ PreferencesPanel::PreferencesPanel(PlayerInfo &player)
 	});
 	controlTypeDropdown->SetBgColor(*GameData::Colors().Get("conversation background"));
 	AddChild(controlTypeDropdown);
+	controlTypeDropdown->SetVisible(page == 'c');
 
 #ifdef __ANDROID__
 	controlTypeDropdown->SetText(SHOW_KEYS);
@@ -205,9 +210,16 @@ void PreferencesPanel::Draw()
 #ifdef __ANDROID__
 	info.SetCondition("plugin import");
 #endif
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+	info.SetCondition("mobile minimal");
+#endif
 
 	for(const auto &[bar, category] : volumeBars)
 	{
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+		if(category != SoundCategory::MASTER && category != SoundCategory::MUSIC && category != SoundCategory::UI)
+			continue;
+#endif
 		double volume = Audio::Volume(category);
 		info.SetBar(bar, volume);
 		if(volume > .75)
@@ -301,6 +313,10 @@ bool PreferencesPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comma
 		Exit();
 	else if(key == 'c' || key == 's' || key == 'p' || key == 'a')
 	{
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+		if(key == 'c' || key == 'p')
+			return false;
+#endif
 		page = key;
 		hoverItem.clear();
 		selected = 0;
@@ -478,10 +494,35 @@ bool PreferencesPanel::FingerUp(int x, int y, int fid)
 		{
 			if(category != SoundCategory::MASTER)
 			{
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+				if(category != SoundCategory::MUSIC && category != SoundCategory::UI)
+					continue;
+#endif
 				Rectangle barZone = audioUI->GetBox(name + " box");
 				if(barZone.Contains(point))
 				{
 					double volume = (point.X() - barZone.Center().X()) / barSize + .5;
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+					if(category == SoundCategory::UI)
+					{
+						static const SoundCategory sfxCategories[] = {
+							SoundCategory::UI,
+							SoundCategory::ANTI_MISSILE,
+							SoundCategory::WEAPON,
+							SoundCategory::ENGINE,
+							SoundCategory::AFTERBURNER,
+							SoundCategory::JUMP,
+							SoundCategory::EXPLOSION,
+							SoundCategory::SCAN,
+							SoundCategory::ENVIRONMENT,
+							SoundCategory::ALERT
+						};
+						for(SoundCategory sfx : sfxCategories)
+							Audio::SetVolume(volume, sfx);
+						Audio::Play(Audio::Get("warder"), SoundCategory::UI);
+						return true;
+					}
+#endif
 					Audio::SetVolume(volume, category);
 					Audio::Play(Audio::Get("warder"), category);
 					return true;
@@ -956,6 +997,19 @@ void PreferencesPanel::DrawSettings()
 	// * The namespace variable SETTINGS_PAGE_COUNT should be updated to the max
 	//   page count (count of '\n' characters plus one).
 	static const string SETTINGS[] = {
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+		"Flagship Behavior",
+		AUTO_AIM_SETTING,
+		AUTO_FIRE_SETTING,
+		"Automatic chase",
+		"Onscreen Joystick",
+		AMMO_REFILL,
+		"\t",
+		"Display",
+		FONT_SIZE,
+		LARGE_GRAPHICS_REDUCTION,
+		REACTIVATE_HELP,
+#else
 		"Display",
 		ZOOM_FACTOR,
 		VIEW_ZOOM_FACTOR,
@@ -1059,6 +1113,7 @@ void PreferencesPanel::DrawSettings()
 		"Automatic chase",
 		"Show buttons on map",
 		"Onscreen Joystick",
+#endif
 	};
 
 	bool isCategory = true;

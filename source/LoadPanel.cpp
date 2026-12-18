@@ -34,6 +34,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "MainPanel.h"
 #include "image/MaskManager.h"
 #include "PilotProfile.h"
+#include "PlatformMonetization.h"
 #include "PlayerInfo.h"
 #include "Preferences.h"
 #include "Rectangle.h"
@@ -124,16 +125,26 @@ void LoadPanel::Draw()
 		info.SetCondition("pilot selected");
 		if(!selectedPilot->IsLocked())
 		{
+#if !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
 			if(!selectedPilot->GetGamerules().LockGamerules())
 				info.SetCondition("gamerules unlocked");
 			if(!player.IsDead() && player.IsLoaded() && !selectedPilot->GetGamerules().SingleSaveFile())
 				info.SetCondition("can add snapshot");
 			if(selectedFile.find('~') != string::npos)
 				info.SetCondition("can remove snapshot");
+#endif
 			if(!loadedInfo.IsEmpty())
 				info.SetCondition("can load");
 		}
 	}
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+	info.SetCondition("mobile minimal");
+#endif
+#ifdef __EMSCRIPTEN__
+	info.SetCondition("web minigame");
+#endif
+	if(PlatformMonetization::IsAvailable())
+		info.SetCondition("has ad service");
 
 	const Interface *loadPanel = GameData::Interfaces().Get("load menu");
 
@@ -286,6 +297,7 @@ bool LoadPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 				+ "\", and all their saved games?\n\n(This will permanently delete the pilot data.)\n"
 				+ "Confirm the name of the pilot you want to delete."));
 	}
+#if !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
 	else if(key == 'a' && !player.IsDead() && player.IsLoaded())
 	{
 		if(!selectedPilot || selectedPilot->IsLocked() || selectedPilot->GetGamerules().SingleSaveFile()
@@ -309,6 +321,7 @@ bool LoadPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 				"Are you sure you want to delete the selected saved game file, \""
 					+ selectedFile + "\"?"));
 	}
+#endif
 	else if((key == 'l' || key == 'e') && selectedPilot && !selectedPilot->IsLocked())
 	{
 		if(!player.IsDead() && player.IsLoaded() && !player.GetPlanet()
@@ -329,12 +342,14 @@ bool LoadPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 				"Are you sure you want to do that?"));
 		}
 	}
+#if !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
 	else if(key == 'g' && selectedPilot && !selectedPilot->GetGamerules().LockGamerules())
 	{
 		GamerulesPanel *panel = new GamerulesPanel(selectedPilot->GetGamerules(), true);
 		panel->SetCallback(selectedPilot.get(), &PilotProfile::Save);
 		GetUI().Push(panel);
 	}
+#endif
 #ifdef __ANDROID__
 	else if ((key == 'x') && selectedPilot)
 	{

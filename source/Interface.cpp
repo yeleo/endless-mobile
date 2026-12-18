@@ -46,6 +46,30 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 using namespace std;
 
 namespace {
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+	// Strip keyboard shortcut suffixes like [X] or [_X] from mobile button labels.
+	string StripShortcutTags(string text)
+	{
+		auto isAsciiAlnum = [](char c) {
+			return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9');
+		};
+		size_t pos = 0;
+		while((pos = text.find('[', pos)) != string::npos)
+		{
+			size_t idx = pos + 1;
+			if(idx < text.size() && text[idx] == '_')
+				++idx;
+			if(idx + 1 < text.size() && isAsciiAlnum(text[idx]) && text[idx + 1] == ']')
+			{
+				text.erase(pos, idx + 2 - pos);
+				continue;
+			}
+			++pos;
+		}
+		return text;
+	}
+#endif
+
 	// Parse a set of tokens that specify horizontal and vertical alignment.
 	Point ParseAlignment(const DataNode &node, int i = 1)
 	{
@@ -653,7 +677,12 @@ void Interface::TextElement::FinishLoadingColors()
 // Get text contents of this element.
 string Interface::TextElement::GetString(const Information &info) const
 {
-	return isDynamic ? info.GetString(str) : str;
+	string result = isDynamic ? info.GetString(str) : str;
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+	if(buttonKey != 0 || command != Command::NONE)
+		result = StripShortcutTags(std::move(result));
+#endif
+	return result;
 }
 
 

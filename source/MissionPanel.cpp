@@ -34,6 +34,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "shader/LineShader.h"
 #include "Mission.h"
 #include "Planet.h"
+#include "PlatformMonetization.h"
 #include "PlayerInfo.h"
 #include "shader/PointerShader.h"
 #include "Preferences.h"
@@ -1099,6 +1100,8 @@ void MissionPanel::DrawMissionInfo()
 	info.SetString("bunks free", Format::SimplePluralization(player.Cargo().BunksFree(), "bunk"));
 
 	info.SetString("today", player.GetDate().ToString());
+	if(PlatformMonetization::IsAvailable())
+		info.SetCondition("has ad service");
 
 	missionInterface->Draw(info, this);
 

@@ -36,6 +36,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "MissionPanel.h"
 #include "OutfitterPanel.h"
 #include "Planet.h"
+#include "PlatformMonetization.h"
 #include "PlayerInfo.h"
 #include "PlayerInfoPanel.h"
 #include "Port.h"
@@ -236,6 +237,8 @@ void PlanetPanel::Draw()
 		if(hasOutfitter)
 			info.SetCondition("has outfitter");
 	}
+	if(PlatformMonetization::IsAvailable())
+		info.SetCondition("has ad service");
 
 	const Interface *ui = GameData::Interfaces().Get(Screen::Width() < 1280 ? "planet (small screen)" : "planet");
 	ui->Draw(info, this);

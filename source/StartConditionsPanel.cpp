@@ -108,6 +108,9 @@ StartConditionsPanel::StartConditionsPanel(PlayerInfo &player, UI &gamePanels,
 #else
 	info.SetString("game version", "engineering build");
 #endif
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+	info.SetCondition("mobile minimal");
+#endif
 }
 
 
@@ -157,8 +160,10 @@ bool StartConditionsPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &c
 {
 	if(key == 'b' || key == SDLK_ESCAPE || key == SDLK_AC_BACK || command.Has(Command::MENU) || (key == 'w' && (mod & (KMOD_CTRL | KMOD_GUI))))
 		GetUI().Pop(this);
+#if !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
 	else if(key == 'g')
 		GetUI().Push(new GamerulesPanel(gamerules, false));
+#endif
 	else if(!scenarios.empty() && (key == SDLK_UP || key == SDLK_DOWN || key == SDLK_PAGEUP || key == SDLK_PAGEDOWN))
 	{
 		// Move up / down an entry, or a page. If at the bottom / top, wrap around.

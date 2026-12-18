@@ -636,7 +636,8 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 					timer.SetFrameRate(frameRate);
 				}
 
-				if(isFastForward && inFlight && step % 3)
+				int fastForwardMultiplier = 3;
+				if(isFastForward && inFlight && step % fastForwardMultiplier)
 				{
 					cpuLoadSum += chrono::steady_clock::now() - start;
 					continue;

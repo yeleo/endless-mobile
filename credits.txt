@@ -4,16 +4,7 @@
 本作基于开源太空探索项目
 Endless Sky（GPL-3.0+）
 进行移动端整合与汉化。
-玩家手册及相关项目资料参见：
-https://endless-sky.github.io
-
-本项目为开源软件。
-如欲反馈问题、提交建议，
-或参与剧情撰写、美术与程序开发，
-请访问：
-- https://endless-sky.github.io
-- Steam 游戏社区论坛
-- Discord（邀请码：ZeuASSx）
+谨向所有开源社区贡献者致敬。
 
 原作统筹与首席程序
   Michael Zahniser
@@ -155,7 +146,7 @@ Beta 测试人员
   Mauricio Gomes
   Iaz Poolar
 
-衷心感谢以下在 GitHub 上
+衷心感谢以下
 为上游项目 Endless Sky
 做出贡献的开发者与创作者：
   10010101001

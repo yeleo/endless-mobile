@@ -175,6 +175,9 @@ void MenuPanel::Draw()
 #else
 	info.SetString("game version", "engineering build");
 #endif
+#ifdef __EMSCRIPTEN__
+	info.SetCondition("web minigame");
+#endif
 
 	GameData::Interfaces().Get("menu background")->Draw(info, this);
 	mainMenuUi->Draw(info, this);
@@ -228,11 +231,13 @@ bool MenuPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 		panel->SetCallback(player.Pilot().get(), &PilotProfile::Save);
 		GetUI().Push(panel);
 	}
+#ifndef __EMSCRIPTEN__
 	else if(key == 'q')
 	{
 		GetUI().Quit();
 		return true;
 	}
+#endif
 	else if(key == ' ')
 		scrollingPaused = !scrollingPaused;
 	else if(key == SDLK_DOWN)
