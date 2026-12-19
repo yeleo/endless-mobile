@@ -337,8 +337,8 @@ def main() -> int:
         "Rich Explorer.txt": render_save(
             catalog=catalog,
             pilot="Rich Explorer",
-            system_name="Sol",
-            planet_name="Earth",
+            system_name="Tarazed",
+            planet_name="Wayfarer",
             credits=500_000_000,
             ships_spec=[("Bactrian", "Starlight Explorer", True)],
             visited_systems=human_systems,

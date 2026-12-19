@@ -2057,3 +2057,253 @@ tip "display label: help title: friendly disabled"
 
 tip "display label: help title: control ship with mouse"
 	"鼠标引导航向"
+
+
+tip "display label: Aeolus"
+	"埃俄洛斯"
+
+tip "display label: Agent Wayde"
+	"韦德特工"
+
+tip "display label: Alastair Korban"
+	"阿拉斯泰尔·科班"
+
+tip "display label: Albert Foster"
+	"阿尔伯特·福斯特"
+
+tip "display label: Alitis"
+	"阿利蒂斯"
+
+tip "display label: Aliza"
+	"阿丽扎"
+
+tip "display label: Alondo Gruyere"
+	"阿隆多·格鲁耶尔"
+
+tip "display label: Anaya and Touhar"
+	"阿纳亚与图哈尔"
+
+tip "display label: Anna Fangvin"
+	"安娜·方文"
+
+tip "display label: Arthur and Kiru"
+	"亚瑟与基鲁"
+
+tip "display label: Asime"
+	"阿西梅"
+
+tip "display label: August and Artemis Renard"
+	"奥古斯特与阿耳忒弥斯·雷纳德"
+
+tip "display label: Beelzebub"
+	"别西卜"
+
+tip "display label: Chilia"
+	"奇莉娅"
+
+tip "display label: Chiree"
+	"奇丽"
+
+tip "display label: Claret"
+	"克拉蕾特"
+
+tip "display label: Darius Caldwell"
+	"达里乌斯·考德威尔"
+
+tip "display label: David Turner"
+	"大卫·特纳"
+
+tip "display label: Dawn"
+	"道恩"
+
+tip "display label: Desneeparu"
+	"德斯尼帕鲁"
+
+tip "display label: Desyo"
+	"德斯约"
+
+tip "display label: Diana Howl"
+	"戴安娜·豪尔"
+
+tip "display label: Edward Tivrusky"
+	"爱德华·提弗鲁斯基"
+
+tip "display label: Eeeya and Anoo"
+	"艾伊娅与阿努"
+
+tip "display label: Ektasi Rek"
+	"艾克塔西·雷克"
+
+tip "display label: Elias Hanover"
+	"伊莱亚斯·汉诺威"
+
+tip "display label: Eyama"
+	"埃雅玛"
+
+tip "display label: Freya Winters"
+	"芙蕾雅·温特斯"
+
+tip "display label: Galano"
+	"加拉诺"
+
+tip "display label: Gamboge"
+	"甘博奇"
+
+tip "display label: Gavriil"
+	"加夫里尔"
+
+tip "display label: George and Samantha"
+	"乔治与萨曼莎"
+
+tip "display label: Gohl"
+	"戈尔"
+
+tip "display label: Hansa"
+	"汉莎"
+
+tip "display label: Hareek"
+	"哈里克"
+
+tip "display label: Howard Vendeur"
+	"霍华德·文杜尔"
+
+tip "display label: Hriso"
+	"赫里索"
+
+tip "display label: Ijs Springborn"
+	"伊斯·斯普林伯恩"
+
+tip "display label: Iktat Rek"
+	"伊克塔特·雷克"
+
+tip "display label: James"
+	"詹姆斯"
+
+tip "display label: Jean-Jacques Soleau"
+	"让-雅克·索洛"
+
+tip "display label: Jim and Annette Patterson"
+	"吉姆与安妮特·帕特森"
+
+tip "display label: Joe and Maria"
+	"乔与玛丽亚"
+
+tip "display label: Julie Gillar"
+	"朱莉·吉拉尔"
+
+tip "display label: Kampa"
+	"坎帕"
+
+tip "display label: Katrina Caldwell"
+	"卡特里娜·考德威尔"
+
+tip "display label: Katya Reynolds"
+	"卡佳·雷诺兹"
+
+tip "display label: Kokkino"
+	"科基诺"
+
+tip "display label: Kris Brecht"
+	"克里斯·布莱希特"
+
+tip "display label: Leon Shez"
+	"莱昂·谢兹"
+
+tip "display label: Meto Pa'aret"
+	"梅托·帕阿雷特"
+
+tip "display label: Mr. Smith"
+	"史密斯先生"
+
+tip "display label: Nanachi"
+	"娜娜奇"
+
+tip "display label: Nikkio"
+	"尼基奥"
+
+tip "display label: Penny Little, Rosa Perkins, and Eduardo"
+	"佩妮·利特尔、罗莎·珀金斯与爱德华多"
+
+tip "display label: Plume"
+	"普卢姆"
+
+tip "display label: Pocahontas (Pookie)"
+	"波卡洪塔斯（普琪）"
+
+tip "display label: Prasinos"
+	"普拉西诺斯"
+
+tip "display label: Rakei"
+	"拉凯"
+
+tip "display label: Ranulph Hines"
+	"拉努尔夫·海因斯"
+
+tip "display label: Raven"
+	"雷文"
+
+tip "display label: Resja"
+	"蕾丝娅"
+
+tip "display label: Riiria"
+	"里丽娅"
+
+tip "display label: Saajret, of Somber Sejra"
+	"幽寂塞吉拉之萨杰雷特"
+
+tip "display label: Samuel Remington"
+	"塞缪尔·雷明顿"
+
+tip "display label: Sawyer"
+	"索耶"
+
+tip "display label: Sayari"
+	"萨亚里"
+
+tip "display label: Sieasej"
+	"西艾赛吉"
+
+tip "display label: Sobari Tele'ek"
+	"索巴里·特莱克"
+
+tip "display label: Sora Kun"
+	"索拉君"
+
+tip "display label: Taely"
+	"泰莉"
+
+tip "display label: Tema'a Iriket"
+	"特玛·伊里凯特"
+
+tip "display label: The Burnbecks"
+	"伯恩贝克一家"
+
+tip "display label: Tiliia"
+	"蒂丽娅"
+
+tip "display label: Timothy Radrickson"
+	"蒂莫西·拉德里克森"
+
+tip "display label: Tom Paris"
+	"汤姆·帕里斯"
+
+tip "display label: Tom and Carl"
+	"汤姆与卡尔"
+
+tip "display label: Tomek Voigt"
+	"托梅克·福伊特"
+
+tip "display label: Torrey and Irene"
+	"托里与艾琳"
+
+tip "display label: William Danforth"
+	"威廉·丹福斯"
+
+tip "display label: Wisteria"
+	"威斯特莉亚"
+
+tip "display label: Yinmn"
+	"伊因曼"
+
+tip "display label: Zomp"
+	"宗普"

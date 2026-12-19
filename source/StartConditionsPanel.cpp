@@ -122,6 +122,9 @@ void StartConditionsPanel::Draw()
 	glClear(GL_COLOR_BUFFER_BIT);
 	GameData::Background().Draw(Point());
 
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+	info.SetCondition("mobile minimal");
+#endif
 	GameData::Interfaces().Get("menu background")->Draw(info, this);
 	GameData::Interfaces().Get("start conditions menu")->Draw(info, this);
 	GameData::Interfaces().Get("menu start info")->Draw(info, this);
@@ -331,6 +334,9 @@ void StartConditionsPanel::Select(StartConditionsList::iterator it)
 {
 	// Clear the displayed information.
 	info = Information();
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+	info.SetCondition("mobile minimal");
+#endif
 
 	startIt = it;
 	if(startIt == scenarios.end())

@@ -750,9 +750,17 @@ bool ShopPanel::Click(int x, int y, MouseButton button, int clicks)
 		if(zone.Contains(clickPoint))
 		{
 			if(zone.GetShip())
+			{
+				if(selectedShip != zone.GetShip())
+					infobarScroll = 0.;
 				selectedShip = zone.GetShip();
+			}
 			else
+			{
+				if(selectedOutfit != zone.GetOutfit())
+					infobarScroll = 0.;
 				selectedOutfit = zone.GetOutfit();
+			}
 
 			previousX = zone.Center().X();
 
@@ -923,9 +931,17 @@ void ShopPanel::DoFind(const string &text)
 	{
 		auto best = next(zones.begin(), index);
 		if(best->GetShip())
+		{
+			if(selectedShip != best->GetShip())
+				infobarScroll = 0.;
 			selectedShip = best->GetShip();
+		}
 		else
+		{
+			if(selectedOutfit != best->GetOutfit())
+				infobarScroll = 0.;
 			selectedOutfit = best->GetOutfit();
+		}
 
 		previousX = best->Center().X();
 

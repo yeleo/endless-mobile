@@ -571,6 +571,7 @@ bool DialogPanel::ReplaceText(const string &text)
 	if(!text.empty())
 		TextInput(text);
 	isOkDisabled = !ValidateInput();
+	activeButton = 1;
 	return true;
 }
 

@@ -242,14 +242,12 @@ void PreferencesPanel::Draw()
 #endif
 		double volume = Audio::Volume(category);
 		info.SetBar(bar, volume);
-		if(volume > .75)
-			info.SetCondition(bar + " max");
-		else if(volume > .5)
-			info.SetCondition(bar + " medium");
-		else if(volume > .25)
-			info.SetCondition(bar + " low");
-		else
-			info.SetCondition(bar + " none");
+		string level = volume > .75 ? " max" : volume > .5 ? " medium" : volume > .25 ? " low" : " none";
+		info.SetCondition(bar + level);
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+		if(category == SoundCategory::MUSIC || category == SoundCategory::UI)
+			info.SetCondition("mobile " + bar + level);
+#endif
 	}
 
 	if(PluginManager::HasChanged())
@@ -336,7 +334,7 @@ bool PreferencesPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comma
 	else if(key == 'c' || key == 's' || key == 'p' || key == 'a')
 	{
 #if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-		if(key == 'c' || key == 'p')
+		if(key == 'c' || key == 'p' || key == 'a')
 			return false;
 #endif
 		page = key;
@@ -508,6 +506,32 @@ bool PreferencesPanel::FingerUp(int x, int y, int fid)
 			}
 		}
 	}
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+	else if(page == 's' || page == 'a')
+	{
+		const Interface *audioUI = GameData::Interfaces().Get(page == 's' ? "settings" : "audio");
+		double barSize = audioUI->GetValue("volume bar size");
+		for(const auto &[name, category] : volumeBars)
+		{
+			if(category != SoundCategory::MUSIC && category != SoundCategory::UI)
+				continue;
+			Rectangle barZone = audioUI->GetBox(name + " box");
+			if(barZone.Contains(point))
+			{
+				double volume = (point.X() - barZone.Center().X()) / barSize + .5;
+				if(category == SoundCategory::UI)
+				{
+					SetMobileSfxVolume(volume);
+					Audio::Play(Audio::Get("warder"), SoundCategory::UI);
+					return true;
+				}
+				Audio::SetVolume(volume, category);
+				Audio::Play(Audio::Get("warder"), category);
+				return true;
+			}
+		}
+	}
+#else
 	else if(page == 'a')
 	{
 		const Interface *audioUI = GameData::Interfaces().Get("audio");
@@ -516,22 +540,10 @@ bool PreferencesPanel::FingerUp(int x, int y, int fid)
 		{
 			if(category != SoundCategory::MASTER)
 			{
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-				if(category != SoundCategory::MUSIC && category != SoundCategory::UI)
-					continue;
-#endif
 				Rectangle barZone = audioUI->GetBox(name + " box");
 				if(barZone.Contains(point))
 				{
 					double volume = (point.X() - barZone.Center().X()) / barSize + .5;
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-					if(category == SoundCategory::UI)
-					{
-						SetMobileSfxVolume(volume);
-						Audio::Play(Audio::Get("warder"), SoundCategory::UI);
-						return true;
-					}
-#endif
 					Audio::SetVolume(volume, category);
 					Audio::Play(Audio::Get("warder"), category);
 					return true;
@@ -539,6 +551,7 @@ bool PreferencesPanel::FingerUp(int x, int y, int fid)
 			}
 		}
 	}
+#endif
 
 	return true;
 }

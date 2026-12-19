@@ -554,8 +554,13 @@ interface "load menu"
 		center -360 -19
 		dimensions 230 280
 	
+	visible if "!mobile minimal"
 	sprite "_menu/side panel"
 		center 0 0
+	visible if "mobile minimal"
+	sprite "_menu/buttonless side panel"
+		center 0 0
+	visible
 	box "snapshots"
 		center 0 -19
 		dimensions 230 280
@@ -896,8 +901,10 @@ interface "gamepad panel"
 
 
 interface "settings"
+	visible if "!mobile minimal"
 	sprite "ui/settings four buttons"
 		center -337 -180
+	visible
 	sprite "ui/settings audio bar"
 		center 285 -82
 	sprite "ui/settings base panel"
@@ -908,24 +915,20 @@ interface "settings"
 		dimensions 90 30
 		color medium
 		hover bright
-	visible
 	button s "设置[_s]"
 		center -300 -190
 		dimensions 90 30
 		color bright
-	visible if "!mobile minimal"
 	button p "插件[_p]"
 		center -300 -150
 		dimensions 90 30
 		color medium
 		hover bright
-	visible
 	button a "音频[_a]"
 		center -300 -110
 		dimensions 90 30
 		color medium
 		hover bright
-	visible if "!mobile minimal"
 	sprite "ui/dialog cancel"
 		center -115 210
 	active if "show next settings"
@@ -938,6 +941,67 @@ interface "settings"
 	button r "上一页[_r]"
 		center -210 210
 		dimensions 90 30
+	active
+	visible if "mobile minimal"
+	value "volume bar size" 195
+	label "背景音乐"
+		center 130 -100
+		color bright
+	fill
+		center 140 -80.5
+		dimensions 205 10.5
+		color "volume bar background"
+	bar "music volume"
+		center 140 -80.5
+		dimensions 195 0
+		color "energy"
+		size 2
+		reversed
+	box "music volume box"
+		center 140 -80.5
+		dimensions 215 25
+	visible if "mobile music volume none"
+	sprite "ui/audio none"
+		center 24 -80
+	visible if "mobile music volume low"
+	sprite "ui/audio low"
+		center 24 -80
+	visible if "mobile music volume medium"
+	sprite "ui/audio medium"
+		center 24 -80
+	visible if "mobile music volume max"
+	sprite "ui/audio max"
+		center 24 -80
+
+	visible if "mobile minimal"
+	label "游戏音效"
+		center 130 -40
+		color bright
+	fill
+		center 140 -20.5
+		dimensions 205 10.5
+		color "volume bar background"
+	bar "ui volume"
+		center 140 -20.5
+		dimensions 195 0
+		color "energy"
+		size 2
+		reversed
+	box "ui volume box"
+		center 140 -20.5
+		dimensions 215 25
+	visible if "mobile ui volume none"
+	sprite "ui/audio none"
+		center 24 -20
+	visible if "mobile ui volume low"
+	sprite "ui/audio low"
+		center 24 -20
+	visible if "mobile ui volume medium"
+	sprite "ui/audio medium"
+		center 24 -20
+	visible if "mobile ui volume max"
+	sprite "ui/audio max"
+		center 24 -20
 	visible
 
 
@@ -3222,10 +3286,10 @@ interface "message log"
 	visible
 	active if "important messages only"
 	button i ""
-		center 706 -20 bottom left
+		center 706 -30 bottom left
 		dimensions 142 40
 	"wrapped label" "隐藏次要讯息[_i]"
-		center 714 -16 bottom left
+		center 714 -30 bottom left
 		width 130
 		color active
 		inactive medium

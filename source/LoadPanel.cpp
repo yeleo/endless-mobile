@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "ConversationPanel.h"
 #include "DataFile.h"
 #include "DialogPanel.h"
+#include "text/DisplayLabel.h"
 #include "text/DisplayText.h"
 #include "Files.h"
 #include "shader/FillShader.h"
@@ -79,6 +80,41 @@ namespace {
 				break;
 			}
 		return date;
+	}
+
+	string FormatPilotDisplayName(const string &identifier)
+	{
+		size_t space = identifier.find(' ');
+		if(space == string::npos)
+			return identifier;
+		return CjkDisplay::FormatPilotName(identifier.substr(0, space), identifier.substr(space + 1));
+	}
+
+	string FormatSnapshotDisplayName(const string &file)
+	{
+		const string stem = (file.size() >= 4 && file.ends_with(".txt"))
+			? file.substr(0, file.size() - 4)
+			: file;
+		const size_t tilde = stem.find('~');
+		if(tilde == string::npos)
+			return FormatPilotDisplayName(stem);
+		const string suffix = stem.substr(tilde + 1);
+		if(suffix == "previous-spaceport")
+			return "\xE6\x9C\x80\xE8\xBF\x91\xE6\x98\x9F\xE6\xB8\xAF"; // 最近星港
+		if(suffix == "previous")
+			return "\xE5\x8E\x86\xE5\x8F\xB2\xE5\xAD\x98\xE6\xA1\xA3"; // 历史存档
+		if(suffix.starts_with("previous-"))
+		{
+			const string rest = suffix.substr(9);
+			return rest.empty()
+				? string("\xE5\x8E\x86\xE5\x8F\xB2\xE5\xAD\x98\xE6\xA1\xA3")
+				: string("\xE5\x8E\x86\xE5\x8F\xB2\xE5\xAD\x98\xE6\xA1\xA3 ") + rest;
+		}
+		if(suffix == "autosave")
+			return "\xE8\x87\xAA\xE5\x8A\xA8\xE5\xAD\x98\xE6\xA1\xA3"; // 自动存档
+		if(suffix == "backup")
+			return "\xE5\xA4\x87\xE4\xBB\xBD\xE5\xAD\x98\xE6\xA1\xA3"; // 备份存档
+		return suffix;
 	}
 }
 
@@ -195,7 +231,7 @@ void LoadPanel::Draw()
 				FillShader::Fill(zone, Color(.1 * alpha, 0.));
 			const int textWidth = pilotBox.Width() - 2. * hTextPad;
 			double textColor = .2 + .3 * !pilot->IsLocked() + .2 * isHighlighted;
-			font.Draw({identifier, {textWidth, Truncate::BACK}}, textPoint, Color(textColor * alpha, 0.));
+			font.Draw({FormatPilotDisplayName(identifier), {textWidth, Truncate::BACK}}, textPoint, Color(textColor * alpha, 0.));
 			if (alpha > 0)
 				AddZone(zone, [this, zone]() { Click(zone.Center().X(), zone.Center().Y(), MouseButton::LEFT, 1); });
 		}
@@ -248,8 +284,7 @@ void LoadPanel::Draw()
 
 			if(file == selectedFile)
 				FillShader::Fill(zone, Color(.1 * alpha, 0.));
-			size_t pos = file.find('~') + 1;
-			const string name = file.substr(pos, file.size() - 4 - pos);
+			const string name = FormatSnapshotDisplayName(file);
 			const int textWidth = snapshotBox.Width() - 2. * hTextPad;
 			font.Draw({name, {textWidth, Truncate::BACK}}, textPoint, Color((isHighlighted ? .7 : .5) * alpha, 0.));
 			if (alpha > 0)

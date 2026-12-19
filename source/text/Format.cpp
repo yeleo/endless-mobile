@@ -1022,7 +1022,14 @@ string Format::ExpandConditions(const string &source, const ConditionGetter &get
 
 int Format::Search(const string &str, const string &sub)
 {
+	if(sub.empty())
+		return -1;
+	// Fold only ASCII letters so UTF-8 multi-byte sequences are matched byte-for-byte
+	// regardless of the active C locale.
+	auto asciiUpper = [](unsigned char c) -> unsigned char {
+		return (c >= 'a' && c <= 'z') ? static_cast<unsigned char>(c - 'a' + 'A') : c;
+	};
 	auto it = search(str.begin(), str.end(), sub.begin(), sub.end(),
-		[](unsigned char a, unsigned char b) { return toupper(a) == toupper(b); });
-	return (it == str.end() ? -1 : it - str.begin());
+		[&asciiUpper](unsigned char a, unsigned char b) { return asciiUpper(a) == asciiUpper(b); });
+	return (it == str.end() ? -1 : static_cast<int>(it - str.begin()));
 }
