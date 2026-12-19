@@ -360,8 +360,13 @@ interface "main menu"
 	value "y amplitude" .6
 
 	# Credits:
+	visible if "!web minigame"
 	sprite "_menu/side panel"
 		center -360 0
+	visible if "web minigame"
+	sprite "_menu/buttonless side panel"
+		center -360 0
+	visible
 	box "credits"
 		from -470 -165
 		to -250 115
@@ -398,10 +403,16 @@ interface "main menu"
 	button q "退出游戏[_q]"
 		center -285 155
 		dimensions 90 30
-	visible
 	button p "偏好设置…[_p]"
 		center -420 155
 		dimensions 120 30
+	visible if "web minigame"
+	sprite "ui/wide button"
+		center -360 155
+	button p "偏好设置…[_p]"
+		center -360 155
+		dimensions 120 30
+	visible
 
 
 
@@ -904,9 +915,9 @@ interface "settings"
 	visible if "!mobile minimal"
 	sprite "ui/settings four buttons"
 		center -337 -180
-	visible
 	sprite "ui/settings audio bar"
 		center 285 -82
+	visible
 	sprite "ui/settings base panel"
 		center -1 -20
 	visible if "!mobile minimal"
@@ -1443,6 +1454,7 @@ interface "preferences"
 		center 195 210
 		dimensions 120 30
 	value "master volume bar size" 220
+	visible if "!mobile minimal"
 	fill
 		center 280.5 -97
 		dimensions 10.5 235
@@ -1468,6 +1480,7 @@ interface "preferences"
 	visible if "volume max"
 	sprite "ui/audio max"
 		center 281 35
+	visible
 
 
 interface "gamerules"

@@ -2058,6 +2058,9 @@ tip "display label: help title: friendly disabled"
 tip "display label: help title: control ship with mouse"
 	"鼠标引导航向"
 
+tip "display label: help_reset_ready"
+	"已就绪"
+
 
 tip "display label: Aeolus"
 	"埃俄洛斯"

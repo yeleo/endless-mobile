@@ -243,10 +243,13 @@ void PreferencesPanel::Draw()
 		double volume = Audio::Volume(category);
 		info.SetBar(bar, volume);
 		string level = volume > .75 ? " max" : volume > .5 ? " medium" : volume > .25 ? " low" : " none";
-		info.SetCondition(bar + level);
 #if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+		if(category != SoundCategory::MASTER)
+			info.SetCondition(bar + level);
 		if(category == SoundCategory::MUSIC || category == SoundCategory::UI)
 			info.SetCondition("mobile " + bar + level);
+#else
+		info.SetCondition(bar + level);
 #endif
 	}
 
@@ -452,6 +455,7 @@ bool PreferencesPanel::FingerUp(int x, int y, int fid)
 	EndEditing();
 
 	Point point(x, y);
+#if !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
 	const Interface *preferencesUI = GameData::Interfaces().Get("preferences");
 	Rectangle volumeBox = preferencesUI->GetBox("volume box");
 	if(volumeBox.Contains(point))
@@ -463,6 +467,7 @@ bool PreferencesPanel::FingerUp(int x, int y, int fid)
 		Audio::Play(Audio::Get("warder"), SoundCategory::MASTER);
 		return true;
 	}
+#endif
 
 	for(unsigned index = 0; index < zones.size(); ++index)
 		if(zones[index].Contains(point))
@@ -1366,7 +1371,7 @@ void PreferencesPanel::DrawSettings()
 			else
 			{
 				isOn = true;
-				text = "done";
+				text = "help_reset_ready";
 			}
 		}
 		else if(setting == SCROLL_SPEED)
