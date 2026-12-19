@@ -17,6 +17,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+
+extern "C" EMSCRIPTEN_KEEPALIVE void esOnRewardedAdResult(void *cbPtr, int ok)
+{
+	if(!cbPtr)
+		return;
+	auto *fn = static_cast<std::function<void(bool)> *>(cbPtr);
+	if(*fn)
+		(*fn)(ok != 0);
+	delete fn;
+}
 #endif
 
 

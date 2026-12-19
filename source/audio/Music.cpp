@@ -16,9 +16,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Music.h"
 
 #include "../Files.h"
+#ifndef __EMSCRIPTEN__
 #include "supplier/FlacSupplier.h"
+#endif
 #include "../text/Format.h"
+#ifndef __EMSCRIPTEN__
 #include "supplier/Mp3Supplier.h"
+#endif
 
 
 #include <map>
@@ -59,6 +63,11 @@ void Music::Init(const vector<filesystem::path> &sources)
 
 unique_ptr<AudioSupplier> Music::CreateSupplier(const string &name, bool looping)
 {
+#ifdef __EMSCRIPTEN__
+	(void)name;
+	(void)looping;
+	return {};
+#else
 	if(paths.contains(name))
 		switch(paths[name].second)
 		{
@@ -70,4 +79,5 @@ unique_ptr<AudioSupplier> Music::CreateSupplier(const string &name, bool looping
 					new FlacSupplier{Files::Open(paths[name].first), looping}};
 		}
 	return {};
+#endif
 }

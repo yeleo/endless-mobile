@@ -27,6 +27,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #endif
 
 #include <stdexcept>
+#ifdef __EMSCRIPTEN__
+#include <cstdint>
+#include <random>
+#endif
 
 using namespace std;
 
@@ -117,6 +121,22 @@ EsUuid::UuidType EsUuid::MakeUuid()
 		Logger::Log("Created locally unique UUID only", Logger::Level::WARNING);
 	else if(status == RPC_S_UUID_NO_ADDRESS)
 		throw runtime_error("Failed to create UUID");
+#elif defined(__EMSCRIPTEN__)
+	// Generate RFC 4122 version 4 UUID bytes without relying on libuuid's random backend.
+	static thread_local mt19937_64 rng([]() {
+		random_device rd;
+		return (static_cast<uint64_t>(rd()) << 32) ^ static_cast<uint64_t>(rd());
+	}());
+	uint64_t hi = rng();
+	uint64_t lo = rng();
+	for(int i = 0; i < 8; ++i)
+	{
+		value.id[i] = static_cast<unsigned char>((hi >> (i * 8)) & 0xFF);
+		value.id[8 + i] = static_cast<unsigned char>((lo >> (i * 8)) & 0xFF);
+	}
+	// Version 4 (0100xxxx) and RFC 4122 variant (10xxxxxx).
+	value.id[6] = static_cast<unsigned char>((value.id[6] & 0x0F) | 0x40);
+	value.id[8] = static_cast<unsigned char>((value.id[8] & 0x3F) | 0x80);
 #else
 	uuid_generate_random(value.id);
 #endif

@@ -27,6 +27,9 @@ using namespace std;
 ZipFile::ZipFile(const filesystem::path &zipPath)
 	: basePath(zipPath)
 {
+#ifdef __EMSCRIPTEN__
+	throw runtime_error("ZIP plugins are not supported on Web/Emscripten: " + zipPath.generic_string());
+#else
 	zipFile = unzOpen(basePath.string().c_str());
 	if(!zipFile)
 		throw runtime_error("Failed to open ZIP file" + zipPath.generic_string());
@@ -42,22 +45,31 @@ ZipFile::ZipFile(const filesystem::path &zipPath)
 			return;
 	}
 	topLevelDirectory = topLevel;
+#endif
 }
 
 
 
 ZipFile::~ZipFile()
 {
+#ifndef __EMSCRIPTEN__
 	if(zipFile)
 	{
 		unzClose(zipFile);
 	}
+#endif
 }
 
 
 
 vector<filesystem::path> ZipFile::ListFiles(const filesystem::path &directory, bool recursive, bool directories) const
 {
+#ifdef __EMSCRIPTEN__
+	(void)directory;
+	(void)recursive;
+	(void)directories;
+	return {};
+#else
 	filesystem::path relative = GetPathInZip(directory);
 	vector<filesystem::path> fileList;
 
@@ -78,23 +90,33 @@ vector<filesystem::path> ZipFile::ListFiles(const filesystem::path &directory, b
 	} while(unzGoToNextFile(zipFile) == UNZ_OK);
 
 	return fileList;
+#endif
 }
 
 
 
 bool ZipFile::Exists(const filesystem::path &filePath) const
 {
+#ifdef __EMSCRIPTEN__
+	(void)filePath;
+	return false;
+#else
 	filesystem::path relative = GetPathInZip(filePath);
 	string name = relative.generic_string();
 
 	return unzLocateFile(zipFile, name.c_str(), 0) == UNZ_OK ||
 			unzLocateFile(zipFile, (name + "/").c_str(), 0) == UNZ_OK;
+#endif
 }
 
 
 
 string ZipFile::ReadFile(const filesystem::path &filePath) const
 {
+#ifdef __EMSCRIPTEN__
+	(void)filePath;
+	return {};
+#else
 	filesystem::path relative = GetPathInZip(filePath);
 
 	if(unzLocateFile(zipFile, relative.generic_string().c_str(), 0) != UNZ_OK)
@@ -120,6 +142,7 @@ string ZipFile::ReadFile(const filesystem::path &filePath) const
 		return {};
 
 	return contents;
+#endif
 }
 
 

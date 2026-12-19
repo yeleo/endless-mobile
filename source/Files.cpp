@@ -356,7 +356,11 @@ void Files::Init(const char *const *argv)
 	CreateFolder(userPluginPath);
 
 	// Check that all the directories exist.
+#ifdef __EMSCRIPTEN__
+	if(!Exists(dataPath) || !Exists(imagePath))
+#else
 	if(!Exists(dataPath) || !Exists(imagePath) || !Exists(soundPath))
+#endif
 		throw runtime_error("Unable to find the resource directories!");
 	if(!Exists(savePath))
 		throw runtime_error("Unable to create saves directory!");

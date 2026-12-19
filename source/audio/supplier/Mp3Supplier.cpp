@@ -15,7 +15,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "Mp3Supplier.h"
 
+#ifndef __EMSCRIPTEN__
 #include <mad.h>
+#endif
 
 #include <array>
 #include <cmath>
@@ -29,13 +31,22 @@ using namespace std;
 Mp3Supplier::Mp3Supplier(shared_ptr<iostream> data, bool looping)
 	: AsyncAudioSupplier(std::move(data), looping)
 {
+#ifndef __EMSCRIPTEN__
 	StartAudioThread();
+#else
+	done = true;
+#endif
 }
 
 
 
 void Mp3Supplier::Decode()
 {
+#ifdef __EMSCRIPTEN__
+	done = true;
+	PadBuffer();
+	return;
+#else
 	// This vector will store the input from the file.
 	array<unsigned char, INPUT_CHUNK> input{};
 	vector<sample_t> samples;
@@ -132,4 +143,5 @@ void Mp3Supplier::Decode()
 	mad_synth_finish(&synth);
 	mad_frame_finish(&frame);
 	mad_stream_finish(&stream);
+#endif
 }

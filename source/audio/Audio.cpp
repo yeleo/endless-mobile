@@ -95,7 +95,9 @@ namespace {
 
 	// Queue and thread for loading sound files in the background.
 	map<string, filesystem::path> loadQueue;
+#ifndef __EMSCRIPTEN__
 	thread loadThread;
+#endif
 
 	// The current position of the "listener," i.e. the center of the screen.
 	Point listener;
@@ -174,8 +176,14 @@ void Audio::LoadSounds(const vector<filesystem::path> &sources)
 		}
 	}
 	// Begin loading the files.
+#ifndef __EMSCRIPTEN__
 	if(!loadQueue.empty())
 		loadThread = thread(&Load);
+#else
+	// Single-threaded WASM build: avoid spawning std::thread (no pthread support).
+	if(!loadQueue.empty())
+		loadQueue.clear();
+#endif
 }
 
 
@@ -438,12 +446,14 @@ void Audio::Quit()
 	unique_lock<mutex> lock(audioMutex);
 	if(!loadQueue.empty())
 		loadQueue.clear();
+#ifndef __EMSCRIPTEN__
 	if(loadThread.joinable())
 	{
 		lock.unlock();
 		loadThread.join();
 		lock.lock();
 	}
+#endif
 
 	// Now, stop and delete any OpenAL sources that are playing.
 	players.clear();

@@ -244,7 +244,9 @@ int main(int argc, char *argv[])
 				while(GameData::GetProgress() < 1.)
 				{
 					queue.ProcessSyncTasks();
+#ifndef __EMSCRIPTEN__
 					this_thread::yield();
+#endif
 				}
 				if(GameData::IsLoaded())
 				{
@@ -598,8 +600,9 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 		int step = 0;
 		int drawStep = 0;
 
-		while(!menuPanels.IsDone())
-		{
+		auto RunOneFrame = [&]() -> bool {
+			if(menuPanels.IsDone())
+				return false;
 			if(++step == 60)
 				step = 0;
 			if(toggleTimeout)
@@ -661,7 +664,7 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 				if(isFastForward && inFlight && step % fastForwardMultiplier)
 				{
 					cpuLoadSum += chrono::steady_clock::now() - start;
-					continue;
+					return true;
 				}
 			}
 
@@ -720,6 +723,8 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 					static mach_msg_type_number_t infoSize = MACH_TASK_BASIC_INFO_COUNT;
 					task_info(mach_task_self(), MACH_TASK_BASIC_INFO, reinterpret_cast<task_info_t>(&info), &infoSize);
 					virtualMemoryUse = info.virtual_size;
+#elif defined(__EMSCRIPTEN__)
+					virtualMemoryUse = 0;
 #else
 					static string statmStr;
 					ifstream statm{"/proc/self/statm"};
@@ -742,13 +747,32 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 
 			GameWindow::Step();
 
+#ifndef __EMSCRIPTEN__
 			// Lock the game loop to 60 FPS.
 			timer.Wait();
+#endif
 
 			// If the player ended this frame in-game, count the elapsed time as played time.
 			// If the game window isn't in focus, track this as idle time.
 			stats.AddPlayTime(chrono::steady_clock::now() - start, menuPanels.IsEmpty(), !GameWindow::IsInFocus());
+			return true;
+		};
+
+#ifdef __EMSCRIPTEN__
+		auto *frameFn = new function<bool()>(RunOneFrame);
+		emscripten_set_main_loop_arg([](void *arg) {
+			auto *fn = static_cast<function<bool()> *>(arg);
+			if(!(*fn)())
+			{
+				emscripten_cancel_main_loop();
+				delete fn;
+			}
+		}, frameFn, 0, true);
+#else
+		while(RunOneFrame())
+		{
 		}
+#endif
 	}
 	// Game loop when running the game as part of an integration test.
 	else

@@ -15,7 +15,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
+#ifndef __EMSCRIPTEN__
 #include <minizip/unzip.h>
+#endif
 
 #include <filesystem>
 #include <mutex>
@@ -60,8 +62,12 @@ private:
 
 
 private:
+#ifndef __EMSCRIPTEN__
 	/// The zip handle
 	unzFile zipFile = nullptr;
+#else
+	void *zipFile = nullptr;
+#endif
 	/// The path of the zip file in the filesystem
 	std::filesystem::path basePath;
 	/// The name of the top-level directory inside the zip, or an empty string if it doesn't have such a directory

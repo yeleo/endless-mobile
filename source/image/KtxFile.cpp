@@ -14,6 +14,7 @@ PARTICULAR PURPOSE.  See the GNU General Public License for more details.
 #include "../opengl.h"
 
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 
 struct ktx_header

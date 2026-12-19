@@ -79,7 +79,11 @@ vector<AudioSupplier::sample_t> AsyncAudioSupplier::NextDataChunk()
 
 void AsyncAudioSupplier::StartAudioThread()
 {
+#ifndef __EMSCRIPTEN__
 	audioThread = thread(&AsyncAudioSupplier::Decode, this);
+#else
+	done = true;
+#endif
 }
 
 

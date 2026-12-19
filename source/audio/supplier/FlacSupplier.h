@@ -15,6 +15,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
+#ifndef __EMSCRIPTEN__
 #include "AsyncAudioSupplier.h"
 
 #include <FLAC++/decoder.h>
@@ -53,3 +54,4 @@ private:
 	/// If the last read reached the end of the file, we may have to loop back by resetting the decoder.
 	bool lastReadWasEof = false;
 };
+#endif

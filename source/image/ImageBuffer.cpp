@@ -19,13 +19,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "ImageFileData.h"
 #include "../Logger.h"
 
-#ifndef __ANDROID__
+#if !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
 #include <avif/avif.h>
 #endif
 #include <jpeglib.h>
 #include <png.h>
 
 #include <cmath>
+#include <iostream>
 #include <memory>
 #include <set>
 #include <stdexcept>
@@ -475,8 +476,12 @@ namespace {
 #pragma GCC diagnostic pop
 
 		jpeg_mem_src(&cinfo, reinterpret_cast<const unsigned char *>(data.data()), data.size());
-		jpeg_read_header(&cinfo, true);
+		jpeg_read_header(&cinfo, static_cast<boolean>(true));
+#ifdef JCS_EXT_RGBA
 		cinfo.out_color_space = JCS_EXT_RGBA;
+#else
+		cinfo.out_color_space = JCS_RGB;
+#endif
 
 		// MAYBE: Reading in lots of images in a 32-bit process gets really hairy using the standard approach due to
 		// contiguous memory layout requirements. Investigate using an iterative loading scheme for large images.
@@ -514,12 +519,33 @@ namespace {
 		}
 
 		// Read the file.
+#ifdef JCS_EXT_RGBA
 		vector<JSAMPLE *> rows(height, nullptr);
 		for(int y = 0; y < height; ++y)
 			rows[y] = reinterpret_cast<JSAMPLE *>(buffer.Begin(y, frame));
 
 		while(height)
 			height -= jpeg_read_scanlines(&cinfo, &rows.front() + cinfo.output_scanline, height);
+#else
+		vector<JSAMPLE> rowRgb(static_cast<size_t>(width) * 3);
+		JSAMPROW rowPtr[1] = {rowRgb.data()};
+		while(static_cast<int>(cinfo.output_scanline) < height)
+		{
+			int y = static_cast<int>(cinfo.output_scanline);
+			jpeg_read_scanlines(&cinfo, rowPtr, 1);
+			uint32_t *dst = buffer.Begin(y, frame);
+			for(int x = 0; x < width; ++x)
+			{
+				const uint8_t r = rowRgb[static_cast<size_t>(x) * 3 + 0];
+				const uint8_t g = rowRgb[static_cast<size_t>(x) * 3 + 1];
+				const uint8_t b = rowRgb[static_cast<size_t>(x) * 3 + 2];
+				dst[x] = static_cast<uint32_t>(r)
+					| (static_cast<uint32_t>(g) << 8)
+					| (static_cast<uint32_t>(b) << 16)
+					| (0xFFu << 24);
+			}
+		}
+#endif
 
 		jpeg_finish_decompress(&cinfo);
 		jpeg_destroy_decompress(&cinfo);
@@ -539,7 +565,7 @@ namespace {
 	int ReadAVIF(const filesystem::path &path, ImageBuffer &buffer, int frame, bool alphaPreMultiplied,
 		bool onlyDimensions)
 	{
-#ifdef __ANDROID__
+#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
 		return 0;
 #else
 		unique_ptr<avifDecoder, void(*)(avifDecoder *)> decoder(avifDecoderCreate(), avifDecoderDestroy);

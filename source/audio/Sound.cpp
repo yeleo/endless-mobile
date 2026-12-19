@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "supplier/WavSupplier.h"
 
 #include <cstdint>
+#include <iostream>
 
 
 #pragma GCC diagnostic push
