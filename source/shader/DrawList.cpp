@@ -21,6 +21,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "../Preferences.h"
 #include "../Screen.h"
 #include "../image/Sprite.h"
+#ifdef __EMSCRIPTEN__
+#include "../image/SpriteLoadManager.h"
+#endif
 #include "SpriteShader.h"
 
 #include <cmath>
@@ -174,6 +177,15 @@ bool DrawList::Cull(const Drawable &drawable, const Point &position, const Angle
 void DrawList::Push(const Drawable &drawable, const Point &pos, const Angle &facing, Point blur,
 	double alpha, double cloak, const Swizzle *swizzle)
 {
+#ifdef __EMSCRIPTEN__
+	const Sprite *sp = drawable.GetSprite();
+	if(!sp || !sp->IsLoaded())
+	{
+		if(sp)
+			SpriteLoadManager::RequestRemoteSprite(sp, 0);
+		return;
+	}
+#endif
 	SpriteShader::Item item;
 
 	item.texture = drawable.GetSprite()->Texture();

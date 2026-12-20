@@ -21,6 +21,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "../Screen.h"
 #include "Shader.h"
 #include "../image/Sprite.h"
+#ifdef __EMSCRIPTEN__
+#include "../image/SpriteLoadManager.h"
+#endif
 
 using namespace std;
 
@@ -140,6 +143,24 @@ void OutlineShader::Draw(const Sprite *sprite, const Point &pos, const Point &si
 	glUniform2fv(positionI, 1, position);
 
 	glUniform4fv(colorI, 1, color.Get());
+
+#ifdef __EMSCRIPTEN__
+	if(!sprite || !sprite->IsLoaded())
+	{
+		if(sprite)
+			SpriteLoadManager::RequestRemoteSprite(sprite, 0);
+		if(OpenGL::HasVaoSupport())
+			glBindVertexArray(0);
+		else
+		{
+			glDisableVertexAttribArray(vertI);
+			glDisableVertexAttribArray(vertTexCoordI);
+			glBindBuffer(GL_ARRAY_BUFFER, 0);
+		}
+		glUseProgram(0);
+		return;
+	}
+#endif
 
 	glBindTexture(OpenGL::HasTexture2DArraySupport() ? GL_TEXTURE_2D_ARRAY : GL_TEXTURE_3D, sprite->Texture());
 

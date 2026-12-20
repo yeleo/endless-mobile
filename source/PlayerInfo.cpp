@@ -990,6 +990,9 @@ void PlayerInfo::SetSystem(const System &system)
 	this->previousSystem = this->system;
 	this->system = &system;
 	Visit(system);
+#ifdef __EMSCRIPTEN__
+	SpriteLoadManager::PreloadSystemNeighbors(&system);
+#endif
 }
 
 

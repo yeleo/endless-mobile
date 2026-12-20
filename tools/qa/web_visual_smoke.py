@@ -18,6 +18,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.parse
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -55,16 +56,33 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-class LocalStaticServer:
-    def __init__(self, directory: Path, port: int):
-        self.directory = directory
+class LocalDualServer:
+    """Serve web-test/ at / and cdn_assets/assets/ at /assets/."""
+
+    def __init__(self, web_dir: Path, cdn_dir: Path, port: int):
+        self.web_dir = web_dir
+        self.cdn_dir = cdn_dir
         self.port = port
         self._httpd = None
         self._thread = None
 
     def start(self) -> str:
-        handler = functools.partial(QuietHandler, directory=str(self.directory))
-        self._httpd = http.server.ThreadingHTTPServer(("127.0.0.1", self.port), handler)
+        web_dir = str(self.web_dir)
+        cdn_dir = str(self.cdn_dir)
+
+        class DualHandler(http.server.SimpleHTTPRequestHandler):
+            def translate_path(self, path: str) -> str:
+                clean = urllib.parse.unquote(path.split("?", 1)[0].split("#", 1)[0])
+                if clean.startswith("/assets/"):
+                    rel = clean.lstrip("/")
+                    return os.path.join(cdn_dir, *rel.split("/"))
+                self.directory = web_dir
+                return super().translate_path(path)
+
+            def log_message(self, format: str, *args) -> None:
+                pass
+
+        self._httpd = http.server.ThreadingHTTPServer(("127.0.0.1", self.port), DualHandler)
         self._thread = threading.Thread(target=self._httpd.serve_forever, daemon=True)
         self._thread.start()
         return f"http://127.0.0.1:{self.port}/endless-sky-web.html"
@@ -76,25 +94,34 @@ class LocalStaticServer:
             self._httpd = None
 
 
-class WslStaticServer:
-    def __init__(self, wsl_dir: str, port: int):
-        self.wsl_dir = wsl_dir
+class WslDualServer:
+    """Launch a dual-root Python HTTP server inside WSL serving web-test/ and cdn_assets/."""
+
+    def __init__(self, wsl_web_dir: str, wsl_cdn_dir: str, port: int):
+        self.wsl_web_dir = wsl_web_dir
+        self.wsl_cdn_dir = wsl_cdn_dir
         self.port = port
         self._proc = None
 
     def start(self) -> str:
-        cmd = [
-            "wsl",
-            "--",
-            "python3",
-            "-m",
-            "http.server",
-            str(self.port),
-            "--bind",
-            "127.0.0.1",
-            "--directory",
-            self.wsl_dir,
-        ]
+        server_py = f"""
+import http.server, os, urllib.parse
+WEB_DIR = {self.wsl_web_dir!r}
+CDN_DIR = {self.wsl_cdn_dir!r}
+class DualHandler(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        clean = urllib.parse.unquote(path.split("?", 1)[0].split("#", 1)[0])
+        if clean.startswith("/assets/"):
+            rel = clean.lstrip("/")
+            return os.path.join(CDN_DIR, *rel.split("/"))
+        self.directory = WEB_DIR
+        return super().translate_path(path)
+    def log_message(self, fmt, *args):
+        pass
+httpd = http.server.ThreadingHTTPServer(("127.0.0.1", {self.port}), DualHandler)
+httpd.serve_forever()
+"""
+        cmd = ["wsl", "--", "python3", "-c", server_py]
         self._proc = subprocess.Popen(
             cmd,
             stdout=subprocess.DEVNULL,
@@ -104,13 +131,13 @@ class WslStaticServer:
         url = f"http://127.0.0.1:{self.port}/endless-sky-web.html"
         while time.time() < deadline:
             if self._proc.poll() is not None:
-                raise RuntimeError(f"WSL static server exited early with {self._proc.returncode}")
+                raise RuntimeError(f"WSL dual server exited early with {self._proc.returncode}")
             try:
                 with socket.create_connection(("127.0.0.1", self.port), timeout=0.5):
                     return url
             except OSError:
                 time.sleep(0.2)
-        raise RuntimeError(f"Timed out waiting for WSL static server on port {self.port}")
+        raise RuntimeError(f"Timed out waiting for WSL dual server on port {self.port}")
 
     def stop(self) -> None:
         if self._proc is not None and self._proc.poll() is None:
@@ -122,20 +149,24 @@ class WslStaticServer:
             self._proc = None
 
 
-def resolve_server(serve_dir: str | None, port: int):
+def resolve_server(serve_dir: str | None, cdn_dir: str | None, port: int):
     if serve_dir:
         p = Path(serve_dir).expanduser()
         if p.exists():
-            return LocalStaticServer(p, port)
-        return WslStaticServer(serve_dir, port)
+            cp = Path(cdn_dir).expanduser() if cdn_dir else (Path.home() / "es_build" / "web_dist" / "cdn_assets")
+            return LocalDualServer(p, cp, port)
+        wsl_cdn = cdn_dir or subprocess.check_output(["wsl", "--", "bash", "-c", "echo $HOME/es_build/web_dist/cdn_assets"], text=True).strip()
+        return WslDualServer(serve_dir, wsl_cdn, port)
 
     if os.name != "nt":
         default_linux = Path.home() / "es_build" / "web-test"
+        default_cdn = Path(cdn_dir).expanduser() if cdn_dir else (Path.home() / "es_build" / "web_dist" / "cdn_assets")
         if default_linux.exists():
-            return LocalStaticServer(default_linux, port)
+            return LocalDualServer(default_linux, default_cdn, port)
 
-    out = subprocess.check_output(["wsl", "--", "bash", "-c", "echo $HOME/es_build/web-test"], text=True).strip()
-    return WslStaticServer(out, port)
+    out_web = subprocess.check_output(["wsl", "--", "bash", "-c", "echo $HOME/es_build/web-test"], text=True).strip()
+    out_cdn = cdn_dir or subprocess.check_output(["wsl", "--", "bash", "-c", "echo $HOME/es_build/web_dist/cdn_assets"], text=True).strip()
+    return WslDualServer(out_web, out_cdn, port)
 
 
 def load_font(size: int) -> ImageFont.ImageFont:
@@ -243,7 +274,26 @@ def inject_saves(page, rich_save_text: str) -> None:
     )
 
 
+def wait_for_cdn_idle(page, timeout_s: float = 10.0) -> None:
+    """Wait until in-flight L0/L1 CDN requests settle and let WebGL2 render."""
+    deadline = time.time() + timeout_s
+    quiet_ticks = 0
+    while time.time() < deadline:
+        stats = page.evaluate("() => window.__esCdnStats || null")
+        if not stats:
+            break
+        if stats.get("inFlight", 0) == 0 and stats.get("queuedL0", 0) == 0 and stats.get("queuedL1", 0) == 0:
+            quiet_ticks += 1
+            if quiet_ticks >= 3:
+                break
+        else:
+            quiet_ticks = 0
+        time.sleep(0.2)
+    page.wait_for_timeout(450)
+
+
 def save_shot(page, shot_dir: Path, name: str) -> None:
+    wait_for_cdn_idle(page)
     path = shot_dir / name
     page.screenshot(path=str(path))
     print(f"[shot] {name} ({path.stat().st_size} bytes)")
@@ -259,9 +309,10 @@ def run_smoke(args: argparse.Namespace) -> int:
     rich_save_text = rich_save_path.read_text(encoding="utf-8")
 
     port = args.port or find_free_port()
-    server = resolve_server(args.serve_dir, port)
+    server = resolve_server(args.serve_dir, args.cdn_dir, port)
     console_errors: list[str] = []
     page_errors: list[str] = []
+    cdn_stats: dict = {}
 
     try:
         url = server.start()
@@ -351,20 +402,18 @@ def run_smoke(args: argparse.Namespace) -> int:
             page.mouse.click(1240, 560)
             page.wait_for_timeout(1200)
             press_key(page, "Enter", wait_ms=600)  # Dismiss first-time map help if shown
-            press_key(page, "f", wait_ms=400)
-            page.keyboard.down("Control")
-            page.keyboard.press("f")
-            page.keyboard.up("Control")
-            page.wait_for_timeout(400)
+            press_key(page, "f", wait_ms=500)
             page.keyboard.insert_text("井宿三")
             page.wait_for_timeout(500)
             press_key(page, "Enter", wait_ms=900)
             save_shot(page, shot_dir, "08_star_map_and_search.png")
 
+            cdn_stats = page.evaluate("() => window.__esCdnStats || {}")
             browser.close()
 
         build_montage(shot_dir, montage_path)
         print(f"[montage] {montage_path} ({montage_path.stat().st_size} bytes)")
+        print(f"[cdn] stats={cdn_stats}")
         print(f"[errors] console.error={len(console_errors)} pageerror={len(page_errors)}")
         for e in console_errors[:20]:
             print(f"  CONSOLE_ERROR: {e}")
@@ -379,6 +428,7 @@ def run_smoke(args: argparse.Namespace) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Playwright 9-screen visual smoke test for Endless Sky WASM")
     parser.add_argument("--serve-dir", default=None, help="Directory containing endless-sky-web.html (default: WSL ~/es_build/web-test)")
+    parser.add_argument("--cdn-dir", default=None, help="Directory containing cdn_assets/ (default: WSL ~/es_build/web_dist/cdn_assets)")
     parser.add_argument("--saves-dir", default=str(DEFAULT_SAVES_DIR), help="Directory containing Rich Explorer.txt")
     parser.add_argument("--shot-dir", default=str(DEFAULT_SCREENSHOT_DIR), help="Output directory for single PNG screenshots")
     parser.add_argument("--montage", default=str(DEFAULT_MONTAGE_PATH), help="Output path for 3x3 montage PNG")

@@ -39,6 +39,8 @@ public:
 	// size for certain panels that rely on knowing a sprite's size without needing the sprite
 	// to be fully loaded.
 	void LoadDimensions(const ImageBuffer &buffer);
+	// Record dimensions directly from an external manifest (used for zero-scan streaming).
+	void LoadDimensions(float width, float height, int frames);
 	// Whether this sprite has any dimensions, guaranteeing that it exists even if it needs to be loaded.
 	bool HasDimensions() const;
 

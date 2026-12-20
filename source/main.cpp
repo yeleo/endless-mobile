@@ -44,6 +44,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "PrintData.h"
 #include "Random.h"
 #include "Screen.h"
+#include "image/SpriteLoadManager.h"
 #include "image/SpriteSet.h"
 #include "shader/SpriteShader.h"
 #include "Statistics.h"
@@ -308,6 +309,9 @@ int main(int argc, char *argv[])
 
 			// Show something other than a blank window.
 			GameWindow::Step();
+#ifdef __EMSCRIPTEN__
+			SpriteLoadManager::ProcessRemoteCallbacks();
+#endif
 		}
 
 		Audio::Init(GameData::Sources());
@@ -746,6 +750,9 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 			}
 
 			GameWindow::Step();
+#ifdef __EMSCRIPTEN__
+			SpriteLoadManager::ProcessRemoteCallbacks();
+#endif
 
 #ifndef __EMSCRIPTEN__
 			// Lock the game loop to 60 FPS.
@@ -823,6 +830,9 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 				(menuPanels.IsEmpty() ? gamePanels : menuPanels).DrawAll();
 
 				GameWindow::Step();
+#ifdef __EMSCRIPTEN__
+			SpriteLoadManager::ProcessRemoteCallbacks();
+#endif
 
 				// When we perform automated testing, then we run the game by default as quickly as possible.
 				// Except when not in headless mode so that the user can follow along.

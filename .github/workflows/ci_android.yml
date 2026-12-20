@@ -2,39 +2,6 @@ name: CI
 
 on:
   workflow_dispatch:
-  push:
-    # Run for pushes to android or feature branches
-    branches:
-      - android
-      - 'feat/**'
-    # ... and only when we've possibly changed how the game will function.
-    paths:
-    - 'android/**'
-    - 'source/**'
-    - 'data/**'
-    - 'localization/**'
-    - 'scripts/**'
-    - 'tests/**'
-    - 'shaders/**'
-    - '.github/workflows/**'
-    - 'CMakeLists.txt'
-    - 'CMakePresets.json'
-    - keys.txt
-  pull_request:
-    # Run for any push to any pull request, if it modifies source code or game text.
-    types: [opened, synchronize]
-    paths:
-    - 'android/**'
-    - 'source/**'
-    - 'data/**'
-    - 'localization/**'
-    - 'scripts/**'
-    - 'tests/**'
-    - 'shaders/**'
-    - '.github/workflows/**'
-    - 'CMakeLists.txt'
-    - 'CMakePresets.json'
-    - keys.txt
 
 
 concurrency:

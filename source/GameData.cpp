@@ -60,6 +60,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Ship.h"
 #include "image/Sprite.h"
 #include "image/SpriteLoadManager.h"
+
+#ifdef __EMSCRIPTEN__
+#include "Logger.h"
+#include <cctype>
+#include <fstream>
+#include <sstream>
+#endif
 #include "shader/SpriteShader.h"
 #include "shader/StarField.h"
 #include "StartConditions.h"
@@ -994,6 +1001,124 @@ void GameData::LoadSources(TaskQueue &queue)
 
 
 
+#ifdef __EMSCRIPTEN__
+namespace {
+	struct ManifestCursor {
+		const string &s;
+		size_t i = 0;
+
+		void SkipWs() {
+			while(i < s.size() && isspace(static_cast<unsigned char>(s[i])))
+				++i;
+		}
+		bool Consume(char c) {
+			SkipWs();
+			if(i < s.size() && s[i] == c) {
+				++i;
+				return true;
+			}
+			return false;
+		}
+		bool ParseString(string &out) {
+			SkipWs();
+			if(i >= s.size() || s[i] != '"')
+				return false;
+			++i;
+			out.clear();
+			while(i < s.size()) {
+				char c = s[i++];
+				if(c == '"')
+					return true;
+				if(c == '\\' && i < s.size()) {
+					char esc = s[i++];
+					switch(esc) {
+						case '"': out.push_back('"'); break;
+						case '\\': out.push_back('\\'); break;
+						case '/': out.push_back('/'); break;
+						case 'b': out.push_back('\b'); break;
+						case 'f': out.push_back('\f'); break;
+						case 'n': out.push_back('\n'); break;
+						case 'r': out.push_back('\r'); break;
+						case 't': out.push_back('\t'); break;
+						case 'u':
+							if(i + 4 <= s.size()) {
+								unsigned cp = 0;
+								for(int k = 0; k < 4; ++k) {
+									char h = s[i++];
+									cp <<= 4;
+									if(h >= '0' && h <= '9') cp |= (h - '0');
+									else if(h >= 'a' && h <= 'f') cp |= (h - 'a' + 10);
+									else if(h >= 'A' && h <= 'F') cp |= (h - 'A' + 10);
+								}
+								if(cp < 0x80) out.push_back(static_cast<char>(cp));
+								else if(cp < 0x800) {
+									out.push_back(static_cast<char>(0xC0 | (cp >> 6)));
+									out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));
+								} else {
+									out.push_back(static_cast<char>(0xE0 | (cp >> 12)));
+									out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F)));
+									out.push_back(static_cast<char>(0x80 | (cp & 0x3F)));
+								}
+							}
+							break;
+						default: out.push_back(esc); break;
+					}
+				} else {
+					out.push_back(c);
+				}
+			}
+			return false;
+		}
+		bool ParseInt(int &out) {
+			SkipWs();
+			bool neg = false;
+			if(i < s.size() && s[i] == '-') {
+				neg = true;
+				++i;
+			}
+			if(i >= s.size() || !isdigit(static_cast<unsigned char>(s[i])))
+				return false;
+			long long val = 0;
+			while(i < s.size() && isdigit(static_cast<unsigned char>(s[i]))) {
+				val = val * 10 + (s[i++] - '0');
+			}
+			out = static_cast<int>(neg ? -val : val);
+			return true;
+		}
+		void SkipValue() {
+			SkipWs();
+			if(i >= s.size()) return;
+			char c = s[i];
+			if(c == '"') {
+				string tmp;
+				ParseString(tmp);
+			} else if(c == '{') {
+				++i;
+				if(Consume('}')) return;
+				while(i < s.size()) {
+					string k;
+					if(!ParseString(k) || !Consume(':')) break;
+					SkipValue();
+					if(!Consume(',')) { Consume('}'); break; }
+				}
+			} else if(c == '[') {
+				++i;
+				if(Consume(']')) return;
+				while(i < s.size()) {
+					SkipValue();
+					if(!Consume(',')) { Consume(']'); break; }
+				}
+			} else {
+				while(i < s.size() && s[i] != ',' && s[i] != '}' && s[i] != ']' && !isspace(static_cast<unsigned char>(s[i])))
+					++i;
+			}
+		}
+	};
+}
+#endif
+
+
+
 map<string, shared_ptr<ImageSet>> GameData::FindImages()
 {
 	map<string, shared_ptr<ImageSet>> images;
@@ -1002,6 +1127,139 @@ map<string, shared_ptr<ImageSet>> GameData::FindImages()
 		// All names will only include the portion of the path that comes after
 		// this directory prefix.
 		filesystem::path directoryPath = source / "images";
+
+#ifdef __EMSCRIPTEN__
+		// Zero-scan mode: only scan the tiny local core UI directories (if present),
+		// then merge all remote sprites from asset_index.json.
+		size_t localCount = 0;
+		for(const char *sub : {"_menu", "ui"})
+		{
+			filesystem::path coreSub = directoryPath / sub;
+			error_code ec;
+			if(!filesystem::exists(coreSub, ec) || ec)
+				continue;
+			vector<filesystem::path> imageFiles = Files::RecursiveList(coreSub);
+			for(auto &path : imageFiles)
+				if(ImageSet::IsImage(path))
+				{
+					ImageFileData data(path, directoryPath);
+					shared_ptr<ImageSet> &imageSet = images[data.name];
+					if(!imageSet)
+						imageSet.reset(new ImageSet(data.name));
+					imageSet->Add(std::move(data));
+					++localCount;
+				}
+		}
+
+		filesystem::path indexPath = source / "asset_index.json";
+		error_code indexEc;
+		if(filesystem::exists(indexPath, indexEc) && !indexEc)
+		{
+			ifstream ifs(indexPath);
+			ostringstream oss;
+			oss << ifs.rdbuf();
+			const string json = oss.str();
+			ManifestCursor cur{json};
+			size_t remoteSprites = 0;
+			size_t remoteFrames = 0;
+
+			if(cur.Consume('{'))
+			{
+				while(true)
+				{
+					string topKey;
+					if(!cur.ParseString(topKey) || !cur.Consume(':'))
+						break;
+					if(topKey == "sprites" && cur.Consume('{'))
+					{
+						while(true)
+						{
+							if(cur.Consume('}'))
+								break;
+							string spriteName;
+							if(!cur.ParseString(spriteName) || !cur.Consume(':') || !cur.Consume('{'))
+								break;
+							int w = 0, h = 0;
+							vector<pair<string, string>> frames;
+							while(true)
+							{
+								if(cur.Consume('}'))
+									break;
+								string field;
+								if(!cur.ParseString(field) || !cur.Consume(':'))
+									break;
+								if(field == "w")
+									cur.ParseInt(w);
+								else if(field == "h")
+									cur.ParseInt(h);
+								else if(field == "frames" && cur.Consume('['))
+								{
+									while(true)
+									{
+										if(cur.Consume(']'))
+											break;
+										if(!cur.Consume('{'))
+											break;
+										string rel, url;
+										while(true)
+										{
+											if(cur.Consume('}'))
+												break;
+											string fk;
+											if(!cur.ParseString(fk) || !cur.Consume(':'))
+												break;
+											if(fk == "rel")
+												cur.ParseString(rel);
+											else if(fk == "url")
+												cur.ParseString(url);
+											else
+												cur.SkipValue();
+											cur.Consume(',');
+										}
+										if(!rel.empty() && !url.empty())
+											frames.emplace_back(std::move(rel), std::move(url));
+										cur.Consume(',');
+									}
+								}
+								else
+									cur.SkipValue();
+								cur.Consume(',');
+							}
+
+							shared_ptr<ImageSet> &imageSet = images[spriteName];
+							if(!imageSet)
+								imageSet.reset(new ImageSet(spriteName));
+							imageSet->SetManifestDimensions(w, h);
+							bool addedRemote = false;
+							for(const auto &[rel, url] : frames)
+							{
+								filesystem::path fullPath = source / rel;
+								error_code ec;
+								if(filesystem::exists(fullPath, ec) && !ec)
+									continue;
+								ImageFileData data(fullPath, directoryPath);
+								imageSet->Add(std::move(data));
+								imageSet->SetRemoteUrl(fullPath, url);
+								addedRemote = true;
+								++remoteFrames;
+							}
+							if(addedRemote)
+								++remoteSprites;
+							cur.Consume(',');
+						}
+					}
+					else
+						cur.SkipValue();
+					if(!cur.Consume(','))
+						break;
+				}
+			}
+			Logger::Log("Asset manifest loaded: " + to_string(localCount) + " local core files, "
+				+ to_string(remoteSprites) + " remote sprites (" + to_string(remoteFrames) + " frames).",
+				Logger::Level::INFO);
+			continue;
+		}
+#endif
 
 		vector<filesystem::path> imageFiles = Files::RecursiveList(directoryPath);
 		for(auto &path : imageFiles)

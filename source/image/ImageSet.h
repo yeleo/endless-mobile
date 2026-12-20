@@ -63,6 +63,16 @@ public:
 	// the paths are saved in case the sprite needs to be loaded again.
 	void Upload(Sprite *sprite, bool enableUpload);
 
+#ifdef __EMSCRIPTEN__
+	// Remote CDN manifest metadata (used for zero-scan streaming).
+	void SetManifestDimensions(int width, int height);
+	void SetRemoteUrl(const std::filesystem::path &path, std::string url);
+	bool IsRemote() const;
+	// Returns (vfsPath, cdnUrl) pairs for frames that still need to be fetched.
+	std::vector<std::pair<std::string, std::string>> MissingRemoteFrames() const;
+	bool AllFramesLocal() const;
+#endif
+
 
 private:
 	// Name of the sprite that will be initialized with these images.
@@ -75,4 +85,10 @@ private:
 	ImageBuffer buffer[4];
 	std::vector<Mask> masks;
 	bool noReduction = false;
+#ifdef __EMSCRIPTEN__
+	int manifestWidth = 0;
+	int manifestHeight = 0;
+	std::map<std::string, std::string> remoteUrls;
+	bool isRemote = false;
+#endif
 };

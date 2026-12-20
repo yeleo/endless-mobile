@@ -56,6 +56,15 @@ public:
 	static void SetRecheckStellarObjects();
 	static bool RecheckStellarObjects();
 
+#ifdef __EMSCRIPTEN__
+	// Trigger on-demand CDN fetch for a remote sprite (priority 0 = visible L0, 1 = neighbor preload L1).
+	static void RequestRemoteSprite(const Sprite *sprite, int priority = 0);
+	// Drain completed CDN downloads on the main thread and upload them to WebGL2.
+	static void ProcessRemoteCallbacks();
+	// Prefetch stellar objects and landscapes for the current system and its 1-hop links.
+	static void PreloadSystemNeighbors(const System *sys);
+#endif
+
 
 private:
 	// Preload a landscape image. If 20 landscape images have already been preloaded

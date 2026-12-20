@@ -1,19 +1,57 @@
 /**
- * CDN Asset Loader with SHA256 verification and LRU cache eviction.
- * Supports Web (IndexedDB) and Minigame (wx/tt FileSystemManager) backends.
+ * CDN Asset Loader with deduplication, priority queue (L0 visible > L1 neighbor preload),
+ * retry-once resilience, LRU cache tracking, and Emscripten VFS integration.
  */
 (function (global) {
   'use strict';
 
-  const DEFAULT_MAX_CACHE_BYTES = 128 * 1024 * 1024; // 128 MB local cache cap
+  const DEFAULT_MAX_CACHE_BYTES = 180 * 1024 * 1024; // Douyin lowest-common-denominator LRU cap (180 MB)
+  const MAX_CONCURRENT_L0 = 6;
+  const MAX_CONCURRENT_L1 = 3;
+
+  function mkdirp(fs, filePath) {
+    const parts = filePath.split('/').filter(Boolean);
+    parts.pop(); // remove filename
+    let cur = '';
+    for (const part of parts) {
+      cur += '/' + part;
+      try {
+        fs.mkdir(cur);
+      } catch (e) {
+        // already exists
+      }
+    }
+  }
 
   class CdnAssetLoader {
     constructor(options = {}) {
       this.baseUrl = (options.baseUrl || '').replace(/\/+$/, '');
       this.maxCacheBytes = options.maxCacheBytes || DEFAULT_MAX_CACHE_BYTES;
       this.manifest = null;
-      this.lruIndex = new Map(); // path -> { sha256, size, lastAccess }
+      this.lruIndex = new Map(); // relPath -> { url, size, lastAccess }
       this.totalCachedBytes = 0;
+
+      // Streaming scheduler state
+      this.queueL0 = []; // visible / immediate priority
+      this.queueL1 = []; // 1-hop neighbor preload priority
+      this.activeL0 = 0;
+      this.activeL1 = 0;
+      this.inFlight = new Set();
+      this.completed = new Set();
+
+      this.stats = {
+        requests: 0,
+        deduped: 0,
+        completed: 0,
+        failed: 0,
+        bytes: 0,
+        mb: 0,
+        inFlight: 0,
+        queuedL0: 0,
+        queuedL1: 0,
+        lruBytes: 0,
+        evicted: 0
+      };
     }
 
     async loadManifest(manifestUrl) {
@@ -23,23 +61,16 @@
       return this.manifest;
     }
 
-    async verifySha256(arrayBuffer, expectedHex) {
-      if (!expectedHex || !global.crypto || !global.crypto.subtle) return true;
-      const hashBuf = await global.crypto.subtle.digest('SHA-256', arrayBuffer);
-      const hex = Array.from(new Uint8Array(hashBuf))
-        .map((b) => b.toString(16).padStart(2, '0'))
-        .join('');
-      return hex === expectedHex.toLowerCase();
-    }
-
-    touchLru(path, sha256, size) {
-      if (this.lruIndex.has(path)) {
-        this.totalCachedBytes -= this.lruIndex.get(path).size;
-        this.lruIndex.delete(path);
+    touchLru(relPath, url, size) {
+      if (this.lruIndex.has(relPath)) {
+        this.totalCachedBytes -= this.lruIndex.get(relPath).size;
+        this.lruIndex.delete(relPath);
       }
-      this.lruIndex.set(path, { sha256, size, lastAccess: Date.now() });
+      this.lruIndex.set(relPath, { url, size, lastAccess: Date.now() });
       this.totalCachedBytes += size;
-      this.evictIfNeeded();
+      const evicted = this.evictIfNeeded();
+      this.stats.lruBytes = this.totalCachedBytes;
+      this.stats.evicted += evicted.length;
     }
 
     evictIfNeeded() {
@@ -54,17 +85,143 @@
       return evicted;
     }
 
-    async fetchAsset(entry) {
-      const url = this.baseUrl + '/' + entry.path.replace(/^\/+/, '');
-      const resp = await fetch(url);
-      if (!resp.ok) throw new Error('CDN fetch failed: ' + url + ' (' + resp.status + ')');
-      const buf = await resp.arrayBuffer();
-      const ok = await this.verifySha256(buf, entry.sha256);
-      if (!ok) throw new Error('SHA256 mismatch for asset: ' + entry.path);
-      this.touchLru(entry.path, entry.sha256, buf.byteLength);
-      return buf;
+    resolveUrl(cdnUrl) {
+      if (/^https?:\/\//i.test(cdnUrl)) return cdnUrl;
+      const encoded = cdnUrl
+        .replace(/^\/+/, '')
+        .split('/')
+        .map((seg) => encodeURIComponent(seg))
+        .join('/');
+      return this.baseUrl ? this.baseUrl + '/' + encoded : encoded;
+    }
+
+    notifyEngine(relPath, ok) {
+      if (typeof global.Module !== 'undefined' && typeof global.Module.ccall === 'function') {
+        try {
+          global.Module.ccall('esOnCdnAssetReady', null, ['string', 'number'], [relPath, ok ? 1 : 0]);
+        } catch (err) {
+          console.error('[cdn] esOnCdnAssetReady error for', relPath, err);
+        }
+      }
+    }
+
+    enqueue(relPath, cdnUrl, priority = 0) {
+      const normRel = relPath.startsWith('/') ? relPath : '/' + relPath;
+      if (this.completed.has(normRel)) {
+        this.notifyEngine(normRel, true);
+        return;
+      }
+      if (this.inFlight.has(normRel)) {
+        this.stats.deduped += 1;
+        return;
+      }
+      // Check if already in queue; promote L1 -> L0 if needed.
+      const idxL0 = this.queueL0.findIndex((it) => it.relPath === normRel);
+      if (idxL0 >= 0) {
+        this.stats.deduped += 1;
+        return;
+      }
+      const idxL1 = this.queueL1.findIndex((it) => it.relPath === normRel);
+      if (idxL1 >= 0) {
+        if (priority === 0) {
+          const item = this.queueL1.splice(idxL1, 1)[0];
+          item.priority = 0;
+          this.queueL0.push(item);
+        } else {
+          this.stats.deduped += 1;
+        }
+        this._updateQueueStats();
+        this._pump();
+        return;
+      }
+
+      const task = { relPath: normRel, cdnUrl, priority: priority === 0 ? 0 : 1, retries: 1 };
+      if (task.priority === 0) this.queueL0.push(task);
+      else this.queueL1.push(task);
+      this.stats.requests += 1;
+      this._updateQueueStats();
+      this._pump();
+    }
+
+    _updateQueueStats() {
+      this.stats.inFlight = this.activeL0 + this.activeL1;
+      this.stats.queuedL0 = this.queueL0.length;
+      this.stats.queuedL1 = this.queueL1.length;
+      this.stats.mb = Number((this.stats.bytes / (1024 * 1024)).toFixed(3));
+    }
+
+    _pump() {
+      while (this.queueL0.length > 0 && (this.activeL0 + this.activeL1) < MAX_CONCURRENT_L0) {
+        const task = this.queueL0.shift();
+        this._runTask(task, 0);
+      }
+      while (
+        this.queueL1.length > 0 &&
+        this.activeL1 < MAX_CONCURRENT_L1 &&
+        (this.activeL0 + this.activeL1) < MAX_CONCURRENT_L0
+      ) {
+        const task = this.queueL1.shift();
+        this._runTask(task, 1);
+      }
+      this._updateQueueStats();
+    }
+
+    async _runTask(task, lane) {
+      this.inFlight.add(task.relPath);
+      if (lane === 0) this.activeL0 += 1;
+      else this.activeL1 += 1;
+      this._updateQueueStats();
+
+      const fullUrl = this.resolveUrl(task.cdnUrl);
+      let ok = false;
+      try {
+        const resp = await fetch(fullUrl);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const buf = await resp.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+
+        if (typeof global.Module !== 'undefined' && global.Module.FS) {
+          mkdirp(global.Module.FS, task.relPath);
+          global.Module.FS.writeFile(task.relPath, bytes);
+        }
+
+        this.stats.bytes += bytes.byteLength;
+        this.stats.completed += 1;
+        this.touchLru(task.relPath, task.cdnUrl, bytes.byteLength);
+        this.completed.add(task.relPath);
+        ok = true;
+      } catch (err) {
+        if (task.retries > 0) {
+          task.retries -= 1;
+          this.inFlight.delete(task.relPath);
+          if (lane === 0) this.activeL0 -= 1;
+          else this.activeL1 -= 1;
+          if (lane === 0) this.queueL0.push(task);
+          else this.queueL1.push(task);
+          this._pump();
+          return;
+        }
+        this.stats.failed += 1;
+        console.warn('[cdn] failed to fetch', fullUrl, err);
+      }
+
+      this.inFlight.delete(task.relPath);
+      if (lane === 0) this.activeL0 -= 1;
+      else this.activeL1 -= 1;
+      this._updateQueueStats();
+      this.notifyEngine(task.relPath, ok);
+      this._pump();
     }
   }
 
   global.CdnAssetLoader = CdnAssetLoader;
+
+  // Default singleton wired to window.__esFetchCdnAsset and window.__esCdnStats
+  const baseUrl = (typeof global.__ES_CDN_BASE_URL === 'string') ? global.__ES_CDN_BASE_URL : '';
+  const defaultLoader = new CdnAssetLoader({ baseUrl });
+  global.__esCdnLoader = defaultLoader;
+  global.__esCdnStats = defaultLoader.stats;
+  global.__esFetchCdnAsset = function (relPath, cdnUrl, priority) {
+    defaultLoader.enqueue(relPath, cdnUrl, typeof priority === 'number' ? priority : 0);
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

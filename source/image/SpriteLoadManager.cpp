@@ -22,6 +22,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "SpriteSet.h"
 #include "../TaskQueue.h"
 
+#ifdef __EMSCRIPTEN__
+#include "../Planet.h"
+#include "../StellarObject.h"
+#include "../System.h"
+#include <emscripten.h>
+#include <unordered_map>
+#include <unordered_set>
+#endif
+
 #include <atomic>
 #include <map>
 #include <queue>
@@ -63,6 +72,17 @@ namespace {
 	// sprites should be loaded.
 	bool recheckThumbnails = false;
 	bool recheckStellarObjects = false;
+
+#ifdef __EMSCRIPTEN__
+	unordered_set<const Sprite *> remoteFetching;
+	unordered_set<const Sprite *> remoteFailed;
+	unordered_map<const Sprite *, size_t> remotePendingCount;
+	unordered_map<const Sprite *, bool> remoteHadFailure;
+	unordered_map<string, vector<const Sprite *>> remoteWaiters;
+	vector<pair<string, bool>> remoteReadyQueue;
+	mutex remoteReadyMutex;
+	unordered_set<string> requestedRelPaths;
+#endif
 
 	// Determine whether the given path or name is for a sprite whose loading
 	// should be deferred until needed.
@@ -145,7 +165,11 @@ void SpriteLoadManager::Init(TaskQueue &queue, map<string, shared_ptr<ImageSet>>
 		// Reduce the set of images to those that are valid.
 		imageSet->ValidateFrames();
 		// Keep track of which images should use deferred loading.
+#ifdef __EMSCRIPTEN__
+		if(IsDeferredFolder(name) || imageSet->IsRemote())
+#else
 		if(IsDeferredFolder(name))
+#endif
 			deferred[SpriteSet::Get(name)] = imageSet;
 		lock_guard lock(imageQueueMutex);
 		imageQueue.push(std::move(imageSet));
@@ -173,11 +197,19 @@ void SpriteLoadManager::PreventSpriteUpload()
 
 void SpriteLoadManager::FindDeferredFolders()
 {
+#ifdef __EMSCRIPTEN__
+	// Web/Minigame streams all non-core image folders on demand from CDN.
+	deferredFolders = {
+		"land", "scene", "planet", "star", "ship", "outfit", "thumbnail",
+		"projectile", "effect", "label", "asteroid", "icon"
+	};
+#else
 	// Landscape images are always deferred.
 	if(Preferences::Has("Defer loading images"))
 		deferredFolders = {"land", "thumbnail", "outfit", "scene", "star", "planet"};
 	else
 		deferredFolders = {"land"};
+#endif
 }
 
 
@@ -228,6 +260,13 @@ void SpriteLoadManager::LoadDeferred(TaskQueue &queue, const Sprite *sprite)
 
 	const string &name = sprite->Name();
 	const shared_ptr<ImageSet> &image = dit->second;
+#ifdef __EMSCRIPTEN__
+	if(image->IsRemote())
+	{
+		RequestRemoteSprite(sprite, 0);
+		return;
+	}
+#endif
 	if(name.starts_with("land/"))
 		LoadLandscape(queue, sprite, image);
 	else if(name.starts_with("thumbnail/") || name.starts_with("outfit/"))
@@ -373,3 +412,147 @@ void SpriteLoadManager::LoadScene(TaskQueue &queue, const Sprite *sprite, const 
 
 	LoadSprite(queue, image);
 }
+
+
+
+#ifdef __EMSCRIPTEN__
+extern "C" EMSCRIPTEN_KEEPALIVE void esOnCdnAssetReady(const char *relPath, int ok)
+{
+	if(!relPath)
+		return;
+	lock_guard lock(remoteReadyMutex);
+	remoteReadyQueue.emplace_back(relPath, ok != 0);
+}
+
+
+
+void SpriteLoadManager::RequestRemoteSprite(const Sprite *sprite, int priority)
+{
+	if(!sprite || sprite->IsLoaded())
+		return;
+	auto dit = deferred.find(sprite);
+	if(dit == deferred.end())
+		return;
+	const shared_ptr<ImageSet> &image = dit->second;
+	if(!image)
+		return;
+
+	// Already in flight or previously failed.
+	if(remoteFetching.contains(sprite) || remoteFailed.contains(sprite))
+		return;
+
+	// If local files are already present (either core UI or previously fetched), upload directly.
+	if(!image->IsRemote() || image->AllFramesLocal())
+	{
+		image->Load();
+		image->Upload(SpriteSet::Modify(image->Name()), !preventSpriteUpload);
+		return;
+	}
+
+	auto missing = image->MissingRemoteFrames();
+	if(missing.empty())
+	{
+		image->Load();
+		image->Upload(SpriteSet::Modify(image->Name()), !preventSpriteUpload);
+		return;
+	}
+
+	remoteFetching.insert(sprite);
+	remotePendingCount[sprite] = missing.size();
+	remoteHadFailure[sprite] = false;
+
+	for(const auto &[relPath, cdnUrl] : missing)
+	{
+		remoteWaiters[relPath].push_back(sprite);
+		if(requestedRelPaths.insert(relPath).second)
+		{
+			EM_ASM({
+				var rel = UTF8ToString($0);
+				var url = UTF8ToString($1);
+				var prio = $2;
+				if (typeof window !== 'undefined' && typeof window.__esFetchCdnAsset === 'function') {
+					window.__esFetchCdnAsset(rel, url, prio);
+				} else if (typeof Module !== 'undefined' && typeof Module.ccall === 'function') {
+					Module.ccall('esOnCdnAssetReady', null, ['string', 'number'], [rel, 0]);
+				}
+			}, relPath.c_str(), cdnUrl.c_str(), priority);
+		}
+	}
+}
+
+
+
+void SpriteLoadManager::ProcessRemoteCallbacks()
+{
+	vector<pair<string, bool>> batch;
+	{
+		lock_guard lock(remoteReadyMutex);
+		if(remoteReadyQueue.empty())
+			return;
+		batch.swap(remoteReadyQueue);
+	}
+
+	for(const auto &[relPath, ok] : batch)
+	{
+		auto wit = remoteWaiters.find(relPath);
+		if(wit == remoteWaiters.end())
+			continue;
+		vector<const Sprite *> waiters = std::move(wit->second);
+		remoteWaiters.erase(wit);
+
+		for(const Sprite *sprite : waiters)
+		{
+			if(!ok)
+				remoteHadFailure[sprite] = true;
+			auto cit = remotePendingCount.find(sprite);
+			if(cit == remotePendingCount.end())
+				continue;
+			if(cit->second > 0)
+				--cit->second;
+			if(cit->second == 0)
+			{
+				bool hadFail = remoteHadFailure[sprite];
+				remotePendingCount.erase(cit);
+				remoteHadFailure.erase(sprite);
+				remoteFetching.erase(sprite);
+
+				auto dit = deferred.find(sprite);
+				if(dit == deferred.end() || !dit->second)
+					continue;
+				if(hadFail && !dit->second->AllFramesLocal())
+				{
+					remoteFailed.insert(sprite);
+					continue;
+				}
+				dit->second->Load();
+				dit->second->Upload(SpriteSet::Modify(dit->second->Name()), !preventSpriteUpload);
+			}
+		}
+	}
+}
+
+
+
+void SpriteLoadManager::PreloadSystemNeighbors(const System *sys)
+{
+	if(!sys)
+		return;
+	auto PrefetchSystem = [](const System *s, int priority) {
+		if(!s)
+			return;
+		for(const auto &obj : s->Objects())
+		{
+			if(const Sprite *sp = obj.GetSprite())
+				RequestRemoteSprite(sp, priority);
+			if(const Planet *p = obj.GetPlanet())
+			{
+				if(const Sprite *land = p->Landscape())
+					RequestRemoteSprite(land, priority);
+			}
+		}
+	};
+	PrefetchSystem(sys, 0);
+	for(const System *neighbor : sys->Links())
+		PrefetchSystem(neighbor, 1);
+}
+#endif

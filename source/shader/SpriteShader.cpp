@@ -19,6 +19,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "../Screen.h"
 #include "Shader.h"
 #include "../image/Sprite.h"
+#ifdef __EMSCRIPTEN__
+#include "../image/SpriteLoadManager.h"
+#endif
 #include "../Swizzle.h"
 
 using namespace std;
@@ -122,6 +125,14 @@ SpriteShader::Item SpriteShader::Prepare(const Sprite *sprite, const Point &posi
 	if(!sprite)
 		return {};
 
+#ifdef __EMSCRIPTEN__
+	if(!sprite->IsLoaded())
+	{
+		SpriteLoadManager::RequestRemoteSprite(sprite, 0);
+		return {};
+	}
+#endif
+
 	Item item;
 	item.texture = sprite->Texture();
 	item.swizzleMask = sprite->SwizzleMask();
@@ -166,6 +177,10 @@ void SpriteShader::Bind()
 
 void SpriteShader::Add(const Item &item, bool withBlur)
 {
+#ifdef __EMSCRIPTEN__
+	if(!item.texture)
+		return;
+#endif
 	if(item.swizzle)
 	{
 		glUniform1i(swizzleMaskI, 1);

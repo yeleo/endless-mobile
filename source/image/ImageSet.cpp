@@ -224,6 +224,18 @@ void ImageSet::Load() noexcept(false)
 	// Check whether we need to generate collision masks.
 	bool makeMasks = IsMasked(name);
 
+#ifdef __EMSCRIPTEN__
+	// Web/Minigame streaming fetches 1x frames (skipping @2x to halve bandwidth).
+	auto HasLocal = [](const filesystem::path &p) {
+		error_code ec;
+		return filesystem::exists(p, ec) && !ec;
+	};
+	if(!paths[1].empty() && !HasLocal(paths[1][0]))
+		paths[1].clear();
+	if(!paths[3].empty() && !HasLocal(paths[3][0]))
+		paths[3].clear();
+#endif
+
 	const auto UpdateFrameCount = [&]()
 	{
 		buffer[1].Clear(frames);
@@ -299,6 +311,17 @@ void ImageSet::LoadDimensions(Sprite *sprite) noexcept(false)
 	// An ImageSet might exist for a sprite that only had 2x images defined, in which case it will have no frames.
 	if(!frames)
 		return;
+#ifdef __EMSCRIPTEN__
+	if(isRemote && manifestWidth > 0 && manifestHeight > 0)
+	{
+		error_code ec;
+		if(!filesystem::exists(paths[0][0], ec) || ec)
+		{
+			sprite->LoadDimensions(static_cast<float>(manifestWidth), static_cast<float>(manifestHeight), static_cast<int>(frames));
+			return;
+		}
+	}
+#endif
 	buffer[0].Clear(frames);
 	int loadedFrames = buffer[0].Read(paths[0][0], 0, true);
 	if(!loadedFrames)
@@ -336,3 +359,68 @@ void ImageSet::Upload(Sprite *sprite, bool enableUpload)
 	GameData::GetMaskManager().SetMasks(sprite, std::move(masks));
 	masks.clear();
 }
+
+
+
+#ifdef __EMSCRIPTEN__
+void ImageSet::SetManifestDimensions(int width, int height)
+{
+	if(width > 0 && height > 0)
+	{
+		manifestWidth = width;
+		manifestHeight = height;
+	}
+}
+
+
+
+void ImageSet::SetRemoteUrl(const filesystem::path &path, string url)
+{
+	remoteUrls[path.generic_string()] = std::move(url);
+	isRemote = true;
+}
+
+
+
+bool ImageSet::IsRemote() const
+{
+	return isRemote;
+}
+
+
+
+vector<pair<string, string>> ImageSet::MissingRemoteFrames() const
+{
+	vector<pair<string, string>> missing;
+	error_code ec;
+	auto Check = [&](const vector<filesystem::path> &vec) {
+		for(const auto &p : vec)
+		{
+			string key = p.generic_string();
+			auto it = remoteUrls.find(key);
+			if(it == remoteUrls.end())
+				continue;
+			if(!filesystem::exists(p, ec) || ec)
+				missing.emplace_back(key, it->second);
+		}
+	};
+	// Fetch 1x frames (paths[0]) and 1x swizzle masks (paths[2]). Skip @2x on Web/Minigame.
+	Check(paths[0]);
+	Check(paths[2]);
+	return missing;
+}
+
+
+
+bool ImageSet::AllFramesLocal() const
+{
+	error_code ec;
+	for(const auto &p : paths[0])
+		if(!filesystem::exists(p, ec) || ec)
+			return false;
+	for(const auto &p : paths[2])
+		if(!filesystem::exists(p, ec) || ec)
+			return false;
+	return true;
+}
+#endif

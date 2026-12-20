@@ -19,6 +19,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "../Screen.h"
 #include "Shader.h"
 #include "../image/Sprite.h"
+#ifdef __EMSCRIPTEN__
+#include "../image/SpriteLoadManager.h"
+#endif
 
 using namespace std;
 
@@ -117,6 +120,15 @@ void BatchShader::Add(const Sprite *sprite, const vector<float> &data)
 	// Do nothing if there are no sprites to draw.
 	if(data.empty())
 		return;
+
+#ifdef __EMSCRIPTEN__
+	if(!sprite || !sprite->IsLoaded())
+	{
+		if(sprite)
+			SpriteLoadManager::RequestRemoteSprite(sprite, 0);
+		return;
+	}
+#endif
 
 	// First, bind the proper texture.
 	glBindTexture(OpenGL::HasTexture2DArraySupport() ? GL_TEXTURE_2D_ARRAY : GL_TEXTURE_3D, sprite->Texture());

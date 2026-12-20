@@ -135,6 +135,15 @@ void Sprite::LoadDimensions(const ImageBuffer &buffer)
 
 
 
+void Sprite::LoadDimensions(float width, float height, int frames)
+{
+	this->width = width;
+	this->height = height;
+	this->frames = frames;
+}
+
+
+
 bool Sprite::HasDimensions() const
 {
 	return width != 0 && height != 0 && frames != 0;
