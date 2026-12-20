@@ -1,0 +1,182 @@
+/**
+ * Cross-platform text input overlay for Web (IME-friendly HTML <input>)
+ * and WeChat/Douyin Minigames (wx.showKeyboard / tt.showKeyboard).
+ * Submits UTF-8 text back to C++ via Module.ccall('esOnPlatformTextInput', ...).
+ */
+(function (global) {
+  'use strict';
+
+  function submitToEngine(text, autoSubmit) {
+    if (typeof global.Module !== 'undefined' && typeof global.Module.ccall === 'function') {
+      try {
+        global.Module.ccall('esOnPlatformTextInput', null, ['string', 'number'], [String(text || ''), autoSubmit ? 1 : 0]);
+      } catch (err) {
+        console.error('[input] esOnPlatformTextInput error:', err);
+      }
+    }
+  }
+
+  function utf8Truncate(str, maxBytes) {
+    if (!maxBytes || maxBytes <= 0 || typeof TextEncoder === 'undefined') return str;
+    var enc = new TextEncoder();
+    if (enc.encode(str).length <= maxBytes) return str;
+    var out = '';
+    for (var ch of str) {
+      if (enc.encode(out + ch).length > maxBytes) break;
+      out += ch;
+    }
+    return out;
+  }
+
+  function openMinigameKeyboard(sdk, title, initialText, maxBytes, submitOnConfirm) {
+    var done = false;
+    function cleanup() {
+      if (typeof sdk.offKeyboardConfirm === 'function') sdk.offKeyboardConfirm(onConfirm);
+      if (typeof sdk.offKeyboardComplete === 'function') sdk.offKeyboardComplete(onComplete);
+    }
+    function onConfirm(res) {
+      if (done) return;
+      done = true;
+      cleanup();
+      if (typeof sdk.hideKeyboard === 'function') sdk.hideKeyboard();
+      var val = res && typeof res.value === 'string' ? res.value : '';
+      submitToEngine(utf8Truncate(val, maxBytes), submitOnConfirm ? 1 : 0);
+    }
+    function onComplete() {
+      if (done) return;
+      done = true;
+      cleanup();
+    }
+    if (typeof sdk.onKeyboardConfirm === 'function') sdk.onKeyboardConfirm(onConfirm);
+    if (typeof sdk.onKeyboardComplete === 'function') sdk.onKeyboardComplete(onComplete);
+    sdk.showKeyboard({
+      defaultValue: initialText || '',
+      maxLength: maxBytes > 0 ? maxBytes : 128,
+      multiple: false,
+      confirmHold: false,
+      confirmType: 'done'
+    });
+  }
+
+  var overlay = null;
+  var titleEl = null;
+  var inputEl = null;
+  var okBtn = null;
+  var cancelBtn = null;
+  var currentMaxBytes = 0;
+  var currentAutoSubmit = 1;
+  var isComposing = false;
+
+  function ensureWebOverlay() {
+    if (overlay || typeof document === 'undefined') return overlay;
+
+    overlay = document.createElement('div');
+    overlay.id = 'es-text-input-overlay';
+    overlay.style.cssText = [
+      'position:fixed', 'top:16px', 'left:0', 'right:0', 'margin:0 auto', 'width:fit-content',
+      'z-index:2147483647', 'display:none', 'align-items:center', 'gap:8px', 'pointer-events:auto',
+      'padding:10px 14px', 'border-radius:8px',
+      'background:rgba(10,18,32,0.96)', 'border:1px solid #4a90b8',
+      'box-shadow:0 8px 28px rgba(0,0,0,0.65)', 'color:#d8ecfa',
+      'font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
+      'max-width:92vw'
+    ].join(';');
+
+    titleEl = document.createElement('span');
+    titleEl.id = 'es-text-input-title';
+    titleEl.style.cssText = 'color:#9ecae8;white-space:nowrap;font-weight:600;';
+
+    inputEl = document.createElement('input');
+    inputEl.id = 'es-text-input-field';
+    inputEl.type = 'text';
+    inputEl.autocomplete = 'off';
+    inputEl.style.cssText = [
+      'width:240px', 'max-width:48vw', 'padding:6px 10px', 'border-radius:4px',
+      'border:1px solid #2e5d7e', 'background:#070d18', 'color:#ffffff',
+      'font-size:15px', 'outline:none'
+    ].join(';');
+
+    okBtn = document.createElement('button');
+    okBtn.id = 'es-text-input-ok';
+    okBtn.type = 'button';
+    okBtn.textContent = '确定';
+    okBtn.style.cssText = [
+      'padding:6px 14px', 'border-radius:4px', 'border:1px solid #4a90b8',
+      'background:#1a4b6e', 'color:#ffffff', 'cursor:pointer', 'font-size:14px'
+    ].join(';');
+
+    cancelBtn = document.createElement('button');
+    cancelBtn.id = 'es-text-input-cancel';
+    cancelBtn.type = 'button';
+    cancelBtn.textContent = '取消';
+    cancelBtn.style.cssText = [
+      'padding:6px 12px', 'border-radius:4px', 'border:1px solid #394b59',
+      'background:#131c28', 'color:#b8c7d4', 'cursor:pointer', 'font-size:14px'
+    ].join(';');
+
+    function closeOverlay() {
+      overlay.style.display = 'none';
+      isComposing = false;
+      var canvas = document.getElementById('canvas');
+      if (canvas) {
+        canvas.style.pointerEvents = '';
+        if (typeof canvas.focus === 'function') canvas.focus();
+      }
+    }
+
+    function confirmOverlay() {
+      var val = utf8Truncate(inputEl.value || '', currentMaxBytes);
+      closeOverlay();
+      submitToEngine(val, currentAutoSubmit);
+    }
+
+    inputEl.addEventListener('compositionstart', function () { isComposing = true; });
+    inputEl.addEventListener('compositionend', function () { isComposing = false; });
+    inputEl.addEventListener('keydown', function (e) {
+      e.stopPropagation();
+      if (e.key === 'Enter' && !isComposing) {
+        e.preventDefault();
+        confirmOverlay();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeOverlay();
+      }
+    });
+    inputEl.addEventListener('keyup', function (e) { e.stopPropagation(); });
+    okBtn.addEventListener('click', confirmOverlay);
+    cancelBtn.addEventListener('click', closeOverlay);
+
+    overlay.appendChild(titleEl);
+    overlay.appendChild(inputEl);
+    overlay.appendChild(okBtn);
+    overlay.appendChild(cancelBtn);
+    document.body.appendChild(overlay);
+    return overlay;
+  }
+
+  global.__esOpenTextInput = function (title, initialText, maxBytes, submitOnConfirm) {
+    if (typeof wx !== 'undefined' && wx && typeof wx.showKeyboard === 'function') {
+      openMinigameKeyboard(wx, title, initialText, maxBytes, submitOnConfirm);
+      return;
+    }
+    if (typeof tt !== 'undefined' && tt && typeof tt.showKeyboard === 'function') {
+      openMinigameKeyboard(tt, title, initialText, maxBytes, submitOnConfirm);
+      return;
+    }
+    if (!ensureWebOverlay()) return;
+    if (typeof document !== 'undefined' && document.fullscreenElement && typeof document.exitFullscreen === 'function') {
+      try { document.exitFullscreen().catch(function () {}); } catch (_) {}
+    }
+    currentMaxBytes = maxBytes || 0;
+    currentAutoSubmit = submitOnConfirm ? 1 : 0;
+    titleEl.textContent = title || '请输入内容';
+    inputEl.value = initialText || '';
+    var canvas = document.getElementById('canvas');
+    if (canvas) canvas.style.pointerEvents = 'none';
+    overlay.style.display = 'flex';
+    setTimeout(function () {
+      inputEl.focus();
+      inputEl.select();
+    }, 0);
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -271,6 +271,9 @@ protected:
 
 	// Keep track of whether or not an input is drawn.
 	bool hasInput = false;
+	// Timestamp (SDL_GetTicks) when the dialog opened, used to drop same-frame
+	// residual SDL_TEXTINPUT events (e.g. 'f' hotkey opening star map find).
+	uint32_t openedTicks = 0;
 };
 
 

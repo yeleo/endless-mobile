@@ -36,6 +36,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include <thread>
 #include <vector>
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
+
 using namespace std;
 
 namespace {
@@ -122,6 +126,12 @@ namespace {
 // Begin loading sounds (in a separate thread).
 void Audio::Init(const vector<filesystem::path> &sources)
 {
+#ifdef __EMSCRIPTEN__
+	(void)sources;
+	isInitialized = true;
+	mainThreadID = this_thread::get_id();
+	return;
+#else
 	device = alcOpenDevice(nullptr);
 	if(!device)
 		return;
@@ -151,6 +161,7 @@ void Audio::Init(const vector<filesystem::path> &sources)
 	alDopplerFactor(0.);
 
 	LoadSounds(sources);
+#endif
 }
 
 
@@ -233,6 +244,16 @@ double Audio::Volume(SoundCategory category)
 void Audio::SetVolume(double level, SoundCategory category)
 {
 	volume[category] = clamp(level, 0., 1.);
+#ifdef __EMSCRIPTEN__
+	double master = Volume(SoundCategory::MASTER);
+	double music = Volume(SoundCategory::MUSIC);
+	double sfx = Volume(SoundCategory::UI);
+	EM_ASM({
+		if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.setVolume === 'function') {
+			window.__esAudioBridge.setVolume($0, $1, $2);
+		}
+	}, master, music, sfx);
+#endif
 }
 
 
@@ -242,7 +263,14 @@ void Audio::SetVolume(double level, SoundCategory category)
 const Sound *Audio::Get(const string &name)
 {
 	unique_lock<mutex> lock(audioMutex);
+#ifdef __EMSCRIPTEN__
+	Sound &s = sounds[name];
+	if(s.Name().empty() && !name.empty())
+		s.SetName(name);
+	return &s;
+#else
 	return &sounds[name];
+#endif
 }
 
 
@@ -276,6 +304,26 @@ void Audio::Play(const Sound *sound, SoundCategory category)
 // "listener". This will make it softer and change the left / right balance.
 void Audio::Play(const Sound *sound, const Point &position, SoundCategory category)
 {
+#ifdef __EMSCRIPTEN__
+	if(!isInitialized || !sound || sound->Name().empty())
+		return;
+	double gain = Volume(category) * Volume(SoundCategory::MASTER);
+	if(gain <= 0.)
+		return;
+	Point delta = (position - listener) * .002;
+	double atten = 1. / (1. + delta.Dot(delta));
+	gain *= atten;
+	if(gain < 0.01)
+		return;
+	EM_ASM({
+		var name = UTF8ToString($0);
+		var vol = $1;
+		if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.playSfx === 'function') {
+			window.__esAudioBridge.playSfx(name, vol);
+		}
+	}, sound->Name().c_str(), gain);
+	return;
+#else
 	if(!isInitialized || !sound || sound->Buffer().empty() || !volume[SoundCategory::MASTER])
 		return;
 
@@ -288,6 +336,7 @@ void Audio::Play(const Sound *sound, const Point &position, SoundCategory catego
 		unique_lock<mutex> lock(audioMutex);
 		deferred[sound].Add(position - listener, category);
 	}
+#endif
 }
 
 
@@ -305,6 +354,17 @@ void Audio::PlayMusic(const string &name)
 	// Don't worry about thread safety here, since music will always be started
 	// by the main thread.
 	currentTrack = name;
+#ifdef __EMSCRIPTEN__
+	double vol = Volume(SoundCategory::MUSIC) * Volume(SoundCategory::MASTER);
+	EM_ASM({
+		var track = UTF8ToString($0);
+		var vol = $1;
+		if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.playMusic === 'function') {
+			window.__esAudioBridge.playMusic(track, vol);
+		}
+	}, name.c_str(), vol);
+	return;
+#else
 	if(musicPlayer && !musicPlayer->IsFinished())
 		reinterpret_cast<Fade *>(musicPlayer->Supplier())->AddSource(Music::CreateSupplier(name, true));
 	else
@@ -317,6 +377,7 @@ void Audio::PlayMusic(const string &name)
 		musicPlayer->Play();
 		players.emplace_back(musicPlayer);
 	}
+#endif
 }
 
 
@@ -343,6 +404,10 @@ void Audio::Resume()
 /// If the game is in fast forward mode, the fast version of sounds is played.
 void Audio::Step(bool isFastForward)
 {
+#ifdef __EMSCRIPTEN__
+	(void)isFastForward;
+	return;
+#else
 	if(!isInitialized)
 		return;
 
@@ -434,6 +499,7 @@ void Audio::Step(bool isFastForward)
 
 	if(musicPlayer && musicPlayer->IsFinished())
 		musicPlayer.reset();
+#endif
 }
 
 
@@ -478,8 +544,16 @@ void Audio::Quit()
 // Temporarily pause all audio
 void Audio::PauseProcessing()
 {
+#ifdef __EMSCRIPTEN__
+	EM_ASM({
+		if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.pauseAll === 'function') {
+			window.__esAudioBridge.pauseAll();
+		}
+	});
+#else
 	if (alcDevicePauseSOFT)
 		alcDevicePauseSOFT(device);
+#endif
 }
 
 
@@ -487,8 +561,16 @@ void Audio::PauseProcessing()
 // Resume Audio
 void Audio::ResumeProcessing()
 {
+#ifdef __EMSCRIPTEN__
+	EM_ASM({
+		if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.resumeAll === 'function') {
+			window.__esAudioBridge.resumeAll();
+		}
+	});
+#else
 	if (alcDeviceResumeSOFT)
 		alcDeviceResumeSOFT(device);
+#endif
 }
 
 

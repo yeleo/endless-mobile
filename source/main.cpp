@@ -440,6 +440,51 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 			if(event.type == SDL_MOUSEMOTION)
 				cursorTime = 0;
 
+#ifdef __EMSCRIPTEN__
+			static const bool useTouchSimulation = (EM_ASM_INT({
+				if (typeof wx !== 'undefined' || typeof tt !== 'undefined') return 1;
+				if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+					return window.matchMedia('(pointer: coarse)').matches ? 1 : 0;
+				}
+				return 0;
+			}) != 0);
+			if(useTouchSimulation)
+			{
+				if(event.type == SDL_MOUSEBUTTONDOWN)
+				{
+					SDL_Event fingerEvent{};
+					fingerEvent.type = SDL_FINGERDOWN;
+					fingerEvent.tfinger.fingerId = 0;
+					fingerEvent.tfinger.x = static_cast<float>(event.button.x) / Screen::RawWidth();
+					fingerEvent.tfinger.y = static_cast<float>(event.button.y) / Screen::RawHeight();
+					event = fingerEvent;
+				}
+				else if(event.type == SDL_MOUSEMOTION && event.motion.state != 0)
+				{
+					SDL_Event fingerEvent{};
+					fingerEvent.type = SDL_FINGERMOTION;
+					fingerEvent.tfinger.fingerId = 0;
+					fingerEvent.tfinger.x = static_cast<float>(event.motion.x) / Screen::RawWidth();
+					fingerEvent.tfinger.y = static_cast<float>(event.motion.y) / Screen::RawHeight();
+					fingerEvent.tfinger.dx = static_cast<float>(event.motion.xrel) / Screen::RawWidth();
+					fingerEvent.tfinger.dy = static_cast<float>(event.motion.yrel) / Screen::RawHeight();
+					event = fingerEvent;
+				}
+				else if(event.type == SDL_MOUSEBUTTONUP)
+				{
+					SDL_Event fingerEvent{};
+					fingerEvent.type = SDL_FINGERUP;
+					fingerEvent.tfinger.fingerId = 0;
+					fingerEvent.tfinger.x = static_cast<float>(event.button.x) / Screen::RawWidth();
+					fingerEvent.tfinger.y = static_cast<float>(event.button.y) / Screen::RawHeight();
+					event = fingerEvent;
+				}
+				else if(event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_ESCAPE)
+				{
+					event.key.keysym.sym = SDLK_AC_BACK;
+				}
+			}
+#else
 			// Touch debugging hooks
 #define TOUCH_DEBUGGING
 #ifdef TOUCH_DEBUGGING
@@ -478,6 +523,7 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 			{
 				event.key.keysym.sym = SDLK_AC_BACK;
 			}
+#endif
 #endif
 
 			// Filter events the gamepad handler before checking if the

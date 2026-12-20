@@ -329,11 +329,30 @@
       return el;
     }
 
+    function openTextInput(title, initialText, maxBytes, submitOnConfirm) {
+      if (typeof globalThis !== "undefined" && typeof globalThis.__esOpenTextInput === "function") {
+        globalThis.__esOpenTextInput(title, initialText, maxBytes, submitOnConfirm);
+        return;
+      }
+      if (sdk && typeof sdk.showKeyboard === "function") {
+        const onConfirm = (res) => {
+          if (typeof sdk.offKeyboardConfirm === "function") sdk.offKeyboardConfirm(onConfirm);
+          if (typeof sdk.hideKeyboard === "function") sdk.hideKeyboard();
+          if (typeof globalThis !== "undefined" && globalThis.Module && typeof globalThis.Module.ccall === "function") {
+            globalThis.Module.ccall("esOnPlatformTextInput", null, ["string", "number"], [(res && res.value) || "", submitOnConfirm ? 1 : 0]);
+          }
+        };
+        if (typeof sdk.onKeyboardConfirm === "function") sdk.onKeyboardConfirm(onConfirm);
+        sdk.showKeyboard({ defaultValue: initialText || "", maxLength: maxBytes > 0 ? maxBytes : 128, multiple: false, confirmHold: false, confirmType: "done" });
+      }
+    }
+
     return {
       platform: runtime.platform,
       adSlotNames: AD_SLOT_NAMES,
       lru,
       audio,
+      openTextInput,
       isAdAvailable,
       showRewardedAd,
       uploadCloudSave,

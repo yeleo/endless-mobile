@@ -355,6 +355,13 @@ void ImageSet::Upload(Sprite *sprite, bool enableUpload)
 	// Load the frames (this will clear the buffers).
 	sprite->AddFrames(buffer[0], buffer[1], noReduction);
 	sprite->AddSwizzleMaskFrames(buffer[2], buffer[3], noReduction);
+#ifdef __EMSCRIPTEN__
+	// Preserve original logical display dimensions when CDN serves a downscaled
+	// large background image (e.g., milky way.jpg capped at 2560px).
+	if(isRemote && manifestWidth > 0 && manifestHeight > 0 &&
+		(static_cast<int>(sprite->Width()) != manifestWidth || static_cast<int>(sprite->Height()) != manifestHeight))
+		sprite->LoadDimensions(static_cast<float>(manifestWidth), static_cast<float>(manifestHeight), static_cast<int>(paths[0].size()));
+#endif
 
 	GameData::GetMaskManager().SetMasks(sprite, std::move(masks));
 	masks.clear();

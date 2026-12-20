@@ -336,9 +336,7 @@ def run_smoke(args: argparse.Namespace) -> int:
 
             page.on(
                 "console",
-                lambda msg: console_errors.append(msg.text)
-                if msg.type == "error"
-                else None,
+                lambda msg: (console_errors.append(msg.text) if msg.type == "error" else (print("[browser]", msg.text) if "[input]" in msg.text else None)),
             )
             page.on("pageerror", lambda err: page_errors.append(str(err)))
 
@@ -402,18 +400,23 @@ def run_smoke(args: argparse.Namespace) -> int:
             page.mouse.click(1240, 560)
             page.wait_for_timeout(1200)
             press_key(page, "Enter", wait_ms=600)  # Dismiss first-time map help if shown
-            press_key(page, "f", wait_ms=500)
-            page.keyboard.insert_text("井宿三")
-            page.wait_for_timeout(500)
-            press_key(page, "Enter", wait_ms=900)
+            press_key(page, "f", wait_ms=400)
+            # Click inside the DialogPanel input box to trigger #es-text-input-overlay
+            page.mouse.click(640, 305)
+            page.wait_for_selector("#es-text-input-field", state="visible", timeout=5000)
+            page.fill("#es-text-input-field", "井宿三")
+            page.click("#es-text-input-ok")
+            page.wait_for_timeout(900)
             save_shot(page, shot_dir, "08_star_map_and_search.png")
 
             cdn_stats = page.evaluate("() => window.__esCdnStats || {}")
+            audio_stats = page.evaluate("() => window.__esAudioStats || {}")
             browser.close()
 
         build_montage(shot_dir, montage_path)
         print(f"[montage] {montage_path} ({montage_path.stat().st_size} bytes)")
         print(f"[cdn] stats={cdn_stats}")
+        print(f"[audio] stats={audio_stats}")
         print(f"[errors] console.error={len(console_errors)} pageerror={len(page_errors)}")
         for e in console_errors[:20]:
             print(f"  CONSOLE_ERROR: {e}")

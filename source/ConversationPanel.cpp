@@ -18,6 +18,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Alignment.h"
 #ifdef __ANDROID__
 #include "AndroidTextInput.h"
+#elif defined(__EMSCRIPTEN__)
+#include "PlatformTextInput.h"
 #endif
 #include "audio/Audio.h"
 #include "BoardingPanel.h"
@@ -200,6 +202,12 @@ void ConversationPanel::Draw()
 					const string &otherName = (side ? lastName : firstName);
 					int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
 					AndroidTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes);
+#elif defined(__EMSCRIPTEN__)
+					size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
+					const string &currentName = (side ? firstName : lastName);
+					const string &otherName = (side ? lastName : firstName);
+					int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
+					PlatformTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes, false);
 #else
 					SDL_StartTextInput(); // trigger the keyboard if needed
 #endif
@@ -217,6 +225,12 @@ void ConversationPanel::Draw()
 					const string &otherName = (side ? lastName : firstName);
 					int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
 					AndroidTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes);
+#elif defined(__EMSCRIPTEN__)
+					size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
+					const string &currentName = (side ? firstName : lastName);
+					const string &otherName = (side ? lastName : firstName);
+					int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
+					PlatformTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes, false);
 #else
 					SDL_StartTextInput();
 #endif
@@ -349,6 +363,11 @@ bool ConversationPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comm
 			const string &nextOther = (choice ? lastName : firstName);
 			int nextMaxBytes = static_cast<int>(maxSaveLength > nextOther.size() ? maxSaveLength - nextOther.size() : 0);
 			AndroidTextInput::Open(choice ? "请输入名字" : "请输入姓氏", nextName, nextMaxBytes);
+#elif defined(__EMSCRIPTEN__)
+			const string &nextName = (choice ? firstName : lastName);
+			const string &nextOther = (choice ? lastName : firstName);
+			int nextMaxBytes = static_cast<int>(maxSaveLength > nextOther.size() ? maxSaveLength - nextOther.size() : 0);
+			PlatformTextInput::Open(choice ? "请输入名字" : "请输入姓氏", nextName, nextMaxBytes, false);
 #else
 			SDL_StartTextInput();
 #endif

@@ -17,6 +17,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #ifdef __ANDROID__
 #include "AndroidTextInput.h"
+#elif defined(__EMSCRIPTEN__)
+#include "PlatformTextInput.h"
 #endif
 #include "audio/Audio.h"
 #include "text/Clipboard.h"
@@ -302,6 +304,7 @@ DialogPanel::DialogPanel(DialogInit &init)
 {
 	Audio::Pause();
 	SetInterruptible(isMission);
+	openedTicks = SDL_GetTicks();
 
 	isWide = false;
 	numButtons = canCancel ? (!buttonThree.buttonLabel.empty() ? 3 : 2) : 1;
@@ -496,6 +499,10 @@ bool DialogPanel::TextInput(const string &text)
 {
 	if(!AcceptsInput())
 		return false;
+	// Drop residual SDL_TEXTINPUT from the hotkey (e.g. 'f' for star map find)
+	// that opened this dialog within the same frame / 50ms window.
+	if(SDL_GetTicks() - openedTicks < 50)
+		return true;
 
 	auto Invalid = [this]() {
 		flickerTime = 18;
@@ -621,6 +628,8 @@ bool DialogPanel::Click(int x, int y, MouseButton button, int clicks)
 	{
 #ifdef __ANDROID__
 		AndroidTextInput::Open((intFun || doubleFun) ? "请输入数字" : "请输入内容", input, 0);
+#elif defined(__EMSCRIPTEN__)
+		PlatformTextInput::Open((intFun || doubleFun) ? "请输入数字" : "请输入内容", input, 0, true);
 #else
 		// Clicked on edit field. popup touchscreen keyboard if needed.
 		SDL_StartTextInput();

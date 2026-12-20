@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import hashlib
+import io
 import json
 import shutil
 import subprocess
@@ -22,10 +23,19 @@ from pathlib import Path
 
 from PIL import Image
 
+try:
+    import brotli as _brotli
+except ImportError:
+    _brotli = None
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT_DIR = Path.home() / "es_build" / "web_dist"
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tga"}
+AUDIO_EXTS = {".wav", ".mp3"}
+LARGE_BG_MAX_BYTES = 2 * 1024 * 1024
+LARGE_BG_MAX_DIM = 2560
+LARGE_BG_PREFIXES = ("ui/", "star/", "land/", "_menu/")
 BLEND_CHARS = {"-", "+", "^", "=", "~"}
 
 # Large background images in images/_menu/ and images/ui/ that are streamed from CDN
@@ -95,19 +105,52 @@ def copy_file(src: Path, dst: Path) -> None:
     shutil.copy2(src, dst)
 
 
-def dir_size_stats(directory: Path) -> tuple[int, int, int]:
-    """Return (file_count, raw_bytes, gzip_bytes)."""
+def dir_size_stats(directory: Path) -> tuple[int, int, int, int]:
+    """Return (file_count, raw_bytes, gzip_bytes, brotli_est_bytes)."""
     count = 0
     raw_total = 0
     gz_total = 0
+    br_total = 0
     for f in sorted(directory.rglob("*")):
         if not f.is_file():
             continue
         data = f.read_bytes()
         count += 1
         raw_total += len(data)
-        gz_total += len(gzip.compress(data, compresslevel=6))
-    return count, raw_total, gz_total
+        gz = gzip.compress(data, compresslevel=6)
+        gz_total += len(gz)
+        if _brotli is not None:
+            br_total += len(_brotli.compress(data, quality=11))
+        else:
+            # Empirical ~18% better compression for Brotli-11 over gzip-6 on text/font/data.
+            br_total += int(len(gz) * 0.82)
+    return count, raw_total, gz_total, br_total
+
+
+def optimize_large_bg_image(src: Path, rel_after_images: str, raw_data: bytes) -> tuple[bytes, int, int, bool]:
+    """Downscale & re-encode >2MB background images (e.g. milky way.jpg) for CDN delivery.
+
+    Returns: (output_bytes, orig_w, orig_h, was_optimized)
+    """
+    try:
+        with Image.open(src) as im:
+            orig_w, orig_h = im.size
+            if (
+                len(raw_data) > LARGE_BG_MAX_BYTES
+                and rel_after_images.startswith(LARGE_BG_PREFIXES)
+                and src.suffix.lower() in (".jpg", ".jpeg")
+            ):
+                work = im.convert("RGB") if im.mode != "RGB" else im.copy()
+                if max(orig_w, orig_h) > LARGE_BG_MAX_DIM:
+                    work.thumbnail((LARGE_BG_MAX_DIM, LARGE_BG_MAX_DIM), Image.Resampling.LANCZOS)
+                buf = io.BytesIO()
+                work.save(buf, format="JPEG", quality=82, optimize=True, progressive=True)
+                opt_bytes = buf.getvalue()
+                if len(opt_bytes) < len(raw_data):
+                    return opt_bytes, orig_w, orig_h, True
+    except Exception:
+        return raw_data, 0, 0, False
+    return raw_data, orig_w, orig_h, False
 
 
 def build_core(core_dir: Path, skip_font: bool) -> None:
@@ -243,7 +286,13 @@ def build_cdn_assets_and_index(cdn_dir: Path, core_dir: Path, verbose: bool) -> 
 
     for rel_after_images in sorted(merged.keys()):
         src = merged[rel_after_images]
-        data = src.read_bytes()
+        raw_data = src.read_bytes()
+        data, w, h, was_opt = optimize_large_bg_image(src, rel_after_images, raw_data)
+        if was_opt:
+            print(
+                f"[opt] {rel_after_images}: {len(raw_data) / 1048576:.2f} MB -> "
+                f"{len(data) / 1048576:.2f} MB (orig {w}x{h}, max_side<={LARGE_BG_MAX_DIM})"
+            )
         digest8 = sha8_bytes(data)
         url_path = f"assets/{digest8}/{rel_after_images}"
         dst = cdn_dir / url_path
@@ -254,13 +303,8 @@ def build_cdn_assets_and_index(cdn_dir: Path, core_dir: Path, verbose: bool) -> 
         total_cdn_files += 1
         total_cdn_bytes += len(data)
 
-        try:
-            with Image.open(src) as im:
-                w, h = im.size
-        except Exception as exc:
-            if verbose:
-                print(f"[warn] failed to read dimensions for {rel_after_images}: {exc}")
-            w, h = 0, 0
+        if (w == 0 or h == 0) and verbose:
+            print(f"[warn] failed to read dimensions for {rel_after_images}")
 
         sprite_name, is2x, _no_red, is_sw, frame_no = parse_sprite_meta(rel_after_images)
         entry = sprites_raw[sprite_name]
@@ -294,9 +338,34 @@ def build_cdn_assets_and_index(cdn_dir: Path, core_dir: Path, verbose: bool) -> 
             "frames": val["frames"],
         }
 
+    # Bundle sounds/ (.wav / .mp3) into cdn_assets/ and add "sounds" map to asset_index.json
+    sounds_src = REPO_ROOT / "sounds"
+    sounds_out: dict[str, str] = {}
+    if sounds_src.is_dir():
+        for f in sorted(sounds_src.rglob("*")):
+            if not f.is_file() or f.suffix.lower() not in AUDIO_EXTS:
+                continue
+            rel_sound = f.relative_to(sounds_src).as_posix()
+            sound_name = (Path(rel_sound).parent / Path(rel_sound).stem).as_posix()
+            if sound_name.startswith("./"):
+                sound_name = sound_name[2:]
+            if sound_name.endswith("~"):
+                sound_name = sound_name[:-1]
+            data = f.read_bytes()
+            digest8 = sha8_bytes(data)
+            url_path = f"assets/{digest8}/sounds/{rel_sound}"
+            dst = cdn_dir / url_path
+            if not dst.exists():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(data)
+            total_cdn_files += 1
+            total_cdn_bytes += len(data)
+            sounds_out[sound_name] = url_path
+
     index_obj = {
         "v": 1,
         "sprites": sprites_out,
+        "sounds": sounds_out,
     }
     index_json = json.dumps(index_obj, ensure_ascii=False, separators=(",", ":"))
     index_bytes = index_json.encode("utf-8")
@@ -309,6 +378,7 @@ def build_cdn_assets_and_index(cdn_dir: Path, core_dir: Path, verbose: bool) -> 
 
     return {
         "sprite_count": len(sprites_out),
+        "sound_count": len(sounds_out),
         "cdn_files": total_cdn_files,
         "cdn_raw_bytes": total_cdn_bytes,
         "index_raw_bytes": len(index_bytes),
@@ -343,7 +413,7 @@ def main() -> int:
     print(f"[bundle] building cdn_assets + asset_index.json -> {cdn_dir}")
     cdn_stats = build_cdn_assets_and_index(cdn_dir, core_dir, verbose=args.verbose)
 
-    core_count, core_raw, core_gz = dir_size_stats(core_dir)
+    core_count, core_raw, core_gz, core_br = dir_size_stats(core_dir)
 
     def mb(b: int) -> str:
         return f"{b / (1024 * 1024):.3f} MB"
@@ -355,19 +425,24 @@ def main() -> int:
         "core_raw_mb": round(core_raw / (1024 * 1024), 3),
         "core_gzip_bytes": core_gz,
         "core_gzip_mb": round(core_gz / (1024 * 1024), 3),
+        "core_brotli11_bytes": core_br,
+        "core_brotli11_mb": round(core_br / (1024 * 1024), 3),
+        "core_brotli11_exact": _brotli is not None,
         "asset_index_raw_bytes": cdn_stats["index_raw_bytes"],
         "asset_index_gzip_bytes": cdn_stats["index_gzip_bytes"],
         "asset_index_gzip_kb": round(cdn_stats["index_gzip_bytes"] / 1024, 1),
         "sprite_count": cdn_stats["sprite_count"],
+        "sound_count": cdn_stats["sound_count"],
         "cdn_assets_files": cdn_stats["cdn_files"],
         "cdn_assets_raw_bytes": cdn_stats["cdn_raw_bytes"],
         "cdn_assets_raw_mb": round(cdn_stats["cdn_raw_bytes"] / (1024 * 1024), 3),
     }
     print("\n=== RELEASE BUNDLE SUMMARY ===")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
-    print(f"Core raw: {mb(core_raw)} | Core gzip: {mb(core_gz)} (target <= 4.500 MB)")
+    br_label = "exact" if _brotli is not None else "est"
+    print(f"Core raw: {mb(core_raw)} | Core gzip: {mb(core_gz)} | Core brotli-11 ({br_label}): {mb(core_br)}")
     print(f"asset_index.json raw: {cdn_stats['index_raw_bytes']:,} B | gzip: {cdn_stats['index_gzip_bytes']:,} B ({summary['asset_index_gzip_kb']} KB)")
-    print(f"cdn_assets: {cdn_stats['cdn_files']} files, {cdn_stats['sprite_count']} sprites, {mb(cdn_stats['cdn_raw_bytes'])}")
+    print(f"cdn_assets: {cdn_stats['cdn_files']} files, {cdn_stats['sprite_count']} sprites, {cdn_stats['sound_count']} sounds, {mb(cdn_stats['cdn_raw_bytes'])}")
     return 0
 
 

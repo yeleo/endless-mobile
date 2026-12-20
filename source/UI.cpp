@@ -18,6 +18,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Angle.h"
 #ifdef __ANDROID__
 #include "AndroidTextInput.h"
+#elif defined(__EMSCRIPTEN__)
+#include "PlatformTextInput.h"
 #endif
 #include "Color.h"
 #include "audio/Audio.h"
@@ -57,6 +59,11 @@ bool UI::Handle(const SDL_Event &event)
 #ifdef __ANDROID__
 	string androidText;
 	if(event.type == AndroidTextInput::EventID() && !AndroidTextInput::PopText(androidText))
+		return false;
+#elif defined(__EMSCRIPTEN__)
+	string platformText;
+	bool platformAutoSubmit = false;
+	if(event.type == PlatformTextInput::EventID() && !PlatformTextInput::PopText(platformText, platformAutoSubmit))
 		return false;
 #endif
 
@@ -143,6 +150,13 @@ bool UI::Handle(const SDL_Event &event)
 #ifdef __ANDROID__
 		else if(event.type == AndroidTextInput::EventID())
 			handled = (*it)->DoReplaceText(androidText);
+#elif defined(__EMSCRIPTEN__)
+		else if(event.type == PlatformTextInput::EventID())
+		{
+			handled = (*it)->DoReplaceText(platformText);
+			if(handled && platformAutoSubmit)
+				(*it)->DoKeyDown(SDLK_RETURN, 0, Command(), true);
+		}
 #endif
 		else if(event.type == Command::EventID())
 		{

@@ -11,16 +11,19 @@
   </style>
 </head>
 <body>
-  <canvas id="canvas" oncontextmenu="event.preventDefault()"></canvas>
+  <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
   <div id="status">正在初始化《沧茫星穹》WASM 引擎...</div>
   <script>
     window.__ES_CDN_BASE_URL = window.__ES_CDN_BASE_URL || '';
   </script>
   <script src="js/cdn_loader.js"></script>
+  <script src="js/platform_input.js"></script>
+  <script src="js/audio_bridge.js"></script>
   <script src="js/minigame_adapter.js"></script>
   <script>
     var Module = {
       canvas: document.getElementById('canvas'),
+      keyboardListeningElement: document.getElementById('canvas'),
       setStatus: function (text) {
         var el = document.getElementById('status');
         if (el) el.textContent = text || '';
