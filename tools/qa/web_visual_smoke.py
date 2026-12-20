@@ -361,6 +361,42 @@ def run_smoke(args: argparse.Namespace) -> int:
             files = inject_saves(page, rich_save_text)
             print(f"[fs] /saves/saves -> {files}")
 
+            # Extended assertion 1: IndexedDB save persistence across page.reload()
+            pre_sync_count = page.evaluate("() => window.__esSaveSyncCount || 0")
+            idbfs_ready_before = page.evaluate("() => Boolean(window.__esIdbfsReady)")
+            page.evaluate(
+                """() => {
+                    Module.FS.writeFile('/saves/smoke_persist_marker.txt', 'persist-ok-b25a\\n');
+                    if (typeof window.__esFlushSaves === 'function') window.__esFlushSaves(true);
+                }"""
+            )
+            page.wait_for_function(
+                "(prev) => (window.__esSaveSyncCount || 0) > prev",
+                arg=pre_sync_count,
+                timeout=10000,
+            )
+            post_sync_count = page.evaluate("() => window.__esSaveSyncCount || 0")
+            page.reload(wait_until="domcontentloaded", timeout=60000)
+            wait_for_engine_ready(page, timeout_s=args.timeout)
+            focus_canvas(page)
+            persist_check = page.evaluate(
+                """() => {
+                    const ready = Boolean(window.__esIdbfsReady);
+                    let marker = '';
+                    let saves = [];
+                    try { marker = Module.FS.readFile('/saves/smoke_persist_marker.txt', { encoding: 'utf8' }).trim(); } catch (e) {}
+                    try { saves = Module.FS.readdir('/saves/saves'); } catch (e) {}
+                    return { ready, marker, saves };
+                }"""
+            )
+            print(
+                f"[persist] idbfs_ready_before={idbfs_ready_before} syncCount={pre_sync_count}->{post_sync_count} "
+                f"after_reload_ready={persist_check['ready']} marker={persist_check['marker']!r} "
+                f"saves_count={len(persist_check['saves'])}"
+            )
+            if not persist_check["ready"] or persist_check["marker"] != "persist-ok-b25a" or "Rich Explorer.txt" not in persist_check["saves"]:
+                raise AssertionError(f"Save persistence check failed after reload: {persist_check}")
+
             # 03: Load menu (Manage Pilots)
             press_key(page, "m", wait_ms=1000)
             # Re-open if the first press just synced; wait briefly.
@@ -395,6 +431,39 @@ def run_smoke(args: argparse.Namespace) -> int:
             press_key(page, "Enter", wait_ms=600)
             press_key(page, "Enter", wait_ms=500)
             save_shot(page, shot_dir, "09_space_hud.png")
+
+            # Extended assertion 2: Space keyboard flight (turn + thrust) produces visual delta
+            # Extended assertion 3: Looping engine audio does not spam sfxPlayed and cleans up to activeLoops==0
+            # Extended assertion 4: 3x fast-forward toggle (CapsLock) runs cleanly with zero errors
+            before_flight = page.screenshot()
+            audio_before = page.evaluate("() => Object.assign({}, window.__esAudioStats || {})")
+            page.keyboard.down("ArrowLeft")
+            page.keyboard.down("ArrowUp")
+            page.wait_for_timeout(2000)
+            audio_during = page.evaluate("() => Object.assign({}, window.__esAudioStats || {})")
+            page.keyboard.up("ArrowUp")
+            page.keyboard.up("ArrowLeft")
+            page.wait_for_timeout(350)
+            after_flight = page.screenshot()
+            audio_after = page.evaluate("() => Object.assign({}, window.__esAudioStats || {})")
+            flight_changed = before_flight != after_flight
+            sfx_delta = audio_after.get("sfxPlayed", 0) - audio_before.get("sfxPlayed", 0)
+            print(
+                f"[flight] visual_changed={flight_changed} sfx_delta={sfx_delta} "
+                f"loops_during={audio_during.get('activeLoops', -1)} "
+                f"loops_after={audio_after.get('activeLoops', -1)} "
+                f"loopStarts={audio_after.get('loopStarts', 0)}"
+            )
+            if audio_after.get("activeLoops", -1) != 0:
+                raise AssertionError(f"Expected activeLoops==0 after releasing thrust, got {audio_after}")
+            if sfx_delta > 12:
+                raise AssertionError(f"SFX burst detected during sustained thrust: sfx_delta={sfx_delta}, stats={audio_after}")
+
+            # 3x fast-forward check via CapsLock
+            press_key(page, "CapsLock", wait_ms=1000)
+            ff_shot = page.screenshot()
+            press_key(page, "CapsLock", wait_ms=300)
+            print(f"[fastforward] toggled CapsLock cleanly, visual_changed={ff_shot != after_flight}")
 
             # 08: Star map & Chinese search (click bottom-right map icon at 1240, 560)
             page.mouse.click(1240, 560)

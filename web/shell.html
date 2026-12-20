@@ -21,9 +21,87 @@
   <script src="js/audio_bridge.js"></script>
   <script src="js/minigame_adapter.js"></script>
   <script>
+    window.__esIdbfsMounted = false;
+    window.__esIdbfsReady = false;
+    window.__esSaveSyncCount = 0;
+    window.__esSaveSyncPending = false;
+    window.__esSaveSyncInFlight = false;
+    window.__esSaveSyncTimer = null;
+
+    window.__esFlushSaves = function (force) {
+      if (typeof FS === 'undefined' || !window.__esIdbfsMounted) return;
+      var runSync = function () {
+        window.__esSaveSyncTimer = null;
+        if (window.__esSaveSyncInFlight) {
+          window.__esSaveSyncPending = true;
+          return;
+        }
+        window.__esSaveSyncInFlight = true;
+        window.__esSaveSyncPending = false;
+        try {
+          FS.syncfs(false, function (err) {
+            window.__esSaveSyncInFlight = false;
+            if (err) {
+              console.error('IDBFS save sync error:', err);
+            } else {
+              window.__esSaveSyncCount += 1;
+            }
+            if (window.__esSaveSyncPending) {
+              window.__esFlushSaves(true);
+            }
+          });
+        } catch (e) {
+          window.__esSaveSyncInFlight = false;
+          console.warn('IDBFS syncfs(false) skipped:', e);
+        }
+      };
+
+      if (force) {
+        if (window.__esSaveSyncTimer !== null) {
+          clearTimeout(window.__esSaveSyncTimer);
+          window.__esSaveSyncTimer = null;
+        }
+        runSync();
+        return;
+      }
+      if (window.__esSaveSyncTimer === null) {
+        window.__esSaveSyncTimer = setTimeout(runSync, 120);
+      }
+    };
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') {
+        window.__esFlushSaves(true);
+      }
+    });
+    window.addEventListener('pagehide', function () {
+      window.__esFlushSaves(true);
+    });
+
     var Module = {
       canvas: document.getElementById('canvas'),
       keyboardListeningElement: document.getElementById('canvas'),
+      preRun: [function () {
+        var fsObj = (typeof FS !== 'undefined') ? FS : (Module && Module.FS);
+        var idbfsObj = (typeof IDBFS !== 'undefined') ? IDBFS : (Module && Module.IDBFS);
+        var addDep = (typeof addRunDependency === 'function') ? addRunDependency : (Module && Module.addRunDependency);
+        var remDep = (typeof removeRunDependency === 'function') ? removeRunDependency : (Module && Module.removeRunDependency);
+        if (!fsObj || !idbfsObj) return;
+        if (addDep) addDep('idbfs-init');
+        try {
+          try { fsObj.mkdir('/saves'); } catch (e) {}
+          fsObj.mount(idbfsObj, {}, '/saves');
+          window.__esIdbfsMounted = true;
+          fsObj.syncfs(true, function (err) {
+            if (err) console.error('IDBFS initial sync error:', err);
+            window.__esIdbfsReady = true;
+            if (remDep) remDep('idbfs-init');
+          });
+        } catch (e) {
+          console.warn('IDBFS mount skipped:', e);
+          if (remDep) remDep('idbfs-init');
+        }
+      }],
       setStatus: function (text) {
         var el = document.getElementById('status');
         if (el) el.textContent = text || '';

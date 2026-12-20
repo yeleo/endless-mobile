@@ -106,7 +106,8 @@ public:
 		std::string message,
 		std::string initialValue = "",
 		Truncate truncate = Truncate::NONE,
-		bool allowsFastForward = false);
+		bool allowsFastForward = false,
+		bool autoSubmitOnConfirm = false);
 	template<class T>
 	static DialogPanel *RequestInteger(T *t, void (T::*fun)(int),
 		std::string message,
@@ -191,6 +192,7 @@ protected:
 		int activeButton = 1;
 		bool isMission = false;
 		bool allowsFastForward = false;
+		bool autoSubmitOnConfirm = false;
 
 		DialogPanel::FunctionButton buttonOne;
 		DialogPanel::FunctionButton buttonThree;
@@ -225,6 +227,8 @@ private:
 	// Return true if the validation function passes when given the current input,
 	// or if there is no validation function.
 	bool ValidateInput() const;
+	// Append text to input; fromRawEvent enforces the 50ms post-open hotkey debounce.
+	bool AppendText(const std::string &text, bool fromRawEvent);
 
 
 protected:
@@ -249,6 +253,7 @@ protected:
 	bool isMission;
 	bool isOkDisabled;
 	bool allowsFastForward;
+	bool autoSubmitOnConfirm = false;
 	bool isWide;
 	int flickerTime = 0;
 
@@ -271,6 +276,9 @@ protected:
 
 	// Keep track of whether or not an input is drawn.
 	bool hasInput = false;
+	bool hasInputRect = false;
+	Point lastInputPos;
+	double lastInputWidth = 0.;
 	// Timestamp (SDL_GetTicks) when the dialog opened, used to drop same-frame
 	// residual SDL_TEXTINPUT events (e.g. 'f' hotkey opening star map find).
 	uint32_t openedTicks = 0;
@@ -318,7 +326,7 @@ DialogPanel *DialogPanel::CallFunctionIfOk(T *t, void (T::*fun)(), std::string m
 
 template<class T>
 DialogPanel *DialogPanel::RequestString(T *t, void (T::*fun)(const std::string &), std::string message,
-	std::string initialValue, Truncate truncate, bool allowsFastForward)
+	std::string initialValue, Truncate truncate, bool allowsFastForward, bool autoSubmitOnConfirm)
 {
 	DialogInit init;
 	init.message = std::move(message);
@@ -326,6 +334,7 @@ DialogPanel *DialogPanel::RequestString(T *t, void (T::*fun)(const std::string &
 	init.stringFun = std::bind(fun, t, std::placeholders::_1);
 	init.truncate = truncate;
 	init.allowsFastForward = allowsFastForward;
+	init.autoSubmitOnConfirm = autoSubmitOnConfirm;
 	return new DialogPanel(init);
 }
 

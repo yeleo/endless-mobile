@@ -23,9 +23,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "../TaskQueue.h"
 
 #ifdef __EMSCRIPTEN__
+#include "../Fleet.h"
+#include "../Minable.h"
 #include "../Planet.h"
+#include "../Ship.h"
 #include "../StellarObject.h"
 #include "../System.h"
+#include "SDL.h"
 #include <emscripten.h>
 #include <unordered_map>
 #include <unordered_set>
@@ -74,14 +78,52 @@ namespace {
 	bool recheckStellarObjects = false;
 
 #ifdef __EMSCRIPTEN__
+	constexpr uint32_t REMOTE_RETRY_COOLDOWN_MS = 8000;
 	unordered_set<const Sprite *> remoteFetching;
-	unordered_set<const Sprite *> remoteFailed;
+	unordered_map<const Sprite *, uint32_t> remoteFailedAt;
 	unordered_map<const Sprite *, size_t> remotePendingCount;
 	unordered_map<const Sprite *, bool> remoteHadFailure;
 	unordered_map<string, vector<const Sprite *>> remoteWaiters;
 	vector<pair<string, bool>> remoteReadyQueue;
 	mutex remoteReadyMutex;
 	unordered_set<string> requestedRelPaths;
+
+	void RegisterRemoteLoaded(const Sprite *sprite)
+	{
+		if(!sprite || preventSpriteUpload)
+			return;
+		const string &name = sprite->Name();
+		if(name.starts_with("land/"))
+		{
+			auto pit = preloadedLandscapes.find(sprite);
+			if(pit != preloadedLandscapes.end())
+			{
+				for(auto &it : preloadedLandscapes)
+					if(it.second < pit->second)
+						++it.second;
+				pit->second = 0;
+				return;
+			}
+			for(pit = preloadedLandscapes.begin(); pit != preloadedLandscapes.end(); )
+			{
+				++pit->second;
+				if(pit->second >= LANDSCAPE_LIMIT)
+				{
+					SpriteSet::Modify(pit->first->Name())->Unload();
+					pit = preloadedLandscapes.erase(pit);
+				}
+				else
+					++pit;
+			}
+			preloadedLandscapes[sprite] = 0;
+		}
+		else if(name.starts_with("thumbnail/") || name.starts_with("outfit/"))
+			loadedThumbnails[sprite] = 0;
+		else if(name.starts_with("star/") || name.starts_with("planet/"))
+			loadedStellarObjects[sprite] = 0;
+		else if(name.starts_with("scene/"))
+			loadedScenes.insert(sprite);
+	}
 #endif
 
 	// Determine whether the given path or name is for a sprite whose loading
@@ -437,15 +479,22 @@ void SpriteLoadManager::RequestRemoteSprite(const Sprite *sprite, int priority)
 	if(!image)
 		return;
 
-	// Already in flight or previously failed.
-	if(remoteFetching.contains(sprite) || remoteFailed.contains(sprite))
+	// Already in flight or still inside failure retry cooldown.
+	if(remoteFetching.contains(sprite))
 		return;
+	if(auto fit = remoteFailedAt.find(sprite); fit != remoteFailedAt.end())
+	{
+		if(SDL_GetTicks() - fit->second < REMOTE_RETRY_COOLDOWN_MS)
+			return;
+		remoteFailedAt.erase(fit);
+	}
 
 	// If local files are already present (either core UI or previously fetched), upload directly.
 	if(!image->IsRemote() || image->AllFramesLocal())
 	{
 		image->Load();
 		image->Upload(SpriteSet::Modify(image->Name()), !preventSpriteUpload);
+		RegisterRemoteLoaded(sprite);
 		return;
 	}
 
@@ -454,6 +503,7 @@ void SpriteLoadManager::RequestRemoteSprite(const Sprite *sprite, int priority)
 	{
 		image->Load();
 		image->Upload(SpriteSet::Modify(image->Name()), !preventSpriteUpload);
+		RegisterRemoteLoaded(sprite);
 		return;
 	}
 
@@ -494,6 +544,7 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 
 	for(const auto &[relPath, ok] : batch)
 	{
+		requestedRelPaths.erase(relPath);
 		auto wit = remoteWaiters.find(relPath);
 		if(wit == remoteWaiters.end())
 			continue;
@@ -521,11 +572,13 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 					continue;
 				if(hadFail && !dit->second->AllFramesLocal())
 				{
-					remoteFailed.insert(sprite);
+					remoteFailedAt[sprite] = SDL_GetTicks();
 					continue;
 				}
+				remoteFailedAt.erase(sprite);
 				dit->second->Load();
 				dit->second->Upload(SpriteSet::Modify(dit->second->Name()), !preventSpriteUpload);
+				RegisterRemoteLoaded(sprite);
 			}
 		}
 	}
@@ -548,6 +601,39 @@ void SpriteLoadManager::PreloadSystemNeighbors(const System *sys)
 			{
 				if(const Sprite *land = p->Landscape())
 					RequestRemoteSprite(land, priority);
+			}
+		}
+		if(priority == 0)
+		{
+			for(const auto &ast : s->Asteroids())
+			{
+				if(const Minable *type = ast.Type())
+				{
+					if(const Sprite *sp = type->GetSprite())
+						RequestRemoteSprite(sp, 0);
+				}
+				else if(!ast.Name().empty())
+				{
+					if(const Sprite *sp = SpriteSet::Get("asteroid/" + ast.Name() + "/spin"))
+						RequestRemoteSprite(sp, 0);
+				}
+			}
+			for(const auto &fleetEvent : s->Fleets())
+			{
+				const Fleet *fleet = fleetEvent.Get();
+				if(!fleet)
+					continue;
+				for(const auto &variant : fleet->Variants())
+				{
+					for(const Ship *ship : variant.Ships())
+					{
+						if(ship)
+						{
+							if(const Sprite *sp = ship->GetSprite())
+								RequestRemoteSprite(sp, 0);
+						}
+					}
+				}
 			}
 		}
 	};

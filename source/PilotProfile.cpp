@@ -281,6 +281,7 @@ void PilotProfile::Save()
 
 	out.Write("playtime", playTime);
 	out.Write("idle time", idleTime);
+	Files::SyncSaves();
 }
 
 

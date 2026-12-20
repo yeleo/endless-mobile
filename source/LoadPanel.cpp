@@ -807,6 +807,7 @@ void LoadPanel::DeletePilot(const string &)
 	selectedPilot.reset();
 	selectedFile.clear();
 	UpdateLists();
+	Files::SyncSaves();
 }
 
 
@@ -822,4 +823,5 @@ void LoadPanel::DeleteSave()
 	selectedFile.clear();
 	UpdateLists();
 	sideHasFocus = !selectedPilot;
+	Files::SyncSaves();
 }

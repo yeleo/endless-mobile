@@ -51,11 +51,12 @@ set(EMCC_FLAGS
     "-sMIN_WEBGL_VERSION=2"
     "-sMAX_WEBGL_VERSION=2"
     "-sALLOW_MEMORY_GROWTH=1"
-    "-sINITIAL_MEMORY=268435456"
+    "-sINITIAL_MEMORY=67108864"
+    "-sMAXIMUM_MEMORY=201326592"
+    "-sMEMORY_GROWTH_LINEAR_STEP=16777216"
     "-sFORCE_FILESYSTEM=1"
     "-sEXPORTED_FUNCTIONS=['_main','_esOnRewardedAdResult','_esOnCdnAssetReady','_esOnPlatformTextInput']"
     "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','FS']"
-    "-lopenal"
 )
 
 if(ES_MINIGAME)

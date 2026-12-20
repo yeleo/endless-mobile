@@ -62,6 +62,8 @@ namespace PlatformMonetization
 						}
 					}
 				});
+			} else if (cb && typeof Module !== 'undefined' && Module._esOnRewardedAdResult) {
+				Module._esOnRewardedAdResult(cb, 0);
 			}
 		}, static_cast<int>(slot), cbPtr);
 		if(!cbPtr)

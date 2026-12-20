@@ -396,8 +396,8 @@
     },
     {
       "file": "source/ShopPanel.cpp",
-      "line": "\t\tGetUI().Push(DialogPanel::RequestString(this, &ShopPanel::DoFind, \"Search for:\"));",
-      "zh": "\t\tGetUI().Push(DialogPanel::RequestString(this, &ShopPanel::DoFind, \"检索关键字：\"));"
+      "line": "\t\tGetUI().Push(DialogPanel::RequestString(this, &ShopPanel::DoFind, \"Search for:\", \"\", Truncate::NONE, false, true));",
+      "zh": "\t\tGetUI().Push(DialogPanel::RequestString(this, &ShopPanel::DoFind, \"检索关键字：\", \"\", Truncate::NONE, false, true));"
     },
     {
       "file": "source/TradingPanel.cpp",
@@ -1765,8 +1765,8 @@
     },
     {
       "file": "source/MapPanel.cpp",
-      "line": "\t\tGetUI().Push(DialogPanel::RequestString(this, &MapPanel::Find, \"Search for:\", \"\", Truncate::NONE, true));",
-      "zh": "\t\tGetUI().Push(DialogPanel::RequestString(this, &MapPanel::Find, \"检索星系或天体：\", \"\", Truncate::NONE, true));"
+      "line": "\t\tGetUI().Push(DialogPanel::RequestString(this, &MapPanel::Find, \"Search for:\", \"\", Truncate::NONE, true, true));",
+      "zh": "\t\tGetUI().Push(DialogPanel::RequestString(this, &MapPanel::Find, \"检索星系或天体：\", \"\", Truncate::NONE, true, true));"
     },
     {
       "file": "source/MapPanel.cpp",
@@ -2506,8 +2506,8 @@
     },
     {
       "file": "source/MapSalesPanel.cpp",
-      "line": "\t\tGetUI().Push(DialogPanel::RequestString(this, &MapSalesPanel::DoFind, \"Search for:\"));",
-      "zh": "\t\tGetUI().Push(DialogPanel::RequestString(this, &MapSalesPanel::DoFind, \"检索关键字：\"));"
+      "line": "\t\tGetUI().Push(DialogPanel::RequestString(this, &MapSalesPanel::DoFind, \"Search for:\", \"\", Truncate::NONE, false, true));",
+      "zh": "\t\tGetUI().Push(DialogPanel::RequestString(this, &MapSalesPanel::DoFind, \"检索关键字：\", \"\", Truncate::NONE, false, true));"
     },
     {
       "file": "source/MessageLogPanel.cpp",

@@ -172,23 +172,6 @@ int main(int argc, char *argv[])
 	if(nWorkerThreads)
 		TaskQueue::SetWorkerThreadCount(nWorkerThreads);
 	printData = PrintData::IsPrintDataArgument(argv);
-#ifdef __EMSCRIPTEN__
-#ifndef ES_MINIGAME
-	EM_ASM({
-		try {
-			FS.mkdir('/saves');
-		} catch (e) {}
-		try {
-			FS.mount(IDBFS, {}, '/saves');
-			FS.syncfs(true, function(err) {
-				if (err) console.error('IDBFS initial sync error:', err);
-			});
-		} catch (e) {
-			console.warn('IDBFS mount skipped:', e);
-		}
-	});
-#endif
-#endif
 	Files::Init(argv);
 
 	Command::InitIcons(); // Mobile specific
@@ -711,11 +694,28 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 				}
 
 				int fastForwardMultiplier = 3;
+#ifdef __EMSCRIPTEN__
+				// In Emscripten rAF loop, returning early drops to 20 FPS instead of running 3x speed.
+				// Execute the extra logic steps inside the current frame before rendering once.
+				if(isFastForward && inFlight)
+				{
+					for(int ff = 1; ff < fastForwardMultiplier; ++ff)
+					{
+						inFlight = (menuPanels.IsEmpty() && gamePanels.Root() == gamePanels.Top());
+						if(!inFlight)
+							break;
+						((!isDebugPaused && menuPanels.IsEmpty()) ? gamePanels : menuPanels).StepAll();
+						if(++step == 60)
+							step = 0;
+					}
+				}
+#else
 				if(isFastForward && inFlight && step % fastForwardMultiplier)
 				{
 					cpuLoadSum += chrono::steady_clock::now() - start;
 					return true;
 				}
+#endif
 			}
 
 			Audio::Step(isFastForward);

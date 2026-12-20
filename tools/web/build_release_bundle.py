@@ -18,6 +18,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tarfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -43,8 +44,31 @@ BLEND_CHARS = {"-", "+", "^", "=", "~"}
 STREAMED_MENU_EXCLUDES_PREFIX = ("haze-",)
 STREAMED_MENU_KEEP = {"haze-none+.png", "buttonless side panel@1x.png", "compass@1x.png",
                       "scenario panel@1x.png", "side panel@1x.png", "title@1x.png",
-                      "g5.png", "oberon.png", "forest2.png"}
-STREAMED_UI_EXCLUDES = {"milky way.jpg", "patir cluster.jpg", "pleiades.jpg"}
+                      "g5.png", "oberon.png"}
+CORE_UI_KEEP = {
+    "dialog top@1x.png",
+    "dialog middle@1x.png",
+    "dialog bottom@1x.png",
+    "dialog top wide@1x.png",
+    "dialog middle wide@1x.png",
+    "dialog bottom wide@1x.png",
+    "dialog cancel@1x.png",
+    "wide button@1x.png",
+    "very wide button@1x.png",
+    "settings base panel@1x.png",
+    "settings two buttons@1x.png",
+    "settings audio bar@1x.png",
+    "planet dialog button@1x.png",
+    "round_button_bg.png",
+    "checked+@1x.png",
+    "unchecked+@1x.png",
+    "radio selected+@1x.png",
+    "radio unselected+@1x.png",
+    "warning@1x.png",
+    "error@1x.png",
+}
+DATA_EXCLUDE_DIRS = {"_deprecated"}
+CORE_PACK_LIMIT_BYTES = int(3.8 * 1024 * 1024)
 
 COMPACT_LAYOUT_SRC = (
     REPO_ROOT
@@ -153,60 +177,142 @@ def optimize_large_bg_image(src: Path, rel_after_images: str, raw_data: bytes) -
     return raw_data, orig_w, orig_h, False
 
 
+def copy_data_txt_stripped(src: Path, dst: Path) -> None:
+    """Copy an Endless Sky data .txt file while stripping pure # comment and blank lines outside backtick strings."""
+    text = src.read_text(encoding="utf-8")
+    out_lines: list[str] = []
+    in_backtick = False
+    for line in text.splitlines():
+        if not in_backtick:
+            stripped = line.lstrip()
+            if not stripped or stripped.startswith("#"):
+                continue
+        out_lines.append(line.rstrip("\r"))
+        # Toggle backtick state for each backtick character on this line.
+        if line.count("`") % 2 == 1:
+            in_backtick = not in_backtick
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text("\n".join(out_lines) + ("\n" if out_lines else ""), encoding="utf-8", newline="\n")
+
+
+def build_core_pack_br(core_dir: Path, out_pack_path: Path) -> tuple[int, int, str]:
+    """Create a solid tar + Brotli-11 archive of core_dir. Returns (tar_bytes, br_bytes, method)."""
+    tar_buf = io.BytesIO()
+    with tarfile.open(fileobj=tar_buf, mode="w", format=tarfile.USTAR_FORMAT) as tf:
+        for f in sorted(core_dir.rglob("*")):
+            if not f.is_file():
+                continue
+            arcname = f.relative_to(core_dir).as_posix()
+            tf.add(f, arcname=arcname, recursive=False)
+    tar_bytes = tar_buf.getvalue()
+
+    if _brotli is not None:
+        br_bytes = _brotli.compress(tar_bytes, quality=11)
+        out_pack_path.write_bytes(br_bytes)
+        return len(tar_bytes), len(br_bytes), "python-brotli-11"
+
+    brotli_bin = shutil.which("brotli")
+    if brotli_bin:
+        tmp_tar = out_pack_path.with_suffix(".tmp.tar")
+        tmp_tar.write_bytes(tar_bytes)
+        try:
+            subprocess.run([brotli_bin, "-q", "11", "-f", "-o", str(out_pack_path), str(tmp_tar)], check=True)
+        finally:
+            tmp_tar.unlink(missing_ok=True)
+        return len(tar_bytes), out_pack_path.stat().st_size, "cli-brotli-11"
+
+    node_bin = shutil.which("node")
+    if node_bin:
+        tmp_tar = out_pack_path.with_suffix(".tmp.tar")
+        tmp_tar.write_bytes(tar_bytes)
+        try:
+            js = (
+                "const fs=require('fs'),z=require('zlib');"
+                "const d=fs.readFileSync(process.argv[1]);"
+                "const o=z.brotliCompressSync(d,{params:{[z.constants.BROTLI_PARAM_QUALITY]:11,[z.constants.BROTLI_PARAM_SIZE_HINT]:d.length}});"
+                "fs.writeFileSync(process.argv[2],o);"
+            )
+            subprocess.run([node_bin, "-e", js, str(tmp_tar), str(out_pack_path)], check=True)
+        finally:
+            tmp_tar.unlink(missing_ok=True)
+        return len(tar_bytes), out_pack_path.stat().st_size, "node-brotli-11"
+
+    gz_bytes = gzip.compress(tar_bytes, compresslevel=9)
+    est_br = int(len(gz_bytes) * 0.78)
+    out_pack_path.with_suffix(".gz").write_bytes(gz_bytes)
+    return len(tar_bytes), est_br, "gzip-9-est"
+
+
 def build_core(core_dir: Path, skip_font: bool) -> None:
     data_src = REPO_ROOT / "data"
     zh_data_src = REPO_ROOT / "localization" / "zh_data"
     zh_ui_src = REPO_ROOT / "localization" / "zh_ui"
     shaders_src = REPO_ROOT / "shaders"
     credits_src = REPO_ROOT / "credits.txt"
+    keys_src = REPO_ROOT / "keys.txt"
     images_src = REPO_ROOT / "images"
     zh_images_src = REPO_ROOT / "localization" / "zh_images"
 
     core_data = core_dir / "data"
     core_data.mkdir(parents=True, exist_ok=True)
 
-    # 1. data/ (exclude full fonts; apply zh_data and zh_ui overrides)
+    # 1. data/ (exclude full fonts & _deprecated/; apply zh_data and zh_ui overrides; strip comments/blanks)
     for f in sorted(data_src.rglob("*")):
         if not f.is_file():
+            continue
+        rel = f.relative_to(data_src)
+        if rel.parts and rel.parts[0] in DATA_EXCLUDE_DIRS:
             continue
         ext = f.suffix.lower()
         if ext in (".otf", ".ttf"):
             continue
-        rel = f.relative_to(data_src)
-        copy_file(f, core_data / rel)
+        if ext == ".txt":
+            copy_data_txt_stripped(f, core_data / rel)
+        else:
+            copy_file(f, core_data / rel)
 
     if zh_data_src.is_dir():
         for f in sorted(zh_data_src.rglob("*")):
-            if f.is_file():
-                copy_file(f, core_data / f.relative_to(zh_data_src))
+            if not f.is_file():
+                continue
+            dst = core_data / f.relative_to(zh_data_src)
+            if f.suffix.lower() == ".txt":
+                copy_data_txt_stripped(f, dst)
+            else:
+                copy_file(f, dst)
 
     if zh_ui_src.is_dir():
         core_ui_data = core_data / "_ui"
         for f in sorted(zh_ui_src.rglob("*")):
-            if f.is_file():
-                copy_file(f, core_ui_data / f.relative_to(zh_ui_src))
+            if not f.is_file():
+                continue
+            dst = core_ui_data / f.relative_to(zh_ui_src)
+            if f.suffix.lower() == ".txt":
+                copy_data_txt_stripped(f, dst)
+            else:
+                copy_file(f, dst)
 
-    # 2. Fonts: subset SourceHanSansCN-Regular.otf + Ubuntu-Regular.ttf
-    ubuntu_src = data_src / "Ubuntu-Regular.ttf"
-    if ubuntu_src.is_file():
-        copy_file(ubuntu_src, core_data / "Ubuntu-Regular.ttf")
-
+    # 2. Fonts: subset SourceHanSansCN-Regular.otf only (covers ASCII 0x20-0x7E; drop Ubuntu-Regular.ttf)
     subset_out = core_data / "SourceHanSansCN-Regular.otf"
     if skip_font and subset_out.is_file():
         print(f"[font] keeping existing {subset_out}")
     else:
         script = REPO_ROOT / "tools" / "web" / "build_subset_font.py"
-        print(f"[font] building subset font -> {subset_out}")
+        print(f"[font] building subset font (--drop-layout-features) -> {subset_out}")
         subprocess.run(
-            [sys.executable, str(script), "--out", str(subset_out)],
+            [sys.executable, str(script), "--drop-layout-features", "--out", str(subset_out)],
             check=True,
         )
 
-    # 3. shaders/ + credits.txt + plugins/compact_layout + plugins.txt
+    # 3. shaders/ + credits.txt + keys.txt + plugins/compact_layout + plugins.txt
     if shaders_src.is_dir():
         shutil.copytree(shaders_src, core_dir / "shaders", dirs_exist_ok=True)
     if credits_src.is_file():
         copy_file(credits_src, core_dir / "credits.txt")
+    if keys_src.is_file():
+        copy_file(keys_src, core_dir / "keys.txt")
+    else:
+        print(f"[warn] keys.txt not found at {keys_src}")
 
     if COMPACT_LAYOUT_SRC.is_dir():
         shutil.copytree(
@@ -218,7 +324,7 @@ def build_core(core_dir: Path, skip_font: bool) -> None:
     else:
         print(f"[warn] compact_layout not found at {COMPACT_LAYOUT_SRC}")
 
-    # 4. Essential boot UI images only (_menu chrome + compact ui/ frames)
+    # 4. Essential boot UI images only (_menu chrome + minimal core dialog ui/ frames)
     core_images = core_dir / "images"
     menu_src = images_src / "_menu"
     if menu_src.is_dir():
@@ -228,6 +334,7 @@ def build_core(core_dir: Path, skip_font: bool) -> None:
             rel_name = f.relative_to(menu_src).as_posix()
             if rel_name in STREAMED_MENU_KEEP or (
                 not rel_name.startswith(STREAMED_MENU_EXCLUDES_PREFIX)
+                and rel_name != "forest2.png"
             ):
                 copy_file(f, core_images / "_menu" / rel_name)
 
@@ -243,7 +350,7 @@ def build_core(core_dir: Path, skip_font: bool) -> None:
             if not f.is_file() or f.suffix.lower() == ".ktx":
                 continue
             rel_name = f.relative_to(ui_src).as_posix()
-            if rel_name in STREAMED_UI_EXCLUDES:
+            if rel_name not in CORE_UI_KEEP:
                 continue
             copy_file(f, core_images / "ui" / rel_name)
 
@@ -251,7 +358,9 @@ def build_core(core_dir: Path, skip_font: bool) -> None:
     if zh_ui_img_src.is_dir():
         for f in sorted(zh_ui_img_src.rglob("*")):
             if f.is_file() and f.suffix.lower() != ".ktx":
-                copy_file(f, core_images / "ui" / f.relative_to(zh_ui_img_src))
+                rel_name = f.relative_to(zh_ui_img_src).as_posix()
+                if rel_name in CORE_UI_KEEP:
+                    copy_file(f, core_images / "ui" / rel_name)
 
 
 def build_cdn_assets_and_index(cdn_dir: Path, core_dir: Path, verbose: bool) -> dict:
@@ -415,6 +524,10 @@ def main() -> int:
 
     core_count, core_raw, core_gz, core_br = dir_size_stats(core_dir)
 
+    core_pack_path = out_dir / "core.pack.br"
+    print(f"[bundle] packing solid archive -> {core_pack_path}")
+    pack_tar_bytes, pack_br_bytes, pack_method = build_core_pack_br(core_dir, core_pack_path)
+
     def mb(b: int) -> str:
         return f"{b / (1024 * 1024):.3f} MB"
 
@@ -428,6 +541,11 @@ def main() -> int:
         "core_brotli11_bytes": core_br,
         "core_brotli11_mb": round(core_br / (1024 * 1024), 3),
         "core_brotli11_exact": _brotli is not None,
+        "core_pack_tar_bytes": pack_tar_bytes,
+        "core_pack_br_bytes": pack_br_bytes,
+        "core_pack_br_mb": round(pack_br_bytes / (1024 * 1024), 3),
+        "core_pack_br_method": pack_method,
+        "core_pack_within_limit": pack_br_bytes <= CORE_PACK_LIMIT_BYTES,
         "asset_index_raw_bytes": cdn_stats["index_raw_bytes"],
         "asset_index_gzip_bytes": cdn_stats["index_gzip_bytes"],
         "asset_index_gzip_kb": round(cdn_stats["index_gzip_bytes"] / 1024, 1),
@@ -441,8 +559,11 @@ def main() -> int:
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     br_label = "exact" if _brotli is not None else "est"
     print(f"Core raw: {mb(core_raw)} | Core gzip: {mb(core_gz)} | Core brotli-11 ({br_label}): {mb(core_br)}")
+    print(f"core.pack.br ({pack_method}): {pack_br_bytes:,} B ({mb(pack_br_bytes)}) [tar={pack_tar_bytes:,} B, limit={CORE_PACK_LIMIT_BYTES:,} B / 3.800 MB]")
     print(f"asset_index.json raw: {cdn_stats['index_raw_bytes']:,} B | gzip: {cdn_stats['index_gzip_bytes']:,} B ({summary['asset_index_gzip_kb']} KB)")
     print(f"cdn_assets: {cdn_stats['cdn_files']} files, {cdn_stats['sprite_count']} sprites, {cdn_stats['sound_count']} sounds, {mb(cdn_stats['cdn_raw_bytes'])}")
+    if pack_br_bytes > CORE_PACK_LIMIT_BYTES:
+        print(f"[warn] core.pack.br exceeds 3.8 MB limit ({pack_br_bytes:,} > {CORE_PACK_LIMIT_BYTES:,})!", file=sys.stderr)
     return 0
 
 

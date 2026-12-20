@@ -30,6 +30,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include <stdexcept>
 #include <memory>
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
+
 #ifdef __ANDROID__
 #include "AndroidAsset.h"
 #include <sys/types.h>
@@ -821,6 +825,34 @@ void Files::OpenUserPluginFolder()
 void Files::OpenUserSavesFolder()
 {
 	OpenFolder(savePath);
+}
+
+
+
+void Files::SyncSaves()
+{
+#ifdef __EMSCRIPTEN__
+	EM_ASM({
+		try {
+			var g = (typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : null));
+			if (g && g.__esMinigameBridge && typeof g.__esMinigameBridge.flushSaves === 'function') {
+				g.__esMinigameBridge.flushSaves();
+				return;
+			}
+			if (g && typeof g.__esFlushSaves === 'function') {
+				g.__esFlushSaves(false);
+				return;
+			}
+			if (typeof FS !== 'undefined' && g && g.__esIdbfsMounted) {
+				FS.syncfs(false, function(err) {
+					if (err) console.error('IDBFS save sync error:', err);
+				});
+			}
+		} catch (e) {
+			console.warn('Files::SyncSaves failed:', e);
+		}
+	});
+#endif
 }
 
 

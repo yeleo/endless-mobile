@@ -238,8 +238,6 @@ void PlanetPanel::Draw()
 		if(hasOutfitter)
 			info.SetCondition("has outfitter");
 	}
-	if(PlatformMonetization::IsAvailable())
-		info.SetCondition("has ad service");
 
 	const Interface *ui = GameData::Interfaces().Get(Screen::Width() < 1280 ? "planet (small screen)" : "planet");
 	ui->Draw(info, this);

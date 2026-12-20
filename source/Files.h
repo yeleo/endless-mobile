@@ -83,6 +83,8 @@ public:
 	static void OpenUserPluginFolder();
 	// Open this user's save file directory in their native file explorer.
 	static void OpenUserSavesFolder();
+	// Flush save directory changes to persistent storage on Web/minigame targets.
+	static void SyncSaves();
 
 	// Logging to the error-log. Actual calls should be done through Logger
 	// and not directly here to ensure that other logging actions also

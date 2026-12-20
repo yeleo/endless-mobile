@@ -249,7 +249,10 @@ void DialogPanel::Draw()
 	if(AcceptsInput())
 	{
 		hasInput = true;
-		FillShader::Fill(inputPos, Point(Width() - HORIZONTAL_PADDING, INPUT_HEIGHT), (flickerTime % 6 > 3) ? dim : back);
+		hasInputRect = true;
+		lastInputPos = inputPos;
+		lastInputWidth = Width() - HORIZONTAL_PADDING;
+		FillShader::Fill(inputPos, Point(lastInputWidth, INPUT_HEIGHT), (flickerTime % 6 > 3) ? dim : back);
 		if(flickerTime)
 			--flickerTime;
 
@@ -296,6 +299,7 @@ DialogPanel::DialogPanel(DialogInit &init)
 	activeButton(init.activeButton),
 	isMission(init.isMission),
 	allowsFastForward(init.allowsFastForward),
+	autoSubmitOnConfirm(init.autoSubmitOnConfirm),
 	input(std::move(init.initialValue)),
 	buttonOne(init.buttonOne),
 	buttonThree(init.buttonThree),
@@ -497,11 +501,19 @@ bool DialogPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
 
 bool DialogPanel::TextInput(const string &text)
 {
+	return AppendText(text, true);
+}
+
+
+
+bool DialogPanel::AppendText(const string &text, bool fromRawEvent)
+{
 	if(!AcceptsInput())
 		return false;
 	// Drop residual SDL_TEXTINPUT from the hotkey (e.g. 'f' for star map find)
 	// that opened this dialog within the same frame / 50ms window.
-	if(SDL_GetTicks() - openedTicks < 50)
+	// Never block programmatic ReplaceText() calls from PlatformTextInput.
+	if(fromRawEvent && SDL_GetTicks() - openedTicks < 50)
 		return true;
 
 	auto Invalid = [this]() {
@@ -576,7 +588,7 @@ bool DialogPanel::ReplaceText(const string &text)
 
 	input.clear();
 	if(!text.empty())
-		TextInput(text);
+		AppendText(text, false);
 	isOkDisabled = !ValidateInput();
 	activeButton = 1;
 	return true;
@@ -624,16 +636,21 @@ bool DialogPanel::Click(int x, int y, MouseButton button, int clicks)
 		}
 	}
 
-	if(hasInput)
+	if(hasInput && hasInputRect)
 	{
+		double halfW = lastInputWidth * 0.5 + 8.;
+		double halfH = INPUT_HEIGHT * 0.5 + 14.;
+		if(fabs(clickPos.X() - lastInputPos.X()) <= halfW && fabs(clickPos.Y() - lastInputPos.Y()) <= halfH)
+		{
 #ifdef __ANDROID__
-		AndroidTextInput::Open((intFun || doubleFun) ? "请输入数字" : "请输入内容", input, 0);
+			AndroidTextInput::Open((intFun || doubleFun) ? "请输入数字" : "请输入内容", input, 0);
 #elif defined(__EMSCRIPTEN__)
-		PlatformTextInput::Open((intFun || doubleFun) ? "请输入数字" : "请输入内容", input, 0, true);
+			PlatformTextInput::Open((intFun || doubleFun) ? "请输入数字" : "请输入内容", input, 0, autoSubmitOnConfirm);
 #else
-		// Clicked on edit field. popup touchscreen keyboard if needed.
-		SDL_StartTextInput();
+			// Clicked on edit field. popup touchscreen keyboard if needed.
+			SDL_StartTextInput();
 #endif
+		}
 	}
 
 	return true;

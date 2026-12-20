@@ -487,6 +487,7 @@ void Preferences::Save()
 
 	for(const auto &it : settings)
 		out.Write(it.first, it.second);
+	Files::SyncSaves();
 }
 
 

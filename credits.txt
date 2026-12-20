@@ -149,11 +149,11 @@
   US Geological Survey
   Library of Congress
   US Army
-  morguefile.com
-  unsplash.com
+  Morguefile
+  Unsplash
 
 公有领域音效来源
-  freesound.org
+  Freesound
 
 完整署名清单请参阅项目根目录
 copyright 文件。

@@ -73,6 +73,7 @@ public:
 	static void Place(const System &system, Ship &ship);
 
 	int64_t Strength() const;
+	const WeightedList<Variant> &Variants() const { return variants; }
 
 
 private:

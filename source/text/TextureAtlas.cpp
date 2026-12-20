@@ -15,10 +15,15 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "TextureAtlas.h"
 
+#include <algorithm>
 #include <cstring>
 #include <vector>
 
 using namespace std;
+
+namespace {
+	constexpr int CLEAR_STRIP_ROWS = 64;
+}
 
 
 
@@ -34,11 +39,19 @@ TextureAtlas::TextureAtlas(int width, int height)
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
 	// Use sized internal format GL_R8 so both desktop OpenGL 3.0+ and OpenGL ES 3.0
-	// accept the single-channel atlas, and zero-initialize so glyph padding stays clear.
-	vector<unsigned char> empty(static_cast<size_t>(atlasWidth) * atlasHeight, 0);
+	// accept the single-channel atlas, and zero-initialize in small strips to avoid
+	// allocating a full 4 MB temporary buffer.
+	const int stripRows = min(CLEAR_STRIP_ROWS, atlasHeight);
+	clearStrip.assign(static_cast<size_t>(atlasWidth) * stripRows, 0);
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 	glTexImage2D(GL_TEXTURE_2D, 0, GL_R8, atlasWidth, atlasHeight, 0,
-		GL_RED, GL_UNSIGNED_BYTE, empty.data());
+		GL_RED, GL_UNSIGNED_BYTE, nullptr);
+	for(int y = 0; y < atlasHeight; y += stripRows)
+	{
+		int h = min(stripRows, atlasHeight - y);
+		glTexSubImage2D(GL_TEXTURE_2D, 0, 0, y, atlasWidth, h,
+			GL_RED, GL_UNSIGNED_BYTE, clearStrip.data());
+	}
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 }
 
@@ -100,14 +113,22 @@ void TextureAtlas::Reset()
 	currentX = 0;
 	currentY = 0;
 	rowHeight = 0;
+	++generation;
 	if(!texture)
 		return;
 
+	const int stripRows = min(CLEAR_STRIP_ROWS, atlasHeight);
+	if(clearStrip.size() != static_cast<size_t>(atlasWidth) * stripRows)
+		clearStrip.assign(static_cast<size_t>(atlasWidth) * stripRows, 0);
+
 	glBindTexture(GL_TEXTURE_2D, texture);
-	vector<unsigned char> empty(static_cast<size_t>(atlasWidth) * atlasHeight, 0);
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-	glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, atlasWidth, atlasHeight,
-		GL_RED, GL_UNSIGNED_BYTE, empty.data());
+	for(int y = 0; y < atlasHeight; y += stripRows)
+	{
+		int h = min(stripRows, atlasHeight - y);
+		glTexSubImage2D(GL_TEXTURE_2D, 0, 0, y, atlasWidth, h,
+			GL_RED, GL_UNSIGNED_BYTE, clearStrip.data());
+	}
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 }
 
@@ -130,4 +151,11 @@ int TextureAtlas::Width() const
 int TextureAtlas::Height() const
 {
 	return atlasHeight;
+}
+
+
+
+uint32_t TextureAtlas::Generation() const
+{
+	return generation;
 }

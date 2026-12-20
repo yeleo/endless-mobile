@@ -38,6 +38,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#include <unordered_map>
+#include <unordered_set>
 #endif
 
 using namespace std;
@@ -119,6 +121,40 @@ namespace {
 
 	void (*alcDevicePauseSOFT)(ALCdevice*) = nullptr;
 	void (*alcDeviceResumeSOFT)(ALCdevice*) = nullptr;
+
+#ifdef __EMSCRIPTEN__
+	// Per-frame deduplicated SFX/loop queue and active loop tracking for zero-thread WASM bridge.
+	map<const Sound *, double> wasmFrameGains;
+	unordered_map<const Sound *, bool> wasmLoopResolved;
+	unordered_map<const Sound *, double> wasmActiveLoops;
+	bool wasmLoopsPaused = false;
+
+	int ResolveWasmLooping(const Sound *sound)
+	{
+		if(!sound || sound->Name().empty())
+			return 0;
+		auto it = wasmLoopResolved.find(sound);
+		if(it != wasmLoopResolved.end())
+			return it->second ? 1 : 0;
+
+		int res = EM_ASM_INT({
+			var name = UTF8ToString($0);
+			if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.isLoopingSound === 'function') {
+				return window.__esAudioBridge.isLoopingSound(name);
+			}
+			return -1;
+		}, sound->Name().c_str());
+
+		if(res == 0 || res == 1)
+		{
+			const bool isLoop = (res == 1);
+			wasmLoopResolved[sound] = isLoop;
+			const_cast<Sound *>(sound)->SetLooping(isLoop);
+			return res;
+		}
+		return sound->IsLooping() ? 1 : 0;
+	}
+#endif
 }
 
 
@@ -247,7 +283,14 @@ void Audio::SetVolume(double level, SoundCategory category)
 #ifdef __EMSCRIPTEN__
 	double master = Volume(SoundCategory::MASTER);
 	double music = Volume(SoundCategory::MUSIC);
-	double sfx = Volume(SoundCategory::UI);
+	double sfx = max({
+		Volume(SoundCategory::UI),
+		Volume(SoundCategory::WEAPON),
+		Volume(SoundCategory::ENGINE),
+		Volume(SoundCategory::ENVIRONMENT),
+		Volume(SoundCategory::ANTI_MISSILE),
+		Volume(SoundCategory::ALERT)
+	});
 	EM_ASM({
 		if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.setVolume === 'function') {
 			window.__esAudioBridge.setVolume($0, $1, $2);
@@ -267,6 +310,8 @@ const Sound *Audio::Get(const string &name)
 	Sound &s = sounds[name];
 	if(s.Name().empty() && !name.empty())
 		s.SetName(name);
+	if(!name.empty())
+		ResolveWasmLooping(&s);
 	return &s;
 #else
 	return &sounds[name];
@@ -312,16 +357,14 @@ void Audio::Play(const Sound *sound, const Point &position, SoundCategory catego
 		return;
 	Point delta = (position - listener) * .002;
 	double atten = 1. / (1. + delta.Dot(delta));
-	gain *= atten;
+	gain = min(1., gain * atten);
 	if(gain < 0.01)
 		return;
-	EM_ASM({
-		var name = UTF8ToString($0);
-		var vol = $1;
-		if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.playSfx === 'function') {
-			window.__esAudioBridge.playSfx(name, vol);
-		}
-	}, sound->Name().c_str(), gain);
+	auto it = wasmFrameGains.find(sound);
+	if(it == wasmFrameGains.end())
+		wasmFrameGains.emplace(sound, gain);
+	else
+		it->second = max(it->second, gain);
 	return;
 #else
 	if(!isInitialized || !sound || sound->Buffer().empty() || !volume[SoundCategory::MASTER])
@@ -406,6 +449,107 @@ void Audio::Step(bool isFastForward)
 {
 #ifdef __EMSCRIPTEN__
 	(void)isFastForward;
+	if(!isInitialized)
+		return;
+
+	if(pauseChangeCount > 0)
+	{
+		bool wasPaused = pauseCount;
+		pauseCount += pauseChangeCount;
+		if(pauseCount > 0 && !wasPaused)
+		{
+			wasmLoopsPaused = true;
+			EM_ASM({
+				if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.pauseLoops === 'function') {
+					window.__esAudioBridge.pauseLoops();
+				}
+			});
+		}
+	}
+	else if(pauseChangeCount < 0)
+	{
+		if(pauseCount > 0 && (pauseCount += pauseChangeCount) <= 0)
+		{
+			pauseCount = 0;
+			wasmLoopsPaused = false;
+			EM_ASM({
+				if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.resumeLoops === 'function') {
+					window.__esAudioBridge.resumeLoops();
+				}
+			});
+		}
+		else if(pauseCount <= 0)
+			pauseCount += pauseChangeCount;
+	}
+	pauseChangeCount = 0;
+
+	// If paused, hold loop state without emitting new one-shots or stopping paused loops.
+	if(wasmLoopsPaused)
+	{
+		wasmFrameGains.clear();
+		return;
+	}
+
+	// Update or stop existing active loops.
+	for(auto it = wasmActiveLoops.begin(); it != wasmActiveLoops.end();)
+	{
+		const Sound *sound = it->first;
+		auto qIt = wasmFrameGains.find(sound);
+		if(qIt != wasmFrameGains.end())
+		{
+			double gain = qIt->second;
+			if(fabs(gain - it->second) > 0.01)
+			{
+				it->second = gain;
+				EM_ASM({
+					var name = UTF8ToString($0);
+					var vol = $1;
+					if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.updateLoop === 'function') {
+						window.__esAudioBridge.updateLoop(name, vol);
+					}
+				}, sound->Name().c_str(), gain);
+			}
+			wasmFrameGains.erase(qIt);
+			++it;
+		}
+		else
+		{
+			EM_ASM({
+				var name = UTF8ToString($0);
+				if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.stopLoop === 'function') {
+					window.__esAudioBridge.stopLoop(name);
+				}
+			}, sound->Name().c_str());
+			it = wasmActiveLoops.erase(it);
+		}
+	}
+
+	// Dispatch new loops and deduplicated one-shots requested this frame.
+	for(const auto &[sound, gain] : wasmFrameGains)
+	{
+		if(ResolveWasmLooping(sound) == 1)
+		{
+			wasmActiveLoops[sound] = gain;
+			EM_ASM({
+				var name = UTF8ToString($0);
+				var vol = $1;
+				if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.startLoop === 'function') {
+					window.__esAudioBridge.startLoop(name, vol);
+				}
+			}, sound->Name().c_str(), gain);
+		}
+		else
+		{
+			EM_ASM({
+				var name = UTF8ToString($0);
+				var vol = $1;
+				if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.playSfx === 'function') {
+					window.__esAudioBridge.playSfx(name, vol);
+				}
+			}, sound->Name().c_str(), gain);
+		}
+	}
+	wasmFrameGains.clear();
 	return;
 #else
 	if(!isInitialized)
@@ -528,7 +672,11 @@ void Audio::Quit()
 
 	// Free the memory buffers for all the sound resources.
 	sounds.clear();
-
+#ifdef __EMSCRIPTEN__
+	wasmFrameGains.clear();
+	wasmActiveLoops.clear();
+	wasmLoopResolved.clear();
+#else
 	// Close the connection to the OpenAL library.
 	if(context)
 	{
@@ -537,6 +685,7 @@ void Audio::Quit()
 	}
 	if(device)
 		alcCloseDevice(device);
+#endif
 }
 
 

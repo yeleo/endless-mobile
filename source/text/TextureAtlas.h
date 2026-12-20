@@ -17,6 +17,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "../opengl.h"
 
+#include <cstdint>
+#include <vector>
+
 
 
 // Dynamic OpenGL texture atlas for glyph rendering.
@@ -41,6 +44,8 @@ public:
 	// Get the atlas dimensions.
 	int Width() const;
 	int Height() const;
+	// Monotonically increases each time Reset() clears the atlas.
+	uint32_t Generation() const;
 
 private:
 	GLuint texture = 0;
@@ -49,4 +54,6 @@ private:
 	int currentX = 0;
 	int currentY = 0;
 	int rowHeight = 0;
+	uint32_t generation = 0;
+	std::vector<unsigned char> clearStrip;
 };

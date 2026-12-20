@@ -30,6 +30,7 @@ public:
 	bool Load(const std::filesystem::path &path, const std::string &name);
 #ifdef __EMSCRIPTEN__
 	void SetName(const std::string &n) { name = n; }
+	void SetLooping(bool looped) { isLooped = looped; }
 #endif
 
 	const std::string &Name() const;

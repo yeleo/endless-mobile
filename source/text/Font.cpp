@@ -317,12 +317,32 @@ void Font::DrawAliased(const string &str, double x, double y, const Color &color
 	}
 	glUniform2fv(scaleI, 1, scale);
 
-	// Build vertex data for all glyphs.
+	// Build vertex data for all glyphs. If the atlas overflows and resets mid-string,
+	// restart once from pos=0 so all vertices share the same atlas generation.
 	vector<GLfloat> vertices;
 	float textX = static_cast<float>(x - 1.);
 	float textY = static_cast<float>(y);
 	bool underlineChar = false;
 	bool doubleUnderlineChar = false;
+	uint32_t startGen = atlas ? atlas->Generation() : 0;
+	bool restarted = false;
+
+	auto RestartIfAtlasReset = [&](size_t &curPos) -> bool {
+		if(!atlas || atlas->Generation() == startGen)
+			return false;
+		startGen = atlas->Generation();
+		if(!restarted)
+		{
+			restarted = true;
+			vertices.clear();
+			textX = static_cast<float>(x - 1.);
+			curPos = 0;
+			underlineChar = false;
+			doubleUnderlineChar = false;
+			return true;
+		}
+		return false;
+	};
 
 	size_t pos = 0;
 	while(pos < str.length())
@@ -340,7 +360,10 @@ void Font::DrawAliased(const string &str, double x, double y, const Color &color
 		if(c == '\r' || c == '\n')
 			continue;
 
-		const GlyphCache &glyph = GetGlyph(c);
+		// Copy by value so a later GetGlyph('_') resetting cache cannot cause UAF.
+		GlyphCache glyph = GetGlyph(c);
+		if(RestartIfAtlasReset(pos))
+			continue;
 		if(glyph.isWhitespace)
 		{
 			textX += space;
@@ -368,7 +391,9 @@ void Font::DrawAliased(const string &str, double x, double y, const Color &color
 		// Draw underline if needed.
 		if(underlineChar)
 		{
-			const GlyphCache &usGlyph = GetGlyph('_');
+			GlyphCache usGlyph = GetGlyph('_');
+			if(RestartIfAtlasReset(pos))
+				continue;
 			if(!usGlyph.isWhitespace)
 			{
 				float ux = textX + usGlyph.bearingX;
