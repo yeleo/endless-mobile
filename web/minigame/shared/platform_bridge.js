@@ -203,12 +203,150 @@
     }));
   }
 
+  // Minimal POSIX ustar TAR unpacker into Emscripten MEMFS (zero external dependencies).
+  function unpackTarToFs(arrayBuffer, FS) {
+    if (!arrayBuffer || !FS) return 0;
+    const bytes = arrayBuffer instanceof Uint8Array ? arrayBuffer : new Uint8Array(arrayBuffer);
+    const dec = typeof TextDecoder !== "undefined" ? new TextDecoder("utf-8") : null;
+    function readStr(offset, len) {
+      let end = offset;
+      const limit = offset + len;
+      while (end < limit && bytes[end] !== 0) end++;
+      const slice = bytes.subarray(offset, end);
+      if (dec) return dec.decode(slice);
+      let s = "";
+      for (let i = 0; i < slice.length; i++) s += String.fromCharCode(slice[i]);
+      return s;
+    }
+    function mkdirpFs(dirPath) {
+      const parts = dirPath.split("/").filter(Boolean);
+      let cur = "";
+      for (const part of parts) {
+        cur += "/" + part;
+        try { FS.mkdir(cur); } catch (_) {}
+      }
+    }
+
+    let offset = 0;
+    let fileCount = 0;
+    while (offset + 512 <= bytes.length) {
+      if (bytes[offset] === 0) break;
+      const name = readStr(offset, 100);
+      const sizeStr = readStr(offset + 124, 12).trim();
+      const typeFlag = bytes[offset + 156];
+      const prefix = readStr(offset + 345, 155);
+      const size = sizeStr ? parseInt(sizeStr, 8) : 0;
+      const fullName = (prefix ? prefix + "/" + name : name).replace(/^\.\/+/, "").replace(/^\/+/, "");
+      offset += 512;
+
+      if (fullName) {
+        const target = "/" + fullName;
+        if (typeFlag === 53 /* '5' dir */ || fullName.endsWith("/")) {
+          mkdirpFs(target.replace(/\/+$/, ""));
+        } else if (typeFlag === 0 || typeFlag === 48 /* '0' regular file */) {
+          const parent = target.slice(0, target.lastIndexOf("/"));
+          if (parent) mkdirpFs(parent);
+          const payload = bytes.subarray(offset, offset + size);
+          FS.writeFile(target, payload);
+          fileCount++;
+        }
+      }
+      offset += Math.ceil(size / 512) * 512;
+    }
+    return fileCount;
+  }
+
+  function createSaveSync(sdk) {
+    const fs = sdk && typeof sdk.getFileSystemManager === "function" ? sdk.getFileSystemManager() : null;
+    const baseDir = sdk && sdk.env && sdk.env.USER_DATA_PATH ? sdk.env.USER_DATA_PATH + "/saves" : "";
+
+    function ensureHostDir(dir) {
+      if (!fs || !dir) return;
+      try { fs.accessSync(dir); } catch (_) {
+        try { fs.mkdirSync(dir, true); } catch (__) {}
+      }
+    }
+
+    function ensureMemfsDir(FS, dir) {
+      const parts = dir.split("/").filter(Boolean);
+      let cur = "";
+      for (const p of parts) {
+        cur += "/" + p;
+        try { FS.mkdir(cur); } catch (_) {}
+      }
+    }
+
+    function hydrateSaves(FS) {
+      if (!FS) return 0;
+      ensureMemfsDir(FS, "/saves");
+      if (!fs || !baseDir) return 0;
+      ensureHostDir(baseDir);
+      let count = 0;
+      function walk(hostDir, memDir) {
+        let names = [];
+        try { names = fs.readdirSync(hostDir) || []; } catch (_) { return; }
+        for (const n of names) {
+          if (!n || n === "." || n === "..") continue;
+          const hp = hostDir + "/" + n;
+          const mp = memDir + "/" + n;
+          let st = null;
+          try { st = fs.statSync(hp); } catch (_) { continue; }
+          if (st && typeof st.isDirectory === "function" && st.isDirectory()) {
+            ensureMemfsDir(FS, mp);
+            walk(hp, mp);
+          } else {
+            try {
+              const data = fs.readFileSync(hp);
+              FS.writeFile(mp, new Uint8Array(data));
+              count++;
+            } catch (_) {}
+          }
+        }
+      }
+      walk(baseDir, "/saves");
+      return count;
+    }
+
+    function flushSaves(FS) {
+      if (!FS || !fs || !baseDir) return 0;
+      ensureHostDir(baseDir);
+      let count = 0;
+      function walk(memDir, hostDir) {
+        let names = [];
+        try { names = FS.readdir(memDir) || []; } catch (_) { return; }
+        for (const n of names) {
+          if (!n || n === "." || n === "..") continue;
+          const mp = memDir + "/" + n;
+          const hp = hostDir + "/" + n;
+          let st = null;
+          try { st = FS.stat(mp); } catch (_) { continue; }
+          if (st && typeof FS.isDir === "function" && FS.isDir(st.mode)) {
+            ensureHostDir(hp);
+            walk(mp, hp);
+          } else {
+            try {
+              const data = FS.readFile(mp);
+              const ab = data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
+              fs.writeFileSync(hp, ab);
+              count++;
+            } catch (_) {}
+          }
+        }
+      }
+      walk("/saves", baseDir);
+      return count;
+    }
+
+    return { hydrateSaves, flushSaves, baseDir };
+  }
+
   function createBridge(config) {
     const cfg = config || {};
     const sdk = runtime.sdk;
     const maxCacheBytes = cfg.maxCacheBytes || (runtime.platform === "douyin" ? 180 * 1024 * 1024 : 512 * 1024 * 1024);
     const lru = createLruCache(sdk, maxCacheBytes);
     const audio = createAudioPlayer(sdk);
+    const saveSync = createSaveSync(sdk);
     const adCache = new Map();
 
     function getAdUnitId(slotId) {
@@ -352,6 +490,10 @@
       adSlotNames: AD_SLOT_NAMES,
       lru,
       audio,
+      unpackTarToFs,
+      hydrateSaves: saveSync.hydrateSaves,
+      flushSaves: saveSync.flushSaves,
+      savesDir: saveSync.baseDir,
       openTextInput,
       isAdAvailable,
       showRewardedAd,
@@ -366,6 +508,7 @@
   return {
     platform: runtime.platform,
     AD_SLOT_NAMES,
+    unpackTarToFs,
     createBridge,
   };
 });

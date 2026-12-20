@@ -49,8 +49,10 @@ void PlatformTextInput::Open(const std::string &title, const std::string &initia
 		var initStr = UTF8ToString($1);
 		var maxB = $2;
 		var submitFlag = $3;
-		if (typeof window !== 'undefined' && typeof window.__esOpenTextInput === 'function') {
-			window.__esOpenTextInput(titleStr, initStr, maxB, submitFlag);
+		var g = (typeof globalThis !== 'undefined') ? globalThis
+			: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+		if (g && typeof g.__esOpenTextInput === 'function') {
+			g.__esOpenTextInput(titleStr, initStr, maxB, submitFlag);
 		}
 	}, title.c_str(), initialText.c_str(), maxBytes, submitOnConfirm ? 1 : 0);
 }

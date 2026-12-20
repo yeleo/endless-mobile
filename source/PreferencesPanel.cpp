@@ -28,6 +28,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/DisplayLabel.h"
 #include "GameData.h"
 #include "Information.h"
+#include "InputMode.h"
 #include "Interface.h"
 #include "PlayerInfo.h"
 #include "Plugin.h"
@@ -115,11 +116,18 @@ namespace {
 
 	// How many pages of controls and settings there are.
 	const int CONTROLS_PAGE_COUNT = 2;
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-	const int SETTINGS_PAGE_COUNT = 1;
+	bool IsMinimalPreferencesMode()
+	{
+#ifdef __ANDROID__
+		return true;
 #else
-	const int SETTINGS_PAGE_COUNT = 3;
+		return InputMode::IsMinigameSandbox() || InputMode::IsTouch();
 #endif
+	}
+	int SettingsPageCount()
+	{
+		return IsMinimalPreferencesMode() ? 1 : 3;
+	}
 
 	const map<string, SoundCategory> volumeBars = {
 		{"volume", SoundCategory::MASTER},
@@ -136,7 +144,6 @@ namespace {
 		{"alert volume", SoundCategory::ALERT}
 	};
 
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
 	void SetMobileSfxVolume(double volume)
 	{
 		static const SoundCategory sfxCategories[] = {
@@ -154,7 +161,6 @@ namespace {
 		for(SoundCategory sfx : sfxCategories)
 			Audio::SetVolume(volume, sfx);
 	}
-#endif
 
 	// Control types
 	const string SHOW_KEYS = "Show Keys";
@@ -178,6 +184,7 @@ PreferencesPanel::PreferencesPanel(PlayerInfo &player)
 			break;
 		}
 
+	page = IsMinimalPreferencesMode() ? 's' : 'c';
 	SetIsFullScreen(true);
 
 	controlTypeDropdown->SetPadding(0);
@@ -230,27 +237,26 @@ void PreferencesPanel::Draw()
 #ifdef __ANDROID__
 	info.SetCondition("plugin import");
 #endif
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-	info.SetCondition("mobile minimal");
-#endif
+	const bool minimalMode = IsMinimalPreferencesMode();
+	if(minimalMode)
+		info.SetCondition("mobile minimal");
 
 	for(const auto &[bar, category] : volumeBars)
 	{
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-		if(category != SoundCategory::MASTER && category != SoundCategory::MUSIC && category != SoundCategory::UI)
+		if(minimalMode && category != SoundCategory::MASTER && category != SoundCategory::MUSIC && category != SoundCategory::UI)
 			continue;
-#endif
 		double volume = Audio::Volume(category);
 		info.SetBar(bar, volume);
 		string level = volume > .75 ? " max" : volume > .5 ? " medium" : volume > .25 ? " low" : " none";
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-		if(category != SoundCategory::MASTER)
+		if(minimalMode)
+		{
+			if(category != SoundCategory::MASTER)
+				info.SetCondition(bar + level);
+			if(category == SoundCategory::MUSIC || category == SoundCategory::UI)
+				info.SetCondition("mobile " + bar + level);
+		}
+		else
 			info.SetCondition(bar + level);
-		if(category == SoundCategory::MUSIC || category == SoundCategory::UI)
-			info.SetCondition("mobile " + bar + level);
-#else
-		info.SetCondition(bar + level);
-#endif
 	}
 
 	if(PluginManager::HasChanged())
@@ -261,11 +267,11 @@ void PreferencesPanel::Draw()
 		info.SetCondition("show previous controls");
 	if(currentControlsPage + 1 < CONTROLS_PAGE_COUNT)
 		info.SetCondition("show next controls");
-	if(SETTINGS_PAGE_COUNT > 1)
+	if(SettingsPageCount() > 1)
 		info.SetCondition("multiple settings pages");
 	if(currentSettingsPage > 0)
 		info.SetCondition("show previous settings");
-	if(currentSettingsPage + 1 < SETTINGS_PAGE_COUNT)
+	if(currentSettingsPage + 1 < SettingsPageCount())
 		info.SetCondition("show next settings");
 #ifdef GAME_DISPLAY_VERSION
 	info.SetString("game version", GAME_DISPLAY_VERSION);
@@ -336,10 +342,8 @@ bool PreferencesPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comma
 		Exit();
 	else if(key == 'c' || key == 's' || key == 'p' || key == 'a')
 	{
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-		if(key == 'c' || key == 'p' || key == 'a')
+		if(IsMinimalPreferencesMode() && (key == 'c' || key == 'p' || key == 'a'))
 			return false;
-#endif
 		page = key;
 		hoverItem.clear();
 		selected = 0;
@@ -387,7 +391,7 @@ bool PreferencesPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comma
 #endif
 	else if((key == 'n' || key == SDLK_PAGEUP)
 		&& ((page == 'c' && currentControlsPage < CONTROLS_PAGE_COUNT - 1)
-		|| (page == 's' && currentSettingsPage < SETTINGS_PAGE_COUNT - 1)))
+		|| (page == 's' && currentSettingsPage < SettingsPageCount() - 1)))
 	{
 		if(page == 'c')
 			++currentControlsPage;
@@ -455,19 +459,20 @@ bool PreferencesPanel::FingerUp(int x, int y, int fid)
 	EndEditing();
 
 	Point point(x, y);
-#if !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
-	const Interface *preferencesUI = GameData::Interfaces().Get("preferences");
-	Rectangle volumeBox = preferencesUI->GetBox("volume box");
-	if(volumeBox.Contains(point))
+	if(!IsMinimalPreferencesMode())
 	{
-		double barSize = preferencesUI->GetValue("master volume bar size");
-		double volume = (volumeBox.Center().Y() - point.Y()) / barSize + .5;
+		const Interface *preferencesUI = GameData::Interfaces().Get("preferences");
+		Rectangle volumeBox = preferencesUI->GetBox("volume box");
+		if(volumeBox.Contains(point))
+		{
+			double barSize = preferencesUI->GetValue("master volume bar size");
+			double volume = (volumeBox.Center().Y() - point.Y()) / barSize + .5;
 
-		Audio::SetVolume(volume, SoundCategory::MASTER);
-		Audio::Play(Audio::Get("warder"), SoundCategory::MASTER);
-		return true;
+			Audio::SetVolume(volume, SoundCategory::MASTER);
+			Audio::Play(Audio::Get("warder"), SoundCategory::MASTER);
+			return true;
+		}
 	}
-#endif
 
 	for(unsigned index = 0; index < zones.size(); ++index)
 		if(zones[index].Contains(point))
@@ -511,8 +516,7 @@ bool PreferencesPanel::FingerUp(int x, int y, int fid)
 			}
 		}
 	}
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-	else if(page == 's' || page == 'a')
+	else if(IsMinimalPreferencesMode() && (page == 's' || page == 'a'))
 	{
 		const Interface *audioUI = GameData::Interfaces().Get(page == 's' ? "settings" : "audio");
 		double barSize = audioUI->GetValue("volume bar size");
@@ -536,8 +540,7 @@ bool PreferencesPanel::FingerUp(int x, int y, int fid)
 			}
 		}
 	}
-#else
-	else if(page == 'a')
+	else if(!IsMinimalPreferencesMode() && page == 'a')
 	{
 		const Interface *audioUI = GameData::Interfaces().Get("audio");
 		double barSize = audioUI->GetValue("volume bar size");
@@ -556,7 +559,6 @@ bool PreferencesPanel::FingerUp(int x, int y, int fid)
 			}
 		}
 	}
-#endif
 
 	return true;
 }
@@ -1023,8 +1025,7 @@ void PreferencesPanel::DrawSettings()
 	//   entries.
 	// * The namespace variable SETTINGS_PAGE_COUNT should be updated to the max
 	//   page count (count of '\n' characters plus one).
-	static const string SETTINGS[] = {
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+	static const string MINIMAL_SETTINGS[] = {
 		"Flagship Behavior",
 		AUTO_AIM_SETTING,
 		AUTO_FIRE_SETTING,
@@ -1036,7 +1037,8 @@ void PreferencesPanel::DrawSettings()
 		FONT_SIZE,
 		LARGE_GRAPHICS_REDUCTION,
 		REACTIVATE_HELP,
-#else
+	};
+	static const string FULL_SETTINGS[] = {
 		"Display",
 		ZOOM_FACTOR,
 		VIEW_ZOOM_FACTOR,
@@ -1140,13 +1142,19 @@ void PreferencesPanel::DrawSettings()
 		"Automatic chase",
 		"Show buttons on map",
 		"Onscreen Joystick",
-#endif
 	};
+
+	const bool useMinimal = IsMinimalPreferencesMode();
+	const string *settingsList = useMinimal ? MINIMAL_SETTINGS : FULL_SETTINGS;
+	const size_t settingsCount = useMinimal
+		? (sizeof(MINIMAL_SETTINGS) / sizeof(MINIMAL_SETTINGS[0]))
+		: (sizeof(FULL_SETTINGS) / sizeof(FULL_SETTINGS[0]));
 
 	bool isCategory = true;
 	int page = 0;
-	for(const string &setting : SETTINGS)
+	for(size_t si = 0; si < settingsCount; ++si)
 	{
+		const string &setting = settingsList[si];
 		// Check if this is a page break.
 		if(setting == "\n")
 		{
@@ -1659,13 +1667,11 @@ void PreferencesPanel::DrawTooltips()
 
 void PreferencesPanel::Exit()
 {
-#if !defined(__ANDROID__) && !defined(__EMSCRIPTEN__)
-	if(Command::MENU.HasConflict() || !Command::MENU.HasBinding())
+	if(!IsMinimalPreferencesMode() && (Command::MENU.HasConflict() || !Command::MENU.HasBinding()))
 	{
 		GetUI().Push(DialogPanel::Info("Menu keybind is not bound or has conflicts."));
 		return;
 	}
-#endif
 
 	Command::SaveSettings(Files::Config() / "keys.txt");
 

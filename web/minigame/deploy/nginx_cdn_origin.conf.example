@@ -32,6 +32,8 @@ server {
         image/jpeg jpg jpeg;
         audio/mpeg mp3;
         audio/ogg ogg;
+        audio/wav wav;
+        application/x-tar tar;
     }
 
     # Content-hashed immutable assets.
@@ -48,9 +50,16 @@ server {
         try_files $uri =404;
     }
 
-    # Non-hashed manifests should revalidate quickly.
-    location ~* /manifest\.json$ {
+    # Non-hashed manifests & asset_index.json should revalidate quickly.
+    location ~* /(manifest|asset_index)\.json$ {
         add_header Cache-Control "public, max-age=60, must-revalidate" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files $uri =404;
+    }
+
+    # Solid Core startup package (brotli_static serves core.tar.br transparently as raw tar).
+    location = /core.tar {
+        add_header Cache-Control "public, max-age=300, must-revalidate" always;
         add_header Access-Control-Allow-Origin "*" always;
         try_files $uri =404;
     }

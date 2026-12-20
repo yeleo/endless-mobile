@@ -175,10 +175,29 @@
       const fullUrl = this.resolveUrl(task.cdnUrl);
       let ok = false;
       try {
-        const resp = await fetch(fullUrl);
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        const buf = await resp.arrayBuffer();
-        const bytes = new Uint8Array(buf);
+        const gBridge = (typeof global.__esMinigameBridge !== 'undefined') ? global.__esMinigameBridge : null;
+        const sdk = (typeof wx !== 'undefined' && wx) ? wx : ((typeof tt !== 'undefined' && tt) ? tt : null);
+        let bytes = null;
+
+        if (sdk && gBridge && gBridge.lru && typeof gBridge.lru.fetch === 'function' && typeof sdk.getFileSystemManager === 'function') {
+          // Minigame sandbox (no fetch API): disk-backed USER_DATA_PATH LRU cache.
+          const key = task.cdnUrl || task.relPath;
+          const localPath = await gBridge.lru.fetch(key, fullUrl);
+          const raw = sdk.getFileSystemManager().readFileSync(localPath);
+          bytes = raw instanceof Uint8Array ? raw : new Uint8Array(raw);
+        } else {
+          // Web browser: fetch with 15s AbortController timeout.
+          const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
+          try {
+            const resp = await fetch(fullUrl, controller ? { signal: controller.signal } : undefined);
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const buf = await resp.arrayBuffer();
+            bytes = new Uint8Array(buf);
+          } finally {
+            if (timer !== null) clearTimeout(timer);
+          }
+        }
 
         if (typeof global.Module !== 'undefined' && global.Module.FS) {
           mkdirp(global.Module.FS, task.relPath);
@@ -224,4 +243,4 @@
   global.__esFetchCdnAsset = function (relPath, cdnUrl, priority) {
     defaultLoader.enqueue(relPath, cdnUrl, typeof priority === 'number' ? priority : 0);
   };
-})(typeof window !== 'undefined' ? window : globalThis);
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof GameGlobal !== 'undefined' ? GameGlobal : window));

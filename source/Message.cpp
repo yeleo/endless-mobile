@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "DataWriter.h"
 #include "text/Format.h"
 #include "GameData.h"
+#include "InputMode.h"
 #include "Phrase.h"
 #include "TextReplacements.h"
 
@@ -252,6 +253,14 @@ string Message::Text() const
 {
 	if(isPhrase)
 		return GameData::Phrases().Get(text)->Get();
+
+	const string suffix = InputMode::Suffix();
+	if(!suffix.empty() && !name.empty() && !name.ends_with(suffix))
+	{
+		const Message *variant = GameData::Messages().Find(name + suffix);
+		if(variant && variant != this)
+			return variant->Text();
+	}
 
 	map<string, string> subs;
 	GameData::GetTextReplacements().Substitutions(subs);

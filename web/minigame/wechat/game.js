@@ -1,11 +1,13 @@
 // Entry point for WeChat (wx) / Douyin (tt) minigame runtime.
-// Strictly keeps main package <= 2 MB: loader + platform bridge + .wasm.br.
-const bridge = require("../shared/platform_bridge.js");
+// Strictly keeps main package <= 2 MB: adapter + loader + bridges + .wasm.br.
+require("./js/weapp_adapter.js");
+
+const bridge = require("./js/platform_bridge.js");
 
 const CONFIG = {
   wasmPath: "wasm/endless-sky-web.wasm.br",
   cdnBaseUrl: "https://cdn.example.com/endless-sky",
-  coreBundleUrl: "https://cdn.example.com/endless-sky/assets/core/manifest.json",
+  coreTarUrl: "https://cdn.example.com/endless-sky/core.tar",
   apiBaseUrl: "https://api.example.com",
   // LRU cache cap: Douyin 180 MB / WeChat 512 MB
   maxCacheBytes: bridge.platform === "douyin" ? 180 * 1024 * 1024 : 512 * 1024 * 1024,
@@ -13,20 +15,46 @@ const CONFIG = {
 };
 
 const api = bridge.createBridge(CONFIG);
+const g = typeof globalThis !== "undefined" ? globalThis : (typeof GameGlobal !== "undefined" ? GameGlobal : {});
+g.__esMinigameBridge = api;
+g.__ES_CDN_BASE_URL = CONFIG.cdnBaseUrl;
 
-if (typeof GameGlobal !== "undefined") {
-  GameGlobal.__esMinigameBridge = api;
-} else if (typeof window !== "undefined") {
-  window.__esMinigameBridge = api;
+// Initialize cross-platform bridges in the unified global scope.
+require("./js/cdn_loader.js");
+require("./js/platform_input.js");
+require("./js/audio_bridge.js");
+
+function readFileBytes(localPath) {
+  const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
+  if (sdk && typeof sdk.getFileSystemManager === "function") {
+    const fs = sdk.getFileSystemManager();
+    return fs.readFileSync(localPath);
+  }
+  return null;
+}
+
+async function fetchAndMountCore(mod) {
+  const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
+  if (sdk && api.lru && typeof api.lru.fetch === "function") {
+    const localTar = await api.lru.fetch("core.tar", CONFIG.coreTarUrl);
+    const bytes = readFileBytes(localTar);
+    if (!bytes) throw new Error("Failed to read cached core.tar: " + localTar);
+    return bridge.unpackTarToFs(bytes, mod.FS);
+  }
+  const resp = await fetch(CONFIG.coreTarUrl);
+  if (!resp.ok) throw new Error("Failed to fetch core.tar: HTTP " + resp.status);
+  const ab = await resp.arrayBuffer();
+  return bridge.unpackTarToFs(ab, mod.FS);
 }
 
 async function boot() {
   const sysInfo = api.getSystemInfo();
-  const canvas = api.createCanvas(sysInfo.screenWidth, sysInfo.screenHeight);
+  const canvas = g.__esMainCanvas || api.createCanvas(sysInfo.screenWidth, sysInfo.screenHeight);
   console.log("[ES-Minigame] boot platform=", api.platform, "viewport=", sysInfo.screenWidth, "x", sysInfo.screenHeight);
 
   const createEndlessSkyModule = require("./endless-sky-web.js");
   const mod = await createEndlessSkyModule({
+    noInitialRun: true,
     canvas,
     instantiateWasm: (imports, receiveInstance) => {
       return api.instantiateWasm(CONFIG.wasmPath, imports, receiveInstance);
@@ -35,13 +63,37 @@ async function boot() {
     printErr: (text) => console.error("[ES]", text),
   });
 
-  if (typeof GameGlobal !== "undefined") {
-    GameGlobal.Module = mod;
-  } else if (typeof window !== "undefined") {
-    window.Module = mod;
+  g.Module = mod;
+  g.__esFlushSaves = function () {
+    return api.flushSaves(mod.FS);
+  };
+
+  // Mount remote core.tar into Emscripten MEMFS before C++ main() runs Files::Init().
+  const unpackedCount = await fetchAndMountCore(mod);
+  console.log("[ES-Minigame] core.tar unpacked files=", unpackedCount);
+
+  // Hydrate persistent saves from USER_DATA_PATH/saves into MEMFS /saves.
+  const saveCount = api.hydrateSaves(mod.FS);
+  console.log("[ES-Minigame] saves hydrated files=", saveCount);
+
+  // Persist saves when the minigame moves to background.
+  const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
+  if (sdk && typeof sdk.onHide === "function") {
+    sdk.onHide(() => {
+      try { api.flushSaves(mod.FS); } catch (_) {}
+    });
   }
+
+  mod.callMain([]);
+  return mod;
 }
 
-boot().catch((err) => {
-  console.error("[ES-Minigame] fatal boot error:", err);
-});
+if (typeof module === "object" && module.exports) {
+  module.exports = { boot, api, CONFIG };
+}
+
+if (!g.__ES_DEFER_AUTOBOOT) {
+  boot().catch((err) => {
+    console.error("[ES-Minigame] fatal boot error:", err);
+  });
+}

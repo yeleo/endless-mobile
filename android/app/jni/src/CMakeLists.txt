@@ -245,6 +245,7 @@ add_library(main SHARED
    ${CMAKE_SOURCE_DIR}/../../../source/Planet.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/PlanetLabel.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/PlanetPanel.cpp
+   ${CMAKE_SOURCE_DIR}/../../../source/InputMode.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/PlatformMonetization.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/PlayerInfo.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/PlayerInfoPanel.cpp

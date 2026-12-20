@@ -100,12 +100,8 @@ private:
 	int oldSelected;
 	int oldHover;
 	int latest;
-	// Which page of the preferences we're on.
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+	// Which page of the preferences we're on (initialized dynamically in ctor).
 	char page = 's';
-#else
-	char page = 'c';
-#endif
 
 	Point hoverPoint;
 	Tooltip tooltip;

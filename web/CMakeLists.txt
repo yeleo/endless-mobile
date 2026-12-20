@@ -61,7 +61,7 @@ set(EMCC_FLAGS
 
 if(ES_MINIGAME)
     # Minigame sandbox: omit IDBFS and shell.html to emit separate .js + .wasm
-    list(APPEND EMCC_FLAGS "-sMODULARIZE=1" "-sEXPORT_NAME=createEndlessSkyModule")
+    list(APPEND EMCC_FLAGS "-sMODULARIZE=1" "-sEXPORT_NAME=createEndlessSkyModule" "-sENVIRONMENT=web,webview")
     set_target_properties(endless-sky-web PROPERTIES SUFFIX ".js")
 else()
     list(APPEND EMCC_FLAGS "-lidbfs.js" "--shell-file" "${CMAKE_CURRENT_SOURCE_DIR}/shell.html")

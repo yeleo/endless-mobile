@@ -271,6 +271,8 @@ target_sources(EndlessSkyLib PRIVATE
 	PlanetLabel.h
 	PlanetPanel.cpp
 	PlanetPanel.h
+	InputMode.cpp
+	InputMode.h
 	PlatformMonetization.cpp
 	PlatformMonetization.h
 	PlayerInfo.cpp

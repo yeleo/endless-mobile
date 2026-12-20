@@ -37,6 +37,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GamePad.h"
 #include "Government.h"
 #include "Hazard.h"
+#include "InputMode.h"
 #include "image/ImageFileData.h"
 #include "image/ImageSet.h"
 #include "Interface.h"
@@ -908,14 +909,41 @@ void GameData::SetHaze(const Sprite *sprite, bool allowAnimation)
 const string &GameData::Tooltip(const string &label)
 {
 	static const string EMPTY;
-	auto it = objects.tooltips.find(label);
+	const string suffix = InputMode::Suffix();
+	auto findTip = [&](const string &key) -> map<string, string>::const_iterator {
+		if(!suffix.empty())
+		{
+			auto vit = objects.tooltips.find(key + suffix);
+			if(vit != objects.tooltips.end())
+				return vit;
+		}
+		return objects.tooltips.find(key);
+	};
+
+	auto it = findTip(label);
 	// Special case: the "cost" and "sells for" labels include the percentage of
 	// the full price, so they will not match exactly.
 	if(it == objects.tooltips.end() && label.starts_with("cost"))
-		it = objects.tooltips.find("cost:");
+		it = findTip("cost:");
 	if(it == objects.tooltips.end() && label.starts_with("sells for"))
-		it = objects.tooltips.find("sells for:");
-	return (it == objects.tooltips.end() ? EMPTY : it->second);
+		it = findTip("sells for:");
+	if(it == objects.tooltips.end())
+		return EMPTY;
+
+	// Avoid touching display label / display name entries.
+	if(label.starts_with("display label:") || label.starts_with("display name:"))
+		return it->second;
+
+	const string &raw = it->second;
+	if(raw.find('<') == string::npos)
+		return raw;
+
+	static map<pair<uint8_t, string>, string> cache;
+	pair<uint8_t, string> cacheKey(static_cast<uint8_t>(InputMode::Current()), label);
+	auto cit = cache.find(cacheKey);
+	if(cit != cache.end())
+		return cit->second;
+	return cache.emplace(std::move(cacheKey), Command::ReplaceNamesWithKeys(raw)).first->second;
 }
 
 
@@ -923,6 +951,13 @@ const string &GameData::Tooltip(const string &label)
 string GameData::HelpMessage(const string &name)
 {
 	static const string EMPTY;
+	const string suffix = InputMode::Suffix();
+	if(!suffix.empty())
+	{
+		auto vit = objects.helpMessages.find(name + suffix);
+		if(vit != objects.helpMessages.end())
+			return Command::ReplaceNamesWithKeys(vit->second);
+	}
 	auto it = objects.helpMessages.find(name);
 	return Command::ReplaceNamesWithKeys(it == objects.helpMessages.end() ? EMPTY : it->second);
 }

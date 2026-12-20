@@ -19,6 +19,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "DataNode.h"
 #include "DataWriter.h"
 #include "GamePad.h"
+#include "InputMode.h"
 #include "text/DisplayLabel.h"
 #include "text/Format.h"
 
@@ -140,33 +141,49 @@ bool Command::simulated_command_skip = false;
 
 
 // In the given text, replace any instances of command names (in angle brackets)
-// with key names (in quotes).
+// with key / touch / gamepad hints depending on the active InputMode.
 string Command::ReplaceNamesWithKeys(const string &text)
 {
 	map<string, string> subs;
+	const InputMode mode = InputMode::Current();
 	for(const auto &it : description)
 	{
-		const string &name = keyName[it.first];
-		if(!name.empty())
-			subs['<' + it.second + '>'] = '"' + name + '"';
-		else
+		if(mode == InputMode::KEYBOARD_MOUSE)
 		{
-			string fallback;
-			if(it.first == MAP)
-				fallback = "右下角星图按钮";
-			else if(it.first == JUMP)
-				fallback = "右下角跃迁按钮";
-			else if(it.first == LAND)
-				fallback = "右下角着陆按钮";
-			else if(it.first == MENU)
-				fallback = "右下角菜单按钮";
-			else if(it.first == HELP)
-				fallback = "帮助按钮";
+			const string &name = keyName[it.first];
+			if(!name.empty())
+				subs['<' + it.second + '>'] = '"' + CjkDisplay::Label(name) + '"';
 			else
-				fallback = CjkDisplay::Label(it.second);
-			subs['<' + it.second + '>'] = "「" + fallback + "」";
+				subs['<' + it.second + '>'] = "「" + CjkDisplay::Label(it.second) + "」";
+		}
+		else if(mode == InputMode::TOUCH)
+		{
+			const string touchKey = "touch: " + it.second;
+			const string label = CjkDisplay::Label(touchKey);
+			const string resolved = (label != touchKey) ? label : CjkDisplay::Label(it.second);
+			subs['<' + it.second + '>'] = "「" + resolved + "」";
+		}
+		else // GAMEPAD
+		{
+			const string btn = it.first.ButtonName();
+			if(!btn.empty() && btn != "(Not Set)" && btn != "(unknown)")
+			{
+				const string padKey = "gamepad: " + btn;
+				const string label = CjkDisplay::Label(padKey);
+				const string resolved = (label != padKey) ? label : btn;
+				subs['<' + it.second + '>'] = "【" + resolved + "】";
+			}
+			else
+				subs['<' + it.second + '>'] = "【" + CjkDisplay::Label(it.second) + "】";
 		}
 	}
+
+	if(mode == InputMode::KEYBOARD_MOUSE)
+		subs["<shift>"] = "Shift";
+	else if(mode == InputMode::TOUCH)
+		subs["<shift>"] = "辅助键";
+	else
+		subs["<shift>"] = "【LB】";
 
 	return Format::Replace(text, subs);
 }
@@ -570,9 +587,9 @@ const std::string Command::ButtonName() const
 	{
 		if(kv.second == *this)
 		{
-			const char* description = GamePad::ButtonDescription(kv.first.first);
+			const char* description = GamePad::AxisDescription(kv.first.first);
 			if(description)
-				return std::string(description ? description : "(unknown)") + (kv.first.second ? " +" : " -");
+				return std::string(description) + (kv.first.second ? " +" : " -");
 		}
 	}
 	return "(Not Set)";

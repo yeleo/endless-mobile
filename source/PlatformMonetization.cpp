@@ -37,7 +37,9 @@ namespace PlatformMonetization
 	{
 #ifdef __EMSCRIPTEN__
 		return EM_ASM_INT({
-			return (typeof window !== 'undefined' && window.__esMinigameBridge && window.__esMinigameBridge.isAdAvailable()) ? 1 : 0;
+			var g = (typeof globalThis !== 'undefined') ? globalThis
+				: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+			return (g && g.__esMinigameBridge && g.__esMinigameBridge.isAdAvailable()) ? 1 : 0;
 		}) != 0;
 #else
 		return false;
@@ -53,17 +55,22 @@ namespace PlatformMonetization
 		EM_ASM({
 			var slotId = $0;
 			var cb = $1;
-			if (typeof window !== 'undefined' && window.__esMinigameBridge) {
-				window.__esMinigameBridge.showRewardedAd(slotId, function(ok) {
+			var g = (typeof globalThis !== 'undefined') ? globalThis
+				: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+			if (g && g.__esMinigameBridge) {
+				g.__esMinigameBridge.showRewardedAd(slotId, function(ok) {
 					if (cb) {
-						// Fallback: invoke synchronous or queued callback hook if exported.
-						if (typeof Module !== 'undefined' && Module._esOnRewardedAdResult) {
-							Module._esOnRewardedAdResult(cb, ok ? 1 : 0);
+						var mod = (typeof Module !== 'undefined') ? Module : (g ? g.Module : null);
+						if (mod && mod._esOnRewardedAdResult) {
+							mod._esOnRewardedAdResult(cb, ok ? 1 : 0);
 						}
 					}
 				});
-			} else if (cb && typeof Module !== 'undefined' && Module._esOnRewardedAdResult) {
-				Module._esOnRewardedAdResult(cb, 0);
+			} else if (cb) {
+				var mod = (typeof Module !== 'undefined') ? Module : (g ? g.Module : null);
+				if (mod && mod._esOnRewardedAdResult) {
+					mod._esOnRewardedAdResult(cb, 0);
+				}
 			}
 		}, static_cast<int>(slot), cbPtr);
 		if(!cbPtr)

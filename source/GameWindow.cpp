@@ -22,6 +22,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "windows/WinWindow.h"
 #endif
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
+
 #include "opengl.h"
 #include "SDL.h"
 
@@ -402,7 +406,7 @@ void GameWindow::AdjustViewport(bool noResizeEvent)
 	int roundHeight = (windowHeight + 1) & ~1;
 	Screen::SetRaw(roundWidth, roundHeight, noResizeEvent);
 
-	if(!context)
+	if(!context || windowWidth <= 0 || windowHeight <= 0)
 		return;
 
 	// Find out the drawable dimensions. If this is a high-DPI display, this
@@ -552,6 +556,10 @@ void GameWindow::ExitWithError(const string &message, bool doPopUp)
 	Logger::Log(message, Logger::Level::ERROR);
 	checkSDLerror();
 
+#ifdef __EMSCRIPTEN__
+	if(doPopUp)
+		EM_ASM({ console.error('[ES-Error]', UTF8ToString($0)); }, message.c_str());
+#else
 	// Show the error message in a message box.
 	if(doPopUp)
 	{
@@ -576,6 +584,7 @@ void GameWindow::ExitWithError(const string &message, bool doPopUp)
 		int result = 0;
 		SDL_ShowMessageBox(&box, &result);
 	}
+#endif
 
 	GameWindow::Quit();
 }

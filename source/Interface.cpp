@@ -25,6 +25,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/FontSet.h"
 #include "GameData.h"
 #include "Information.h"
+#include "InputMode.h"
 #include "text/Layout.h"
 #include "shader/LineShader.h"
 #include "shader/OutlineShader.h"
@@ -46,8 +47,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 using namespace std;
 
 namespace {
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-	// Strip keyboard shortcut suffixes like [X] or [_X] from mobile labels.
+	// Strip keyboard shortcut suffixes like [X] or [_X] from non-keyboard labels.
 	string StripShortcutTags(string text, bool requireUnderscore)
 	{
 		auto isAsciiAlnum = [](char c) {
@@ -74,7 +74,6 @@ namespace {
 		}
 		return text;
 	}
-#endif
 
 	// Parse a set of tokens that specify horizontal and vertical alignment.
 	Point ParseAlignment(const DataNode &node, int i = 1)
@@ -684,10 +683,11 @@ void Interface::TextElement::FinishLoadingColors()
 string Interface::TextElement::GetString(const Information &info) const
 {
 	string result = isDynamic ? info.GetString(str) : str;
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
-	const bool isButton = (buttonKey != 0 || command != Command::NONE);
-	result = StripShortcutTags(std::move(result), !isButton);
-#endif
+	if(InputMode::Current() != InputMode::KEYBOARD_MOUSE)
+	{
+		const bool isButton = (buttonKey != 0 || command != Command::NONE);
+		result = StripShortcutTags(std::move(result), !isButton);
+	}
 	return result;
 }
 

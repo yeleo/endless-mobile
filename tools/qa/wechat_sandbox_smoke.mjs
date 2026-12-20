@@ -1,0 +1,302 @@
+#!/usr/bin/env node
+/**
+ * Pure Node DOM-less WeChat Minigame sandbox smoke test.
+ * Explicitly deletes/omits window, document, and fetch from the VM context.
+ * Validates:
+ *   1. Zero '../' require() paths in assembled wechat_pkg
+ *   2. Zero ReferenceError when loading weapp_adapter, platform_bridge, cdn_loader, platform_input, audio_bridge
+ *   3. core.tar unpackTarToFs mounts credits.txt, keys.txt, and data/_ui/input_variants.txt into MEMFS
+ *   4. USER_DATA_PATH/saves bidirectional hydrateSaves & flushSaves roundtrip
+ *   5. wx.showKeyboard onKeyboardComplete preserves Chinese text with autoSubmit=0
+ *   6. Disk LRU eviction deletes the oldest cached file from disk
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import vm from 'node:vm';
+import { createRequire } from 'node:module';
+
+const PKG_DIR = path.resolve(process.argv[2] || path.join(os.homedir(), 'es_build', 'wechat_pkg'));
+const CORE_TAR = path.resolve(process.argv[3] || path.join(os.homedir(), 'es_build', 'web_dist', 'core.tar'));
+
+function createMockMemfs() {
+  const dirs = new Set(['/']);
+  const files = new Map();
+  return {
+    mkdir(p) { dirs.add(p); },
+    writeFile(p, data) {
+      const u8 = data instanceof Uint8Array ? new Uint8Array(data) : new Uint8Array(data);
+      files.set(p, u8);
+    },
+    readFile(p, opts) {
+      if (!files.has(p)) throw new Error('ENOENT: ' + p);
+      const u8 = files.get(p);
+      if (opts && opts.encoding === 'utf8') return Buffer.from(u8).toString('utf8');
+      return u8;
+    },
+    unlink(p) { files.delete(p); },
+    stat(p) {
+      if (dirs.has(p)) return { mode: 0o040755, size: 0 };
+      if (files.has(p)) return { mode: 0o100644, size: files.get(p).byteLength };
+      throw new Error('ENOENT: ' + p);
+    },
+    isDir(mode) { return (mode & 0o170000) === 0o040000; },
+    readdir(dir) {
+      const norm = dir.endsWith('/') ? dir : dir + '/';
+      const out = new Set();
+      for (const d of dirs) {
+        if (d.startsWith(norm) && d !== dir) {
+          const rest = d.slice(norm.length).split('/')[0];
+          if (rest) out.add(rest);
+        }
+      }
+      for (const f of files.keys()) {
+        if (f.startsWith(norm)) {
+          const rest = f.slice(norm.length).split('/')[0];
+          if (rest) out.add(rest);
+        }
+      }
+      return Array.from(out);
+    },
+    _files: files,
+    _dirs: dirs,
+  };
+}
+
+function createMockWx(userDataPath) {
+  const storage = new Map();
+  const touchHandlers = {};
+  let kbConfirmHandler = null;
+  let kbCompleteHandler = null;
+  let hideHandler = null;
+  const unlinked = [];
+
+  const wxFs = {
+    accessSync(p) {
+      if (!fs.existsSync(p)) throw new Error('ENOENT: ' + p);
+    },
+    mkdirSync(p, recursive) {
+      fs.mkdirSync(p, { recursive: Boolean(recursive) });
+    },
+    readdirSync(p) {
+      return fs.readdirSync(p);
+    },
+    statSync(p) {
+      return fs.statSync(p);
+    },
+    readFileSync(p) {
+      const buf = fs.readFileSync(p);
+      return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+    },
+    writeFileSync(p, data) {
+      fs.mkdirSync(path.dirname(p), { recursive: true });
+      const buf = data instanceof ArrayBuffer ? Buffer.from(data) : Buffer.from(data);
+      fs.writeFileSync(p, buf);
+    },
+    unlinkSync(p) {
+      unlinked.push(p);
+      if (fs.existsSync(p)) fs.unlinkSync(p);
+    },
+  };
+
+  return {
+    sdk: {
+      env: { USER_DATA_PATH: userDataPath },
+      getSystemInfoSync: () => ({ windowWidth: 1280, windowHeight: 720, screenWidth: 1280, screenHeight: 720, pixelRatio: 1, platform: 'devtools' }),
+      createCanvas: () => ({
+        width: 1280,
+        height: 720,
+        getContext: () => ({}),
+      }),
+      onTouchStart: (fn) => { touchHandlers.start = fn; },
+      onTouchMove: (fn) => { touchHandlers.move = fn; },
+      onTouchEnd: (fn) => { touchHandlers.end = fn; },
+      onTouchCancel: (fn) => { touchHandlers.cancel = fn; },
+      getFileSystemManager: () => wxFs,
+      getStorageSync: (k) => storage.get(k),
+      setStorageSync: (k, v) => { storage.set(k, v); },
+      downloadFile({ url, filePath, success }) {
+        // Simulate downloading a 1024-byte payload tagged with URL
+        const payload = Buffer.alloc(1024, url.charCodeAt(url.length - 1) & 0xff);
+        fs.mkdirSync(path.dirname(filePath), { recursive: true });
+        fs.writeFileSync(filePath, payload);
+        success({ statusCode: 200, tempFilePath: filePath });
+      },
+      createWebAudioContext: () => ({
+        state: 'running',
+        currentTime: 0,
+        destination: {},
+        resume: () => Promise.resolve(),
+        suspend: () => Promise.resolve(),
+        decodeAudioData: (ab) => Promise.resolve({ duration: 0.2, byteLength: ab.byteLength }),
+        createBufferSource: () => ({ buffer: null, loop: false, connect() {}, start() {}, stop() {}, disconnect() {} }),
+        createGain: () => ({ gain: { value: 1, setValueAtTime() {}, cancelScheduledValues() {}, linearRampToValueAtTime() {}, setTargetAtTime() {} }, connect() {}, disconnect() {} }),
+      }),
+      createInnerAudioContext: () => ({ loop: false, src: '', volume: 1, play() {}, pause() {}, stop() {}, destroy() {} }),
+      onKeyboardConfirm: (fn) => { kbConfirmHandler = fn; },
+      offKeyboardConfirm: (fn) => { if (kbConfirmHandler === fn) kbConfirmHandler = null; },
+      onKeyboardComplete: (fn) => { kbCompleteHandler = fn; },
+      offKeyboardComplete: (fn) => { if (kbCompleteHandler === fn) kbCompleteHandler = null; },
+      showKeyboard() {},
+      hideKeyboard() {},
+      onHide: (fn) => { hideHandler = fn; },
+    },
+    triggerKbComplete: (val) => { if (kbCompleteHandler) kbCompleteHandler({ value: val }); },
+    triggerHide: () => { if (hideHandler) hideHandler(); },
+    unlinked,
+  };
+}
+
+async function run() {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'es-wechat-smoke-'));
+  try {
+    console.log('[sandbox] PKG_DIR =', PKG_DIR);
+    console.log('[sandbox] CORE_TAR =', CORE_TAR);
+    assert.ok(fs.existsSync(PKG_DIR), `Missing PKG_DIR: ${PKG_DIR}`);
+    assert.ok(fs.existsSync(CORE_TAR), `Missing CORE_TAR: ${CORE_TAR}`);
+
+    // 1. Check zero '../' require() paths
+    const parentReqRe = /require\s*\(\s*['"]\.\.\//;
+    for (const rel of ['game.js', 'js/weapp_adapter.js', 'js/platform_bridge.js', 'js/cdn_loader.js', 'js/platform_input.js', 'js/audio_bridge.js']) {
+      const full = path.join(PKG_DIR, rel);
+      assert.ok(fs.existsSync(full), `Missing file in wechat_pkg: ${rel}`);
+      const txt = fs.readFileSync(full, 'utf8');
+      assert.ok(!parentReqRe.test(txt), `Forbidden '../' require in ${rel}`);
+    }
+    console.log('[PASS] 1. Zero "../" require paths in wechat_pkg');
+
+    // 2. Build pure DOM-less VM context (no window, no document, no fetch)
+    const mockWx = createMockWx(tmpDir);
+    const engineInputCalls = [];
+    const memfs = createMockMemfs();
+
+    const sandbox = {
+      console,
+      setTimeout,
+      clearTimeout,
+      setInterval,
+      clearInterval,
+      Date,
+      Math,
+      JSON,
+      Object,
+      Array,
+      Map,
+      Set,
+      Promise,
+      Uint8Array,
+      ArrayBuffer,
+      Buffer,
+      Error,
+      TypeError,
+      String,
+      Number,
+      Boolean,
+      RegExp,
+      parseInt,
+      encodeURIComponent,
+      wx: mockWx.sdk,
+      WXWebAssembly: { instantiate: async () => ({ instance: { exports: {} }, module: {} }) },
+    };
+    sandbox.GameGlobal = sandbox;
+    sandbox.globalThis = sandbox;
+    sandbox.__ES_DEFER_AUTOBOOT = true;
+    sandbox.Module = {
+      FS: memfs,
+      ccall(fnName, _ret, _argTypes, args) {
+        if (fnName === 'esOnPlatformTextInput') {
+          engineInputCalls.push({ text: args[0], autoSubmit: args[1] });
+        }
+      },
+    };
+    // Explicitly guarantee window/document/fetch are undefined initially
+    assert.equal(sandbox.window, undefined);
+    assert.equal(sandbox.document, undefined);
+    assert.equal(sandbox.fetch, undefined);
+
+    const ctx = vm.createContext(sandbox);
+    const requireInCtx = (relPath) => {
+      const abs = path.join(PKG_DIR, relPath);
+      const code = fs.readFileSync(abs, 'utf8');
+      const mod = { exports: {} };
+      const localReq = (p) => {
+        if (p.startsWith('./') || p.startsWith('../')) {
+          const next = path.resolve(path.dirname(abs), p);
+          return requireInCtx(path.relative(PKG_DIR, next));
+        }
+        return createRequire(abs)(p);
+      };
+      const fn = vm.runInContext(
+        `(function(require, module, exports, __filename, __dirname) { ${code}\n})`,
+        ctx,
+        { filename: abs }
+      );
+      fn(localReq, mod, mod.exports, abs, path.dirname(abs));
+      return mod.exports;
+    };
+
+    const gameMod = requireInCtx('game.js');
+    assert.equal(vm.runInContext('window === GameGlobal && globalThis === GameGlobal', ctx), true, 'weapp_adapter must unify window === GameGlobal');
+    assert.ok(sandbox.document && typeof sandbox.document.getElementById === 'function', 'document shim missing');
+    assert.equal(vm.runInContext('typeof WebAssembly !== "undefined"', ctx), true, 'WebAssembly must exist');
+    assert.equal(sandbox.fetch, undefined, 'fetch must remain absent in DOM-less WeChat sandbox');
+    assert.ok(sandbox.__esCdnLoader, 'cdn_loader must be initialized');
+    assert.ok(sandbox.__esOpenTextInput, 'platform_input must be initialized');
+    assert.ok(sandbox.__esAudioBridge, 'audio_bridge must be initialized');
+    console.log('[PASS] 2. DOM-less VM loaded all bridges with 0 ReferenceError (fetch still undefined)');
+
+    // 3. Unpack real core.tar into MEMFS
+    const tarBuf = fs.readFileSync(CORE_TAR);
+    const bridgeMod = requireInCtx('js/platform_bridge.js');
+    const fileCount = bridgeMod.unpackTarToFs(tarBuf, memfs);
+    assert.ok(fileCount > 100, `Expected >100 unpacked files, got ${fileCount}`);
+    assert.ok(memfs._files.has('/credits.txt'), 'credits.txt missing after unpack');
+    assert.ok(memfs._files.has('/keys.txt'), 'keys.txt missing after unpack');
+    assert.ok(memfs._files.has('/data/_ui/input_variants.txt'), 'input_variants.txt missing after unpack');
+    console.log(`[PASS] 3. core.tar unpacked into MEMFS (${fileCount} files, credits/keys/input_variants verified)`);
+
+    // 4. Bidirectional USER_DATA_PATH/saves roundtrip
+    memfs.mkdir('/saves');
+    memfs.writeFile('/saves/preferences.txt', Buffer.from('font size 14\n', 'utf8'));
+    memfs.mkdir('/saves/saves');
+    memfs.writeFile('/saves/saves/pilot.txt', Buffer.from('pilot "测试"\n', 'utf8'));
+    const flushed = gameMod.api.flushSaves(memfs);
+    assert.ok(flushed >= 2, `Expected >=2 flushed files, got ${flushed}`);
+
+    const memfs2 = createMockMemfs();
+    const hydrated = gameMod.api.hydrateSaves(memfs2);
+    assert.ok(hydrated >= 2, `Expected >=2 hydrated files, got ${hydrated}`);
+    assert.equal(memfs2.readFile('/saves/preferences.txt', { encoding: 'utf8' }), 'font size 14\n');
+    assert.equal(memfs2.readFile('/saves/saves/pilot.txt', { encoding: 'utf8' }), 'pilot "测试"\n');
+    console.log(`[PASS] 4. USER_DATA_PATH/saves bidirectional sync passed (flushed=${flushed}, hydrated=${hydrated})`);
+
+    // 5. wx.showKeyboard onKeyboardComplete preserves text with autoSubmit=0
+    sandbox.__esOpenTextInput('搜索星系', '', 64, 1);
+    mockWx.triggerKbComplete('井宿三');
+    assert.equal(engineInputCalls.length, 1, 'Expected onKeyboardComplete to submit text back');
+    assert.equal(engineInputCalls[0].text, '井宿三');
+    assert.equal(engineInputCalls[0].autoSubmit, 0, 'Tap-outside dismiss must NOT auto-submit');
+    console.log('[PASS] 5. onKeyboardComplete preserves "井宿三" with autoSubmit=0');
+
+    // 6. LRU eviction deletes oldest cached file from disk
+    const smallBridge = bridgeMod.createBridge({ maxCacheBytes: 2500 });
+    await smallBridge.lru.fetch('a.png', 'https://cdn.example.com/a', 1024);
+    await new Promise((r) => setTimeout(r, 10));
+    await smallBridge.lru.fetch('b.png', 'https://cdn.example.com/b', 1024);
+    await new Promise((r) => setTimeout(r, 10));
+    await smallBridge.lru.fetch('c.png', 'https://cdn.example.com/c', 1024);
+    assert.ok(mockWx.unlinked.length >= 1, 'LRU eviction must call fs.unlinkSync on disk');
+    assert.ok(mockWx.unlinked[0].endsWith('a.png'), `Expected oldest file a.png evicted, got ${mockWx.unlinked[0]}`);
+    console.log(`[PASS] 6. Disk LRU evicted oldest file (${path.basename(mockWx.unlinked[0])})`);
+
+    console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+run().catch((err) => {
+  console.error('[FAIL] WeChat sandbox smoke error:', err);
+  process.exit(1);
+});

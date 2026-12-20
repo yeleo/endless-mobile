@@ -32,6 +32,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GameLoadingPanel.h"
 #include "GameVersion.h"
 #include "GameWindow.h"
+#include "InputMode.h"
 #include "Interface.h"
 #include "Logger.h"
 #include "MainPanel.h"
@@ -188,6 +189,7 @@ int main(int argc, char *argv[])
 
 	try {
 		// Load plugin settings and preferences before game data.
+		InputMode::Init();
 		Preferences::Load();
 		PluginManager::LoadSettings();
 		CrashState::Set(CrashState::DATA);
@@ -424,14 +426,10 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 				cursorTime = 0;
 
 #ifdef __EMSCRIPTEN__
-			static const bool useTouchSimulation = (EM_ASM_INT({
-				if (typeof wx !== 'undefined' || typeof tt !== 'undefined') return 1;
-				if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-					return window.matchMedia('(pointer: coarse)').matches ? 1 : 0;
-				}
-				return 0;
-			}) != 0);
-			if(useTouchSimulation)
+			// Detect real device input before any touch simulation (200ms debounce).
+			InputMode::HandleEvent(event);
+
+			if(InputMode::ShouldSimulateTouch())
 			{
 				if(event.type == SDL_MOUSEBUTTONDOWN)
 				{

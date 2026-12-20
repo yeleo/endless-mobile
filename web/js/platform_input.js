@@ -16,16 +16,36 @@
     }
   }
 
+  function utf8ByteLength(ch) {
+    var cp = ch.codePointAt ? ch.codePointAt(0) : ch.charCodeAt(0);
+    if (cp <= 0x7f) return 1;
+    if (cp <= 0x7ff) return 2;
+    if (cp <= 0xffff) return 3;
+    return 4;
+  }
+
   function utf8Truncate(str, maxBytes) {
-    if (!maxBytes || maxBytes <= 0 || typeof TextEncoder === 'undefined') return str;
-    var enc = new TextEncoder();
-    if (enc.encode(str).length <= maxBytes) return str;
-    var out = '';
-    for (var ch of str) {
-      if (enc.encode(out + ch).length > maxBytes) break;
-      out += ch;
+    var s = String(str || '');
+    if (!maxBytes || maxBytes <= 0) return s;
+    if (typeof TextEncoder !== 'undefined') {
+      var enc = new TextEncoder();
+      if (enc.encode(s).length <= maxBytes) return s;
+      var out = '';
+      for (var ch of s) {
+        if (enc.encode(out + ch).length > maxBytes) break;
+        out += ch;
+      }
+      return out;
     }
-    return out;
+    var used = 0;
+    var res = '';
+    for (var c of s) {
+      var bl = utf8ByteLength(c);
+      if (used + bl > maxBytes) break;
+      used += bl;
+      res += c;
+    }
+    return res;
   }
 
   function openMinigameKeyboard(sdk, title, initialText, maxBytes, submitOnConfirm) {
@@ -42,10 +62,14 @@
       var val = res && typeof res.value === 'string' ? res.value : '';
       submitToEngine(utf8Truncate(val, maxBytes), submitOnConfirm ? 1 : 0);
     }
-    function onComplete() {
+    function onComplete(res) {
       if (done) return;
       done = true;
       cleanup();
+      if (res && typeof res.value === 'string') {
+        // User dismissed keyboard by tapping outside: write text back without auto-submitting.
+        submitToEngine(utf8Truncate(res.value, maxBytes), 0);
+      }
     }
     if (typeof sdk.onKeyboardConfirm === 'function') sdk.onKeyboardConfirm(onConfirm);
     if (typeof sdk.onKeyboardComplete === 'function') sdk.onKeyboardComplete(onComplete);
@@ -179,4 +203,4 @@
       inputEl.select();
     }, 0);
   };
-})(typeof window !== 'undefined' ? window : globalThis);
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof GameGlobal !== 'undefined' ? GameGlobal : window));

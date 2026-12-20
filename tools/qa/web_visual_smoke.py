@@ -316,7 +316,9 @@ def run_smoke(args: argparse.Namespace) -> int:
 
     try:
         url = server.start()
-        print(f"[serve] {url}")
+        if args.mode == "touch":
+            url = url + ("&" if "?" in url else "?") + "touch=1"
+        print(f"[serve] {url} (mode={args.mode})")
 
         with sync_playwright() as p:
             launch_args = [
@@ -465,9 +467,13 @@ def run_smoke(args: argparse.Namespace) -> int:
             press_key(page, "CapsLock", wait_ms=300)
             print(f"[fastforward] toggled CapsLock cleanly, visual_changed={ff_shot != after_flight}")
 
-            # 08: Star map & Chinese search (click bottom-right map icon at 1240, 560)
-            page.mouse.click(1240, 560)
-            page.wait_for_timeout(1200)
+            # 08: Star map & Chinese search
+            if args.mode == "touch":
+                page.mouse.click(1240, 560)
+                page.wait_for_timeout(1200)
+                save_shot(page, shot_dir, "08b_map_help.png")
+            else:
+                press_key(page, "m", wait_ms=1200)
             press_key(page, "Enter", wait_ms=600)  # Dismiss first-time map help if shown
             press_key(page, "f", wait_ms=400)
             # Click inside the DialogPanel input box to trigger #es-text-input-overlay
@@ -504,9 +510,15 @@ def main() -> int:
     parser.add_argument("--saves-dir", default=str(DEFAULT_SAVES_DIR), help="Directory containing Rich Explorer.txt")
     parser.add_argument("--shot-dir", default=str(DEFAULT_SCREENSHOT_DIR), help="Output directory for single PNG screenshots")
     parser.add_argument("--montage", default=str(DEFAULT_MONTAGE_PATH), help="Output path for 3x3 montage PNG")
+    parser.add_argument("--mode", choices=["desktop", "touch"], default="desktop", help="Input mode to test (desktop or touch via ?touch=1)")
     parser.add_argument("--port", type=int, default=0, help="HTTP port (0 = auto)")
     parser.add_argument("--timeout", type=float, default=90.0, help="Seconds to wait for WASM startup")
     args = parser.parse_args()
+    if args.mode == "touch":
+        if args.shot_dir == str(DEFAULT_SCREENSHOT_DIR):
+            args.shot_dir = str(DEFAULT_STATE_DIR / "web_screenshots_touch")
+        if args.montage == str(DEFAULT_MONTAGE_PATH):
+            args.montage = str(DEFAULT_STATE_DIR / "web_visual_smoke_touch.png")
     return run_smoke(args)
 
 

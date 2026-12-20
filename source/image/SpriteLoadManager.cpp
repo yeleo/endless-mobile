@@ -520,10 +520,13 @@ void SpriteLoadManager::RequestRemoteSprite(const Sprite *sprite, int priority)
 				var rel = UTF8ToString($0);
 				var url = UTF8ToString($1);
 				var prio = $2;
-				if (typeof window !== 'undefined' && typeof window.__esFetchCdnAsset === 'function') {
-					window.__esFetchCdnAsset(rel, url, prio);
-				} else if (typeof Module !== 'undefined' && typeof Module.ccall === 'function') {
-					Module.ccall('esOnCdnAssetReady', null, ['string', 'number'], [rel, 0]);
+				var g = (typeof globalThis !== 'undefined') ? globalThis
+					: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				var mod = (typeof Module !== 'undefined') ? Module : (g ? g.Module : null);
+				if (g && typeof g.__esFetchCdnAsset === 'function') {
+					g.__esFetchCdnAsset(rel, url, prio);
+				} else if (mod && typeof mod.ccall === 'function') {
+					mod.ccall('esOnCdnAssetReady', null, ['string', 'number'], [rel, 0]);
 				}
 			}, relPath.c_str(), cdnUrl.c_str(), priority);
 		}
@@ -542,6 +545,7 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 		batch.swap(remoteReadyQueue);
 	}
 
+	vector<string> unlinkPaths;
 	for(const auto &[relPath, ok] : batch)
 	{
 		requestedRelPaths.erase(relPath);
@@ -551,6 +555,7 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 		vector<const Sprite *> waiters = std::move(wit->second);
 		remoteWaiters.erase(wit);
 
+		bool uploadedAny = false;
 		for(const Sprite *sprite : waiters)
 		{
 			if(!ok)
@@ -579,8 +584,25 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 				dit->second->Load();
 				dit->second->Upload(SpriteSet::Modify(dit->second->Name()), !preventSpriteUpload);
 				RegisterRemoteLoaded(sprite);
+				uploadedAny = true;
 			}
 		}
+		if(uploadedAny)
+			unlinkPaths.push_back(relPath);
+	}
+	for(const auto &rel : unlinkPaths)
+	{
+		// Release the temporary MEMFS copy now that all waiters finished uploading to the GPU.
+		// Browser HTTP cache / minigame USER_DATA_PATH LRU retains the on-disk copy.
+		EM_ASM({
+			var g = (typeof globalThis !== 'undefined') ? globalThis
+				: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+			var fs = (typeof FS !== 'undefined') ? FS : (g && g.Module && g.Module.FS ? g.Module.FS : null);
+			if (!fs) return;
+			var rel = UTF8ToString($0);
+			var p = (rel.charAt(0) === '/') ? rel : ('/' + rel);
+			try { fs.unlink(p); } catch (_) {}
+		}, rel.c_str());
 	}
 }
 

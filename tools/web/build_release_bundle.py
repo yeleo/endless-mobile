@@ -527,6 +527,15 @@ def main() -> int:
     core_pack_path = out_dir / "core.pack.br"
     print(f"[bundle] packing solid archive -> {core_pack_path}")
     pack_tar_bytes, pack_br_bytes, pack_method = build_core_pack_br(core_dir, core_pack_path)
+    # Also emit core.tar and core.tar.br for Nginx brotli_static transparent serving.
+    core_tar_path = out_dir / "core.tar"
+    core_tar_br_path = out_dir / "core.tar.br"
+    with tarfile.open(core_tar_path, mode="w", format=tarfile.USTAR_FORMAT) as tf:
+        for f in sorted(core_dir.rglob("*")):
+            if f.is_file():
+                tf.add(f, arcname=f.relative_to(core_dir).as_posix(), recursive=False)
+    if core_pack_path.is_file():
+        shutil.copy2(core_pack_path, core_tar_br_path)
 
     def mb(b: int) -> str:
         return f"{b / (1024 * 1024):.3f} MB"

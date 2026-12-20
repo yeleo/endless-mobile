@@ -23,6 +23,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Files.h"
 #include "GameData.h"
 #include "GameWindow.h"
+#include "InputMode.h"
 #include "Interface.h"
 #include "Logger.h"
 #include "Screen.h"
@@ -254,7 +255,7 @@ void Preferences::Load()
 	settings["Confirm selling minables"] = true;
 	settings["Sell outfits without outfitter"] = true;
 	settings["Show buttons on map"] = false;
-#if defined(__ANDROID__) || defined(__EMSCRIPTEN__)
+#ifdef __ANDROID__
 	settings["fullscreen"] = true;
 	settings["Show buttons on map"] = true;
 	settings["Onscreen Joystick"] = false;
@@ -267,6 +268,22 @@ void Preferences::Load()
 	settings["Rehire extra crew when lost"] = true;
 	settings[BLOCK_SCREEN_SAVER] = true;
 	dateFormatIndex = 2; // "yyyy-mm-dd"
+#elif defined(__EMSCRIPTEN__)
+	if(InputMode::IsMinigameSandbox() || InputMode::IsTouch())
+	{
+		settings["fullscreen"] = true;
+		settings["Show buttons on map"] = true;
+		settings["Onscreen Joystick"] = false;
+		settings["Automatic chase"] = true;
+		autoAimIndex = 1; // "always on"
+		autoFireIndex = 1; // "on"
+		ammoRefillIndex = 2; // "when free"
+		settings["Interrupt fast-forward"] = true;
+		settings["Automatically unpark flagship"] = true;
+		settings["Rehire extra crew when lost"] = true;
+		settings[BLOCK_SCREEN_SAVER] = true;
+		dateFormatIndex = 2; // "yyyy-mm-dd"
+	}
 #endif
 #ifdef __ANDROID__
 	// Default to "Reduced graphics" if the device has less than 4 gig of ram

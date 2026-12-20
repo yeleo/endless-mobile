@@ -113,6 +113,13 @@
 
   function ensureAudioContext() {
     if (audioCtx) return audioCtx;
+    var sdk = getMinigameSdk();
+    if (sdk && typeof sdk.createWebAudioContext === 'function') {
+      try {
+        audioCtx = sdk.createWebAudioContext();
+        return audioCtx;
+      } catch (_) {}
+    }
     var Ctx = global.AudioContext || global.webkitAudioContext;
     if (!Ctx) return null;
     try {
@@ -151,11 +158,23 @@
     sfxWaiters[url].push(cb);
     if (sfxFetching[url]) return;
     sfxFetching[url] = true;
-    fetch(url)
-      .then(function (resp) {
+    var sdk = getMinigameSdk();
+    var gBridge = (typeof global.__esMinigameBridge !== 'undefined') ? global.__esMinigameBridge : null;
+    var loadBytesPromise;
+    if (sdk && gBridge && gBridge.lru && typeof gBridge.lru.fetch === 'function' && typeof sdk.getFileSystemManager === 'function') {
+      loadBytesPromise = gBridge.lru.fetch(url, url).then(function (localPath) {
+        var raw = sdk.getFileSystemManager().readFileSync(localPath);
+        if (raw instanceof ArrayBuffer) return raw;
+        var u8 = raw instanceof Uint8Array ? raw : new Uint8Array(raw);
+        return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
+      });
+    } else {
+      loadBytesPromise = fetch(url).then(function (resp) {
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         return resp.arrayBuffer();
-      })
+      });
+    }
+    loadBytesPromise
       .then(function (arr) {
         return ctx.decodeAudioData(arr);
       })
@@ -286,7 +305,7 @@
       if (effVol < 0.01) return;
 
       var sdk = getMinigameSdk();
-      if (sdk) {
+      if (sdk && typeof sdk.createWebAudioContext !== 'function') {
         playMinigameSfx(sdk, url, effVol);
       } else {
         playWebSfx(url, effVol);
@@ -498,4 +517,4 @@
   };
 
   global.__esAudioBridge = bridge;
-})(typeof window !== 'undefined' ? window : globalThis);
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof GameGlobal !== 'undefined' ? GameGlobal : window));

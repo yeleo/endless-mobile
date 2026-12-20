@@ -139,8 +139,9 @@ namespace {
 
 		int res = EM_ASM_INT({
 			var name = UTF8ToString($0);
-			if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.isLoopingSound === 'function') {
-				return window.__esAudioBridge.isLoopingSound(name);
+			var g = (typeof globalThis !== 'undefined') ? globalThis : ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && g.__esAudioBridge && typeof g.__esAudioBridge.isLoopingSound === 'function') {
+				return g.__esAudioBridge.isLoopingSound(name);
 			}
 			return -1;
 		}, sound->Name().c_str());
@@ -292,8 +293,9 @@ void Audio::SetVolume(double level, SoundCategory category)
 		Volume(SoundCategory::ALERT)
 	});
 	EM_ASM({
-		if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.setVolume === 'function') {
-			window.__esAudioBridge.setVolume($0, $1, $2);
+		var g = (typeof globalThis !== 'undefined') ? globalThis : ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && g.__esAudioBridge && typeof g.__esAudioBridge.setVolume === 'function') {
+			g.__esAudioBridge.setVolume($0, $1, $2);
 		}
 	}, master, music, sfx);
 #endif
@@ -402,8 +404,9 @@ void Audio::PlayMusic(const string &name)
 	EM_ASM({
 		var track = UTF8ToString($0);
 		var vol = $1;
-		if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.playMusic === 'function') {
-			window.__esAudioBridge.playMusic(track, vol);
+		var g = (typeof globalThis !== 'undefined') ? globalThis : ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && g.__esAudioBridge && typeof g.__esAudioBridge.playMusic === 'function') {
+			g.__esAudioBridge.playMusic(track, vol);
 		}
 	}, name.c_str(), vol);
 	return;
@@ -460,8 +463,9 @@ void Audio::Step(bool isFastForward)
 		{
 			wasmLoopsPaused = true;
 			EM_ASM({
-				if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.pauseLoops === 'function') {
-					window.__esAudioBridge.pauseLoops();
+				var g = (typeof globalThis !== 'undefined') ? globalThis : ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && g.__esAudioBridge && typeof g.__esAudioBridge.pauseLoops === 'function') {
+					g.__esAudioBridge.pauseLoops();
 				}
 			});
 		}
@@ -473,8 +477,9 @@ void Audio::Step(bool isFastForward)
 			pauseCount = 0;
 			wasmLoopsPaused = false;
 			EM_ASM({
-				if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.resumeLoops === 'function') {
-					window.__esAudioBridge.resumeLoops();
+				var g = (typeof globalThis !== 'undefined') ? globalThis : ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && g.__esAudioBridge && typeof g.__esAudioBridge.resumeLoops === 'function') {
+					g.__esAudioBridge.resumeLoops();
 				}
 			});
 		}
@@ -504,8 +509,9 @@ void Audio::Step(bool isFastForward)
 				EM_ASM({
 					var name = UTF8ToString($0);
 					var vol = $1;
-					if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.updateLoop === 'function') {
-						window.__esAudioBridge.updateLoop(name, vol);
+					var g = (typeof globalThis !== 'undefined') ? globalThis : ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && g.__esAudioBridge && typeof g.__esAudioBridge.updateLoop === 'function') {
+						g.__esAudioBridge.updateLoop(name, vol);
 					}
 				}, sound->Name().c_str(), gain);
 			}
@@ -516,8 +522,9 @@ void Audio::Step(bool isFastForward)
 		{
 			EM_ASM({
 				var name = UTF8ToString($0);
-				if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.stopLoop === 'function') {
-					window.__esAudioBridge.stopLoop(name);
+				var g = (typeof globalThis !== 'undefined') ? globalThis : ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && g.__esAudioBridge && typeof g.__esAudioBridge.stopLoop === 'function') {
+					g.__esAudioBridge.stopLoop(name);
 				}
 			}, sound->Name().c_str());
 			it = wasmActiveLoops.erase(it);
@@ -533,8 +540,9 @@ void Audio::Step(bool isFastForward)
 			EM_ASM({
 				var name = UTF8ToString($0);
 				var vol = $1;
-				if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.startLoop === 'function') {
-					window.__esAudioBridge.startLoop(name, vol);
+				var g = (typeof globalThis !== 'undefined') ? globalThis : ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && g.__esAudioBridge && typeof g.__esAudioBridge.startLoop === 'function') {
+					g.__esAudioBridge.startLoop(name, vol);
 				}
 			}, sound->Name().c_str(), gain);
 		}
@@ -543,8 +551,9 @@ void Audio::Step(bool isFastForward)
 			EM_ASM({
 				var name = UTF8ToString($0);
 				var vol = $1;
-				if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.playSfx === 'function') {
-					window.__esAudioBridge.playSfx(name, vol);
+				var g = (typeof globalThis !== 'undefined') ? globalThis : ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && g.__esAudioBridge && typeof g.__esAudioBridge.playSfx === 'function') {
+					g.__esAudioBridge.playSfx(name, vol);
 				}
 			}, sound->Name().c_str(), gain);
 		}
@@ -695,8 +704,9 @@ void Audio::PauseProcessing()
 {
 #ifdef __EMSCRIPTEN__
 	EM_ASM({
-		if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.pauseAll === 'function') {
-			window.__esAudioBridge.pauseAll();
+		var g = (typeof globalThis !== 'undefined') ? globalThis : ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && g.__esAudioBridge && typeof g.__esAudioBridge.pauseAll === 'function') {
+			g.__esAudioBridge.pauseAll();
 		}
 	});
 #else
@@ -712,8 +722,9 @@ void Audio::ResumeProcessing()
 {
 #ifdef __EMSCRIPTEN__
 	EM_ASM({
-		if (typeof window !== 'undefined' && window.__esAudioBridge && typeof window.__esAudioBridge.resumeAll === 'function') {
-			window.__esAudioBridge.resumeAll();
+		var g = (typeof globalThis !== 'undefined') ? globalThis : ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && g.__esAudioBridge && typeof g.__esAudioBridge.resumeAll === 'function') {
+			g.__esAudioBridge.resumeAll();
 		}
 	});
 #else

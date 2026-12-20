@@ -1,0 +1,382 @@
+# 《沧茫星穹》多端输入提示变体（触屏 :touch / 手柄 :gamepad）
+# 独立文件，不改动 zh_ui/help.txt 与 zh_ui/tooltips.txt 的 <tag> 结构。
+# 由 InputMode::Suffix() 动态分派；未命中时自动回退基础条目。
+
+# ==============================================================================
+# 一、帮助文案变体（14 条高频 PC 提示 × touch/gamepad）
+# ==============================================================================
+
+help "map:touch"
+	`全息星图展示了你已探明的所有恒星系及超空间航道。点选目标星系即可规划航线；关闭星图后点击「右下角跃迁按钮」，便能启动超空间跃迁。`
+	`点击底部「检索」按钮可直接输入名称查找恒星系或行星。`
+
+help "map:gamepad"
+	`全息星图展示了你已探明的所有恒星系及超空间航道。用左摇杆移动光标并按【A】规划航线；关闭星图后按 <Initiate hyperspace jump> 启动超空间跃迁。`
+	`按下【Y】或底部检索按钮可输入名称查找恒星系或行星。`
+
+help "map advanced:touch"
+	`星图上可通过双指缩放调整视野，单指拖动浏览邻近星域。`
+	`依次点击多个星系可手动规划途径航点；点击底部功能按钮可切换政治势力、航道距离与情报视图。`
+
+help "map advanced:gamepad"
+	`星图上可用左摇杆平移视野，右摇杆或肩键调整缩放倍率。`
+	`选中目标星系后按【A】设定航线，使用方向键或顶部页签切换势力范围、贸易价格与情报视图。`
+
+help "map advanced ports:touch"
+	`在星图底部切换至「港口」或「星港」视图后，已探明行星会按服务设施着色标注。`
+	`点选星系后可直接查看该星系内各行星的停泊费、燃料补给与星港等级。`
+
+help "map advanced ports:gamepad"
+	`切换至「港口」视图后，已探明行星会按服务设施着色标注。`
+	`使用左摇杆选中星系并按【A】可查看星系内各行星的停泊费、燃料与星港设施详情。`
+
+help "map advanced shops:touch"
+	`在「整备库」或「造船厂」视图中，点选星系可筛选该星系在售的装备与舰型。`
+	`点击底部「检索」按钮输入装备或舰船名称，即可高亮标注所有供货星系。`
+
+help "map advanced shops:gamepad"
+	`在「整备库」或「造船厂」视图中，用左摇杆移动至目标星系并按【A】即可查看在售装备与舰型。`
+	`打开检索栏输入名称，星图将高亮标注所有供货星系。`
+
+help "map advanced stars:touch"
+	`在「航程」与「恒星」视图下，可直观对比当前燃油储备所能抵达的星域边界与跃迁耗时。`
+	`拖动地图并点选边缘星系即可测算多跳补给路线。`
+
+help "map advanced stars:gamepad"
+	`在「航程」与「恒星」视图下，可直观对比当前燃油储备所能抵达的星域边界与跃迁耗时。`
+	`用左摇杆浏览边缘星系即可测算多跳补给路线。`
+
+help "multiple ship controls:touch"
+	`统御多艘护航舰时，可在飞行中点击屏幕右侧的舰队指令按钮：集火当前目标、向旗舰集结、原地驻守或打捞残骸。`
+	`点选雷达或舰队状态图标可切换观察或下令对象。`
+
+help "multiple ship controls:gamepad"
+	`统御多艘护航舰时，可用方向键或快捷轮盘下达舰队指令：集火当前目标、向旗舰集结、原地驻守或打捞残骸。`
+	`按下【LB】配合功能键可同步切换阵型或仅对部分编队发令。`
+
+help "fleet asteroid mining shortcuts:touch"
+	`靠近小行星带后，点击「打捞残骸」按钮可派遣护航舰自动采集漂浮矿石。`
+	`点击屏幕上的小行星即可锁定并指示武器系统优先剥离矿脉。`
+
+help "fleet asteroid mining shortcuts:gamepad"
+	`靠近小行星带后，执行 <Fleet: Harvest flotsam> 可派遣护航舰自动采集漂浮矿石。`
+	`使用 <Select nearest asteroid> 快速锁定矿体并开火剥离矿脉。`
+
+help "outfitter:touch"
+	`上下滑动列表浏览装备，点选条目即可在右侧查看参数与适配槽位。`
+	`通过上方数量下拉栏切换单次操作数量，再点击「购置」「装配」或「出售」按钮完成整备。`
+
+help "outfitter:gamepad"
+	`使用方向键或左摇杆浏览装备列表，右侧将实时显示参数与适配槽位。`
+	`按【A】执行购置或装配，按【X】出售，使用肩键切换舰船或数量倍率。`
+
+help "shipyard:touch"
+	`上下滑动列表浏览舰型，点击右侧舰船卡片查看火力、货舱与护盾指标。`
+	`选中目标舰型后点击「购置」即可签收新舰；点击已拥有舰船可出售或拆解保留装备。`
+
+help "shipyard:gamepad"
+	`使用方向键或左摇杆浏览舰型，右侧将实时显示火力、货舱与护盾指标。`
+	`按【A】购置新舰，按【X】出售所选舰船；使用肩键切换对比舰型。`
+
+help "cargo management:touch"
+	`在整备库或货舱界面中，点选装备条目并使用「装货」「卸下」「入库」按钮即可在货舱、舰体与行星仓库间自由调配。`
+	`行星仓库免收停放费，适合暂存战利品与备用组件。`
+
+help "cargo management:gamepad"
+	`在整备库或货舱界面中，选中装备后按底部按钮提示即可在货舱、舰体与行星仓库间自由调配。`
+	`行星仓库免收停放费，适合暂存战利品与备用组件。`
+
+help "outfitter with multiple ships:touch"
+	`停泊多艘舰船时，点击右侧舰船缩略图即可切换当前整备对象；上方可查看所选舰船的剩余舱容与武装槽位。`
+	`逐舰点选确认即可快速完成全队换装。`
+
+help "outfitter with multiple ships:gamepad"
+	`停泊多艘舰船时，使用肩键或右侧舰船列表切换当前整备对象；上方可查看所选舰船的剩余舱容与武装槽位。`
+	`按【A】确认购置或装配，快速完成全队换装。`
+
+help "trading:touch"
+	`商品列表展示了本星港各类物资的买入价、与基准价的差值及当前货舱持有量。`
+	`点击商品行右侧的增减或批量按钮即可快捷买入或清仓套利。`
+
+help "trading:gamepad"
+	`商品列表展示了本星港各类物资的买入价、与基准价的差值及当前货舱持有量。`
+	`用方向键上下选择商品，左右键或【A】/【X】即可快速买入或出售。`
+
+help "lost 1:touch"
+	`看来你尚未熟悉战舰的触屏操控。左侧滑动虚拟摇杆或轻触航向区域即可控制旗舰转向与推进。`
+	`右侧功能按钮可随时开火、锁定目标、打开星图或请求着陆。`
+
+help "lost 1:gamepad"
+	`看来你尚未熟悉战舰的手柄操控。使用左摇杆控制旗舰转向与推进，按下【RT 扳机】发射主武器。`
+	`其它常用指令可按 <View star map>、<Land on planet / station> 与 <Initiate hyperspace jump> 快速执行。`
+
+help "lost 2:touch"
+	`若在星空中迷失方向，先点击「右下角星图按钮」查看邻近恒星系与航道，规划一条有补给港口的航线。`
+	`随后关闭星图并点击「右下角跃迁按钮」即可脱离当前空域。`
+
+help "lost 2:gamepad"
+	`若在星空中迷失方向，先按 <View star map> 查看邻近恒星系与航道，规划一条有补给港口的航线。`
+	`随后关闭星图并按 <Initiate hyperspace jump> 即可脱离当前空域。`
+
+# ==============================================================================
+# 二、工具提示变体（17 条高频提示 × touch/gamepad）
+# ==============================================================================
+
+tip "outfitter: b:touch"
+	`从整备库购买并直接装配到当前选中的舰船上。`
+	`可通过上方数量下拉栏切换单次购买数量。`
+
+tip "outfitter: b:gamepad"
+	`从整备库购买并直接装配到当前选中的舰船上。`
+	`使用肩键或上方数量栏可切换批量购买数量。`
+
+tip "outfitter: s:touch"
+	`依次从货舱、行星仓库或当前选中的舰船上出售该装备。`
+	`可通过上方数量下拉栏切换单次出售数量。`
+
+tip "outfitter: s:gamepad"
+	`依次从货舱、行星仓库或当前选中的舰船上出售该装备。`
+	`使用肩键或上方数量栏可切换批量出售数量。`
+
+tip "outfitter: i:touch"
+	`依次从货舱或行星仓库取出，直接装配到当前选中的舰船上。`
+
+tip "outfitter: i:gamepad"
+	`依次从货舱或行星仓库取出，直接装配到当前选中的舰船上。`
+
+tip "outfitter: u:touch"
+	`从当前选中的舰船拆下装备：若货舱尚有余量则移入货舱，否则存入行星仓库。`
+
+tip "outfitter: u:gamepad"
+	`从当前选中的舰船拆下装备：若货舱尚有余量则移入货舱，否则存入行星仓库。`
+
+tip "outfitter: c:touch"
+	`优先从行星仓库调入货舱；若仓库无货，则自整备库购入并装入货舱。`
+
+tip "outfitter: c:gamepad"
+	`优先从行星仓库调入货舱；若仓库无货，则自整备库购入并装入货舱。`
+
+tip "outfitter: r:touch"
+	`依次从货舱、当前选中的舰船或整备库将装备移入行星仓库。`
+
+tip "outfitter: r:gamepad"
+	`依次从货舱、当前选中的舰船或整备库将装备移入行星仓库。`
+
+tip "shipyard: b:touch"
+	`购置该型舰船；确认弹窗中输入舰名后点击「购置」签收。`
+
+tip "shipyard: b:gamepad"
+	`购置该型舰船；确认后可命名并直接编入当前舰队。`
+
+tip "Reverse:touch"
+	`将旗舰调转至与当前航迹相反的方向；若装有反向推进器，则直接向后喷射减速。`
+
+tip "Reverse:gamepad"
+	`将旗舰调转至与当前航迹相反的方向；若装有反向推进器，则直接向后喷射减速。`
+	`配合【LB】使用可令飞船制动悬停。`
+
+tip "Initiate hyperspace jump:touch"
+	`沿星图航路启动超空间跃迁；若未规划航线，则自动朝舰艏最接近的邻近星系跃迁。`
+	`长按「右下角跃迁按钮」可召集护航舰同步准备，松手瞬间全队跃出。`
+
+tip "Initiate hyperspace jump:gamepad"
+	`沿星图航路启动超空间跃迁；若未规划航线，则自动朝舰艏最接近的邻近星系跃迁。`
+	`配合【LB】使用可令整支舰队在多跳航路中自动同步等待后统一跃迁。`
+
+tip "Select nearest hostile ship:touch"
+	`锁定距离最近的敌对舰只。`
+
+tip "Select nearest hostile ship:gamepad"
+	`锁定距离最近的敌对舰只。`
+	`配合【LB】则忽略敌我阵营，锁定距离最近的任意舰只。`
+
+tip "Select next ship:touch"
+	`在当前星系中轮换锁定下一艘舰只。`
+
+tip "Select next ship:gamepad"
+	`在当前星系中轮换锁定下一艘非己方护航舰。`
+	`配合【LB】则仅在己方护航编队间轮换切换。`
+
+tip "Talk to selected ship:touch"
+	`向选定的舰船或行星建立无线电呼叫；若两者同时选中，则优先呼叫舰船。`
+
+tip "Talk to selected ship:gamepad"
+	`向选定的舰船或行星建立无线电呼叫；配合【LB】则强制优先呼叫选定行星。`
+
+tip "Board selected ship:touch"
+	`飞近并对选定目标执行登舰接舷；若未提前锁定可接舷舰只，则依据优先级自动择优前往。`
+
+tip "Board selected ship:gamepad"
+	`飞近并对选定目标执行登舰接舷；配合【LB】则选择己方护航舰进行接舷支援。`
+
+tip "Select secondary weapon:touch"
+	`点击循环切换旗舰配备的副武器；遍历单项后切换为「全部副武器齐发」及「取消选中」。`
+
+tip "Select secondary weapon:gamepad"
+	`轮换选中旗舰配备的下一款副武器；遍历单项后将切换为「全部副武器齐发」及「取消选中」。`
+
+tip "Deploy / recall fighters:touch"
+	`放出或回收舰队母舰搭载的舰载歼击机与无人战机（需母舰具备对应停机位）。`
+	`开启自动返航后，受创战机将自动归巢抢修并在修复后重新出击。`
+
+tip "Deploy / recall fighters:gamepad"
+	`放出或回收舰队母舰搭载的舰载歼击机与无人战机（需母舰具备对应停机位）。`
+	`配合【LB】使用可令舰载机持续滞空直至手动召回。`
+
+tip "Fleet: Fight my target:touch"
+	`下令全队护航舰集火攻击你当前锁定的目标（若仅选中部分护航舰，则只向所选舰只下令）。`
+
+tip "Fleet: Fight my target:gamepad"
+	`下令全队护航舰集火攻击你当前锁定的目标（若仅选中部分护航舰，则只向所选舰只下令）。`
+
+tip "Fleet: Gather around me:touch"
+	`下令护航编队向旗舰靠拢集结。`
+
+tip "Fleet: Gather around me:gamepad"
+	`下令护航编队向旗舰靠拢集结；配合【LB】可轮换舰队阵型。`
+
+tip "Fleet: Hold position:touch"
+	`下令护航编队在当前空域坐标原地驻守待命。`
+
+tip "Fleet: Hold position:gamepad"
+	`下令护航编队在当前空域坐标原地驻守待命。`
+
+tip "Damaged fighters retreat:touch"
+	`出击的舰载机与无人机综合耐久低于 50% 时将自动飞回母舰抢修，修复至 75% 以上后再自行重返战场。`
+
+tip "Damaged fighters retreat:gamepad"
+	`出击的舰载机与无人机综合耐久低于 50% 时将自动飞回母舰抢修，修复至 75% 以上后再自行重返战场。`
+
+# ==============================================================================
+# 三、触屏指令按钮映射（display label: touch: <CommandDesc>）
+# ==============================================================================
+
+tip "display label: touch: Show main menu"
+	"右下角菜单按钮"
+
+tip "display label: touch: Forward thrust"
+	"左摇杆推进"
+
+tip "display label: touch: Turn left"
+	"左摇杆左转"
+
+tip "display label: touch: Turn right"
+	"左摇杆右转"
+
+tip "display label: touch: Reverse"
+	"减速制动"
+
+tip "display label: touch: Fire primary weapon"
+	"右侧开火按钮"
+
+tip "display label: touch: Fire secondary weapon"
+	"副武器开火按钮"
+
+tip "display label: touch: Select secondary weapon"
+	"副武器切换按钮"
+
+tip "display label: touch: Land on planet / station"
+	"右下角着陆按钮"
+
+tip "display label: touch: Board selected ship"
+	"接舷按钮"
+
+tip "display label: touch: Talk to selected ship"
+	"呼叫按钮"
+
+tip "display label: touch: Talk to selected planet"
+	"呼叫行星按钮"
+
+tip "display label: touch: Scan selected ship"
+	"扫描按钮"
+
+tip "display label: touch: Initiate hyperspace jump"
+	"右下角跃迁按钮"
+
+tip "display label: touch: Initiate fleet jump"
+	"舰队跃迁按钮"
+
+tip "display label: touch: Select next ship"
+	"切换目标按钮"
+
+tip "display label: touch: Select nearest hostile ship"
+	"锁定敌舰按钮"
+
+tip "display label: touch: Deploy / recall fighters"
+	"放收舰载机按钮"
+
+tip "display label: touch: View star map"
+	"右下角星图按钮"
+
+tip "display label: touch: View player info"
+	"指挥官档案按钮"
+
+tip "display label: touch: Toggle fast-forward"
+	"倍速按钮"
+
+tip "display label: touch: Show help"
+	"帮助按钮"
+
+# ==============================================================================
+# 四、手柄按键/扳机名称映射（display label: gamepad: <BtnOrAxis>）
+# ==============================================================================
+
+tip "display label: gamepad: a"
+	"A"
+
+tip "display label: gamepad: b"
+	"B"
+
+tip "display label: gamepad: x"
+	"X"
+
+tip "display label: gamepad: y"
+	"Y"
+
+tip "display label: gamepad: back"
+	"返回键(Back)"
+
+tip "display label: gamepad: guide"
+	"主页键(Guide)"
+
+tip "display label: gamepad: start"
+	"菜单键(Start)"
+
+tip "display label: gamepad: leftstick"
+	"L3(左摇杆按下)"
+
+tip "display label: gamepad: rightstick"
+	"R3(右摇杆按下)"
+
+tip "display label: gamepad: leftshoulder"
+	"LB 肩键"
+
+tip "display label: gamepad: rightshoulder"
+	"RB 肩键"
+
+tip "display label: gamepad: dpup"
+	"十字键上"
+
+tip "display label: gamepad: dpdown"
+	"十字键下"
+
+tip "display label: gamepad: dpleft"
+	"十字键左"
+
+tip "display label: gamepad: dpright"
+	"十字键右"
+
+tip "display label: gamepad: lefttrigger +"
+	"LT 扳机"
+
+tip "display label: gamepad: righttrigger +"
+	"RT 扳机"
+
+tip "display label: gamepad: leftx +"
+	"左摇杆右"
+
+tip "display label: gamepad: leftx -"
+	"左摇杆左"
+
+tip "display label: gamepad: lefty -"
+	"左摇杆上"
