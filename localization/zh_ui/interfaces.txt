@@ -2069,16 +2069,6 @@ interface "planet"
 		align left
 		pad 10 0
 	
-	visible if "has ad service"
-	sprite "ui/planet dialog button"
-		center -340 365
-	button r "后勤补给"
-		center -340 365
-		dimensions 140 40
-		size 18
-		align left
-		pad 10 0
-	
 	visible if "has shipyard"
 	sprite "ui/planet dialog button"
 		center 340 90
@@ -2179,16 +2169,6 @@ interface "planet (small screen)"
 		center -400 310
 	"dynamic button" p "port name"
 		center -400 310
-		dimensions 140 40
-		size 18
-		align left
-		pad 10 0
-	
-	visible if "has ad service"
-	sprite "ui/planet dialog button"
-		center -400 365
-	button r "后勤补给"
-		center -400 365
 		dimensions 140 40
 		size 18
 		align left
@@ -2870,7 +2850,7 @@ interface "mission" bottom
 	
 	visible if "has ad service"
 	active
-	button R "刷新委托"
+	button R "密使专单"
 		center 155 -25
 		dimensions 80 30
 

@@ -95,6 +95,24 @@ void TextureAtlas::Upload(int x, int y, int width, int height, const unsigned ch
 
 
 
+void TextureAtlas::Reset()
+{
+	currentX = 0;
+	currentY = 0;
+	rowHeight = 0;
+	if(!texture)
+		return;
+
+	glBindTexture(GL_TEXTURE_2D, texture);
+	vector<unsigned char> empty(static_cast<size_t>(atlasWidth) * atlasHeight, 0);
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+	glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, atlasWidth, atlasHeight,
+		GL_RED, GL_UNSIGNED_BYTE, empty.data());
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+}
+
+
+
 GLuint TextureAtlas::Texture() const
 {
 	return texture;

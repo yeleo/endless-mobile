@@ -1,0 +1,24 @@
+{
+  "description": "沧茫星穹 — 微信/抖音小游戏统一极简主包工程（主包 <= 2MB，资源走 CDN + 本地 LRU）",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": false,
+    "preloadBackgroundData": false,
+    "minified": true,
+    "newFeature": true,
+    "checkInvalidKey": true,
+    "uploadWithSourceMap": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "compileType": "game",
+  "libVersion": "3.0.0",
+  "appid": "touristappid",
+  "projectname": "endless-sky-minigame",
+  "condition": {}
+}

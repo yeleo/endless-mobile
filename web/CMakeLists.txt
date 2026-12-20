@@ -6,7 +6,19 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 option(ES_MINIGAME "Build for WeChat/Douyin Minigame sandbox (no IDBFS)" OFF)
 option(ES_USE_ASYNCIFY "Enable Emscripten ASYNCIFY for blocking main loop" OFF)
+option(USE_CCACHE "Use ccache compiler launcher when available" OFF)
 set(ES_PRELOAD_DIR "" CACHE PATH "Optional directory to preload at / for local dev/Playwright testing")
+
+if(USE_CCACHE)
+    find_program(CCACHE_PROGRAM ccache)
+    if(CCACHE_PROGRAM)
+        set(CMAKE_C_COMPILER_LAUNCHER "${CCACHE_PROGRAM}")
+        set(CMAKE_CXX_COMPILER_LAUNCHER "${CCACHE_PROGRAM}")
+        message(STATUS "ccache enabled: ${CCACHE_PROGRAM}")
+    else()
+        message(WARNING "USE_CCACHE=ON requested, but ccache was not found in PATH")
+    endif()
+endif()
 
 add_definitions(-DES_GLES -DGAME_DISPLAY_VERSION="V1.0")
 if(ES_MINIGAME)
@@ -44,9 +56,16 @@ set(EMCC_FLAGS
     "-sEXPORTED_FUNCTIONS=['_main','_esOnRewardedAdResult']"
     "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','FS']"
     "-lopenal"
-    "-lidbfs.js"
-    "--shell-file" "${CMAKE_CURRENT_SOURCE_DIR}/shell.html"
 )
+
+if(ES_MINIGAME)
+    # Minigame sandbox: omit IDBFS and shell.html to emit separate .js + .wasm
+    list(APPEND EMCC_FLAGS "-sMODULARIZE=1" "-sEXPORT_NAME=createEndlessSkyModule")
+    set_target_properties(endless-sky-web PROPERTIES SUFFIX ".js")
+else()
+    list(APPEND EMCC_FLAGS "-lidbfs.js" "--shell-file" "${CMAKE_CURRENT_SOURCE_DIR}/shell.html")
+    set_target_properties(endless-sky-web PROPERTIES SUFFIX ".html")
+endif()
 
 if(ES_PRELOAD_DIR)
     list(APPEND EMCC_FLAGS "--preload-file" "${ES_PRELOAD_DIR}@/")
@@ -58,4 +77,3 @@ endif()
 
 target_compile_options(endless-sky-web PRIVATE "-O3" "-sUSE_SDL=2" "-sUSE_LIBPNG=1" "-sUSE_LIBJPEG=1" "-sUSE_ZLIB=1" "-sUSE_FREETYPE=1")
 target_link_options(endless-sky-web PRIVATE ${EMCC_FLAGS})
-set_target_properties(endless-sky-web PROPERTIES SUFFIX ".html")

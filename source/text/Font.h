@@ -25,6 +25,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include <filesystem>
 #include <functional>
+#include <memory>
 #include <string>
 #include <string_view>
 #include <unordered_map>
@@ -85,8 +86,8 @@ private:
 	std::vector<FT_Face> faces;
 	// Backing store for the faces above: FT_New_Memory_Face does not copy, and on
 	// Android the font files live inside the APK where FreeType cannot open them
-	// by path, so they are read into these buffers and kept alive here.
-	std::vector<std::vector<unsigned char>> fontData;
+	// by path. Shared across font sizes via a static cache to avoid duplicate RAM.
+	std::vector<std::shared_ptr<const std::vector<unsigned char>>> fontData;
 	std::unique_ptr<TextureAtlas> atlas;
 	mutable std::unordered_map<char32_t, GlyphCache> cache;
 
@@ -100,6 +101,11 @@ private:
 
 	int widthEllipses = 0;
 
+#ifdef __EMSCRIPTEN__
+	static constexpr int ATLAS_WIDTH = 2048;
+	static constexpr int ATLAS_HEIGHT = 2048;
+#else
 	static constexpr int ATLAS_WIDTH = 4096;
 	static constexpr int ATLAS_HEIGHT = 4096;
+#endif
 };

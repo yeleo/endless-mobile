@@ -32,6 +32,9 @@ public:
 	// Upload glyph bitmap data to the atlas.
 	void Upload(int x, int y, int width, int height, const unsigned char *data);
 
+	// Clear texture pixels and reset packing cursors to (0, 0).
+	void Reset();
+
 	// Get the texture ID.
 	GLuint Texture() const;
 

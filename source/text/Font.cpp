@@ -74,6 +74,9 @@ namespace {
 		return true;
 	}
 
+	// Static cache so multiple Font instances (e.g. 14px and 18px) share one in-memory font buffer.
+	unordered_map<string, shared_ptr<const vector<unsigned char>>> fontDataCache;
+
 	/// Shared VAO and VBO for batched glyph rendering.
 	GLuint vao = 0;
 	GLuint vbo = 0;
@@ -96,18 +99,27 @@ void Font::Load(const vector<filesystem::path> &fontPaths, int size)
 
 	for(const auto &path : fontPaths)
 	{
-		vector<unsigned char> bytes;
-		if(!ReadWholeFile(path, bytes))
-			continue;
+		const string key = path.generic_string();
+		shared_ptr<const vector<unsigned char>> bytesPtr;
+		auto cacheIt = fontDataCache.find(key);
+		if(cacheIt != fontDataCache.end())
+			bytesPtr = cacheIt->second;
+		else
+		{
+			auto loaded = make_shared<vector<unsigned char>>();
+			if(!ReadWholeFile(path, *loaded))
+				continue;
+			bytesPtr = loaded;
+			fontDataCache.emplace(key, bytesPtr);
+		}
 
 		FT_Face face = nullptr;
-		if(FT_New_Memory_Face(ftLibrary, bytes.data(), static_cast<FT_Long>(bytes.size()), 0, &face) || !face)
+		if(FT_New_Memory_Face(ftLibrary, bytesPtr->data(), static_cast<FT_Long>(bytesPtr->size()), 0, &face) || !face)
 			continue;
 		FT_Set_Pixel_Sizes(face, 0, renderSize);
 		faces.push_back(face);
-		// Moving a vector keeps its heap buffer at the same address, which the
-		// face above keeps a pointer into for its lifetime.
-		fontData.push_back(std::move(bytes));
+		// Retain shared ownership so the heap buffer outlives the FT_Face.
+		fontData.push_back(std::move(bytesPtr));
 	}
 
 	if(faces.empty())
@@ -165,7 +177,15 @@ const GlyphCache &Font::GetGlyph(char32_t codepoint) const
 		if(!glyph.isWhitespace && atlas)
 		{
 			int ax = 0, ay = 0;
-			if(atlas->Allocate(glyph.bitmapW, glyph.bitmapH, &ax, &ay))
+			bool allocated = atlas->Allocate(glyph.bitmapW, glyph.bitmapH, &ax, &ay);
+			if(!allocated)
+			{
+				// Atlas full: evict cached glyphs, reset atlas, and retry once.
+				cache.clear();
+				atlas->Reset();
+				allocated = atlas->Allocate(glyph.bitmapW, glyph.bitmapH, &ax, &ay);
+			}
+			if(allocated)
 			{
 				atlas->Upload(ax, ay, glyph.bitmapW, glyph.bitmapH, slot->bitmap.buffer);
 

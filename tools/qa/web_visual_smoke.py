@@ -219,6 +219,8 @@ def click_ui(page, dx: float, dy: float, wait_ms: int = 800) -> None:
 
 
 def inject_saves(page, rich_save_text: str) -> None:
+    # Ensure the debug flagship is undamaged so Depart ('d') is active on Planet Port.
+    rich_save_text = rich_save_text.replace("\tshields 1000\n\thull 1000", "\tshields 17500\n\thull 8600", 1)
     # Build a Chinese pilot name test save in memory: "雷傲 叶.txt" containing "pilot 雷傲 叶"
     cjk_save_text = rich_save_text.replace("pilot Rich Explorer", "pilot 雷傲 叶", 1)
     return page.evaluate(
@@ -324,41 +326,38 @@ def run_smoke(args: argparse.Namespace) -> int:
             # 05: Planet port
             save_shot(page, shot_dir, "05_planet_port.png")
 
-            # 06: Shipyard (dismiss first-time help dialog if shown, then select a ship)
+            # 06: Shipyard (Rich Explorer already has a flagship with bactrian.png staged)
             press_key(page, "s", wait_ms=1000)
-            press_key(page, "Enter", wait_ms=600)
-            press_key(page, "Escape", wait_ms=400)
-            # Re-enter Shipyard if Escape exited it (in case no help dialog popped up)
-            press_key(page, "s", wait_ms=800)
+            press_key(page, "Enter", wait_ms=600)  # Dismiss first-time Shipyard help dialog
             click_ui(page, -430, -140, wait_ms=500)
             save_shot(page, shot_dir, "06_shipyard.png")
-            # Ensure player has an active ready-to-fly ship in case debug save flagship sprite is omitted from web_stage
-            press_key(page, "b", wait_ms=500)
-            press_key(page, "Enter", wait_ms=600)
-            press_key(page, "l", wait_ms=800)  # Leave shipyard button (l)
+            press_key(page, "l", wait_ms=900)  # Leave shipyard button (l)
 
-            # 07: Outfitter (dismiss first-time help dialog, click two outfits to verify detail pane)
+            # 07: Outfitter (select two outfits to verify detail pane)
             press_key(page, "o", wait_ms=1000)
-            press_key(page, "Enter", wait_ms=600)
+            press_key(page, "Enter", wait_ms=600)  # Dismiss first-time Outfitter help dialog
             click_ui(page, -430, -140, wait_ms=500)
             click_ui(page, -230, -140, wait_ms=500)
             save_shot(page, shot_dir, "07_outfitter.png")
-            press_key(page, "l", wait_ms=800)  # Leave outfitter button (l)
+            press_key(page, "l", wait_ms=900)  # Leave outfitter button (l)
 
-            # 09: Space HUD (depart planet cleanly with 'd')
+            # 09: Space HUD (depart planet cleanly with 'd', dismiss first-time help dialog if shown)
             press_key(page, "d", wait_ms=2200)
+            press_key(page, "Enter", wait_ms=600)
+            press_key(page, "Enter", wait_ms=500)
             save_shot(page, shot_dir, "09_space_hud.png")
 
-            # 08: Star map & Chinese search (open map from space with 'm')
-            press_key(page, "m", wait_ms=1100)
+            # 08: Star map & Chinese search (click bottom-right map icon at 1240, 560)
+            page.mouse.click(1240, 560)
+            page.wait_for_timeout(1200)
             press_key(page, "Enter", wait_ms=600)  # Dismiss first-time map help if shown
             press_key(page, "f", wait_ms=400)
             page.keyboard.down("Control")
             page.keyboard.press("f")
             page.keyboard.up("Control")
             page.wait_for_timeout(400)
-            page.keyboard.insert_text("太阳")
-            page.wait_for_timeout(400)
+            page.keyboard.insert_text("井宿三")
+            page.wait_for_timeout(500)
             press_key(page, "Enter", wait_ms=900)
             save_shot(page, shot_dir, "08_star_map_and_search.png")
 
