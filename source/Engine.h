@@ -68,15 +68,13 @@ class Weather;
 // situations where there are many objects on screen at once.
 class Engine {
 public:
-	explicit Engine(PlayerInfo &player, bool sandboxMode = false);
+	explicit Engine(PlayerInfo &player);
 	~Engine();
 
 	// Place all the player's ships, and "enter" the system the player is in.
 	void Place();
 	// Place NPCs spawned by a mission that offers when the player is not landed.
 	void Place(const std::list<NPC> &npcs, const std::shared_ptr<Ship> &flagship = nullptr);
-	// Insert a single pre-configured ship directly (used by memory-isolated TacticalDrill).
-	void AddShip(const std::shared_ptr<Ship> &ship);
 
 	// Wait for the previous calculations (if any) to be done.
 	void Wait();
@@ -243,7 +241,6 @@ private:
 
 private:
 	PlayerInfo &player;
-	bool sandboxMode = false;
 
 	std::list<std::shared_ptr<Ship>> ships;
 	std::vector<Projectile> projectiles;

@@ -674,8 +674,10 @@ void PlayerInfo::Save() const
 				string file = rootPrevious + "1.txt";
 				Files::Move(filePath, file);
 				pilot->AddSave(file);
-				if(planet->HasServices())
+#ifndef __EMSCRIPTEN__
+				if(planet && planet->HasServices())
 					Save(rootPrevious + "spaceport.txt");
+#endif
 			}
 		}
 	}

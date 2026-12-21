@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
-"""Focused Playwright regression test for Stage C2.1:
-  1. Invite modal anti-penetration (?invite=... -> click outside + press 'p'/'n' -> still modal)
-  2. Tactical Drill ?touch=1: touch controls drawn, no 'basics 1/2/3', no ghosting on 2nd frame
-  3. Safe area 844x390: HUD + main buttons aligned, ShopPanel footer top row no click-through
-  4. New pilot pure-engine perf metrics (__esPerfStats: revertSkipped, lastRevertMs, dockFirstFrameMs, dockTotalMs)
-  5. Save sync counter (__esSaveSyncCount > 0)
-  6. Old save + ?invite=... gift anti-misclaim check
+"""Focused Playwright regression test for Stage C2.1/C3:
+  1. Safe area 844x390: Shipyard footer top row no click-through
+  2. New pilot pure-engine perf metrics (__esPerfStats: revertSkipped, lastRevertMs, dockFirstFrameMs, dockTotalMs)
+  3. Save sync counter (__esSaveSyncCount > 0)
 
 Outputs collage to state/c21_regression.png and JSON metrics to state/c21_metrics.json.
 """
 
 from __future__ import annotations
 
-import base64
 import http.server
 import json
 import os
@@ -46,12 +42,6 @@ window.__esSafeArea = {
     capsuleAvoidTop: 48
 };
 """
-
-
-def encode_invite_token(ship: str = "Kestrel", swizzle: int = 5, seed: int = 0x3F7A91C2,
-                        time_tenths: int = 884, captain: str = "陆星辞", gift_id: str = "g2026c21") -> str:
-    raw = f"1|s|{ship}|{swizzle}|{seed:x}|{time_tenths}|{captain}|{gift_id}".encode("utf-8")
-    return base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
 
 
 def find_dir(env_key: str, default_sub: str, marker: str) -> Path:
@@ -111,7 +101,7 @@ def wait_ready(page, timeout_s: float = 90.0) -> bool:
     while time.time() < deadline:
         ok = page.evaluate("""() => {
             const c = document.getElementById('canvas');
-            return Boolean(c && c.width > 0 && window.Module && (window.Module.calledRun || window.Module._esOnShareInviteReceived));
+            return Boolean(c && c.width > 0 && window.Module && window.Module.calledRun);
         }""")
         if ok:
             time.sleep(2.5)
@@ -161,7 +151,6 @@ def run() -> int:
     metrics: dict = {}
     errors: list[str] = []
     shots: list[tuple[str, Path]] = []
-    invite_token = encode_invite_token()
 
     try:
         with sync_playwright() as p:
@@ -222,87 +211,6 @@ def run() -> int:
             metrics["shipyard_footer_click_diff"] = footer_diff
             print("[c21] new_game perf:", json.dumps(metrics, ensure_ascii=False))
             ctx1.close()
-
-            # --- Test 2: Invite modal anti-penetration + ?touch=1 drill + fire/steer ---
-            ctx2 = browser.new_context(viewport={"width": VIEW_W, "height": VIEW_H}, device_scale_factor=1)
-            ctx2.add_init_script(SAFE_AREA_JS)
-            page2 = ctx2.new_page()
-            page2.on("pageerror", lambda e: errors.append(f"p2:{e}"))
-            page2.goto(f"{base_url}/?touch=1&invite={invite_token}", wait_until="domcontentloaded")
-            assert wait_ready(page2), "p2 boot timeout"
-            time.sleep(2.2)
-
-            inv_before = SHOT_DIR / "03_invite_before.png"
-            inv_after = SHOT_DIR / "03_invite_after_spam.png"
-            page2.screenshot(path=str(inv_before))
-            # Click outside modal (Preferences / New Pilot area) and press 'p' & 'n'
-            page2.mouse.click(80, 60)
-            page2.mouse.click(780, 340)
-            page2.keyboard.press("p")
-            page2.keyboard.press("n")
-            time.sleep(0.8)
-            page2.screenshot(path=str(inv_after))
-            invite_leak_diff = round(diff_ratio(inv_before, inv_after), 4)
-            metrics["invite_modal_spam_diff"] = invite_leak_diff
-            shots.append(("03 Invite Modal Anti-Penetration (after click+p+n)", inv_after))
-            print(f"[c21] invite_modal_spam_diff = {invite_leak_diff}")
-
-            # Click "立刻登舰试驾" (shifted by SAFE_AREA_JS capsuleAvoidTop=48 -> y=272)
-            page2.mouse.click(350, 272)
-            time.sleep(2.0)
-            drill_t0 = SHOT_DIR / "04_drill_touch_t0.png"
-            page2.screenshot(path=str(drill_t0))
-            # Verify no errors & capture after turning/firing via keyboard fallback + touch drag
-            page2.mouse.move(422, 195)
-            page2.mouse.down()
-            page2.mouse.move(540, 140, steps=5)
-            page2.mouse.up()
-            page2.keyboard.down(" ")
-            time.sleep(0.8)
-            page2.keyboard.up(" ")
-            drill_t1 = SHOT_DIR / "04_drill_touch_t1.png"
-            page2.screenshot(path=str(drill_t1))
-            drill_motion_diff = round(diff_ratio(drill_t0, drill_t1), 4)
-            metrics["drill_motion_diff"] = drill_motion_diff
-            shots.append(("04 Tactical Drill ?touch=1 + main buttons", drill_t1))
-            print(f"[c21] drill_motion_diff = {drill_motion_diff}")
-            ctx2.close()
-
-            # --- Test 3: Existing save + ?invite=... must NOT claim 25,000 voucher ---
-            rich_path = SAVES_DIR / "Rich Explorer.txt"
-            if rich_path.is_file():
-                rich_raw = rich_path.read_text(encoding="utf-8")
-                ctx3 = browser.new_context(viewport={"width": VIEW_W, "height": VIEW_H}, device_scale_factor=1)
-                page3 = ctx3.new_page()
-                page3.on("pageerror", lambda e: errors.append(f"p3:{e}"))
-                page3.goto(f"{base_url}/?invite={invite_token}", wait_until="domcontentloaded")
-                assert wait_ready(page3), "p3 boot timeout"
-                page3.evaluate(
-                    """(raw) => {
-                        const fs = Module.FS;
-                        try { fs.mkdir('/saves'); } catch (_) {}
-                        try { fs.mkdir('/saves/saves'); } catch (_) {}
-                        fs.writeFile('/saves/saves/Rich Explorer.txt', raw);
-                    }""",
-                    rich_raw,
-                )
-                time.sleep(1.5)
-                # Load Rich Explorer from menu: wait — dismiss invite first with Esc, load save
-                page3.keyboard.press("Escape")
-                time.sleep(0.4)
-                page3.keyboard.press("m")
-                time.sleep(0.8)
-                page3.keyboard.press("l")
-                time.sleep(2.0)
-                shot_old = SHOT_DIR / "05_old_save_no_voucher.png"
-                page3.screenshot(path=str(shot_old))
-                saved_txt = page3.evaluate("""() => {
-                    try { return Module.FS.readFile('/saves/saves/Rich Explorer.txt', { encoding: 'utf8' }); }
-                    catch (e) { return ''; }
-                }""")
-                metrics["old_save_has_invite_gift"] = ("invite gift claimed" in saved_txt)
-                print(f"[c21] old_save_has_invite_gift = {metrics['old_save_has_invite_gift']}")
-                ctx3.close()
 
             browser.close()
     finally:

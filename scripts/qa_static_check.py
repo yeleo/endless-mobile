@@ -129,7 +129,7 @@ def check_fonts(report):
     for extra in UI_FILES:
         if extra.exists():
             files.append(extra)
-    for cpp_name in ("AegisPlatinum.cpp", "LiveryPanel.cpp", "IntelPanel.cpp"):
+    for cpp_name in ("AegisPlatinum.cpp",):
         cp = ROOT / "source" / cpp_name
         if cp.exists():
             files.append(cp)
@@ -381,47 +381,6 @@ def check_credits(report, max_halfwidth=36):
     return len(over), over
 
 
-# ---------------------------------------------------------------- check 6
-def check_intel_guides(report):
-    guides_path = ZH_UI / "intel_guides.txt"
-    if not guides_path.exists():
-        report.append("## 6. 深空情报站条件键与星系校验\n- 缺失 `intel_guides.txt`\n")
-        return 1, ["missing intel_guides.txt"]
-    all_data = "\n".join(read(p) for p in sorted(DATA.rglob("*.txt")) if p.is_file())
-    player_cpp = read(ROOT / "source/PlayerInfo.cpp")
-    issues = []
-    checked = 0
-    for no, _, s in code_lines(read(guides_path)):
-        toks = tokenize(s)
-        if len(toks) < 2:
-            continue
-        k, v = toks[0][0], toks[1][0]
-        if k == "system":
-            checked += 1
-            if f'system "{v}"' not in all_data and f"system {v}" not in all_data:
-                issues.append(f"intel_guides.txt:{no} unknown system: {v!r}")
-        elif k in ("unlock", "progress"):
-            checked += 1
-            if v.startswith("visited system: ") or v.startswith("visited planet: "):
-                prefix = v.split(": ", 1)[0] + ": "
-                if f'conditions["{prefix}"]' not in player_cpp:
-                    issues.append(f"intel_guides.txt:{no} unknown prefix {prefix!r}")
-                continue
-            if v in all_data:
-                continue
-            parts = v.rsplit(": ", 1)
-            if len(parts) == 2 and parts[1] in ("offered", "done", "active", "failed", "declined"):
-                if f'mission "{parts[0]}"' in all_data:
-                    continue
-            issues.append(f"intel_guides.txt:{no} unresolved {k} condition: {v!r}")
-    report.append("## 6. 深空情报站条件键与星系校验\n")
-    report.append(f"- 校验条目数: {checked}；未命中异常: {len(issues)}\n")
-    for iss in issues:
-        report.append(f"- {iss}")
-    report.append("")
-    return len(issues), issues
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=20261217)
@@ -434,7 +393,6 @@ def main():
     r3 = check_phrases(rep, a.seed, a.samples)
     r4 = check_width(rep)
     r5 = check_credits(rep)
-    r6 = check_intel_guides(rep)
     (STATE / "qa_static_report.md").write_text("\n".join(rep), encoding="utf-8")
     print(f"[1] tags: pairs={r1[0]} files_with_diff={r1[1]} missing={r1[2]} extra={r1[3]}")
     print(f"[2] fonts: unique_nonascii={r2[0]} unique_cjk={r2[1]} uncovered={r2[2]}")
@@ -448,10 +406,7 @@ def main():
     print(f"[3+] phrase anomalies: spaced={len(pa['spaced'])} english={len(pa['english'])} empty={len(pa['empty'])} replace_en={len(pa['rep_en'])}/{pa['replaces']}")
     print(f"[4+] display names >12 hanzi: {len(LONG)}; top: {[(x[1], x[2]) for x in LONG[:3]]}")
     print(f"[5] credits: over_max_width={r5[0]}")
-    print(f"[6] intel_guides: unresolved={r6[0]}")
-    for iss in r6[1]:
-        print(f"    - {iss}")
-    return 1 if (r1[1] or r2[2] or r5[0] or r6[0]) else 0
+    return 1 if (r1[1] or r2[2] or r5[0]) else 0
 
 
 if __name__ == "__main__":

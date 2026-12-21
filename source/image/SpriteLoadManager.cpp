@@ -639,6 +639,12 @@ void SpriteLoadManager::RequestRemoteSprite(const Sprite *sprite, int priority)
 
 
 
+namespace {
+	// Deferred smooth prefetch queue so takeoff/jump never bursts dozens of CDN requests on frame 0.
+	deque<pair<const Sprite *, int>> deferredPrefetchQueue;
+	unordered_set<const Sprite *> deferredPrefetchSet;
+}
+
 void SpriteLoadManager::ProcessRemoteCallbacks()
 {
 	{
@@ -650,19 +656,35 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 			remoteReadyQueue.clear();
 		}
 	}
-	if(remotePendingProcess.empty())
+	if(remotePendingProcess.empty() && deferredPrefetchQueue.empty())
 		return;
 
-	// Time-slice decoding + Mask::Create + GPU upload to <= 5ms per frame
+	// Time-slice decoding + Mask::Create + GPU upload to <= 4ms & <= 1 item per frame
 	// (always processing at least 1 item to prevent starvation).
-	constexpr uint32_t FRAME_BUDGET_MS = 5;
+	constexpr uint32_t FRAME_BUDGET_MS = 4;
+	constexpr size_t MAX_ITEMS_PER_FRAME = 1;
+	constexpr size_t MAX_PREFETCH_ENQUEUE_PER_FRAME = 2;
 	const uint32_t t0 = SDL_GetTicks();
 	size_t processed = 0;
+
+	// Smoothly drain a few deferred neighbor/fleet/asteroid prefetch entries each frame.
+	size_t enqueued = 0;
+	while(!deferredPrefetchQueue.empty() && enqueued < MAX_PREFETCH_ENQUEUE_PER_FRAME)
+	{
+		auto [sp, prio] = deferredPrefetchQueue.front();
+		deferredPrefetchQueue.pop_front();
+		deferredPrefetchSet.erase(sp);
+		if(sp && !sp->IsLoaded())
+		{
+			RequestRemoteSprite(sp, prio);
+			++enqueued;
+		}
+	}
 
 	vector<string> unlinkPaths;
 	while(!remotePendingProcess.empty())
 	{
-		if(processed > 0 && (SDL_GetTicks() - t0) >= FRAME_BUDGET_MS)
+		if(processed >= MAX_ITEMS_PER_FRAME || (processed > 0 && (SDL_GetTicks() - t0) >= FRAME_BUDGET_MS))
 			break;
 		auto [relPath, ok] = std::move(remotePendingProcess.front());
 		remotePendingProcess.pop_front();
@@ -748,20 +770,36 @@ void SpriteLoadManager::PreloadSystemNeighbors(const System *sys, bool landedOnl
 {
 	if(!sys)
 		return;
-	auto PrefetchSystem = [landedOnly](const System *s, int priority) {
+	auto EnqueuePrefetch = [](const Sprite *sp, int priority) {
+		if(!sp || sp->IsLoaded())
+			return;
+		if(deferredPrefetchSet.insert(sp).second)
+			deferredPrefetchQueue.emplace_back(sp, priority);
+	};
+	auto PrefetchSystem = [landedOnly, &EnqueuePrefetch](const System *s, int priority) {
 		if(!s)
 			return;
 		for(const auto &obj : s->Objects())
 		{
 			if(const Sprite *sp = obj.GetSprite())
-				RequestRemoteSprite(sp, priority);
+			{
+				if(priority == 0 && landedOnly)
+					RequestRemoteSprite(sp, 0);
+				else
+					EnqueuePrefetch(sp, priority);
+			}
 			// Only prefetch planet landscape images for the active system (priority 0).
 			if(priority == 0)
 			{
 				if(const Planet *p = obj.GetPlanet())
 				{
 					if(const Sprite *land = p->Landscape())
-						RequestRemoteSprite(land, 0);
+					{
+						if(landedOnly)
+							RequestRemoteSprite(land, 0);
+						else
+							EnqueuePrefetch(land, 0);
+					}
 				}
 			}
 		}
@@ -770,15 +808,9 @@ void SpriteLoadManager::PreloadSystemNeighbors(const System *sys, bool landedOnl
 			for(const auto &ast : s->Asteroids())
 			{
 				if(const Minable *type = ast.Type())
-				{
-					if(const Sprite *sp = type->GetSprite())
-						RequestRemoteSprite(sp, 0);
-				}
+					EnqueuePrefetch(type->GetSprite(), 0);
 				else if(!ast.Name().empty())
-				{
-					if(const Sprite *sp = SpriteSet::Get("asteroid/" + ast.Name() + "/spin"))
-						RequestRemoteSprite(sp, 0);
-				}
+					EnqueuePrefetch(SpriteSet::Get("asteroid/" + ast.Name() + "/spin"), 0);
 			}
 			for(const auto &fleetEvent : s->Fleets())
 			{
@@ -786,16 +818,9 @@ void SpriteLoadManager::PreloadSystemNeighbors(const System *sys, bool landedOnl
 				if(!fleet)
 					continue;
 				for(const auto &variant : fleet->Variants())
-				{
 					for(const Ship *ship : variant.Ships())
-					{
 						if(ship)
-						{
-							if(const Sprite *sp = ship->GetSprite())
-								RequestRemoteSprite(sp, 0);
-						}
-					}
-				}
+							EnqueuePrefetch(ship->GetSprite(), 1);
 			}
 		}
 	};

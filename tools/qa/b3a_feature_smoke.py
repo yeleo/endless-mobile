@@ -2,10 +2,9 @@
 """Playwright E2E smoke test for Phase 4 B3-A features (?mock_ad=1).
 
 Tests:
-  1. 01_livery_panel.png    - Free Shipyard Livery Dock (29 native swizzles, live preview, apply)
-  2. 02_intel_panel.png     - Free Deep Space Intel Station (status badges, Chinese clues, locate)
-  3. 03_vip_contract.png    - VIP_CONTRACT express jobs via ?mock_ad=1 confirmation & receipt
-  4. 04_bank_moratorium.png - BANK_MORATORIUM 15-day interest freeze via ?mock_ad=1
+  1. 03_vip_contract.png    - VIP_CONTRACT express jobs via ?mock_ad=1 confirmation & receipt
+  2. 04a_ad_pending.png     - AdPendingPanel modal lock during 2000ms delayed ad
+  3. 04_bank_moratorium.png - BANK_MORATORIUM 15-day interest freeze via ?mock_ad=1
 Outputs:
   ../state/web_screenshots_b3a/*.png
   ../state/b3a_smoke.png
@@ -167,45 +166,7 @@ def main() -> int:
             # Dismiss any first-time planet help dialog cleanly if present
             press_key(page, "Enter", wait_ms=500)
 
-            # 1. Shipyard -> Livery Dock (s -> v -> pick swatch 6 -> apply)
-            press_key(page, "s", wait_ms=1100)
-            press_key(page, "Enter", wait_ms=500)  # Dismiss first-time Shipyard help
-            press_key(page, "v", wait_ms=1000)
-            # Pick a distinct swatch (6 = 海盗暗红)
-            for _ in range(6):
-                page.keyboard.press("ArrowRight")
-            wait_frames(page, 6, 400)
-            press_key(page, "Enter", wait_ms=800)
-            p1 = out_dir / "01_livery_panel.png"
-            page.screenshot(path=str(p1))
-            shots.append(("01 Livery Dock (Free, Swizzle #6)", p1))
-            print(f"[shot] {p1.name}")
-
-            # 1b. Verify LiveryPanel at small screen (854x480) has zero overlap
-            page.set_viewport_size({"width": 854, "height": 480})
-            wait_frames(page, 6, 400)
-            p1_small = out_dir / "01b_livery_854x480.png"
-            page.screenshot(path=str(p1_small))
-            shots.append(("01b Livery Dock (854x480 responsive)", p1_small))
-            print(f"[shot] {p1_small.name}")
-            page.set_viewport_size({"width": 1280, "height": 600})
-            wait_frames(page, 6, 400)
-
-            # Close Livery (l) & Leave Shipyard (l)
-            press_key(page, "l", wait_ms=600)
-            press_key(page, "l", wait_ms=900)
-
-            # 2. Deep Space Intel Station (g)
-            press_key(page, "g", wait_ms=1000)
-            p2 = out_dir / "02_intel_panel.png"
-            page.screenshot(path=str(p2))
-            shots.append(("02 Deep Space Intel Station (Free)", p2))
-            print(f"[shot] {p2.name}")
-
-            # Close Intel (g toggles close without opening MenuPanel)
-            press_key(page, "g", wait_ms=600)
-
-            # 3. VIP Contract on Job Board (j -> click 密使专单 -> Enter confirm -> wait mock_ad)
+            # 1. VIP Contract on Job Board (j -> click 密使专单 -> Enter confirm -> wait mock_ad)
             press_key(page, "j", wait_ms=1200)
             press_key(page, "Enter", wait_ms=500)  # Dismiss first-time Job Board help
             # Click button R "密使专单" (bottom-anchored center 155 -25 -> (795, 575))

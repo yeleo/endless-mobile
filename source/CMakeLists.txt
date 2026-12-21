@@ -99,8 +99,6 @@ target_sources(EndlessSkyLib PRIVATE
 	DialogPanel.h
 	DialogSettings.cpp
 	DialogSettings.h
-	DrillResultPanel.cpp
-	DrillResultPanel.h
 	Dictionary.cpp
 	Dictionary.h
 	DistanceCalculationSettings.h
@@ -186,8 +184,6 @@ target_sources(EndlessSkyLib PRIVATE
 	InfoPanelState.h
 	Information.cpp
 	Information.h
-	IntelPanel.cpp
-	IntelPanel.h
 	Interface.cpp
 	Interface.h
 	ItemInfoDisplay.cpp
@@ -219,8 +215,6 @@ target_sources(EndlessSkyLib PRIVATE
 	MapShipyardPanel.h
 	BookEntry.cpp
 	BookEntry.h
-	LiveryPanel.cpp
-	LiveryPanel.h
 	MenuAnimationPanel.cpp
 	MenuAnimationPanel.h
 	MenuPanel.cpp
@@ -325,8 +319,6 @@ target_sources(EndlessSkyLib PRIVATE
 	Sale.h
 	SavedGame.cpp
 	SavedGame.h
-	ShareCodec.cpp
-	ShareCodec.h
 	ScanType.h
 	Screen.cpp
 	Screen.h
@@ -374,8 +366,6 @@ target_sources(EndlessSkyLib PRIVATE
 	Swizzle.h
 	System.cpp
 	System.h
-	TacticalDrill.cpp
-	TacticalDrill.h
 	SystemEntry.h
 	TableArea.cpp
 	TableArea.h

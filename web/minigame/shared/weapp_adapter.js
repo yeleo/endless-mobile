@@ -126,8 +126,13 @@
     }
   }
 
+  function clampDpr(raw) {
+    var d = Number(raw);
+    if (!isFinite(d) || d <= 0) return 1;
+    return Math.min(d, 2);
+  }
   // 4. Viewport & SafeArea info
-  var sysInfo = { windowWidth: 1280, windowHeight: 720, screenWidth: 1280, screenHeight: 720, pixelRatio: 1, platform: 'devtools' };
+  var sysInfo = { windowWidth: 1280, windowHeight: 720, screenWidth: 1280, screenHeight: 720, pixelRatio: 1, rawPixelRatio: 1, platform: 'devtools' };
   function computeSafeArea(winInfo, menuRect) {
     var w = (winInfo && winInfo.windowWidth) || sysInfo.windowWidth || 1280;
     var h = (winInfo && winInfo.windowHeight) || sysInfo.windowHeight || 720;
@@ -172,7 +177,8 @@
       sysInfo.windowHeight = overrideH || winInfo.windowHeight || winInfo.screenHeight || sysInfo.windowHeight;
       sysInfo.screenWidth = overrideW || winInfo.screenWidth || sysInfo.windowWidth;
       sysInfo.screenHeight = overrideH || winInfo.screenHeight || sysInfo.windowHeight;
-      sysInfo.pixelRatio = winInfo.pixelRatio || sysInfo.pixelRatio;
+      sysInfo.rawPixelRatio = winInfo.pixelRatio || sysInfo.rawPixelRatio || 1;
+      sysInfo.pixelRatio = clampDpr(sysInfo.rawPixelRatio);
       sysInfo.platform = winInfo.platform || sysInfo.platform;
     } else if (overrideW && overrideH) {
       sysInfo.windowWidth = overrideW;
@@ -266,8 +272,15 @@
       safeSet(c, 'id', 'canvas', true);
       safeSet(c, 'clientWidth', sysInfo.windowWidth, false);
       safeSet(c, 'clientHeight', sysInfo.windowHeight, false);
-      if (!c.width) c.width = Math.round(sysInfo.windowWidth * sysInfo.pixelRatio);
-      if (!c.height) c.height = Math.round(sysInfo.windowHeight * sysInfo.pixelRatio);
+      var targetW = Math.round(sysInfo.windowWidth * sysInfo.pixelRatio);
+      var targetH = Math.round(sysInfo.windowHeight * sysInfo.pixelRatio);
+      if (targetW > 0 && targetH > 0) {
+        c.width = targetW;
+        c.height = targetH;
+      }
+      if (typeof console !== 'undefined' && console.log) {
+        console.log('[weapp_adapter] DPR raw=' + sysInfo.rawPixelRatio + ' effective=' + sysInfo.pixelRatio + ' canvas=' + c.width + 'x' + c.height + ' logical=' + sysInfo.windowWidth + 'x' + sysInfo.windowHeight);
+      }
     }
     return c;
   }
@@ -434,7 +447,7 @@
         if (!w || !h || w <= 0 || h <= 0) return;
         sysInfo.windowWidth = w;
         sysInfo.windowHeight = h;
-        var dpr = sysInfo.pixelRatio || 1;
+        var dpr = clampDpr(sysInfo.pixelRatio || 1);
         cancelAllActiveTouches();
         safeSet(g, 'innerWidth', w, false);
         safeSet(g, 'innerHeight', h, false);

@@ -1584,7 +1584,6 @@ interface "hud"
 		align right
 		width 140
 		truncate back
-	visible if "!drill mode"
 	string "date"
 		from -20 45
 		color "medium"
@@ -1593,7 +1592,6 @@ interface "hud"
 		from -20 65
 		color "medium"
 		align right
-	visible
 	
 	visible if "!fast hud sprites"
 	outline "player sprite"
@@ -1664,21 +1662,19 @@ interface "hud"
 	value "radar scale" .025
 	value "radar pointer radius" 130
 	
-	visible if "!drill mode"
 	sprite "ui/navigation"
-		from 200 0
+		from 224 0
 		align top left
 	string "navigation mode"
-		from 215 20
+		from 239 20
 		align left
 		color "medium"
 	string "destination"
-		from 230 40
+		from 254 40
 		align left
 		color "medium"
 		width 135
 		truncate back
-	visible
 	
 	sprite "ui/target"
 		from 0 240
@@ -2107,15 +2103,6 @@ interface "planet"
 		size 18
 		align right
 		pad 10 0
-	
-	visible if "on planet overview"
-	sprite "ui/planet dialog button"
-		center 0 220
-	button g "深空情报[_G]"
-		center 0 220
-		dimensions 140 40
-		size 18
-		align center
 
 
 
@@ -2221,15 +2208,6 @@ interface "planet (small screen)"
 		size 18
 		align right
 		pad 10 0
-	
-	visible if "on planet overview"
-	sprite "ui/planet dialog button"
-		center -60 220
-	button g "深空情报[_G]"
-		center -60 220
-		dimensions 140 40
-		size 18
-		align center
 
 
 
@@ -3663,7 +3641,7 @@ interface "main buttons" bottom right
 	visible
 	active
 	button "Land on planet / station"
-		from 200 0 to 380 60
+		from 224 0 to 404 60
 
 	# hidden button in top-left corner that turns on fast-forwarding
 	visible

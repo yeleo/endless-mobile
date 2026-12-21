@@ -31,7 +31,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GameData.h"
 #include "Gamerules.h"
 #include "HiringPanel.h"
-#include "IntelPanel.h"
 #include "Interface.h"
 #include "MapDetailPanel.h"
 #include "Files.h"
@@ -46,7 +45,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Port.h"
 #include "Preferences.h"
 #include "Screen.h"
-#include "ShareCodec.h"
 #include "Ship.h"
 #include "ShipyardPanel.h"
 #include "Shop.h"
@@ -140,24 +138,6 @@ void PlanetPanel::Step()
 		{
 			hasOutfitter = true;
 			outfitterStock.Add(shop->Stock());
-		}
-
-		// One-way newbie supply voucher from a friend's invite card (strictly one-time).
-		// NO reward is ever given to the sharer.
-		if(ShareCodec::HasPendingGiftClaim()
-			&& player.Conditions().Get("invite gift claimed") == 0
-			&& GameData::GlobalConditions().Get("invite gift claimed") == 0
-			&& player.GetDate() <= player.StartData().GetDate() + 1)
-		{
-			ShareCodec::ConsumePendingGiftClaim();
-			player.Accounts().AddCredits(25000);
-			player.Conditions()["invite gift claimed"] = 1;
-			GameData::GlobalConditions()["invite gift claimed"] = 1;
-			DataWriter globalConditions(Files::Config() / "global conditions.txt");
-			GameData::GlobalConditions().Save(globalConditions);
-			player.Save();
-			Files::SyncSaves();
-			GetUI().Push(DialogPanel::Info("新手启航补给：已收到好友转交的 25,000 信用点启动补给。"));
 		}
 	}
 	// Load the thumbnails of all outfits and ships that the player could see while landed here
@@ -261,8 +241,6 @@ void PlanetPanel::Draw()
 		if(hasOutfitter)
 			info.SetCondition("has outfitter");
 	}
-	if(!selectedPanel)
-		info.SetCondition("on planet overview");
 
 	const Interface *ui = GameData::Interfaces().Get(Screen::Width() < 1280 ? "planet (small screen)" : "planet");
 	ui->Draw(info, this);
@@ -309,12 +287,6 @@ bool PlanetPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
 	{
 		UI::PlaySound(UI::UISound::NORMAL);
 		GetUI().Push(new PlayerInfoPanel(player));
-		return true;
-	}
-	else if(key == 'g')
-	{
-		UI::PlaySound(UI::UISound::NORMAL);
-		GetUI().Push(new IntelPanel(player));
 		return true;
 	}
 	else if(key == 'd' && flagship && flagship->CanBeFlagship())

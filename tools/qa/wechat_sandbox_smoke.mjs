@@ -276,7 +276,7 @@ async function run() {
     memfs.writeFile('/saves/preferences.txt', Buffer.from('font size 14\n', 'utf8'));
     memfs.mkdir('/saves/saves');
     memfs.writeFile('/saves/saves/pilot.txt', Buffer.from('pilot "测试"\n', 'utf8'));
-    const flushed = gameMod.api.flushSaves(memfs);
+    const flushed = gameMod.api.flushSaves(memfs, true);
     assert.ok(flushed >= 2, `Expected >=2 flushed files, got ${flushed}`);
 
     const memfs2 = createMockMemfs();
@@ -345,13 +345,10 @@ async function run() {
     assert.ok(memfs._files.has(testRel), 'Reloaded asset must exist back in MEMFS');
     console.log('[PASS] 8. cdn_loader FS.unlink + reload re-populated MEMFS cleanly');
 
-    // 9. Verify intel_guides.txt unpacked at root /intel_guides.txt (not /data/_ui/)
-    if (memfs._files.has('/intel_guides.txt')) {
-      assert.ok(!memfs._files.has('/data/_ui/intel_guides.txt'), 'intel_guides.txt must NOT be in /data/_ui/');
-      console.log('[PASS] 9. intel_guides.txt placed at /intel_guides.txt (outside /data/_ui/)');
-    } else {
-      console.log('[INFO] 9. core.tar not yet rebuilt with /intel_guides.txt (will verify after bundle rebuild)');
-    }
+    // 9. Verify intel_guides.txt is NOT bundled into core.tar (removed in C3)
+    assert.ok(!memfs._files.has('/intel_guides.txt'), 'intel_guides.txt must NOT exist in /');
+    assert.ok(!memfs._files.has('/data/_ui/intel_guides.txt'), 'intel_guides.txt must NOT exist in /data/_ui/');
+    console.log('[PASS] 9. intel_guides.txt excluded from core.tar');
 
     // 10. Cross-context dispatchEvent protection (Mac 21-inch simulation)
     let touchStartCount = 0;
@@ -382,7 +379,7 @@ async function run() {
     fallbackMemfs.writeFile('/saves/fallback_save.txt', Buffer.from('pilot "兜底"\n', 'utf8'));
     const origModuleFs = sandbox.Module.FS;
     sandbox.Module.FS = fallbackMemfs;
-    const fbCount = gameMod.api.flushSaves();
+    const fbCount = gameMod.api.flushSaves(undefined, true);
     assert.ok(fbCount >= 1, `Expected flushSaves() with no arg to fall back to Module.FS and write >=1 file, got ${fbCount}`);
     const hydratedFb = createMockMemfs();
     gameMod.api.hydrateSaves(hydratedFb);
@@ -390,27 +387,27 @@ async function run() {
     sandbox.Module.FS = origModuleFs;
     console.log(`[PASS] 11. flushSaves() Module.FS fallback persisted USER_DATA_PATH/saves (flushed=${fbCount})`);
 
-    // 12. Verify malformed ?invite=%ZZ does not throw URIError, and duplicate onShow invite fires once
-    const inviteCalls = [];
-    const origCcall2 = sandbox.Module.ccall;
-    sandbox.Module._esOnShareInviteReceived = () => {};
-    sandbox.Module.ccall = (fnName, ret, types, args) => {
-      if (fnName === 'esOnShareInviteReceived') inviteCalls.push(args[0]);
-      return origCcall2(fnName, ret, types, args);
-    };
-    const origLocation = sandbox.location;
-    sandbox.location = { search: '?invite=%ZZ', href: 'https://minigame.local/?invite=%ZZ' };
-    const inviteBridge = bridgeMod.createBridge({ maxCacheBytes: 2500 });
-    assert.ok(inviteBridge && typeof inviteBridge.flushSaves === 'function', 'Malformed ?invite=%ZZ must not break bridge creation');
-    assert.equal(inviteCalls.length, 0, 'Malformed ?invite=%ZZ must be ignored');
-    sandbox.location = origLocation;
-    sandbox.__esReceiveShareInvite('VALID_TOK_123');
-    sandbox.__esReceiveShareInvite('VALID_TOK_123');
-    assert.equal(inviteCalls.length, 1, `Duplicate invite token must trigger exactly 1 callback, got ${inviteCalls.length}`);
-    assert.equal(inviteCalls[0], 'VALID_TOK_123');
-    sandbox.Module.ccall = origCcall2;
-    delete sandbox.Module._esOnShareInviteReceived;
-    console.log('[PASS] 12. ?invite=%ZZ safe ignore & duplicate invite deduplication verified');
+    // 12. Verify native WeChat top-right share menu registration (no invite/poster APIs)
+    assert.equal(typeof gameMod.api.shareChallenge, 'undefined', 'shareChallenge must be removed in C3');
+    assert.equal(typeof gameMod.api.renderDrillPoster, 'undefined', 'renderDrillPoster must be removed in C3');
+    assert.equal(typeof gameMod.api.saveDrillPoster, 'undefined', 'saveDrillPoster must be removed in C3');
+    let shareMenuOpts = null;
+    let shareMsgFn = null;
+    let shareTimelineFn = null;
+    const origShowShareMenu = mockWx.sdk.showShareMenu;
+    const origOnShareApp = mockWx.sdk.onShareAppMessage;
+    const origOnShareTL = mockWx.sdk.onShareTimeline;
+    mockWx.sdk.showShareMenu = (o) => { shareMenuOpts = o; };
+    mockWx.sdk.onShareAppMessage = (fn) => { shareMsgFn = fn; };
+    mockWx.sdk.onShareTimeline = (fn) => { shareTimelineFn = fn; };
+    bridgeMod.createBridge({ maxCacheBytes: 2500 });
+    assert.ok(shareMenuOpts && shareMenuOpts.withShareTicket === false, 'showShareMenu must be called with withShareTicket: false');
+    assert.ok(typeof shareMsgFn === 'function' && shareMsgFn().title.includes('沧茫星穹'), 'onShareAppMessage must return 《沧茫星穹》 title');
+    assert.ok(typeof shareTimelineFn === 'function' && shareTimelineFn().title.includes('沧茫星穹'), 'onShareTimeline must return 《沧茫星穹》 title');
+    mockWx.sdk.showShareMenu = origShowShareMenu;
+    mockWx.sdk.onShareAppMessage = origOnShareApp;
+    mockWx.sdk.onShareTimeline = origOnShareTL;
+    console.log('[PASS] 12. Native WeChat share menu registered cleanly (no invite/poster APIs)');
 
     // 13. Verify webglcontextlost passthrough to native canvas listener & missing changedTouches fallback
     let nativeLostRegistered = false;
@@ -458,71 +455,7 @@ async function run() {
     mockWx.sdk.createCanvas = origWxCreateCanvas;
     console.log('[PASS] 13. webglcontextlost native passthrough & empty changedTouches fallback verified');
 
-    // 14. Verify renderDrillPoster (750x600) + saveDrillPoster permission-denied fallback
-    const drawnTexts = [];
-    let savedAlbumArgs = null;
-    const mockCtx = {
-      fillStyle: '',
-      strokeStyle: '',
-      lineWidth: 1,
-      font: '',
-      textAlign: '',
-      textBaseline: '',
-      createLinearGradient: () => ({ addColorStop() {} }),
-      createRadialGradient: () => ({ addColorStop() {} }),
-      fillRect() {},
-      beginPath() {},
-      moveTo() {},
-      lineTo() {},
-      closePath() {},
-      arc() {},
-      fill() {},
-      stroke() {},
-      fillText(t) { drawnTexts.push(String(t)); },
-    };
-    const origOffscreen = mockWx.sdk.createOffscreenCanvas;
-    const origSaveAlbum = mockWx.sdk.saveImageToPhotosAlbum;
-    mockWx.sdk.createOffscreenCanvas = ({ width, height }) => {
-      assert.equal(width, 750, 'Poster width must be 750');
-      assert.equal(height, 600, 'Poster height must be 600');
-      return {
-        width,
-        height,
-        getContext: () => mockCtx,
-        toTempFilePathSync: () => 'wxfile://tmp/drill_poster_750x600.png',
-      };
-    };
-    mockWx.sdk.saveImageToPhotosAlbum = (opts) => {
-      savedAlbumArgs = opts;
-      if (opts && typeof opts.fail === 'function') opts.fail({ errMsg: 'saveImageToPhotosAlbum:fail auth deny' });
-    };
-    const posterUrl = gameMod.api.renderDrillPoster({
-      captainName: '陆星辞',
-      shipName: '红隼',
-      swizzle: 5,
-      swizzleName: '商盟钴蓝',
-      timeText: '00:48.6',
-      defeated: 4,
-      total: 4,
-      victory: true,
-      deltaText: '首战清剿纪录已归档',
-    });
-    assert.equal(posterUrl, 'wxfile://tmp/drill_poster_750x600.png', 'renderDrillPoster must return WeChat tempFilePath');
-    assert.ok(drawnTexts.some((t) => t.includes('沧茫星穹')), 'Poster must draw title 《沧茫星穹》');
-    assert.ok(drawnTexts.some((t) => t.includes('商盟钴蓝')), 'Poster must draw Chinese swizzle name');
-    assert.ok(drawnTexts.some((t) => t.includes('00:48.6')), 'Poster must draw formatted drill time');
-    let saveOutcome = null;
-    gameMod.api.saveDrillPoster({ captainName: '陆星辞', shipName: '红隼', swizzle: 5, swizzleName: '商盟钴蓝', timeText: '00:48.6', defeated: 4, total: 4, victory: true }, (ok, msg) => {
-      saveOutcome = { ok, msg };
-    });
-    assert.ok(savedAlbumArgs && savedAlbumArgs.filePath === 'wxfile://tmp/drill_poster_750x600.png', 'saveDrillPoster must invoke wx.saveImageToPhotosAlbum');
-    assert.equal(saveOutcome.ok, false, 'Permission deny must report ok=false');
-    assert.ok(saveOutcome.msg.includes('相册权限'), `Expected album permission hint, got: ${saveOutcome.msg}`);
-    mockWx.sdk.createOffscreenCanvas = origOffscreen;
-    mockWx.sdk.saveImageToPhotosAlbum = origSaveAlbum;
-    console.log('[PASS] 14. renderDrillPoster (750x600) & saveDrillPoster album permission-deny fallback verified');
-
-    // 15. Verify production wechat_release constraints if directory exists alongside PKG_DIR
+    // 14. Verify production wechat_release constraints if directory exists alongside PKG_DIR
     const releaseDir = path.join(path.dirname(PKG_DIR), 'wechat_release');
     if (fs.existsSync(releaseDir)) {
       const projCfg = JSON.parse(fs.readFileSync(path.join(releaseDir, 'project.config.json'), 'utf8'));

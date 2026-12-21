@@ -144,10 +144,10 @@
           this.inFlight.add(normRel);
           this.stats.requests += 1;
           this._updateQueueStats();
-          Promise.resolve().then(() => {
+          const fsm = sdk.getFileSystemManager();
+          const finishRead = (raw) => {
             let ok = false;
             try {
-              const raw = sdk.getFileSystemManager().readFileSync(cachedPath);
               const bytes = raw instanceof Uint8Array ? raw : new Uint8Array(raw);
               if (typeof global.Module !== 'undefined' && global.Module.FS) {
                 mkdirp(global.Module.FS, normRel);
@@ -159,13 +159,38 @@
               this.completed.add(normRel);
               ok = true;
             } catch (err) {
-              console.warn('[cdn] disk cache read failed for', normRel, err);
+              console.warn('[cdn] disk cache write to MEMFS failed for', normRel, err);
               this.stats.failed += 1;
             }
             this.inFlight.delete(normRel);
             this._updateQueueStats();
             this.notifyEngine(normRel, ok);
-          });
+          };
+          if (typeof fsm.readFile === 'function') {
+            fsm.readFile({
+              filePath: cachedPath,
+              success: (res) => finishRead(res.data),
+              fail: (err) => {
+                console.warn('[cdn] async disk cache read failed for', normRel, err);
+                this.stats.failed += 1;
+                this.inFlight.delete(normRel);
+                this._updateQueueStats();
+                this.notifyEngine(normRel, false);
+              }
+            });
+          } else {
+            Promise.resolve().then(() => {
+              try {
+                finishRead(fsm.readFileSync(cachedPath));
+              } catch (err) {
+                console.warn('[cdn] disk cache read failed for', normRel, err);
+                this.stats.failed += 1;
+                this.inFlight.delete(normRel);
+                this._updateQueueStats();
+                this.notifyEngine(normRel, false);
+              }
+            });
+          }
           return;
         }
       }

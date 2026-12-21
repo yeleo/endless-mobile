@@ -147,11 +147,6 @@ def iter_txt_files() -> list[tuple[str, Path]]:
                 files.append((f"plugins/{plugin_name}/{meta}", mp))
     for cpp_name in (
         "AegisPlatinum.cpp",
-        "LiveryPanel.cpp",
-        "IntelPanel.cpp",
-        "TacticalDrill.cpp",
-        "DrillResultPanel.cpp",
-        "ShareCodec.cpp",
         "MenuPanel.cpp",
         "ConversationPanel.cpp",
         "ShipyardPanel.cpp",

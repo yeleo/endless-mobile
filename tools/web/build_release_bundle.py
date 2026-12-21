@@ -289,10 +289,6 @@ def build_core(core_dir: Path, skip_font: bool) -> None:
             if not f.is_file():
                 continue
             rel_ui = f.relative_to(zh_ui_src)
-            # intel_guides.txt is parsed separately by IntelPanel, not UniverseObjects.
-            if rel_ui.name == "intel_guides.txt":
-                copy_data_txt_stripped(f, core_dir / "intel_guides.txt")
-                continue
             dst = core_ui_data / rel_ui
             if f.suffix.lower() == ".txt":
                 copy_data_txt_stripped(f, dst)

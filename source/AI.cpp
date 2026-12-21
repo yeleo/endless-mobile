@@ -645,7 +645,7 @@ void AI::UpdateKeys(PlayerInfo &player, const Command &activeCommands)
 
 
 
-void AI::UpdateEvents(const list<ShipEvent> &events, bool offendGovernments)
+void AI::UpdateEvents(const list<ShipEvent> &events)
 {
 	for(const ShipEvent &event : events)
 	{
@@ -672,8 +672,7 @@ void AI::UpdateEvents(const list<ShipEvent> &events, bool offendGovernments)
 				// If you provoke the same ship twice, it should have an effect both times.
 				if(event.Type() & ShipEvent::PROVOKE)
 					newActions |= ShipEvent::PROVOKE;
-				if(offendGovernments)
-					event.TargetGovernment()->Offend(newActions, target->CrewValue());
+				event.TargetGovernment()->Offend(newActions, target->CrewValue());
 			}
 		}
 	}

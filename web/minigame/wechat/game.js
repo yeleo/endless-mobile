@@ -64,8 +64,8 @@ async function boot() {
   });
 
   g.Module = mod;
-  g.__esFlushSaves = function () {
-    return api.flushSaves(mod.FS);
+  g.__esFlushSaves = function (syncMode) {
+    return api.flushSaves(mod.FS, Boolean(syncMode));
   };
 
   // Mount remote core.tar into Emscripten MEMFS before C++ main() runs Files::Init().
@@ -84,8 +84,8 @@ async function boot() {
         if (g.document) { g.document.hidden = true; g.document.visibilityState = "hidden"; }
         if (g.__esAudioBridge && typeof g.__esAudioBridge.pauseAll === "function") g.__esAudioBridge.pauseAll();
         if (typeof mod.pauseMainLoop === "function") mod.pauseMainLoop();
-        if (api.lru && typeof api.lru.flush === "function") api.lru.flush();
-        api.flushSaves(mod.FS);
+        if (api.lru && typeof api.lru.flush === "function") api.lru.flush(true);
+        api.flushSaves(mod.FS, true);
       } catch (_) {}
     });
   }

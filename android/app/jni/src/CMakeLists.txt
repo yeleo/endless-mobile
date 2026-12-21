@@ -192,12 +192,10 @@ add_library(main SHARED
    ${CMAKE_SOURCE_DIR}/../../../source/image/ImageSet.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/InfoPanelState.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/Information.cpp
-   ${CMAKE_SOURCE_DIR}/../../../source/IntelPanel.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/Interface.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/ItemInfoDisplay.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/image/KtxFile.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/shader/LineShader.cpp
-   ${CMAKE_SOURCE_DIR}/../../../source/LiveryPanel.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/LoadPanel.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/LoadingCircle.cpp
    ${CMAKE_SOURCE_DIR}/../../../source/LocationFilter.cpp
