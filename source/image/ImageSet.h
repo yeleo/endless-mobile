@@ -70,6 +70,7 @@ public:
 	bool IsRemote() const;
 	// Returns (vfsPath, cdnUrl) pairs for frames that still need to be fetched.
 	std::vector<std::pair<std::string, std::string>> MissingRemoteFrames() const;
+	std::vector<std::string> AllRemoteFramePaths() const;
 	bool AllFramesLocal() const;
 #endif
 

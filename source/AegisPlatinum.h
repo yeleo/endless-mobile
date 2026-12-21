@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include <memory>
 #include <string>
 
+class Panel;
 class Planet;
 class PlayerInfo;
 class Ship;
@@ -58,9 +59,14 @@ namespace AegisPlatinum
 	// Present a themed Aegis Platinum confirmation dialog, invoke rewarded-ad
 	// sponsorship on confirmation, run onGranted() + Files::SyncSaves() on
 	// success, and display an in-universe radio receipt.
+	// Uses a global non-interruptible modal lock (AdPendingPanel) while the ad
+	// is in flight to block input and freeze underlying simulation/audio.
 	void RequestService(UI &ui, PlatformMonetization::AdSlot slot,
 		const std::string &briefing, const std::string &receipt,
 		std::function<void()> onGranted);
+
+	// Helper: obtain a weak_ptr to a Panel currently on ui.Stack().
+	std::weak_ptr<Panel> FindWeakPanel(const UI &ui, const Panel *self);
 
 	// VIP_CONTRACT: Generate 1-2 capacity-matched, high-payout express jobs
 	// prioritized toward active mission destinations (2-5 jumps).

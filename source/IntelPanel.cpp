@@ -53,6 +53,7 @@ void IntelPanel::LoadGuides()
 	guides.clear();
 
 	const filesystem::path paths[] = {
+		Files::Resources() / "intel_guides.txt",
 		Files::Data() / "intel_guides.txt",
 		Files::Resources() / "data" / "intel_guides.txt",
 		Files::Resources() / "localization" / "zh_ui" / "intel_guides.txt"
@@ -90,20 +91,20 @@ void IntelPanel::LoadGuides()
 
 	// Built-in fallback matching localization/zh_ui/intel_guides.txt.
 	guides = {
-		{"自由世界主线", "Kraz", "main plot: free worlds", "event: fw begins",
+		{"自由世界主线", "Kraz", "main plot completed", "chosen sides",
 			"前往南境边陲自由世界星港（如卡拉兹），留意太空港内的征募与联络任务。"},
-		{"深空星区支线", "Aludra", "deep: mystery cubes: offered", "deep: relic: offered",
+		{"深空星区支线", "Aludra", "Deep: Mystery Cubes 1: done", "Deep: Mystery Cubes 0: offered",
 			"航向北境深空星区（米德加德、瓦尔哈拉），可在太空港接取高收益科研委托。"},
-		{"海伊族探索", "Ultima Thule", "first contact: hai", "visited hai space",
+		{"海伊族探索", "Ultima Thule", "First Contact: Hai: done", "First Contact: Hai: offered",
 			"从人类北境极点星系寻找异常虫洞信号，穿越后可抵达绿意盎然的海伊族疆域。"},
-		{"遗民暗域探索", "Terminus", "first contact: remnant", "remnant: introductory: offered",
+		{"遗民暗域探索", "Terminus", "First Contact: Remnant: done", "First Contact: Remnant: offered",
 			"在人类星区东南缘的荒凉星系留意微弱量子信标，突破迷雾后可接触遗民舰队。"},
-		{"漫游者与科拉思线索", "Wah Ki", "first contact: wanderers", "wanderers: offered",
+		{"漫游者与科拉思线索", "Wah Ki", "First Contact: Wanderer: done", "First Contact: Wanderer: offered",
 			"跨越北境海伊星域并向东北深空继续跃迁，可探测到漫游者与科拉思的边境航道。"},
-		{"红隼原型舰研发线", "Tarazed", "event: kestrel available", "kestrel: offered",
-			"提升战斗评级并前往西南工业星系塔拉泽德太空港，关注塔拉泽德船厂的原型测试。"},
-		{"人类星区商路起步", "Sol", "visited sol", "salary",
-			"从核心人类星区（太阳系周边）起步，利用委托板与低买高卖快速积累首艘中型货舰资金。"}
+		{"红隼原型舰研发线", "Tarazed", "Kestrel Available: offered", "Kestrel Testing: offered",
+			"提升战斗评级并前往西南工业星系塔拉泽德太空港，关注船厂原型舰测试委托。"},
+		{"人类星区商路起步", "Sol", "visited system: Sol", "visited planet: Earth",
+			"从核心人类星区（太阳系周边）起步，利用委托板与低买高卖积累首艘中型货舰资金。"}
 	};
 }
 
@@ -113,6 +114,7 @@ void IntelPanel::Draw()
 {
 	DrawBackdrop();
 	zones.clear();
+	ClearZones();
 
 	const Font &titleFont = FontSet::Get(18);
 	const Font &font = FontSet::Get(14);
@@ -143,6 +145,7 @@ void IntelPanel::Draw()
 	font.Draw({"返回", {108, Alignment::CENTER}},
 		Point(closeBtn.Left() + 4., closeBtn.Center().Y() - 8.), bright);
 	zones.push_back({closeBtn, "", true});
+	AddZone(closeBtn, SDLK_ESCAPE);
 
 	double listTop = frame.Top() + 50.;
 	double listBottom = frame.Bottom() - 52.;
@@ -194,6 +197,7 @@ void IntelPanel::Draw()
 		font.Draw({"星图定位", {104, Alignment::CENTER}},
 			Point(locBtn.Left() + 4., cy - 8.), bright);
 		zones.push_back({locBtn, g.systemName, false});
+		AddZone(locBtn, [this, sysName = g.systemName]() { LocateSystem(sysName); });
 	}
 }
 
@@ -201,7 +205,7 @@ void IntelPanel::Draw()
 
 bool IntelPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress)
 {
-	if(key == SDLK_ESCAPE || key == 'g')
+	if(key == SDLK_ESCAPE || key == SDLK_AC_BACK || key == 'g')
 	{
 		GetUI().Pop(this);
 		return true;
@@ -237,6 +241,14 @@ bool IntelPanel::Click(int x, int y, MouseButton button, int clicks)
 			LocateSystem(z.systemName);
 		return true;
 	}
+	return true;
+}
+
+
+
+bool IntelPanel::Drag(double dx, double dy)
+{
+	scroll = max(0., scroll - dy);
 	return true;
 }
 

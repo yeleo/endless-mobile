@@ -8,7 +8,6 @@ const CONFIG = {
   wasmPath: "wasm/endless-sky-web.wasm.br",
   cdnBaseUrl: "https://cdn.example.com/endless-sky",
   coreTarUrl: "https://cdn.example.com/endless-sky/core.tar",
-  apiBaseUrl: "https://api.example.com",
   // LRU cache cap: Douyin 180 MB / WeChat 512 MB
   maxCacheBytes: bridge.platform === "douyin" ? 180 * 1024 * 1024 : 512 * 1024 * 1024,
   adUnitIds: {},
@@ -76,11 +75,25 @@ async function boot() {
   const saveCount = api.hydrateSaves(mod.FS);
   console.log("[ES-Minigame] saves hydrated files=", saveCount);
 
-  // Persist saves when the minigame moves to background.
+  // Persist saves and pause audio/main loop when the minigame moves to background.
   const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
   if (sdk && typeof sdk.onHide === "function") {
     sdk.onHide(() => {
-      try { api.flushSaves(mod.FS); } catch (_) {}
+      try {
+        if (g.document) { g.document.hidden = true; g.document.visibilityState = "hidden"; }
+        if (g.__esAudioBridge && typeof g.__esAudioBridge.pauseAll === "function") g.__esAudioBridge.pauseAll();
+        if (typeof mod.pauseMainLoop === "function") mod.pauseMainLoop();
+        api.flushSaves(mod.FS);
+      } catch (_) {}
+    });
+  }
+  if (sdk && typeof sdk.onShow === "function") {
+    sdk.onShow(() => {
+      try {
+        if (g.document) { g.document.hidden = false; g.document.visibilityState = "visible"; }
+        if (typeof mod.resumeMainLoop === "function") mod.resumeMainLoop();
+        if (g.__esAudioBridge && typeof g.__esAudioBridge.resumeAll === "function") g.__esAudioBridge.resumeAll();
+      } catch (_) {}
     });
   }
 

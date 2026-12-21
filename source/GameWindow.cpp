@@ -179,8 +179,13 @@ bool GameWindow::Init(bool headless)
 			+ ", while your resolution is " + to_string(maxWidth) + 'x' + to_string(maxHeight) + '.',
 			Logger::Level::WARNING);
 
+#ifdef ES_MINIGAME
+	int windowWidth = maxWidth;
+	int windowHeight = maxHeight;
+#else
 	int windowWidth = maxWidth - 100;
 	int windowHeight = maxHeight - 100;
+#endif
 
 	// Decide how big the window should be.
 	if(Screen::RawWidth() && Screen::RawHeight())

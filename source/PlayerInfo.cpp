@@ -5749,7 +5749,8 @@ void PlayerInfo::DoAccounting()
 
 	// Have the player pay salaries, mortgages, etc. and print a message that
 	// summarizes the payments that were made.
-	bool moratoriumActive = AegisPlatinum::MoratoriumDays(*this) > 0;
+	bool hasMortgages = !accounts.Mortgages().empty();
+	bool moratoriumActive = hasMortgages && AegisPlatinum::MoratoriumDays(*this) > 0;
 	int moratoriumLeft = moratoriumActive ? AegisPlatinum::ConsumeMoratoriumDay(*this) : 0;
 	string message = accounts.Step(assets, Salaries(), balance.maintenanceCosts, moratoriumActive);
 	if(moratoriumActive)

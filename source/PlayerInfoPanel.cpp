@@ -469,18 +469,22 @@ bool PlayerInfoPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comman
 		if(!AegisPlatinum::CanUseDaily(player, "aegis: logistics", AegisPlatinum::HYPER_LOGISTICS_DAILY_LIMIT))
 			return true;
 		int selIdx = panelState.SelectedIndex();
-		Ship *selectedShip = (selIdx >= 0 && static_cast<unsigned>(selIdx) < panelState.Ships().size())
-			? panelState.Ships()[selIdx].get() : nullptr;
+		shared_ptr<Ship> selectedShipPtr = (selIdx >= 0 && static_cast<unsigned>(selIdx) < panelState.Ships().size())
+			? panelState.Ships()[selIdx] : nullptr;
+		Ship *selectedShip = selectedShipPtr.get();
 		if(!AegisPlatinum::HasRemoteAssets(player, selectedShip))
 			return false;
 		string briefing = AegisPlatinum::HyperLogisticsBriefing(player, selectedShip);
-		UI &uiRef = GetUI();
-		AegisPlatinum::RequestService(uiRef, PlatformMonetization::AdSlot::HYPER_LOGISTICS,
-			briefing, "", [this, selectedShip, &uiRef]() {
+		UI *uiPtr = &GetUI();
+		PlayerInfo *playerPtr = &player;
+		weak_ptr<Ship> weakShip = selectedShipPtr;
+		AegisPlatinum::RequestService(*uiPtr, PlatformMonetization::AdSlot::HYPER_LOGISTICS,
+			briefing, "", [playerPtr, uiPtr, weakShip]() {
+				auto aliveShip = weakShip.lock();
 				string receipt;
-				AegisPlatinum::ExecuteHyperLogistics(player, selectedShip, receipt);
-				player.Save();
-				uiRef.Push(DialogPanel::Info(receipt));
+				AegisPlatinum::ExecuteHyperLogistics(*playerPtr, aliveShip.get(), receipt);
+				playerPtr->Save();
+				uiPtr->Push(DialogPanel::Info(receipt));
 			});
 		return true;
 	}

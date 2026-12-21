@@ -70,6 +70,8 @@ function createMockWx(userDataPath) {
   let kbConfirmHandler = null;
   let kbCompleteHandler = null;
   let hideHandler = null;
+  let showHandler = null;
+  let resizeHandler = null;
   const unlinked = [];
 
   const wxFs = {
@@ -141,9 +143,14 @@ function createMockWx(userDataPath) {
       showKeyboard() {},
       hideKeyboard() {},
       onHide: (fn) => { hideHandler = fn; },
+      onShow: (fn) => { showHandler = fn; },
+      onWindowResize: (fn) => { resizeHandler = fn; },
     },
+    triggerTouchStart: (e) => { if (touchHandlers.start) touchHandlers.start(e); },
     triggerKbComplete: (val) => { if (kbCompleteHandler) kbCompleteHandler({ value: val }); },
     triggerHide: () => { if (hideHandler) hideHandler(); },
+    triggerShow: () => { if (showHandler) showHandler(); },
+    triggerResize: (res) => { if (resizeHandler) resizeHandler(res); },
     unlinked,
   };
 }
@@ -289,6 +296,54 @@ async function run() {
     assert.ok(mockWx.unlinked.length >= 1, 'LRU eviction must call fs.unlinkSync on disk');
     assert.ok(mockWx.unlinked[0].endsWith('a.png'), `Expected oldest file a.png evicted, got ${mockWx.unlinked[0]}`);
     console.log(`[PASS] 6. Disk LRU evicted oldest file (${path.basename(mockWx.unlinked[0])})`);
+
+    // 7. Verify screen, performance.now(), scrollX/Y, document.hidden, Touch pageX/Y normalization
+    assert.equal(sandbox.screen.width, 1280, 'g.screen.width must be populated');
+    assert.equal(sandbox.screen.height, 720, 'g.screen.height must be populated');
+    assert.equal(typeof sandbox.performance.now, 'function', 'g.performance.now must be a function');
+    assert.equal(sandbox.scrollX, 0, 'g.scrollX must be 0');
+    assert.equal(sandbox.scrollY, 0, 'g.scrollY must be 0');
+    assert.equal(sandbox.document.hidden, false, 'document.hidden must start false');
+    let capturedTouch = null;
+    sandbox.__esMainCanvas.addEventListener('touchstart', (e) => { capturedTouch = e.touches && e.touches[0]; });
+    mockWx.triggerTouchStart({ touches: [{ identifier: 7, clientX: 321, clientY: 123 }] });
+    assert.ok(capturedTouch, 'touchstart event must reach canvas listener');
+    assert.equal(capturedTouch.pageX, 321, 'Touch.pageX must default to clientX');
+    assert.equal(capturedTouch.pageY, 123, 'Touch.pageY must default to clientY');
+    assert.equal(capturedTouch.screenX, 321, 'Touch.screenX must default to clientX');
+    assert.equal(capturedTouch.screenY, 123, 'Touch.screenY must default to clientY');
+    console.log('[PASS] 7. screen / performance.now() / scrollX/Y / Touch pageX/Y verified');
+
+    // 8. Verify cdn_loader detects unlinked MEMFS file and reloads instead of falsely returning ok=true
+    let readyCalls = [];
+    sandbox.Module.FS.analyzePath = (p) => ({ exists: memfs._files.has(p) });
+    const origCcall = sandbox.Module.ccall;
+    sandbox.Module.ccall = (fnName, ret, types, args) => {
+      if (fnName === 'esOnCdnAssetReady') readyCalls.push({ rel: args[0], ok: args[1] });
+      return origCcall(fnName, ret, types, args);
+    };
+    const testRel = '/images/test_reload.png';
+    memfs.writeFile(testRel, new Uint8Array([1, 2, 3, 4]));
+    sandbox.__esCdnLoader.completed.add(testRel);
+    // Simulate FS.unlink after GPU upload + CullOldImages
+    memfs.unlink(testRel);
+    sandbox.__esCdnLoader.enqueue(testRel, 'https://cdn.example.com/test_reload.png', 0);
+    // Wait for LRU re-fetch to populate MEMFS again
+    for (let i = 0; i < 30 && !memfs._files.has(testRel); i++) {
+      await new Promise((r) => setTimeout(r, 20));
+    }
+    assert.ok(!sandbox.__esCdnLoader.completed.has(testRel) || memfs._files.has(testRel),
+      'After MEMFS unlink, cdn_loader must clear completed and re-fetch into MEMFS');
+    assert.ok(memfs._files.has(testRel), 'Reloaded asset must exist back in MEMFS');
+    console.log('[PASS] 8. cdn_loader FS.unlink + reload re-populated MEMFS cleanly');
+
+    // 9. Verify intel_guides.txt unpacked at root /intel_guides.txt (not /data/_ui/)
+    if (memfs._files.has('/intel_guides.txt')) {
+      assert.ok(!memfs._files.has('/data/_ui/intel_guides.txt'), 'intel_guides.txt must NOT be in /data/_ui/');
+      console.log('[PASS] 9. intel_guides.txt placed at /intel_guides.txt (outside /data/_ui/)');
+    } else {
+      console.log('[INFO] 9. core.tar not yet rebuilt with /intel_guides.txt (will verify after bundle rebuild)');
+    }
 
     console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');
   } finally {

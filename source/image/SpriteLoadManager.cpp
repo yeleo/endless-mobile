@@ -35,6 +35,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include <unordered_set>
 #endif
 
+#include <algorithm>
 #include <atomic>
 #include <map>
 #include <queue>
@@ -575,7 +576,7 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 				auto dit = deferred.find(sprite);
 				if(dit == deferred.end() || !dit->second)
 					continue;
-				if(hadFail && !dit->second->AllFramesLocal())
+				if(hadFail || !dit->second->AllFramesLocal())
 				{
 					remoteFailedAt[sprite] = SDL_GetTicks();
 					continue;
@@ -584,12 +585,19 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 				dit->second->Load();
 				dit->second->Upload(SpriteSet::Modify(dit->second->Name()), !preventSpriteUpload);
 				RegisterRemoteLoaded(sprite);
+				// Collect ALL remote frame paths of this ImageSet so multi-frame
+				// sprites never leak frames 0..N-2 in MEMFS.
+				for(const auto &framePath : dit->second->AllRemoteFramePaths())
+					unlinkPaths.push_back(framePath);
 				uploadedAny = true;
 			}
 		}
 		if(uploadedAny)
 			unlinkPaths.push_back(relPath);
 	}
+	// Deduplicate before unlinking and notifying cdn_loader.
+	sort(unlinkPaths.begin(), unlinkPaths.end());
+	unlinkPaths.erase(unique(unlinkPaths.begin(), unlinkPaths.end()), unlinkPaths.end());
 	for(const auto &rel : unlinkPaths)
 	{
 		// Release the temporary MEMFS copy now that all waiters finished uploading to the GPU.
@@ -598,10 +606,14 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 			var g = (typeof globalThis !== 'undefined') ? globalThis
 				: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
 			var fs = (typeof FS !== 'undefined') ? FS : (g && g.Module && g.Module.FS ? g.Module.FS : null);
-			if (!fs) return;
 			var rel = UTF8ToString($0);
 			var p = (rel.charAt(0) === '/') ? rel : ('/' + rel);
-			try { fs.unlink(p); } catch (_) {}
+			if (fs) {
+				try { fs.unlink(p); } catch (_) {}
+			}
+			if (g && g.__esCdnLoader && typeof g.__esCdnLoader.onMemfsUnlinked === 'function') {
+				g.__esCdnLoader.onMemfsUnlinked(p);
+			}
 		}, rel.c_str());
 	}
 }

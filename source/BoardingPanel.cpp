@@ -362,40 +362,72 @@ bool BoardingPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command,
 			return true;
 		if(CanTake() == CanTakeResult::NO_CARGO_SPACE && static_cast<unsigned>(selected) < plunder.size())
 		{
-			int selIdx = selected;
-			Plunder &item = plunder[selIdx];
-			string itemLabel = item.GetOutfit()
-				? CjkDisplay::ObjectLabel("outfit", item.Name())
-				: CjkDisplay::ObjectLabel("commodity", item.Name());
+			Plunder &item = plunder[selected];
+			const Outfit *itemOutfit = item.GetOutfit();
+			string itemName = item.Name();
+			bool itemInCargo = item.InCargo();
+			string itemLabel = itemOutfit
+				? CjkDisplay::ObjectLabel("outfit", itemName)
+				: CjkDisplay::ObjectLabel("commodity", itemName);
 			string briefing = AegisPlatinum::SalvageLootBriefing(player, itemLabel, dest);
-			UI &uiRef = GetUI();
-			AegisPlatinum::RequestService(uiRef, PlatformMonetization::AdSlot::SALVAGE_TUG,
-				briefing, "", [this, selIdx, itemLabel, dest, &uiRef]() {
-					if(static_cast<unsigned>(selIdx) >= plunder.size())
+			UI *uiPtr = &GetUI();
+			PlayerInfo *playerPtr = &player;
+			weak_ptr<Panel> weakSelf = AegisPlatinum::FindWeakPanel(*uiPtr, this);
+			weak_ptr<Ship> weakVictim = victim;
+			AegisPlatinum::RequestService(*uiPtr, PlatformMonetization::AdSlot::SALVAGE_TUG,
+				briefing, "", [weakSelf, weakVictim, playerPtr, uiPtr, itemOutfit, itemName, itemInCargo, itemLabel, dest]() {
+					auto alivePanel = weakSelf.lock();
+					auto aliveVictim = weakVictim.lock();
+					if(!alivePanel || !aliveVictim)
 						return;
-					Plunder &selectedPlunder = plunder[selIdx];
-					int count = selectedPlunder.Count();
-					const Outfit *outfit = selectedPlunder.GetOutfit();
-					CargoHold &portHold = player.StorageAt(dest);
-					if(outfit)
+					auto *self = static_cast<BoardingPanel *>(alivePanel.get());
+					// Match item by stable identity instead of stale index.
+					int matchIdx = -1;
+					for(size_t i = 0; i < self->plunder.size(); ++i)
 					{
-						if(selectedPlunder.InCargo())
-							victim->Cargo().Remove(outfit, count);
+						const Plunder &p = self->plunder[i];
+						if(p.GetOutfit() == itemOutfit && p.Name() == itemName && p.InCargo() == itemInCargo)
+						{
+							matchIdx = static_cast<int>(i);
+							break;
+						}
+					}
+					if(matchIdx < 0)
+						return;
+					Plunder &selectedPlunder = self->plunder[matchIdx];
+					int requested = selectedPlunder.Count();
+					int moved = 0;
+					CargoHold &portHold = playerPtr->StorageAt(dest);
+					if(itemOutfit)
+					{
+						if(itemInCargo)
+							moved = aliveVictim->Cargo().Remove(itemOutfit, requested);
 						else
-							victim->AddOutfit(outfit, -count);
-						portHold.Add(outfit, count);
+						{
+							int have = aliveVictim->OutfitCount(itemOutfit);
+							moved = min(requested, max(0, have));
+							if(moved > 0)
+								aliveVictim->AddOutfit(itemOutfit, -moved);
+						}
+						if(moved > 0)
+							portHold.Add(itemOutfit, moved);
 					}
 					else
 					{
-						victim->Cargo().Remove(selectedPlunder.Name(), count);
-						portHold.Add(selectedPlunder.Name(), count);
+						moved = aliveVictim->Cargo().Remove(itemName, requested);
+						if(moved > 0)
+							portHold.Add(itemName, moved);
 					}
-					plunder.erase(plunder.begin() + selIdx);
-					if(!plunder.empty() && selected >= static_cast<int>(plunder.size()))
-						selected = static_cast<int>(plunder.size()) - 1;
-					scroll.SetMaxValue(max(0., 20. * plunder.size()));
-					AegisPlatinum::ConsumeDaily(player, "aegis: salvage");
-					uiRef.Push(DialogPanel::Info(AegisPlatinum::SalvageLootReceipt(player, itemLabel, count, dest)));
+					if(moved >= requested)
+						self->plunder.erase(self->plunder.begin() + matchIdx);
+					else if(moved > 0)
+						selectedPlunder.Take(moved);
+					if(!self->plunder.empty() && self->selected >= static_cast<int>(self->plunder.size()))
+						self->selected = static_cast<int>(self->plunder.size()) - 1;
+					self->scroll.SetMaxValue(max(0., 20. * self->plunder.size()));
+					if(moved > 0)
+						AegisPlatinum::ConsumeDaily(*playerPtr, "aegis: salvage");
+					uiPtr->Push(DialogPanel::Info(AegisPlatinum::SalvageLootReceipt(*playerPtr, itemLabel, moved, dest)));
 				});
 			return true;
 		}
@@ -406,12 +438,22 @@ bool BoardingPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command,
 				? CjkDisplay::ObjectLabel("ship", victim->DisplayModelName())
 				: victim->GivenName();
 			string briefing = AegisPlatinum::SalvageShipBriefing(player, shipLabel, dest);
-			UI &uiRef = GetUI();
-			AegisPlatinum::RequestService(uiRef, PlatformMonetization::AdSlot::SALVAGE_TUG,
-				briefing, "", [this, dest, &uiRef]() {
+			UI *uiPtr = &GetUI();
+			PlayerInfo *playerPtr = &player;
+			weak_ptr<Panel> weakSelf = AegisPlatinum::FindWeakPanel(*uiPtr, this);
+			weak_ptr<Ship> weakVictim = victim;
+			AegisPlatinum::RequestService(*uiPtr, PlatformMonetization::AdSlot::SALVAGE_TUG,
+				briefing, "", [weakSelf, weakVictim, playerPtr, uiPtr, dest]() {
+					auto aliveVictim = weakVictim.lock();
+					if(!aliveVictim)
+						return;
 					string receipt;
-					if(AegisPlatinum::ExecuteSalvageShipTow(player, victim, dest, receipt))
-						uiRef.Push(DialogPanel::Info(receipt));
+					if(AegisPlatinum::ExecuteSalvageShipTow(*playerPtr, aliveVictim, dest, receipt))
+					{
+						if(auto alivePanel = weakSelf.lock())
+							uiPtr->Pop(alivePanel.get());
+						uiPtr->Push(DialogPanel::Info(receipt));
+					}
 				});
 			return true;
 		}

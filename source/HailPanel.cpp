@@ -239,10 +239,8 @@ void HailPanel::Draw()
 	if(PlatformMonetization::IsAvailable() && hasLanguage
 		&& AegisPlatinum::CanUseDaily(player, "aegis: diplomatic", AegisPlatinum::DIPLOMATIC_DAILY_LIMIT))
 	{
-		bool eligibleShip = ship && !ship->IsDisabled() && ship->GetGovernment()->IsEnemy()
-			&& (bribe > 0 || !ship->GetGovernment()->GetBribeThreshold());
-		bool eligiblePlanet = planet && !planet->CanLand()
-			&& (planet->CanBribe() || planet->GetGovernment()->IsEnemy());
+		bool eligibleShip = ship && !ship->IsDisabled() && ship->GetGovernment()->IsEnemy() && bribe > 0;
+		bool eligiblePlanet = planet && !planet->CanLand() && bribe > 0;
 		if(eligibleShip || eligiblePlanet)
 			info.SetCondition("has diplomatic immunity");
 	}
@@ -362,10 +360,8 @@ bool HailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 	{
 		if(!AegisPlatinum::CanUseDaily(player, "aegis: diplomatic", AegisPlatinum::DIPLOMATIC_DAILY_LIMIT))
 			return true;
-		bool eligibleShip = ship && !ship->IsDisabled() && shipIsEnemy
-			&& (bribe > 0 || !gov->GetBribeThreshold());
-		bool eligiblePlanet = planet && !planet->CanLand()
-			&& (planet->CanBribe() || gov->IsEnemy());
+		bool eligibleShip = ship && !ship->IsDisabled() && shipIsEnemy && bribe > 0;
+		bool eligiblePlanet = planet && !planet->CanLand() && bribe > 0;
 		if(!eligibleShip && !eligiblePlanet)
 			return false;
 
@@ -373,23 +369,33 @@ bool HailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 			? CjkDisplay::ObjectLabel("government", gov->DisplayName())
 			: CjkDisplay::ObjectLabel("planet", planet->DisplayName());
 		bool isPlanet = (planet != nullptr);
+		const Planet *targetPlanet = planet;
 		string briefing = AegisPlatinum::DiplomaticBriefing(player, isPlanet, targetLabel);
-		UI &uiRef = GetUI();
-		AegisPlatinum::RequestService(uiRef, PlatformMonetization::AdSlot::DIPLOMATIC_IMMUNITY,
-			briefing, "", [this, gov, isPlanet, targetLabel, &uiRef]() {
-				if(isPlanet && planet)
+		UI *uiPtr = &GetUI();
+		PlayerInfo *playerPtr = &player;
+		weak_ptr<Panel> weakSelf = AegisPlatinum::FindWeakPanel(*uiPtr, this);
+		AegisPlatinum::RequestService(*uiPtr, PlatformMonetization::AdSlot::DIPLOMATIC_IMMUNITY,
+			briefing, "", [weakSelf, playerPtr, uiPtr, gov, isPlanet, targetPlanet, targetLabel]() {
+				if(isPlanet && targetPlanet)
 				{
-					GameData::GetPolitics().BribePlanet(planet, true);
-					SetMessage(gov->GetPlanetBribeAcceptanceHail());
+					GameData::GetPolitics().BribePlanet(targetPlanet, true);
+					if(auto alive = weakSelf.lock())
+						static_cast<HailPanel *>(alive.get())->SetMessage(gov->GetPlanetBribeAcceptanceHail());
 				}
-				else if(ship)
+				else
 				{
-					bribed = gov;
 					GameData::GetPolitics().Bribe(gov);
-					SetMessage(gov->GetShipBribeAcceptanceHail());
+					if(auto alive = weakSelf.lock())
+					{
+						auto *self = static_cast<HailPanel *>(alive.get());
+						self->bribed = gov;
+						if(self->bribeCallback)
+							self->bribeCallback(gov);
+						self->SetMessage(gov->GetShipBribeAcceptanceHail());
+					}
 				}
-				AegisPlatinum::ConsumeDaily(player, "aegis: diplomatic");
-				uiRef.Push(DialogPanel::Info(AegisPlatinum::DiplomaticReceipt(player, isPlanet, targetLabel)));
+				AegisPlatinum::ConsumeDaily(*playerPtr, "aegis: diplomatic");
+				uiPtr->Push(DialogPanel::Info(AegisPlatinum::DiplomaticReceipt(*playerPtr, isPlanet, targetLabel)));
 			});
 		return true;
 	}

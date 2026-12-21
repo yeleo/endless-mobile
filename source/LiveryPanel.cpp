@@ -147,6 +147,7 @@ void LiveryPanel::Draw()
 {
 	DrawBackdrop();
 	zones.clear();
+	ClearZones();
 
 	const Font &titleFont = FontSet::Get(18);
 	const Font &font = FontSet::Get(14);
@@ -174,9 +175,14 @@ void LiveryPanel::Draw()
 		Point(frame.Right() - 250., frame.Top() + 18.), dim);
 
 	// Left: live ship preview area.
-	double previewW = panelW * 0.36;
-	Point previewCenter(frame.Left() + 20. + previewW * 0.5, center.Y() - 10.);
-	Rectangle previewBox(previewCenter, Point(previewW, panelH - 130.));
+	double previewW = panelW * 0.34;
+	double footerReserve = 62.;
+	double contentTop = frame.Top() + 50.;
+	double contentBottom = frame.Bottom() - footerReserve;
+	double contentH = max(120., contentBottom - contentTop);
+	Point previewCenter(frame.Left() + 20. + previewW * 0.5, contentTop + contentH * 0.5 - 10.);
+	double previewH = max(100., contentH - 28.);
+	Rectangle previewBox(previewCenter, Point(previewW, previewH));
 	FillShader::Fill(previewBox, Color(0.03f, 0.05f, 0.09f, 1.f));
 	FillShader::Fill(Point(previewCenter.X(), previewBox.Top()), Point(previewW, 1.), border);
 	FillShader::Fill(Point(previewCenter.X(), previewBox.Bottom()), Point(previewW, 1.), border);
@@ -185,7 +191,7 @@ void LiveryPanel::Draw()
 	{
 		const Sprite *sprite = targetShip->GetSprite();
 		float maxDim = max(sprite->Width(), sprite->Height());
-		float zoom = maxDim > 0.f ? min(2.2f, static_cast<float>(previewW - 40.) / maxDim) : 1.f;
+		float zoom = maxDim > 0.f ? min(2.2f, static_cast<float>(min(previewW, previewH) - 40.) / maxDim) : 1.f;
 		const Swizzle *previewSwizzle = GetSwizzleByIndex(selectedSwizzle);
 		SpriteShader::Draw(sprite, previewCenter, zoom, previewSwizzle ? previewSwizzle : Swizzle::None());
 
@@ -203,15 +209,21 @@ void LiveryPanel::Draw()
 			Point(previewBox.Left() + 10., previewCenter.Y() - 8.), dim);
 	}
 
-	// Right: 29 swizzle palette grid (3 columns x 10 rows).
-	double gridLeft = previewBox.Right() + 20.;
-	double gridTop = frame.Top() + 56.;
-	double gridW = frame.Right() - gridLeft - 20.;
-	int cols = 3;
-	double cellGapX = 8.;
-	double cellGapY = 6.;
+	// Status text directly under preview box (never overlaps bottom buttons).
+	if(!statusMessage.empty())
+		font.Draw({statusMessage, {static_cast<int>(previewW), Alignment::LEFT, Truncate::BACK}},
+			Point(previewBox.Left(), previewBox.Bottom() + 6.), bright);
+
+	// Right: 29 swizzle palette grid (responsive columns & cell height).
+	double gridLeft = previewBox.Right() + 16.;
+	double gridTop = contentTop;
+	double gridW = frame.Right() - gridLeft - 16.;
+	int cols = (panelH < 500.) ? 5 : 3;
+	int rows = (SWIZZLE_COUNT + cols - 1) / cols;
+	double cellGapX = 6.;
+	double cellGapY = 5.;
 	double cellW = (gridW - cellGapX * (cols - 1)) / cols;
-	double cellH = 34.;
+	double cellH = min(34., max(22., (contentH - cellGapY * (rows - 1)) / rows));
 
 	for(int i = 0; i < SWIZZLE_COUNT; ++i)
 	{
@@ -225,23 +237,21 @@ void LiveryPanel::Draw()
 		if(active)
 			FillShader::Fill(Point(cellCenter.X(), cellRect.Bottom() - 1.), Point(cellW, 2.), bright);
 
-		Point swatchCenter(cellRect.Left() + 16., cellCenter.Y());
-		FillShader::Fill(Rectangle(swatchCenter, Point(16., 16.)), SWATCH_COLORS[i]);
+		double swatchSize = min(16., cellH - 8.);
+		Point swatchCenter(cellRect.Left() + swatchSize * 0.5 + 6., cellCenter.Y());
+		FillShader::Fill(Rectangle(swatchCenter, Point(swatchSize, swatchSize)), SWATCH_COLORS[i]);
 
-		font.Draw({SWIZZLE_LABELS[i], {static_cast<int>(cellW - 34.), Alignment::LEFT, Truncate::BACK}},
-			Point(cellRect.Left() + 30., cellCenter.Y() - 8.), active ? bright : dim);
+		font.Draw({SWIZZLE_LABELS[i], {static_cast<int>(cellW - swatchSize - 14.), Alignment::LEFT, Truncate::BACK}},
+			Point(cellRect.Left() + swatchSize + 10., cellCenter.Y() - 8.), active ? bright : dim);
 
 		zones.push_back({cellRect, i, 0});
+		AddZone(cellRect, [this, i]() { selectedSwizzle = i; statusMessage.clear(); });
 	}
 
-	// Bottom status text.
-	if(!statusMessage.empty())
-		font.Draw(statusMessage, Point(frame.Left() + 22., frame.Bottom() - 48.), bright);
-
 	// Bottom action buttons.
-	double btnY = frame.Bottom() - 32.;
+	double btnY = frame.Bottom() - 26.;
 	double btnH = 34.;
-	double btnW = 136.;
+	double btnW = min(136., (panelW - 40. - 36.) / 4.);
 	double btnGap = 12.;
 	double rightEdge = frame.Right() - 20.;
 
@@ -253,6 +263,16 @@ void LiveryPanel::Draw()
 		font.Draw({label, {static_cast<int>(btnW - 8.), Alignment::CENTER}},
 			Point(r.Left() + 4., btnY - 8.), bright);
 		zones.push_back({r, -1, action});
+		AddZone(r, [this, action]() {
+			if(action == 1)
+				ApplySwizzle(selectedSwizzle, false);
+			else if(action == 2)
+				ApplySwizzle(selectedSwizzle, true);
+			else if(action == 3)
+				ResetDefault();
+			else if(action == 4)
+				GetUI().Pop(this);
+		});
 	};
 
 	drawBtn("返回", rightEdge - btnW * 0.5, 4, false);
@@ -265,7 +285,7 @@ void LiveryPanel::Draw()
 
 bool LiveryPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress)
 {
-	if(key == SDLK_ESCAPE || key == 'l')
+	if(key == SDLK_ESCAPE || key == SDLK_AC_BACK || key == 'l')
 	{
 		GetUI().Pop(this);
 		return true;

@@ -292,7 +292,7 @@
     },
 
     playSfx: function (name, vol) {
-      if (isPaused || loopsPaused || !name || sfxVol <= 0 || masterVol <= 0) return;
+      if (isPaused || !name || sfxVol <= 0 || masterVol <= 0) return;
       var now = Date.now();
       if (lastSfxTime[name] && (now - lastSfxTime[name]) < SFX_THROTTLE_MS) return;
       lastSfxTime[name] = now;
@@ -337,7 +337,7 @@
       updateActiveLoopStat();
 
       var sdk = getMinigameSdk();
-      if (sdk) {
+      if (sdk && typeof sdk.createWebAudioContext !== 'function') {
         try {
           var ctx = sdk.createInnerAudioContext();
           ctx.loop = true;

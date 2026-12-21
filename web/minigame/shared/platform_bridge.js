@@ -353,18 +353,30 @@
       return Boolean(cfg.adUnitIds && Object.keys(cfg.adUnitIds).length > 0);
     }
 
+    let adInFlight = false;
+
     function showRewardedAd(slotId, onResult) {
+      let settled = false;
       const finish = (ok) => {
+        if (settled) return;
+        settled = true;
+        adInFlight = false;
         if (typeof onResult === "function") onResult(Boolean(ok));
       };
+      if (adInFlight) {
+        if (typeof onResult === "function") onResult(false);
+        return;
+      }
+      adInFlight = true;
       if (isMockAdEnabled()) {
         const slotName = AD_SLOT_NAMES[slotId] || String(slotId);
         const stats = ensureAdStats();
         if (stats) stats.calls.push({ slot: slotName, slotId, ts: Date.now() });
+        const delayMs = Number((typeof globalThis !== "undefined" && globalThis.__esMockAdDelayMs) || 150);
         setTimeout(() => {
           if (stats) stats.granted += 1;
           finish(true);
-        }, 150);
+        }, delayMs);
         return;
       }
       if (!sdk || typeof sdk.createRewardedVideoAd !== "function") {
@@ -381,17 +393,26 @@
         ad = sdk.createRewardedVideoAd({ adUnitId });
         adCache.set(adUnitId, ad);
       }
-      const onClose = (res) => {
+      const cleanup = () => {
         if (typeof ad.offClose === "function") ad.offClose(onClose);
+        if (typeof ad.offError === "function") ad.offError(onError);
+      };
+      const onClose = (res) => {
+        cleanup();
         const completed = !res || res.isEnded === true;
         finish(completed);
       };
+      const onError = () => {
+        cleanup();
+        finish(false);
+      };
       ad.onClose(onClose);
+      if (typeof ad.onError === "function") ad.onError(onError);
       ad.show().catch(() => {
         ad.load()
           .then(() => ad.show())
           .catch(() => {
-            if (typeof ad.offClose === "function") ad.offClose(onClose);
+            cleanup();
             finish(false);
           });
       });

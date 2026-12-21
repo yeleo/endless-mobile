@@ -419,6 +419,24 @@ vector<pair<string, string>> ImageSet::MissingRemoteFrames() const
 
 
 
+vector<string> ImageSet::AllRemoteFramePaths() const
+{
+	vector<string> result;
+	auto Collect = [&](const vector<filesystem::path> &vec) {
+		for(const auto &p : vec)
+		{
+			string key = p.generic_string();
+			if(remoteUrls.contains(key))
+				result.push_back(std::move(key));
+		}
+	};
+	Collect(paths[0]);
+	Collect(paths[2]);
+	return result;
+}
+
+
+
 bool ImageSet::AllFramesLocal() const
 {
 	error_code ec;

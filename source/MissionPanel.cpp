@@ -480,6 +480,16 @@ bool MissionPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, 
 	}
 	else if((key == 'R' || (key == 'r' && (mod & KMOD_SHIFT))) && PlatformMonetization::IsAvailable())
 	{
+		if(!player.GetPlanet() || !player.GetPlanet()->GetPort().HasService(Port::ServicesType::JobBoard))
+		{
+			GetUI().Push(DialogPanel::Info("【星穹白金特勤】\n请在停靠有委托板的星港后再接入密使专单。"));
+			return true;
+		}
+		if(player.Cargo().Free() <= 0 && player.Cargo().BunksFree() <= 0)
+		{
+			GetUI().Push(DialogPanel::Info("【星穹白金特勤】\n当前舰队已无剩余货舱与客舱空间，请先腾出舱容后再接入密使专单。"));
+			return true;
+		}
 		if(!AegisPlatinum::CanUseDaily(player, "aegis: vip", AegisPlatinum::VIP_DAILY_LIMIT))
 		{
 			GetUI().Push(DialogPanel::Info("【星穹白金特勤】\n今日密使专单配额已用尽（5/5），请明日再来核验暗号。"));
@@ -489,19 +499,27 @@ bool MissionPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, 
 		string briefing = "【星穹白金特勤 · 密使专单】\n检测到您的剩余舱容可接入高优先级加急渠道（今日剩余 "
 			+ to_string(rem) + " / " + to_string(AegisPlatinum::VIP_DAILY_LIMIT)
 			+ " 次）。\n\n本次星网调度费由「星网财团 15 秒全息赞助」代付，核验后将立即在委托板置顶 1–2 条高薪满载专单。是否接入？";
-		AegisPlatinum::RequestService(GetUI(), PlatformMonetization::AdSlot::VIP_CONTRACT, briefing, "",
-			[this]() {
+		UI *uiPtr = &GetUI();
+		PlayerInfo *playerPtr = &player;
+		weak_ptr<Panel> weakSelf = AegisPlatinum::FindWeakPanel(*uiPtr, this);
+		AegisPlatinum::RequestService(*uiPtr, PlatformMonetization::AdSlot::VIP_CONTRACT, briefing, "",
+			[weakSelf, playerPtr, uiPtr]() {
 				string summary;
-				int count = AegisPlatinum::DispatchVipContracts(player, summary);
+				int count = AegisPlatinum::DispatchVipContracts(*playerPtr, summary);
+				playerPtr->Save();
 				if(count > 0)
 				{
-					availableIt = available.begin();
-					acceptedIt = accepted.end();
-					availableScroll = 0;
-					SetSelectedScrollAndCenter();
+					if(auto alive = weakSelf.lock())
+					{
+						auto *self = static_cast<MissionPanel *>(alive.get());
+						self->availableIt = self->available.begin();
+						self->acceptedIt = self->accepted.end();
+						self->availableScroll = 0;
+						self->SetSelectedScrollAndCenter();
+					}
 				}
 				if(!summary.empty())
-					GetUI().Push(DialogPanel::Info(summary));
+					uiPtr->Push(DialogPanel::Info(summary));
 			});
 		return true;
 	}
@@ -1129,7 +1147,9 @@ void MissionPanel::DrawMissionInfo()
 	info.SetString("bunks free", Format::SimplePluralization(player.Cargo().BunksFree(), "bunk"));
 
 	info.SetString("today", player.GetDate().ToString());
-	if(PlatformMonetization::IsAvailable())
+	if(PlatformMonetization::IsAvailable() && player.GetPlanet()
+		&& player.GetPlanet()->GetPort().HasService(Port::ServicesType::JobBoard)
+		&& (player.Cargo().Free() > 0 || player.Cargo().BunksFree() > 0))
 		info.SetCondition("has ad service");
 
 	missionInterface->Draw(info, this);

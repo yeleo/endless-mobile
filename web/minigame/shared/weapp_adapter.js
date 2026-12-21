@@ -77,6 +77,35 @@
   g.innerWidth = sysInfo.windowWidth;
   g.innerHeight = sysInfo.windowHeight;
   g.devicePixelRatio = sysInfo.pixelRatio;
+  g.scrollX = 0;
+  g.scrollY = 0;
+  g.pageXOffset = 0;
+  g.pageYOffset = 0;
+  g.screen = {
+    width: sysInfo.screenWidth,
+    height: sysInfo.screenHeight,
+    availWidth: sysInfo.screenWidth,
+    availHeight: sysInfo.screenHeight,
+    colorDepth: 24,
+    pixelDepth: 24
+  };
+  if (typeof g.performance === 'undefined' || typeof g.performance.now !== 'function') {
+    var wxPerf = (sdk && typeof sdk.getPerformance === 'function') ? sdk.getPerformance() : null;
+    if (wxPerf && typeof wxPerf.now === 'function') {
+      g.performance = wxPerf;
+    } else {
+      var perfStart = Date.now();
+      g.performance = { now: function () { return Date.now() - perfStart; } };
+    }
+  }
+  if (typeof g.requestAnimationFrame !== 'function') {
+    g.requestAnimationFrame = function (cb) {
+      return setTimeout(function () { cb(g.performance.now()); }, 16);
+    };
+  }
+  if (typeof g.cancelAnimationFrame !== 'function') {
+    g.cancelAnimationFrame = function (id) { clearTimeout(id); };
+  }
 
   // 5. Patch main screen canvas
   var winEvents = createEventTarget();
@@ -125,16 +154,39 @@
   // Eagerly create and bind the single main screen canvas
   if (sdk && typeof sdk.createCanvas === 'function') {
     var c = getMainCanvas();
+    var normalizeTouches = function (list) {
+      if (!list || !list.length) return [];
+      var out = [];
+      for (var i = 0; i < list.length; i++) {
+        var t = list[i] || {};
+        var cx = typeof t.clientX === 'number' ? t.clientX : (typeof t.x === 'number' ? t.x : 0);
+        var cy = typeof t.clientY === 'number' ? t.clientY : (typeof t.y === 'number' ? t.y : 0);
+        out.push({
+          identifier: typeof t.identifier === 'number' ? t.identifier : i,
+          clientX: cx,
+          clientY: cy,
+          pageX: typeof t.pageX === 'number' ? t.pageX : cx,
+          pageY: typeof t.pageY === 'number' ? t.pageY : cy,
+          screenX: typeof t.screenX === 'number' ? t.screenX : cx,
+          screenY: typeof t.screenY === 'number' ? t.screenY : cy,
+          force: typeof t.force === 'number' ? t.force : 1,
+          target: c
+        });
+      }
+      return out;
+    };
     var bindTouch = function (wxFn, domType) {
       if (typeof sdk[wxFn] !== 'function') return;
       sdk[wxFn](function (e) {
+        var touches = normalizeTouches(e && e.touches);
+        var changed = normalizeTouches(e && e.changedTouches);
         c.dispatchEvent({
           type: domType,
           target: c,
           currentTarget: c,
-          touches: (e && e.touches) || [],
-          targetTouches: (e && e.touches) || [],
-          changedTouches: (e && e.changedTouches) || [],
+          touches: touches,
+          targetTouches: touches,
+          changedTouches: changed,
           timeStamp: (e && e.timeStamp) || Date.now(),
           preventDefault: function () {},
           stopPropagation: function () {}
@@ -145,6 +197,25 @@
     bindTouch('onTouchMove', 'touchmove');
     bindTouch('onTouchEnd', 'touchend');
     bindTouch('onTouchCancel', 'touchcancel');
+    if (typeof sdk.onWindowResize === 'function') {
+      sdk.onWindowResize(function (res) {
+        var w = (res && res.windowWidth) || sysInfo.windowWidth;
+        var h = (res && res.windowHeight) || sysInfo.windowHeight;
+        sysInfo.windowWidth = w;
+        sysInfo.windowHeight = h;
+        g.innerWidth = w;
+        g.innerHeight = h;
+        g.screen.width = w;
+        g.screen.height = h;
+        g.screen.availWidth = w;
+        g.screen.availHeight = h;
+        c.clientWidth = w;
+        c.clientHeight = h;
+        c.width = Math.round(w * sysInfo.pixelRatio);
+        c.height = Math.round(h * sysInfo.pixelRatio);
+        g.dispatchEvent({ type: 'resize', target: g });
+      });
+    }
   }
 
   g.__esMainCanvas = getMainCanvas();
@@ -173,6 +244,7 @@
     g.document = {
       readyState: 'complete',
       visibilityState: 'visible',
+      hidden: false,
       pointerLockElement: null,
       fullscreenElement: null,
       body: dummyEl('BODY'),

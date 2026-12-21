@@ -248,7 +248,7 @@ void ShipyardPanel::DrawButtons()
 	buttonZones.clear();
 
 	// Row 0 (free hangar livery dock)
-	DrawButton("涂装",
+	DrawButton("涂装[_V]",
 		Rectangle(Point(buttonCenterX, rowBaseY + rowOffsetY * -1),
 			Point(BUTTON_WIDTH * 3 + BUTTON_COL_PAD * 2, BUTTON_HEIGHT)),
 		!player.Ships().empty(), hoverButton == 'v', 'v');

@@ -15,24 +15,39 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "AegisPlatinum.h"
 
+#include "audio/Audio.h"
 #include "CargoHold.h"
+#include "Color.h"
 #include "ConditionsStore.h"
 #include "DataFile.h"
+#include "Date.h"
 #include "DialogPanel.h"
 #include "DistanceMap.h"
+#include "shader/FillShader.h"
 #include "Files.h"
+#include "GameData.h"
 #include "Government.h"
 #include "Mission.h"
+#include "Panel.h"
 #include "Planet.h"
 #include "PlayerInfo.h"
 #include "Random.h"
+#include "Screen.h"
 #include "Ship.h"
+#include "ShipEvent.h"
+#include "StartConditions.h"
 #include "System.h"
 #include "UI.h"
+#include "text/Alignment.h"
 #include "text/DisplayLabel.h"
+#include "text/DisplayText.h"
+#include "text/Font.h"
+#include "text/FontSet.h"
 #include "text/Format.h"
+#include "text/Truncate.h"
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <ctime>
 #include <set>
@@ -42,6 +57,72 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 using namespace std;
 
 namespace {
+	bool g_adInFlight = false;
+
+	// Non-interruptible modal panel pushed while a rewarded ad is in flight.
+	// Pauses audio, blocks all input, freezes underlying panels & engine step,
+	// and enforces a 60-second safety timeout in case the host SDK drops a callback.
+	class AdPendingPanel : public Panel {
+	public:
+		AdPendingPanel()
+			: startTime(chrono::steady_clock::now())
+		{
+			SetInterruptible(false);
+			Audio::Pause();
+		}
+
+		~AdPendingPanel() override
+		{
+			Audio::Resume();
+		}
+
+		void Dismiss()
+		{
+			if(dismissed)
+				return;
+			dismissed = true;
+			g_adInFlight = false;
+			if(auto *ui = &GetUI())
+				ui->Pop(this);
+		}
+
+		void Step() override
+		{
+			if(dismissed)
+				return;
+			auto elapsed = chrono::duration_cast<chrono::seconds>(
+				chrono::steady_clock::now() - startTime).count();
+			if(elapsed >= 60)
+			{
+				dismissed = true;
+				g_adInFlight = false;
+				UI &ui = GetUI();
+				ui.Pop(this);
+				ui.Push(DialogPanel::Info("【星穹白金特勤】\n星网赞助信道响应超时，已自动解除锁定并取消本次调度。"));
+			}
+		}
+
+		void Draw() override
+		{
+			FillShader::Fill(Point(0., 0.), Point(Screen::Width(), Screen::Height()), Color(0.f, 0.f, 0.f, 0.65f));
+			const Font &font = FontSet::Get(16);
+			const string text = "星网全息赞助信道连接中，请稍候…";
+			font.Draw({text, {420, Alignment::CENTER, Truncate::NONE}}, Point(-210., -10.), Color(1.f, 0.92f, 0.72f, 1.f));
+		}
+
+		bool KeyDown(SDL_Keycode, Uint16, const Command &, bool) override { return true; }
+		bool Click(int, int, MouseButton, int) override { return true; }
+		bool Drag(double, double) override { return true; }
+		bool Release(int, int, MouseButton) override { return true; }
+		bool Scroll(double, double) override { return true; }
+		bool FingerDown(int, int, int) override { return true; }
+		bool FingerMove(int, int, int) override { return true; }
+		bool FingerUp(int, int, int) override { return true; }
+
+	private:
+		chrono::steady_clock::time_point startTime;
+		bool dismissed = false;
+	};
 	string EscapeDataString(const string &input)
 	{
 		string out;
@@ -187,11 +268,13 @@ namespace {
 		string sysLabel = EscapeDataString(FriendlySystemLabel(dest->GetSystem()));
 		string destTrueName = dest->TrueName();
 		int deadlineDays = max(12, jumps * 4 + 8);
+		Date deadline = player.GetDate() + deadlineDays;
 		string payStr = Format::CreditString(payout, false);
 
 		ostringstream oss;
-		oss << "mission \"Aegis VIP " << labelTag << "\"\n";
+		oss << "mission \"Aegis VIP Cargo\"\n";
 		oss << "\tjob\n";
+		oss << "\trepeat\n";
 		if(isCargo)
 		{
 			oss << "\tname \"【白金专单】特快加密货运（" << amount << "吨）\"\n";
@@ -207,7 +290,7 @@ namespace {
 			oss << "\tpassengers " << amount << "\n";
 		}
 		oss << "\tdestination \"" << destTrueName << "\"\n";
-		oss << "\tdeadline " << deadlineDays << "\n";
+		oss << "\tdeadline " << deadline.Day() << " " << deadline.Month() << " " << deadline.Year() << "\n";
 		oss << "\ton complete\n";
 		oss << "\t\tpayment " << payout << "\n";
 		oss << "\t\tdialog \"密使暗号核验通过，白金加急结算款 " << payStr << " 已即时汇入您的账户。\"\n";
@@ -316,9 +399,20 @@ namespace AegisPlatinum
 		const string &briefing, const string &receipt,
 		function<void()> onGranted)
 	{
+		if(g_adInFlight)
+			return;
 		UI *uiPtr = &ui;
 		ui.Push(DialogPanel::CallFunctionIfOk([uiPtr, slot, receipt, onGranted = std::move(onGranted)]() mutable {
-			PlatformMonetization::ShowRewardedAd(slot, [uiPtr, receipt, onGranted = std::move(onGranted)](bool ok) mutable {
+			if(g_adInFlight)
+				return;
+			g_adInFlight = true;
+			auto pending = make_shared<AdPendingPanel>();
+			uiPtr->Push(pending);
+			weak_ptr<AdPendingPanel> weakPending = pending;
+			PlatformMonetization::ShowRewardedAd(slot, [uiPtr, weakPending, receipt, onGranted = std::move(onGranted)](bool ok) mutable {
+				g_adInFlight = false;
+				if(auto alive = weakPending.lock())
+					alive->Dismiss();
 				if(!ok)
 				{
 					uiPtr->Push(DialogPanel::Info("【星穹白金特勤】\n星网赞助信道中断，本次特勤调度已取消。"));
@@ -331,6 +425,18 @@ namespace AegisPlatinum
 					uiPtr->Push(DialogPanel::Info(receipt));
 			});
 		}, briefing, 1));
+	}
+
+
+
+	weak_ptr<Panel> FindWeakPanel(const UI &ui, const Panel *self)
+	{
+		if(!self)
+			return {};
+		for(const auto &p : ui.Stack())
+			if(p.get() == self)
+				return p;
+		return {};
 	}
 
 
@@ -354,6 +460,12 @@ namespace AegisPlatinum
 		int created = 0;
 		ostringstream summary;
 		summary << "【白金密使暗号核验通过】\n";
+
+		if(freeCargo <= 0 && freeBunks <= 0)
+		{
+			outSummary = "【星穹白金特勤】\n当前舰队已无剩余货舱与客舱空间，请先腾出舱容后再接入密使专单。";
+			return 0;
+		}
 
 		bool hasAny = !preferred.empty() || !nearby.empty();
 		if(!hasAny)
@@ -396,17 +508,18 @@ namespace AegisPlatinum
 			}
 		}
 
-		// Fallback if both cargo and bunks are tiny (starter ship or full hold).
+		// Fallback if both cargo and bunks are tiny (starter ship with small positive space).
 		if(created == 0)
 		{
 			auto [dest, jumps] = pickTarget(0);
-			int tons = max(5, freeCargo);
+			bool isCargoFallback = (freeCargo > 0);
+			int amount = isCargoFallback ? freeCargo : freeBunks;
 			int64_t payout = static_cast<int64_t>((18000 + 12000 * jumps) * 1.65);
-			if(CreateVipJob(player, dest, jumps, true, tons, payout, "E" + to_string(Random::Int(9999))))
+			if(CreateVipJob(player, dest, jumps, isCargoFallback, amount, payout, "E" + to_string(Random::Int(9999))))
 			{
 				++created;
-				summary << "• 已置顶加急密函：" << tons << " 吨 → " << FriendlyPlanetLabel(dest)
-					<< "（" << Format::CreditString(payout) << "）\n";
+				summary << "• 已置顶加急密函：" << amount << (isCargoFallback ? " 吨 → " : " 人 → ")
+					<< FriendlyPlanetLabel(dest) << "（" << Format::CreditString(payout) << "）\n";
 			}
 		}
 
@@ -430,13 +543,29 @@ namespace AegisPlatinum
 
 		if(towToNearestPlanet)
 		{
-			const Planet *safePlanet = FindNearestFriendlyPlanet(player, player.GetSystem());
+			const System *origin = player.GetSystem();
+			const Planet *safePlanet = FindNearestFriendlyPort(player, origin);
+			if(!safePlanet || !safePlanet->GetSystem())
+				safePlanet = &player.StartData().GetPlanet();
 			if(safePlanet && safePlanet->GetSystem())
 			{
-				player.SetSystem(*safePlanet->GetSystem());
+				const System *destSys = safePlanet->GetSystem();
+				player.SetSystem(*destSys);
 				player.SetPlanet(safePlanet);
+				flagship->SetSystem(destSys);
+				flagship->SetPlanet(safePlanet);
+				for(const auto &s : player.Ships())
+				{
+					if(!s || s.get() == flagship || s->IsParked() || s->IsDestroyed() || s->CanBeCarried())
+						continue;
+					if(origin && s->GetSystem() == origin)
+					{
+						s->SetSystem(destSys);
+						s->SetPlanet(safePlanet);
+					}
+				}
 				outReceipt = "【星穹创伤小组 · 脱离回执】\n武装突击艇已成功突破火线，将旗舰及全舱货物安全拖回 "
-					+ FriendlyPlanetLabel(safePlanet) + "（" + FriendlySystemLabel(safePlanet->GetSystem())
+					+ FriendlyPlanetLabel(safePlanet) + "（" + FriendlySystemLabel(destSys)
 					+ "）。船体应急修复完毕，请立即前往整备库检修。";
 				return true;
 			}
@@ -515,11 +644,41 @@ namespace AegisPlatinum
 			return false;
 
 		if(!ship->IsYours())
-			player.CaptureShip(ship);
+		{
+			if(const Government *gov = ship->GetGovernment())
+				gov->Offend(ShipEvent::CAPTURE, ship->CrewValue());
+			if(shared_ptr<Ship> you = player.FlagshipPtr())
+			{
+				ship->WasCaptured(you);
+				player.CaptureShip(ship);
+				for(const Ship::Bay &bay : ship->Bays())
+				{
+					if(bay.ship)
+					{
+						player.CaptureShip(bay.ship);
+					}
+				}
+			}
+			else
+				player.CaptureShip(ship);
+		}
+		// Clear disabled state before parking, because PlayerInfo::ParkShip
+		// forces isParked &= !ship->IsDisabled().
+		ship->ApplyPlatinumRescue(0.35, 0., 0.);
 		if(dest->GetSystem())
 			ship->SetSystem(dest->GetSystem());
 		ship->SetPlanet(dest);
+		for(const Ship::Bay &bay : ship->Bays())
+		{
+			if(bay.ship)
+			{
+				if(dest->GetSystem())
+					bay.ship->SetSystem(dest->GetSystem());
+				bay.ship->SetPlanet(dest);
+			}
+		}
 		player.ParkShip(ship.get(), true);
+		ship->RemoveFromEngine();
 		ConsumeDaily(player, "aegis: salvage");
 
 		int rem = DailyRemaining(player, "aegis: salvage", SALVAGE_TUG_DAILY_LIMIT);
@@ -569,12 +728,13 @@ namespace AegisPlatinum
 			return false;
 
 		if(selectedShip && selectedShip != player.Flagship() && !selectedShip->CanBeCarried()
+			&& selectedShip->IsParked()
 			&& (selectedShip->GetPlanet() != here || (hereSys && selectedShip->GetSystem() != hereSys)))
 			return true;
 
 		for(const auto &[p, hold] : player.PlanetaryStorage())
 		{
-			if(p && p != here && (!hold.Outfits().empty() || !hold.Commodities().empty()))
+			if(p && p != here && !hold.IsEmpty())
 				return true;
 		}
 		return false;
@@ -588,6 +748,7 @@ namespace AegisPlatinum
 		const System *hereSys = player.GetSystem();
 		int rem = DailyRemaining(player, "aegis: logistics", HYPER_LOGISTICS_DAILY_LIMIT);
 		bool hasRemoteShip = selectedShip && selectedShip != player.Flagship() && !selectedShip->CanBeCarried()
+			&& selectedShip->IsParked()
 			&& (selectedShip->GetPlanet() != here || (hereSys && selectedShip->GetSystem() != hereSys));
 
 		if(hasRemoteShip)
@@ -621,15 +782,17 @@ namespace AegisPlatinum
 		int movedItems = 0;
 
 		bool hasRemoteShip = selectedShip && selectedShip != player.Flagship() && !selectedShip->CanBeCarried()
+			&& selectedShip->IsParked()
 			&& (selectedShip->GetPlanet() != here || (hereSys && selectedShip->GetSystem() != hereSys));
+
+		const Planet *srcPlanet = hasRemoteShip ? selectedShip->GetPlanet() : nullptr;
+		const System *srcSys = hasRemoteShip ? selectedShip->GetSystem() : nullptr;
 
 		if(hasRemoteShip)
 		{
-			const Planet *srcPlanet = selectedShip->GetPlanet();
-			const System *srcSys = selectedShip->GetSystem();
 			for(const auto &s : player.Ships())
 			{
-				if(!s || s.get() == player.Flagship() || s->CanBeCarried())
+				if(!s || s.get() == player.Flagship() || s->CanBeCarried() || !s->IsParked())
 					continue;
 				bool sameRemote = (s.get() == selectedShip)
 					|| (srcPlanet && s->GetPlanet() == srcPlanet)
@@ -639,22 +802,31 @@ namespace AegisPlatinum
 					s->SetPlanet(here);
 					if(hereSys)
 						s->SetSystem(hereSys);
+					for(const Ship::Bay &bay : s->Bays())
+					{
+						if(bay.ship)
+						{
+							bay.ship->SetPlanet(here);
+							if(hereSys)
+								bay.ship->SetSystem(hereSys);
+						}
+					}
 					++movedShips;
 				}
 			}
 		}
 
 		// Also migrate remote planetary storage if no specific remote ship was selected,
-		// or from the selected ship's origin port.
+		// or from the selected ship's original port (srcPlanet captured before moving).
 		CargoHold &dstHold = player.StorageAt(here);
 		vector<const Planet *> srcPlanets;
 		for(const auto &[p, hold] : player.PlanetaryStorage())
 		{
 			if(!p || p == here)
 				continue;
-			if(hasRemoteShip && selectedShip->GetPlanet() && p != selectedShip->GetPlanet())
+			if(hasRemoteShip && srcPlanet && p != srcPlanet)
 				continue;
-			if(!hold.Outfits().empty() || !hold.Commodities().empty())
+			if(!hold.IsEmpty())
 				srcPlanets.push_back(p);
 		}
 		for(const Planet *p : srcPlanets)
@@ -677,6 +849,9 @@ namespace AegisPlatinum
 				}
 			}
 		}
+
+		if(movedShips > 0 || movedItems > 0)
+			player.UpdateCargoCapacities();
 
 		ConsumeDaily(player, "aegis: logistics");
 		int rem = DailyRemaining(player, "aegis: logistics", HYPER_LOGISTICS_DAILY_LIMIT);

@@ -402,6 +402,7 @@ public:
 	void Restore();
 	void ApplyPlatinumRescue(double hullFraction, double shieldFraction, double minFuel);
 	void AddEmergencyFuel(double minFuel);
+	void RemoveFromEngine();
 	bool IsDamaged() const;
 	// Recharge and repair this ship (e.g. because it has landed).
 	void Recharge(int rechargeType = Port::RechargeType::All, bool hireCrew = true);

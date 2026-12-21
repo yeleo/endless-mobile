@@ -90,7 +90,7 @@ void MainPanel::Step()
 
 	// PLATINUM_RESCUE (A): Intercept flagship destruction once per sortie
 	// before the death loop finishes, offering Trauma Team extraction.
-	if(isActive && !platinumRescueOffered && PlatformMonetization::IsAvailable())
+	if(isActive && !platinumRescueOffered && !player.IsDead() && PlatformMonetization::IsAvailable())
 	{
 		Ship *flagship = player.Flagship();
 		if(flagship && flagship->IsDestroyed())
@@ -98,13 +98,26 @@ void MainPanel::Step()
 			platinumRescueOffered = true;
 			isActive = false;
 			string briefing = "【星穹创伤小组 · 白金急救拦截】\n检测到白金信标危急——武装突击艇已锁定您的坐标。\n\n接入星网财团 15 秒全息赞助信道（免除 50 万信用点紧急出勤费），3 秒内强行跃入战区带您及全舱货物脱离至最近友好星港？";
-			AegisPlatinum::RequestService(GetUI(), PlatformMonetization::AdSlot::PLATINUM_RESCUE,
+			UI *uiPtr = &GetUI();
+			PlayerInfo *playerPtr = &player;
+			weak_ptr<Panel> weakSelf = AegisPlatinum::FindWeakPanel(*uiPtr, this);
+			AegisPlatinum::RequestService(*uiPtr, PlatformMonetization::AdSlot::PLATINUM_RESCUE,
 				briefing, "",
-				[this]() {
+				[weakSelf, playerPtr, uiPtr]() {
 					string receipt;
-					AegisPlatinum::ExecutePlatinumRescue(player, true, receipt);
+					if(AegisPlatinum::ExecutePlatinumRescue(*playerPtr, true, receipt))
+					{
+						if(auto alive = weakSelf.lock())
+						{
+							auto *self = static_cast<MainPanel *>(alive.get());
+							Ship *fs = playerPtr->Flagship();
+							self->eventQueue.remove_if([fs](const ShipEvent &ev) {
+								return (ev.Type() & ShipEvent::DESTROY) && fs && ev.Target().get() == fs;
+							});
+						}
+					}
 					if(!receipt.empty())
-						GetUI().Push(DialogPanel::Info(receipt));
+						uiPtr->Push(DialogPanel::Info(receipt));
 				});
 		}
 	}
@@ -846,17 +859,19 @@ bool MainPanel::ShowHelp(bool force)
 	}
 	else if(flagship->IsDisabled())
 	{
-		if(PlatformMonetization::IsAvailable() && !platinumRescueOffered)
+		if(PlatformMonetization::IsAvailable() && !platinumRescueOffered && !player.IsDead())
 		{
 			platinumRescueOffered = true;
 			string briefing = "【星穹创伤小组 · 现场抢修】\n检测到旗舰瘫痪失去动力。接入星网赞助信道，派遣无人机原地焊补至 35% 船体并重启反应堆？";
-			AegisPlatinum::RequestService(GetUI(), PlatformMonetization::AdSlot::PLATINUM_RESCUE,
+			UI *uiPtr = &GetUI();
+			PlayerInfo *playerPtr = &player;
+			AegisPlatinum::RequestService(*uiPtr, PlatformMonetization::AdSlot::PLATINUM_RESCUE,
 				briefing, "",
-				[this]() {
+				[playerPtr, uiPtr]() {
 					string receipt;
-					AegisPlatinum::ExecutePlatinumRescue(player, false, receipt);
+					AegisPlatinum::ExecutePlatinumRescue(*playerPtr, false, receipt);
 					if(!receipt.empty())
-						GetUI().Push(DialogPanel::Info(receipt));
+						uiPtr->Push(DialogPanel::Info(receipt));
 				});
 			return true;
 		}
@@ -868,17 +883,19 @@ bool MainPanel::ShowHelp(bool force)
 	bool canRefuel = player.GetSystem()->HasFuelFor(*flagship);
 	if(!flagship->IsHyperspacing() && !flagship->JumpsRemaining() && !canRefuel)
 	{
-		if(PlatformMonetization::IsAvailable() && !platinumRescueOffered)
+		if(PlatformMonetization::IsAvailable() && !platinumRescueOffered && !player.IsDead())
 		{
 			platinumRescueOffered = true;
 			string briefing = "【星穹白金特勤 · 应急燃料空投】\n检测到旗舰燃料耗尽且当前星系无法补给。接入星网赞助信道，立即空投至少 1 跳所需应急跃迁燃料？";
-			AegisPlatinum::RequestService(GetUI(), PlatformMonetization::AdSlot::PLATINUM_RESCUE,
+			UI *uiPtr = &GetUI();
+			PlayerInfo *playerPtr = &player;
+			AegisPlatinum::RequestService(*uiPtr, PlatformMonetization::AdSlot::PLATINUM_RESCUE,
 				briefing, "",
-				[this]() {
+				[playerPtr, uiPtr]() {
 					string receipt;
-					AegisPlatinum::ExecuteEmergencyRefuel(player, receipt);
+					AegisPlatinum::ExecuteEmergencyRefuel(*playerPtr, receipt);
 					if(!receipt.empty())
-						GetUI().Push(DialogPanel::Info(receipt));
+						uiPtr->Push(DialogPanel::Info(receipt));
 				});
 			return true;
 		}

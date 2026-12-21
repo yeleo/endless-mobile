@@ -286,7 +286,12 @@ def build_core(core_dir: Path, skip_font: bool) -> None:
         for f in sorted(zh_ui_src.rglob("*")):
             if not f.is_file():
                 continue
-            dst = core_ui_data / f.relative_to(zh_ui_src)
+            rel_ui = f.relative_to(zh_ui_src)
+            # intel_guides.txt is parsed separately by IntelPanel, not UniverseObjects.
+            if rel_ui.name == "intel_guides.txt":
+                copy_data_txt_stripped(f, core_dir / "intel_guides.txt")
+                continue
+            dst = core_ui_data / rel_ui
             if f.suffix.lower() == ".txt":
                 copy_data_txt_stripped(f, dst)
             else:
@@ -507,11 +512,11 @@ def main() -> int:
     core_dir = out_dir / "core"
     cdn_dir = out_dir / "cdn_assets"
 
-    if args.clean:
-        if core_dir.exists():
-            shutil.rmtree(core_dir)
-        if cdn_dir.exists():
-            shutil.rmtree(cdn_dir)
+    # Always clean core/ by default to prevent stale ghost files from leaking into core.tar.
+    if core_dir.exists():
+        shutil.rmtree(core_dir)
+    if args.clean and cdn_dir.exists():
+        shutil.rmtree(cdn_dir)
 
     core_dir.mkdir(parents=True, exist_ok=True)
     cdn_dir.mkdir(parents=True, exist_ok=True)
@@ -527,15 +532,22 @@ def main() -> int:
     core_pack_path = out_dir / "core.pack.br"
     print(f"[bundle] packing solid archive -> {core_pack_path}")
     pack_tar_bytes, pack_br_bytes, pack_method = build_core_pack_br(core_dir, core_pack_path)
-    # Also emit core.tar and core.tar.br for Nginx brotli_static transparent serving.
+    # Also emit core.tar, core.tar.gz, and core.tar.br for Nginx gzip_static/brotli_static serving.
     core_tar_path = out_dir / "core.tar"
+    core_tar_gz_path = out_dir / "core.tar.gz"
     core_tar_br_path = out_dir / "core.tar.br"
     with tarfile.open(core_tar_path, mode="w", format=tarfile.USTAR_FORMAT) as tf:
         for f in sorted(core_dir.rglob("*")):
             if f.is_file():
                 tf.add(f, arcname=f.relative_to(core_dir).as_posix(), recursive=False)
+    core_tar_gz_path.write_bytes(gzip.compress(core_tar_path.read_bytes(), compresslevel=9))
     if core_pack_path.is_file():
         shutil.copy2(core_pack_path, core_tar_br_path)
+    asset_index_path = out_dir / "asset_index.json"
+    if asset_index_path.is_file():
+        (out_dir / "asset_index.json.gz").write_bytes(
+            gzip.compress(asset_index_path.read_bytes(), compresslevel=9)
+        )
 
     def mb(b: int) -> str:
         return f"{b / (1024 * 1024):.3f} MB"

@@ -278,7 +278,7 @@ void BankPanel::Draw()
 	{
 		const Font &mFont = FontSet::Get(14);
 		string note = "白金债务冻结宽限生效中（余 " + to_string(moratoriumDays) + " 日）";
-		mFont.Draw(note, Point(MIN_X + 20., FIRST_Y + 260.), selected);
+		mFont.Draw(note, Point(MIN_X + 20., FIRST_Y + 235.), selected);
 	}
 	bankUi->Draw(info, this);
 }
@@ -310,7 +310,7 @@ bool BankPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 			"Borrow how many credits?"));
 		DoHelp("bank advanced");
 	}
-	else if(key == 'm' && PlatformMonetization::IsAvailable() && !player.Accounts().Mortgages().empty())
+	else if(key == 'f' && PlatformMonetization::IsAvailable() && !player.Accounts().Mortgages().empty())
 	{
 		if(!AegisPlatinum::CanUseDaily(player, "aegis: moratorium", AegisPlatinum::MORATORIUM_DAILY_LIMIT))
 		{
@@ -319,9 +319,11 @@ bool BankPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 		}
 		string briefing = "【星穹白金私人银行家 · 债务冻结顾问】\n可为您名下全部贷款申请 15 日免息冻结宽限（期间跳过本息扣款与违约罚息）。\n\n本次顾问服务费由「星网财团 15 秒全息赞助」代付，是否立即接通私人银行家？";
 		string receipt = "【星穹白金私人银行家 · 确认回执】\n债务冻结协议已生效，未来 15 个星历日内暂停贷款利息累积与自动扣款。";
+		PlayerInfo *playerPtr = &player;
 		AegisPlatinum::RequestService(GetUI(), PlatformMonetization::AdSlot::BANK_MORATORIUM, briefing, receipt,
-			[this]() {
-				AegisPlatinum::ActivateMoratorium(player, AegisPlatinum::MORATORIUM_DURATION_DAYS);
+			[playerPtr]() {
+				AegisPlatinum::ActivateMoratorium(*playerPtr, AegisPlatinum::MORATORIUM_DURATION_DAYS);
+				playerPtr->Save();
 			});
 	}
 	else if(key == 'a')

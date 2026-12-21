@@ -181,6 +181,16 @@ def main() -> int:
             shots.append(("01 Livery Dock (Free, Swizzle #6)", p1))
             print(f"[shot] {p1.name}")
 
+            # 1b. Verify LiveryPanel at small screen (854x480) has zero overlap
+            page.set_viewport_size({"width": 854, "height": 480})
+            wait_frames(page, 6, 400)
+            p1_small = out_dir / "01b_livery_854x480.png"
+            page.screenshot(path=str(p1_small))
+            shots.append(("01b Livery Dock (854x480 responsive)", p1_small))
+            print(f"[shot] {p1_small.name}")
+            page.set_viewport_size({"width": 1280, "height": 600})
+            wait_frames(page, 6, 400)
+
             # Close Livery (l) & Leave Shipyard (l)
             press_key(page, "l", wait_ms=600)
             press_key(page, "l", wait_ms=900)
@@ -212,21 +222,27 @@ def main() -> int:
             page.mouse.click(1235, 575)  # 完成[D] button in bottom right
             wait_frames(page, 8, 800)
 
-            # 4. Bank Moratorium (click 银行[B] -> click 债务冻结 -> Enter confirm -> wait mock_ad -> close receipt)
+            # 4. Bank Moratorium with 2000ms delayed mock_ad to verify modal lock & single grant
+            page.evaluate("() => { window.__esMockAdDelayMs = 2000; }")
             click_ui(page, -400, 69, wait_ms=900)
             press_key(page, "Enter", wait_ms=500)  # Dismiss first-time Bank help
-            click_ui(page, 40, 214, wait_ms=800)  # 债务冻结 button
-            press_key(page, "Enter", wait_ms=1400)
+            click_ui(page, 40, 214, wait_ms=800)  # 债务冻结 button (key 'f')
+            press_key(page, "Enter", wait_ms=250)  # Confirm -> AdPendingPanel active for 2000ms
+            # Spam Esc & clicks during active 2000ms ad lock: must NOT dismiss or double-grant!
+            press_key(page, "Escape", wait_ms=150)
+            click_ui(page, 40, 214, wait_ms=150)
+            press_key(page, "Escape", wait_ms=150)
+            page.wait_for_timeout(1900)  # Wait for 2000ms ad callback to finish & pop AdPendingPanel
             press_key(page, "Enter", wait_ms=700)  # Dismiss receipt so 15-day status is visible
             p4 = out_dir / "04_bank_moratorium.png"
             page.screenshot(path=str(p4))
-            shots.append(("04 Bank Moratorium (15 days active)", p4))
+            shots.append(("04 Bank Moratorium (15d, 2s ad lock)", p4))
             print(f"[shot] {p4.name}")
 
             ad_stats = page.evaluate("() => window.__esAdStats || { calls: [], granted: 0 }")
             print("[ad_stats]", json.dumps(ad_stats, ensure_ascii=False))
-            if ad_stats.get("granted", 0) < 2:
-                print(f"[warn] expected granted>=2, got {ad_stats}", file=sys.stderr)
+            if ad_stats.get("granted", 0) != 2:
+                print(f"[warn] expected exactly granted==2 (single grant per ad), got {ad_stats}", file=sys.stderr)
 
             browser.close()
     finally:

@@ -3268,6 +3268,12 @@ void Ship::ApplyPlatinumRescue(double hullFraction, double shieldFraction, doubl
 	explosionCount = 0;
 	explosionRate = 0;
 	UnmarkForRemoval();
+	UnpauseAnimation();
+	ClearStatusEffects();
+	shieldDelay = 0;
+	hullDelay = 0;
+	landingPlanet = nullptr;
+	hyperspaceSystem = nullptr;
 	levels.hull = max(levels.hull, MaxHull() * hullFraction);
 	levels.shields = max(levels.shields, MaxShields() * shieldFraction);
 	levels.energy = max(levels.energy, MaxEnergy() * 0.5);
@@ -3275,7 +3281,6 @@ void Ship::ApplyPlatinumRescue(double hullFraction, double shieldFraction, doubl
 	levels.fuel = min(MaxFuel(), max(levels.fuel, minFuel));
 	isDisabled = false;
 	neverDisabled = false;
-	// Clear any pending ion/slow/disruption effects by resetting disabled check.
 	isUsingJumpDrive = false;
 }
 
@@ -3284,6 +3289,13 @@ void Ship::ApplyPlatinumRescue(double hullFraction, double shieldFraction, doubl
 void Ship::AddEmergencyFuel(double minFuel)
 {
 	levels.fuel = min(MaxFuel(), max(levels.fuel, minFuel));
+}
+
+
+
+void Ship::RemoveFromEngine()
+{
+	MarkForRemoval();
 }
 
 

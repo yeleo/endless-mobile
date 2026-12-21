@@ -484,13 +484,28 @@ void Audio::Step(bool isFastForward)
 			});
 		}
 		else if(pauseCount <= 0)
-			pauseCount += pauseChangeCount;
+			pauseCount = 0;
 	}
 	pauseChangeCount = 0;
 
-	// If paused, hold loop state without emitting new one-shots or stopping paused loops.
+	// If paused, hold loop state without starting/stopping loops, but still allow
+	// non-looping UI click sounds inside dialogs/star map/boarding panels.
 	if(wasmLoopsPaused)
 	{
+		for(const auto &[sound, gain] : wasmFrameGains)
+		{
+			if(ResolveWasmLooping(sound) != 1)
+			{
+				EM_ASM({
+					var name = UTF8ToString($0);
+					var vol = $1;
+					var g = (typeof globalThis !== 'undefined') ? globalThis : ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+					if (g && g.__esAudioBridge && typeof g.__esAudioBridge.playSfx === 'function') {
+						g.__esAudioBridge.playSfx(name, vol);
+					}
+				}, sound->Name().c_str(), gain);
+			}
+		}
 		wasmFrameGains.clear();
 		return;
 	}

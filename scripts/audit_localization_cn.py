@@ -133,7 +133,7 @@ def iter_txt_files() -> list[tuple[str, Path]]:
     for p in sorted(list(ZH_UI_DIR.glob("*.txt")) + list(ZH_DATA_DIR.rglob("*.txt"))):
         files.append((p.relative_to(LOC_DIR).as_posix(), p))
     plugins_root = REPO_ROOT / "android/app/src/main/assets/endless-sky-data/plugins"
-    for plugin_name in ("no.more.mereti.mines", "too.many.asteroids"):
+    for plugin_name in ("no.more.mereti.mines", "too.many.asteroids", "compact_layout"):
         pdir = plugins_root / plugin_name
         if not pdir.is_dir():
             continue
@@ -145,6 +145,10 @@ def iter_txt_files() -> list[tuple[str, Path]]:
             mp = pdir / meta
             if mp.is_file():
                 files.append((f"plugins/{plugin_name}/{meta}", mp))
+    for cpp_name in ("AegisPlatinum.cpp", "LiveryPanel.cpp", "IntelPanel.cpp"):
+        cp = REPO_ROOT / "source" / cpp_name
+        if cp.is_file():
+            files.append((f"source/{cpp_name}", cp))
     return files
 
 
@@ -164,9 +168,14 @@ def check_game_title() -> list[str]:
 
     credits_txt = REPO_ROOT / "credits.txt"
     if credits_txt.is_file():
-        first_line = credits_txt.read_text(encoding="utf-8").splitlines()[0].strip()
+        credit_lines = credits_txt.read_text(encoding="utf-8").splitlines()
+        first_line = credit_lines[0].strip() if credit_lines else ""
         if "沧茫星穹" not in first_line:
             issues.append(f"credits.txt:1: expected 沧茫星穹 in welcome line, got {first_line!r}")
+        domain_re = re.compile(r"https?://|\b[a-z0-9-]+\.(?:com|org|net|io|github\.io|cn)\b", re.IGNORECASE)
+        for ln, raw in enumerate(credit_lines, 1):
+            if domain_re.search(raw):
+                issues.append(f"credits.txt:{ln}: bare domain/URL found: {raw.strip()[:80]!r}")
 
     hc = json.loads(HARDCODED_PATH.read_text(encoding="utf-8"))
     for idx, entry in enumerate(hc.get("entries", [])):
@@ -179,6 +188,8 @@ def check_game_title() -> list[str]:
         issues.append(f"hardcoded_zh.json: expected >=4 GameWindow.cpp entries for 沧茫星穹, found {len(gw_entries)}")
 
     for rel, p in iter_txt_files():
+        if rel.endswith(".cpp"):
+            continue
         for ln, raw in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             if raw.lstrip().startswith("#"):
                 continue

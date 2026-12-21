@@ -105,11 +105,28 @@
       }
     }
 
+    onMemfsUnlinked(relPath) {
+      const normRel = relPath.startsWith('/') ? relPath : '/' + relPath;
+      this.completed.delete(normRel);
+    }
+
     enqueue(relPath, cdnUrl, priority = 0) {
       const normRel = relPath.startsWith('/') ? relPath : '/' + relPath;
       if (this.completed.has(normRel)) {
-        this.notifyEngine(normRel, true);
-        return;
+        let existsInMemfs = true;
+        try {
+          if (typeof global.Module !== 'undefined' && global.Module.FS && typeof global.Module.FS.analyzePath === 'function') {
+            existsInMemfs = Boolean(global.Module.FS.analyzePath(normRel).exists);
+          }
+        } catch (_) {
+          existsInMemfs = false;
+        }
+        if (existsInMemfs) {
+          this.notifyEngine(normRel, true);
+          return;
+        }
+        // MEMFS copy was unlinked after GPU upload/eviction; re-fetch from disk LRU / HTTP cache.
+        this.completed.delete(normRel);
       }
       if (this.inFlight.has(normRel)) {
         this.stats.deduped += 1;

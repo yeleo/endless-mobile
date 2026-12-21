@@ -115,7 +115,7 @@ interface "planet"
 	visible
 	sprite "ui/planet dialog button"
 		center 280 189
-	button g "深空情报"
+	button g "深空情报[_G]"
 		center 280 189
 		dimensions 140 40
 		size 18
@@ -239,7 +239,7 @@ interface "planet (small screen)"
 	visible
 	sprite "ui/planet dialog button"
 		center 280 189
-	button g "深空情报"
+	button g "深空情报[_G]"
 		center 280 189
 		dimensions 140 40
 		size 18
@@ -693,7 +693,7 @@ interface "bank"
 	active
 	sprite "ui/dialog cancel"
 		center 40 214
-	button m "债务冻结"
+	button f "债务冻结[_F]"
 		center 40 214
 		dimensions 90 40
 	visible
@@ -717,7 +717,7 @@ interface "bank (small screen)"
 	active
 	sprite "ui/dialog cancel"
 		center 40 214
-	button m "债务冻结"
+	button f "债务冻结[_F]"
 		center 40 214
 		dimensions 90 40
 	visible
@@ -868,3 +868,10 @@ interface "info panel"
 		from -760 -50 to -650 0 bottom right
 	button v "保存排序"
 		from -760 -50 to -650 0 bottom right
+	visible if "has hyper logistics"
+	active
+	sprite "ui/wide button"
+		from -890 -50 to -770 0 bottom right
+	button y "超空间押运[_Y]"
+		from -890 -50 to -770 0 bottom right
+	visible
