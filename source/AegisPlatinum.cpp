@@ -460,4 +460,239 @@ namespace AegisPlatinum
 		outReceipt = "【星穹白金特勤 · 空投回执】\n高速补给无人机已完成轨道交会，应急跃迁燃料已注入旗舰主罐。";
 		return true;
 	}
+
+
+
+	const Planet *FindNearestFriendlyPort(const PlayerInfo &player, const System *origin)
+	{
+		if(const Planet *p = FindNearestFriendlyPlanet(player, origin))
+			return p;
+		if(player.GetPlanet())
+			return player.GetPlanet();
+		return nullptr;
+	}
+
+
+
+	string SalvageLootBriefing(const PlayerInfo &player, const string &itemLabel, const Planet *dest)
+	{
+		int rem = DailyRemaining(player, "aegis: salvage", SALVAGE_TUG_DAILY_LIMIT);
+		return "【星穹白金特勤 · 武装打捞队】\n"
+			"当前本舰货舱已无法容纳「" + itemLabel + "」。\n"
+			"观看星网赞助回传后，白金武装拖船编队将把该批战利品直接托运并封存至最近友好星港："
+			+ FriendlyPlanetLabel(dest) + " 仓库。\n"
+			"（今日剩余配额：" + to_string(rem) + " / " + to_string(SALVAGE_TUG_DAILY_LIMIT) + "）";
+	}
+
+
+
+	string SalvageLootReceipt(const PlayerInfo &player, const string &itemLabel, int count, const Planet *dest)
+	{
+		int rem = DailyRemaining(player, "aegis: salvage", SALVAGE_TUG_DAILY_LIMIT);
+		return "【白金武装拖船 · 托运回执】\n"
+			"重型曳引编队已完成战利品吊装，已将 " + to_string(count) + " 件「" + itemLabel + "」"
+			"安全存入 " + FriendlyPlanetLabel(dest) + " 星港仓库。\n"
+			"（今日剩余配额：" + to_string(rem) + " / " + to_string(SALVAGE_TUG_DAILY_LIMIT) + "）";
+	}
+
+
+
+	string SalvageShipBriefing(const PlayerInfo &player, const string &shipLabel, const Planet *dest)
+	{
+		int rem = DailyRemaining(player, "aegis: salvage", SALVAGE_TUG_DAILY_LIMIT);
+		return "【星穹白金特勤 · 武装打捞队】\n"
+			"已检测到「" + shipLabel + "」处于俘获/缺员可拖曳状态。\n"
+			"观看星网赞助回传后，白金拖船编队将立即接管并安全移交至 "
+			+ FriendlyPlanetLabel(dest) + " 停机坪（设为封存态）。\n"
+			"（今日剩余配额：" + to_string(rem) + " / " + to_string(SALVAGE_TUG_DAILY_LIMIT) + "）";
+	}
+
+
+
+	bool ExecuteSalvageShipTow(PlayerInfo &player, const shared_ptr<Ship> &ship, const Planet *dest, string &outReceipt)
+	{
+		if(!ship || !dest)
+			return false;
+
+		if(!ship->IsYours())
+			player.CaptureShip(ship);
+		if(dest->GetSystem())
+			ship->SetSystem(dest->GetSystem());
+		ship->SetPlanet(dest);
+		player.ParkShip(ship.get(), true);
+		ConsumeDaily(player, "aegis: salvage");
+
+		int rem = DailyRemaining(player, "aegis: salvage", SALVAGE_TUG_DAILY_LIMIT);
+		string label = ship->GivenName().empty()
+			? CjkDisplay::ObjectLabel("ship", ship->DisplayModelName())
+			: ship->GivenName();
+		outReceipt = "【白金武装拖船 · 移交回执】\n"
+			"「" + label + "」已由武装拖船编队安全曳引至 " + FriendlyPlanetLabel(dest)
+			+ " 停机坪并设为封存状态，随时可前往整编。\n"
+			"（今日剩余配额：" + to_string(rem) + " / " + to_string(SALVAGE_TUG_DAILY_LIMIT) + "）";
+		return true;
+	}
+
+
+
+	string DiplomaticBriefing(const PlayerInfo &player, bool isPlanet, const string &targetLabel)
+	{
+		int rem = DailyRemaining(player, "aegis: diplomatic", DIPLOMATIC_DAILY_LIMIT);
+		string effect = isPlanet
+			? "免费授予当前星港的临时着陆许可（不扣除任何信用点）。"
+			: "免费签署本日临时停火豁免，解除当前星系敌对与勒索（不扣除任何信用点）。";
+		return "【星穹白金特勤 · 外交特使豁免】\n"
+			"目标对象：" + targetLabel + "\n"
+			"观看星网赞助回传后，特勤外交官将通过星网仲裁信道" + effect + "\n"
+			"（今日剩余配额：" + to_string(rem) + " / " + to_string(DIPLOMATIC_DAILY_LIMIT) + "）";
+	}
+
+
+
+	string DiplomaticReceipt(const PlayerInfo &player, bool isPlanet, const string &targetLabel)
+	{
+		int rem = DailyRemaining(player, "aegis: diplomatic", DIPLOMATIC_DAILY_LIMIT);
+		string detail = isPlanet
+			? "已签发 " + targetLabel + " 的白金外交临时着陆豁免，航站楼泊位已为您解锁。"
+			: "已向 " + targetLabel + " 播发白金外交停火照会，本日敌对状态与买路金已免除。";
+		return "【特勤外交官 · 无线电回执】\n" + detail + "\n"
+			"（今日剩余配额：" + to_string(rem) + " / " + to_string(DIPLOMATIC_DAILY_LIMIT) + "）";
+	}
+
+
+
+	bool HasRemoteAssets(const PlayerInfo &player, const Ship *selectedShip)
+	{
+		const Planet *here = player.GetPlanet();
+		const System *hereSys = player.GetSystem();
+		if(!here)
+			return false;
+
+		if(selectedShip && selectedShip != player.Flagship() && !selectedShip->CanBeCarried()
+			&& (selectedShip->GetPlanet() != here || (hereSys && selectedShip->GetSystem() != hereSys)))
+			return true;
+
+		for(const auto &[p, hold] : player.PlanetaryStorage())
+		{
+			if(p && p != here && (!hold.Outfits().empty() || !hold.Commodities().empty()))
+				return true;
+		}
+		return false;
+	}
+
+
+
+	string HyperLogisticsBriefing(const PlayerInfo &player, const Ship *selectedShip)
+	{
+		const Planet *here = player.GetPlanet();
+		const System *hereSys = player.GetSystem();
+		int rem = DailyRemaining(player, "aegis: logistics", HYPER_LOGISTICS_DAILY_LIMIT);
+		bool hasRemoteShip = selectedShip && selectedShip != player.Flagship() && !selectedShip->CanBeCarried()
+			&& (selectedShip->GetPlanet() != here || (hereSys && selectedShip->GetSystem() != hereSys));
+
+		if(hasRemoteShip)
+		{
+			string shipLabel = selectedShip->GivenName().empty()
+				? CjkDisplay::ObjectLabel("ship", selectedShip->DisplayModelName())
+				: selectedShip->GivenName();
+			const Planet *srcPlanet = selectedShip->GetPlanet();
+			return "【星穹白金特勤 · 超空间押运】\n"
+				"即将把停靠在 " + FriendlyPlanetLabel(srcPlanet) + " 的「" + shipLabel + "」"
+				"（及同港其余封存舰）跨星系押运至当前星港 " + FriendlyPlanetLabel(here) + "。\n"
+				"（今日剩余配额：" + to_string(rem) + " / " + to_string(HYPER_LOGISTICS_DAILY_LIMIT) + "）";
+		}
+
+		return "【星穹白金特勤 · 超空间押运】\n"
+			"即将把您在其他星港仓库封存的全部装备与物资一键押运至当前星港 "
+			+ FriendlyPlanetLabel(here) + " 仓库。\n"
+			"（今日剩余配额：" + to_string(rem) + " / " + to_string(HYPER_LOGISTICS_DAILY_LIMIT) + "）";
+	}
+
+
+
+	int ExecuteHyperLogistics(PlayerInfo &player, Ship *selectedShip, string &outReceipt)
+	{
+		const Planet *here = player.GetPlanet();
+		const System *hereSys = player.GetSystem();
+		if(!here)
+			return 0;
+
+		int movedShips = 0;
+		int movedItems = 0;
+
+		bool hasRemoteShip = selectedShip && selectedShip != player.Flagship() && !selectedShip->CanBeCarried()
+			&& (selectedShip->GetPlanet() != here || (hereSys && selectedShip->GetSystem() != hereSys));
+
+		if(hasRemoteShip)
+		{
+			const Planet *srcPlanet = selectedShip->GetPlanet();
+			const System *srcSys = selectedShip->GetSystem();
+			for(const auto &s : player.Ships())
+			{
+				if(!s || s.get() == player.Flagship() || s->CanBeCarried())
+					continue;
+				bool sameRemote = (s.get() == selectedShip)
+					|| (srcPlanet && s->GetPlanet() == srcPlanet)
+					|| (!srcPlanet && srcSys && s->GetSystem() == srcSys);
+				if(sameRemote)
+				{
+					s->SetPlanet(here);
+					if(hereSys)
+						s->SetSystem(hereSys);
+					++movedShips;
+				}
+			}
+		}
+
+		// Also migrate remote planetary storage if no specific remote ship was selected,
+		// or from the selected ship's origin port.
+		CargoHold &dstHold = player.StorageAt(here);
+		vector<const Planet *> srcPlanets;
+		for(const auto &[p, hold] : player.PlanetaryStorage())
+		{
+			if(!p || p == here)
+				continue;
+			if(hasRemoteShip && selectedShip->GetPlanet() && p != selectedShip->GetPlanet())
+				continue;
+			if(!hold.Outfits().empty() || !hold.Commodities().empty())
+				srcPlanets.push_back(p);
+		}
+		for(const Planet *p : srcPlanets)
+		{
+			CargoHold &srcHold = player.StorageAt(p);
+			vector<pair<const Outfit *, int>> outfits(srcHold.Outfits().begin(), srcHold.Outfits().end());
+			for(const auto &[outfit, count] : outfits)
+			{
+				if(outfit && count > 0)
+				{
+					movedItems += srcHold.Transfer(outfit, count, dstHold);
+				}
+			}
+			vector<pair<string, int>> comms(srcHold.Commodities().begin(), srcHold.Commodities().end());
+			for(const auto &[name, count] : comms)
+			{
+				if(count > 0)
+				{
+					movedItems += srcHold.Transfer(name, count, dstHold);
+				}
+			}
+		}
+
+		ConsumeDaily(player, "aegis: logistics");
+		int rem = DailyRemaining(player, "aegis: logistics", HYPER_LOGISTICS_DAILY_LIMIT);
+
+		ostringstream oss;
+		oss << "【超空间押运 · 签收回执】\n";
+		if(movedShips > 0)
+			oss << "已完成 " << movedShips << " 艘封存护航舰的跨星系押运，现已抵达 "
+				<< FriendlyPlanetLabel(here) << " 停机坪。\n";
+		if(movedItems > 0)
+			oss << "已同步迁移 " << movedItems << " 件仓库装备/物资至 "
+				<< FriendlyPlanetLabel(here) << " 仓库。\n";
+		if(movedShips == 0 && movedItems == 0)
+			oss << "本次调度未检测到可迁移的远方舰船或装备。\n";
+		oss << "（今日剩余配额：" << rem << " / " << HYPER_LOGISTICS_DAILY_LIMIT << "）";
+		outReceipt = oss.str();
+		return movedShips + movedItems;
+	}
 }

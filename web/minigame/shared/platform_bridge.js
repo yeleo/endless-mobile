@@ -457,6 +457,370 @@
       return new Uint8Array(res.data);
     }
 
+    // Unified Quantum Cloud Sync (量子黑匣子 / Tencent Cloud COS Presigned URL) bridge.
+    function createCloudBridge() {
+      const MOCK_KEY = "es_mock_cos_v1";
+      const MAX_SAVE_BYTES = 1024 * 1024;
+      const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
+
+      function isMockCloudEnabled() {
+        if (runtime.platform !== "web") return false;
+        if (g && g.__esMockCloud === true) return true;
+        try {
+          if (typeof window !== "undefined" && window.location && window.location.search) {
+            return /[?&]mock_cloud=1(?:&|$)/.test(window.location.search);
+          }
+        } catch (_) {}
+        return false;
+      }
+
+      function bytesToBase64(bytes) {
+        if (typeof btoa === "function") {
+          let bin = "";
+          const chunk = 0x8000;
+          for (let i = 0; i < bytes.length; i += chunk) {
+            bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+          }
+          return btoa(bin);
+        }
+        return "";
+      }
+
+      function base64ToBytes(b64) {
+        if (typeof atob === "function") {
+          const bin = atob(b64);
+          const out = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+          return out;
+        }
+        return new Uint8Array(0);
+      }
+
+      async function gzipEncode(utf8Text) {
+        const enc = new TextEncoder();
+        const raw = enc.encode(utf8Text);
+        if (typeof CompressionStream === "function") {
+          try {
+            const cs = new CompressionStream("gzip");
+            const writer = cs.writable.getWriter();
+            writer.write(raw);
+            writer.close();
+            const buf = await new Response(cs.readable).arrayBuffer();
+            return { bytes: new Uint8Array(buf), compressed: true };
+          } catch (_) {}
+        }
+        return { bytes: raw, compressed: false };
+      }
+
+      async function gzipDecode(bytes, compressed) {
+        const dec = new TextDecoder("utf-8");
+        if (compressed && typeof DecompressionStream === "function") {
+          try {
+            const ds = new DecompressionStream("gzip");
+            const writer = ds.writable.getWriter();
+            writer.write(bytes);
+            writer.close();
+            const buf = await new Response(ds.readable).arrayBuffer();
+            return dec.decode(buf);
+          } catch (_) {}
+        }
+        return dec.decode(bytes);
+      }
+
+      function defaultMockState() {
+        return {
+          auth: {
+            loggedIn: false,
+            provider: "guest",
+            username: "",
+            uid: "",
+            hasBoundAccount: false,
+          },
+          token: "",
+          slots: [
+            { slotIndex: 0, unlocked: true, pilotName: "", flagship: "", system: "", credits: 0, playTime: 0, updatedAt: "", sizeBytes: 0, fileName: "", compressed: false, payloadB64: "" },
+            { slotIndex: 1, unlocked: false, pilotName: "", flagship: "", system: "", credits: 0, playTime: 0, updatedAt: "", sizeBytes: 0, fileName: "", compressed: false, payloadB64: "" },
+            { slotIndex: 2, unlocked: false, pilotName: "", flagship: "", system: "", credits: 0, playTime: 0, updatedAt: "", sizeBytes: 0, fileName: "", compressed: false, payloadB64: "" },
+          ],
+          users: {},
+        };
+      }
+
+      function loadMockState() {
+        try {
+          if (typeof localStorage !== "undefined") {
+            const raw = localStorage.getItem(MOCK_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && parsed.slots && parsed.slots.length === 3) return parsed;
+            }
+          }
+        } catch (_) {}
+        if (g && g.__esMockCosMem) return g.__esMockCosMem;
+        const st = defaultMockState();
+        if (g) g.__esMockCosMem = st;
+        return st;
+      }
+
+      function saveMockState(st) {
+        if (g) g.__esMockCosMem = st;
+        try {
+          if (typeof localStorage !== "undefined") {
+            localStorage.setItem(MOCK_KEY, JSON.stringify(st));
+          }
+        } catch (_) {}
+      }
+
+      let cachedAuth = {
+        loggedIn: runtime.platform === "wechat" || runtime.platform === "douyin",
+        provider: runtime.platform === "wechat" ? "wechat" : (runtime.platform === "douyin" ? "douyin" : "guest"),
+        username: "",
+        uid: "",
+        hasBoundAccount: false,
+      };
+      let authToken = cfg.cloudToken || "";
+
+      function sanitizeSlot(s) {
+        return {
+          slotIndex: s.slotIndex,
+          unlocked: Boolean(s.unlocked || s.slotIndex === 0),
+          pilotName: s.pilotName || "",
+          flagship: s.flagship || "",
+          system: s.system || "",
+          credits: Number(s.credits || 0),
+          playTime: Number(s.playTime || 0),
+          updatedAt: s.updatedAt || "",
+          sizeBytes: Number(s.sizeBytes || 0),
+          fileName: s.fileName || "",
+        };
+      }
+
+      function isAvailable() {
+        return isMockCloudEnabled() || Boolean(cfg.cloudApiBase);
+      }
+
+      function getAuthState() {
+        if (isMockCloudEnabled()) {
+          return Object.assign({}, loadMockState().auth);
+        }
+        return Object.assign({}, cachedAuth);
+      }
+
+      async function registerOrLogin(mode, username, password) {
+        const u = String(username || "").trim();
+        const p = String(password || "");
+        if (!u || !p) {
+          return { ok: false, message: "请输入有效的用户名与密码", auth: getAuthState() };
+        }
+        if (isMockCloudEnabled()) {
+          const st = loadMockState();
+          if (mode === "register") {
+            st.users[u] = p;
+            st.auth = { loggedIn: true, provider: "account", username: u, uid: "mock_" + u, hasBoundAccount: true };
+            st.token = "mock_tok_" + u;
+            saveMockState(st);
+            return { ok: true, message: "模拟账号注册并登录成功：" + u, auth: Object.assign({}, st.auth) };
+          }
+          if (mode === "bind") {
+            st.users[u] = p;
+            st.auth.loggedIn = true;
+            st.auth.username = u;
+            st.auth.hasBoundAccount = true;
+            if (!st.auth.uid) st.auth.uid = "mock_" + u;
+            saveMockState(st);
+            return { ok: true, message: "已绑定跨端账号：" + u, auth: Object.assign({}, st.auth) };
+          }
+          if (st.users[u] && st.users[u] !== p) {
+            return { ok: false, message: "密码错误，请重试", auth: Object.assign({}, st.auth) };
+          }
+          st.users[u] = p;
+          st.auth = { loggedIn: true, provider: "account", username: u, uid: "mock_" + u, hasBoundAccount: true };
+          st.token = "mock_tok_" + u;
+          saveMockState(st);
+          return { ok: true, message: "模拟账号登录成功：" + u, auth: Object.assign({}, st.auth) };
+        }
+        if (!cfg.cloudApiBase) {
+          return { ok: false, message: "云端服务地址未配置", auth: getAuthState() };
+        }
+        const endpoint = mode === "register" ? "/api/auth/register" : (mode === "bind" ? "/api/auth/bind" : "/api/auth/login");
+        const headers = { "Content-Type": "application/json" };
+        if (authToken) headers["Authorization"] = "Bearer " + authToken;
+        const res = await httpRequest(sdk, {
+          url: cfg.cloudApiBase.replace(/\/+$/, "") + endpoint,
+          method: "POST",
+          headers,
+          body: JSON.stringify({ username: u, password: p }),
+          responseType: "json",
+        });
+        if (res.status < 200 || res.status >= 300 || !res.data) {
+          return { ok: false, message: "云端认证失败（HTTP " + res.status + "）", auth: getAuthState() };
+        }
+        authToken = res.data.token || authToken;
+        cachedAuth = {
+          loggedIn: true,
+          provider: res.data.provider || "account",
+          username: res.data.username || u,
+          uid: res.data.uid || "",
+          hasBoundAccount: true,
+        };
+        return { ok: true, message: "认证成功", auth: Object.assign({}, cachedAuth) };
+      }
+
+      async function listSlots() {
+        if (isMockCloudEnabled()) {
+          const st = loadMockState();
+          return { ok: true, slots: st.slots.map(sanitizeSlot), auth: Object.assign({}, st.auth) };
+        }
+        if (!cfg.cloudApiBase) {
+          return { ok: false, message: "云端服务未配置", slots: [] };
+        }
+        const headers = {};
+        if (authToken) headers["Authorization"] = "Bearer " + authToken;
+        const res = await httpRequest(sdk, {
+          url: cfg.cloudApiBase.replace(/\/+$/, "") + "/api/cloud/slots",
+          method: "GET",
+          headers,
+          responseType: "json",
+        });
+        if (res.status < 200 || res.status >= 300 || !res.data) {
+          return { ok: false, message: "拉取槽位列表失败（HTTP " + res.status + "）", slots: [] };
+        }
+        return { ok: true, slots: (res.data.slots || []).map(sanitizeSlot), auth: getAuthState() };
+      }
+
+      async function unlockSlot(slotIndex) {
+        if (isMockCloudEnabled()) {
+          const st = loadMockState();
+          if (slotIndex >= 0 && slotIndex < st.slots.length) {
+            st.slots[slotIndex].unlocked = true;
+            saveMockState(st);
+          }
+          return { ok: true, message: "已永久解锁云槽位 " + (slotIndex + 1) };
+        }
+        if (!cfg.cloudApiBase) return { ok: false, message: "云端服务未配置" };
+        const headers = { "Content-Type": "application/json" };
+        if (authToken) headers["Authorization"] = "Bearer " + authToken;
+        const res = await httpRequest(sdk, {
+          url: cfg.cloudApiBase.replace(/\/+$/, "") + "/api/cloud/unlock-slot",
+          method: "POST",
+          headers,
+          body: JSON.stringify({ slotIndex }),
+          responseType: "json",
+        });
+        return { ok: res.status >= 200 && res.status < 300, message: res.status >= 200 && res.status < 300 ? "已解锁" : "解锁失败" };
+      }
+
+      async function uploadSlot(slotIndex, pilotFileName, rawUtf8Text, meta) {
+        const auth = getAuthState();
+        if (!auth.loggedIn) {
+          return { ok: false, message: "游客状态无法上传云端存档，请先登录或注册跨端账号。" };
+        }
+        if (slotIndex < 0 || slotIndex > 2) {
+          return { ok: false, message: "无效的云槽位编号" };
+        }
+        const encoded = await gzipEncode(String(rawUtf8Text || ""));
+        if (encoded.bytes.byteLength <= 0 || encoded.bytes.byteLength > MAX_SAVE_BYTES) {
+          return { ok: false, message: "存档体积超出 1 MB 上限" };
+        }
+        const nowIso = new Date().toISOString().replace("T", " ").slice(0, 19);
+        const m = meta || {};
+        if (isMockCloudEnabled()) {
+          const st = loadMockState();
+          const slot = st.slots[slotIndex];
+          if (!slot.unlocked && slotIndex !== 0) {
+            return { ok: false, message: "该云槽位尚未解锁" };
+          }
+          slot.pilotName = m.pilotName || "";
+          slot.flagship = m.flagship || "";
+          slot.system = m.system || "";
+          slot.credits = Number(m.credits || 0);
+          slot.playTime = Number(m.playTime || 0);
+          slot.updatedAt = m.updatedAt || nowIso;
+          slot.sizeBytes = encoded.bytes.byteLength;
+          slot.fileName = pilotFileName || (slot.pilotName + ".txt");
+          slot.compressed = encoded.compressed;
+          slot.payloadB64 = bytesToBase64(encoded.bytes);
+          saveMockState(st);
+          return { ok: true, message: "已压制 .sav.gz 并上传至云槽位 " + (slotIndex + 1) + "（" + slot.sizeBytes + " B）", slot: sanitizeSlot(slot) };
+        }
+        if (!cfg.cloudApiBase) return { ok: false, message: "云端服务未配置" };
+        const base = cfg.cloudApiBase.replace(/\/+$/, "");
+        const headers = { "Content-Type": "application/json" };
+        if (authToken) headers["Authorization"] = "Bearer " + authToken;
+        const presign = await httpRequest(sdk, {
+          url: base + "/api/cloud/presign-put",
+          method: "POST",
+          headers,
+          body: JSON.stringify({ slotIndex, sizeBytes: encoded.bytes.byteLength, fileName: pilotFileName }),
+          responseType: "json",
+        });
+        if (presign.status < 200 || presign.status >= 300 || !presign.data || !presign.data.putUrl) {
+          return { ok: false, message: "获取 COS 预签名上传链接失败" };
+        }
+        await uploadCloudSave(presign.data.putUrl, encoded.bytes);
+        await httpRequest(sdk, {
+          url: base + "/api/cloud/commit",
+          method: "POST",
+          headers,
+          body: JSON.stringify({ slotIndex, fileName: pilotFileName, sizeBytes: encoded.bytes.byteLength, meta: m }),
+          responseType: "json",
+        });
+        return { ok: true, message: "云端同步上传完成" };
+      }
+
+      async function downloadSlot(slotIndex) {
+        const auth = getAuthState();
+        if (!auth.loggedIn) {
+          return { ok: false, message: "游客状态无法拉取云端存档，请先登录。" };
+        }
+        if (isMockCloudEnabled()) {
+          const st = loadMockState();
+          const slot = st.slots[slotIndex];
+          if (!slot || !slot.payloadB64) {
+            return { ok: false, message: "该云槽位暂无存档" };
+          }
+          const bytes = base64ToBytes(slot.payloadB64);
+          const text = await gzipDecode(bytes, Boolean(slot.compressed));
+          return { ok: true, message: "已从云槽位 " + (slotIndex + 1) + " 还原存档", fileName: slot.fileName, text, meta: sanitizeSlot(slot) };
+        }
+        if (!cfg.cloudApiBase) return { ok: false, message: "云端服务未配置" };
+        const base = cfg.cloudApiBase.replace(/\/+$/, "");
+        const headers = { "Content-Type": "application/json" };
+        if (authToken) headers["Authorization"] = "Bearer " + authToken;
+        const presign = await httpRequest(sdk, {
+          url: base + "/api/cloud/presign-get",
+          method: "POST",
+          headers,
+          body: JSON.stringify({ slotIndex }),
+          responseType: "json",
+        });
+        if (presign.status < 200 || presign.status >= 300 || !presign.data || !presign.data.getUrl) {
+          return { ok: false, message: "获取 COS 预签名下载链接失败" };
+        }
+        const bytes = await downloadCloudSave(presign.data.getUrl);
+        const text = await gzipDecode(bytes, true);
+        return { ok: true, message: "云端拉取成功", fileName: presign.data.fileName || "", text, meta: presign.data.meta || {} };
+      }
+
+      return {
+        isAvailable,
+        isMock: isMockCloudEnabled,
+        getAuthState,
+        registerOrLogin,
+        listSlots,
+        unlockSlot,
+        uploadSlot,
+        downloadSlot,
+      };
+    }
+
+    const cloud = createCloudBridge();
+    if (typeof globalThis !== "undefined") {
+      globalThis.__esCloudBridge = cloud;
+    } else if (typeof window !== "undefined") {
+      window.__esCloudBridge = cloud;
+    }
+
     function instantiateWasm(wasmPath, imports, receiveInstance) {
       if (runtime.platform === "wechat" && runtime.wasmApi) {
         return runtime.wasmApi.instantiate(wasmPath, imports).then((res) => {
@@ -529,6 +893,7 @@
       openTextInput,
       isAdAvailable,
       showRewardedAd,
+      cloud,
       uploadCloudSave,
       downloadCloudSave,
       instantiateWasm,

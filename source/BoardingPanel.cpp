@@ -15,6 +15,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "BoardingPanel.h"
 
+#include "AegisPlatinum.h"
 #include "text/Alignment.h"
 #include "audio/Audio.h"
 #include "CargoHold.h"
@@ -30,6 +31,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Government.h"
 #include "Information.h"
 #include "Interface.h"
+#include "PlatformMonetization.h"
 #include "PlayerInfo.h"
 #include "Preferences.h"
 #include "Random.h"
@@ -214,6 +216,15 @@ void BoardingPanel::Draw()
 		info.SetCondition("can attack");
 	if(CanAttack())
 		info.SetCondition("can defend");
+	if(PlatformMonetization::IsAvailable() && !playerDied && !isCapturing
+		&& AegisPlatinum::CanUseDaily(player, "aegis: salvage", AegisPlatinum::SALVAGE_TUG_DAILY_LIMIT))
+	{
+		bool lootOverflow = (CanTake() == CanTakeResult::NO_CARGO_SPACE);
+		bool shipTowable = victim && ((victim->IsYours() && !victim->GetPlanet())
+			|| (!victim->IsYours() && canCapture && victim->Crew() <= 0));
+		if(lootOverflow || shipTowable)
+			info.SetCondition("has salvage tug");
+	}
 
 	// This should always be true, but double check.
 	int crew = 0;
@@ -341,6 +352,69 @@ bool BoardingPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command,
 		}
 		else
 			selectedPlunder.Take(count);
+	}
+	else if(key == 's' && PlatformMonetization::IsAvailable() && !isCapturing && !playerDied)
+	{
+		if(!AegisPlatinum::CanUseDaily(player, "aegis: salvage", AegisPlatinum::SALVAGE_TUG_DAILY_LIMIT))
+			return true;
+		const Planet *dest = AegisPlatinum::FindNearestFriendlyPort(player, player.GetSystem());
+		if(!dest)
+			return true;
+		if(CanTake() == CanTakeResult::NO_CARGO_SPACE && static_cast<unsigned>(selected) < plunder.size())
+		{
+			int selIdx = selected;
+			Plunder &item = plunder[selIdx];
+			string itemLabel = item.GetOutfit()
+				? CjkDisplay::ObjectLabel("outfit", item.Name())
+				: CjkDisplay::ObjectLabel("commodity", item.Name());
+			string briefing = AegisPlatinum::SalvageLootBriefing(player, itemLabel, dest);
+			UI &uiRef = GetUI();
+			AegisPlatinum::RequestService(uiRef, PlatformMonetization::AdSlot::SALVAGE_TUG,
+				briefing, "", [this, selIdx, itemLabel, dest, &uiRef]() {
+					if(static_cast<unsigned>(selIdx) >= plunder.size())
+						return;
+					Plunder &selectedPlunder = plunder[selIdx];
+					int count = selectedPlunder.Count();
+					const Outfit *outfit = selectedPlunder.GetOutfit();
+					CargoHold &portHold = player.StorageAt(dest);
+					if(outfit)
+					{
+						if(selectedPlunder.InCargo())
+							victim->Cargo().Remove(outfit, count);
+						else
+							victim->AddOutfit(outfit, -count);
+						portHold.Add(outfit, count);
+					}
+					else
+					{
+						victim->Cargo().Remove(selectedPlunder.Name(), count);
+						portHold.Add(selectedPlunder.Name(), count);
+					}
+					plunder.erase(plunder.begin() + selIdx);
+					if(!plunder.empty() && selected >= static_cast<int>(plunder.size()))
+						selected = static_cast<int>(plunder.size()) - 1;
+					scroll.SetMaxValue(max(0., 20. * plunder.size()));
+					AegisPlatinum::ConsumeDaily(player, "aegis: salvage");
+					uiRef.Push(DialogPanel::Info(AegisPlatinum::SalvageLootReceipt(player, itemLabel, count, dest)));
+				});
+			return true;
+		}
+		else if(victim && ((victim->IsYours() && !victim->GetPlanet())
+			|| (!victim->IsYours() && canCapture && victim->Crew() <= 0)))
+		{
+			string shipLabel = victim->GivenName().empty()
+				? CjkDisplay::ObjectLabel("ship", victim->DisplayModelName())
+				: victim->GivenName();
+			string briefing = AegisPlatinum::SalvageShipBriefing(player, shipLabel, dest);
+			UI &uiRef = GetUI();
+			AegisPlatinum::RequestService(uiRef, PlatformMonetization::AdSlot::SALVAGE_TUG,
+				briefing, "", [this, dest, &uiRef]() {
+					string receipt;
+					if(AegisPlatinum::ExecuteSalvageShipTow(player, victim, dest, receipt))
+						uiRef.Push(DialogPanel::Info(receipt));
+				});
+			return true;
+		}
 	}
 	else if(!isCapturing &&
 			(key == SDLK_UP || key == SDLK_DOWN || key == SDLK_PAGEUP

@@ -18,9 +18,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "PlatformMonetization.h"
 
 #include <functional>
+#include <memory>
 #include <string>
 
+class Planet;
 class PlayerInfo;
+class Ship;
+class System;
 class UI;
 
 
@@ -33,6 +37,9 @@ namespace AegisPlatinum
 	constexpr int VIP_DAILY_LIMIT = 5;
 	constexpr int MORATORIUM_DAILY_LIMIT = 1;
 	constexpr int MORATORIUM_DURATION_DAYS = 15;
+	constexpr int SALVAGE_TUG_DAILY_LIMIT = 5;
+	constexpr int DIPLOMATIC_DAILY_LIMIT = 3;
+	constexpr int HYPER_LOGISTICS_DAILY_LIMIT = 5;
 
 	// Current local/UTC calendar date encoded as YYYYMMDD.
 	int CurrentDayKey();
@@ -64,4 +71,29 @@ namespace AegisPlatinum
 	bool ExecutePlatinumRescue(PlayerInfo &player, bool towToNearestPlanet,
 		std::string &outReceipt);
 	bool ExecuteEmergencyRefuel(PlayerInfo &player, std::string &outReceipt);
+
+	// Shared friendly port lookup (falls back to player's last docked planet).
+	const Planet *FindNearestFriendlyPort(const PlayerInfo &player, const System *origin);
+
+	// SALVAGE_TUG: Briefing/receipt builders and ship tow execution.
+	std::string SalvageLootBriefing(const PlayerInfo &player, const std::string &itemLabel,
+		const Planet *dest);
+	std::string SalvageLootReceipt(const PlayerInfo &player, const std::string &itemLabel,
+		int count, const Planet *dest);
+	std::string SalvageShipBriefing(const PlayerInfo &player, const std::string &shipLabel,
+		const Planet *dest);
+	bool ExecuteSalvageShipTow(PlayerInfo &player, const std::shared_ptr<Ship> &ship,
+		const Planet *dest, std::string &outReceipt);
+
+	// DIPLOMATIC_IMMUNITY: Briefing/receipt builders.
+	std::string DiplomaticBriefing(const PlayerInfo &player, bool isPlanet,
+		const std::string &targetLabel);
+	std::string DiplomaticReceipt(const PlayerInfo &player, bool isPlanet,
+		const std::string &targetLabel);
+
+	// HYPER_LOGISTICS: Check for remote parked ships / remote planetary storage
+	// and execute instant relocation to player's current docked planet.
+	bool HasRemoteAssets(const PlayerInfo &player, const Ship *selectedShip);
+	std::string HyperLogisticsBriefing(const PlayerInfo &player, const Ship *selectedShip);
+	int ExecuteHyperLogistics(PlayerInfo &player, Ship *selectedShip, std::string &outReceipt);
 }

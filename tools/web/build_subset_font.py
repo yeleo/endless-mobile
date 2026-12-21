@@ -25,6 +25,7 @@ from fontTools.ttLib import TTFont
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 L10N_DIR = REPO_ROOT / "localization"
+SOURCE_DIR = REPO_ROOT / "source"
 CREDITS_FILE = REPO_ROOT / "credits.txt"
 SRC_FONT = REPO_ROOT / "data" / "SourceHanSansCN-Regular.otf"
 DEFAULT_OUT = Path.home() / "es_build" / "web_stage" / "data" / "SourceHanSansCN-Regular.otf"
@@ -65,7 +66,7 @@ def collect_json_strings(obj: object, chars: set[str]) -> None:
             collect_json_strings(item, chars)
 
 
-def collect_all_chars(l10n_dir: Path, credits_file: Path) -> dict[str, int | set[str]]:
+def collect_all_chars(l10n_dir: Path, credits_file: Path, source_dir: Path | None = SOURCE_DIR) -> dict[str, int | set[str]]:
     base_chars: set[str] = {c for c in string.printable if ord(c) >= 0x20} | set(EXTRA_PUNCT)
 
     l10n_chars: set[str] = set()
@@ -78,16 +79,24 @@ def collect_all_chars(l10n_dir: Path, credits_file: Path) -> dict[str, int | set
             except Exception:
                 collect_text_chars(jf, l10n_chars)
 
+    source_chars: set[str] = set()
+    if source_dir and source_dir.is_dir():
+        for ext in ("*.h", "*.cpp"):
+            for sf in sorted(source_dir.rglob(ext)):
+                text = sf.read_text(encoding="utf-8", errors="ignore")
+                source_chars.update(c for c in text if ord(c) >= 0x80)
+
     credits_chars: set[str] = set()
     if credits_file.is_file():
         collect_text_chars(credits_file, credits_chars)
 
     gb2312_chars = collect_gb2312_level1()
-    all_chars = base_chars | l10n_chars | credits_chars | gb2312_chars
+    all_chars = base_chars | l10n_chars | source_chars | credits_chars | gb2312_chars
     return {
         "all_chars": all_chars,
         "base_count": len(base_chars),
         "l10n_count": len(l10n_chars),
+        "source_non_ascii_count": len(source_chars),
         "credits_count": len(credits_chars),
         "common_3500_count": len(gb2312_chars),
     }
@@ -136,6 +145,7 @@ def main() -> int:
         "source_cmap_chars": src_cmap_count,
         "base_ascii_punct_chars": stats["base_count"],
         "localization_chars": stats["l10n_count"],
+        "source_non_ascii_chars": stats["source_non_ascii_count"],
         "credits_chars": stats["credits_count"],
         "gb2312_level1_common_chars": stats["common_3500_count"],
         "total_unique_requested": len(used_chars),

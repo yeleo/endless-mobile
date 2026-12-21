@@ -15,6 +15,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "HailPanel.h"
 
+#include "AegisPlatinum.h"
 #include "audio/Audio.h"
 #include "DialogPanel.h"
 #include "shader/DrawList.h"
@@ -28,6 +29,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Interface.h"
 #include "Messages.h"
 #include "Planet.h"
+#include "PlatformMonetization.h"
 #include "PlayerInfo.h"
 #include "Politics.h"
 #include "Preferences.h"
@@ -234,6 +236,16 @@ void HailPanel::Draw()
 				info.SetCondition("can bribe");
 		}
 	}
+	if(PlatformMonetization::IsAvailable() && hasLanguage
+		&& AegisPlatinum::CanUseDaily(player, "aegis: diplomatic", AegisPlatinum::DIPLOMATIC_DAILY_LIMIT))
+	{
+		bool eligibleShip = ship && !ship->IsDisabled() && ship->GetGovernment()->IsEnemy()
+			&& (bribe > 0 || !ship->GetGovernment()->GetBribeThreshold());
+		bool eligiblePlanet = planet && !planet->CanLand()
+			&& (planet->CanBribe() || planet->GetGovernment()->IsEnemy());
+		if(eligibleShip || eligiblePlanet)
+			info.SetCondition("has diplomatic immunity");
+	}
 
 	const Interface *hailUi = GameData::Interfaces().Get("hail panel");
 	hailUi->Draw(info, this);
@@ -344,6 +356,41 @@ bool HailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 				SetMessage("You don't seem to be in need of repairs or fuel assistance.");
 		}
 		UI::PlaySound(UI::UISound::NORMAL);
+		return true;
+	}
+	else if(key == 'e' && PlatformMonetization::IsAvailable() && hasLanguage && gov)
+	{
+		if(!AegisPlatinum::CanUseDaily(player, "aegis: diplomatic", AegisPlatinum::DIPLOMATIC_DAILY_LIMIT))
+			return true;
+		bool eligibleShip = ship && !ship->IsDisabled() && shipIsEnemy
+			&& (bribe > 0 || !gov->GetBribeThreshold());
+		bool eligiblePlanet = planet && !planet->CanLand()
+			&& (planet->CanBribe() || gov->IsEnemy());
+		if(!eligibleShip && !eligiblePlanet)
+			return false;
+
+		string targetLabel = ship
+			? CjkDisplay::ObjectLabel("government", gov->DisplayName())
+			: CjkDisplay::ObjectLabel("planet", planet->DisplayName());
+		bool isPlanet = (planet != nullptr);
+		string briefing = AegisPlatinum::DiplomaticBriefing(player, isPlanet, targetLabel);
+		UI &uiRef = GetUI();
+		AegisPlatinum::RequestService(uiRef, PlatformMonetization::AdSlot::DIPLOMATIC_IMMUNITY,
+			briefing, "", [this, gov, isPlanet, targetLabel, &uiRef]() {
+				if(isPlanet && planet)
+				{
+					GameData::GetPolitics().BribePlanet(planet, true);
+					SetMessage(gov->GetPlanetBribeAcceptanceHail());
+				}
+				else if(ship)
+				{
+					bribed = gov;
+					GameData::GetPolitics().Bribe(gov);
+					SetMessage(gov->GetShipBribeAcceptanceHail());
+				}
+				AegisPlatinum::ConsumeDaily(player, "aegis: diplomatic");
+				uiRef.Push(DialogPanel::Info(AegisPlatinum::DiplomaticReceipt(player, isPlanet, targetLabel)));
+			});
 		return true;
 	}
 	else if((key == 'b' || key == 'o') && hasLanguage)

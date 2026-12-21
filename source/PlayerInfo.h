@@ -212,6 +212,8 @@ public:
 	int LargestCargoHold() const;
 	// Get items stored on the player's current planet.
 	CargoHold &Storage();
+	// Get items stored on a specific planet (used by Aegis Platinum logistics).
+	CargoHold &StorageAt(const Planet *targetPlanet);
 	// Get items stored on all planets (for map display).
 	const std::map<const Planet *, CargoHold> &PlanetaryStorage() const;
 	// Get cost basis for commodities.

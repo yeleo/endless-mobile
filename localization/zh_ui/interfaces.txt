@@ -2411,6 +2411,15 @@ interface "boarding"
 		center 210 185
 		dimensions 80 30
 
+	visible if "has salvage tug"
+	active
+	sprite "ui/wide button"
+		center -220 185
+	button s "武装打捞[_S]"
+		center -220 185
+		dimensions 130 30
+	visible
+
 
 
 # The top of the text panel is the planet dialog is at +70, and it is 500 x 260.
@@ -3293,6 +3302,15 @@ interface "info panel"
 		center -195 305
 		dimensions 90 30
 
+	visible if "has hyper logistics"
+	active
+	sprite "ui/wide button"
+		center -355 305
+	button y "超空间押运[_Y]"
+		center -355 305
+		dimensions 120 30
+	visible
+
 
 
 interface "message log"
@@ -3386,6 +3404,15 @@ interface "hail panel"
 	button h "请求支援[_H]"
 		center -20 115
 		dimensions 140 30
+
+	visible if "has diplomatic immunity"
+	active
+	sprite "ui/wide button"
+		center 130 155
+	button e "外交豁免[_E]"
+		center 130 155
+		dimensions 140 30
+	visible
 
 
 

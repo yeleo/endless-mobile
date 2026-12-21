@@ -1662,6 +1662,14 @@ CargoHold &PlayerInfo::Storage()
 
 
 
+CargoHold &PlayerInfo::StorageAt(const Planet *targetPlanet)
+{
+	assert(targetPlanet && "can't get planetary storage for null planet");
+	return planetaryStorage[targetPlanet];
+}
+
+
+
 // Get planetary storage information for all planets (for map and overviews).
 const map<const Planet *, CargoHold> &PlayerInfo::PlanetaryStorage() const
 {

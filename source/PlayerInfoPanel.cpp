@@ -15,6 +15,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "PlayerInfoPanel.h"
 
+#include "AegisPlatinum.h"
+#include "DialogPanel.h"
 #include "text/Alignment.h"
 #include "audio/Audio.h"
 #include "Command.h"
@@ -33,6 +35,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "LogbookPanel.h"
 #include "MissionPanel.h"
 #include "Planet.h"
+#include "PlatformMonetization.h"
 #include "PlayerInfo.h"
 #include "Preferences.h"
 #include "Rectangle.h"
@@ -247,6 +250,15 @@ void PlayerInfoPanel::Draw()
 	interfaceInfo.SetCondition("three buttons");
 	if(player.HasLogs())
 		interfaceInfo.SetCondition("enable logbook");
+	if(PlatformMonetization::IsAvailable() && player.GetPlanet()
+		&& AegisPlatinum::CanUseDaily(player, "aegis: logistics", AegisPlatinum::HYPER_LOGISTICS_DAILY_LIMIT))
+	{
+		int selIdx = panelState.SelectedIndex();
+		const Ship *selectedShip = (selIdx >= 0 && static_cast<unsigned>(selIdx) < panelState.Ships().size())
+			? panelState.Ships()[selIdx].get() : nullptr;
+		if(AegisPlatinum::HasRemoteAssets(player, selectedShip))
+			interfaceInfo.SetCondition("has hyper logistics");
+	}
 
 	// Draw the interface.
 	const Interface *infoPanelUi = GameData::Interfaces().Get("info panel");
@@ -451,6 +463,26 @@ bool PlayerInfoPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comman
 	{
 		player.SetShipOrder(panelState.Ships());
 		panelState.SetCurrentSort(nullptr);
+	}
+	else if(key == 'y' && PlatformMonetization::IsAvailable() && player.GetPlanet())
+	{
+		if(!AegisPlatinum::CanUseDaily(player, "aegis: logistics", AegisPlatinum::HYPER_LOGISTICS_DAILY_LIMIT))
+			return true;
+		int selIdx = panelState.SelectedIndex();
+		Ship *selectedShip = (selIdx >= 0 && static_cast<unsigned>(selIdx) < panelState.Ships().size())
+			? panelState.Ships()[selIdx].get() : nullptr;
+		if(!AegisPlatinum::HasRemoteAssets(player, selectedShip))
+			return false;
+		string briefing = AegisPlatinum::HyperLogisticsBriefing(player, selectedShip);
+		UI &uiRef = GetUI();
+		AegisPlatinum::RequestService(uiRef, PlatformMonetization::AdSlot::HYPER_LOGISTICS,
+			briefing, "", [this, selectedShip, &uiRef]() {
+				string receipt;
+				AegisPlatinum::ExecuteHyperLogistics(player, selectedShip, receipt);
+				player.Save();
+				uiRef.Push(DialogPanel::Info(receipt));
+			});
+		return true;
 	}
 	else if(command.Has(Command::MAP) || key == 'm')
 		GetUI().Push(new MissionPanel(player));

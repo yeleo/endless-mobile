@@ -85,7 +85,6 @@
 
     var Module = {
       canvas: document.getElementById('canvas'),
-      keyboardListeningElement: document.getElementById('canvas'),
       preRun: [function () {
         var fsObj = (typeof FS !== 'undefined') ? FS : (Module && Module.FS);
         var idbfsObj = (typeof IDBFS !== 'undefined') ? IDBFS : (Module && Module.IDBFS);
