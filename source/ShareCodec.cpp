@@ -38,25 +38,44 @@ namespace {
 
 	string SanitizeField(string s, size_t maxBytes)
 	{
-		for(char &c : s)
-			if(c == '|' || c == '\n' || c == '\r' || c == '\t')
-				c = ' ';
-		if(s.size() > maxBytes)
+		string out;
+		out.reserve(min(s.size(), maxBytes));
+		size_t pos = 0;
+		while(pos < s.size())
 		{
-			size_t pos = 0;
-			size_t lastGood = 0;
-			while(pos < s.size())
+			size_t start = pos;
+			char32_t cp = Utf8::DecodeCodePoint(s, pos);
+			if(cp == 0xFFFFFFFF || pos == string::npos)
+				break;
+			if(cp < 0x20 || cp == 0x7F || cp == '|')
 			{
-				size_t nextPos = pos;
-				char32_t cp = Utf8::DecodeCodePoint(s, nextPos);
-				if(cp == 0xFFFFFFFF || nextPos == string::npos || nextPos > maxBytes)
+				if(out.size() + 1 > maxBytes)
 					break;
-				lastGood = nextPos;
-				pos = nextPos;
+				out.push_back(' ');
+				continue;
 			}
-			s.resize(lastGood);
+			size_t len = pos - start;
+			if(out.size() + len > maxBytes)
+				break;
+			out.append(s, start, len);
 		}
-		return s;
+		return out;
+	}
+
+	bool ParseUintStrict(const string &field, int base, uint32_t &outVal)
+	{
+		if(field.empty() || field[0] == '-' || field[0] == '+' || isspace(static_cast<unsigned char>(field[0])))
+			return false;
+		try {
+			size_t endIdx = 0;
+			unsigned long v = stoul(field, &endIdx, base);
+			if(endIdx != field.size())
+				return false;
+			outVal = static_cast<uint32_t>(v);
+			return true;
+		} catch(...) {
+			return false;
+		}
 	}
 
 	string Base64UrlEncode(const string &input)
@@ -168,14 +187,19 @@ bool ShareCodec::Decode(const string &token, SharePayload &out)
 	SharePayload parsed;
 	parsed.version = 1;
 	parsed.mode = (parts[1] == "s") ? "speedrun" : "trial";
-	parsed.shipName = parts[2].empty() ? "Sparrow" : parts[2];
-	try {
-		parsed.swizzle = max(0, min(28, stoi(parts[3])));
-		parsed.seed = static_cast<uint32_t>(stoul(parts[4], nullptr, 16));
-		parsed.timeTenths = static_cast<uint32_t>(stoul(parts[5], nullptr, 10));
-	} catch(...) {
+	parsed.shipName = SanitizeField(parts[2], 24);
+	if(parsed.shipName.empty())
+		parsed.shipName = "Sparrow";
+	uint32_t swVal = 0;
+	uint32_t seedVal = 0;
+	uint32_t timeVal = 0;
+	if(!ParseUintStrict(parts[3], 10, swVal)
+		|| !ParseUintStrict(parts[4], 16, seedVal)
+		|| !ParseUintStrict(parts[5], 10, timeVal))
 		return false;
-	}
+	parsed.swizzle = static_cast<int>(min<uint32_t>(28, swVal));
+	parsed.seed = seedVal;
+	parsed.timeTenths = min<uint32_t>(36000, timeVal);
 	parsed.captainName = SanitizeField(parts[6], 18);
 	if(parts.size() >= 8)
 		parsed.giftId = SanitizeField(parts[7], 12);

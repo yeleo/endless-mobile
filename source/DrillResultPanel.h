@@ -42,6 +42,7 @@ public:
 	DrillResultPanel(PlayerInfo &realPlayer, UI &gamePanels, DrillResult result);
 
 	virtual void Draw() override;
+	virtual void Step() override;
 
 
 protected:
@@ -51,6 +52,7 @@ protected:
 
 private:
 	void OnShare();
+	void OnSavePoster();
 	void OnRetry();
 	void OnExit();
 

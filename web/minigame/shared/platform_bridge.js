@@ -577,6 +577,276 @@
       }
     }
 
+    const SWIZZLE_HEX = [
+      "#d94033", "#d1388c", "#3db84d", "#33b894", "#3d73e0", "#429edb", "#8c2929",
+      "#eb2e2e", "#e07a7a", "#292e38", "#616670", "#ebf0f5", "#387a9e", "#2e57e6",
+      "#7aa3eb", "#297575", "#29dbdb", "#85dbdb", "#297a33", "#2ed638", "#85d685",
+      "#9e8529", "#ebd12e", "#e0d180", "#8c2e85", "#e038d1", "#d185d1", "#c28524",
+      "#1a1a1f",
+    ];
+
+    function createPosterCanvas(w, h) {
+      if (sdk && typeof sdk.createOffscreenCanvas === "function") {
+        try {
+          return sdk.createOffscreenCanvas({ type: "2d", width: w, height: h });
+        } catch (_) {}
+      }
+      if (sdk && typeof sdk.createCanvas === "function") {
+        try {
+          const c = sdk.createCanvas();
+          c.width = w;
+          c.height = h;
+          return c;
+        } catch (_) {}
+      }
+      if (typeof document !== "undefined" && typeof document.createElement === "function") {
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        return c;
+      }
+      return null;
+    }
+
+    function drawChamferedRect(ctx, x, y, w, h, cut) {
+      ctx.beginPath();
+      ctx.moveTo(x + cut, y);
+      ctx.lineTo(x + w - cut, y);
+      ctx.lineTo(x + w, y + cut);
+      ctx.lineTo(x + w, y + h - cut);
+      ctx.lineTo(x + w - cut, y + h);
+      ctx.lineTo(x + cut, y + h);
+      ctx.lineTo(x, y + h - cut);
+      ctx.lineTo(x, y + cut);
+      ctx.closePath();
+    }
+
+    function hexToRgba(hex, alpha) {
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex || ""));
+      if (!m) return `rgba(66,158,219,${alpha})`;
+      return `rgba(${parseInt(m[1], 16)},${parseInt(m[2], 16)},${parseInt(m[3], 16)},${alpha})`;
+    }
+
+    function renderDrillPoster(meta) {
+      const W = 750;
+      const H = 600;
+      const m = meta && typeof meta === "object" ? meta : {};
+      const swIdx = Math.max(0, Math.min(28, Number(m.swizzle) || 0));
+      const accent = SWIZZLE_HEX[swIdx] || "#429edb";
+      const captain = String(m.captainName || "星际舰长");
+      const shipName = String(m.shipName || "麻雀");
+      const swizzleName = String(m.swizzleName || "商盟钴蓝");
+      const timeText = String(m.timeText || "00:00.0");
+      const defeated = Number.isFinite(Number(m.defeated)) ? Number(m.defeated) : 0;
+      const total = Number.isFinite(Number(m.total)) ? Number(m.total) : 0;
+      const victory = Boolean(m.victory);
+      const deltaText = String(m.deltaText || (victory ? "首战清剿纪录已归档" : "模拟演习不损耗真实舰体与星际账户"));
+
+      const canvas = createPosterCanvas(W, H);
+      if (!canvas || typeof canvas.getContext !== "function") {
+        return "";
+      }
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return "";
+
+      // Deep space background gradient.
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, "#05070c");
+      bgGrad.addColorStop(0.5, "#0b101b");
+      bgGrad.addColorStop(1, "#06080f");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle swizzle-tinted nebula wash.
+      if (typeof ctx.createRadialGradient === "function") {
+        const neb = ctx.createRadialGradient(W * 0.5, H * 0.44, 24, W * 0.5, H * 0.44, 380);
+        neb.addColorStop(0, hexToRgba(accent, 0.20));
+        neb.addColorStop(0.55, hexToRgba(accent, 0.06));
+        neb.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = neb;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Deterministic starfield.
+      let seed = 0x5f3759df ^ (swIdx * 2654435761);
+      const rand = () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      for (let i = 0; i < 120; ++i) {
+        const sx = rand() * W;
+        const sy = rand() * H;
+        const sr = 0.6 + rand() * 1.4;
+        const alpha = 0.22 + rand() * 0.65;
+        ctx.fillStyle = `rgba(218,228,245,${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Outer chamfered dark charcoal metallic panel.
+      drawChamferedRect(ctx, 28, 28, W - 56, H - 56, 18);
+      ctx.fillStyle = "rgba(18, 22, 30, 0.84)";
+      ctx.fill();
+      const borderGrad = ctx.createLinearGradient(28, 28, W - 28, H - 28);
+      borderGrad.addColorStop(0, "rgba(185, 198, 214, 0.55)");
+      borderGrad.addColorStop(0.5, "rgba(86, 98, 115, 0.35)");
+      borderGrad.addColorStop(1, hexToRgba(accent, 0.65));
+      ctx.strokeStyle = borderGrad;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Top accent bar.
+      ctx.fillStyle = accent;
+      ctx.fillRect(62, 56, 68, 4);
+
+      const fontFamily = '"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      // Header title.
+      ctx.fillStyle = "#e8eef7";
+      ctx.font = `600 28px ${fontFamily}`;
+      ctx.fillText("《沧茫星穹》战术演习战报", W / 2, 92);
+
+      // Subtle badge text.
+      ctx.fillStyle = victory ? hexToRgba(accent, 0.95) : "#a8b3c2";
+      ctx.font = `500 18px ${fontFamily}`;
+      ctx.fillText(victory ? "清剿完成 · 同波次模拟记录" : "战术演习结算", W / 2, 130);
+
+      // Pilot & Flagship & Livery info.
+      ctx.fillStyle = "#cfd7e3";
+      ctx.font = `400 20px ${fontFamily}`;
+      ctx.fillText(`舰长「${captain}」 · 旗舰「${shipName}」`, W / 2, 186);
+
+      // Livery swatch chip.
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.arc(W / 2 - 74, 224, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#9fb0c4";
+      ctx.font = `400 18px ${fontFamily}`;
+      ctx.fillText(`涂装「${swizzleName}」`, W / 2 + 12, 224);
+
+      // Hero time block.
+      drawChamferedRect(ctx, 118, 260, W - 236, 146, 12);
+      ctx.fillStyle = "rgba(9, 12, 18, 0.72)";
+      ctx.fill();
+      ctx.strokeStyle = hexToRgba(accent, 0.48);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#f4f7fb";
+      ctx.font = `700 72px "Consolas","Menlo",${fontFamily}`;
+      ctx.fillText(timeText, W / 2, 326);
+
+      ctx.fillStyle = "#a5b4c7";
+      ctx.font = `400 18px ${fontFamily}`;
+      ctx.fillText(`清剿敌舰 ${defeated} / ${total}`, W / 2, 380);
+
+      // Record delta / status line.
+      ctx.fillStyle = victory ? "#d7e8ff" : "#96a3b5";
+      ctx.font = `500 19px ${fontFamily}`;
+      ctx.fillText(deltaText, W / 2, 444);
+
+      // Bottom hard-sci-fi invite line.
+      ctx.fillStyle = "rgba(130, 145, 165, 0.25)";
+      ctx.fillRect(72, 488, W - 144, 1);
+
+      ctx.fillStyle = "#c8d2df";
+      ctx.font = `400 17px ${fontFamily}`;
+      ctx.fillText("同波次试驾邀约已就绪 · 受邀新舰长首航停港可领 25,000 信用点启动补给", W / 2, 520);
+
+      ctx.fillStyle = "#6c7a8e";
+      ctx.font = `400 14px ${fontFamily}`;
+      ctx.fillText("星港全息记录终端 · 模拟演习不损耗真实舰体与星际账户", W / 2, 548);
+
+      const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
+      let outputUrl = "";
+      if (sdk && typeof canvas.toTempFilePathSync === "function") {
+        try {
+          outputUrl = String(canvas.toTempFilePathSync({ width: W, height: H, destWidth: W, destHeight: H, fileType: "png" }) || "");
+        } catch (_) {}
+      }
+      if (!outputUrl && typeof canvas.toDataURL === "function") {
+        try {
+          outputUrl = String(canvas.toDataURL("image/png") || "");
+        } catch (_) {}
+      }
+      if (g) {
+        g.__esLastPoster = {
+          platform: runtime.platform,
+          width: W,
+          height: H,
+          url: outputUrl,
+          meta: { captain, shipName, swizzle: swIdx, swizzleName, timeText, defeated, total, victory, deltaText },
+        };
+      }
+      return outputUrl;
+    }
+
+    function saveDrillPoster(meta, callback) {
+      const done = (ok, msg) => {
+        if (typeof callback === "function") {
+          try { callback(Boolean(ok), String(msg || "")); } catch (_) {}
+        }
+      };
+      const url = renderDrillPoster(meta);
+      if (!url) {
+        done(false, "战报海报渲染失败");
+        return;
+      }
+      if (sdk && typeof sdk.saveImageToPhotosAlbum === "function") {
+        const doSave = (filePath) => {
+          sdk.saveImageToPhotosAlbum({
+            filePath,
+            success: () => done(true, "战报海报已保存至系统相册"),
+            fail: (err) => {
+              const errMsg = String((err && err.errMsg) || "");
+              if (/auth deny|deny|permission/i.test(errMsg)) {
+                done(false, "相册权限未开启，请在系统设置中授权保存图片");
+              } else {
+                done(false, "保存失败，请稍后重试");
+              }
+            },
+          });
+        };
+        if (/^data:image\//i.test(url)) {
+          const canvas = createPosterCanvas(750, 600);
+          if (sdk.canvasToTempFilePath && canvas) {
+            sdk.canvasToTempFilePath({
+              canvas,
+              fileType: "png",
+              success: (res) => doSave(res.tempFilePath),
+              fail: () => done(false, "战报图片导出失败"),
+            });
+            return;
+          }
+        }
+        doSave(url);
+        return;
+      }
+      // Web browser download fallback.
+      try {
+        if (typeof document !== "undefined" && typeof document.createElement === "function") {
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "starfield_drill_report.png";
+          a.style.display = "none";
+          if (document.body && typeof document.body.appendChild === "function") {
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          } else {
+            a.click();
+          }
+          done(true, "战报海报已导出为 starfield_drill_report.png");
+          return;
+        }
+      } catch (_) {}
+      done(true, "战报海报已生成");
+    }
+
     function shareChallenge(title, query, imageUrl) {
       const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
       const safeTitle = String(title || "沧茫星穹 · 星港战术演习");
@@ -611,6 +881,8 @@
       const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
       if (g) {
         g.__esShareChallenge = shareChallenge;
+        g.__esRenderDrillPoster = renderDrillPoster;
+        g.__esSaveDrillPoster = saveDrillPoster;
         g.__esReceiveShareInvite = (token) => handleInviteQuery({ invite: token });
         g.__esFlushPendingInvite = flushPendingInvite;
       }
@@ -646,6 +918,8 @@
       isAdAvailable,
       showRewardedAd,
       shareChallenge,
+      renderDrillPoster,
+      saveDrillPoster,
       flushPendingInvite,
       instantiateWasm,
       getSystemInfo,

@@ -27,6 +27,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Screen.h"
 #include "System.h"
 #include "UI.h"
+#include "UiRectShader.h"
 #include "image/Sprite.h"
 #include "image/SpriteSet.h"
 #include "shader/FillShader.h"
@@ -117,7 +118,6 @@ void IntelPanel::LoadGuides()
 void IntelPanel::Draw()
 {
 	DrawBackdrop();
-	zones.clear();
 	ClearZones();
 
 	const Font &titleFont = FontSet::Get(18);
@@ -129,7 +129,6 @@ void IntelPanel::Draw()
 	const Color &selectedBg = *GameData::Colors().Get("panel background selected");
 	const Color &rowBg = *GameData::Colors().Get("logbook background");
 	const Color &rowAltBg = *GameData::Colors().Get("logbook sidebar");
-	const Color &border = *GameData::Colors().Get("panel outline");
 	const Color &hairline = *GameData::Colors().Get("logbook line");
 	const Color &unlockedColor = *GameData::Colors().Get("flagship highlight");
 	const Color &inProgressColor = *GameData::Colors().Get("available job");
@@ -147,23 +146,18 @@ void IntelPanel::Draw()
 		Screen::Left() + safeLeft + 12. + availW * 0.5,
 		Screen::Top() + safeTop + 8. + availH * 0.5);
 	Rectangle frame(center, Point(panelW, panelH));
-	FillShader::Fill(frame, bg);
-	FillShader::Fill(Point(center.X(), frame.Top()), Point(panelW, 1.), border);
-	FillShader::Fill(Point(center.X(), frame.Bottom()), Point(panelW, 1.), border);
-	FillShader::Fill(Point(frame.Left(), center.Y()), Point(1., panelH), border);
-	FillShader::Fill(Point(frame.Right(), center.Y()), Point(1., panelH), border);
+	UiRectShader::Fill(center, Point(panelW, panelH), bg);
 
 	titleFont.Draw("深空航路情报",
 		Point(frame.Left() + 20., frame.Top() + 14.), bright);
-	FillShader::Fill(Point(center.X(), frame.Top() + 44.), Point(panelW - 32., 1.), hairline);
 
 	// Split layout: left 36% route list, right 64% detail page (LogbookPanel style).
-	double bodyTop = frame.Top() + 45.;
-	double bodyBottom = frame.Bottom() - 1.;
+	double bodyTop = frame.Top() + 46.;
+	double bodyBottom = frame.Bottom() - 2.;
 	double bodyH = max(120., bodyBottom - bodyTop);
 	double listW = panelW * 0.36;
 	double splitX = frame.Left() + listW;
-	Rectangle sidebarRect(Point(frame.Left() + listW * 0.5, bodyTop + bodyH * 0.5), Point(listW, bodyH));
+	Rectangle sidebarRect(Point(frame.Left() + listW * 0.5 + 1., bodyTop + bodyH * 0.5), Point(listW - 1., bodyH));
 	FillShader::Fill(sidebarRect, rowAltBg);
 	FillShader::Fill(Point(splitX, bodyTop + bodyH * 0.5), Point(1., bodyH), hairline);
 
@@ -189,7 +183,7 @@ void IntelPanel::Draw()
 		const Color &statusColor = unlocked ? unlockedColor
 			: (inProgress ? inProgressColor : dimText);
 
-		Rectangle row(Point(frame.Left() + listW * 0.5, cy), Point(listW - 1., rowH));
+		Rectangle row(Point(frame.Left() + listW * 0.5 + 1., cy), Point(listW - 2., rowH));
 		if(isSelected)
 			FillShader::Fill(row, selectedBg);
 		else if(i % 2 == 0)
@@ -208,11 +202,10 @@ void IntelPanel::Draw()
 		font.Draw({statusLabel, {static_cast<int>(statusW), Alignment::RIGHT}},
 			Point(row.Right() - statusW - 10., cy - 8.), statusColor);
 
-		zones.push_back({row, "", static_cast<int>(i), false});
 		AddZone(row, [this, i]() { selectedIndex = i; });
 	}
 
-	// Native button drawer.
+	// Native button drawer (no double white lines).
 	auto drawNativeBtn = [&](const Rectangle &rect, const string &label, bool emphasize) {
 		if(wideBtn && wideBtn->IsLoaded() && wideBtn->Width() > 20.f && wideBtn->Height() > 20.f)
 		{
@@ -224,11 +217,7 @@ void IntelPanel::Draw()
 		else
 		{
 			const Color btnFill(emphasize ? 0.13f : 0.08f, emphasize ? 0.13f : 0.08f, emphasize ? 0.13f : 0.08f, 1.f);
-			FillShader::Fill(rect, btnFill);
-			FillShader::Fill(Point(rect.Center().X(), rect.Top()), Point(rect.Width(), 1.), border);
-			FillShader::Fill(Point(rect.Center().X(), rect.Bottom()), Point(rect.Width(), 1.), border);
-			FillShader::Fill(Point(rect.Left(), rect.Center().Y()), Point(1., rect.Height()), border);
-			FillShader::Fill(Point(rect.Right(), rect.Center().Y()), Point(1., rect.Height()), border);
+			UiRectShader::Fill(rect.Center(), rect.Dimensions(), btnFill);
 		}
 		font.Draw({label, {static_cast<int>(rect.Width() - 8.), Alignment::CENTER}},
 			Point(rect.Left() + 4., rect.Center().Y() - 8.), emphasize ? bright : medium);
@@ -237,9 +226,6 @@ void IntelPanel::Draw()
 	// Right: selected route detail view.
 	double detailLeft = splitX + 24.;
 	double detailW = max(160., frame.Right() - detailLeft - 24.);
-	double footerLineY = frame.Bottom() - 52.;
-	FillShader::Fill(Point(splitX + (frame.Right() - splitX) * 0.5, footerLineY),
-		Point(frame.Right() - splitX - 24., 1.), hairline);
 
 	if(!guides.empty())
 	{
@@ -253,33 +239,32 @@ void IntelPanel::Draw()
 		const System *sys = GameData::Systems().Find(sel.systemName);
 		string sysLabel = sys ? CjkDisplay::ObjectLabel("system", sys->DisplayName()) : sel.systemName;
 
-		titleFont.Draw(sel.title, Point(detailLeft, bodyTop + 20.), bright);
-		font.Draw(statusLabel, Point(detailLeft + detailW - 56., bodyTop + 23.), statusColor);
+		titleFont.Draw({sel.title, {static_cast<int>(max(80., detailW - 72.)), Alignment::LEFT, Truncate::BACK}},
+			Point(detailLeft, bodyTop + 20.), bright);
+		font.Draw({statusLabel, {64, Alignment::RIGHT}},
+			Point(detailLeft + detailW - 64., bodyTop + 23.), statusColor);
 
-		font.Draw("目标星系：" + sysLabel, Point(detailLeft, bodyTop + 56.), bright);
-		FillShader::Fill(Point(detailLeft + detailW * 0.5, bodyTop + 82.), Point(detailW, 1.), hairline);
+		font.Draw({"目标星系：" + sysLabel, {static_cast<int>(detailW), Alignment::LEFT, Truncate::BACK}},
+			Point(detailLeft, bodyTop + 56.), bright);
 
 		WrappedText clueText(font);
 		clueText.SetWrapWidth(static_cast<int>(detailW));
 		clueText.SetParagraphBreak(10);
 		clueText.Wrap(sel.clue);
-		clueText.Draw(Point(detailLeft, bodyTop + 98.), medium);
+		clueText.Draw(Point(detailLeft, bodyTop + 92.), medium);
 
 		// Bottom-right action buttons.
 		Rectangle closeBtn(Point(frame.Right() - 78., frame.Bottom() - 26.), Point(112., 30.));
 		Rectangle locBtn(Point(frame.Right() - 204., frame.Bottom() - 26.), Point(116., 30.));
 		drawNativeBtn(locBtn, "星图定位", true);
 		drawNativeBtn(closeBtn, "返回", false);
-		zones.push_back({locBtn, sel.systemName, -1, false});
 		AddZone(locBtn, [this, sysName = sel.systemName]() { LocateSystem(sysName); });
-		zones.push_back({closeBtn, "", -1, true});
 		AddZone(closeBtn, SDLK_ESCAPE);
 	}
 	else
 	{
 		Rectangle closeBtn(Point(frame.Right() - 78., frame.Bottom() - 26.), Point(112., 30.));
 		drawNativeBtn(closeBtn, "返回", false);
-		zones.push_back({closeBtn, "", -1, true});
 		AddZone(closeBtn, SDLK_ESCAPE);
 	}
 }
@@ -312,23 +297,7 @@ bool IntelPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bo
 
 bool IntelPanel::Click(int x, int y, MouseButton button, int clicks)
 {
-	if(button != MouseButton::LEFT)
-		return false;
-
-	Point p(x, y);
-	for(const HitZone &z : zones)
-	{
-		if(!z.rect.Contains(p))
-			continue;
-		if(z.isClose)
-			GetUI().Pop(this);
-		else if(z.selectIndex >= 0)
-			selectedIndex = static_cast<size_t>(z.selectIndex);
-		else if(!z.systemName.empty())
-			LocateSystem(z.systemName);
-		return true;
-	}
-	return true;
+	return button == MouseButton::LEFT;
 }
 
 

@@ -1584,6 +1584,7 @@ interface "hud"
 		align right
 		width 140
 		truncate back
+	visible if "!drill mode"
 	string "date"
 		from -20 45
 		color "medium"
@@ -1592,6 +1593,7 @@ interface "hud"
 		from -20 65
 		color "medium"
 		align right
+	visible
 	
 	visible if "!fast hud sprites"
 	outline "player sprite"
@@ -1662,6 +1664,7 @@ interface "hud"
 	value "radar scale" .025
 	value "radar pointer radius" 130
 	
+	visible if "!drill mode"
 	sprite "ui/navigation"
 		from 200 0
 		align top left
@@ -1675,6 +1678,7 @@ interface "hud"
 		color "medium"
 		width 135
 		truncate back
+	visible
 	
 	sprite "ui/target"
 		from 0 240
@@ -2106,9 +2110,9 @@ interface "planet"
 	
 	visible if "on planet overview"
 	sprite "ui/planet dialog button"
-		center 0 295
+		center 0 220
 	button g "深空情报[_G]"
-		center 0 295
+		center 0 220
 		dimensions 140 40
 		size 18
 		align center
@@ -2220,9 +2224,9 @@ interface "planet (small screen)"
 	
 	visible if "on planet overview"
 	sprite "ui/planet dialog button"
-		center -60 295
+		center -60 220
 	button g "深空情报[_G]"
-		center -60 295
+		center -60 220
 		dimensions 140 40
 		size 18
 		align center

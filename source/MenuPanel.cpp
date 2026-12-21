@@ -28,6 +28,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Information.h"
 #include "InputMode.h"
 #include "Interface.h"
+#include "LiveryPanel.h"
 #include "LoadPanel.h"
 #include "Logger.h"
 #include "MainPanel.h"
@@ -51,6 +52,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Alignment.h"
 #include "text/Truncate.h"
 #include "UI.h"
+#include "UiRectShader.h"
 
 #ifdef __ANDROID__
 #include "AndroidFile.h"
@@ -186,12 +188,12 @@ void MenuPanel::Draw()
 		else
 			info.SetCondition("pilot dead");
 		info.SetString("pilot", CjkDisplay::FormatPilotName(player.FirstName(), player.LastName()));
-		info.SetString("ship", "You have died.");
+		info.SetString("ship", "你已阵亡。");
 	}
 	else
 	{
 		info.SetCondition("no pilot loaded");
-		info.SetString("pilot", "No Pilot Loaded");
+		info.SetString("pilot", "未载入驾驶员");
 	}
 	if(player.IsLoaded() && !player.Pilot()->IsLocked() && !player.Pilot()->GetGamerules().LockGamerules()
 		&& !InputMode::IsMinigameSandbox() && !InputMode::IsTouch())
@@ -202,7 +204,7 @@ void MenuPanel::Draw()
 #elif defined(ENDLESS_SKY_VERSION)
 	info.SetString("game version", ENDLESS_SKY_VERSION);
 #else
-	info.SetString("game version", "engineering build");
+	info.SetString("game version", "工程测试版");
 #endif
 #ifdef __EMSCRIPTEN__
 	info.SetCondition("web minigame");
@@ -226,9 +228,6 @@ void MenuPanel::Draw()
 		const Color &medium = *GameData::Colors().Get("medium");
 		const Color &dim = *GameData::Colors().Get("dim");
 		const Color &bg = *GameData::Colors().Get("panel background");
-		const Color &border = *GameData::Colors().Get("panel outline");
-		const Color &hairline = *GameData::Colors().Get("logbook line");
-		const Color activeOutline(0.75f, 0.75f, 0.75f, 1.f);
 		const Color btnBase(0.08f, 0.08f, 0.08f, 1.f);
 		const Color btnAccent(0.14f, 0.14f, 0.14f, 1.f);
 
@@ -240,44 +239,39 @@ void MenuPanel::Draw()
 		const double safeBottom = Screen::SafeBottom();
 		const double availW = max(320., Screen::Width() - safeLeft - safeRight - 32.);
 		const double availH = max(200., Screen::Height() - safeTop - safeBottom - 24.);
-		const double modalW = min(500., availW);
+		const double modalW = min(520., availW);
 		const double modalH = min(230., availH);
 		const Point center(
 			Screen::Left() + safeLeft + 16. + availW * 0.5,
 			Screen::Top() + safeTop + 12. + availH * 0.5);
 		const Rectangle frame(center, Point(modalW, modalH));
 
-		FillShader::Fill(frame, bg);
-		FillShader::Fill(Point(center.X(), frame.Top()), Point(modalW, 1.), border);
-		FillShader::Fill(Point(center.X(), frame.Bottom()), Point(modalW, 1.), border);
-		FillShader::Fill(Point(frame.Left(), center.Y()), Point(1., modalH), border);
-		FillShader::Fill(Point(frame.Right(), center.Y()), Point(1., modalH), border);
+		UiRectShader::Fill(center, Point(modalW, modalH), bg);
 
 		const string captain = inv.captainName.empty() ? "星际舰长" : inv.captainName;
 		const string shipLabel = CjkDisplay::ObjectLabel("ship", inv.shipName);
+		const string swizzleLabel = LiveryPanel::SwizzleDisplayName(inv.swizzle);
 		titleFont.Draw({"星港战术演习 · 登舰邀约", {static_cast<int>(modalW - 36.), Alignment::CENTER}},
-			Point(frame.Left() + 18., frame.Top() + 18.), bright);
-		FillShader::Fill(Point(center.X(), frame.Top() + 48.), Point(modalW - 36., 1.), hairline);
+			Point(frame.Left() + 18., frame.Top() + 22.), bright);
 
-		font.Draw({"舰长【" + captain + "】邀你试驾旗舰【" + shipLabel + "】",
+		font.Draw({"舰长「" + captain + "」邀你试驾旗舰「" + shipLabel + "」",
 			{static_cast<int>(modalW - 40.), Alignment::CENTER, Truncate::MIDDLE}},
 			Point(frame.Left() + 20., frame.Top() + 68.), bright);
 		if(inv.timeTenths > 0)
-			font.Draw({"目标清剿纪录：" + ShareCodec::FormatTenths(inv.timeTenths) + "（含涂装 #" + to_string(inv.swizzle) + "）",
-				{static_cast<int>(modalW - 40.), Alignment::CENTER}},
+			font.Draw({"目标清剿纪录：" + ShareCodec::FormatTenths(inv.timeTenths) + "（涂装「" + swizzleLabel + "」）",
+				{static_cast<int>(modalW - 40.), Alignment::CENTER, Truncate::MIDDLE}},
 				Point(frame.Left() + 20., frame.Top() + 98.), medium);
 		else
-			font.Draw({"演习配置：涂装 #" + to_string(inv.swizzle) + "（不影响正式存档）",
-				{static_cast<int>(modalW - 40.), Alignment::CENTER}},
+			font.Draw({"涂装：「" + swizzleLabel + "」（模拟演习不损耗真实舰体与星际账户）",
+				{static_cast<int>(modalW - 40.), Alignment::CENTER, Truncate::MIDDLE}},
 				Point(frame.Left() + 20., frame.Top() + 98.), medium);
 		if(!inv.giftId.empty())
 			font.Draw({"正式启航可领取一次性 25,000 信用点新手启航补给",
 				{static_cast<int>(modalW - 40.), Alignment::CENTER}},
-				Point(frame.Left() + 20., frame.Top() + 124.), dim);
+				Point(frame.Left() + 20., frame.Top() + 126.), dim);
 
-		FillShader::Fill(Point(center.X(), frame.Bottom() - 60.), Point(modalW - 36., 1.), hairline);
 		const Sprite *wideBtn = SpriteSet::Get("ui/wide button");
-		const double btnY = frame.Bottom() - 30.;
+		const double btnY = frame.Bottom() - 32.;
 		const double btnH = 34.;
 		const double gap = 16.;
 		const double btnW = min(180., (modalW - 40. - gap) * 0.5);
@@ -290,21 +284,10 @@ void MenuPanel::Draw()
 				float innerH = max(1.f, wideBtn->Height() - 20.f);
 				float zoom = min(static_cast<float>(btnW) / innerW, static_cast<float>(btnH) / innerH);
 				SpriteShader::Draw(wideBtn, Point(cx, btnY), zoom);
-				if(accent)
-				{
-					FillShader::Fill(Point(cx, r.Top()), Point(btnW, 1.), activeOutline);
-					FillShader::Fill(Point(cx, r.Bottom()), Point(btnW, 1.), activeOutline);
-				}
 			}
 			else
-			{
-				const Color &edge = accent ? activeOutline : border;
-				FillShader::Fill(r, accent ? btnAccent : btnBase);
-				FillShader::Fill(Point(cx, r.Top()), Point(btnW, 1.), edge);
-				FillShader::Fill(Point(cx, r.Bottom()), Point(btnW, 1.), edge);
-				FillShader::Fill(Point(r.Left(), btnY), Point(1., btnH), edge);
-				FillShader::Fill(Point(r.Right(), btnY), Point(1., btnH), edge);
-			}
+				UiRectShader::Fill(Point(cx, btnY), Point(btnW, btnH), accent ? btnAccent : btnBase);
+
 			font.Draw({label, {static_cast<int>(btnW - 8.), Alignment::CENTER}},
 				Point(r.Left() + 4., btnY - 8.), accent ? bright : medium);
 			AddZone(r, std::move(onClick));

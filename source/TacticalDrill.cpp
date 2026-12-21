@@ -36,7 +36,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Swizzle.h"
 #include "System.h"
 #include "UI.h"
-#include "shader/FillShader.h"
+#include "UiRectShader.h"
+#include "image/Sprite.h"
+#include "image/SpriteSet.h"
+#include "shader/SpriteShader.h"
 #include "text/Alignment.h"
 #include "text/DisplayLabel.h"
 #include "text/DisplayText.h"
@@ -131,6 +134,8 @@ void TacticalDrillPanel::SetupSandbox(const shared_ptr<Ship> &templateShip)
 		model = GameData::Ships().Find("Sparrow");
 	if(!model && !GameData::Ships().empty())
 		model = &GameData::Ships().begin()->second;
+	if(model && !templateShip)
+		payload.shipName = model->TrueModelName();
 
 	const Ship *sourceModel = templateShip ? templateShip.get() : model;
 	if(sourceModel)
@@ -302,7 +307,6 @@ void TacticalDrillPanel::Draw()
 	const Color &bright = *GameData::Colors().Get("bright");
 	const Color &medium = *GameData::Colors().Get("medium");
 	const Color &bg = *GameData::Colors().Get("panel background");
-	const Color &border = *GameData::Colors().Get("panel outline");
 
 	const double safeLeft = Screen::SafeLeft();
 	const double safeRight = Screen::SafeRight();
@@ -312,29 +316,30 @@ void TacticalDrillPanel::Draw()
 	const string status = "战术演习 · 剩余敌舰 " + to_string(alive) + "/" + to_string(totalEnemies)
 		+ " · 用时 " + ShareCodec::FormatTenths(ElapsedTenths());
 
-	const double barW = min(460., Screen::Width() - safeLeft - safeRight - 140.);
+	const double barW = min(460., Screen::Width() - safeLeft - safeRight - 150.);
 	const double barH = 30.;
-	const double barCx = Screen::Left() + safeLeft + (Screen::Width() - safeLeft - safeRight) * 0.5 - 50.;
+	const double barCx = Screen::Left() + safeLeft + (Screen::Width() - safeLeft - safeRight) * 0.5 - 54.;
 	const double barCy = Screen::Top() + safeTop + 20.;
 	const Rectangle barRect(Point(barCx, barCy), Point(max(240., barW), barH));
 
-	FillShader::Fill(barRect, bg);
-	FillShader::Fill(Point(barCx, barRect.Top()), Point(barRect.Width(), 1.), border);
-	FillShader::Fill(Point(barCx, barRect.Bottom()), Point(barRect.Width(), 1.), border);
-	FillShader::Fill(Point(barRect.Left(), barCy), Point(1., barH), border);
-	FillShader::Fill(Point(barRect.Right(), barCy), Point(1., barH), border);
+	UiRectShader::Fill(barRect.Center(), barRect.Dimensions(), bg);
 	font.Draw({status, {static_cast<int>(barRect.Width() - 12.), Alignment::CENTER}},
 		Point(barRect.Left() + 6., barCy - 8.), bright);
 
-	// Exit button right next to the status bar.
-	const double exitW = 86.;
+	// Exit button right next to the status bar using native ui/wide button.
+	const Sprite *wideBtn = SpriteSet::Get("ui/wide button");
+	const double exitW = 96.;
 	const double exitCx = barRect.Right() + 12. + exitW * 0.5;
 	const Rectangle exitRect(Point(exitCx, barCy), Point(exitW, barH));
-	FillShader::Fill(exitRect, bg);
-	FillShader::Fill(Point(exitCx, exitRect.Top()), Point(exitW, 1.), border);
-	FillShader::Fill(Point(exitCx, exitRect.Bottom()), Point(exitW, 1.), border);
-	FillShader::Fill(Point(exitRect.Left(), barCy), Point(1., barH), border);
-	FillShader::Fill(Point(exitRect.Right(), barCy), Point(1., barH), border);
+	if(wideBtn && wideBtn->IsLoaded() && wideBtn->Width() > 20.f && wideBtn->Height() > 20.f)
+	{
+		float innerW = max(1.f, wideBtn->Width() - 20.f);
+		float innerH = max(1.f, wideBtn->Height() - 20.f);
+		float zoom = min(static_cast<float>(exitW) / innerW, static_cast<float>(barH) / innerH);
+		SpriteShader::Draw(wideBtn, exitRect.Center(), zoom);
+	}
+	else
+		UiRectShader::Fill(exitRect.Center(), exitRect.Dimensions(), bg);
 	font.Draw({"结束演习", {static_cast<int>(exitW - 8.), Alignment::CENTER}},
 		Point(exitRect.Left() + 4., barCy - 8.), medium);
 	AddZone(exitRect, [this]() { exitRequested = true; });

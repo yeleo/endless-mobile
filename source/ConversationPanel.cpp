@@ -108,16 +108,62 @@ namespace {
 		return s.substr(start, end - start);
 	}
 
+	string NormalizeSpaces(const string &s)
+	{
+		string trimmed = TrimWhitespace(s);
+		string out;
+		out.reserve(trimmed.size());
+		bool prevSpace = false;
+		for(unsigned char c : trimmed)
+		{
+			if(c == ' ' || c == '\t' || c == '\r' || c == '\n')
+			{
+				if(!prevSpace && !out.empty())
+				{
+					out.push_back(' ');
+					prevSpace = true;
+				}
+			}
+			else
+			{
+				out.push_back(static_cast<char>(c));
+				prevSpace = false;
+			}
+		}
+		return out;
+	}
+
+	bool HasMeaningfulNameChar(const string &s)
+	{
+		for(size_t pos = 0; pos < s.size(); )
+		{
+			char32_t cp = Utf8::DecodeCodePoint(s, pos);
+			if(cp == 0xFFFFFFFF || pos == string::npos)
+				break;
+			if(cp == 0x7F || cp < 0x20)
+				continue;
+			if(cp >= 0x80 || (cp >= '0' && cp <= '9') || (cp >= 'A' && cp <= 'Z') || (cp >= 'a' && cp <= 'z'))
+				return true;
+		}
+		return false;
+	}
+
 	void SplitFullName(const string &raw, string &outFirst, string &outLast)
 	{
-		string s = TrimWhitespace(raw);
-		if(s.empty())
+		string s = NormalizeSpaces(raw);
+		// Strip leading/trailing dots to avoid hidden/degenerate filenames like "." or "...".
+		while(!s.empty() && s.front() == '.')
+			s.erase(s.begin());
+		while(!s.empty() && s.back() == '.')
+			s.pop_back();
+		s = TrimWhitespace(s);
+		if(s.empty() || !HasMeaningfulNameChar(s))
 		{
 			outFirst.clear();
 			outLast.clear();
 			return;
 		}
-		// 1. Space-separated (e.g. "Alex Chen", "叶 雷傲").
+		// 1. Space-separated (e.g. "Alex Chen", "叶 雷傲", "陆 星 辞").
 		size_t sp = s.find(' ');
 		if(sp != string::npos)
 		{
@@ -125,13 +171,19 @@ namespace {
 			string b = TrimWhitespace(s.substr(sp + 1));
 			if(HasNonAsciiBytes(s))
 			{
+				// Remove extra internal spaces in Chinese given name so LoadPanel splits reliably.
+				string bClean;
+				bClean.reserve(b.size());
+				for(char c : b)
+					if(c != ' ')
+						bClean.push_back(c);
 				outLast = a;
-				outFirst = b.empty() ? "舰长" : b;
+				outFirst = bClean.empty() ? a : bClean;
 			}
 			else
 			{
 				outFirst = a;
-				outLast = b.empty() ? "Pilot" : b;
+				outLast = b.empty() ? a : b;
 			}
 			return;
 		}
@@ -160,20 +212,33 @@ namespace {
 					}
 				}
 			}
+			if(cpCount == 2)
+			{
+				// If a 2-char input is purely a compound surname (e.g. "欧阳"), keep it whole.
+				for(const char *cs : COMPOUND_SURNAMES)
+				{
+					if(s == cs)
+					{
+						outLast = s;
+						outFirst = s;
+						return;
+					}
+				}
+			}
 			if(cpCount >= 2)
 			{
 				outLast = s.substr(0, starts[1]);
 				outFirst = s.substr(starts[1]);
 				return;
 			}
-			// Single Chinese character fallback.
-			outLast = "舰长";
+			// Single Chinese character: avoid hardcoding "舰长" which becomes "舰长舰长" in dialogue.
+			outLast = s;
 			outFirst = s;
 			return;
 		}
-		// Single ASCII token fallback.
+		// Single ASCII token: avoid leaking English "Pilot" into Chinese UI.
 		outFirst = s;
-		outLast = "Pilot";
+		outLast = s;
 	}
 }
 
@@ -306,10 +371,10 @@ void ConversationPanel::Draw()
 	if(node < 0)
 	{
 		// The conversation has already ended. Draw a "done" button.
-		static const string done = "[done]";
+		static const string done = "[完成]";
 		int width = font.Width(done);
 		int height = font.Height();
-		Point off(panelLeft + MARGIN + WIDTH - width, point.Y());
+		Point off(panelLeft + boxWidth - MARGIN - width, point.Y());
 		font.Draw(done, off, bright);
 
 		// Handle clicks on this button (with generous touch padding).
@@ -321,7 +386,7 @@ void ConversationPanel::Draw()
 		// Keep legacy label anchor lines intact for hardcoded_zh.json strict checks.
 		const string lastLabel = "姓：";
 		const string firstLabel = "名：";
-		static const string ok = "[ok]";
+		static const string ok = "[确认]";
 		const double textY = point.Y();
 		const double boxCenterY = textY + font.Height() * 0.5;
 		bottomExtra = 48.;
@@ -572,8 +637,8 @@ bool ConversationPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comm
 	{
 		if(UseSingleBoxNaming())
 		{
-			size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
-			auto NameCharFilter = [](char32_t ch) -> bool { return Files::IsValidCharacter(ch) && ch != '~'; };
+			size_t maxSaveLength = min<size_t>(48, Files::MaxFilenameLength(Files::Saves()));
+			auto NameCharFilter = [](char32_t ch) -> bool { return ch >= 0x20 && ch != 0x7F && Files::IsValidCharacter(ch) && ch != '~'; };
 			if(Clipboard::KeyDown(fullName, key, mod, maxSaveLength, NameCharFilter))
 			{
 				randomNameSelected = false;
@@ -634,7 +699,7 @@ bool ConversationPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comm
 		else if((key == SDLK_RETURN || key == SDLK_KP_ENTER) && !firstName.empty() && !lastName.empty())
 		{
 			// Display the name the player entered.
-			string name = "\t\tName: " + CjkDisplay::FormatPilotName(firstName, lastName) + ".\n";
+			string name = "\t\t姓名：" + CjkDisplay::FormatPilotName(firstName, lastName) + "。\n";
 			text.emplace_back(name);
 
 			player.SetName(firstName, lastName);
@@ -700,7 +765,7 @@ bool ConversationPanel::TextInput(const string &text)
 		{
 			size_t start = pos;
 			char32_t cp = Utf8::DecodeCodePoint(text, pos);
-			if(cp == 0xFFFFFFFF || cp < 0x20)
+			if(cp == 0xFFFFFFFF || cp < 0x20 || cp == 0x7F)
 				continue;
 			size_t len = (pos == string::npos ? text.size() : pos) - start;
 			if(len == 1 && !NameCharFilter(cp))

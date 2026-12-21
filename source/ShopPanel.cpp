@@ -198,7 +198,7 @@ void ShopPanel::Draw()
 	const Sprite *findIcon = SpriteSet::Get(hoverButton == 'f' ? "ui/find selected" : "ui/find unselected");
 	SpriteShader::Draw(findIcon, findCenter);
 	buttonZones.emplace_back(Rectangle(findCenter, {findIcon->Width(), findIcon->Height()}), 'f');
-	static const string FIND = "_Find";
+	static const string FIND = "检索";
 
 	shipInfo.DrawTooltips();
 	outfitInfo.DrawTooltips();
@@ -535,7 +535,7 @@ bool ShopPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 	else if(key == SDLK_TAB)
 		activePane = (activePane == ShopPane::Main ? ShopPane::Sidebar : ShopPane::Main);
 	else if(key == 'f')
-		GetUI().Push(DialogPanel::RequestString(this, &ShopPanel::DoFind, "Search for:", "", Truncate::NONE, false, true));
+		GetUI().Push(DialogPanel::RequestString(this, &ShopPanel::DoFind, "检索关键字：", "", Truncate::NONE, false, true));
 	else
 	{
 		TransactionResult result = HandleShortcuts(key);
@@ -826,9 +826,10 @@ bool ShopPanel::Hover(int x, int y)
 	}
 
 	activePane = ShopPane::Main;
-	if(x > Screen::Right() - SIDEBAR_WIDTH)
+	const double sidebarRight = Screen::Right() - Screen::SafeRight();
+	if(x > sidebarRight - SIDEBAR_WIDTH)
 		activePane = ShopPane::Sidebar;
-	else if(x > Screen::Right() - SIDE_WIDTH)
+	else if(x > sidebarRight - SIDE_WIDTH)
 		activePane = ShopPane::Info;
 	return true;
 }
@@ -1032,26 +1033,28 @@ void ShopPanel::DrawShipsSidebar()
 
 	sidebarScroll.Step();
 
-	// Fill in the background.
+	const double safeRight = Screen::SafeRight();
+	const double sidebarRight = Screen::Right() - safeRight;
+	// Fill in the background (extends cleanly to physical right edge).
 	FillShader::Fill(
-		Point(Screen::Right() - SIDEBAR_WIDTH / 2, 0.),
-		Point(SIDEBAR_WIDTH, Screen::Height()),
+		Point(sidebarRight - SIDEBAR_WIDTH / 2 + safeRight / 2, 0.),
+		Point(SIDEBAR_WIDTH + safeRight, Screen::Height()),
 		activePane == ShopPane::Sidebar ? bgSelected : bg);
 	FillShader::Fill(
-		Point(Screen::Right() - SIDEBAR_WIDTH, 0.),
+		Point(sidebarRight - SIDEBAR_WIDTH, 0.),
 		Point(1, Screen::Height()),
 		*GameData::Colors().Get("shop side panel background"));
 
 	const double safeTop = Screen::CapsuleAvoidTop();
 	const double safeBottom = Screen::SafeBottom();
 	// Draw this string, centered in the side panel:
-	static const string YOURS = "Your Ships:";
-	Point yoursPoint(Screen::Right() - SIDEBAR_WIDTH, Screen::Top() + safeTop + 10 - sidebarScroll.AnimatedValue());
+	static const string YOURS = "名下舰只：";
+	Point yoursPoint(sidebarRight - SIDEBAR_WIDTH, Screen::Top() + safeTop + 10 - sidebarScroll.AnimatedValue());
 	font.Draw({YOURS, {SIDEBAR_WIDTH, Alignment::CENTER}}, yoursPoint, bright);
 
 	// Start below the "Your Ships" label, and draw them.
 	Point point(
-		Screen::Right() - SIDEBAR_CONTENT / 2 - SIDEBAR_PADDING - 93,
+		sidebarRight - SIDEBAR_CONTENT / 2 - SIDEBAR_PADDING - 93,
 		Screen::Top() + safeTop + SIDEBAR_CONTENT / 2 - sidebarScroll.AnimatedValue() + 40 - 93);
 
 	const Planet *here = player.GetPlanet();
@@ -1076,7 +1079,7 @@ void ShopPanel::DrawShipsSidebar()
 		if(!CanShowInSidebar(*ship, here))
 			continue;
 
-		if(point.X() > Screen::Right())
+		if(point.X() > sidebarRight)
 		{
 			point.X() -= ICON_TILE * ICON_COLS;
 			point.Y() += ICON_TILE;
@@ -1145,8 +1148,8 @@ void ShopPanel::DrawShipsSidebar()
 
 	if(sidebarScroll.Scrollable())
 	{
-		Point top(Screen::Right() - 3, Screen::Top() + safeTop + 10);
-		Point bottom(Screen::Right() - 3, Screen::Bottom() - safeBottom - ButtonPanelHeight() - 10);
+		Point top(sidebarRight - 3, Screen::Top() + safeTop + 10);
+		Point bottom(sidebarRight - 3, Screen::Bottom() - safeBottom - ButtonPanelHeight() - 10);
 
 		sidebarScrollbar.SyncDraw(sidebarScroll, top, bottom);
 	}
@@ -1163,19 +1166,20 @@ void ShopPanel::DrawDetailsSidebar()
 
 	infobarScroll.Step();
 
+	const double sidebarRight = Screen::Right() - Screen::SafeRight();
 	FillShader::Fill(
-		Point(Screen::Right() - SIDEBAR_WIDTH - INFOBAR_WIDTH, 0.),
+		Point(sidebarRight - SIDEBAR_WIDTH - INFOBAR_WIDTH, 0.),
 		Point(1., Screen::Height()),
 		line);
 	FillShader::Fill(
-		Point(Screen::Right() - SIDEBAR_WIDTH - INFOBAR_WIDTH / 2, 0.),
+		Point(sidebarRight - SIDEBAR_WIDTH - INFOBAR_WIDTH / 2, 0.),
 		Point(INFOBAR_WIDTH - 1., Screen::Height()),
 		activePane == ShopPane::Info ? backSelected : back);
 
 	const double safeTop = Screen::CapsuleAvoidTop();
 	const double safeBottom = Screen::SafeBottom();
 	Point point(
-		Screen::Right() - SIDE_WIDTH + INFOBAR_WIDTH / 2,
+		sidebarRight - SIDE_WIDTH + INFOBAR_WIDTH / 2,
 		Screen::Top() + safeTop + 10 - infobarScroll.AnimatedValue());
 
 	double heightOffset = DrawDetails(point);
@@ -1185,8 +1189,8 @@ void ShopPanel::DrawDetailsSidebar()
 
 	if(infobarScroll.Scrollable())
 	{
-		Point top{Screen::Right() - SIDEBAR_WIDTH - 7., Screen::Top() + safeTop + 10.};
-		Point bottom{Screen::Right() - SIDEBAR_WIDTH - 7., Screen::Bottom() - safeBottom - 10.};
+		Point top{sidebarRight - SIDEBAR_WIDTH - 7., Screen::Top() + safeTop + 10.};
+		Point bottom{sidebarRight - SIDEBAR_WIDTH - 7., Screen::Bottom() - safeBottom - 10.};
 
 		infobarScrollbar.SyncDraw(infobarScroll, top, bottom);
 	}
@@ -1211,8 +1215,9 @@ void ShopPanel::DrawMain()
 	// First, figure out how many columns we can draw.
 	const int TILE_SIZE = TileSize();
 	const double safeLeft = Screen::SafeLeft();
+	const double safeRight = Screen::SafeRight();
 	const double mainLeft = Screen::Left() + safeLeft;
-	const int fullMainWidth = (Screen::Width() - SIDE_WIDTH - 1);
+	const int fullMainWidth = static_cast<int>(Screen::Width() - SIDE_WIDTH - safeRight - 1);
 	const int mainWidth = static_cast<int>(fullMainWidth - safeLeft);
 	// If the user horizontally compresses the window too far, draw nothing.
 	if(mainWidth < TILE_SIZE)
@@ -1227,7 +1232,7 @@ void ShopPanel::DrawMain()
 		mainLeft + columnWidth / 2.,
 		(Screen::Height() - TILE_SIZE) / -2 - mainScroll.AnimatedValue());
 	Point point = begin;
-	const float endX = Screen::Right() - (SIDE_WIDTH + 1);
+	const float endX = Screen::Right() - safeRight - (SIDE_WIDTH + 1);
 	double nextY = begin.Y() + TILE_SIZE;
 	zones.clear();
 	for(const auto &cat : categories)
@@ -1303,7 +1308,7 @@ void ShopPanel::DrawMain()
 
 	if(mainScroll.Scrollable())
 	{
-		double scrollbarX = Screen::Right() - 7 - SIDE_WIDTH;
+		double scrollbarX = Screen::Right() - Screen::SafeRight() - 7 - SIDE_WIDTH;
 		Point top(scrollbarX, Screen::Top() + 10.);
 		Point bottom(scrollbarX, Screen::Bottom() - 10.);
 
@@ -1812,7 +1817,7 @@ char ShopPanel::CheckButton(int x, int y)
 		if(zone.Contains(clickPoint))
 			return zone.Value();
 
-	if(x < Screen::Right() - SIDEBAR_WIDTH || y < Screen::Bottom() - Screen::SafeBottom() - ButtonPanelHeight())
+	if(x < Screen::Right() - Screen::SafeRight() - SIDEBAR_WIDTH || y < Screen::Bottom() - Screen::SafeBottom() - ButtonPanelHeight())
 		return '\0';
 
 	// Returning space here ensures that hover text for the ship info panel is suppressed.

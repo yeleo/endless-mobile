@@ -96,3 +96,6 @@ web/build/
 web/dist/
 *.wasm
 *.worker.js
+deploy_config.local.json
+web/minigame/deploy/deploy_config.local.json
+

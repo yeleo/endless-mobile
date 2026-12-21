@@ -136,6 +136,8 @@ namespace CjkDisplay {
 			return last;
 		if(last.empty())
 			return first;
+		if(first == last)
+			return first;
 		auto hasNonAscii = [](const std::string &s)
 		{
 			for(unsigned char c : s)

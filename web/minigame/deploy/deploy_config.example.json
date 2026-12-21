@@ -1,0 +1,15 @@
+{
+  "_comment": "Copy to deploy_config.local.json (gitignored) and fill real values before running build_prod_release.py without --dry-run.",
+  "cdnBaseUrl": "https://your-cdn-domain.com/endless-sky",
+  "originServerName": "origin.your-domain.com",
+  "originKey": "CHANGE_ME_STRONG_RANDOM_ORIGIN_KEY",
+  "wechatAppId": "wx0000000000000000",
+  "adUnitIds": {
+    "PLATINUM_RESCUE": "adunit-REPLACE_PLATINUM_RESCUE",
+    "SALVAGE_TUG": "adunit-REPLACE_SALVAGE_TUG",
+    "VIP_CONTRACT": "adunit-REPLACE_VIP_CONTRACT",
+    "BANK_MORATORIUM": "adunit-REPLACE_BANK_MORATORIUM",
+    "DIPLOMATIC_IMMUNITY": "adunit-REPLACE_DIPLOMATIC_IMMUNITY",
+    "HYPER_LOGISTICS": "adunit-REPLACE_HYPER_LOGISTICS"
+  }
+}

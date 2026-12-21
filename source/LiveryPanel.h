@@ -20,7 +20,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include <memory>
 #include <string>
-#include <vector>
 
 class PlayerInfo;
 class Ship;
@@ -31,6 +30,8 @@ class Ship;
 // with live ship preview and per-ship / fleet-wide / default application.
 class LiveryPanel : public Panel {
 public:
+	static const char *SwizzleDisplayName(int index);
+
 	LiveryPanel(PlayerInfo &player, const std::shared_ptr<Ship> &targetShip);
 
 	virtual void Draw() override;
@@ -47,15 +48,8 @@ private:
 
 
 private:
-	struct HitZone {
-		Rectangle rect;
-		int swizzleIndex = -1;
-		int action = 0; // 0 = select swatch, 1 = apply ship, 2 = apply fleet, 3 = reset, 4 = close
-	};
-
 	PlayerInfo &player;
 	std::shared_ptr<Ship> targetShip;
 	int selectedSwizzle = 0;
 	std::string statusMessage;
-	std::vector<HitZone> zones;
 };

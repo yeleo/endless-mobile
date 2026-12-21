@@ -38,6 +38,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "StartConditions.h"
 #include "System.h"
 #include "UI.h"
+#include "UiRectShader.h"
 #include "text/Alignment.h"
 #include "text/DisplayLabel.h"
 #include "text/DisplayText.h"
@@ -106,23 +107,17 @@ namespace {
 		{
 			const Color &backdrop = *GameData::Colors().Get("dialog backdrop");
 			const Color &panelBg = *GameData::Colors().Get("panel background");
-			const Color &outline = *GameData::Colors().Get("panel outline");
 			const Color &bright = *GameData::Colors().Get("bright");
 			const Color &medium = *GameData::Colors().Get("medium");
 
 			FillShader::Fill(Point(0., 0.), Point(Screen::Width(), Screen::Height()), backdrop);
 			const double boxW = min(460., Screen::Width() - 40.);
 			const double boxH = 96.;
-			Rectangle box(Point(0., 0.), Point(boxW, boxH));
-			FillShader::Fill(box, panelBg);
-			FillShader::Fill(Point(0., box.Top()), Point(boxW, 1.), outline);
-			FillShader::Fill(Point(0., box.Bottom()), Point(boxW, 1.), outline);
-			FillShader::Fill(Point(box.Left(), 0.), Point(1., boxH), outline);
-			FillShader::Fill(Point(box.Right(), 0.), Point(1., boxH), outline);
+			UiRectShader::Fill(Point(0., 0.), Point(boxW, boxH), panelBg);
 
 			const Font &titleFont = FontSet::Get(18);
 			const Font &bodyFont = FontSet::Get(14);
-			titleFont.Draw({"【星穹白金特勤】", {static_cast<int>(boxW - 32.), Alignment::CENTER, Truncate::NONE}},
+			titleFont.Draw({"星穹白金特勤", {static_cast<int>(boxW - 32.), Alignment::CENTER, Truncate::NONE}},
 				Point(-boxW * 0.5 + 16., -24.), bright);
 			bodyFont.Draw({"星网全息赞助信道连接中，请稍候…", {static_cast<int>(boxW - 32.), Alignment::CENTER, Truncate::NONE}},
 				Point(-boxW * 0.5 + 16., 6.), medium);

@@ -145,7 +145,18 @@ def iter_txt_files() -> list[tuple[str, Path]]:
             mp = pdir / meta
             if mp.is_file():
                 files.append((f"plugins/{plugin_name}/{meta}", mp))
-    for cpp_name in ("AegisPlatinum.cpp", "LiveryPanel.cpp", "IntelPanel.cpp"):
+    for cpp_name in (
+        "AegisPlatinum.cpp",
+        "LiveryPanel.cpp",
+        "IntelPanel.cpp",
+        "TacticalDrill.cpp",
+        "DrillResultPanel.cpp",
+        "ShareCodec.cpp",
+        "MenuPanel.cpp",
+        "ConversationPanel.cpp",
+        "ShipyardPanel.cpp",
+        "PlanetPanel.cpp",
+    ):
         cp = REPO_ROOT / "source" / cpp_name
         if cp.is_file():
             files.append((f"source/{cpp_name}", cp))

@@ -458,6 +458,97 @@ async function run() {
     mockWx.sdk.createCanvas = origWxCreateCanvas;
     console.log('[PASS] 13. webglcontextlost native passthrough & empty changedTouches fallback verified');
 
+    // 14. Verify renderDrillPoster (750x600) + saveDrillPoster permission-denied fallback
+    const drawnTexts = [];
+    let savedAlbumArgs = null;
+    const mockCtx = {
+      fillStyle: '',
+      strokeStyle: '',
+      lineWidth: 1,
+      font: '',
+      textAlign: '',
+      textBaseline: '',
+      createLinearGradient: () => ({ addColorStop() {} }),
+      createRadialGradient: () => ({ addColorStop() {} }),
+      fillRect() {},
+      beginPath() {},
+      moveTo() {},
+      lineTo() {},
+      closePath() {},
+      arc() {},
+      fill() {},
+      stroke() {},
+      fillText(t) { drawnTexts.push(String(t)); },
+    };
+    const origOffscreen = mockWx.sdk.createOffscreenCanvas;
+    const origSaveAlbum = mockWx.sdk.saveImageToPhotosAlbum;
+    mockWx.sdk.createOffscreenCanvas = ({ width, height }) => {
+      assert.equal(width, 750, 'Poster width must be 750');
+      assert.equal(height, 600, 'Poster height must be 600');
+      return {
+        width,
+        height,
+        getContext: () => mockCtx,
+        toTempFilePathSync: () => 'wxfile://tmp/drill_poster_750x600.png',
+      };
+    };
+    mockWx.sdk.saveImageToPhotosAlbum = (opts) => {
+      savedAlbumArgs = opts;
+      if (opts && typeof opts.fail === 'function') opts.fail({ errMsg: 'saveImageToPhotosAlbum:fail auth deny' });
+    };
+    const posterUrl = gameMod.api.renderDrillPoster({
+      captainName: '陆星辞',
+      shipName: '红隼',
+      swizzle: 5,
+      swizzleName: '商盟钴蓝',
+      timeText: '00:48.6',
+      defeated: 4,
+      total: 4,
+      victory: true,
+      deltaText: '首战清剿纪录已归档',
+    });
+    assert.equal(posterUrl, 'wxfile://tmp/drill_poster_750x600.png', 'renderDrillPoster must return WeChat tempFilePath');
+    assert.ok(drawnTexts.some((t) => t.includes('沧茫星穹')), 'Poster must draw title 《沧茫星穹》');
+    assert.ok(drawnTexts.some((t) => t.includes('商盟钴蓝')), 'Poster must draw Chinese swizzle name');
+    assert.ok(drawnTexts.some((t) => t.includes('00:48.6')), 'Poster must draw formatted drill time');
+    let saveOutcome = null;
+    gameMod.api.saveDrillPoster({ captainName: '陆星辞', shipName: '红隼', swizzle: 5, swizzleName: '商盟钴蓝', timeText: '00:48.6', defeated: 4, total: 4, victory: true }, (ok, msg) => {
+      saveOutcome = { ok, msg };
+    });
+    assert.ok(savedAlbumArgs && savedAlbumArgs.filePath === 'wxfile://tmp/drill_poster_750x600.png', 'saveDrillPoster must invoke wx.saveImageToPhotosAlbum');
+    assert.equal(saveOutcome.ok, false, 'Permission deny must report ok=false');
+    assert.ok(saveOutcome.msg.includes('相册权限'), `Expected album permission hint, got: ${saveOutcome.msg}`);
+    mockWx.sdk.createOffscreenCanvas = origOffscreen;
+    mockWx.sdk.saveImageToPhotosAlbum = origSaveAlbum;
+    console.log('[PASS] 14. renderDrillPoster (750x600) & saveDrillPoster album permission-deny fallback verified');
+
+    // 15. Verify production wechat_release constraints if directory exists alongside PKG_DIR
+    const releaseDir = path.join(path.dirname(PKG_DIR), 'wechat_release');
+    if (fs.existsSync(releaseDir)) {
+      const projCfg = JSON.parse(fs.readFileSync(path.join(releaseDir, 'project.config.json'), 'utf8'));
+      assert.equal(projCfg.setting && projCfg.setting.urlCheck, true, 'wechat_release must enforce urlCheck: true');
+      let relTotal = 0;
+      const walk = (d) => {
+        for (const ent of fs.readdirSync(d, { withFileTypes: true })) {
+          const p = path.join(d, ent.name);
+          if (ent.isDirectory()) walk(p);
+          else {
+            relTotal += fs.statSync(p).size;
+            if ((ent.name.endsWith('.js') || ent.name.endsWith('.json')) && ent.name !== 'endless-sky-web.js') {
+              const c = fs.readFileSync(p, 'utf8');
+              assert.ok(!c.includes('example.com'), `wechat_release/${ent.name} must not contain example.com`);
+              assert.ok(!parentReqRe.test(c), `wechat_release/${ent.name} must not contain ../ require`);
+            }
+          }
+        }
+      };
+      walk(releaseDir);
+      assert.ok(relTotal <= 2 * 1024 * 1024, `wechat_release exceeds 2 MB: ${relTotal}`);
+      console.log(`[PASS] 15. wechat_release assertions verified (${relTotal} B <= 2 MB, urlCheck=true, zero example.com)`);
+    } else {
+      console.log('[INFO] 15. wechat_release not yet built (will verify after build_prod_release.py)');
+    }
+
     console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

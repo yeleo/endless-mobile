@@ -27,6 +27,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Swizzle.h"
 #include "TacticalDrill.h"
 #include "UI.h"
+#include "UiRectShader.h"
 #include "image/Sprite.h"
 #include "image/SpriteSet.h"
 #include "shader/FillShader.h"
@@ -46,36 +47,36 @@ using namespace std;
 namespace {
 	constexpr int SWIZZLE_COUNT = 29;
 
-	const array<const char *, SWIZZLE_COUNT> SWIZZLE_LABELS = {
-		"0 共和国赤红",
-		"1 绯红洋红",
-		"2 自由世界翠绿",
-		"3 翡翠青蓝",
-		"4 辛迪加蔚蓝",
-		"5 商盟钴蓝",
-		"6 海盗暗红",
-		"7 纯粹绯红",
-		"8 霜雾淡红",
-		"9 战舰曜黑",
-		"10 钛灰哑黑",
-		"11 极光纯白",
-		"12 冰原青辉",
-		"13 深海蔚蓝",
-		"14 晴空浅蓝",
-		"15 暗夜青碧",
-		"16 霓虹纯青",
-		"17 冰雾淡青",
-		"18 苔原暗绿",
-		"19 脉冲纯绿",
-		"20 晨曦淡绿",
-		"21 琥珀暗黄",
-		"22 恒星明黄",
-		"23 沙尘淡黄",
-		"24 暗星洋红",
-		"25 等离子紫红",
-		"26 雾霭淡紫",
-		"27 暗金涂装",
-		"28 暗影轮廓"
+	const array<const char *, SWIZZLE_COUNT> SWIZZLE_NAMES = {
+		"共和国赤红",
+		"绯红洋红",
+		"自由世界翠绿",
+		"翡翠青蓝",
+		"辛迪加蔚蓝",
+		"商盟钴蓝",
+		"海盗暗红",
+		"纯粹绯红",
+		"霜雾淡红",
+		"战舰曜黑",
+		"钛灰哑黑",
+		"极光纯白",
+		"冰原青辉",
+		"深海蔚蓝",
+		"晴空浅蓝",
+		"暗夜青碧",
+		"霓虹纯青",
+		"冰雾淡青",
+		"苔原暗绿",
+		"脉冲纯绿",
+		"晨曦淡绿",
+		"琥珀暗黄",
+		"恒星明黄",
+		"沙尘淡黄",
+		"暗星洋红",
+		"等离子紫红",
+		"雾霭淡紫",
+		"暗金涂装",
+		"暗影轮廓"
 	};
 
 	const array<Color, SWIZZLE_COUNT> SWATCH_COLORS = {
@@ -131,6 +132,15 @@ namespace {
 
 
 
+const char *LiveryPanel::SwizzleDisplayName(int index)
+{
+	if(index < 0 || index >= SWIZZLE_COUNT)
+		index = 0;
+	return SWIZZLE_NAMES[index];
+}
+
+
+
 LiveryPanel::LiveryPanel(PlayerInfo &player, const std::shared_ptr<Ship> &targetShip)
 	: player(player), targetShip(targetShip)
 {
@@ -149,7 +159,6 @@ LiveryPanel::LiveryPanel(PlayerInfo &player, const std::shared_ptr<Ship> &target
 void LiveryPanel::Draw()
 {
 	DrawBackdrop();
-	zones.clear();
 	ClearZones();
 
 	const Font &titleFont = FontSet::Get(18);
@@ -160,9 +169,7 @@ void LiveryPanel::Draw()
 	const Color &selectedBg = *GameData::Colors().Get("panel background selected");
 	const Color &cellBg = *GameData::Colors().Get("logbook sidebar");
 	const Color &previewBg = *GameData::Colors().Get("shop main panel background");
-	const Color &border = *GameData::Colors().Get("panel outline");
 	const Color &hairline = *GameData::Colors().Get("logbook line");
-	const Color activeOutline(0.75f, 0.75f, 0.75f, 1.f);
 	const Color btnBase(0.08f, 0.08f, 0.08f, 1.f);
 	const Color btnAccent(0.14f, 0.14f, 0.14f, 1.f);
 
@@ -178,31 +185,22 @@ void LiveryPanel::Draw()
 		Screen::Left() + safeLeft + 12. + availW * 0.5,
 		Screen::Top() + safeTop + 8. + availH * 0.5);
 	Rectangle frame(center, Point(panelW, panelH));
-	FillShader::Fill(frame, bg);
-	FillShader::Fill(Point(center.X(), frame.Top()), Point(panelW, 1.), border);
-	FillShader::Fill(Point(center.X(), frame.Bottom()), Point(panelW, 1.), border);
-	FillShader::Fill(Point(frame.Left(), center.Y()), Point(1., panelH), border);
-	FillShader::Fill(Point(frame.Right(), center.Y()), Point(1., panelH), border);
+	UiRectShader::Fill(center, Point(panelW, panelH), bg);
 
 	// Title bar.
 	titleFont.Draw("星港涂装坞",
 		Point(frame.Left() + 20., frame.Top() + 14.), bright);
-	FillShader::Fill(Point(center.X(), frame.Top() + 44.), Point(panelW - 32., 1.), hairline);
 
 	// Left: live ship preview area.
 	double previewW = panelW * 0.34;
 	double footerReserve = 62.;
-	double contentTop = frame.Top() + 52.;
+	double contentTop = frame.Top() + 50.;
 	double contentBottom = frame.Bottom() - footerReserve;
 	double contentH = max(120., contentBottom - contentTop);
 	Point previewCenter(frame.Left() + 20. + previewW * 0.5, contentTop + contentH * 0.5 - 10.);
 	double previewH = max(100., contentH - 28.);
 	Rectangle previewBox(previewCenter, Point(previewW, previewH));
-	FillShader::Fill(previewBox, previewBg);
-	FillShader::Fill(Point(previewCenter.X(), previewBox.Top()), Point(previewW, 1.), hairline);
-	FillShader::Fill(Point(previewCenter.X(), previewBox.Bottom()), Point(previewW, 1.), hairline);
-	FillShader::Fill(Point(previewBox.Left(), previewCenter.Y()), Point(1., previewH), hairline);
-	FillShader::Fill(Point(previewBox.Right(), previewCenter.Y()), Point(1., previewH), hairline);
+	UiRectShader::Fill(previewCenter, Point(previewW, previewH), previewBg);
 
 	if(targetShip && targetShip->GetSprite())
 	{
@@ -217,7 +215,7 @@ void LiveryPanel::Draw()
 			shipName = CjkDisplay::ObjectLabel("ship", targetShip->DisplayModelName());
 		font.Draw({shipName, {static_cast<int>(previewW - 20.), Alignment::CENTER, Truncate::MIDDLE}},
 			Point(previewBox.Left() + 10., previewBox.Bottom() - 42.), bright);
-		font.Draw({SWIZZLE_LABELS[selectedSwizzle], {static_cast<int>(previewW - 20.), Alignment::CENTER, Truncate::MIDDLE}},
+		font.Draw({SwizzleDisplayName(selectedSwizzle), {static_cast<int>(previewW - 20.), Alignment::CENTER, Truncate::MIDDLE}},
 			Point(previewBox.Left() + 10., previewBox.Bottom() - 22.), medium);
 	}
 	else
@@ -250,33 +248,23 @@ void LiveryPanel::Draw()
 			gridTop + row * (cellH + cellGapY) + cellH * 0.5);
 		Rectangle cellRect(cellCenter, Point(cellW, cellH));
 		bool active = (i == selectedSwizzle);
-		FillShader::Fill(cellRect, active ? selectedBg : cellBg);
 		if(active)
-		{
-			FillShader::Fill(Point(cellCenter.X(), cellRect.Top()), Point(cellW, 1.), activeOutline);
-			FillShader::Fill(Point(cellCenter.X(), cellRect.Bottom()), Point(cellW, 1.), activeOutline);
-			FillShader::Fill(Point(cellRect.Left(), cellCenter.Y()), Point(2., cellH), activeOutline);
-			FillShader::Fill(Point(cellRect.Right(), cellCenter.Y()), Point(1., cellH), activeOutline);
-		}
+			UiRectShader::Fill(cellCenter, Point(cellW, cellH), selectedBg);
 		else
-		{
-			FillShader::Fill(Point(cellCenter.X(), cellRect.Bottom()), Point(cellW, 1.), hairline);
-		}
+			FillShader::Fill(cellRect, cellBg);
 
 		double swatchSize = min(14., cellH - 10.);
 		Point swatchCenter(cellRect.Left() + swatchSize * 0.5 + 7., cellCenter.Y());
 		FillShader::Fill(Rectangle(swatchCenter, Point(swatchSize + 2., swatchSize + 2.)), hairline);
 		FillShader::Fill(Rectangle(swatchCenter, Point(swatchSize, swatchSize)), SWATCH_COLORS[i]);
 
-		font.Draw({SWIZZLE_LABELS[i], {static_cast<int>(cellW - swatchSize - 16.), Alignment::LEFT, Truncate::BACK}},
+		font.Draw({SwizzleDisplayName(i), {static_cast<int>(cellW - swatchSize - 16.), Alignment::LEFT, Truncate::BACK}},
 			Point(cellRect.Left() + swatchSize + 12., cellCenter.Y() - 8.), active ? bright : medium);
 
-		zones.push_back({cellRect, i, 0});
 		AddZone(cellRect, [this, i]() { selectedSwizzle = i; statusMessage.clear(); });
 	}
 
-	// Footer separator & native action buttons.
-	FillShader::Fill(Point(center.X(), frame.Bottom() - 52.), Point(panelW - 32., 1.), hairline);
+	// Footer native action buttons (no double white lines, brightness distinguishes primary/secondary).
 	const Sprite *wideBtn = SpriteSet::Get("ui/wide button");
 	double btnY = frame.Bottom() - 26.;
 	double btnH = 30.;
@@ -288,29 +276,16 @@ void LiveryPanel::Draw()
 		Rectangle r(Point(cx, btnY), Point(btnW, btnH));
 		if(wideBtn && wideBtn->IsLoaded() && wideBtn->Width() > 20.f && wideBtn->Height() > 20.f)
 		{
-			// Draw native ui/wide button centered at button rect.
 			float innerW = max(1.f, wideBtn->Width() - 20.f);
 			float innerH = max(1.f, wideBtn->Height() - 20.f);
 			float zoom = min(static_cast<float>(btnW) / innerW, static_cast<float>(btnH) / innerH);
 			SpriteShader::Draw(wideBtn, Point(cx, btnY), zoom);
-			if(accent)
-			{
-				FillShader::Fill(Point(cx, r.Top()), Point(btnW, 1.), activeOutline);
-				FillShader::Fill(Point(cx, r.Bottom()), Point(btnW, 1.), activeOutline);
-			}
 		}
 		else
-		{
-			const Color &edge = accent ? activeOutline : border;
-			FillShader::Fill(r, accent ? btnAccent : btnBase);
-			FillShader::Fill(Point(cx, r.Top()), Point(btnW, 1.), edge);
-			FillShader::Fill(Point(cx, r.Bottom()), Point(btnW, 1.), edge);
-			FillShader::Fill(Point(r.Left(), btnY), Point(1., btnH), edge);
-			FillShader::Fill(Point(r.Right(), btnY), Point(1., btnH), edge);
-		}
+			UiRectShader::Fill(Point(cx, btnY), Point(btnW, btnH), accent ? btnAccent : btnBase);
+
 		font.Draw({label, {static_cast<int>(btnW - 8.), Alignment::CENTER}},
 			Point(r.Left() + 4., btnY - 8.), accent ? bright : medium);
-		zones.push_back({r, -1, action});
 		AddZone(r, [this, action]() {
 			if(action == 1)
 				ApplySwizzle(selectedSwizzle, false);
@@ -373,42 +348,7 @@ bool LiveryPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
 
 bool LiveryPanel::Click(int x, int y, MouseButton button, int clicks)
 {
-	if(button != MouseButton::LEFT)
-		return false;
-
-	Point p(x, y);
-	for(const HitZone &z : zones)
-	{
-		if(!z.rect.Contains(p))
-			continue;
-		if(z.action == 0 && z.swizzleIndex >= 0)
-		{
-			selectedSwizzle = z.swizzleIndex;
-			statusMessage.clear();
-		}
-		else if(z.action == 1)
-			ApplySwizzle(selectedSwizzle, false);
-		else if(z.action == 2)
-			ApplySwizzle(selectedSwizzle, true);
-		else if(z.action == 3)
-			ResetDefault();
-		else if(z.action == 4)
-			GetUI().Pop(this);
-		else if(z.action == 5)
-		{
-			SharePayload p;
-			p.mode = "trial";
-			p.shipName = targetShip ? targetShip->TrueModelName() : "Sparrow";
-			p.swizzle = selectedSwizzle;
-			p.seed = static_cast<uint32_t>((selectedSwizzle + 1) * 0x9e3779b9u);
-			if(player.IsLoaded())
-				p.captainName = CjkDisplay::FormatPilotName(player.FirstName(), player.LastName());
-			p.giftId = ShareCodec::GenerateGiftId(p.seed);
-			GetUI().Push(new TacticalDrillPanel(player, GetUI(), p, targetShip, false));
-		}
-		return true;
-	}
-	return true;
+	return button == MouseButton::LEFT;
 }
 
 
@@ -424,12 +364,12 @@ void LiveryPanel::ApplySwizzle(int swizzleIndex, bool wholeFleet)
 		for(const auto &ship : player.Ships())
 			if(ship)
 				ship->SetCustomSwizzle(swizzle);
-		statusMessage = string("已为全舰队应用「") + SWIZZLE_LABELS[swizzleIndex] + "」涂装。";
+		statusMessage = string("已为全舰队应用「") + SwizzleDisplayName(swizzleIndex) + "」涂装。";
 	}
 	else if(targetShip)
 	{
 		targetShip->SetCustomSwizzle(swizzle);
-		statusMessage = string("已应用「") + SWIZZLE_LABELS[swizzleIndex] + "」涂装。";
+		statusMessage = string("已应用「") + SwizzleDisplayName(swizzleIndex) + "」涂装。";
 	}
 	player.Save();
 	Files::SyncSaves();

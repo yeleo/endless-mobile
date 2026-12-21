@@ -50,13 +50,6 @@ private:
 		std::string clue;
 	};
 
-	struct HitZone {
-		Rectangle rect;
-		std::string systemName;
-		int selectIndex = -1;
-		bool isClose = false;
-	};
-
 	void LoadGuides();
 	void LocateSystem(const std::string &systemName);
 
@@ -64,7 +57,6 @@ private:
 private:
 	PlayerInfo &player;
 	std::vector<GuideEntry> guides;
-	std::vector<HitZone> zones;
 	size_t selectedIndex = 0;
 	double scroll = 0.;
 };
