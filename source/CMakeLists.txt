@@ -58,8 +58,6 @@ target_sources(EndlessSkyLib PRIVATE
 	CollisionSet.cpp
 	CollisionSet.h
 	CollisionType.h
-	CloudSyncPanel.cpp
-	CloudSyncPanel.h
 	Color.cpp
 	Color.h
 	Command.cpp

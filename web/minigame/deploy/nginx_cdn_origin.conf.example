@@ -1,15 +1,19 @@
-# Nginx origin template for 《沧茫星穹》 static assets behind CDN.
-# Deploy with content-hashed paths (/assets/<sha256_8>/...) and ignore query strings on CDN.
-# Note: Cloud saves (.sav.gz) go DIRECTLY to Tencent Cloud COS private bucket (no CDN).
+# Single Static Nginx Origin Template for 《沧茫星穹》
+# Architecture: Pure Frontend + 1 Static Nginx Origin + Fronted CDN (zero dynamic APIs, zero object storage).
+# Serves BOTH the Web entry (/) AND the shared Web/WeChat/Douyin CDN asset pool (/core.tar, /asset_index.json, /assets/).
 
 server {
     listen 443 ssl http2;
-    server_name origin-cdn.example.com;
+    server_name origin.example.com;
 
     # ssl_certificate     /etc/nginx/ssl/origin.crt;
     # ssl_certificate_key /etc/nginx/ssl/origin.key;
 
-    root /var/www/endless-sky-cdn;
+    # Root directory containing BOTH the Web build entry and shared release bundle:
+    #   /index.html, /endless-sky-web.js, /endless-sky-web.wasm(.br)
+    #   /core.tar(.br), /asset_index.json(.gz), /assets/<sha256_8>/...
+    root /var/www/endless-sky;
+    index index.html;
 
     # Anti-bypass: reject direct requests missing the CDN secret origin header.
     set $cdn_origin_key "CHANGE_ME_STRONG_RANDOM_SECRET";
@@ -22,10 +26,12 @@ server {
     # Requires ngx_brotli module:
     brotli_static on;
 
-    # MIME types for WASM & Brotli-compressed assets.
+    # MIME types for Web entry, WASM & shared asset pool.
     types {
+        text/html html htm;
+        text/css css;
         application/wasm wasm;
-        application/javascript js;
+        application/javascript js mjs;
         application/json json;
         font/otf otf;
         image/png png;
@@ -36,7 +42,7 @@ server {
         application/x-tar tar;
     }
 
-    # Content-hashed immutable assets.
+    # Content-hashed immutable assets shared by Web + WeChat/Douyin minigames.
     location /assets/ {
         add_header Cache-Control "public, max-age=31536000, immutable" always;
         add_header Access-Control-Allow-Origin "*" always;
@@ -50,21 +56,39 @@ server {
         try_files $uri =404;
     }
 
-    # Non-hashed manifests & asset_index.json should revalidate quickly.
+    # Non-hashed manifests & asset_index.json revalidate quickly.
     location ~* /(manifest|asset_index)\.json$ {
         add_header Cache-Control "public, max-age=60, must-revalidate" always;
         add_header Access-Control-Allow-Origin "*" always;
         try_files $uri =404;
     }
 
-    # Solid Core startup package (brotli_static serves core.tar.br transparently as raw tar).
+    # Solid Core startup package (brotli_static serves core.tar.br transparently).
     location = /core.tar {
         add_header Cache-Control "public, max-age=300, must-revalidate" always;
         add_header Access-Control-Allow-Origin "*" always;
         try_files $uri =404;
     }
 
-    # Deny everything else by default.
+    # WebAssembly binary & JS loader (short revalidate so updates roll out safely).
+    location ~* \.(wasm|js|mjs|css)$ {
+        add_header Cache-Control "public, max-age=300, must-revalidate" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files $uri =404;
+    }
+
+    # Web entry HTML (no stale cache).
+    location = / {
+        add_header Cache-Control "no-cache, must-revalidate" always;
+        try_files /index.html =404;
+    }
+
+    location = /index.html {
+        add_header Cache-Control "no-cache, must-revalidate" always;
+        try_files $uri =404;
+    }
+
+    # Static-only origin: reject everything else.
     location / {
         return 404;
     }

@@ -16,7 +16,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "LoadPanel.h"
 
 #include "text/Alignment.h"
-#include "CloudSyncPanel.h"
 #include "Color.h"
 #include "Command.h"
 #include "ConversationPanel.h"
@@ -180,8 +179,6 @@ void LoadPanel::Draw()
 #ifdef __EMSCRIPTEN__
 	info.SetCondition("web minigame");
 #endif
-	if(PlatformMonetization::IsAvailable() || CloudSyncPanel::IsCloudAvailable())
-		info.SetCondition("has ad service");
 
 	const Interface *loadPanel = GameData::Interfaces().Get("load menu");
 
@@ -487,11 +484,6 @@ bool LoadPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 		}
 	}
 #endif
-	else if(key == 'c' && (PlatformMonetization::IsAvailable() || CloudSyncPanel::IsCloudAvailable()))
-	{
-		string localPath = selectedFile.empty() ? "" : (Files::Saves() / selectedFile).string();
-		GetUI().Push(new CloudSyncPanel(player, localPath, [this]() { UpdateLists(); }));
-	}
 	else if(key == 'b' || command.Has(Command::MENU) || key == SDLK_AC_BACK || (key == 'w' && (mod & (KMOD_CTRL | KMOD_GUI))))
 		GetUI().Pop(this);
 	else if((key == SDLK_DOWN || key == SDLK_UP) && !pilots.empty())

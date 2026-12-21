@@ -29,8 +29,7 @@ namespace PlatformMonetization
 		VIP_CONTRACT,
 		BANK_MORATORIUM,
 		DIPLOMATIC_IMMUNITY,
-		HYPER_LOGISTICS,
-		QUANTUM_CLOUD_SYNC
+		HYPER_LOGISTICS
 	};
 
 	bool IsAvailable();

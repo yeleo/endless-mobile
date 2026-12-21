@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Playwright E2E smoke test for Phase 4 B3-B features (?mock_ad=1&mock_cloud=1).
+"""Playwright E2E smoke test for pure-frontend 6-slot Aegis Platinum features (?mock_ad=1).
 
 Tests:
-  1. 01_hyper_logistics.png      - HYPER_LOGISTICS remote escort ship relocation in PlayerInfoPanel
-  2. 02_cloud_sync_auth.png      - CloudSyncPanel guest guard + mock account login into 3 slots
-  3. 03_cloud_sync_roundtrip.png - Upload .sav.gz to Slot 1, conflict comparison modal, unlock Slot 2, download restore
-  4. 04_platinum_rescue_check.png - PLATINUM_RESCUE check on zero-fuel save in flight
+  1. 01_hyper_logistics.png  - HYPER_LOGISTICS remote escort ship relocation in PlayerInfoPanel
+  2. 02_platinum_rescue.png  - Zero-fuel departure check / PLATINUM_RESCUE path
+  3. 03_load_menu_clean.png  - LoadPanel verified clean (no deprecated 云端同步 button, no cloud bridge)
 
 Outputs:
   ../state/web_screenshots_b3b/*.png
@@ -61,6 +60,22 @@ def write_memfs_save(page, raw: str, pilot_name: str) -> None:
             return true;
         }""",
         {"name": pilot_name, "bytes": data},
+    )
+
+
+def read_memfs_save(page, pilot_name: str) -> str:
+    return page.evaluate(
+        """(name) => {
+            const fs = window.Module && window.Module.FS;
+            if (!fs) return '';
+            try {
+                const bytes = fs.readFile('/saves/saves/' + name + '.txt');
+                return new TextDecoder('utf-8').decode(bytes);
+            } catch (_) {
+                return '';
+            }
+        }""",
+        pilot_name,
     )
 
 
@@ -138,7 +153,7 @@ def main() -> int:
 
     port = find_free_port()
     server = resolve_server(args.serve_dir, args.cdn_dir, port)
-    url = server.start() + "?mock_ad=1&mock_cloud=1"
+    url = server.start() + "?mock_ad=1"
     page_errors: list[str] = []
     console_errors: list[str] = []
     shots: list[tuple[str, Path]] = []
@@ -164,118 +179,87 @@ def main() -> int:
             wait_for_engine_ready(page, timeout_s=90.0)
             focus_canvas(page)
 
-            # Check bridges active.
-            bridge_state = page.evaluate("""() => ({
-                ad: Boolean(window.__esMinigameBridge && window.__esMinigameBridge.isAdAvailable()),
-                cloud: Boolean(window.__esCloudBridge && window.__esCloudBridge.isAvailable()),
-                mockCloud: Boolean(window.__esCloudBridge && window.__esCloudBridge.isMock()),
-                guestAuth: window.__esCloudBridge ? window.__esCloudBridge.getAuthState() : null
-            })""")
+            # Verify pure-frontend 6-slot monetization bridge & ZERO cloud remnants.
+            bridge_state = page.evaluate("""() => {
+                const b = window.__esMinigameBridge;
+                return {
+                    ad: Boolean(b && b.isAdAvailable()),
+                    slotCount: (b && Array.isArray(b.adSlotNames)) ? b.adSlotNames.length : 0,
+                    slots: (b && Array.isArray(b.adSlotNames)) ? b.adSlotNames : [],
+                    hasCloudGlobal: Boolean(window.__esCloudBridge),
+                    hasCloudProp: Boolean(b && ('cloud' in b || 'uploadCloudSave' in b || 'downloadCloudSave' in b))
+                };
+            }""")
             print("[bridges]", json.dumps(bridge_state, ensure_ascii=False))
-            if not bridge_state["ad"] or not bridge_state["cloud"]:
-                raise RuntimeError(f"Expected mock ad+cloud bridges active, got {bridge_state}")
+            if not bridge_state["ad"]:
+                raise RuntimeError(f"Expected mock ad bridge active, got {bridge_state}")
+            if bridge_state["slotCount"] != 6 or "QUANTUM_CLOUD_SYNC" in bridge_state["slots"]:
+                raise RuntimeError(f"Expected exactly 6 pure-frontend ad slots, got {bridge_state}")
+            if bridge_state["hasCloudGlobal"] or bridge_state["hasCloudProp"]:
+                raise RuntimeError(f"Cloud sync remnants detected on bridge: {bridge_state}")
 
-            # Reset mock cloud storage cleanly.
-            page.evaluate("() => { try { localStorage.removeItem('es_mock_cos_v1'); } catch (_) {} }")
-
-            # Inject both test saves.
+            # Clear saves so pilot selection is 100% deterministic.
+            page.evaluate("""() => {
+                const fs = window.Module && window.Module.FS;
+                if (!fs) return;
+                try {
+                    for (const f of fs.readdir('/saves/saves')) {
+                        if (f.endsWith('.txt')) fs.unlink('/saves/saves/' + f);
+                    }
+                } catch (_) {}
+            }""")
             write_memfs_save(page, make_remote_escort_save(fleet_save), "Fleet Commander")
-            write_memfs_save(page, make_zero_fuel_save(rich_save), "Rich Explorer")
 
-            # --- 1. HYPER_LOGISTICS in PlayerInfoPanel ---
+            # --- 1. LoadPanel Clean Verification (no 云端同步 button) ---
             press_key(page, "m", wait_ms=900)
-            click_ui(page, -360, -135, wait_ms=500)  # Select Fleet Commander (first alphabetically)
-            press_key(page, "l", wait_ms=2000)
-            press_key(page, "Enter", wait_ms=400)
-            # Open PlayerInfoPanel (i), dismiss help dialog, switch to 指挥官档案 tab if needed,
-            # select Escort Alpha (ArrowDown x2), invoke HYPER_LOGISTICS (y).
-            press_key(page, "i", wait_ms=1000)
-            press_key(page, "Enter", wait_ms=500)  # dismiss first-time help
-            click_ui(page, -420, -305, wait_ms=600)  # 指挥官档案 tab
-            press_key(page, "Enter", wait_ms=400)  # dismiss player info help if any
-            page.keyboard.press("ArrowDown")
-            page.wait_for_timeout(200)
-            page.keyboard.press("ArrowDown")
+            p3 = out_dir / "03_load_menu_clean.png"
+            page.screenshot(path=str(p3))
+            shots.append(("03 LoadPanel Clean (No Cloud Button)", p3))
+            print(f"[shot] {p3.name}")
+
+            # --- 2. HYPER_LOGISTICS in PlayerInfoPanel (Fleet Commander) ---
+            press_key(page, "l", wait_ms=2500)
+            press_key(page, "i", wait_ms=1200)
+            # Dismiss first-time 指挥官档案 help dialog!
+            press_key(page, "Enter", wait_ms=600)
+            # Directly click Escort Alpha row (row 1: parked at Sol/Earth)
+            page.mouse.click(350, 104)
             wait_frames(page, 6, 400)
-            press_key(page, "y", wait_ms=900)
-            press_key(page, "Enter", wait_ms=1400)  # confirm mock_ad
+            press_key(page, "y", wait_ms=1000)
+            press_key(page, "Enter", wait_ms=1600)  # confirm mock_ad
             p1 = out_dir / "01_hyper_logistics.png"
             page.screenshot(path=str(p1))
             shots.append(("01 HYPER_LOGISTICS (mock_ad receipt)", p1))
             print(f"[shot] {p1.name}")
 
-            # Dismiss receipt and return to LoadPanel (Esc -> Esc -> m)
-            press_key(page, "Enter", wait_ms=400)
-            press_key(page, "Escape", wait_ms=500)
-            press_key(page, "Escape", wait_ms=600)
-            press_key(page, "m", wait_ms=700)
+            relocated_save = read_memfs_save(page, "Fleet Commander")
+            alpha_idx = relocated_save.find('\tname "Escort Alpha"')
+            alpha_block = relocated_save[alpha_idx:alpha_idx + 400] if alpha_idx >= 0 else ""
+            alpha_at_wayfarer = ("planet Wayfarer" in alpha_block) or ("system Tarazed" in alpha_block)
+            print(f"[hyper_logistics_verify] alpha_at_wayfarer={alpha_at_wayfarer}")
 
-            # --- 2. CloudSyncPanel: Guest guard + mock account login ---
-            click_ui(page, -360, 195, wait_ms=1000)  # Click 云端同步
-            guest_upload_res = page.evaluate("""async () => {
-                return await window.__esCloudBridge.uploadSlot(0, 'guest.txt', 'pilot A B', { pilotName: 'A B' });
-            }""")
-            print("[guest_upload_guard]", json.dumps(guest_upload_res, ensure_ascii=False))
-            if guest_upload_res.get("ok"):
-                raise RuntimeError("Guest upload should have been blocked!")
-
-            # Simulate account login via mock bridge and refresh panel.
-            login_res = page.evaluate("""async () => {
-                return await window.__esCloudBridge.registerOrLogin('login', 'captain_b3b', 'star1234');
-            }""")
-            print("[mock_login]", json.dumps(login_res, ensure_ascii=False))
-            # Click 刷新 button (panel right-bottom cx=294, cy=248 relative to center)
-            click_ui(page, 294, 248, wait_ms=900)
-            p2 = out_dir / "02_cloud_sync_auth.png"
-            page.screenshot(path=str(p2))
-            shots.append(("02 CloudSyncPanel (3 Slots, Logged In)", p2))
-            print(f"[shot] {p2.name}")
-
-            # --- 3. CloudSyncPanel: Upload .sav.gz, Conflict Modal, Unlock Slot 2, Download Restore ---
-            # Click 上传当前存档 on Slot 1 (card 0 cx=-319, cy=52)
-            click_ui(page, -319, 52, wait_ms=1200)
-            slots_after_upload = page.evaluate("async () => await window.__esCloudBridge.listSlots()")
-            print("[slots_after_upload]", json.dumps(slots_after_upload, ensure_ascii=False))
-
-            # Construct a divergent cloud timestamp/playTime on Slot 1 to trigger conflict modal.
+            # --- 3. PLATINUM_RESCUE check on zero-fuel save (Rich Explorer) ---
+            press_key(page, "Enter", wait_ms=400)  # close receipt
+            press_key(page, "d", wait_ms=400)      # close PlayerInfoPanel
+            press_key(page, "Escape", wait_ms=500) # open menu / pause
             page.evaluate("""() => {
-                const raw = localStorage.getItem('es_mock_cos_v1');
-                if (raw) {
-                    const st = JSON.parse(raw);
-                    st.slots[0].playTime = 9876;
-                    st.slots[0].credits = 999999;
-                    localStorage.setItem('es_mock_cos_v1', JSON.stringify(st));
-                }
+                const fs = window.Module && window.Module.FS;
+                if (!fs) return;
+                try {
+                    for (const f of fs.readdir('/saves/saves')) {
+                        if (f.endsWith('.txt')) fs.unlink('/saves/saves/' + f);
+                    }
+                } catch (_) {}
             }""")
-            click_ui(page, 294, 248, wait_ms=900)  # Refresh
-            click_ui(page, -319, 52, wait_ms=900)  # Upload -> conflict comparison modal!
-            p3 = out_dir / "03_cloud_sync_roundtrip.png"
-            page.screenshot(path=str(p3))
-            shots.append(("03 CloudSync Conflict Comparison Modal", p3))
-            print(f"[shot] {p3.name}")
-
-            # Close conflict modal, test unlock Slot 2 & download restore roundtrip.
-            press_key(page, "Escape", wait_ms=400)
-            roundtrip = page.evaluate("""async () => {
-                const dl = await window.__esCloudBridge.downloadSlot(0);
-                const ul = await window.__esCloudBridge.unlockSlot(1);
-                return { dlOk: dl.ok, dlLen: (dl.text || '').length, ulOk: ul.ok };
-            }""")
-            print("[cloud_roundtrip]", json.dumps(roundtrip, ensure_ascii=False))
-
-            # Close CloudSyncPanel
-            press_key(page, "Escape", wait_ms=500)
-
-            # --- 4. PLATINUM_RESCUE check on zero-fuel save ---
-            # Select Rich Explorer (2nd pilot in alphabetical list: Fleet Commander, Rich Explorer)
-            click_ui(page, -360, -115, wait_ms=500)
-            press_key(page, "l", wait_ms=2000)
-            press_key(page, "Enter", wait_ms=400)
-            press_key(page, "d", wait_ms=1400)  # Depart with 0 fuel
-            p4 = out_dir / "04_platinum_rescue_check.png"
-            page.screenshot(path=str(p4))
-            shots.append(("04 Zero-Fuel State & Platinum Check", p4))
-            print(f"[shot] {p4.name}")
+            write_memfs_save(page, make_zero_fuel_save(rich_save), "Rich Explorer")
+            # Navigate to LoadPanel via menu 'l' or main menu 'm'
+            press_key(page, "m", wait_ms=900)
+            press_key(page, "l", wait_ms=2500)
+            press_key(page, "d", wait_ms=1800)  # Depart with 0 fuel
+            p2 = out_dir / "02_platinum_rescue.png"
+            page.screenshot(path=str(p2))
+            shots.append(("02 Zero-Fuel State & Platinum Check", p2))
+            print(f"[shot] {p2.name}")
 
             ad_stats = page.evaluate("() => window.__esAdStats || { calls: [], granted: 0 }")
             print("[ad_stats]", json.dumps(ad_stats, ensure_ascii=False))

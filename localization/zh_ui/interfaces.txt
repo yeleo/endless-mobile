@@ -604,12 +604,6 @@ interface "load menu"
 	button i "导入…[_i]"
 		center -285 195
 		dimensions 90 30
-	visible if "has ad service"
-	sprite "ui/wide button"
-		center -360 195
-	button c "云端同步"
-		center -360 195
-		dimensions 120 30
 	visible
 
 	visible if "!mobile minimal"
