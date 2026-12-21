@@ -188,12 +188,12 @@ void MenuPanel::Draw()
 		else
 			info.SetCondition("pilot dead");
 		info.SetString("pilot", CjkDisplay::FormatPilotName(player.FirstName(), player.LastName()));
-		info.SetString("ship", "你已阵亡。");
+		info.SetString("ship", "You have died.");
 	}
 	else
 	{
 		info.SetCondition("no pilot loaded");
-		info.SetString("pilot", "未载入驾驶员");
+		info.SetString("pilot", "No Pilot Loaded");
 	}
 	if(player.IsLoaded() && !player.Pilot()->IsLocked() && !player.Pilot()->GetGamerules().LockGamerules()
 		&& !InputMode::IsMinigameSandbox() && !InputMode::IsTouch())
@@ -204,7 +204,7 @@ void MenuPanel::Draw()
 #elif defined(ENDLESS_SKY_VERSION)
 	info.SetString("game version", ENDLESS_SKY_VERSION);
 #else
-	info.SetString("game version", "工程测试版");
+	info.SetString("game version", "engineering build");
 #endif
 #ifdef __EMSCRIPTEN__
 	info.SetCondition("web minigame");

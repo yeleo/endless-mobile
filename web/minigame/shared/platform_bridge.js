@@ -773,6 +773,7 @@
           outputUrl = String(canvas.toDataURL("image/png") || "");
         } catch (_) {}
       }
+      lastRenderedPosterCanvas = canvas;
       if (g) {
         g.__esLastPoster = {
           platform: runtime.platform,
@@ -784,6 +785,8 @@
       }
       return outputUrl;
     }
+
+    let lastRenderedPosterCanvas = null;
 
     function saveDrillPoster(meta, callback) {
       const done = (ok, msg) => {
@@ -812,7 +815,7 @@
           });
         };
         if (/^data:image\//i.test(url)) {
-          const canvas = createPosterCanvas(750, 600);
+          const canvas = lastRenderedPosterCanvas;
           if (sdk.canvasToTempFilePath && canvas) {
             sdk.canvasToTempFilePath({
               canvas,

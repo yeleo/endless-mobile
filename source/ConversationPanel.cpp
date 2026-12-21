@@ -371,7 +371,7 @@ void ConversationPanel::Draw()
 	if(node < 0)
 	{
 		// The conversation has already ended. Draw a "done" button.
-		static const string done = "[完成]";
+		static const string done = "[done]";
 		int width = font.Width(done);
 		int height = font.Height();
 		Point off(panelLeft + boxWidth - MARGIN - width, point.Y());
@@ -386,7 +386,7 @@ void ConversationPanel::Draw()
 		// Keep legacy label anchor lines intact for hardcoded_zh.json strict checks.
 		const string lastLabel = "姓：";
 		const string firstLabel = "名：";
-		static const string ok = "[确认]";
+		static const string ok = "[ok]";
 		const double textY = point.Y();
 		const double boxCenterY = textY + font.Height() * 0.5;
 		bottomExtra = 48.;
@@ -699,7 +699,7 @@ bool ConversationPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comm
 		else if((key == SDLK_RETURN || key == SDLK_KP_ENTER) && !firstName.empty() && !lastName.empty())
 		{
 			// Display the name the player entered.
-			string name = "\t\t姓名：" + CjkDisplay::FormatPilotName(firstName, lastName) + "。\n";
+			string name = "\t\tName: " + CjkDisplay::FormatPilotName(firstName, lastName) + ".\n";
 			text.emplace_back(name);
 
 			player.SetName(firstName, lastName);

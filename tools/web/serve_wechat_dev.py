@@ -122,6 +122,12 @@ def make_handler(dist_dir: Path, cache_mb: int = 64):
         def do_HEAD(self) -> None:
             self._serve(head_only=True)
 
+        def handle(self) -> None:
+            try:
+                super().handle()
+            except (ConnectionResetError, BrokenPipeError):
+                pass
+
         def do_GET(self) -> None:
             self._serve(head_only=False)
 
@@ -133,21 +139,31 @@ def make_handler(dist_dir: Path, cache_mb: int = 64):
             if ".." in Path(rel).parts:
                 return None, None, None
 
-            # Auto-negotiate precompressed core.tar & asset_index.json
+            # Auto-negotiate precompressed core.tar & asset_index.json (never serve stale compressed copies)
             if rel == "core.tar":
-                if "br" in accept_enc and (dist_dir / "core.tar.br").is_file():
-                    return dist_dir / "core.tar.br", "br", "application/x-tar"
-                if "gzip" in accept_enc and (dist_dir / "core.tar.gz").is_file():
-                    return dist_dir / "core.tar.gz", "gzip", "application/x-tar"
-                if (dist_dir / "core.tar").is_file():
-                    return dist_dir / "core.tar", None, "application/x-tar"
+                raw_tar = dist_dir / "core.tar"
+                raw_mtime = raw_tar.stat().st_mtime_ns if raw_tar.is_file() else 0
+                br_tar = dist_dir / "core.tar.br"
+                gz_tar = dist_dir / "core.tar.gz"
+                if "br" in accept_enc and br_tar.is_file() and br_tar.stat().st_mtime_ns >= raw_mtime:
+                    return br_tar, "br", "application/x-tar"
+                if "gzip" in accept_enc and gz_tar.is_file() and gz_tar.stat().st_mtime_ns >= raw_mtime:
+                    return gz_tar, "gzip", "application/x-tar"
+                if raw_tar.is_file():
+                    return raw_tar, None, "application/x-tar"
 
             if rel == "asset_index.json":
-                if "gzip" in accept_enc and (dist_dir / "asset_index.json.gz").is_file():
-                    return dist_dir / "asset_index.json.gz", "gzip", "application/json; charset=utf-8"
+                fresh_raw = None
                 for cand in (dist_dir / "asset_index.json", cdn_dir / "asset_index.json"):
                     if cand.is_file():
-                        return cand, None, "application/json; charset=utf-8"
+                        fresh_raw = cand
+                        break
+                raw_mtime = fresh_raw.stat().st_mtime_ns if fresh_raw else 0
+                gz_idx = dist_dir / "asset_index.json.gz"
+                if "gzip" in accept_enc and gz_idx.is_file() and gz_idx.stat().st_mtime_ns >= raw_mtime:
+                    return gz_idx, "gzip", "application/json; charset=utf-8"
+                if fresh_raw:
+                    return fresh_raw, None, "application/json; charset=utf-8"
 
             # Direct /assets/* -> cdn_assets/assets/*
             for root in (dist_dir, cdn_dir):

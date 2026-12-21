@@ -93,10 +93,10 @@ void ShipyardPanel::Step()
 	{
 		hasDoneFleetCapacityWarning = true;
 		bool shipCap = GameData::GetGamerules().GetFleetSizeLimitation() == Gamerules::FleetSizeLimitation::SHIP_CAP;
-		GetUI().Push(DialogPanel::Info("当前在役护航舰已超出舰队行政容量上限。"
-			"须先在此封存或出售多余护航舰以腾出编制，方可获准离港"s +
-			(shipCap ? "。" : "；亦可换乘一艘占编配额更高的旗舰——"
-			"因为旗舰本身不计入舰队容量限制。")));
+		GetUI().Push(DialogPanel::Info("The escorts that you currently have active put you over your fleet capacity. "
+			"You will not be able to depart from this planet unless you park or sell your escorts to make room"s +
+			(shipCap ? "." : ", or change your flagship to a ship with a higher cost toward your limit, as "
+			"your flagship does not count toward the fleet capacity.")));
 	}
 }
 
@@ -141,7 +141,7 @@ double ShipyardPanel::ButtonPanelHeight() const
 
 double ShipyardPanel::DrawDetails(const Point &center)
 {
-	string selectedItem = "未选定舰船";
+	string selectedItem = "No Ship Selected";
 	const Font &font = FontSet::Get(14);
 
 	double heightOffset = 20.;
@@ -242,7 +242,7 @@ void ShipyardPanel::DrawButtons()
 	const Point creditsPoint(
 		sidebarRight - SIDEBAR_WIDTH + 10,
 		Screen::Bottom() - safeBottom - ButtonPanelHeight() + 10);
-	font.Draw("持有信用：", creditsPoint, dim);
+	font.Draw("You have:", creditsPoint, dim);
 	const string credits = Format::CreditString(player.Accounts().Credits());
 	font.Draw({credits, {SIDEBAR_WIDTH - 20, Alignment::RIGHT}}, creditsPoint, bright);
 
@@ -252,7 +252,7 @@ void ShipyardPanel::DrawButtons()
 		const Point fleetCapPoint(
 			sidebarRight - SIDEBAR_WIDTH + 10,
 			Screen::Bottom() - safeBottom - ButtonPanelHeight() + 30);
-		font.Draw("舰队容量：", fleetCapPoint, dim);
+		font.Draw("Fleet Capacity:", fleetCapPoint, dim);
 		string limit = Format::AbbreviatedNumber(player.FleetCost()) + " / "
 			+ Format::AbbreviatedNumber(player.FleetCapacity());
 		font.Draw({limit, {SIDEBAR_WIDTH - 20, Alignment::RIGHT}}, fleetCapPoint, bright);
@@ -275,21 +275,21 @@ void ShipyardPanel::DrawButtons()
 		!player.Ships().empty(), hoverButton == 't', 't');
 
 	// Row 1
-	DrawButton("购买",
+	DrawButton("_Buy",
 		Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 0), buttonSize),
 		static_cast<bool>(CanDoBuyButton()), hoverButton == 'b', 'b');
-	DrawButton("出售",
+	DrawButton("_Sell",
 		Rectangle(Point(buttonCenterX + buttonOffsetX * 0, rowBaseY + rowOffsetY * 0), buttonSize),
 		static_cast<bool>(playerShips.size()), hoverButton == 's', 's');
-	DrawButton("单售舰体",
+	DrawButton("Sell H_ull",
 		Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 0), buttonSize),
 		static_cast<bool>(playerShips.size()), hoverButton == 'r', 'r');
 	// Row 2
-	DrawButton("离厂",
+	DrawButton("_Leave",
 		Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 1), buttonSize),
 		true, hoverButton == 'l', 'l');
 
-	font.Draw("数量：", Point(sidebarRight, Screen::Bottom()) - Point(SIDEBAR_WIDTH - 10, 33 + safeBottom), dim);
+	font.Draw("Quantity:", Point(sidebarRight, Screen::Bottom()) - Point(SIDEBAR_WIDTH - 10, 33 + safeBottom), dim);
 
 	const Point sqCenter = Point(sidebarRight, Screen::Bottom()) - Point(135, 25 + safeBottom);
 	selectedQuantity->SetPosition(Rectangle(sqCenter, {86, 20}));
@@ -320,8 +320,8 @@ void ShipyardPanel::DrawButtons()
 			creditsTooltip.SetZone(creditsBox);
 			string tooltipText = Format::CreditString(player.Accounts().Credits(), false);
 			if(hasFleetCapacity)
-				tooltipText += '\n' + string("舰队规模已用 ") + Format::Number(player.FleetCost()) + " / "
-					+ Format::Number(player.FleetCapacity());
+				tooltipText += '\n' + Format::Number(player.FleetCost()) + " out of "
+					+ Format::Number(player.FleetCapacity()) + " fleet capacity utilized";
 			creditsTooltip.SetText(tooltipText);
 			creditsTooltip.Draw();
 		}
@@ -410,8 +410,8 @@ ShopPanel::TransactionResult ShipyardPanel::CanDoBuyButton() const
 	// Check that the player has any necessary licenses.
 	int64_t licenseCost = LicenseCost(&selectedShip->Attributes());
 	if(licenseCost < 0)
-		return "建造或购置该型舰船须持有特种航行许可。"
-			"你可能须完成特定委托任务方能取得该许可。";
+		return "Buying this ship requires a special license. "
+			"You will probably need to complete some sort of mission to get one.";
 
 	// Check if the player can't pay.
 	cost += licenseCost;
@@ -423,20 +423,20 @@ ShopPanel::TransactionResult ShipyardPanel::CanDoBuyButton() const
 
 		if(player.Accounts().Credits() >= cost)
 		{
-			string ship = (player.Ships().size() == 1) ? "当前座舰" : "部分现有舰船";
-			return "你持有的信用点不足以购置该舰。"
-				"若意欲购置，须先出售" + ship + "。";
+			string ship = (player.Ships().size() == 1) ? "your current ship" : "some of your ships";
+			return "You do not have enough credits to buy this ship. "
+				"If you want to buy it, you must sell " + ship + " first.";
 		}
 
 		// Check if the license cost is the tipping point.
 		if(player.Accounts().Credits() >= cost - licenseCost)
-			return "你持有的信用点不足以购置该舰——"
-				"办理配套航行许可还需额外支付 " + Format::AbbreviatedNumber(licenseCost) +
-				" 信用点。"
-				"不妨前往星际银行核查是否可申请授信贷款。";
+			return "You do not have enough credits to buy this ship, "
+				"because it will cost you an extra " + Format::AbbreviatedNumber(licenseCost) +
+				" credits to buy the necessary licenses. "
+				"Consider checking if the bank will offer you a loan.";
 
-		return "你持有的信用点不足以购置该舰。"
-				"不妨前往星际银行核查是否可申请授信贷款。";
+		return "You do not have enough credits to buy this ship. "
+				"Consider checking if the bank will offer you a loan.";
 	}
 	return true;
 }
@@ -453,19 +453,19 @@ void ShipyardPanel::DoBuyButton()
 	modifier = quantity.empty() ? 1 : stoi(quantity);
 	string message;
 	if(licenseCost)
-		message = "提示：除舰船售价外，还需另付 " + Format::CreditString(licenseCost)
-			+ " 用于申办该舰运营许可（不含船体购置费）。"
-			" 若无异议，请为这艘新造的 ";
+		message = "Note: you will need to pay " + Format::CreditString(licenseCost)
+			+ " for the licenses required to operate this ship, in addition to its cost."
+			" If that is okay with you, go ahead and enter a name for your brand new ";
 	else
-		message = "请为新购入的 ";
+		message = "Enter a name for your brand new ";
 
 	if(modifier == 1)
-		message += CjkDisplay::ObjectLabel("ship", selectedShip->DisplayModelName()) + " 命名！（留空则由星港自动指派舷号舰名。）";
+		message += selectedShip->DisplayModelName() + "! (Or leave it blank to use a randomly chosen name.)";
 	else
-		message += CjkDisplay::ObjectLabel("ship", selectedShip->DisplayModelName(), selectedShip->PluralModelName()) + " 批量命名！（留空则自动生成舰名。）";
+		message += selectedShip->PluralModelName() + "! (Or leave it blank to use randomly chosen names.)";
 
 	GetUI().Push(ShipNameDialogPanel::Create(
-			DialogPanel::FunctionButton(this, "购入", 'b', &ShipyardPanel::BuyShip),
+			DialogPanel::FunctionButton(this, "Buy", 'b', &ShipyardPanel::BuyShip),
 			message));
 }
 
@@ -481,19 +481,19 @@ void ShipyardPanel::Sell(bool storeOutfits)
 
 	if(storeOutfits && !planet->HasOutfitter())
 	{
-		message = "警示：该行星未设整备库，"
-			"无法将拆下的舰装留在仓储中保全。\n";
+		message = "WARNING: This planet has no Outfitter. "
+			"There is no way to retain the outfits in storage.\n";
 		storeOutfits = false;
 	}
 	// Never allow keeping outfits where they cannot be retrieved.
 	// TODO: Consider how to keep outfits in Cargo in the future.
 
 	if(!storeOutfits)
-		message += "确认售出 ";
+		message += "Sell the ";
 	else if(count == 1)
-		message = "确认剥离并售出舰体：";
+		message = "Sell the hull of the ";
 	else
-		message = "确认剥离并售出以下舰体：";
+		message = "Sell the hulls of the ";
 	if(count == 1)
 		message += playerShip->GivenName();
 	else if(count <= MAX_LIST)
@@ -503,12 +503,12 @@ void ShipyardPanel::Sell(bool storeOutfits)
 		--count;
 
 		if(count == 1)
-			message += " 与 ";
+			message += " and ";
 		else
 		{
 			while(count-- > 1)
 				message += ",\n" + (*it++)->GivenName();
-			message += "，\n以及 ";
+			message += ",\nand ";
 		}
 		message += (*it)->GivenName();
 	}
@@ -519,7 +519,7 @@ void ShipyardPanel::Sell(bool storeOutfits)
 		for(int i = 1; i < MAX_LIST - 1; ++i)
 			message += (*it++)->GivenName() + ",\n";
 
-		message += "以及另外 " + to_string(count - (MAX_LIST - 1)) + " 艘舰船";
+		message += "and " + to_string(count - (MAX_LIST - 1)) + " other ships";
 	}
 	// To allow calculating the sale price of all the ships in the list,
 	// temporarily copy into a shared_ptr vector:
@@ -528,11 +528,11 @@ void ShipyardPanel::Sell(bool storeOutfits)
 		toSell.push_back(it->shared_from_this());
 	int64_t total = player.FleetDepreciation().Value(toSell, day, storeOutfits);
 
-	message += ((initialCount > 2) ? "\n回收总价 " : "，回收总价 ") + Format::CreditString(total) + "？";
+	message += ((initialCount > 2) ? "\nfor " : " for ") + Format::CreditString(total) + "?";
 
 	if(storeOutfits)
 	{
-		message += " 舰上原有装备将转入本港仓储封存。";
+		message += " Any outfits will be placed in storage.";
 		GetUI().Push(DialogPanel::CallFunctionIfOk(this, &ShipyardPanel::SellShipChassis, message, Truncate::MIDDLE));
 	}
 	else

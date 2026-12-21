@@ -687,6 +687,10 @@ def main() -> int:
     if core_pack_path.is_file():
         shutil.copy2(core_pack_path, core_tar_br_path)
     asset_index_path = out_dir / "asset_index.json"
+    if not asset_index_path.is_file():
+        asset_index_path = cdn_dir / "asset_index.json"
+    if not asset_index_path.is_file():
+        asset_index_path = core_dir / "asset_index.json"
     if asset_index_path.is_file():
         (out_dir / "asset_index.json.gz").write_bytes(
             gzip.compress(asset_index_path.read_bytes(), compresslevel=9)

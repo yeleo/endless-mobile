@@ -133,7 +133,7 @@ namespace {
 		string tag;
 		const string gov = CjkDisplay::ObjectLabel("government", ship->GetGovernment()->DisplayName());
 		if(!ship->GivenName().empty())
-			tag = gov + CjkDisplay::Label(ship->Noun()) + "「" + ship->GivenName() + "」：";
+			tag = gov + " " + ship->Noun() + " \"" + ship->GivenName() + "\": ";
 		else
 			tag = CjkDisplay::ObjectLabel("ship", ship->DisplayModelName()) + " (" + gov + "): ";
 
@@ -805,15 +805,15 @@ void Engine::Step(bool isActive)
 	}
 	else if(object)
 	{
-		info.SetString("navigation mode", "当前驻留：");
+		info.SetString("navigation mode", "Landed on:");
 		info.SetString("destination", CjkDisplay::ObjectLabel("planet", object->DisplayName()));
 	}
 	else if(flagship && flagship->GetTargetStellar() && !isJumping)
 	{
 		const StellarObject *object = flagship->GetTargetStellar();
-		string navigationMode = flagship->Commands().Has(Command::LAND) ? "进近着陆：" :
-			object->GetPlanet() && object->GetPlanet()->CanLand(*flagship) ? "准予着陆：" :
-			"禁止着陆：";
+		string navigationMode = flagship->Commands().Has(Command::LAND) ? "Landing on:" :
+			object->GetPlanet() && object->GetPlanet()->CanLand(*flagship) ? "Can land on:" :
+			"Cannot land on:";
 		info.SetString("navigation mode", navigationMode);
 		const string name = CjkDisplay::ObjectLabel("planet", object->DisplayName());
 		info.SetString("destination", name);
@@ -827,16 +827,16 @@ void Engine::Step(bool isActive)
 	}
 	else if(flagship && flagship->GetTargetSystem())
 	{
-		info.SetString("navigation mode", "超空间跃迁：");
+		info.SetString("navigation mode", "Hyperspace:");
 		if(player.CanView(*flagship->GetTargetSystem()))
 			info.SetString("destination", CjkDisplay::ObjectLabel("system", flagship->GetTargetSystem()->DisplayName()));
 		else
-			info.SetString("destination", "未探明恒星系");
+			info.SetString("destination", "unexplored system");
 	}
 	else
 	{
-		info.SetString("navigation mode", "航向指引：");
-		info.SetString("destination", "无航向目标");
+		info.SetString("navigation mode", "Navigation:");
+		info.SetString("destination", "no destination");
 	}
 	// Use the radar that was just populated. (The draw tick-tock has not
 	// yet been toggled, but it will be at the end of this function.)
@@ -855,7 +855,7 @@ void Engine::Step(bool isActive)
 	if(!target)
 		targetSwizzle = nullptr;
 	if(!target && !targetAsteroid)
-		info.SetString("target name", "无锁定目标");
+		info.SetString("target name", "no target");
 	else if(!target)
 	{
 		info.SetSprite("target sprite",
@@ -863,7 +863,7 @@ void Engine::Step(bool isActive)
 			targetAsteroid->Facing().Unit(),
 			targetAsteroid->GetFrame(step),
 			nullptr);
-		info.SetString("target name", CjkDisplay::ObjectLabel("outfit", targetAsteroid->DisplayName()) + CjkDisplay::Label(targetAsteroid->Noun()));
+		info.SetString("target name", CjkDisplay::ObjectLabel("outfit", targetAsteroid->DisplayName()) + " " + targetAsteroid->Noun());
 
 		targetVector = targetAsteroid->Position() - camera.Center();
 
@@ -886,10 +886,10 @@ void Engine::Step(bool isActive)
 		info.SetString("target name", target->GivenName());
 		info.SetString("target type", CjkDisplay::ObjectLabel("ship", target->DisplayModelName()));
 		if(!target->GetGovernment())
-			info.SetString("target government", "无所属势力");
+			info.SetString("target government", "No Government");
 		else
 			info.SetString("target government", CjkDisplay::ObjectLabel("government", target->GetGovernment()->DisplayName()));
-		info.SetString("mission target", target->GetPersonality().IsTarget() ? "（任务目标）" : "");
+		info.SetString("mission target", target->GetPersonality().IsTarget() ? "(mission target)" : "");
 
 		// Only update the "active" state shown for the target if it is
 		// in the current system and targetable, or owned by the player.
@@ -1639,9 +1639,9 @@ void Engine::EnterSystem()
 		Audio::PlayMusic(system->MusicName());
 		GameData::SetHaze(system->Haze(), false);
 
-	Messages::Add({"飞船进入 " + CjkDisplay::ObjectLabel("system", system->DisplayName()) + " 星系，星历 "
+	Messages::Add({"Entering the " + system->DisplayName() + " system on "
 		+ today.ToString() + (system->IsInhabited(flagship) ?
-		"。" : "。未探测到有人定居行星。"),
+		"." : ". No inhabited planets detected."),
 		GameData::MessageCategories().Get("daily")});
 	}
 
@@ -1751,8 +1751,8 @@ void Engine::EnterSystem()
 						if(Random::Real() < attraction)
 						{
 							raidFleet.GetFleet()->Place(*system, newShips);
-						Messages::Add({"你的舰队引来了 "
-							+ CjkDisplay::ObjectLabel("government", raidFleet.GetFleet()->GetGovernment()->DisplayName()) + " 劫掠编队的觊觎。",
+						Messages::Add({"Your fleet has attracted the interest of a "
+							+ raidFleet.GetFleet()->GetGovernment()->DisplayName() + " raiding party.",
 							GameData::MessageCategories().Get("high")});
 						}
 			}
@@ -2541,8 +2541,8 @@ void Engine::HandleMouseClicks()
 						if(!planet->CanLand(*flagship))
 						{
 							if(!sandboxMode)
-							Messages::Add({CjkDisplay::ObjectLabel("planet", planet->DisplayName())
-								+ " 当局拒绝准予我舰着陆。", GameData::MessageCategories().Get("high")});
+							Messages::Add({"The authorities on " + planet->DisplayName()
+								+ " refuse to let you land.", GameData::MessageCategories().Get("high")});
 						}
 						else if(!flagship->IsDestroyed() && !flagship->Commands().Has(Command::LAND))
 							activeCommands |= Command::LAND;
@@ -3146,8 +3146,8 @@ void Engine::DoCollection(Flotsam &flotsam)
 		return;
 
 	// One of your ships picked up this flotsam. Describe who it was.
-	string name = (collectorIsFlagship ? "你" :
-			"你的" + CjkDisplay::Label(collector->Noun()) + "「" + collector->GivenName() + "」") + "打捞了 ";
+	string name = (collectorIsFlagship ? "You" :
+			"Your " + collector->Noun() + " \"" + collector->GivenName() + "\"") + " picked up ";
 	// Describe what they collected from this flotsam.
 	string commodity;
 	string message;
@@ -3185,11 +3185,11 @@ void Engine::DoCollection(Flotsam &flotsam)
 		if(!ship->IsDestroyed() && !ship->IsParked() && ship->GetSystem() == player.GetSystem())
 			total += ship->Cargo().Free();
 
-	message += " （尚余 " + Format::CargoString(free, "本舰舱容");
+	message += " (" + Format::CargoString(free, "free space") + " remaining";
 	if(free == total)
-		message += "。）";
+		message += ".)";
 	else
-		message += "，全舰队共计 " + Format::MassString(total) + "。）";
+		message += ", " + Format::MassString(total) + " in fleet.)";
 	if(!sandboxMode)
 		Messages::Add({message, GameData::MessageCategories().Get("normal")});
 }
@@ -3311,7 +3311,7 @@ void Engine::DoGrudge(const shared_ptr<Ship> &target, const Government *attacker
 		if(previous && previous->CanSendHail(player))
 		{
 			grudge[target->GetGovernment()].reset();
-			SendMessage(previous, "感谢你的援手，舰长 "
+			SendMessage(previous, "Thank you for your assistance, Captain "
 				+ player.LastName() + "!");
 		}
 		return;
@@ -3365,20 +3365,20 @@ void Engine::DoGrudge(const shared_ptr<Ship> &target, const Government *attacker
 	string message;
 	if(target->GetPersonality().IsDaring())
 	{
-		message = "请求支援！请协助我方";
-		message += (target->GetPersonality().Disables() ? "瘫痪" : "击毁");
-		message += (attackerCount == 1 ? "这艘 " : "这些 ");
+		message = "Please assist us in ";
+		message += (target->GetPersonality().Disables() ? "disabling " : "destroying ");
+		message += (attackerCount == 1 ? "this " : "these ");
 		message += CjkDisplay::ObjectLabel("government", attacker->DisplayName());
-		message += (attackerCount == 1 ? " 敌舰！" : " 敌舰群！");
+		message += (attackerCount == 1 ? " ship." : " ships.");
 	}
 	else
 	{
-		message = "紧急呼救！我舰正遭 ";
+		message = "We are under attack by ";
 		if(attackerCount == 1)
-			message += "";
+			message += "a ";
 		message += CjkDisplay::ObjectLabel("government", attacker->DisplayName());
-		message += (attackerCount == 1 ? " 舰船" : " 编队");
-		message += " 袭击！请火速支援！";
+		message += (attackerCount == 1 ? " ship" : " ships");
+		message += ". Please assist us!";
 	}
 	SendMessage(target, message);
 }

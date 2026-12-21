@@ -100,13 +100,13 @@ namespace {
 		switch(location)
 		{
 			case OutfitterPanel::OutfitLocation::Ship:
-				return "现役舰船";
+				return "ship";
 			case OutfitterPanel::OutfitLocation::Shop:
-				return "整备库货架";
+				return "shop";
 			case OutfitterPanel::OutfitLocation::Cargo:
-				return "舰队货舱";
+				return "cargo";
 			case OutfitterPanel::OutfitLocation::Storage:
-				return "星港仓储";
+				return "storage";
 			default:
 				throw runtime_error("unreachable");
 		}
@@ -238,7 +238,7 @@ void OutfitterPanel::DrawItem(const string &name, const Point &point)
 
 		if(maxCount)
 		{
-			string label = "已装配：" + to_string(minCount);
+			string label = "installed: " + to_string(minCount);
 			Color color = bright;
 			if(maxCount > minCount)
 			{
@@ -261,21 +261,21 @@ void OutfitterPanel::DrawItem(const string &name, const Point &point)
 
 	string message;
 	if(cargo && storage && stock)
-		message = "货舱+仓储：" + to_string(cargo + storage) + "，港库在售：" + to_string(stock);
+		message = "cargo+stored: " + to_string(cargo + storage) + ", in stock: " + to_string(stock);
 	else if(cargo && storage)
-		message = "货舱中：" + to_string(cargo) + "，仓储中：" + to_string(storage);
+		message = "in cargo: " + to_string(cargo) + ", in storage: " + to_string(storage);
 	else if(cargo && stock)
-		message = "货舱中：" + to_string(cargo) + "，港库在售：" + to_string(stock);
+		message = "in cargo: " + to_string(cargo) + ", in stock: " + to_string(stock);
 	else if(storage && stock)
-		message = "仓储中：" + to_string(storage) + "，港库在售：" + to_string(stock);
+		message = "in storage: " + to_string(storage) + ", in stock: " + to_string(stock);
 	else if(cargo)
-		message = "货舱中：" + to_string(cargo);
+		message = "in cargo: " + to_string(cargo);
 	else if(storage)
-		message = "仓储中：" + to_string(storage);
+		message = "in storage: " + to_string(storage);
 	else if(stock)
-		message = "港库在售：" + to_string(stock);
+		message = "in stock: " + to_string(stock);
 	else if(!outfitter.Has(outfit))
-		message = "（本港不售）";
+		message = "(not sold here)";
 	if(!message.empty())
 	{
 		Point pos = point + Point(
@@ -289,7 +289,7 @@ void OutfitterPanel::DrawItem(const string &name, const Point &point)
 
 double OutfitterPanel::DrawDetails(const Point &center)
 {
-	string selectedItem = "未选定装备";
+	string selectedItem = "Nothing Selected";
 	const Font &font = FontSet::Get(14);
 
 	double heightOffset = 20.;
@@ -365,7 +365,7 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 	const string &actionName) const
 {
 	if(!planet || !selectedOutfit)
-		return "未选定任何装备。";
+		return "No outfit selected.";
 
 	// Prevent coding up bad combinations.
 	if(fromLocation == toLocation)
@@ -376,12 +376,12 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 	if(mapSize)
 	{
 		if(fromLocation != OutfitLocation::Shop)
-			return "无法" + actionName + "星图——星图一经购入便永久收录。";
+			return "You cannot " + actionName + " maps. Once you buy one, it is yours permanently.";
 		if(toLocation == OutfitLocation::Cargo || toLocation == OutfitLocation::Storage)
-			return "无法将星图置入" + LocationName(toLocation) + "。";
+			return "You cannot place maps into " + LocationName(toLocation) + ".";
 		bool mapMinables = selectedOutfit->Get("map minables");
 		if(mapSize > 0 && player.HasMapped(mapSize, mapMinables))
-			return "该星图涵盖的全部恒星系均已收录完毕，无须重复购置。";
+			return "You have already mapped all the systems shown by this map, so there is no reason to buy another.";
 		return true;
 	}
 
@@ -390,15 +390,15 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 		if(HasLicense(selectedOutfit->TrueName()))
 		{
 			if(fromLocation != OutfitLocation::Shop)
-				return "无法" + actionName + "航行许可——一经取得便永久有效。";
+				return "You cannot " + actionName + " licenses. Once you obtain one, it is yours permanently.";
 			if(toLocation == OutfitLocation::Cargo || toLocation == OutfitLocation::Storage)
-				return "无法将航行许可置入" + LocationName(toLocation) + "。";
-			return "你已持有该项航行许可，无须重复购置。";
+				return "You cannot place licenses into " + LocationName(toLocation) + ".";
+			return "You already have one of these licenses, so there is no reason to buy another.";
 		}
 		if(fromLocation != OutfitLocation::Shop)
-			return "无法" + actionName + "航行许可。";
+			return "You cannot " + actionName + " licenses.";
 		if(toLocation != OutfitLocation::Ship)
-			return "无法将航行许可置入" + LocationName(toLocation) + "。";
+			return "You cannot place licenses into " + LocationName(toLocation) + ".";
 		return true;
 	}
 
@@ -411,7 +411,7 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 		case OutfitLocation::Ship:
 		{
 			if(!playerShip)
-				return "未选定舰船。";
+				return "No ship selected.";
 
 			vector<pair<string, vector<string>>> dependentOutfitErrors;
 			vector<string> errorDetails;
@@ -444,11 +444,11 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 						{
 							for(const auto &outfit : ship->Outfits() | views::keys)
 								if(outfit->GetPrecise(name) < 0)
-									errorDetails.emplace_back(string("「") + CjkDisplay::ObjectLabel("outfit", outfit->DisplayName()) + "」"
-										"依赖此装备，必须先予以卸载");
+									errorDetails.emplace_back(string("the \"") + outfit->DisplayName() + "\" "
+										"depends on this outfit and must be uninstalled first");
 							if(errorDetails.empty())
 								errorDetails.emplace_back(
-									string("「") + CjkDisplay::Label(name) + "」数值将跌破零");
+									string("\"") + name + "\" value would be reduced to less than zero");
 						}
 
 					if(!errorDetails.empty())
@@ -462,20 +462,20 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 			// The outfit cannot be installed from any ship.
 			if(!foundOutfit)
 				return {canSource, canPlace,
-					"你没有任何" + CjkDisplay::ObjectLabel("outfit", selectedOutfit->DisplayName(), selectedOutfit->PluralName()) + "可供" + actionName + "。"};
+					"You don't have any " + selectedOutfit->PluralName() + " to " + actionName + "."};
 
 			// Return the errors in the appropriate format.
 			if(!dependentOutfitErrors.empty())
 			{
-				string errorMessage = string("无法从") +
-					(playerShips.size() > 1 ? "所选舰船" : "你的舰船") + actionName + "此装备，原因如下：\n";
+				string errorMessage = "You cannot " + actionName + " this from " +
+					(playerShips.size() > 1 ? "any of the selected ships" : "your ship") + ", because:\n";
 				int i = 0;
 				for(const auto &[shipName, errors] : dependentOutfitErrors)
 				{
 					if(playerShips.size() > 1)
 					{
-						errorMessage += to_string(++i) + ". 无法从「"
-							+ shipName + "」" + actionName + "此装备，原因如下：\n";
+						errorMessage += to_string(++i) + ". You cannot " + actionName + " this outfit from \""
+							+ shipName + "\", because:\n";
 					}
 					for(const string &error : errors)
 						errorMessage += "- " + error + '\n';
@@ -491,8 +491,8 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 			if(!(outfitter.Has(selectedOutfit) || player.Stock(selectedOutfit) > 0))
 			{
 				return {canSource, canPlace,
-					"无法在本港购置此装备；它仅因你已持有一件而列示于清单中，"
-					"但当前" + CjkDisplay::Label(planet->Noun()) + "并不供应此装备。"};
+					"You cannot buy this outfit here. It is only being shown in the list because you already "
+					"have one, but this " + planet->Noun() + " does not sell them."};
 			}
 
 			// Check special unique outfits, if you already have them.
@@ -502,12 +502,12 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 				bool mapMinables = selectedOutfit->Get("map minables");
 				if(mapSize > 0 && player.HasMapped(mapSize, mapMinables))
 					return {canSource, canPlace,
-						"该星图涵盖的全部恒星系均已收录完毕，"
-						"无须重复购置。"};
+						"You have already mapped all the systems shown by this map, "
+						"so there is no reason to buy another."};
 
 				if(HasLicense(selectedOutfit->TrueName()))
 					return {canSource, canPlace,
-						"你已持有该项航行许可，无须重复购置。"};
+						"You already have one of these licenses, so there is no reason to buy another."};
 			}
 
 			// Determine what you will have to pay to buy this outfit.
@@ -515,21 +515,21 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 			int64_t credits = player.Accounts().Credits();
 			if(cost > credits)
 				return {canSource, canPlace,
-					"信用点不足，无法购置此装备，还差 " +
+					"You don't have enough money to buy this outfit. You need a further " +
 					Format::CreditString(cost - credits)};
 
 			// Add the cost to buy the required license.
 			int64_t licenseCost = LicenseCost(selectedOutfit, false);
 			if(cost + licenseCost > credits)
 				return {canSource, canPlace,
-					"信用点不足：购置此装备同时还需申办"
-					"配套航行许可，合计还差 " +
+					"You don't have enough money to buy this outfit because you also need to buy a "
+					"license for it. You need a further " +
 					Format::CreditString(cost + licenseCost - credits)};
 
 			// Check that the player has any necessary licenses.
 			if(licenseCost < 0)
 				return {canSource, canPlace,
-					"无法购置此装备：缺少所需的航行许可。"};
+					"You cannot buy this outfit, because it requires a license that you don't have."};
 
 			// The outfit can be purchased (available in the outfitter, licensed and affordable).
 			canSource = true;
@@ -540,7 +540,7 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 			// Do we have any in cargo?
 			if(!player.Cargo().Get(selectedOutfit))
 				return {canSource, canPlace,
-					"货舱中并无可用于" + actionName + "的 " + CjkDisplay::ObjectLabel("outfit", selectedOutfit->DisplayName(), selectedOutfit->PluralName()) + "。"};
+					"You don't have any " + selectedOutfit->PluralName() + " in cargo to " + actionName + "."};
 			canSource = true;
 			break;
 		}
@@ -549,7 +549,7 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 			// Do we have any in storage?
 			if(!player.Storage().Get(selectedOutfit))
 				return {canSource, canPlace,
-					"整备库仓储中并无可用于" + actionName + "的 " + CjkDisplay::ObjectLabel("outfit", selectedOutfit->DisplayName(), selectedOutfit->PluralName()) + "。"};
+					"You don't have any " + selectedOutfit->PluralName() + " in storage to " + actionName + "."};
 			canSource = true;
 			break;
 		}
@@ -566,7 +566,7 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 		case OutfitLocation::Ship:
 		{
 			if(!playerShip)
-				return "未选定舰船。";
+				return "No ship selected.";
 
 			// Find if any ship can install the outfit.
 			for(const Ship *ship : playerShips)
@@ -579,48 +579,48 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 			if(!canPlace)
 			{
 				auto TonsFree = [](double needed, double space, const string &name) -> string {
-					return "无法安装此装备：须占用 "
-						+ Format::CargoString(needed, name) + "，但该舰仅余 "
-						+ Format::MassString(space) + "。";
+					return "You cannot install this outfit, because it takes up "
+						+ Format::CargoString(needed, name) + ", and this ship has "
+						+ Format::MassString(space) + " free.";
 				};
 
 				// If no selected ship can install the outfit, report error based on playerShip.
 				double outfitNeeded = -selectedOutfit->Get("outfit space");
 				double outfitSpace = playerShip->Attributes().Get("outfit space");
 				if(outfitNeeded > outfitSpace)
-					errors.push_back(TonsFree(outfitNeeded, outfitSpace, "装备空间"));
+					errors.push_back(TonsFree(outfitNeeded, outfitSpace, "outfit space"));
 
 				double weaponNeeded = -selectedOutfit->Get("weapon capacity");
 				double weaponSpace = playerShip->Attributes().Get("weapon capacity");
 				if(weaponNeeded > weaponSpace)
-					errors.push_back("舰体装备空间中仅有部分可用作武器载荷。 "
-						+ TonsFree(weaponNeeded, weaponSpace, "武器载荷"));
+					errors.push_back("Only part of your ship's outfit capacity is usable for weapons. "
+						+ TonsFree(weaponNeeded, weaponSpace, "weapon space"));
 
 				double engineNeeded = -selectedOutfit->Get("engine capacity");
 				double engineSpace = playerShip->Attributes().Get("engine capacity");
 				if(engineNeeded > engineSpace)
-					errors.push_back("舰体装备空间中仅有部分可用作引擎舱容。 "
-						+ TonsFree(engineNeeded, engineSpace, "引擎舱容"));
+					errors.push_back("Only part of your ship's outfit capacity is usable for engines. "
+						+ TonsFree(engineNeeded, engineSpace, "engine space"));
 
 				double cargoNeeded = -selectedOutfit->Get("cargo space");
 				double cargoSpace = playerShip->Attributes().Get("cargo space");
 				if(cargoNeeded > cargoSpace)
-					errors.push_back(TonsFree(cargoNeeded, cargoSpace, "货舱容积"));
+					errors.push_back(TonsFree(cargoNeeded, cargoSpace, "cargo space"));
 
 				int mountsNeeded = -selectedOutfit->Get("turret mounts");
 				int mountsFree = playerShip->Attributes().Get("turret mounts");
 				if(mountsNeeded > mountsFree)
-					errors.emplace_back("此武器须安装于炮塔挂点，"
-						"但该舰已无空闲的炮塔挂点。");
+					errors.emplace_back("This weapon is designed to be installed on a turret mount, "
+						"but your ship does not have any unused turret mounts available.");
 
 				int gunsNeeded = -selectedOutfit->Get("gun ports");
 				int gunsFree = playerShip->Attributes().Get("gun ports");
 				if(gunsNeeded > gunsFree)
-					errors.emplace_back("此武器须安装于固定火炮挂点，"
-						"但该舰已无空闲的火炮挂点。");
+					errors.emplace_back("This weapon is designed to be installed in a gun port, "
+						"but your ship does not have any unused gun ports available.");
 
 				if(selectedOutfit->Get("installable") < 0.)
-					errors.emplace_back("该物品并非可装配于舰船的制式装备。");
+					errors.emplace_back("This item is not an outfit that can be installed in a ship.");
 
 				// If the outfit category is ammo, the problem wasn't one of the above attributes, and this outfit
 				// could never have its installation limited by usual means, then assume that the issue is a lack
@@ -628,11 +628,11 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 				if(errors.empty() && selectedOutfit->Category() == "Ammunition" && !outfitNeeded && !weaponNeeded
 						&& !engineNeeded && !cargoNeeded && !mountsNeeded && !gunsNeeded)
 					errors.emplace_back(!playerShip->OutfitCount(selectedOutfit) ?
-						"该装备属于武器耗材弹药。"
-						"必须先为舰船加装对应的发射武器方能装填。"
-						: "该武器的弹药载量已达上限。"
-						"若需携带更多弹药，须先加装弹药储舱"
-						"或增配同型武器。");
+						"This outfit is ammunition for a weapon. "
+						"You cannot install it without first installing the appropriate weapon."
+						: "You already have the maximum amount of ammunition for this weapon. "
+						"If you want to install more ammunition, you must first install more ammunition storage "
+						"or another of these weapons.");
 
 				// Handle other attributes more generically, if none of the above are the problem.
 				if(errors.empty())
@@ -651,21 +651,21 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 						double shipAvailable = playerShip->Attributes().Get(name) - minimum.value();
 						double outfitRequires = -value;
 						if(shipAvailable < outfitRequires)
-							errors.push_back("无法安装此装备：须消耗 "
+							errors.push_back("You cannot install this outfit, because it requires "
 								+ OutfitInfoDisplay::FormatAttribute(name, outfitRequires) + " \"" + name + '"'
-								+ "，而该舰当前仅余 " + OutfitInfoDisplay::FormatAttribute(name, shipAvailable)
-								+ " 可用。");
+								+ " and this ship has " + OutfitInfoDisplay::FormatAttribute(name, shipAvailable)
+								+ " free.");
 					}
 				}
 
 				// For unhandled outfit requirements, show a catch-all error message.
 				if(errors.empty())
-					errors.push_back("当前舰船无法兼容安装该装备。");
+					errors.push_back("You cannot install this outfit in your ship.");
 
 				// Return the errors in the appropriate format.
 				if(errors.size() == 1)
 					return {canSource, canPlace, errors[0]};
-				string errorMessage = "因下列多重约束，无法对此装备执行“" + actionName + "”：\n";
+				string errorMessage = "There are several reasons why you cannot " + actionName + " this outfit:\n";
 				for(const string &error : errors)
 					errorMessage += "- " + error + '\n';
 				return {canSource, canPlace, errorMessage};
@@ -689,12 +689,12 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 				canPlace = true;
 			else
 			{
-				string message = "无法将该装备装入货舱：须占用 "
-					+ Format::CargoString(mass, "货舱") + "，但当前舰队";
+				string message = "You cannot load this outfit into cargo, because it takes up "
+					+ Format::CargoString(mass, "mass") + " and your fleet";
 				if(couldFit)
-					message += " 仅余 " + Format::CargoString(freeCargo, "货舱") + "。";
+					message += " only has " + Format::CargoString(freeCargo, "cargo space") + " free.";
 				else
-					message += "最大的单舰货舱也仅余 " + Format::CargoString(largestHold, "货舱") + "。";
+					message += "'s largest cargo hold only has " + Format::CargoString(largestHold, "cargo space") + ".";
 				return {canSource, canPlace, message};
 			}
 			break;
@@ -819,7 +819,7 @@ ShopPanel::TransactionResult OutfitterPanel::MoveOutfit(OutfitLocation fromLocat
 				// The current cost is more than the amount of money the player has, so try a smaller amount.
 				if(!--howManyPer)
 					// If the smaller amount becomes zero, we're not able to do anything with cargo.
-					return "持有信用点不足，无法购置该装备并装入货舱。";
+					return "Cannot afford to buy this item and load into cargo.";
 				price = player.StockDepreciation().Value(selectedOutfit, day, howManyPer);
 			}
 
@@ -1056,24 +1056,24 @@ void OutfitterPanel::DrawKey()
 	const Point checkboxOffset{.5 * activeAreaSize.X() - .5 * checkboxSize.X(), 0.};
 
 	SpriteShader::Draw(box[showForSale], pos);
-	font.Draw("显示在售装备", pos + labelOffset, color[showForSale]);
+	font.Draw("Show outfits for sale", pos + labelOffset, color[showForSale]);
 	AddZone(Rectangle(pos + checkboxOffset, activeAreaSize), [this](){ ToggleForSale(); });
 
 	pos.Y() += checkboxSize.Y();
 	SpriteShader::Draw(box[showInstalled], pos);
 	// The text color will be "medium" when no ships are selected, regardless of checkmark state,
 	// indicating that the selection is invalid (invalid context).
-	font.Draw("显示已装装备", pos + labelOffset, color[showInstalled && playerShip]);
+	font.Draw("Show outfits installed", pos + labelOffset, color[showInstalled && playerShip]);
 	AddZone(Rectangle(pos + checkboxOffset, activeAreaSize), [this]() { ToggleInstalled(); });
 
 	pos.Y() += checkboxSize.Y();
 	SpriteShader::Draw(box[showCargo], pos);
-	font.Draw("显示货舱装备", pos + labelOffset, color[showCargo]);
+	font.Draw("Show outfits in cargo", pos + labelOffset, color[showCargo]);
 	AddZone(Rectangle(pos + checkboxOffset, activeAreaSize), [this](){ ToggleCargo(); });
 
 	pos.Y() += checkboxSize.Y();
 	SpriteShader::Draw(box[showStorage], pos);
-	font.Draw("显示封存装备", pos + labelOffset, color[showStorage]);
+	font.Draw("Show outfits in storage", pos + labelOffset, color[showStorage]);
 	AddZone(Rectangle(pos + checkboxOffset, activeAreaSize), [this](){ ToggleStorage(); });
 }
 
@@ -1231,10 +1231,10 @@ void OutfitterPanel::CheckRefill()
 	{
 		if(refillPref == Preferences::AmmoRefill::ASK || (cost && refillPref == Preferences::AmmoRefill::WHEN_FREE))
 		{
-			string message = "是否补齐名下舰船的";
-			message += (count == 1) ? "全部耗尽弹药？" : "全部耗尽弹药？";
+			string message = "Do you want to reload all the ammunition for your ship";
+			message += (count == 1) ? "?" : "s?";
 			if(cost)
-				message += " 共需支出 " + Format::CreditString(cost) + "。";
+				message += " It will cost " + Format::CreditString(cost) + ".";
 			GetUI().Push(DialogPanel::CallFunctionIfOk(this, &OutfitterPanel::Refill, message));
 		}
 		else
@@ -1370,7 +1370,7 @@ void OutfitterPanel::DrawButtons()
 	const Point creditsPoint(
 		sidebarRight - SIDEBAR_WIDTH + 10,
 		Screen::Bottom() - safeBottom - ButtonPanelHeight() + 10);
-	font.Draw("持有信用：", creditsPoint, dim);
+	font.Draw("You have:", creditsPoint, dim);
 	const string credits = Format::CreditString(player.Accounts().Credits());
 	font.Draw({credits, {SIDEBAR_WIDTH - 20, Alignment::RIGHT}}, creditsPoint, bright);
 
@@ -1378,7 +1378,7 @@ void OutfitterPanel::DrawButtons()
 	const Point cargoPoint(
 		sidebarRight - SIDEBAR_WIDTH + 10,
 		Screen::Bottom() - safeBottom - ButtonPanelHeight() + 30);
-	font.Draw("剩余货舱：", cargoPoint, dim);
+	font.Draw("Cargo Free:", cargoPoint, dim);
 	string space = Format::Number(player.Cargo().Free()) + " / " + Format::Number(player.Cargo().Size());
 	font.Draw({space, {SIDEBAR_WIDTH - 20, Alignment::RIGHT}}, cargoPoint, bright);
 
@@ -1386,26 +1386,26 @@ void OutfitterPanel::DrawButtons()
 	buttonZones.clear();
 
 	// Row 1.
-	DrawButton("购买", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 0), buttonSize),
+	DrawButton("_Buy", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 0), buttonSize),
 		ButtonActive('b'), hoverButton == 'b', 'b');
-	DrawButton("安装", Rectangle(Point(buttonCenterX + buttonOffsetX * 0, rowBaseY + rowOffsetY * 0), buttonSize),
+	DrawButton("_Install", Rectangle(Point(buttonCenterX + buttonOffsetX * 0, rowBaseY + rowOffsetY * 0), buttonSize),
 		ButtonActive('i'), hoverButton == 'i', 'i');
-	DrawButton("货舱", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 0), buttonSize),
+	DrawButton("_Cargo", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 0), buttonSize),
 		ButtonActive('c'), hoverButton == 'c', 'c');
 	// Row 2.
-	DrawButton("出售", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 1), buttonSize),
+	DrawButton("_Sell", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 1), buttonSize),
 		ButtonActive('s'), hoverButton == 's', 's');
 	DrawButton(!CanMoveOutfit(OutfitLocation::Ship, OutfitLocation::Storage) &&
-		CanMoveOutfit(OutfitLocation::Cargo, OutfitLocation::Storage) ? "出舱" : "卸载",
+		CanMoveOutfit(OutfitLocation::Cargo, OutfitLocation::Storage) ? "_Unload" : "_Uninstall",
 		Rectangle(Point(buttonCenterX + buttonOffsetX * 0, rowBaseY + rowOffsetY * 1), buttonSize),
 		ButtonActive('u'), hoverButton == 'u', 'u');
-	DrawButton("封存", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 1), buttonSize),
+	DrawButton("Sto_re", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 1), buttonSize),
 		ButtonActive('r'), hoverButton == 'r', 'r');
 	// Row 3.
-	DrawButton("离库", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 2), buttonSize),
+	DrawButton("_Leave", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 2), buttonSize),
 		true, hoverButton == 'l', 'l');
 
-	font.Draw("数量：", Point(sidebarRight, Screen::Bottom()) - Point(SIDEBAR_WIDTH - 10, 33 + safeBottom), dim);
+	font.Draw("Quantity:", Point(sidebarRight, Screen::Bottom()) - Point(SIDEBAR_WIDTH - 10, 33 + safeBottom), dim);
 
 	const Point sqCenter = Point(sidebarRight, Screen::Bottom()) - Point(135, 25 + safeBottom);
 	selectedQuantity->SetPosition(Rectangle(sqCenter, {86, 20}));
@@ -1434,8 +1434,8 @@ void OutfitterPanel::DrawButtons()
 		{
 			creditsTooltip.SetZone(creditsBox);
 			creditsTooltip.SetText(Format::CreditString(player.Accounts().Credits(), false) + '\n' +
-				"可用货舱 " + Format::MassString(player.Cargo().Free()) + " / 总容量 " +
-				Format::MassString(player.Cargo().Size()));
+				Format::MassString(player.Cargo().Free()) + " free out of " +
+				Format::MassString(player.Cargo().Size()) + " total capacity");
 			creditsTooltip.Draw();
 		}
 	}
@@ -1451,7 +1451,7 @@ ShopPanel::TransactionResult OutfitterPanel::HandleShortcuts(SDL_Keycode key)
 	if(key == 'b')
 	{
 		// Buy and install up to <modifier> outfits for each selected ship.
-		result = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Ship, "购买并安装");
+		result = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Ship, "buy and install");
 	}
 	else if(key == 's')
 	{
@@ -1459,14 +1459,14 @@ ShopPanel::TransactionResult OutfitterPanel::HandleShortcuts(SDL_Keycode key)
 		// Return a result based on the reason that none can be sold from the selected ships.
 		if(!MoveOutfit(OutfitLocation::Cargo, OutfitLocation::Shop)
 				&& !MoveOutfit(OutfitLocation::Storage, OutfitLocation::Shop))
-			result = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Shop, "出售");
+			result = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Shop, "sell");
 	}
 	else if(key == 'r')
 	{
 		// Move <modifier> of the selected outfit to storage from either cargo, the selected ships, or from the shop.
 		if(!MoveOutfit(OutfitLocation::Cargo, OutfitLocation::Storage)
 				&& !MoveOutfit(OutfitLocation::Ship, OutfitLocation::Storage))
-			result = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Storage, "购入封存");
+			result = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Storage, "store");
 	}
 	else if(key == 'c')
 	{
@@ -1475,22 +1475,22 @@ ShopPanel::TransactionResult OutfitterPanel::HandleShortcuts(SDL_Keycode key)
 		// Note: If the outfit cannot be moved from storage or bought into cargo, give an error based on the buy
 		// condition.
 		if(!MoveOutfit(OutfitLocation::Storage, OutfitLocation::Cargo))
-			result = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Cargo, "购买并装舱");
+			result = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Cargo, "buy and load");
 	}
 	else if(key == 'i')
 	{
 		// Install up to <modifier> outfits from already owned equipment into each selected ship.
-		result = MoveOutfit(OutfitLocation::Cargo, OutfitLocation::Ship, "安装");
+		result = MoveOutfit(OutfitLocation::Cargo, OutfitLocation::Ship, "install");
 		if(!result && !result.canSource)
-			result = MoveOutfit(OutfitLocation::Storage, OutfitLocation::Ship, "安装");
+			result = MoveOutfit(OutfitLocation::Storage, OutfitLocation::Ship, "install");
 	}
 	else if(key == 'u')
 	{
 		// Uninstall up to <modifier> outfits from each of the selected ships if any are available to uninstall,
 		// moving the outfits into cargo if there is space, or to storage if there isn't.
-		result = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Cargo, "卸载");
+		result = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Cargo, "uninstall");
 		if(!result && !result.canPlace)
-			result = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Storage, "卸载");
+			result = MoveOutfit(OutfitLocation::Ship, OutfitLocation::Storage, "uninstall");
 	}
 
 	return result;
