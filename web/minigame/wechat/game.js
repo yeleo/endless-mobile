@@ -83,6 +83,7 @@ async function boot() {
         if (g.document) { g.document.hidden = true; g.document.visibilityState = "hidden"; }
         if (g.__esAudioBridge && typeof g.__esAudioBridge.pauseAll === "function") g.__esAudioBridge.pauseAll();
         if (typeof mod.pauseMainLoop === "function") mod.pauseMainLoop();
+        if (api.lru && typeof api.lru.flush === "function") api.lru.flush();
         api.flushSaves(mod.FS);
       } catch (_) {}
     });

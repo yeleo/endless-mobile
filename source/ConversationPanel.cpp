@@ -37,6 +37,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Format.h"
 #include "GameData.h"
 #include "Government.h"
+#include "InputMode.h"
 #include "MapDetailPanel.h"
 #include "PlayerInfo.h"
 #include "Point.h"
@@ -140,18 +141,33 @@ void ConversationPanel::Draw()
 {
 	// Dim out everything outside this panel.
 	DrawBackdrop();
+	// Ensure a consistent full-screen dark backdrop so underlying panels (e.g.
+	// StartConditionsPanel) do not bleed through on ultrawide mobile screens.
+	FillShader::Fill(
+		Point(0., 0.),
+		Point(Screen::Width(), Screen::Height()),
+		Color(0.f, 0.f, 0.f, 0.72f));
 
-	// Draw the panel itself, stretching from top to bottom of the screen on
-	// the left side. The edge sprite contains 10 pixels of the margin; the rest
-	// of the margin is included in the filled rectangle drawn here:
+	// Draw the panel itself. On desktop keep it docked to the left; on ultrawide
+	// mobile landscape or touch devices center it horizontally inside safe area.
 	const Color &back = *GameData::Colors().Get("conversation background");
 	double boxWidth = WIDTH + 2. * MARGIN - 10.;
+	bool isMobileLandscape = InputMode::IsTouch()
+		|| (Screen::Height() > 0 && static_cast<double>(Screen::Width()) / Screen::Height() > 1.8);
+	double panelLeft = Screen::Left();
+	if(isMobileLandscape && Screen::Width() > boxWidth)
+		panelLeft = Screen::Left() + .5 * (Screen::Width() - boxWidth);
 	FillShader::Fill(
-		Point(Screen::Left() + .5 * boxWidth, 0.),
+		Point(panelLeft + .5 * boxWidth, 0.),
 		Point(boxWidth, Screen::Height()),
 		back);
 
-	Panel::DrawEdgeSprite(SpriteSet::Get("ui/right edge"), Screen::Left() + boxWidth);
+	if(panelLeft > Screen::Left() + 1.)
+		FillShader::Fill(
+			Point(panelLeft, 0.),
+			Point(1., Screen::Height()),
+			*GameData::Colors().Get("faint"));
+	Panel::DrawEdgeSprite(SpriteSet::Get("ui/right edge"), panelLeft + boxWidth);
 
 	// Get the font and colors we'll need for drawing everything.
 	const Font &font = FontSet::Get(Preferences::GetFontSize());
@@ -163,38 +179,41 @@ void ConversationPanel::Draw()
 
 	// Figure out where we should start drawing.
 	Point point(
-		Screen::Left() + MARGIN,
+		panelLeft + MARGIN,
 		Screen::Top() + MARGIN + scroll);
 	// Draw all the conversation text up to this point.
 	for(const Paragraph &it : text)
 		point = it.Draw(point, gray);
 
 	// Draw whatever choices are being presented.
+	double bottomExtra = font.Height() + 24.;
 	if(node < 0)
 	{
 		// The conversation has already ended. Draw a "done" button.
 		static const string done = "[done]";
 		int width = font.Width(done);
 		int height = font.Height();
-		Point off(Screen::Left() + MARGIN + WIDTH - width, point.Y());
+		Point off(panelLeft + MARGIN + WIDTH - width, point.Y());
 		font.Draw(done, off, bright);
 
-		// Handle clicks on this button.
-		AddZone(Rectangle::FromCorner(off, Point(width, height)), [this](){ this->Exit(); });
+		// Handle clicks on this button (with generous touch padding).
+		AddZone(Rectangle::FromCorner(off - Point(12, 10), Point(width + 24, height + 20)), [this](){ this->Exit(); });
 	}
 	else if(choices.empty())
 	{
 		// This conversation node is prompting the player to enter their name.
 		Point fieldSize(150, 20);
+		Point touchFieldSize(154, 34);
+		bottomExtra = 44.;
 		const auto layout = Layout(fieldSize.X() - 10, Truncate::FRONT);
 		for(int side = 0; side < 2; ++side)
 		{
 			Point center = point + Point(side ? 420 : 190, 7);
 			Point unselected = point + Point(side ? 190 : 420, 7);
-			// Handle mouse clicks in whatever field is not selected.
+			// Handle mouse/touch clicks in whatever field is not selected.
 			if(side != choice)
 			{
-				AddZone(Rectangle(center, fieldSize), [this, side](){
+				AddZone(Rectangle(center, touchFieldSize), [this, side](){
 					this->ClickName(side);
 #ifdef __ANDROID__
 					size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
@@ -207,7 +226,7 @@ void ConversationPanel::Draw()
 					const string &currentName = (side ? firstName : lastName);
 					const string &otherName = (side ? lastName : firstName);
 					int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
-					PlatformTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes, false);
+					PlatformTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes, true);
 #else
 					SDL_StartTextInput(); // trigger the keyboard if needed
 #endif
@@ -218,7 +237,7 @@ void ConversationPanel::Draw()
 			{
 				// If they click in the field that *is* selected, pop up the
 				// keyboard
-				AddZone(Rectangle(center, fieldSize), [this, side](){
+				AddZone(Rectangle(center, touchFieldSize), [this, side](){
 #ifdef __ANDROID__
 					size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
 					const string &currentName = (side ? firstName : lastName);
@@ -230,7 +249,7 @@ void ConversationPanel::Draw()
 					const string &currentName = (side ? firstName : lastName);
 					const string &otherName = (side ? lastName : firstName);
 					int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
-					PlatformTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes, false);
+					PlatformTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes, true);
 #else
 					SDL_StartTextInput();
 #endif
@@ -258,11 +277,11 @@ void ConversationPanel::Draw()
 		static const string ok = "[ok]";
 		int width = font.Width(ok);
 		int height = font.Height();
-		Point off(Screen::Left() + MARGIN + WIDTH - width, point.Y());
+		Point off(panelLeft + MARGIN + WIDTH - width, point.Y());
 		font.Draw(ok, off, bright);
 
-		// Handle clicks on this button.
-		AddZone(Rectangle::FromCorner(off, Point(width, height)), SDLK_RETURN);
+		// Handle clicks on this button (with generous touch padding).
+		AddZone(Rectangle::FromCorner(off - Point(14, 10), Point(width + 28, height + 20)), SDLK_RETURN);
 	}
 	else
 	{
@@ -292,8 +311,18 @@ void ConversationPanel::Draw()
 			++index;
 		}
 	}
-	// Store the total height of the text.
-	maxScroll = min(0., Screen::Top() - (point.Y() - scroll) + font.Height() + 15.);
+	// Store the total height of the text and compute scroll bounds so content
+	// fills the screen nicely without leaving a giant empty gap below the input row.
+	double contentHeight = (point.Y() - scroll) - (Screen::Top() + MARGIN) + bottomExtra;
+	double viewHeight = Screen::Height() - 2. * MARGIN;
+	maxScroll = min(0., viewHeight - contentHeight);
+	if(scrollToBottom)
+	{
+		scroll = maxScroll;
+		scrollToBottom = false;
+	}
+	else if(scroll < maxScroll)
+		scroll = maxScroll;
 
 	// Reset the hover flag. If the mouse is still moving than the flag will be set in the next frame.
 	isHovering = false;
@@ -367,7 +396,7 @@ bool ConversationPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comm
 			const string &nextName = (choice ? firstName : lastName);
 			const string &nextOther = (choice ? lastName : firstName);
 			int nextMaxBytes = static_cast<int>(maxSaveLength > nextOther.size() ? maxSaveLength - nextOther.size() : 0);
-			PlatformTextInput::Open(choice ? "请输入名字" : "请输入姓氏", nextName, nextMaxBytes, false);
+			PlatformTextInput::Open(choice ? "请输入名字" : "请输入姓氏", nextName, nextMaxBytes, true);
 #else
 			SDL_StartTextInput();
 #endif
@@ -597,6 +626,8 @@ void ConversationPanel::Goto(int index, int selectedChoice)
 	{
 		node = Endpoint::DECLINE;
 	}
+	if(node >= 0 && choices.empty())
+		scrollToBottom = true;
 	this->choice = 0;
 }
 

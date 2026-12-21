@@ -38,24 +38,47 @@
 
   function createLruCache(sdk, maxBytes) {
     const INDEX_KEY = "es_lru_index_v1";
+    const FLUSH_DEBOUNCE_MS = 1500;
     const cacheDir = sdk && sdk.env && sdk.env.USER_DATA_PATH ? sdk.env.USER_DATA_PATH + "/es_cache" : "";
     const fs = sdk && typeof sdk.getFileSystemManager === "function" ? sdk.getFileSystemManager() : null;
+    let indexCache = null;
+    let flushTimer = null;
+    let dirty = false;
 
     function loadIndex() {
-      if (!sdk) return {};
+      if (indexCache !== null) return indexCache;
+      if (!sdk) {
+        indexCache = {};
+        return indexCache;
+      }
       try {
         const raw = sdk.getStorageSync(INDEX_KEY);
-        return raw && typeof raw === "object" ? raw : {};
+        indexCache = raw && typeof raw === "object" ? raw : {};
       } catch (_) {
-        return {};
+        indexCache = {};
       }
+      return indexCache;
+    }
+
+    function flushIndexNow() {
+      if (flushTimer !== null) {
+        clearTimeout(flushTimer);
+        flushTimer = null;
+      }
+      if (!dirty || !sdk || !indexCache) return;
+      dirty = false;
+      try {
+        sdk.setStorageSync(INDEX_KEY, indexCache);
+      } catch (_) {}
     }
 
     function saveIndex(index) {
+      indexCache = index;
+      dirty = true;
       if (!sdk) return;
-      try {
-        sdk.setStorageSync(INDEX_KEY, index);
-      } catch (_) {}
+      if (flushTimer === null) {
+        flushTimer = setTimeout(flushIndexNow, FLUSH_DEBOUNCE_MS);
+      }
     }
 
     function ensureDir() {
@@ -91,6 +114,7 @@
 
     return {
       maxBytes,
+      flush: flushIndexNow,
       get(key) {
         const index = loadIndex();
         const entry = index[key];

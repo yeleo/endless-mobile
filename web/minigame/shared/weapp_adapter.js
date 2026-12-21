@@ -430,4 +430,31 @@
       return out;
     };
   }
+
+  // Polyfill crypto.getRandomValues for Emscripten getentropy() / EsUuid / std::random_device
+  // on WeChat/Douyin minigames (which do not expose a global Web Crypto API).
+  if (typeof g.crypto === 'undefined' || !g.crypto || typeof g.crypto.getRandomValues !== 'function') {
+    var cryptoPolyfill = {
+      getRandomValues: function (arr) {
+        if (!arr || typeof arr.byteLength !== 'number') return arr;
+        var bytes = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength);
+        if (sdk && typeof sdk.getRandomValues === 'function') {
+          try {
+            sdk.getRandomValues({
+              length: bytes.byteLength,
+              success: function () {}
+            });
+          } catch (_) {}
+        }
+        for (var i = 0; i < bytes.byteLength; i++) {
+          bytes[i] = Math.floor(Math.random() * 256);
+        }
+        return arr;
+      }
+    };
+    safeSet(g, 'crypto', cryptoPolyfill);
+    if (typeof globalThis !== 'undefined' && globalThis !== g) {
+      safeSet(globalThis, 'crypto', cryptoPolyfill);
+    }
+  }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

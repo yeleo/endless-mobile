@@ -10,11 +10,16 @@
     if (typeof global.Module !== 'undefined' && typeof global.Module.ccall === 'function') {
       try {
         global.Module.ccall('esOnPlatformTextInput', null, ['string', 'number'], [String(text || ''), autoSubmit ? 1 : 0]);
+        return true;
       } catch (err) {
         console.error('[input] esOnPlatformTextInput error:', err);
+        return false;
       }
     }
+    console.warn('[input] Module.ccall unavailable; cannot submit text input');
+    return false;
   }
+  global.__esSubmitTextInput = submitToEngine;
 
   function utf8ByteLength(ch) {
     var cp = ch.codePointAt ? ch.codePointAt(0) : ch.charCodeAt(0);
@@ -48,38 +53,70 @@
     return res;
   }
 
+  var activeMinigameCleanup = null;
+  var lastKeyboardCloseTs = 0;
+
   function openMinigameKeyboard(sdk, title, initialText, maxBytes, submitOnConfirm) {
-    var done = false;
-    function cleanup() {
-      if (typeof sdk.offKeyboardConfirm === 'function') sdk.offKeyboardConfirm(onConfirm);
-      if (typeof sdk.offKeyboardComplete === 'function') sdk.offKeyboardComplete(onComplete);
+    if (activeMinigameCleanup) {
+      activeMinigameCleanup();
+      activeMinigameCleanup = null;
     }
-    function onConfirm(res) {
-      if (done) return;
-      done = true;
-      cleanup();
-      if (typeof sdk.hideKeyboard === 'function') sdk.hideKeyboard();
-      var val = res && typeof res.value === 'string' ? res.value : '';
-      submitToEngine(utf8Truncate(val, maxBytes), submitOnConfirm ? 1 : 0);
-    }
-    function onComplete(res) {
-      if (done) return;
-      done = true;
-      cleanup();
-      if (res && typeof res.value === 'string') {
-        // User dismissed keyboard by tapping outside: write text back without auto-submitting.
-        submitToEngine(utf8Truncate(res.value, maxBytes), 0);
+    var launch = function () {
+      var done = false;
+      var lastValue = String(initialText || '');
+      function cleanup() {
+        if (typeof sdk.offKeyboardInput === 'function') sdk.offKeyboardInput(onInput);
+        if (typeof sdk.offKeyboardConfirm === 'function') sdk.offKeyboardConfirm(onConfirm);
+        if (typeof sdk.offKeyboardComplete === 'function') sdk.offKeyboardComplete(onComplete);
+        if (activeMinigameCleanup === cleanup) activeMinigameCleanup = null;
       }
+      function onInput(res) {
+        if (done) return;
+        if (res && typeof res.value === 'string') {
+          lastValue = res.value;
+        }
+      }
+      function onConfirm(res) {
+        if (done) return;
+        done = true;
+        lastKeyboardCloseTs = Date.now();
+        cleanup();
+        if (typeof sdk.hideKeyboard === 'function') {
+          try { sdk.hideKeyboard(); } catch (_) {}
+        }
+        var val = (res && typeof res.value === 'string') ? res.value : lastValue;
+        submitToEngine(utf8Truncate(val, maxBytes), submitOnConfirm ? 1 : 0);
+      }
+      function onComplete(res) {
+        if (done) return;
+        done = true;
+        lastKeyboardCloseTs = Date.now();
+        cleanup();
+        var val = (res && typeof res.value === 'string') ? res.value : lastValue;
+        // User dismissed keyboard by tapping outside: write text back without auto-submitting.
+        submitToEngine(utf8Truncate(val, maxBytes), 0);
+      }
+      activeMinigameCleanup = cleanup;
+      if (typeof sdk.onKeyboardInput === 'function') sdk.onKeyboardInput(onInput);
+      if (typeof sdk.onKeyboardConfirm === 'function') sdk.onKeyboardConfirm(onConfirm);
+      if (typeof sdk.onKeyboardComplete === 'function') sdk.onKeyboardComplete(onComplete);
+      sdk.showKeyboard({
+        defaultValue: initialText || '',
+        maxLength: maxBytes > 0 ? maxBytes : 128,
+        multiple: false,
+        confirmHold: false,
+        confirmType: 'done'
+      });
+    };
+
+    // Delay slightly when chaining a second keyboard (e.g. Last name -> First name)
+    // so WeChat finishes hiding the previous native keyboard first.
+    var elapsed = Date.now() - lastKeyboardCloseTs;
+    if (elapsed < 100) {
+      setTimeout(launch, 100 - elapsed);
+    } else {
+      launch();
     }
-    if (typeof sdk.onKeyboardConfirm === 'function') sdk.onKeyboardConfirm(onConfirm);
-    if (typeof sdk.onKeyboardComplete === 'function') sdk.onKeyboardComplete(onComplete);
-    sdk.showKeyboard({
-      defaultValue: initialText || '',
-      maxLength: maxBytes > 0 ? maxBytes : 128,
-      multiple: false,
-      confirmHold: false,
-      confirmType: 'done'
-    });
   }
 
   var overlay = null;

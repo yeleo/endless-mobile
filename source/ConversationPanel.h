@@ -164,6 +164,8 @@ private:
 	// Whether the mouse moved in the current frame.
 	bool isHovering = false;
 	Point hoverPoint;
+	// Snap scroll to bottom on next Draw() so the naming row is framed cleanly.
+	bool scrollToBottom = false;
 };
 
 

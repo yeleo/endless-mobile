@@ -16,7 +16,10 @@ import http.server
 import mimetypes
 import re
 import socketserver
+import threading
+import time
 import urllib.parse
+from collections import OrderedDict
 from pathlib import Path
 
 mimetypes.add_type("application/wasm", ".wasm")
@@ -27,6 +30,46 @@ mimetypes.add_type("audio/wav", ".wav")
 mimetypes.add_type("application/json", ".json")
 
 RANGE_RE = re.compile(r"bytes=(\d*)-(\d*)")
+MAX_CACHE_FILE_BYTES = 2 * 1024 * 1024
+
+
+class MemoryLruCache:
+    """Thread-safe in-memory LRU cache to eliminate slow WSL/disk reads in local dev."""
+
+    def __init__(self, max_bytes: int):
+        self.max_bytes = max_bytes
+        self.total_bytes = 0
+        self._lock = threading.Lock()
+        self._entries: OrderedDict[str, tuple[int, int, bytes]] = OrderedDict()
+
+    def get(self, key: str, mtime_ns: int, size: int) -> bytes | None:
+        if self.max_bytes <= 0:
+            return None
+        with self._lock:
+            item = self._entries.get(key)
+            if not item:
+                return None
+            c_mtime, c_size, data = item
+            if c_mtime != mtime_ns or c_size != size:
+                self._entries.pop(key, None)
+                self.total_bytes -= c_size
+                return None
+            self._entries.move_to_end(key)
+            return data
+
+    def put(self, key: str, mtime_ns: int, data: bytes) -> None:
+        size = len(data)
+        if self.max_bytes <= 0 or size > MAX_CACHE_FILE_BYTES or size > self.max_bytes:
+            return
+        with self._lock:
+            old = self._entries.pop(key, None)
+            if old:
+                self.total_bytes -= old[1]
+            while self.total_bytes + size > self.max_bytes and self._entries:
+                _, evicted = self._entries.popitem(last=False)
+                self.total_bytes -= evicted[1]
+            self._entries[key] = (mtime_ns, size, data)
+            self.total_bytes += size
 
 
 class ThreadingHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
@@ -34,14 +77,34 @@ class ThreadingHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
     allow_reuse_address = True
 
 
-def make_handler(dist_dir: Path):
+def make_handler(dist_dir: Path, cache_mb: int = 64):
     cdn_dir = dist_dir / "cdn_assets"
+    cache = MemoryLruCache(max(0, cache_mb) * 1024 * 1024)
+    stats_lock = threading.Lock()
+    stats = {"count": 0, "total_ms": 0.0}
 
     class DevHandler(http.server.BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
+        def address_string(self) -> str:
+            # Never perform reverse DNS lookup (avoids 1-2s stalls on Windows localhost).
+            return self.client_address[0]
+
         def log_message(self, format: str, *args) -> None:
             print(f"[wechat-dev] {self.address_string()} - {format % args}", flush=True)
+
+        def _record_latency(self, status: int, elapsed_ms: float, cache_hit: bool) -> None:
+            with stats_lock:
+                stats["count"] += 1
+                stats["total_ms"] += elapsed_ms
+                avg_ms = stats["total_ms"] / stats["count"]
+                cnt = stats["count"]
+            tag = "HIT" if cache_hit else "IO"
+            if cnt <= 10 or cnt % 25 == 0 or elapsed_ms >= 200.0:
+                print(
+                    f"[wechat-dev] {status} {self.path} [{tag}] {elapsed_ms:.1f}ms (avg {avg_ms:.1f}ms, n={cnt})",
+                    flush=True,
+                )
 
         def _send_cors(self) -> None:
             self.send_header("Access-Control-Allow-Origin", "*")
@@ -100,6 +163,7 @@ def make_handler(dist_dir: Path):
             return None, None, None
 
         def _serve(self, head_only: bool) -> None:
+            t0 = time.perf_counter()
             accept_enc = self.headers.get("Accept-Encoding", "").lower()
             fpath, enc, ctype = self._resolve_file(self.path, accept_enc)
             if not fpath:
@@ -111,9 +175,21 @@ def make_handler(dist_dir: Path):
                 self.end_headers()
                 if not head_only:
                     self.wfile.write(body)
+                self._record_latency(404, (time.perf_counter() - t0) * 1000.0, False)
                 return
 
-            file_size = fpath.stat().st_size
+            st = fpath.stat()
+            file_size = st.st_size
+            cache_hit = False
+            cached_data: bytes | None = None
+            if not head_only and file_size <= MAX_CACHE_FILE_BYTES:
+                cached_data = cache.get(str(fpath), st.st_mtime_ns, file_size)
+                if cached_data is not None:
+                    cache_hit = True
+                else:
+                    cached_data = fpath.read_bytes()
+                    cache.put(str(fpath), st.st_mtime_ns, cached_data)
+
             range_hdr = self.headers.get("Range")
             if range_hdr and enc is None:
                 m = RANGE_RE.match(range_hdr.strip())
@@ -131,9 +207,13 @@ def make_handler(dist_dir: Path):
                         self.send_header("Content-Length", str(length))
                         self.end_headers()
                         if not head_only:
-                            with fpath.open("rb") as fh:
-                                fh.seek(start)
-                                self.wfile.write(fh.read(length))
+                            if cached_data is not None:
+                                self.wfile.write(cached_data[start : end + 1])
+                            else:
+                                with fpath.open("rb") as fh:
+                                    fh.seek(start)
+                                    self.wfile.write(fh.read(length))
+                        self._record_latency(206, (time.perf_counter() - t0) * 1000.0, cache_hit)
                         return
 
             self.send_response(200)
@@ -146,12 +226,16 @@ def make_handler(dist_dir: Path):
             self.send_header("Cache-Control", "no-cache" if fpath.name in ("asset_index.json", "core.tar", "core.tar.br", "core.tar.gz") else "public, max-age=3600")
             self.end_headers()
             if not head_only:
-                with fpath.open("rb") as fh:
-                    while True:
-                        chunk = fh.read(65536)
-                        if not chunk:
-                            break
-                        self.wfile.write(chunk)
+                if cached_data is not None:
+                    self.wfile.write(cached_data)
+                else:
+                    with fpath.open("rb") as fh:
+                        while True:
+                            chunk = fh.read(65536)
+                            if not chunk:
+                                break
+                            self.wfile.write(chunk)
+            self._record_latency(200, (time.perf_counter() - t0) * 1000.0, cache_hit)
 
     return DevHandler
 
@@ -161,6 +245,7 @@ def main() -> int:
     parser.add_argument("--dist-dir", type=Path, default=Path.home() / "es_build" / "web_dist")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8788)
+    parser.add_argument("--cache-mb", type=int, default=64, help="In-memory LRU cache size in MB (default: 64)")
     args = parser.parse_args()
 
     dist_dir = args.dist_dir.expanduser().resolve()
@@ -168,8 +253,8 @@ def main() -> int:
         print(f"[ERROR] dist dir does not exist: {dist_dir}", flush=True)
         return 1
 
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(dist_dir))
-    print(f"[wechat-dev] serving {dist_dir} at http://{args.host}:{args.port}/", flush=True)
+    server = ThreadingHTTPServer((args.host, args.port), make_handler(dist_dir, cache_mb=args.cache_mb))
+    print(f"[wechat-dev] serving {dist_dir} at http://{args.host}:{args.port}/ (cache={args.cache_mb}MB)", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

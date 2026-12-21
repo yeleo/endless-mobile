@@ -318,38 +318,38 @@ interface "menu background"
 	# then draw the real text on top of it. This makes it so that you
 	# can read it, even with the stars in the background.
 	string "game version"
-		center -159 -14
+		center -171 -23
 		dimensions 300 30
 		align right
 		color black
 		size 18
 	string "game version"
-		center -161 -14
+		center -173 -23
 		dimensions 300 30
 		align right
 		color black
 		size 18
 	string "game version"
-		center -159 -16
+		center -171 -25
 		dimensions 300 30
 		align right
 		color black
 		size 18
 	string "game version"
-		center -161 -16
+		center -173 -25
 		dimensions 300 30
 		align right
 		color black
 		size 18
 	string "game version"
-		center -160 -15
+		center -172 -24
 		dimensions 300 30
 		align right
 		color medium
 		size 18
 	# should make this a button, but want to support double-click
 	box "version box"
-		center -160 -15
+		center -172 -24
 		dimensions 300 30
 
 

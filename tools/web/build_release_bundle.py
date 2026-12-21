@@ -69,7 +69,8 @@ CORE_UI_KEEP = {
     "error@1x.png",
 }
 DATA_EXCLUDE_DIRS = {"_deprecated"}
-CORE_PACK_LIMIT_BYTES = int(3.8 * 1024 * 1024)
+CORE_PACK_LIMIT_BYTES = int(3.95 * 1024 * 1024)
+CORE_UI_SMALL_MAX_BYTES = 12 * 1024
 
 COMPACT_LAYOUT_SRC = (
     REPO_ROOT
@@ -356,7 +357,8 @@ def build_core(core_dir: Path, skip_font: bool) -> None:
             if not f.is_file() or f.suffix.lower() == ".ktx":
                 continue
             rel_name = f.relative_to(ui_src).as_posix()
-            if rel_name not in CORE_UI_KEEP:
+            is_small_ui = f.suffix.lower() == ".png" and f.stat().st_size <= CORE_UI_SMALL_MAX_BYTES
+            if rel_name not in CORE_UI_KEEP and not is_small_ui:
                 continue
             copy_file(f, core_images / "ui" / rel_name)
 
@@ -365,7 +367,8 @@ def build_core(core_dir: Path, skip_font: bool) -> None:
         for f in sorted(zh_ui_img_src.rglob("*")):
             if f.is_file() and f.suffix.lower() != ".ktx":
                 rel_name = f.relative_to(zh_ui_img_src).as_posix()
-                if rel_name in CORE_UI_KEEP:
+                is_small_ui = f.suffix.lower() == ".png" and f.stat().st_size <= CORE_UI_SMALL_MAX_BYTES
+                if rel_name in CORE_UI_KEEP or is_small_ui:
                     copy_file(f, core_images / "ui" / rel_name)
 
 

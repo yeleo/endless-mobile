@@ -6,7 +6,7 @@
   'use strict';
 
   const DEFAULT_MAX_CACHE_BYTES = 180 * 1024 * 1024; // Douyin lowest-common-denominator LRU cap (180 MB)
-  const MAX_CONCURRENT_L0 = 6;
+  const MAX_CONCURRENT_L0 = 8; // WeChat downloadFile limit is 10; keep 2 slots headroom
   const MAX_CONCURRENT_L1 = 3;
 
   function mkdirp(fs, filePath) {
@@ -131,6 +131,43 @@
       if (this.inFlight.has(normRel)) {
         this.stats.deduped += 1;
         return;
+      }
+
+      // Fast path: if already in minigame disk LRU cache, read into MEMFS via microtask
+      // without occupying any network concurrency slot.
+      const gBridge = (typeof global.__esMinigameBridge !== 'undefined') ? global.__esMinigameBridge : null;
+      const sdk = (typeof wx !== 'undefined' && wx) ? wx : ((typeof tt !== 'undefined' && tt) ? tt : null);
+      if (sdk && gBridge && gBridge.lru && typeof gBridge.lru.get === 'function' && typeof sdk.getFileSystemManager === 'function') {
+        const key = cdnUrl || normRel;
+        const cachedPath = gBridge.lru.get(key);
+        if (cachedPath) {
+          this.inFlight.add(normRel);
+          this.stats.requests += 1;
+          this._updateQueueStats();
+          Promise.resolve().then(() => {
+            let ok = false;
+            try {
+              const raw = sdk.getFileSystemManager().readFileSync(cachedPath);
+              const bytes = raw instanceof Uint8Array ? raw : new Uint8Array(raw);
+              if (typeof global.Module !== 'undefined' && global.Module.FS) {
+                mkdirp(global.Module.FS, normRel);
+                global.Module.FS.writeFile(normRel, bytes);
+              }
+              this.stats.bytes += bytes.byteLength;
+              this.stats.completed += 1;
+              this.touchLru(normRel, cdnUrl, bytes.byteLength);
+              this.completed.add(normRel);
+              ok = true;
+            } catch (err) {
+              console.warn('[cdn] disk cache read failed for', normRel, err);
+              this.stats.failed += 1;
+            }
+            this.inFlight.delete(normRel);
+            this._updateQueueStats();
+            this.notifyEngine(normRel, ok);
+          });
+          return;
+        }
       }
       // Check if already in queue; promote L1 -> L0 if needed.
       const idxL0 = this.queueL0.findIndex((it) => it.relPath === normRel);
