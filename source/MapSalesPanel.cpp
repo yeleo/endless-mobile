@@ -37,6 +37,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Preferences.h"
 #include "Screen.h"
 #include "image/Sprite.h"
+#ifdef __EMSCRIPTEN__
+#include "image/SpriteLoadManager.h"
+#endif
 #include "image/SpriteSet.h"
 #include "shader/SpriteShader.h"
 #include "Swizzle.h"
@@ -388,8 +391,14 @@ void MapSalesPanel::DrawSprite(const Point &corner, const Drawable &drawable, bo
 			drawable.PauseAnimation();
 		SpriteShader::Draw(sprite, corner + iconOffset, scale, swizzle, drawable.GetFrame(step));
 	}
-	else if(sprite->HasDimensions())
-		loadingCircle.Draw(corner + iconOffset);
+	else
+	{
+#ifdef __EMSCRIPTEN__
+		SpriteLoadManager::RequestRemoteSprite(sprite, 0);
+#endif
+		if(sprite->HasDimensions())
+			loadingCircle.Draw(corner + iconOffset);
+	}
 }
 
 

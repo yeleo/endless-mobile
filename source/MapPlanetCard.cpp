@@ -30,6 +30,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "shader/PointerShader.h"
 #include "Screen.h"
 #include "image/Sprite.h"
+#ifdef __EMSCRIPTEN__
+#include "image/SpriteLoadManager.h"
+#endif
 #include "shader/SpriteShader.h"
 #include "StellarObject.h"
 #include "System.h"
@@ -191,8 +194,14 @@ bool MapPlanetCard::DrawIfFits(const Point &uiPoint)
 			SpriteShader::Add(spriteItem);
 			SpriteShader::Unbind();
 		}
-		else if(sprite->HasDimensions())
-			loadingCircle.Draw(iconPos);
+		else
+		{
+#ifdef __EMSCRIPTEN__
+			SpriteLoadManager::RequestRemoteSprite(sprite, 0);
+#endif
+			if(sprite->HasDimensions())
+				loadingCircle.Draw(iconPos);
+		}
 
 		// Check if drawing a category would not go out of the panel.
 		const auto FitsCategory = [availableBottomSpace, categorySize, height]

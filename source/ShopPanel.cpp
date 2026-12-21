@@ -45,6 +45,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "ScrollVar.h"
 #include "Ship.h"
 #include "image/Sprite.h"
+#ifdef __EMSCRIPTEN__
+#include "image/SpriteLoadManager.h"
+#endif
 #include "image/SpriteSet.h"
 #include "shader/SpriteShader.h"
 #include "text/Truncate.h"
@@ -296,8 +299,14 @@ void ShopPanel::DrawShipIcon(const Drawable &thumbnail, const Point &center, con
 		else
 			SpriteShader::Draw(sprite, center, scale, swizzle);
 	}
-	else if(sprite->HasDimensions())
-		loadingCircle.Draw(center, 1., ICON_SIZE);
+	else
+	{
+#ifdef __EMSCRIPTEN__
+		SpriteLoadManager::RequestRemoteSprite(sprite, 0);
+#endif
+		if(sprite->HasDimensions())
+			loadingCircle.Draw(center, 1., ICON_SIZE);
+	}
 }
 
 
@@ -316,8 +325,14 @@ void ShopPanel::DrawThumbnail(const Drawable &thumbnail, bool animate, const Poi
 			thumbnail.PauseAnimation();
 		SpriteShader::Draw(sprite, center, zoom, swizzle, thumbnail.GetFrame(step));
 	}
-	else if(sprite->HasDimensions())
-		loadingCircle.Draw(center);
+	else
+	{
+#ifdef __EMSCRIPTEN__
+		SpriteLoadManager::RequestRemoteSprite(sprite, 0);
+#endif
+		if(sprite->HasDimensions())
+			loadingCircle.Draw(center);
+	}
 }
 
 
