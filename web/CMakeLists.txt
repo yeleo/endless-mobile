@@ -56,7 +56,7 @@ set(EMCC_FLAGS
     "-sMEMORY_GROWTH_LINEAR_STEP=16777216"
     "-sFORCE_FILESYSTEM=1"
     "-sEXPORTED_FUNCTIONS=['_main','_esOnRewardedAdResult','_esOnCdnAssetReady','_esOnPlatformTextInput']"
-    "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','FS']"
+    "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','FS','callMain']"
 )
 
 if(ES_MINIGAME)

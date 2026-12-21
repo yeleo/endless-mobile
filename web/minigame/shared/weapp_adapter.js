@@ -14,12 +14,26 @@
   var g = typeof GameGlobal !== 'undefined' ? GameGlobal : (typeof globalThis !== 'undefined' ? globalThis : root);
   var sdk = (typeof wx !== 'undefined' && wx) ? wx : ((typeof tt !== 'undefined' && tt) ? tt : null);
 
-  // 1. Unify global references
-  g.globalThis = g;
-  g.window = g;
-  g.self = g;
-  g.top = g;
-  g.parent = g;
+  function safeSet(obj, key, val, onlyIfMissing) {
+    try {
+      if (onlyIfMissing && typeof obj[key] !== 'undefined') return;
+      var desc = Object.getOwnPropertyDescriptor(obj, key);
+      if (desc && !desc.writable && !desc.set) {
+        if (desc.configurable) {
+          Object.defineProperty(obj, key, { value: val, writable: true, configurable: true });
+        }
+        return;
+      }
+      obj[key] = val;
+    } catch (_) {}
+  }
+
+  // 1. Unify global references (skip getter-only globals in WeChat DevTools)
+  safeSet(g, 'globalThis', g, true);
+  safeSet(g, 'window', g, true);
+  safeSet(g, 'self', g, true);
+  safeSet(g, 'top', g, true);
+  safeSet(g, 'parent', g, true);
 
   // 2. Expose WebAssembly alias for Emscripten glue
   if (typeof g.WebAssembly === 'undefined') {
@@ -74,21 +88,23 @@
     } catch (_) {}
   }
 
-  g.innerWidth = sysInfo.windowWidth;
-  g.innerHeight = sysInfo.windowHeight;
-  g.devicePixelRatio = sysInfo.pixelRatio;
-  g.scrollX = 0;
-  g.scrollY = 0;
-  g.pageXOffset = 0;
-  g.pageYOffset = 0;
-  g.screen = {
+  safeSet(g, 'innerWidth', sysInfo.windowWidth, false);
+  safeSet(g, 'innerHeight', sysInfo.windowHeight, false);
+  safeSet(g, 'outerWidth', sysInfo.windowWidth, false);
+  safeSet(g, 'outerHeight', sysInfo.windowHeight, false);
+  safeSet(g, 'devicePixelRatio', sysInfo.pixelRatio, false);
+  safeSet(g, 'scrollX', 0, true);
+  safeSet(g, 'scrollY', 0, true);
+  safeSet(g, 'pageXOffset', 0, true);
+  safeSet(g, 'pageYOffset', 0, true);
+  safeSet(g, 'screen', {
     width: sysInfo.screenWidth,
     height: sysInfo.screenHeight,
     availWidth: sysInfo.screenWidth,
     availHeight: sysInfo.screenHeight,
     colorDepth: 24,
     pixelDepth: 24
-  };
+  }, true);
   if (typeof g.performance === 'undefined' || typeof g.performance.now !== 'function') {
     var wxPerf = (sdk && typeof sdk.getPerformance === 'function') ? sdk.getPerformance() : null;
     if (wxPerf && typeof wxPerf.now === 'function') {
@@ -131,9 +147,9 @@
     }
     if (!c.style) c.style = {};
     if (isMain) {
-      c.id = 'canvas';
-      c.clientWidth = sysInfo.windowWidth;
-      c.clientHeight = sysInfo.windowHeight;
+      safeSet(c, 'id', 'canvas', true);
+      safeSet(c, 'clientWidth', sysInfo.windowWidth, false);
+      safeSet(c, 'clientHeight', sysInfo.windowHeight, false);
       if (!c.width) c.width = Math.round(sysInfo.windowWidth * sysInfo.pixelRatio);
       if (!c.height) c.height = Math.round(sysInfo.windowHeight * sysInfo.pixelRatio);
     }
@@ -203,14 +219,20 @@
         var h = (res && res.windowHeight) || sysInfo.windowHeight;
         sysInfo.windowWidth = w;
         sysInfo.windowHeight = h;
-        g.innerWidth = w;
-        g.innerHeight = h;
-        g.screen.width = w;
-        g.screen.height = h;
-        g.screen.availWidth = w;
-        g.screen.availHeight = h;
-        c.clientWidth = w;
-        c.clientHeight = h;
+        safeSet(g, 'innerWidth', w, false);
+        safeSet(g, 'innerHeight', h, false);
+        safeSet(g, 'outerWidth', w, false);
+        safeSet(g, 'outerHeight', h, false);
+        try {
+          if (g.screen) {
+            g.screen.width = w;
+            g.screen.height = h;
+            g.screen.availWidth = w;
+            g.screen.availHeight = h;
+          }
+        } catch (_) {}
+        safeSet(c, 'clientWidth', w, false);
+        safeSet(c, 'clientHeight', h, false);
         c.width = Math.round(w * sysInfo.pixelRatio);
         c.height = Math.round(h * sysInfo.pixelRatio);
         g.dispatchEvent({ type: 'resize', target: g });
@@ -274,6 +296,32 @@
       exitFullscreen: function () { return Promise.resolve(); },
       exitPointerLock: function () {}
     };
+  } else {
+    // WeChat DevTools provides a partial `document` without querySelector / canvas lookup.
+    var origGetById = typeof g.document.getElementById === 'function' ? g.document.getElementById.bind(g.document) : null;
+    safeSet(g.document, 'getElementById', function (id) {
+      if (id === 'canvas') return getMainCanvas();
+      return origGetById ? origGetById(id) : null;
+    }, false);
+    var origQuery = typeof g.document.querySelector === 'function' ? g.document.querySelector.bind(g.document) : null;
+    if (!origQuery) {
+      safeSet(g.document, 'querySelector', function (sel) {
+        if (sel === '#canvas' || sel === 'canvas') return getMainCanvas();
+        return null;
+      }, false);
+    } else {
+      safeSet(g.document, 'querySelector', function (sel) {
+        if (sel === '#canvas' || sel === 'canvas') return getMainCanvas();
+        return origQuery(sel);
+      }, false);
+    }
+    var docFallbackEvents = createEventTarget();
+    if (typeof g.document.addEventListener !== 'function') safeSet(g.document, 'addEventListener', docFallbackEvents.addEventListener, false);
+    if (typeof g.document.removeEventListener !== 'function') safeSet(g.document, 'removeEventListener', docFallbackEvents.removeEventListener, false);
+    if (typeof g.document.dispatchEvent !== 'function') safeSet(g.document, 'dispatchEvent', docFallbackEvents.dispatchEvent, false);
+    if (typeof g.document.exitFullscreen !== 'function') safeSet(g.document, 'exitFullscreen', function () { return Promise.resolve(); }, false);
+    if (typeof g.document.exitPointerLock !== 'function') safeSet(g.document, 'exitPointerLock', function () {}, false);
+    safeSet(g.document, 'title', '', false);
   }
 
   // 7. Minimal navigator & location shims
