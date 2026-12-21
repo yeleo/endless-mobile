@@ -278,7 +278,7 @@ void BankPanel::Draw()
 	{
 		const Font &mFont = FontSet::Get(14);
 		string note = "白金债务冻结宽限生效中（余 " + to_string(moratoriumDays) + " 日）";
-		mFont.Draw(note, Point(MIN_X + 20., FIRST_Y + 235.), selected);
+		mFont.Draw(note, Point(MIN_X + 20., FIRST_Y + 247.), selected);
 	}
 	bankUi->Draw(info, this);
 }

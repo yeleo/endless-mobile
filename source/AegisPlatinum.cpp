@@ -98,16 +98,34 @@ namespace {
 				g_adInFlight = false;
 				UI &ui = GetUI();
 				ui.Pop(this);
-				ui.Push(DialogPanel::Info("【星穹白金特勤】\n星网赞助信道响应超时，已自动解除锁定并取消本次调度。"));
+				ui.Push(DialogPanel::Info("【星穹白金特勤】\n星网赞助信道响应超时，本次特勤调度已自动取消。"));
 			}
 		}
 
 		void Draw() override
 		{
-			FillShader::Fill(Point(0., 0.), Point(Screen::Width(), Screen::Height()), Color(0.f, 0.f, 0.f, 0.65f));
-			const Font &font = FontSet::Get(16);
-			const string text = "星网全息赞助信道连接中，请稍候…";
-			font.Draw({text, {420, Alignment::CENTER, Truncate::NONE}}, Point(-210., -10.), Color(1.f, 0.92f, 0.72f, 1.f));
+			const Color &backdrop = *GameData::Colors().Get("dialog backdrop");
+			const Color &panelBg = *GameData::Colors().Get("panel background");
+			const Color &outline = *GameData::Colors().Get("panel outline");
+			const Color &bright = *GameData::Colors().Get("bright");
+			const Color &medium = *GameData::Colors().Get("medium");
+
+			FillShader::Fill(Point(0., 0.), Point(Screen::Width(), Screen::Height()), backdrop);
+			const double boxW = min(460., Screen::Width() - 40.);
+			const double boxH = 96.;
+			Rectangle box(Point(0., 0.), Point(boxW, boxH));
+			FillShader::Fill(box, panelBg);
+			FillShader::Fill(Point(0., box.Top()), Point(boxW, 1.), outline);
+			FillShader::Fill(Point(0., box.Bottom()), Point(boxW, 1.), outline);
+			FillShader::Fill(Point(box.Left(), 0.), Point(1., boxH), outline);
+			FillShader::Fill(Point(box.Right(), 0.), Point(1., boxH), outline);
+
+			const Font &titleFont = FontSet::Get(16);
+			const Font &bodyFont = FontSet::Get(14);
+			titleFont.Draw({"【星穹白金特勤】", {static_cast<int>(boxW - 32.), Alignment::CENTER, Truncate::NONE}},
+				Point(-boxW * 0.5 + 16., -24.), bright);
+			bodyFont.Draw({"星网全息赞助信道连接中，请稍候…", {static_cast<int>(boxW - 32.), Alignment::CENTER, Truncate::NONE}},
+				Point(-boxW * 0.5 + 16., 6.), medium);
 		}
 
 		bool KeyDown(SDL_Keycode, Uint16, const Command &, bool) override { return true; }
@@ -632,7 +650,7 @@ namespace AegisPlatinum
 		return "【星穹白金特勤 · 武装打捞队】\n"
 			"已检测到「" + shipLabel + "」处于俘获/缺员可拖曳状态。\n"
 			"观看星网赞助回传后，白金拖船编队将立即接管并安全移交至 "
-			+ FriendlyPlanetLabel(dest) + " 停机坪（设为封存态）。\n"
+			+ FriendlyPlanetLabel(dest) + " 停机坪（封存待命）。\n"
 			"（今日剩余配额：" + to_string(rem) + " / " + to_string(SALVAGE_TUG_DAILY_LIMIT) + "）";
 	}
 
@@ -865,7 +883,7 @@ namespace AegisPlatinum
 			oss << "已同步迁移 " << movedItems << " 件仓库装备/物资至 "
 				<< FriendlyPlanetLabel(here) << " 仓库。\n";
 		if(movedShips == 0 && movedItems == 0)
-			oss << "本次调度未检测到可迁移的远方舰船或装备。\n";
+			oss << "本次航线未检索到需押运的远港封存舰船或物资。\n";
 		oss << "（今日剩余配额：" << rem << " / " << HYPER_LOGISTICS_DAILY_LIMIT << "）";
 		outReceipt = oss.str();
 		return movedShips + movedItems;

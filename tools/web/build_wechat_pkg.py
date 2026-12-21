@@ -17,6 +17,7 @@ Verifies main package size <= 2 MB and zero '../' require() paths.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import sys
@@ -49,6 +50,8 @@ def main() -> int:
         help="Output WeChat minigame project directory",
     )
     parser.add_argument("--clean", action="store_true", help="Remove existing output directory first")
+    parser.add_argument("--cdn-base", default="", help="Override cdnBaseUrl/coreTarUrl in output game.js only (never modifies repo source)")
+    parser.add_argument("--appid", default="", help="Override appid in output project.config.json only (never modifies repo source)")
     args = parser.parse_args()
 
     wasm_dir = args.wasm_dir.expanduser().resolve()
@@ -83,6 +86,40 @@ def main() -> int:
         size = copy_file(src, dst)
         total_bytes += size
         print(f"  + {dst.relative_to(out_dir).as_posix():<36} {size:>10,} B")
+
+    # Inject optional dev/prod overrides into output directory ONLY (never pollute repo).
+    if args.cdn_base:
+        base = args.cdn_base.rstrip("/")
+        game_js_out = out_dir / "game.js"
+        txt = game_js_out.read_text(encoding="utf-8")
+        txt_new, n1 = re.subn(
+            r'cdnBaseUrl:\s*"[^"]*"',
+            f'cdnBaseUrl: "{base}"',
+            txt,
+            count=1,
+        )
+        txt_new, n2 = re.subn(
+            r'coreTarUrl:\s*"[^"]*"',
+            f'coreTarUrl: "{base}/core.tar"',
+            txt_new,
+            count=1,
+        )
+        if n1 == 0 or n2 == 0:
+            raise RuntimeError(f"Failed to patch cdnBaseUrl/coreTarUrl in {game_js_out} (n1={n1}, n2={n2})")
+        game_js_out.write_text(txt_new, encoding="utf-8")
+        total_bytes += game_js_out.stat().st_size - len(txt.encode("utf-8"))
+        print(f"[wechat_pkg] injected cdnBaseUrl={base} into output game.js")
+
+    if args.appid or (args.cdn_base and ("127.0.0.1" in args.cdn_base or "localhost" in args.cdn_base)):
+        cfg_path = out_dir / "project.config.json"
+        if cfg_path.is_file():
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+            if args.appid:
+                cfg["appid"] = args.appid
+            if args.cdn_base and ("127.0.0.1" in args.cdn_base or "localhost" in args.cdn_base):
+                cfg.setdefault("setting", {})["urlCheck"] = False
+            cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"[wechat_pkg] updated output project.config.json (appid={cfg.get('appid')}, urlCheck={cfg.get('setting', {}).get('urlCheck')})")
 
     # Verify zero '../' require paths in assembled JS files
     parent_req_re = re.compile(r"""require\s*\(\s*['"]\.\./""")

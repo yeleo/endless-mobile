@@ -27,7 +27,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Screen.h"
 #include "System.h"
 #include "UI.h"
+#include "image/Sprite.h"
+#include "image/SpriteSet.h"
 #include "shader/FillShader.h"
+#include "shader/SpriteShader.h"
 #include "text/Alignment.h"
 #include "text/DisplayLabel.h"
 #include "text/DisplayText.h"
@@ -119,83 +122,107 @@ void IntelPanel::Draw()
 	const Font &titleFont = FontSet::Get(18);
 	const Font &font = FontSet::Get(14);
 	const Color &bright = *GameData::Colors().Get("bright");
-	const Color &dim = *GameData::Colors().Get("medium");
-	const Color bg(0.06f, 0.08f, 0.12f, 0.96f);
-	const Color border(0.28f, 0.42f, 0.58f, 0.95f);
+	const Color &medium = *GameData::Colors().Get("medium");
+	const Color &dimText = *GameData::Colors().Get("dim");
+	const Color &bg = *GameData::Colors().Get("panel background");
+	const Color &rowBg = *GameData::Colors().Get("logbook background");
+	const Color &rowAltBg = *GameData::Colors().Get("logbook sidebar");
+	const Color &border = *GameData::Colors().Get("panel outline");
+	const Color &hairline = *GameData::Colors().Get("logbook line");
+	const Color &unlockedColor = *GameData::Colors().Get("flagship highlight");
+	const Color &inProgressColor = *GameData::Colors().Get("available job");
+	const Sprite *wideBtn = SpriteSet::Get("ui/wide button");
 
 	double panelW = min(920., Screen::Width() - 40.);
 	double panelH = min(584., Screen::Height() - 16.);
 	Rectangle frame(Point(0., 0.), Point(panelW, panelH));
 	FillShader::Fill(frame, bg);
-	FillShader::Fill(Point(0., frame.Top()), Point(panelW, 1.5), border);
-	FillShader::Fill(Point(0., frame.Bottom()), Point(panelW, 1.5), border);
-	FillShader::Fill(Point(frame.Left(), 0.), Point(1.5, panelH), border);
-	FillShader::Fill(Point(frame.Right(), 0.), Point(1.5, panelH), border);
+	FillShader::Fill(Point(0., frame.Top()), Point(panelW, 1.), border);
+	FillShader::Fill(Point(0., frame.Bottom()), Point(panelW, 1.), border);
+	FillShader::Fill(Point(frame.Left(), 0.), Point(1., panelH), border);
+	FillShader::Fill(Point(frame.Right(), 0.), Point(1., panelH), border);
 
-	titleFont.Draw("深空情报站（免费开放 · 主线与异星线索导航）",
+	titleFont.Draw("深空情报站（免费 · 主线与异星线索导航）",
 		Point(frame.Left() + 20., frame.Top() + 14.), bright);
-	font.Draw("不剧透核心反转 · 仅指引开启星区",
-		Point(frame.Right() - 250., frame.Top() + 18.), dim);
+	font.Draw({"不剧透核心反转 · 仅指引开启星区", {240, Alignment::RIGHT, Truncate::BACK}},
+		Point(frame.Right() - 260., frame.Top() + 18.), medium);
+	FillShader::Fill(Point(0., frame.Top() + 44.), Point(panelW - 32., 1.), hairline);
 
-	// Close button in bottom-right footer (well clear of the 7 cards).
-	Rectangle closeBtn(Point(frame.Right() - 78., frame.Bottom() - 26.), Point(116., 32.));
-	FillShader::Fill(closeBtn, Color(0.14f, 0.20f, 0.30f, 0.95f));
-	FillShader::Fill(Point(closeBtn.Center().X(), closeBtn.Top()), Point(116., 1.), border);
-	FillShader::Fill(Point(closeBtn.Center().X(), closeBtn.Bottom()), Point(116., 1.), border);
-	font.Draw({"返回", {108, Alignment::CENTER}},
-		Point(closeBtn.Left() + 4., closeBtn.Center().Y() - 8.), bright);
+	// Footer divider & native close button in bottom-right footer.
+	FillShader::Fill(Point(0., frame.Bottom() - 48.), Point(panelW - 32., 1.), hairline);
+	auto drawNativeBtn = [&](const Rectangle &rect, const string &label, bool emphasize) {
+		if(wideBtn && wideBtn->IsLoaded() && wideBtn->Width() > 20.f && wideBtn->Height() > 20.f)
+		{
+			float innerW = max(1.f, wideBtn->Width() - 20.f);
+			float innerH = max(1.f, wideBtn->Height() - 20.f);
+			float zoom = min(static_cast<float>(rect.Width()) / innerW, static_cast<float>(rect.Height()) / innerH);
+			SpriteShader::Draw(wideBtn, rect.Center(), zoom);
+		}
+		else
+		{
+			const Color btnFill(emphasize ? 0.13f : 0.08f, emphasize ? 0.13f : 0.08f, emphasize ? 0.13f : 0.08f, 1.f);
+			FillShader::Fill(rect, btnFill);
+			FillShader::Fill(Point(rect.Center().X(), rect.Top()), Point(rect.Width(), 1.), border);
+			FillShader::Fill(Point(rect.Center().X(), rect.Bottom()), Point(rect.Width(), 1.), border);
+			FillShader::Fill(Point(rect.Left(), rect.Center().Y()), Point(1., rect.Height()), border);
+			FillShader::Fill(Point(rect.Right(), rect.Center().Y()), Point(1., rect.Height()), border);
+		}
+		font.Draw({label, {static_cast<int>(rect.Width() - 8.), Alignment::CENTER}},
+			Point(rect.Left() + 4., rect.Center().Y() - 8.), emphasize ? bright : medium);
+	};
+
+	Rectangle closeBtn(Point(frame.Right() - 78., frame.Bottom() - 24.), Point(112., 30.));
+	drawNativeBtn(closeBtn, "返回", false);
 	zones.push_back({closeBtn, "", true});
 	AddZone(closeBtn, SDLK_ESCAPE);
 
-	double listTop = frame.Top() + 50.;
-	double listBottom = frame.Bottom() - 52.;
-	double cardH = 56.;
-	double cardGap = 6.;
-	double cardW = panelW - 40.;
-	double maxScroll = max(0., guides.size() * (cardH + cardGap) - (listBottom - listTop));
+	double listTop = frame.Top() + 52.;
+	double listBottom = frame.Bottom() - 54.;
+	double rowH = 56.;
+	double rowGap = 2.;
+	double rowW = panelW - 40.;
+	double maxScroll = max(0., guides.size() * (rowH + rowGap) - (listBottom - listTop));
 	scroll = max(0., min(maxScroll, scroll));
 
 	const auto &conds = player.Conditions();
 	for(size_t i = 0; i < guides.size(); ++i)
 	{
 		const GuideEntry &g = guides[i];
-		double cy = listTop + i * (cardH + cardGap) + cardH * 0.5 - scroll;
-		if(cy - cardH * 0.5 > listBottom || cy + cardH * 0.5 < listTop)
+		double cy = listTop + i * (rowH + rowGap) + rowH * 0.5 - scroll;
+		if(cy - rowH * 0.5 > listBottom || cy + rowH * 0.5 < listTop)
 			continue;
 
-		Rectangle card(Point(0., cy), Point(cardW, cardH));
-		FillShader::Fill(card, Color(0.09f, 0.13f, 0.20f, 0.94f));
-		FillShader::Fill(Point(0., card.Bottom()), Point(cardW, 1.), Color(0.18f, 0.28f, 0.42f, 0.8f));
+		Rectangle row(Point(0., cy), Point(rowW, rowH));
+		FillShader::Fill(row, (i % 2 == 0) ? rowBg : rowAltBg);
+		FillShader::Fill(Point(0., row.Bottom()), Point(rowW, 1.), hairline);
 
 		bool unlocked = !g.unlockCondition.empty() && conds.Get(g.unlockCondition) > 0;
 		bool inProgress = !unlocked && !g.progressCondition.empty() && conds.Get(g.progressCondition) > 0;
-		string statusLabel = unlocked ? "已解锁" : (inProgress ? "进行中" : "待探索");
-		Color statusColor = unlocked ? Color(0.32f, 0.88f, 0.48f, 1.f)
-			: (inProgress ? Color(0.95f, 0.78f, 0.26f, 1.f) : Color(0.55f, 0.68f, 0.85f, 1.f));
+		string statusLabel = unlocked ? "[已解锁]" : (inProgress ? "[进行中]" : "[待探索]");
+		const Color &statusColor = unlocked ? unlockedColor
+			: (inProgress ? inProgressColor : medium);
 
-		// Status badge.
-		Rectangle badge(Point(card.Left() + 42., card.Top() + 18.), Point(64., 20.));
-		FillShader::Fill(badge, Color(0.14f, 0.18f, 0.26f, 1.f));
-		font.Draw({statusLabel, {60, Alignment::CENTER}},
-			Point(badge.Left() + 2., badge.Top() + 2.), statusColor);
+		// Subtle left vertical indicator bar for unlocked/in-progress entries.
+		if(unlocked || inProgress)
+			FillShader::Fill(Point(row.Left() + 1., cy), Point(2., rowH - 8.), statusColor);
+
+		// Status text tag (LogbookPanel/MissionPanel restrained terminal style).
+		font.Draw({statusLabel, {66, Alignment::LEFT}},
+			Point(row.Left() + 12., row.Top() + 10.), statusColor);
 
 		// Title + localized system name.
 		const System *sys = GameData::Systems().Find(g.systemName);
 		string sysLabel = sys ? CjkDisplay::ObjectLabel("system", sys->DisplayName()) : g.systemName;
-		font.Draw(g.title + "   [" + sysLabel + "]",
-			Point(card.Left() + 86., card.Top() + 10.), bright);
+		font.Draw(g.title + "   —  " + sysLabel,
+			Point(row.Left() + 82., row.Top() + 10.), bright);
 
 		// Clue line.
-		font.Draw({g.clue, {static_cast<int>(cardW - 150.), Alignment::LEFT, Truncate::BACK}},
-			Point(card.Left() + 14., card.Top() + 32.), dim);
+		font.Draw({g.clue, {static_cast<int>(rowW - 148.), Alignment::LEFT, Truncate::BACK}},
+			Point(row.Left() + 12., row.Top() + 32.), medium);
 
-		// Locate on star map button.
-		Rectangle locBtn(Point(card.Right() - 68., cy), Point(112., 34.));
-		FillShader::Fill(locBtn, Color(0.16f, 0.34f, 0.56f, 0.96f));
-		FillShader::Fill(Point(locBtn.Center().X(), locBtn.Top()), Point(112., 1.), border);
-		FillShader::Fill(Point(locBtn.Center().X(), locBtn.Bottom()), Point(112., 1.), border);
-		font.Draw({"星图定位", {104, Alignment::CENTER}},
-			Point(locBtn.Left() + 4., cy - 8.), bright);
+		// Locate on star map button (native charcoal button).
+		Rectangle locBtn(Point(row.Right() - 64., cy), Point(106., 30.));
+		drawNativeBtn(locBtn, "星图定位", true);
 		zones.push_back({locBtn, g.systemName, false});
 		AddZone(locBtn, [this, sysName = g.systemName]() { LocateSystem(sysName); });
 	}

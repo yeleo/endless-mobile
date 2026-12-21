@@ -26,6 +26,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Swizzle.h"
 #include "UI.h"
 #include "image/Sprite.h"
+#include "image/SpriteSet.h"
 #include "shader/FillShader.h"
 #include "shader/SpriteShader.h"
 #include "text/Alignment.h"
@@ -152,40 +153,48 @@ void LiveryPanel::Draw()
 	const Font &titleFont = FontSet::Get(18);
 	const Font &font = FontSet::Get(14);
 	const Color &bright = *GameData::Colors().Get("bright");
-	const Color &dim = *GameData::Colors().Get("medium");
-	const Color bg(0.06f, 0.08f, 0.12f, 0.96f);
-	const Color border(0.28f, 0.42f, 0.58f, 0.95f);
-	const Color btnBg(0.12f, 0.18f, 0.28f, 0.95f);
-	const Color btnAccent(0.18f, 0.36f, 0.56f, 0.98f);
+	const Color &medium = *GameData::Colors().Get("medium");
+	const Color &bg = *GameData::Colors().Get("panel background");
+	const Color &selectedBg = *GameData::Colors().Get("panel background selected");
+	const Color &cellBg = *GameData::Colors().Get("logbook sidebar");
+	const Color &previewBg = *GameData::Colors().Get("shop main panel background");
+	const Color &border = *GameData::Colors().Get("panel outline");
+	const Color &hairline = *GameData::Colors().Get("logbook line");
+	const Color activeOutline(0.75f, 0.75f, 0.75f, 1.f);
+	const Color btnBase(0.08f, 0.08f, 0.08f, 1.f);
+	const Color btnAccent(0.14f, 0.14f, 0.14f, 1.f);
 
 	double panelW = min(980., Screen::Width() - 40.);
 	double panelH = min(560., Screen::Height() - 40.);
 	Point center(0., 0.);
 	Rectangle frame(center, Point(panelW, panelH));
 	FillShader::Fill(frame, bg);
-	FillShader::Fill(Point(0., frame.Top()), Point(panelW, 1.5), border);
-	FillShader::Fill(Point(0., frame.Bottom()), Point(panelW, 1.5), border);
-	FillShader::Fill(Point(frame.Left(), 0.), Point(1.5, panelH), border);
-	FillShader::Fill(Point(frame.Right(), 0.), Point(1.5, panelH), border);
+	FillShader::Fill(Point(0., frame.Top()), Point(panelW, 1.), border);
+	FillShader::Fill(Point(0., frame.Bottom()), Point(panelW, 1.), border);
+	FillShader::Fill(Point(frame.Left(), 0.), Point(1., panelH), border);
+	FillShader::Fill(Point(frame.Right(), 0.), Point(1., panelH), border);
 
 	// Title bar.
-	titleFont.Draw("星港舰体涂装坞（免费开放 · 原生 29 套配色）",
+	titleFont.Draw("星港舰体涂装坞（免费 · 原生 29 套配色）",
 		Point(frame.Left() + 20., frame.Top() + 14.), bright);
-	font.Draw("零费用 · 实时预览 · 存档原生兼容",
-		Point(frame.Right() - 250., frame.Top() + 18.), dim);
+	font.Draw({"零费用 · 实时预览 · 存档原生兼容", {240, Alignment::RIGHT, Truncate::BACK}},
+		Point(frame.Right() - 260., frame.Top() + 18.), medium);
+	FillShader::Fill(Point(0., frame.Top() + 44.), Point(panelW - 32., 1.), hairline);
 
 	// Left: live ship preview area.
 	double previewW = panelW * 0.34;
 	double footerReserve = 62.;
-	double contentTop = frame.Top() + 50.;
+	double contentTop = frame.Top() + 52.;
 	double contentBottom = frame.Bottom() - footerReserve;
 	double contentH = max(120., contentBottom - contentTop);
 	Point previewCenter(frame.Left() + 20. + previewW * 0.5, contentTop + contentH * 0.5 - 10.);
 	double previewH = max(100., contentH - 28.);
 	Rectangle previewBox(previewCenter, Point(previewW, previewH));
-	FillShader::Fill(previewBox, Color(0.03f, 0.05f, 0.09f, 1.f));
-	FillShader::Fill(Point(previewCenter.X(), previewBox.Top()), Point(previewW, 1.), border);
-	FillShader::Fill(Point(previewCenter.X(), previewBox.Bottom()), Point(previewW, 1.), border);
+	FillShader::Fill(previewBox, previewBg);
+	FillShader::Fill(Point(previewCenter.X(), previewBox.Top()), Point(previewW, 1.), hairline);
+	FillShader::Fill(Point(previewCenter.X(), previewBox.Bottom()), Point(previewW, 1.), hairline);
+	FillShader::Fill(Point(previewBox.Left(), previewCenter.Y()), Point(1., previewH), hairline);
+	FillShader::Fill(Point(previewBox.Right(), previewCenter.Y()), Point(1., previewH), hairline);
 
 	if(targetShip && targetShip->GetSprite())
 	{
@@ -201,12 +210,12 @@ void LiveryPanel::Draw()
 		font.Draw({shipName, {static_cast<int>(previewW - 20.), Alignment::CENTER, Truncate::MIDDLE}},
 			Point(previewBox.Left() + 10., previewBox.Bottom() - 42.), bright);
 		font.Draw({SWIZZLE_LABELS[selectedSwizzle], {static_cast<int>(previewW - 20.), Alignment::CENTER, Truncate::MIDDLE}},
-			Point(previewBox.Left() + 10., previewBox.Bottom() - 22.), dim);
+			Point(previewBox.Left() + 10., previewBox.Bottom() - 22.), medium);
 	}
 	else
 	{
 		font.Draw({"暂无可预览舰船", {static_cast<int>(previewW - 20.), Alignment::CENTER}},
-			Point(previewBox.Left() + 10., previewCenter.Y() - 8.), dim);
+			Point(previewBox.Left() + 10., previewCenter.Y() - 8.), medium);
 	}
 
 	// Status text directly under preview box (never overlaps bottom buttons).
@@ -233,35 +242,66 @@ void LiveryPanel::Draw()
 			gridTop + row * (cellH + cellGapY) + cellH * 0.5);
 		Rectangle cellRect(cellCenter, Point(cellW, cellH));
 		bool active = (i == selectedSwizzle);
-		FillShader::Fill(cellRect, active ? Color(0.18f, 0.34f, 0.52f, 0.98f) : Color(0.09f, 0.12f, 0.18f, 0.95f));
+		FillShader::Fill(cellRect, active ? selectedBg : cellBg);
 		if(active)
-			FillShader::Fill(Point(cellCenter.X(), cellRect.Bottom() - 1.), Point(cellW, 2.), bright);
+		{
+			FillShader::Fill(Point(cellCenter.X(), cellRect.Top()), Point(cellW, 1.), activeOutline);
+			FillShader::Fill(Point(cellCenter.X(), cellRect.Bottom()), Point(cellW, 1.), activeOutline);
+			FillShader::Fill(Point(cellRect.Left(), cellCenter.Y()), Point(2., cellH), activeOutline);
+			FillShader::Fill(Point(cellRect.Right(), cellCenter.Y()), Point(1., cellH), activeOutline);
+		}
+		else
+		{
+			FillShader::Fill(Point(cellCenter.X(), cellRect.Bottom()), Point(cellW, 1.), hairline);
+		}
 
-		double swatchSize = min(16., cellH - 8.);
-		Point swatchCenter(cellRect.Left() + swatchSize * 0.5 + 6., cellCenter.Y());
+		double swatchSize = min(14., cellH - 10.);
+		Point swatchCenter(cellRect.Left() + swatchSize * 0.5 + 7., cellCenter.Y());
+		FillShader::Fill(Rectangle(swatchCenter, Point(swatchSize + 2., swatchSize + 2.)), hairline);
 		FillShader::Fill(Rectangle(swatchCenter, Point(swatchSize, swatchSize)), SWATCH_COLORS[i]);
 
-		font.Draw({SWIZZLE_LABELS[i], {static_cast<int>(cellW - swatchSize - 14.), Alignment::LEFT, Truncate::BACK}},
-			Point(cellRect.Left() + swatchSize + 10., cellCenter.Y() - 8.), active ? bright : dim);
+		font.Draw({SWIZZLE_LABELS[i], {static_cast<int>(cellW - swatchSize - 16.), Alignment::LEFT, Truncate::BACK}},
+			Point(cellRect.Left() + swatchSize + 12., cellCenter.Y() - 8.), active ? bright : medium);
 
 		zones.push_back({cellRect, i, 0});
 		AddZone(cellRect, [this, i]() { selectedSwizzle = i; statusMessage.clear(); });
 	}
 
-	// Bottom action buttons.
+	// Footer separator & native action buttons.
+	FillShader::Fill(Point(0., frame.Bottom() - 52.), Point(panelW - 32., 1.), hairline);
+	const Sprite *wideBtn = SpriteSet::Get("ui/wide button");
 	double btnY = frame.Bottom() - 26.;
-	double btnH = 34.;
+	double btnH = 30.;
 	double btnW = min(136., (panelW - 40. - 36.) / 4.);
 	double btnGap = 12.;
 	double rightEdge = frame.Right() - 20.;
 
 	auto drawBtn = [&](const string &label, double cx, int action, bool accent) {
 		Rectangle r(Point(cx, btnY), Point(btnW, btnH));
-		FillShader::Fill(r, accent ? btnAccent : btnBg);
-		FillShader::Fill(Point(cx, r.Top()), Point(btnW, 1.), border);
-		FillShader::Fill(Point(cx, r.Bottom()), Point(btnW, 1.), border);
+		if(wideBtn && wideBtn->IsLoaded() && wideBtn->Width() > 20.f && wideBtn->Height() > 20.f)
+		{
+			// Draw native ui/wide button centered at button rect.
+			float innerW = max(1.f, wideBtn->Width() - 20.f);
+			float innerH = max(1.f, wideBtn->Height() - 20.f);
+			float zoom = min(static_cast<float>(btnW) / innerW, static_cast<float>(btnH) / innerH);
+			SpriteShader::Draw(wideBtn, Point(cx, btnY), zoom);
+			if(accent)
+			{
+				FillShader::Fill(Point(cx, r.Top()), Point(btnW, 1.), activeOutline);
+				FillShader::Fill(Point(cx, r.Bottom()), Point(btnW, 1.), activeOutline);
+			}
+		}
+		else
+		{
+			const Color &edge = accent ? activeOutline : border;
+			FillShader::Fill(r, accent ? btnAccent : btnBase);
+			FillShader::Fill(Point(cx, r.Top()), Point(btnW, 1.), edge);
+			FillShader::Fill(Point(cx, r.Bottom()), Point(btnW, 1.), edge);
+			FillShader::Fill(Point(r.Left(), btnY), Point(1., btnH), edge);
+			FillShader::Fill(Point(r.Right(), btnY), Point(1., btnH), edge);
+		}
 		font.Draw({label, {static_cast<int>(btnW - 8.), Alignment::CENTER}},
-			Point(r.Left() + 4., btnY - 8.), bright);
+			Point(r.Left() + 4., btnY - 8.), accent ? bright : medium);
 		zones.push_back({r, -1, action});
 		AddZone(r, [this, action]() {
 			if(action == 1)

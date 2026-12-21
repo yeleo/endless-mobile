@@ -31,6 +31,7 @@ except ImportError:
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT_DIR = Path.home() / "es_build" / "web_dist"
+DEFAULT_MP3_CACHE_DIR = Path.home() / "es_build" / "audio_mp3_cache"
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tga"}
 AUDIO_EXTS = {".wav", ".mp3"}
@@ -368,7 +369,77 @@ def build_core(core_dir: Path, skip_font: bool) -> None:
                     copy_file(f, core_images / "ui" / rel_name)
 
 
-def build_cdn_assets_and_index(cdn_dir: Path, core_dir: Path, verbose: bool) -> dict:
+def find_ffmpeg() -> str | None:
+    """Locate ffmpeg binary via ES_FFMPEG env, PATH, or imageio_ffmpeg."""
+    import os
+    env_bin = os.environ.get("ES_FFMPEG", "").strip()
+    if env_bin and Path(env_bin).is_file():
+        return env_bin
+    which_bin = shutil.which("ffmpeg")
+    if which_bin:
+        return which_bin
+    try:
+        import imageio_ffmpeg  # type: ignore
+        exe = imageio_ffmpeg.get_ffmpeg_exe()
+        if exe and Path(exe).is_file():
+            return exe
+    except Exception:
+        pass
+    return None
+
+
+def _to_ffmpeg_path(p: Path, ffmpeg_bin: str) -> str:
+    if ffmpeg_bin.lower().endswith(".exe") and shutil.which("wslpath"):
+        res = subprocess.run(["wslpath", "-w", str(p)], capture_output=True, text=True, check=False)
+        if res.returncode == 0 and res.stdout.strip():
+            return res.stdout.strip()
+    return str(p)
+
+
+def transcode_wav_to_mp3(
+    src: Path,
+    raw_wav_bytes: bytes,
+    cache_dir: Path,
+    ffmpeg_bin: str,
+    bitrate: str = "96k",
+) -> tuple[bytes, bool]:
+    """Transcode a WAV file to MP3 using cache_dir. Returns (mp3_bytes, cache_hit)."""
+    digest = sha8_bytes(raw_wav_bytes)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cached_path = cache_dir / f"{digest}_{bitrate}.mp3"
+    if cached_path.is_file() and cached_path.stat().st_size > 0:
+        return cached_path.read_bytes(), True
+
+    tmp_path = cached_path.with_suffix(".tmp.mp3")
+    cmd = [
+        ffmpeg_bin,
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-i",
+        _to_ffmpeg_path(src, ffmpeg_bin),
+        "-codec:a",
+        "libmp3lame",
+        "-b:a",
+        bitrate,
+        _to_ffmpeg_path(tmp_path, ffmpeg_bin),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if res.returncode != 0 or not tmp_path.is_file() or tmp_path.stat().st_size == 0:
+        tmp_path.unlink(missing_ok=True)
+        raise RuntimeError(f"ffmpeg failed on {src}: {res.stderr.strip()}")
+    tmp_path.replace(cached_path)
+    return cached_path.read_bytes(), False
+
+
+def build_cdn_assets_and_index(
+    cdn_dir: Path,
+    core_dir: Path,
+    verbose: bool,
+    mp3_cache_dir: Path = DEFAULT_MP3_CACHE_DIR,
+    no_transcode: bool = False,
+) -> dict:
     images_src = REPO_ROOT / "images"
     zh_images_src = REPO_ROOT / "localization" / "zh_images"
 
@@ -452,22 +523,56 @@ def build_cdn_assets_and_index(cdn_dir: Path, core_dir: Path, verbose: bool) -> 
             "frames": val["frames"],
         }
 
-    # Bundle sounds/ (.wav / .mp3) into cdn_assets/ and add "sounds" map to asset_index.json
+    # Bundle sounds/ (.wav transcoded to 96kbps .mp3 when ffmpeg is available) into cdn_assets/
     sounds_src = REPO_ROOT / "sounds"
     sounds_out: dict[str, str] = {}
+    ffmpeg_bin = None if no_transcode else find_ffmpeg()
+    if not no_transcode and not ffmpeg_bin:
+        print("[audio] WARN: ffmpeg not found; bundling original .wav files (set ES_FFMPEG or install ffmpeg to transcode)")
+    elif ffmpeg_bin:
+        print(f"[audio] using ffmpeg={ffmpeg_bin} (cache={mp3_cache_dir})")
+
+    sound_bytes_before = 0
+    sound_bytes_after = 0
+    wav_transcoded = 0
+    wav_cache_hits = 0
+    wav_failed = 0
+
     if sounds_src.is_dir():
         for f in sorted(sounds_src.rglob("*")):
             if not f.is_file() or f.suffix.lower() not in AUDIO_EXTS:
                 continue
-            rel_sound = f.relative_to(sounds_src).as_posix()
-            sound_name = (Path(rel_sound).parent / Path(rel_sound).stem).as_posix()
+            rel_sound_path = f.relative_to(sounds_src)
+            rel_sound = rel_sound_path.as_posix()
+            sound_name = (rel_sound_path.parent / rel_sound_path.stem).as_posix()
             if sound_name.startswith("./"):
                 sound_name = sound_name[2:]
             if sound_name.endswith("~"):
                 sound_name = sound_name[:-1]
-            data = f.read_bytes()
+
+            raw_data = f.read_bytes()
+            sound_bytes_before += len(raw_data)
+            out_rel_sound = rel_sound
+            data = raw_data
+
+            if f.suffix.lower() == ".wav" and ffmpeg_bin:
+                try:
+                    data, was_hit = transcode_wav_to_mp3(f, raw_data, mp3_cache_dir, ffmpeg_bin, bitrate="96k")
+                    out_rel_sound = rel_sound_path.with_suffix(".mp3").as_posix()
+                    if was_hit:
+                        wav_cache_hits += 1
+                    else:
+                        wav_transcoded += 1
+                except Exception as exc:
+                    wav_failed += 1
+                    if verbose:
+                        print(f"[audio] WARN: transcode failed for {rel_sound}: {exc}")
+                    data = raw_data
+                    out_rel_sound = rel_sound
+
+            sound_bytes_after += len(data)
             digest8 = sha8_bytes(data)
-            url_path = f"assets/{digest8}/sounds/{rel_sound}"
+            url_path = f"assets/{digest8}/sounds/{out_rel_sound}"
             dst = cdn_dir / url_path
             if not dst.exists():
                 dst.parent.mkdir(parents=True, exist_ok=True)
@@ -475,6 +580,14 @@ def build_cdn_assets_and_index(cdn_dir: Path, core_dir: Path, verbose: bool) -> 
             total_cdn_files += 1
             total_cdn_bytes += len(data)
             sounds_out[sound_name] = url_path
+
+    if sound_bytes_before > 0:
+        reduction = (1.0 - sound_bytes_after / sound_bytes_before) * 100.0
+        print(
+            f"[audio] sounds={len(sounds_out)} | before={sound_bytes_before / 1048576:.2f} MB "
+            f"-> after={sound_bytes_after / 1048576:.2f} MB ({reduction:.1f}% reduction) "
+            f"[transcoded={wav_transcoded}, cache_hit={wav_cache_hits}, failed={wav_failed}]"
+        )
 
     index_obj = {
         "v": 1,
@@ -493,6 +606,11 @@ def build_cdn_assets_and_index(cdn_dir: Path, core_dir: Path, verbose: bool) -> 
     return {
         "sprite_count": len(sprites_out),
         "sound_count": len(sounds_out),
+        "sound_bytes_before": sound_bytes_before,
+        "sound_bytes_after": sound_bytes_after,
+        "wav_transcoded": wav_transcoded,
+        "wav_cache_hits": wav_cache_hits,
+        "wav_failed": wav_failed,
         "cdn_files": total_cdn_files,
         "cdn_raw_bytes": total_cdn_bytes,
         "index_raw_bytes": len(index_bytes),
@@ -504,6 +622,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build Endless Sky Web/Minigame release bundle (core + cdn_assets)")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory (default: ~/es_build/web_dist)")
     parser.add_argument("--skip-font", action="store_true", help="Reuse existing core subset font if present")
+    parser.add_argument("--mp3-cache-dir", type=Path, default=DEFAULT_MP3_CACHE_DIR, help="Cache dir for transcoded MP3 files")
+    parser.add_argument("--no-transcode", action="store_true", help="Skip WAV->MP3 transcoding and bundle original WAVs")
     parser.add_argument("--clean", action="store_true", help="Remove existing core/ and cdn_assets/ before building")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
@@ -513,6 +633,10 @@ def main() -> int:
     cdn_dir = out_dir / "cdn_assets"
 
     # Always clean core/ by default to prevent stale ghost files from leaking into core.tar.
+    saved_subset_font: bytes | None = None
+    existing_font = core_dir / "data" / "SourceHanSansCN-Regular.otf"
+    if args.skip_font and existing_font.is_file():
+        saved_subset_font = existing_font.read_bytes()
     if core_dir.exists():
         shutil.rmtree(core_dir)
     if args.clean and cdn_dir.exists():
@@ -520,12 +644,21 @@ def main() -> int:
 
     core_dir.mkdir(parents=True, exist_ok=True)
     cdn_dir.mkdir(parents=True, exist_ok=True)
+    if saved_subset_font is not None:
+        existing_font.parent.mkdir(parents=True, exist_ok=True)
+        existing_font.write_bytes(saved_subset_font)
 
     print(f"[bundle] building core -> {core_dir}")
     build_core(core_dir, skip_font=args.skip_font)
 
     print(f"[bundle] building cdn_assets + asset_index.json -> {cdn_dir}")
-    cdn_stats = build_cdn_assets_and_index(cdn_dir, core_dir, verbose=args.verbose)
+    cdn_stats = build_cdn_assets_and_index(
+        cdn_dir,
+        core_dir,
+        verbose=args.verbose,
+        mp3_cache_dir=args.mp3_cache_dir.expanduser().resolve(),
+        no_transcode=args.no_transcode,
+    )
 
     core_count, core_raw, core_gz, core_br = dir_size_stats(core_dir)
 
@@ -572,6 +705,13 @@ def main() -> int:
         "asset_index_gzip_kb": round(cdn_stats["index_gzip_bytes"] / 1024, 1),
         "sprite_count": cdn_stats["sprite_count"],
         "sound_count": cdn_stats["sound_count"],
+        "sound_bytes_before": cdn_stats["sound_bytes_before"],
+        "sound_bytes_after": cdn_stats["sound_bytes_after"],
+        "sound_mb_before": round(cdn_stats["sound_bytes_before"] / (1024 * 1024), 3),
+        "sound_mb_after": round(cdn_stats["sound_bytes_after"] / (1024 * 1024), 3),
+        "wav_transcoded": cdn_stats["wav_transcoded"],
+        "wav_cache_hits": cdn_stats["wav_cache_hits"],
+        "wav_failed": cdn_stats["wav_failed"],
         "cdn_assets_files": cdn_stats["cdn_files"],
         "cdn_assets_raw_bytes": cdn_stats["cdn_raw_bytes"],
         "cdn_assets_raw_mb": round(cdn_stats["cdn_raw_bytes"] / (1024 * 1024), 3),
