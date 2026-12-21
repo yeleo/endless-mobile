@@ -1,0 +1,355 @@
+/* LiveryPanel.cpp
+Copyright (c) 2026 by Endless Sky Contributors
+
+Endless Sky is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version.
+
+Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+this program. If not, see <https://www.gnu.org/licenses/>.
+*/
+
+#include "LiveryPanel.h"
+
+#include "Color.h"
+#include "Files.h"
+#include "GameData.h"
+#include "Government.h"
+#include "PlayerInfo.h"
+#include "Point.h"
+#include "Screen.h"
+#include "Ship.h"
+#include "Swizzle.h"
+#include "UI.h"
+#include "image/Sprite.h"
+#include "shader/FillShader.h"
+#include "shader/SpriteShader.h"
+#include "text/Alignment.h"
+#include "text/DisplayLabel.h"
+#include "text/DisplayText.h"
+#include "text/Font.h"
+#include "text/FontSet.h"
+#include "text/Truncate.h"
+
+#include <algorithm>
+#include <array>
+
+using namespace std;
+
+namespace {
+	constexpr int SWIZZLE_COUNT = 29;
+
+	const array<const char *, SWIZZLE_COUNT> SWIZZLE_LABELS = {
+		"0 共和国赤红",
+		"1 绯红洋红",
+		"2 自由世界翠绿",
+		"3 翡翠青蓝",
+		"4 辛迪加蔚蓝",
+		"5 商盟钴蓝",
+		"6 海盗暗红",
+		"7 纯粹绯红",
+		"8 霜雾淡红",
+		"9 战舰曜黑",
+		"10 钛灰哑黑",
+		"11 极光纯白",
+		"12 冰原青辉",
+		"13 深海蔚蓝",
+		"14 晴空浅蓝",
+		"15 暗夜青碧",
+		"16 霓虹纯青",
+		"17 冰雾淡青",
+		"18 苔原暗绿",
+		"19 脉冲纯绿",
+		"20 晨曦淡绿",
+		"21 琥珀暗黄",
+		"22 恒星明黄",
+		"23 沙尘淡黄",
+		"24 暗星洋红",
+		"25 等离子紫红",
+		"26 雾霭淡紫",
+		"27 暗金涂装",
+		"28 暗影轮廓"
+	};
+
+	const array<Color, SWIZZLE_COUNT> SWATCH_COLORS = {
+		Color(0.85f, 0.25f, 0.20f, 1.f),
+		Color(0.82f, 0.22f, 0.55f, 1.f),
+		Color(0.24f, 0.72f, 0.30f, 1.f),
+		Color(0.20f, 0.72f, 0.58f, 1.f),
+		Color(0.24f, 0.45f, 0.88f, 1.f),
+		Color(0.26f, 0.62f, 0.86f, 1.f),
+		Color(0.55f, 0.16f, 0.16f, 1.f),
+		Color(0.92f, 0.18f, 0.18f, 1.f),
+		Color(0.88f, 0.48f, 0.48f, 1.f),
+		Color(0.16f, 0.18f, 0.22f, 1.f),
+		Color(0.38f, 0.40f, 0.44f, 1.f),
+		Color(0.92f, 0.94f, 0.96f, 1.f),
+		Color(0.22f, 0.48f, 0.62f, 1.f),
+		Color(0.18f, 0.34f, 0.90f, 1.f),
+		Color(0.48f, 0.64f, 0.92f, 1.f),
+		Color(0.16f, 0.46f, 0.46f, 1.f),
+		Color(0.16f, 0.86f, 0.86f, 1.f),
+		Color(0.52f, 0.86f, 0.86f, 1.f),
+		Color(0.16f, 0.48f, 0.20f, 1.f),
+		Color(0.18f, 0.84f, 0.22f, 1.f),
+		Color(0.52f, 0.84f, 0.52f, 1.f),
+		Color(0.62f, 0.52f, 0.16f, 1.f),
+		Color(0.92f, 0.82f, 0.18f, 1.f),
+		Color(0.88f, 0.82f, 0.50f, 1.f),
+		Color(0.55f, 0.18f, 0.52f, 1.f),
+		Color(0.88f, 0.22f, 0.82f, 1.f),
+		Color(0.82f, 0.52f, 0.82f, 1.f),
+		Color(0.76f, 0.52f, 0.14f, 1.f),
+		Color(0.10f, 0.10f, 0.12f, 1.f)
+	};
+
+	const Swizzle *GetSwizzleByIndex(int index)
+	{
+		if(index < 0 || index >= SWIZZLE_COUNT)
+			return nullptr;
+		return GameData::Swizzles().Get(to_string(index));
+	}
+
+	int SwizzleIndexOf(const Swizzle *swizzle)
+	{
+		if(!swizzle)
+			return 0;
+		const string &name = swizzle->TrueName();
+		for(int i = 0; i < SWIZZLE_COUNT; ++i)
+			if(name == to_string(i))
+				return i;
+		return 0;
+	}
+}
+
+
+
+LiveryPanel::LiveryPanel(PlayerInfo &player, const std::shared_ptr<Ship> &targetShip)
+	: player(player), targetShip(targetShip)
+{
+	if(!this->targetShip)
+		this->targetShip = player.FlagshipPtr();
+	if(!this->targetShip && !player.Ships().empty())
+		this->targetShip = player.Ships().front();
+	if(this->targetShip && this->targetShip->CustomSwizzle())
+		selectedSwizzle = SwizzleIndexOf(this->targetShip->CustomSwizzle());
+	else if(this->targetShip && this->targetShip->GetSwizzle())
+		selectedSwizzle = SwizzleIndexOf(this->targetShip->GetSwizzle());
+}
+
+
+
+void LiveryPanel::Draw()
+{
+	DrawBackdrop();
+	zones.clear();
+
+	const Font &titleFont = FontSet::Get(18);
+	const Font &font = FontSet::Get(14);
+	const Color &bright = *GameData::Colors().Get("bright");
+	const Color &dim = *GameData::Colors().Get("medium");
+	const Color bg(0.06f, 0.08f, 0.12f, 0.96f);
+	const Color border(0.28f, 0.42f, 0.58f, 0.95f);
+	const Color btnBg(0.12f, 0.18f, 0.28f, 0.95f);
+	const Color btnAccent(0.18f, 0.36f, 0.56f, 0.98f);
+
+	double panelW = min(980., Screen::Width() - 40.);
+	double panelH = min(560., Screen::Height() - 40.);
+	Point center(0., 0.);
+	Rectangle frame(center, Point(panelW, panelH));
+	FillShader::Fill(frame, bg);
+	FillShader::Fill(Point(0., frame.Top()), Point(panelW, 1.5), border);
+	FillShader::Fill(Point(0., frame.Bottom()), Point(panelW, 1.5), border);
+	FillShader::Fill(Point(frame.Left(), 0.), Point(1.5, panelH), border);
+	FillShader::Fill(Point(frame.Right(), 0.), Point(1.5, panelH), border);
+
+	// Title bar.
+	titleFont.Draw("星港舰体涂装坞（免费开放 · 原生 29 套配色）",
+		Point(frame.Left() + 20., frame.Top() + 14.), bright);
+	font.Draw("零费用 · 实时预览 · 存档原生兼容",
+		Point(frame.Right() - 250., frame.Top() + 18.), dim);
+
+	// Left: live ship preview area.
+	double previewW = panelW * 0.36;
+	Point previewCenter(frame.Left() + 20. + previewW * 0.5, center.Y() - 10.);
+	Rectangle previewBox(previewCenter, Point(previewW, panelH - 130.));
+	FillShader::Fill(previewBox, Color(0.03f, 0.05f, 0.09f, 1.f));
+	FillShader::Fill(Point(previewCenter.X(), previewBox.Top()), Point(previewW, 1.), border);
+	FillShader::Fill(Point(previewCenter.X(), previewBox.Bottom()), Point(previewW, 1.), border);
+
+	if(targetShip && targetShip->GetSprite())
+	{
+		const Sprite *sprite = targetShip->GetSprite();
+		float maxDim = max(sprite->Width(), sprite->Height());
+		float zoom = maxDim > 0.f ? min(2.2f, static_cast<float>(previewW - 40.) / maxDim) : 1.f;
+		const Swizzle *previewSwizzle = GetSwizzleByIndex(selectedSwizzle);
+		SpriteShader::Draw(sprite, previewCenter, zoom, previewSwizzle ? previewSwizzle : Swizzle::None());
+
+		string shipName = targetShip->GivenName();
+		if(shipName.empty())
+			shipName = CjkDisplay::ObjectLabel("ship", targetShip->DisplayModelName());
+		font.Draw({shipName, {static_cast<int>(previewW - 20.), Alignment::CENTER, Truncate::MIDDLE}},
+			Point(previewBox.Left() + 10., previewBox.Bottom() - 42.), bright);
+		font.Draw({SWIZZLE_LABELS[selectedSwizzle], {static_cast<int>(previewW - 20.), Alignment::CENTER, Truncate::MIDDLE}},
+			Point(previewBox.Left() + 10., previewBox.Bottom() - 22.), dim);
+	}
+	else
+	{
+		font.Draw({"暂无可预览舰船", {static_cast<int>(previewW - 20.), Alignment::CENTER}},
+			Point(previewBox.Left() + 10., previewCenter.Y() - 8.), dim);
+	}
+
+	// Right: 29 swizzle palette grid (3 columns x 10 rows).
+	double gridLeft = previewBox.Right() + 20.;
+	double gridTop = frame.Top() + 56.;
+	double gridW = frame.Right() - gridLeft - 20.;
+	int cols = 3;
+	double cellGapX = 8.;
+	double cellGapY = 6.;
+	double cellW = (gridW - cellGapX * (cols - 1)) / cols;
+	double cellH = 34.;
+
+	for(int i = 0; i < SWIZZLE_COUNT; ++i)
+	{
+		int col = i % cols;
+		int row = i / cols;
+		Point cellCenter(gridLeft + col * (cellW + cellGapX) + cellW * 0.5,
+			gridTop + row * (cellH + cellGapY) + cellH * 0.5);
+		Rectangle cellRect(cellCenter, Point(cellW, cellH));
+		bool active = (i == selectedSwizzle);
+		FillShader::Fill(cellRect, active ? Color(0.18f, 0.34f, 0.52f, 0.98f) : Color(0.09f, 0.12f, 0.18f, 0.95f));
+		if(active)
+			FillShader::Fill(Point(cellCenter.X(), cellRect.Bottom() - 1.), Point(cellW, 2.), bright);
+
+		Point swatchCenter(cellRect.Left() + 16., cellCenter.Y());
+		FillShader::Fill(Rectangle(swatchCenter, Point(16., 16.)), SWATCH_COLORS[i]);
+
+		font.Draw({SWIZZLE_LABELS[i], {static_cast<int>(cellW - 34.), Alignment::LEFT, Truncate::BACK}},
+			Point(cellRect.Left() + 30., cellCenter.Y() - 8.), active ? bright : dim);
+
+		zones.push_back({cellRect, i, 0});
+	}
+
+	// Bottom status text.
+	if(!statusMessage.empty())
+		font.Draw(statusMessage, Point(frame.Left() + 22., frame.Bottom() - 48.), bright);
+
+	// Bottom action buttons.
+	double btnY = frame.Bottom() - 32.;
+	double btnH = 34.;
+	double btnW = 136.;
+	double btnGap = 12.;
+	double rightEdge = frame.Right() - 20.;
+
+	auto drawBtn = [&](const string &label, double cx, int action, bool accent) {
+		Rectangle r(Point(cx, btnY), Point(btnW, btnH));
+		FillShader::Fill(r, accent ? btnAccent : btnBg);
+		FillShader::Fill(Point(cx, r.Top()), Point(btnW, 1.), border);
+		FillShader::Fill(Point(cx, r.Bottom()), Point(btnW, 1.), border);
+		font.Draw({label, {static_cast<int>(btnW - 8.), Alignment::CENTER}},
+			Point(r.Left() + 4., btnY - 8.), bright);
+		zones.push_back({r, -1, action});
+	};
+
+	drawBtn("返回", rightEdge - btnW * 0.5, 4, false);
+	drawBtn("恢复默认", rightEdge - btnW * 1.5 - btnGap, 3, false);
+	drawBtn("应用至全舰队", rightEdge - btnW * 2.5 - btnGap * 2, 2, false);
+	drawBtn("应用至本舰", rightEdge - btnW * 3.5 - btnGap * 3, 1, true);
+}
+
+
+
+bool LiveryPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress)
+{
+	if(key == SDLK_ESCAPE || key == 'l')
+	{
+		GetUI().Pop(this);
+		return true;
+	}
+	else if(key == SDLK_LEFT || key == SDLK_UP)
+	{
+		selectedSwizzle = (selectedSwizzle + SWIZZLE_COUNT - 1) % SWIZZLE_COUNT;
+		return true;
+	}
+	else if(key == SDLK_RIGHT || key == SDLK_DOWN)
+	{
+		selectedSwizzle = (selectedSwizzle + 1) % SWIZZLE_COUNT;
+		return true;
+	}
+	else if(key == SDLK_RETURN)
+	{
+		ApplySwizzle(selectedSwizzle, false);
+		return true;
+	}
+	return false;
+}
+
+
+
+bool LiveryPanel::Click(int x, int y, MouseButton button, int clicks)
+{
+	if(button != MouseButton::LEFT)
+		return false;
+
+	Point p(x, y);
+	for(const HitZone &z : zones)
+	{
+		if(!z.rect.Contains(p))
+			continue;
+		if(z.action == 0 && z.swizzleIndex >= 0)
+		{
+			selectedSwizzle = z.swizzleIndex;
+			statusMessage.clear();
+		}
+		else if(z.action == 1)
+			ApplySwizzle(selectedSwizzle, false);
+		else if(z.action == 2)
+			ApplySwizzle(selectedSwizzle, true);
+		else if(z.action == 3)
+			ResetDefault();
+		else if(z.action == 4)
+			GetUI().Pop(this);
+		return true;
+	}
+	return true;
+}
+
+
+
+void LiveryPanel::ApplySwizzle(int swizzleIndex, bool wholeFleet)
+{
+	const Swizzle *swizzle = GetSwizzleByIndex(swizzleIndex);
+	if(!swizzle)
+		return;
+
+	if(wholeFleet)
+	{
+		for(const auto &ship : player.Ships())
+			if(ship)
+				ship->SetCustomSwizzle(swizzle);
+		statusMessage = string("已将「") + SWIZZLE_LABELS[swizzleIndex] + "」免费应用至全舰队并保存。";
+	}
+	else if(targetShip)
+	{
+		targetShip->SetCustomSwizzle(swizzle);
+		statusMessage = string("已将「") + SWIZZLE_LABELS[swizzleIndex] + "」免费应用至本舰并保存。";
+	}
+	player.Save();
+	Files::SyncSaves();
+}
+
+
+
+void LiveryPanel::ResetDefault()
+{
+	if(targetShip)
+		targetShip->SetCustomSwizzle(nullptr);
+	selectedSwizzle = 0;
+	statusMessage = "已恢复本舰默认势力涂装并保存。";
+	player.Save();
+	Files::SyncSaves();
+}

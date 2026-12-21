@@ -3151,6 +3151,20 @@ const Swizzle *Ship::CustomSwizzle() const
 
 
 
+// Set this ship's custom swizzle (nullptr restores government default).
+void Ship::SetCustomSwizzle(const Swizzle *swizzle)
+{
+	customSwizzle = swizzle;
+	if(swizzle)
+		SetSwizzle(swizzle);
+	else if(government)
+		SetSwizzle(government->GetSwizzle());
+	else if(GameData::PlayerGovernment())
+		SetSwizzle(GameData::PlayerGovernment()->GetSwizzle());
+}
+
+
+
 // Check if the ship is thrusting. If so, the engine sound should be played.
 bool Ship::IsThrusting() const
 {
@@ -3245,6 +3259,31 @@ void Ship::Restore()
 	explosionRate = 0;
 	UnmarkForRemoval();
 	Recharge();
+}
+
+
+
+void Ship::ApplyPlatinumRescue(double hullFraction, double shieldFraction, double minFuel)
+{
+	explosionCount = 0;
+	explosionRate = 0;
+	UnmarkForRemoval();
+	levels.hull = max(levels.hull, MaxHull() * hullFraction);
+	levels.shields = max(levels.shields, MaxShields() * shieldFraction);
+	levels.energy = max(levels.energy, MaxEnergy() * 0.5);
+	levels.heat = 0.;
+	levels.fuel = min(MaxFuel(), max(levels.fuel, minFuel));
+	isDisabled = false;
+	neverDisabled = false;
+	// Clear any pending ion/slow/disruption effects by resetting disabled check.
+	isUsingJumpDrive = false;
+}
+
+
+
+void Ship::AddEmergencyFuel(double minFuel)
+{
+	levels.fuel = min(MaxFuel(), max(levels.fuel, minFuel));
 }
 
 

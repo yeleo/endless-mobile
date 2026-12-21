@@ -2100,6 +2100,16 @@ interface "planet"
 		pad 10 0
 	
 	visible
+	sprite "ui/planet dialog button"
+		center 340 255
+	button g "深空情报"
+		center 340 255
+		dimensions 140 40
+		size 18
+		align right
+		pad 10 0
+	
+	visible
 	active if "has ship"
 	sprite "ui/planet dialog button"
 		center 340 310
@@ -2199,6 +2209,16 @@ interface "planet (small screen)"
 		center 280 200
 	button h "招募船员[_H]"
 		center 280 200
+		dimensions 140 40
+		size 18
+		align right
+		pad 10 0
+	
+	visible
+	sprite "ui/planet dialog button"
+		center 280 255
+	button g "深空情报"
+		center 280 255
 		dimensions 140 40
 		size 18
 		align right
@@ -2786,6 +2806,14 @@ interface "bank"
 		center 0 95
 		dimensions 480 1
 	
+	visible if "has bank moratorium"
+	active
+	sprite "ui/dialog cancel"
+		center 100 355
+	button m "债务冻结"
+		center 100 355
+		dimensions 90 40
+	visible
 	active if "can pay"
 	sprite "ui/dialog cancel"
 		center 200 355
@@ -2803,6 +2831,14 @@ interface "bank (small screen)"
 		center -60 95
 		dimensions 480 1
 	
+	visible if "has bank moratorium"
+	active
+	sprite "ui/dialog cancel"
+		center 40 355
+	button m "债务冻结"
+		center 40 355
+		dimensions 90 40
+	visible
 	active if "can pay"
 	sprite "ui/dialog cancel"
 		center 140 355

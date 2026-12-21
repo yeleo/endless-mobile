@@ -18,6 +18,8 @@ target_sources(EndlessSkyLib PRIVATE
 	AI.h
 	Account.cpp
 	Account.h
+	AegisPlatinum.cpp
+	AegisPlatinum.h
 	AlertLabel.cpp
 	AlertLabel.h
 	AmmoDisplay.cpp
@@ -182,6 +184,8 @@ target_sources(EndlessSkyLib PRIVATE
 	InfoPanelState.h
 	Information.cpp
 	Information.h
+	IntelPanel.cpp
+	IntelPanel.h
 	Interface.cpp
 	Interface.h
 	ItemInfoDisplay.cpp
@@ -213,6 +217,8 @@ target_sources(EndlessSkyLib PRIVATE
 	MapShipyardPanel.h
 	BookEntry.cpp
 	BookEntry.h
+	LiveryPanel.cpp
+	LiveryPanel.h
 	MenuAnimationPanel.cpp
 	MenuAnimationPanel.h
 	MenuPanel.cpp

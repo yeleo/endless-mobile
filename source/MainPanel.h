@@ -98,4 +98,7 @@ private:
 
 	// track zoom gestures
 	ZoomGesture zoomGesture;
+
+	// PLATINUM_RESCUE: only intercept destruction once per sortie.
+	bool platinumRescueOffered = false;
 };

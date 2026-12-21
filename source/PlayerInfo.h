@@ -245,6 +245,7 @@ public:
 	const std::list<Mission> &Missions() const;
 	const std::list<Mission> &AvailableJobs() const;
 	void RefreshAvailableJobs();
+	void PrependAvailableJob(Mission &&mission);
 	bool HasAvailableInflightMissions() const;
 
 	// For all active missions, cache information that can be requested often but does not change often,

@@ -43,7 +43,7 @@ public:
 	void PayExtra(int mortgage, int64_t amount);
 
 	// Step forward one day, and return a string summarizing payments made.
-	std::string Step(int64_t assets, int64_t salaries, int64_t maintenance);
+	std::string Step(int64_t assets, int64_t salaries, int64_t maintenance, bool moratoriumActive = false);
 
 	// Structural income.
 	const std::map<std::string, int64_t> &SalariesIncome() const;

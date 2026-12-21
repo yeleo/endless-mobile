@@ -15,6 +15,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "MainPanel.h"
 
+#include "AegisPlatinum.h"
+#include "PlatformMonetization.h"
+
 #include "BoardingPanel.h"
 #include "Command.h"
 #include "CrashState.h"
@@ -84,6 +87,27 @@ void MainPanel::Step()
 	// If the player is dead, don't show anything.
 	if(player.IsDead())
 		show = Command::NONE;
+
+	// PLATINUM_RESCUE (A): Intercept flagship destruction once per sortie
+	// before the death loop finishes, offering Trauma Team extraction.
+	if(isActive && !platinumRescueOffered && PlatformMonetization::IsAvailable())
+	{
+		Ship *flagship = player.Flagship();
+		if(flagship && flagship->IsDestroyed())
+		{
+			platinumRescueOffered = true;
+			isActive = false;
+			string briefing = "【星穹创伤小组 · 白金急救拦截】\n检测到白金信标危急——武装突击艇已锁定您的坐标。\n\n接入星网财团 15 秒全息赞助信道（免除 50 万信用点紧急出勤费），3 秒内强行跃入战区带您及全舱货物脱离至最近友好星港？";
+			AegisPlatinum::RequestService(GetUI(), PlatformMonetization::AdSlot::PLATINUM_RESCUE,
+				briefing, "",
+				[this]() {
+					string receipt;
+					AegisPlatinum::ExecutePlatinumRescue(player, true, receipt);
+					if(!receipt.empty())
+						GetUI().Push(DialogPanel::Info(receipt));
+				});
+		}
+	}
 
 	// Display any requested panels.
 	if(show.Has(Command::MAP))
@@ -327,6 +351,7 @@ void MainPanel::Draw()
 // The planet panel calls this when it closes.
 void MainPanel::OnCallback()
 {
+	platinumRescueOffered = false;
 	engine.Place();
 	// Run one step of the simulation to fill in the new planet locations.
 	engine.Go();
@@ -821,6 +846,20 @@ bool MainPanel::ShowHelp(bool force)
 	}
 	else if(flagship->IsDisabled())
 	{
+		if(PlatformMonetization::IsAvailable() && !platinumRescueOffered)
+		{
+			platinumRescueOffered = true;
+			string briefing = "【星穹创伤小组 · 现场抢修】\n检测到旗舰瘫痪失去动力。接入星网赞助信道，派遣无人机原地焊补至 35% 船体并重启反应堆？";
+			AegisPlatinum::RequestService(GetUI(), PlatformMonetization::AdSlot::PLATINUM_RESCUE,
+				briefing, "",
+				[this]() {
+					string receipt;
+					AegisPlatinum::ExecutePlatinumRescue(player, false, receipt);
+					if(!receipt.empty())
+						GetUI().Push(DialogPanel::Info(receipt));
+				});
+			return true;
+		}
 		if(force)
 			forced.push_back("disabled");
 		else if(DoHelp("disabled"))
@@ -829,6 +868,20 @@ bool MainPanel::ShowHelp(bool force)
 	bool canRefuel = player.GetSystem()->HasFuelFor(*flagship);
 	if(!flagship->IsHyperspacing() && !flagship->JumpsRemaining() && !canRefuel)
 	{
+		if(PlatformMonetization::IsAvailable() && !platinumRescueOffered)
+		{
+			platinumRescueOffered = true;
+			string briefing = "【星穹白金特勤 · 应急燃料空投】\n检测到旗舰燃料耗尽且当前星系无法补给。接入星网赞助信道，立即空投至少 1 跳所需应急跃迁燃料？";
+			AegisPlatinum::RequestService(GetUI(), PlatformMonetization::AdSlot::PLATINUM_RESCUE,
+				briefing, "",
+				[this]() {
+					string receipt;
+					AegisPlatinum::ExecuteEmergencyRefuel(player, receipt);
+					if(!receipt.empty())
+						GetUI().Push(DialogPanel::Info(receipt));
+				});
+			return true;
+		}
 		if(force)
 			forced.push_back("stranded");
 		else if(DoHelp("stranded"))

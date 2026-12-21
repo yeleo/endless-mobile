@@ -377,8 +377,9 @@ public:
 	bool IsRestrictedFrom(const Planet &planet) const;
 	// Check if this ship is allowed to enter this system, accounting for its personality.
 	bool IsRestrictedFrom(const System &system) const;
-	// Get this ship's custom swizzle.
+	// Get or set this ship's custom swizzle.
 	const Swizzle *CustomSwizzle() const;
+	void SetCustomSwizzle(const Swizzle *swizzle);
 
 	// Check if the ship is thrusting. If so, the engine sound should be played.
 	bool IsThrusting() const;
@@ -399,6 +400,8 @@ public:
 	void Destroy();
 	void SelfDestruct();
 	void Restore();
+	void ApplyPlatinumRescue(double hullFraction, double shieldFraction, double minFuel);
+	void AddEmergencyFuel(double minFuel);
 	bool IsDamaged() const;
 	// Recharge and repair this ship (e.g. because it has landed).
 	void Recharge(int rechargeType = Port::RechargeType::All, bool hireCrew = true);

@@ -15,11 +15,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "BankPanel.h"
 
+#include "AegisPlatinum.h"
+#include "PlatformMonetization.h"
+
 #include "text/Alignment.h"
 #include "Color.h"
 #include "Command.h"
 #include "DialogPanel.h"
 #include "text/DisplayText.h"
+#include "text/Font.h"
+#include "text/FontSet.h"
 #include "text/Format.h"
 #include "GameData.h"
 #include "Information.h"
@@ -266,6 +271,15 @@ void BankPanel::Draw()
 		for(const Mortgage &mortgage : player.Accounts().Mortgages())
 			if(mortgage.Principal() <= player.Accounts().Credits())
 				info.SetCondition("can pay");
+	if(PlatformMonetization::IsAvailable() && !player.Accounts().Mortgages().empty())
+		info.SetCondition("has bank moratorium");
+	int moratoriumDays = AegisPlatinum::MoratoriumDays(player);
+	if(moratoriumDays > 0)
+	{
+		const Font &mFont = FontSet::Get(14);
+		string note = "白金债务冻结宽限生效中（余 " + to_string(moratoriumDays) + " 日）";
+		mFont.Draw(note, Point(MIN_X + 20., FIRST_Y + 260.), selected);
+	}
 	bankUi->Draw(info, this);
 }
 
@@ -295,6 +309,20 @@ bool BankPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 		GetUI().Push(DialogPanel::RequestString(this, &BankPanel::NewMortgage,
 			"Borrow how many credits?"));
 		DoHelp("bank advanced");
+	}
+	else if(key == 'm' && PlatformMonetization::IsAvailable() && !player.Accounts().Mortgages().empty())
+	{
+		if(!AegisPlatinum::CanUseDaily(player, "aegis: moratorium", AegisPlatinum::MORATORIUM_DAILY_LIMIT))
+		{
+			GetUI().Push(DialogPanel::Info("【星穹白金私人银行家】\n今日债务冻结顾问已启用过（1/1），请明日再申请延期。"));
+			return true;
+		}
+		string briefing = "【星穹白金私人银行家 · 债务冻结顾问】\n可为您名下全部贷款申请 15 日免息冻结宽限（期间跳过本息扣款与违约罚息）。\n\n本次顾问服务费由「星网财团 15 秒全息赞助」代付，是否立即接通私人银行家？";
+		string receipt = "【星穹白金私人银行家 · 确认回执】\n债务冻结协议已生效，未来 15 个星历日内暂停贷款利息累积与自动扣款。";
+		AegisPlatinum::RequestService(GetUI(), PlatformMonetization::AdSlot::BANK_MORATORIUM, briefing, receipt,
+			[this]() {
+				AegisPlatinum::ActivateMoratorium(player, AegisPlatinum::MORATORIUM_DURATION_DAYS);
+			});
 	}
 	else if(key == 'a')
 	{

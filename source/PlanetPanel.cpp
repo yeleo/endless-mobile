@@ -30,6 +30,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GameData.h"
 #include "Gamerules.h"
 #include "HiringPanel.h"
+#include "IntelPanel.h"
 #include "Interface.h"
 #include "MapDetailPanel.h"
 #include "MessageLogPanel.h"
@@ -284,6 +285,12 @@ bool PlanetPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
 	{
 		UI::PlaySound(UI::UISound::NORMAL);
 		GetUI().Push(new PlayerInfoPanel(player));
+		return true;
+	}
+	else if(key == 'g')
+	{
+		UI::PlaySound(UI::UISound::NORMAL);
+		GetUI().Push(new IntelPanel(player));
 		return true;
 	}
 	else if(key == 'd' && flagship && flagship->CanBeFlagship())

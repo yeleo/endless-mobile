@@ -354,7 +354,29 @@
       return (cfg.adUnitIds && (cfg.adUnitIds[slotName] || cfg.adUnitIds[slotId])) || "";
     }
 
+    function isMockAdEnabled() {
+      if (runtime.platform !== "web") return false;
+      const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
+      if (g && g.__esMockAd === true) return true;
+      try {
+        if (typeof window !== "undefined" && window.location && window.location.search) {
+          return /[?&]mock_ad=1(?:&|$)/.test(window.location.search);
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function ensureAdStats() {
+      const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
+      if (!g) return null;
+      if (!g.__esAdStats || typeof g.__esAdStats !== "object") {
+        g.__esAdStats = { calls: [], granted: 0 };
+      }
+      return g.__esAdStats;
+    }
+
     function isAdAvailable() {
+      if (isMockAdEnabled()) return true;
       if (!sdk || typeof sdk.createRewardedVideoAd !== "function") return false;
       return Boolean(cfg.adUnitIds && Object.keys(cfg.adUnitIds).length > 0);
     }
@@ -363,6 +385,16 @@
       const finish = (ok) => {
         if (typeof onResult === "function") onResult(Boolean(ok));
       };
+      if (isMockAdEnabled()) {
+        const slotName = AD_SLOT_NAMES[slotId] || String(slotId);
+        const stats = ensureAdStats();
+        if (stats) stats.calls.push({ slot: slotName, slotId, ts: Date.now() });
+        setTimeout(() => {
+          if (stats) stats.granted += 1;
+          finish(true);
+        }, 150);
+        return;
+      }
       if (!sdk || typeof sdk.createRewardedVideoAd !== "function") {
         finish(false);
         return;

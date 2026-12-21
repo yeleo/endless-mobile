@@ -28,6 +28,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GameData.h"
 #include "Gamerules.h"
 #include "Government.h"
+#include "LiveryPanel.h"
 #include "Mission.h"
 #include "Phrase.h"
 #include "Planet.h"
@@ -121,7 +122,8 @@ double ShipyardPanel::ButtonPanelHeight() const
 {
 	// The 50 = (3 x 10 (pad) + 20 x 1 (text)) for the credit information line.
 	// Add 20 to make room for the fleet capacity line if that gamerule is active.
-	return 50 + BUTTON_HEIGHT * 2 + BUTTON_ROW_PAD * 1 + 20 * hasFleetCapacity;
+	// Reserve one extra row for the free hangar livery dock button.
+	return 50 + BUTTON_HEIGHT * 3 + BUTTON_ROW_PAD * 2 + 20 * hasFleetCapacity;
 }
 
 
@@ -245,6 +247,12 @@ void ShipyardPanel::DrawButtons()
 	// Clear the buttonZones, they will be populated again as buttons are drawn.
 	buttonZones.clear();
 
+	// Row 0 (free hangar livery dock)
+	DrawButton("涂装",
+		Rectangle(Point(buttonCenterX, rowBaseY + rowOffsetY * -1),
+			Point(BUTTON_WIDTH * 3 + BUTTON_COL_PAD * 2, BUTTON_HEIGHT)),
+		!player.Ships().empty(), hoverButton == 'v', 'v');
+
 	// Row 1
 	DrawButton("_Buy",
 		Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 0), buttonSize),
@@ -318,6 +326,20 @@ ShopPanel::TransactionResult ShipyardPanel::HandleShortcuts(SDL_Keycode key)
 		// Sell selected ships and outfits.
 		if(playerShip)
 			Sell(false);
+	}
+	else if(key == 'v' && !player.Ships().empty())
+	{
+		shared_ptr<Ship> target = player.FlagshipPtr();
+		if(playerShip)
+			for(const auto &s : player.Ships())
+				if(s.get() == playerShip)
+				{
+					target = s;
+					break;
+				}
+		if(!target && !player.Ships().empty())
+			target = player.Ships().front();
+		GetUI().Push(new LiveryPanel(player, target));
 	}
 	else if(key == 'r' || key == 'u')
 	{

@@ -16,6 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "PlayerInfo.h"
 
 #include "AI.h"
+#include "AegisPlatinum.h"
 #include "audio/Audio.h"
 #include "Conversation.h"
 #include "ConversationPanel.h"
@@ -4905,6 +4906,14 @@ void PlayerInfo::RefreshAvailableJobs()
 
 
 
+void PlayerInfo::PrependAvailableJob(Mission &&mission)
+{
+	mission.RecalculateTrackedSystems();
+	availableJobs.push_front(std::move(mission));
+}
+
+
+
 // Updates each mission upon landing, to perform landing actions (Stopover,
 // Visit, Complete, Fail), and remove now-complete or now-failed missions.
 void PlayerInfo::StepMissions(UI &ui)
@@ -5732,7 +5741,14 @@ void PlayerInfo::DoAccounting()
 
 	// Have the player pay salaries, mortgages, etc. and print a message that
 	// summarizes the payments that were made.
-	string message = accounts.Step(assets, Salaries(), balance.maintenanceCosts);
+	bool moratoriumActive = AegisPlatinum::MoratoriumDays(*this) > 0;
+	int moratoriumLeft = moratoriumActive ? AegisPlatinum::ConsumeMoratoriumDay(*this) : 0;
+	string message = accounts.Step(assets, Salaries(), balance.maintenanceCosts, moratoriumActive);
+	if(moratoriumActive)
+	{
+		string note = "星穹白金私人银行家：债务冻结宽限生效（余 " + to_string(moratoriumLeft) + " 日）。";
+		message = message.empty() ? note : (message + " " + note);
+	}
 	if(!message.empty())
 		Messages::Add({message, GameData::MessageCategories().Get("force log")});
 }

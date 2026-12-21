@@ -112,6 +112,16 @@ interface "planet"
 		align right
 		pad 10 0
 
+	visible
+	sprite "ui/planet dialog button"
+		center 280 189
+	button g "深空情报"
+		center 280 189
+		dimensions 140 40
+		size 18
+		align right
+		pad 10 0
+
 overwrite
 interface "planet (small screen)"
 	image "land"
@@ -221,6 +231,16 @@ interface "planet (small screen)"
 		center 280 129
 	button d "离港[_D]"
 		center 280 129
+		dimensions 140 40
+		size 18
+		align right
+		pad 10 0
+
+	visible
+	sprite "ui/planet dialog button"
+		center 280 189
+	button g "深空情报"
+		center 280 189
 		dimensions 140 40
 		size 18
 		align right
@@ -669,6 +689,14 @@ interface "bank"
 		center -60 -46
 		dimensions 480 1
 
+	visible if "has bank moratorium"
+	active
+	sprite "ui/dialog cancel"
+		center 40 214
+	button m "债务冻结"
+		center 40 214
+		dimensions 90 40
+	visible
 	active if "can pay"
 	sprite "ui/dialog cancel"
 		center 140 214
@@ -685,6 +713,14 @@ interface "bank (small screen)"
 		center -60 -46
 		dimensions 480 1
 
+	visible if "has bank moratorium"
+	active
+	sprite "ui/dialog cancel"
+		center 40 214
+	button m "债务冻结"
+		center 40 214
+		dimensions 90 40
+	visible
 	active if "can pay"
 	sprite "ui/dialog cancel"
 		center 140 214

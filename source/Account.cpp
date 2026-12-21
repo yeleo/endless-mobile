@@ -162,7 +162,7 @@ void Account::PayExtra(int mortgage, int64_t amount)
 
 
 // Step forward one day, and return a string summarizing payments made.
-string Account::Step(int64_t assets, int64_t salaries, int64_t maintenance)
+string Account::Step(int64_t assets, int64_t salaries, int64_t maintenance, bool moratoriumActive)
 {
 	ostringstream out;
 
@@ -221,6 +221,11 @@ string Account::Step(int64_t assets, int64_t salaries, int64_t maintenance)
 	int64_t debtPaid = 0;
 	for(Mortgage &mortgage : mortgages)
 	{
+		if(moratoriumActive)
+		{
+			assets -= mortgage.Principal();
+			continue;
+		}
 		int64_t payment = mortgage.Payment();
 		if(payment > credits)
 		{
