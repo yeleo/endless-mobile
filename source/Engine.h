@@ -75,6 +75,8 @@ public:
 	void Place();
 	// Place NPCs spawned by a mission that offers when the player is not landed.
 	void Place(const std::list<NPC> &npcs, const std::shared_ptr<Ship> &flagship = nullptr);
+	// Insert a single pre-configured ship directly (used by memory-isolated TacticalDrill).
+	void AddShip(const std::shared_ptr<Ship> &ship);
 
 	// Wait for the previous calculations (if any) to be done.
 	void Wait();

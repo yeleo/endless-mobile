@@ -99,6 +99,8 @@ target_sources(EndlessSkyLib PRIVATE
 	DialogPanel.h
 	DialogSettings.cpp
 	DialogSettings.h
+	DrillResultPanel.cpp
+	DrillResultPanel.h
 	Dictionary.cpp
 	Dictionary.h
 	DistanceCalculationSettings.h
@@ -323,6 +325,8 @@ target_sources(EndlessSkyLib PRIVATE
 	Sale.h
 	SavedGame.cpp
 	SavedGame.h
+	ShareCodec.cpp
+	ShareCodec.h
 	ScanType.h
 	Screen.cpp
 	Screen.h
@@ -370,6 +374,8 @@ target_sources(EndlessSkyLib PRIVATE
 	Swizzle.h
 	System.cpp
 	System.h
+	TacticalDrill.cpp
+	TacticalDrill.h
 	SystemEntry.h
 	TableArea.cpp
 	TableArea.h

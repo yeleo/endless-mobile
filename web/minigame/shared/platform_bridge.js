@@ -532,6 +532,96 @@
       }
     }
 
+    function handleInviteQuery(queryObj) {
+      if (!queryObj) return;
+      let token = "";
+      if (typeof queryObj === "string") {
+        const m = queryObj.match(/(?:^|[?&])invite=([^&#]+)/);
+        if (m && m[1]) token = decodeURIComponent(m[1]);
+      } else if (typeof queryObj === "object" && queryObj.invite) {
+        token = String(queryObj.invite);
+      }
+      if (!token) return;
+      const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
+      if (g) g.__esPendingInviteToken = token;
+      if (g && g.Module && typeof g.Module._esOnShareInviteReceived === "function") {
+        try {
+          if (typeof g.Module.ccall === "function") {
+            g.Module.ccall("esOnShareInviteReceived", null, ["string"], [token]);
+          }
+          g.__esPendingInviteToken = "";
+        } catch (_) {}
+      }
+    }
+
+    function flushPendingInvite() {
+      const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
+      if (!g || !g.__esPendingInviteToken) return;
+      if (g.Module && typeof g.Module.ccall === "function" && typeof g.Module._esOnShareInviteReceived === "function") {
+        const token = g.__esPendingInviteToken;
+        g.__esPendingInviteToken = "";
+        try {
+          g.Module.ccall("esOnShareInviteReceived", null, ["string"], [token]);
+        } catch (_) {}
+      }
+    }
+
+    function shareChallenge(title, query, imageUrl) {
+      const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
+      const safeTitle = String(title || "沧茫星穹 · 星港战术演习");
+      const safeQuery = String(query || "");
+      const safeImg = String(imageUrl || "");
+      if (sdk && typeof sdk.shareAppMessage === "function") {
+        try {
+          sdk.shareAppMessage({ title: safeTitle, query: safeQuery, imageUrl: safeImg });
+        } catch (_) {}
+        if (g) g.__esLastShare = { platform: runtime.platform, title: safeTitle, query: safeQuery, imageUrl: safeImg };
+        return true;
+      }
+      // Web fallback: construct shareable URL with ?invite=... and copy to clipboard.
+      let shareUrl = "";
+      try {
+        if (typeof location !== "undefined" && location.href) {
+          const base = location.href.split("?")[0].split("#")[0];
+          shareUrl = safeQuery ? (base + "?" + safeQuery) : base;
+        }
+      } catch (_) {}
+      if (g) g.__esLastShare = { platform: "web", title: safeTitle, query: safeQuery, imageUrl: safeImg, url: shareUrl };
+      try {
+        if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function" && shareUrl) {
+          navigator.clipboard.writeText(shareUrl).catch(() => {});
+        }
+      } catch (_) {}
+      return true;
+    }
+
+    // Wire launch & onShow invite capture + global hooks.
+    {
+      const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
+      if (g) {
+        g.__esShareChallenge = shareChallenge;
+        g.__esReceiveShareInvite = (token) => handleInviteQuery({ invite: token });
+        g.__esFlushPendingInvite = flushPendingInvite;
+      }
+      if (sdk) {
+        if (typeof sdk.getLaunchOptionsSync === "function") {
+          try {
+            const opts = sdk.getLaunchOptionsSync();
+            if (opts && opts.query) handleInviteQuery(opts.query);
+          } catch (_) {}
+        }
+        if (typeof sdk.onShow === "function") {
+          try {
+            sdk.onShow((res) => {
+              if (res && res.query) handleInviteQuery(res.query);
+            });
+          } catch (_) {}
+        }
+      } else if (typeof location !== "undefined" && location.search) {
+        handleInviteQuery(location.search);
+      }
+    }
+
     return {
       platform: runtime.platform,
       adSlotNames: AD_SLOT_NAMES,
@@ -544,6 +634,8 @@
       openTextInput,
       isAdAvailable,
       showRewardedAd,
+      shareChallenge,
+      flushPendingInvite,
       instantiateWasm,
       getSystemInfo,
       createCanvas,

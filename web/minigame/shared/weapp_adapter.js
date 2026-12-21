@@ -41,24 +41,30 @@
     else if (typeof TTWebAssembly !== 'undefined') g.WebAssembly = TTWebAssembly;
   }
 
-  // 3. Minimal event target mixin
+  // 3. Minimal pure-JS event target mixin (Map-backed, avoids cross-context EventTarget checks)
   function createEventTarget() {
-    var listeners = Object.create(null);
+    var listeners = new Map();
     return {
       addEventListener: function (type, fn) {
         if (typeof fn !== 'function') return;
-        if (!listeners[type]) listeners[type] = [];
-        if (listeners[type].indexOf(fn) === -1) listeners[type].push(fn);
+        var key = String(type);
+        var list = listeners.get(key);
+        if (!list) {
+          list = [];
+          listeners.set(key, list);
+        }
+        if (list.indexOf(fn) === -1) list.push(fn);
       },
       removeEventListener: function (type, fn) {
-        var list = listeners[type];
+        var key = String(type);
+        var list = listeners.get(key);
         if (!list) return;
         var idx = list.indexOf(fn);
         if (idx >= 0) list.splice(idx, 1);
       },
       dispatchEvent: function (evt) {
         if (!evt || !evt.type) return true;
-        var list = listeners[evt.type];
+        var list = listeners.get(String(evt.type));
         if (!list || list.length === 0) return true;
         if (typeof evt.preventDefault !== 'function') {
           try { Object.defineProperty(evt, 'preventDefault', { value: function () {}, configurable: true, writable: true }); } catch (_) {}
@@ -79,6 +85,24 @@
         return true;
       }
     };
+  }
+
+  function forceEventTarget(obj, et) {
+    var methods = ['addEventListener', 'removeEventListener', 'dispatchEvent'];
+    for (var i = 0; i < methods.length; i++) {
+      var name = methods[i];
+      var fn = et[name];
+      try {
+        Object.defineProperty(obj, name, {
+          value: fn,
+          writable: true,
+          configurable: true,
+          enumerable: false
+        });
+      } catch (_) {
+        try { obj[name] = fn; } catch (__) {}
+      }
+    }
   }
 
   // 4. Viewport & SafeArea info
@@ -180,16 +204,22 @@
 
   // 5. Patch main screen canvas
   var winEvents = createEventTarget();
-  g.addEventListener = g.addEventListener || winEvents.addEventListener;
-  g.removeEventListener = g.removeEventListener || winEvents.removeEventListener;
-  g.dispatchEvent = g.dispatchEvent || winEvents.dispatchEvent;
+  forceEventTarget(g, winEvents);
 
   function patchCanvas(c, isMain) {
     if (!c) return c;
     var et = createEventTarget();
-    if (typeof c.addEventListener !== 'function') c.addEventListener = et.addEventListener;
-    if (typeof c.removeEventListener !== 'function') c.removeEventListener = et.removeEventListener;
-    if (typeof c.dispatchEvent !== 'function') c.dispatchEvent = et.dispatchEvent;
+    if (isMain) {
+      // Completely hijack mainCanvas event methods with a pure-JS registry so
+      // cross-context Event instances never hit native HTMLCanvasElement.dispatchEvent
+      // (fixes Mac 21-inch TypeError: parameter 1 is not of type 'Event') and avoid
+      // conflicting with desktop simulator native DOM mouse events.
+      forceEventTarget(c, et);
+    } else {
+      if (typeof c.addEventListener !== 'function') c.addEventListener = et.addEventListener;
+      if (typeof c.removeEventListener !== 'function') c.removeEventListener = et.removeEventListener;
+      if (typeof c.dispatchEvent !== 'function') c.dispatchEvent = et.dispatchEvent;
+    }
     if (typeof c.focus !== 'function') c.focus = function () {};
     if (typeof c.blur !== 'function') c.blur = function () {};
     if (typeof c.setAttribute !== 'function') c.setAttribute = function () {};
@@ -483,9 +513,7 @@
       }, false);
     }
     var docFallbackEvents = createEventTarget();
-    if (typeof g.document.addEventListener !== 'function') safeSet(g.document, 'addEventListener', docFallbackEvents.addEventListener, false);
-    if (typeof g.document.removeEventListener !== 'function') safeSet(g.document, 'removeEventListener', docFallbackEvents.removeEventListener, false);
-    if (typeof g.document.dispatchEvent !== 'function') safeSet(g.document, 'dispatchEvent', docFallbackEvents.dispatchEvent, false);
+    forceEventTarget(g.document, docFallbackEvents);
     if (typeof g.document.exitFullscreen !== 'function') safeSet(g.document, 'exitFullscreen', function () { return Promise.resolve(); }, false);
     if (typeof g.document.exitPointerLock !== 'function') safeSet(g.document, 'exitPointerLock', function () {}, false);
     safeSet(g.document, 'title', '', false);

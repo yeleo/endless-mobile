@@ -36,8 +36,11 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "PlayerInfo.h"
 #include "Point.h"
 #include "Screen.h"
+#include "ShareCodec.h"
 #include "Ship.h"
 #include "ShipNameDialogPanel.h"
+#include "Swizzle.h"
+#include "TacticalDrill.h"
 #include "image/Sprite.h"
 #include "image/SpriteSet.h"
 #include "shader/SpriteShader.h"
@@ -249,12 +252,18 @@ void ShipyardPanel::DrawButtons()
 	// Clear the buttonZones, they will be populated again as buttons are drawn.
 	buttonZones.clear();
 
-	// Row 0 (hangar livery dock)
+	// Row 0 (hangar livery dock & memory-isolated tactical drill)
+	const double row0TotalW = BUTTON_WIDTH * 3 + BUTTON_COL_PAD * 2;
+	const double row0HalfW = (row0TotalW - BUTTON_COL_PAD) * 0.5;
 	const string liveryLabel = (InputMode::Current() == InputMode::KEYBOARD_MOUSE) ? "涂装[V]" : "涂装";
 	DrawButton(liveryLabel,
-		Rectangle(Point(buttonCenterX, rowBaseY + rowOffsetY * -1),
-			Point(BUTTON_WIDTH * 3 + BUTTON_COL_PAD * 2, BUTTON_HEIGHT)),
+		Rectangle(Point(buttonCenterX - (row0HalfW + BUTTON_COL_PAD) * 0.5, rowBaseY + rowOffsetY * -1),
+			Point(row0HalfW, BUTTON_HEIGHT)),
 		!player.Ships().empty(), hoverButton == 'v', 'v');
+	DrawButton("战术演习",
+		Rectangle(Point(buttonCenterX + (row0HalfW + BUTTON_COL_PAD) * 0.5, rowBaseY + rowOffsetY * -1),
+			Point(row0HalfW, BUTTON_HEIGHT)),
+		!player.Ships().empty(), hoverButton == 't', 't');
 
 	// Row 1
 	DrawButton("_Buy",
@@ -343,6 +352,32 @@ ShopPanel::TransactionResult ShipyardPanel::HandleShortcuts(SDL_Keycode key)
 		if(!target && !player.Ships().empty())
 			target = player.Ships().front();
 		GetUI().Push(new LiveryPanel(player, target));
+	}
+	else if(key == 't' && !player.Ships().empty())
+	{
+		shared_ptr<Ship> target = player.FlagshipPtr();
+		if(playerShip)
+			for(const auto &s : player.Ships())
+				if(s.get() == playerShip)
+				{
+					target = s;
+					break;
+				}
+		if(!target && !player.Ships().empty())
+			target = player.Ships().front();
+		SharePayload p;
+		p.mode = "trial";
+		p.shipName = target ? target->TrueModelName() : "Sparrow";
+		if(target && target->CustomSwizzle())
+		{
+			const string &tn = target->CustomSwizzle()->TrueName();
+			try { p.swizzle = max(0, min(28, stoi(tn))); } catch(...) { p.swizzle = 0; }
+		}
+		p.seed = static_cast<uint32_t>(day * 2654435761u + 0x12345u);
+		if(player.IsLoaded())
+			p.captainName = CjkDisplay::FormatPilotName(player.FirstName(), player.LastName());
+		p.giftId = ShareCodec::GenerateGiftId(p.seed);
+		GetUI().Push(new TacticalDrillPanel(player, GetUI(), p, target, false));
 	}
 	else if(key == 'r' || key == 'u')
 	{

@@ -22,8 +22,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "PlayerInfo.h"
 #include "Point.h"
 #include "Screen.h"
+#include "ShareCodec.h"
 #include "Ship.h"
 #include "Swizzle.h"
+#include "TacticalDrill.h"
 #include "UI.h"
 #include "image/Sprite.h"
 #include "image/SpriteSet.h"
@@ -278,8 +280,8 @@ void LiveryPanel::Draw()
 	const Sprite *wideBtn = SpriteSet::Get("ui/wide button");
 	double btnY = frame.Bottom() - 26.;
 	double btnH = 30.;
-	double btnW = min(136., (panelW - 40. - 36.) / 4.);
-	double btnGap = 12.;
+	double btnGap = 10.;
+	double btnW = min(124., (panelW - 40. - btnGap * 4.) / 5.);
 	double rightEdge = frame.Right() - 20.;
 
 	auto drawBtn = [&](const string &label, double cx, int action, bool accent) {
@@ -318,13 +320,26 @@ void LiveryPanel::Draw()
 				ResetDefault();
 			else if(action == 4)
 				GetUI().Pop(this);
+			else if(action == 5)
+			{
+				SharePayload p;
+				p.mode = "trial";
+				p.shipName = targetShip ? targetShip->TrueModelName() : "Sparrow";
+				p.swizzle = selectedSwizzle;
+				p.seed = static_cast<uint32_t>((selectedSwizzle + 1) * 0x9e3779b9u);
+				if(player.IsLoaded())
+					p.captainName = CjkDisplay::FormatPilotName(player.FirstName(), player.LastName());
+				p.giftId = ShareCodec::GenerateGiftId(p.seed);
+				GetUI().Push(new TacticalDrillPanel(player, GetUI(), p, targetShip, false));
+			}
 		});
 	};
 
 	drawBtn("返回", rightEdge - btnW * 0.5, 4, false);
 	drawBtn("恢复默认", rightEdge - btnW * 1.5 - btnGap, 3, false);
 	drawBtn("应用至全舰队", rightEdge - btnW * 2.5 - btnGap * 2, 2, false);
-	drawBtn("应用至本舰", rightEdge - btnW * 3.5 - btnGap * 3, 1, true);
+	drawBtn("战术演习", rightEdge - btnW * 3.5 - btnGap * 3, 5, false);
+	drawBtn("应用至本舰", rightEdge - btnW * 4.5 - btnGap * 4, 1, true);
 }
 
 
@@ -379,6 +394,18 @@ bool LiveryPanel::Click(int x, int y, MouseButton button, int clicks)
 			ResetDefault();
 		else if(z.action == 4)
 			GetUI().Pop(this);
+		else if(z.action == 5)
+		{
+			SharePayload p;
+			p.mode = "trial";
+			p.shipName = targetShip ? targetShip->TrueModelName() : "Sparrow";
+			p.swizzle = selectedSwizzle;
+			p.seed = static_cast<uint32_t>((selectedSwizzle + 1) * 0x9e3779b9u);
+			if(player.IsLoaded())
+				p.captainName = CjkDisplay::FormatPilotName(player.FirstName(), player.LastName());
+			p.giftId = ShareCodec::GenerateGiftId(p.seed);
+			GetUI().Push(new TacticalDrillPanel(player, GetUI(), p, targetShip, false));
+		}
 		return true;
 	}
 	return true;

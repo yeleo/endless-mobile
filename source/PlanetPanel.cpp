@@ -33,6 +33,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "IntelPanel.h"
 #include "Interface.h"
 #include "MapDetailPanel.h"
+#include "Files.h"
+#include "Messages.h"
 #include "MessageLogPanel.h"
 #include "MissionPanel.h"
 #include "OutfitterPanel.h"
@@ -43,6 +45,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Port.h"
 #include "Preferences.h"
 #include "Screen.h"
+#include "ShareCodec.h"
 #include "Ship.h"
 #include "ShipyardPanel.h"
 #include "Shop.h"
@@ -136,6 +139,18 @@ void PlanetPanel::Step()
 		{
 			hasOutfitter = true;
 			outfitterStock.Add(shop->Stock());
+		}
+
+		// One-way newbie supply voucher from a friend's invite card (strictly one-time).
+		// NO reward is ever given to the sharer.
+		if(ShareCodec::HasPendingGiftClaim() && player.Conditions().Get("invite gift claimed") == 0)
+		{
+			ShareCodec::ConsumePendingGiftClaim();
+			player.Accounts().AddCredits(25000);
+			player.Conditions()["invite gift claimed"] = 1;
+			player.Save();
+			Files::SyncSaves();
+			GetUI().Push(DialogPanel::Info("新手启航补给：已收到好友转交的 25,000 信用点启动补给。"));
 		}
 	}
 	// Load the thumbnails of all outfits and ships that the player could see while landed here

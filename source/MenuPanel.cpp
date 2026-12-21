@@ -19,6 +19,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Command.h"
 #include "Files.h"
 #include "text/DisplayLabel.h"
+#include "text/DisplayText.h"
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
@@ -36,14 +37,26 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Point.h"
 #include "PreferencesPanel.h"
 #include "SavedGame.h"
+#include "Screen.h"
+#include "ShareCodec.h"
 #include "Ship.h"
+#include "shader/FillShader.h"
+#include "shader/SpriteShader.h"
 #include "shader/StarField.h"
 #include "StartConditionsPanel.h"
 #include "System.h"
+#include "TacticalDrill.h"
+#include "image/Sprite.h"
+#include "image/SpriteSet.h"
+#include "text/Alignment.h"
+#include "text/Truncate.h"
 #include "UI.h"
 
 #ifdef __ANDROID__
 #include "AndroidFile.h"
+#endif
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
 #endif
 
 #include "opengl.h"
@@ -122,6 +135,17 @@ MenuPanel::~MenuPanel()
 
 void MenuPanel::Step()
 {
+#ifdef __EMSCRIPTEN__
+	if(!ShareCodec::HasPendingInvite())
+	{
+		EM_ASM({
+			var g = typeof globalThis !== 'undefined' ? globalThis : window;
+			if (g && typeof g.__esFlushPendingInvite === 'function') {
+				g.__esFlushPendingInvite();
+			}
+		});
+	}
+#endif
 	if(Preferences::Has("Animate main menu background"))
 	{
 		GameData::StepBackground(Point(xSpeed, yAmplitude * sin(animation * TO_RAD)));
@@ -190,6 +214,111 @@ void MenuPanel::Draw()
 
 	if(!credits.empty())
 		DrawCredits();
+
+	// Native dark-starship invite modal when launched/resumed with ?invite=...
+	if(ShareCodec::HasPendingInvite() && GetUI().IsTop(this))
+	{
+		const SharePayload &inv = ShareCodec::PeekPendingInvite();
+		const Font &titleFont = FontSet::Get(18);
+		const Font &font = FontSet::Get(14);
+		const Color &bright = *GameData::Colors().Get("bright");
+		const Color &medium = *GameData::Colors().Get("medium");
+		const Color &dim = *GameData::Colors().Get("dim");
+		const Color &bg = *GameData::Colors().Get("panel background");
+		const Color &border = *GameData::Colors().Get("panel outline");
+		const Color &hairline = *GameData::Colors().Get("logbook line");
+		const Color activeOutline(0.75f, 0.75f, 0.75f, 1.f);
+		const Color btnBase(0.08f, 0.08f, 0.08f, 1.f);
+		const Color btnAccent(0.14f, 0.14f, 0.14f, 1.f);
+
+		FillShader::Fill(Point(0., 0.), Point(Screen::Width(), Screen::Height()), Color(0.f, 0.f, 0.f, 0.65f));
+
+		const double safeLeft = Screen::SafeLeft();
+		const double safeRight = Screen::SafeRight();
+		const double safeTop = max(Screen::SafeTop(), Screen::CapsuleAvoidTop());
+		const double safeBottom = Screen::SafeBottom();
+		const double availW = max(320., Screen::Width() - safeLeft - safeRight - 32.);
+		const double availH = max(200., Screen::Height() - safeTop - safeBottom - 24.);
+		const double modalW = min(500., availW);
+		const double modalH = min(230., availH);
+		const Point center(
+			Screen::Left() + safeLeft + 16. + availW * 0.5,
+			Screen::Top() + safeTop + 12. + availH * 0.5);
+		const Rectangle frame(center, Point(modalW, modalH));
+
+		FillShader::Fill(frame, bg);
+		FillShader::Fill(Point(center.X(), frame.Top()), Point(modalW, 1.), border);
+		FillShader::Fill(Point(center.X(), frame.Bottom()), Point(modalW, 1.), border);
+		FillShader::Fill(Point(frame.Left(), center.Y()), Point(1., modalH), border);
+		FillShader::Fill(Point(frame.Right(), center.Y()), Point(1., modalH), border);
+
+		const string captain = inv.captainName.empty() ? "星际舰长" : inv.captainName;
+		const string shipLabel = CjkDisplay::ObjectLabel("ship", inv.shipName);
+		titleFont.Draw({"星港战术演习 · 登舰邀约", {static_cast<int>(modalW - 36.), Alignment::CENTER}},
+			Point(frame.Left() + 18., frame.Top() + 18.), bright);
+		FillShader::Fill(Point(center.X(), frame.Top() + 48.), Point(modalW - 36., 1.), hairline);
+
+		font.Draw({"舰长【" + captain + "】邀你试驾旗舰【" + shipLabel + "】",
+			{static_cast<int>(modalW - 40.), Alignment::CENTER, Truncate::MIDDLE}},
+			Point(frame.Left() + 20., frame.Top() + 68.), bright);
+		if(inv.timeTenths > 0)
+			font.Draw({"目标清剿纪录：" + ShareCodec::FormatTenths(inv.timeTenths) + "（含涂装 #" + to_string(inv.swizzle) + "）",
+				{static_cast<int>(modalW - 40.), Alignment::CENTER}},
+				Point(frame.Left() + 20., frame.Top() + 98.), medium);
+		else
+			font.Draw({"演习配置：涂装 #" + to_string(inv.swizzle) + "（不影响正式存档）",
+				{static_cast<int>(modalW - 40.), Alignment::CENTER}},
+				Point(frame.Left() + 20., frame.Top() + 98.), medium);
+		if(!inv.giftId.empty())
+			font.Draw({"正式启航可领取一次性 25,000 信用点新手启航补给",
+				{static_cast<int>(modalW - 40.), Alignment::CENTER}},
+				Point(frame.Left() + 20., frame.Top() + 124.), dim);
+
+		FillShader::Fill(Point(center.X(), frame.Bottom() - 60.), Point(modalW - 36., 1.), hairline);
+		const Sprite *wideBtn = SpriteSet::Get("ui/wide button");
+		const double btnY = frame.Bottom() - 30.;
+		const double btnH = 34.;
+		const double gap = 16.;
+		const double btnW = min(180., (modalW - 40. - gap) * 0.5);
+
+		auto drawBtn = [&](const string &label, double cx, bool accent, function<void()> onClick) {
+			Rectangle r(Point(cx, btnY), Point(btnW, btnH));
+			if(wideBtn && wideBtn->IsLoaded() && wideBtn->Width() > 20.f && wideBtn->Height() > 20.f)
+			{
+				float innerW = max(1.f, wideBtn->Width() - 20.f);
+				float innerH = max(1.f, wideBtn->Height() - 20.f);
+				float zoom = min(static_cast<float>(btnW) / innerW, static_cast<float>(btnH) / innerH);
+				SpriteShader::Draw(wideBtn, Point(cx, btnY), zoom);
+				if(accent)
+				{
+					FillShader::Fill(Point(cx, r.Top()), Point(btnW, 1.), activeOutline);
+					FillShader::Fill(Point(cx, r.Bottom()), Point(btnW, 1.), activeOutline);
+				}
+			}
+			else
+			{
+				const Color &edge = accent ? activeOutline : border;
+				FillShader::Fill(r, accent ? btnAccent : btnBase);
+				FillShader::Fill(Point(cx, r.Top()), Point(btnW, 1.), edge);
+				FillShader::Fill(Point(cx, r.Bottom()), Point(btnW, 1.), edge);
+				FillShader::Fill(Point(r.Left(), btnY), Point(1., btnH), edge);
+				FillShader::Fill(Point(r.Right(), btnY), Point(1., btnH), edge);
+			}
+			font.Draw({label, {static_cast<int>(btnW - 8.), Alignment::CENTER}},
+				Point(r.Left() + 4., btnY - 8.), accent ? bright : medium);
+			AddZone(r, std::move(onClick));
+		};
+
+		drawBtn("立刻登舰试驾", center.X() - (btnW + gap) * 0.5, true, [this]() {
+			SharePayload p = ShareCodec::ConsumePendingInvite();
+			if(!p.giftId.empty())
+				ShareCodec::SetPendingGiftClaim(p.giftId);
+			GetUI().Push(new TacticalDrillPanel(player, gamePanels, p, nullptr, true));
+		});
+		drawBtn("暂不试驾", center.X() + (btnW + gap) * 0.5, false, []() {
+			ShareCodec::ClearPendingInvite();
+		});
+	}
 }
 
 

@@ -81,6 +81,9 @@ private:
 	// Handle mouse click on the "ok," "done," or a conversation choice.
 	void ClickName(int side);
 	void ClickChoice(int index);
+	bool UseSingleBoxNaming() const;
+	void SubmitSingleBoxName();
+	void PickRandomPilotName();
 	// Given an index into the list of displayed choices (i.e. not including
 	// conditionally-skipped choices), return its "raw index" in the
 	// conversation (i.e. including conditionally-skipped choices)
@@ -147,6 +150,8 @@ private:
 	// Text entry fields for changing the player's name.
 	std::string firstName;
 	std::string lastName;
+	std::string fullName;
+	bool randomNameSelected = false;
 	// Text substitutions (player's name, and ship name).
 	std::map<std::string, std::string> subs;
 

@@ -110,6 +110,13 @@ function createMockWx(userDataPath) {
         width: 1280,
         height: 720,
         getContext: () => ({}),
+        // Simulate Mac 21-inch cross-context HTMLCanvasElement whose native dispatchEvent
+        // rejects sub-context Event instances with TypeError.
+        addEventListener() {},
+        removeEventListener() {},
+        dispatchEvent() {
+          throw new TypeError("Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.");
+        },
       }),
       onTouchStart: (fn) => { touchHandlers.start = fn; },
       onTouchMove: (fn) => { touchHandlers.move = fn; },
@@ -147,6 +154,7 @@ function createMockWx(userDataPath) {
       onWindowResize: (fn) => { resizeHandler = fn; },
     },
     triggerTouchStart: (e) => { if (touchHandlers.start) touchHandlers.start(e); },
+    triggerTouchEnd: (e) => { if (touchHandlers.end) touchHandlers.end(e); },
     triggerKbComplete: (val) => { if (kbCompleteHandler) kbCompleteHandler({ value: val }); },
     triggerHide: () => { if (hideHandler) hideHandler(); },
     triggerShow: () => { if (showHandler) showHandler(); },
@@ -344,6 +352,29 @@ async function run() {
     } else {
       console.log('[INFO] 9. core.tar not yet rebuilt with /intel_guides.txt (will verify after bundle rebuild)');
     }
+
+    // 10. Cross-context dispatchEvent protection (Mac 21-inch simulation)
+    let touchStartCount = 0;
+    let touchEndCount = 0;
+    let touchErrorCount = 0;
+    const origWarn = console.warn;
+    console.warn = (...args) => {
+      if (args.join(' ').includes('touch dispatch error')) touchErrorCount++;
+      origWarn(...args);
+    };
+    const onStart = () => { touchStartCount++; };
+    const onEnd = () => { touchEndCount++; };
+    sandbox.__esMainCanvas.addEventListener('touchstart', onStart);
+    sandbox.__esMainCanvas.addEventListener('touchend', onEnd);
+    mockWx.triggerTouchStart({ touches: [{ identifier: 42, clientX: 100, clientY: 100 }], changedTouches: [{ identifier: 42, clientX: 100, clientY: 100 }] });
+    mockWx.triggerTouchEnd({ touches: [], changedTouches: [{ identifier: 42, clientX: 100, clientY: 100 }] });
+    sandbox.__esMainCanvas.removeEventListener('touchstart', onStart);
+    sandbox.__esMainCanvas.removeEventListener('touchend', onEnd);
+    console.warn = origWarn;
+    assert.equal(touchErrorCount, 0, 'Expected 0 touch dispatch errors on cross-context mainCanvas');
+    assert.equal(touchStartCount, 1, 'Expected touchstart listener to fire via pure-JS registry');
+    assert.equal(touchEndCount, 1, 'Expected touchend listener to fire via pure-JS registry');
+    console.log('[PASS] 10. Cross-context dispatchEvent bypass verified (0 TypeError, touchstart/touchend fired)');
 
     console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');
   } finally {

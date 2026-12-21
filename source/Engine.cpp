@@ -373,6 +373,14 @@ void Engine::Place()
 // Add NPC ships to the known ships. These may have been freshly instantiated
 // from an accepted assisting/boarding mission, or from existing missions when
 // the player departs a planet.
+void Engine::AddShip(const shared_ptr<Ship> &ship)
+{
+	if(ship)
+		ships.push_back(ship);
+}
+
+
+
 void Engine::Place(const list<NPC> &npcs, const shared_ptr<Ship> &flagship)
 {
 	for(const NPC &npc : npcs)

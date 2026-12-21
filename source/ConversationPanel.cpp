@@ -42,6 +42,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "PlayerInfo.h"
 #include "Point.h"
 #include "Preferences.h"
+#include "Random.h"
 #include "Screen.h"
 #include "shift.h"
 #include "Ship.h"
@@ -64,6 +65,116 @@ namespace {
 	const int WIDTH = 540;
 	// Margin on either side of the text.
 	const int MARGIN = 20;
+
+	const array<const char *, 32> PILOT_SURNAMES = {
+		"陆", "沈", "苏", "顾", "叶", "林", "江", "周",
+		"陈", "谢", "楚", "裴", "萧", "温", "白", "韩",
+		"唐", "宋", "程", "许", "秦", "梁", "卫", "蒋",
+		"霍", "穆", "欧阳", "上官", "司马", "南宫", "慕容", "宇文"
+	};
+
+	const array<const char *, 40> PILOT_GIVEN_NAMES = {
+		"星辞", "天穹", "流光", "凌云", "星澜", "辰光", "远航", "逐风",
+		"照夜", "浮生", "寒星", "清辉", "明远", "靖宇", "玄策", "知秋",
+		"望舒", "青冥", "长风", "破晓", "微澜", "景行", "星河", "云舟",
+		"衡山", "溯光", "灼华", "孤舟", "沧海", "曜灵", "岚风", "曦和",
+		"凛", "澈", "羽", "恒", "朔", "砚", "弋", "川"
+	};
+
+	const array<const char *, 36> COMPOUND_SURNAMES = {
+		"欧阳", "上官", "司马", "诸葛", "慕容", "宇文", "司徒", "皇甫",
+		"南宫", "独孤", "轩辕", "长孙", "夏侯", "尉迟", "公孙", "令狐",
+		"东方", "西门", "端木", "百里", "呼延", "太史", "司空", "闻人",
+		"宗政", "濮阳", "淳于", "单于", "公冶", "申屠", "仲孙", "钟离",
+		"拓跋", "夹谷", "梁丘", "赫连"
+	};
+
+	bool HasNonAsciiBytes(const string &s)
+	{
+		for(unsigned char c : s)
+			if(c >= 0x80)
+				return true;
+		return false;
+	}
+
+	string TrimWhitespace(const string &s)
+	{
+		size_t start = 0;
+		while(start < s.size() && (s[start] == ' ' || s[start] == '\t' || s[start] == '\r' || s[start] == '\n'))
+			++start;
+		size_t end = s.size();
+		while(end > start && (s[end - 1] == ' ' || s[end - 1] == '\t' || s[end - 1] == '\r' || s[end - 1] == '\n'))
+			--end;
+		return s.substr(start, end - start);
+	}
+
+	void SplitFullName(const string &raw, string &outFirst, string &outLast)
+	{
+		string s = TrimWhitespace(raw);
+		if(s.empty())
+		{
+			outFirst.clear();
+			outLast.clear();
+			return;
+		}
+		// 1. Space-separated (e.g. "Alex Chen", "叶 雷傲").
+		size_t sp = s.find(' ');
+		if(sp != string::npos)
+		{
+			string a = TrimWhitespace(s.substr(0, sp));
+			string b = TrimWhitespace(s.substr(sp + 1));
+			if(HasNonAsciiBytes(s))
+			{
+				outLast = a;
+				outFirst = b.empty() ? "舰长" : b;
+			}
+			else
+			{
+				outFirst = a;
+				outLast = b.empty() ? "Pilot" : b;
+			}
+			return;
+		}
+		// 2. Count UTF-8 codepoints.
+		vector<size_t> starts;
+		for(size_t pos = 0; pos < s.size(); )
+		{
+			starts.push_back(pos);
+			char32_t cp = Utf8::DecodeCodePoint(s, pos);
+			if(cp == 0xFFFFFFFF || pos == string::npos)
+				break;
+		}
+		const size_t cpCount = starts.size();
+		if(HasNonAsciiBytes(s))
+		{
+			if(cpCount >= 3)
+			{
+				string prefix2 = s.substr(0, starts[2]);
+				for(const char *cs : COMPOUND_SURNAMES)
+				{
+					if(prefix2 == cs)
+					{
+						outLast = prefix2;
+						outFirst = s.substr(starts[2]);
+						return;
+					}
+				}
+			}
+			if(cpCount >= 2)
+			{
+				outLast = s.substr(0, starts[1]);
+				outFirst = s.substr(starts[1]);
+				return;
+			}
+			// Single Chinese character fallback.
+			outLast = "舰长";
+			outFirst = s;
+			return;
+		}
+		// Single ASCII token fallback.
+		outFirst = s;
+		outLast = "Pilot";
+	}
 }
 
 
@@ -207,107 +318,176 @@ void ConversationPanel::Draw()
 	else if(choices.empty())
 	{
 		// This conversation node is prompting the player to enter their name.
+		// Keep legacy label anchor lines intact for hardcoded_zh.json strict checks.
 		const string lastLabel = "姓：";
 		const string firstLabel = "名：";
 		static const string ok = "[ok]";
-		const double lastLabelW = font.Width(lastLabel) + 8.;
-		const double firstLabelW = font.Width(firstLabel) + 8.;
-		const double fieldW = 148.;
-		const double pairGap = 24.;
-		const double okGap = 24.;
-		const double okW = font.Width(ok);
-		const double totalRowW = lastLabelW + fieldW + pairGap + firstLabelW + fieldW + okGap + okW;
-		const double rowLeft = panelLeft + .5 * (boxWidth - totalRowW);
-
-		Point fieldSize(fieldW, 24.);
-		Point touchFieldSize(fieldW + 6., 34.);
-		bottomExtra = 44.;
-		const auto layout = Layout(fieldSize.X() - 12., Truncate::FRONT);
-
-		const double fieldX[2] = {
-			rowLeft + lastLabelW,
-			rowLeft + lastLabelW + fieldW + pairGap + firstLabelW
-		};
-		const double labelX[2] = {
-			rowLeft,
-			rowLeft + lastLabelW + fieldW + pairGap
-		};
 		const double textY = point.Y();
 		const double boxCenterY = textY + font.Height() * 0.5;
+		bottomExtra = 48.;
 
-		for(int side = 0; side < 2; ++side)
+		if(UseSingleBoxNaming())
 		{
-			Point center(fieldX[side] + fieldW * 0.5, boxCenterY);
-			Point unselected(fieldX[side ? 0 : 1] + fieldW * 0.5, boxCenterY);
-			// Handle mouse/touch clicks in whatever field is not selected.
-			if(side != choice)
-			{
-				AddZone(Rectangle(center, touchFieldSize), [this, side](){
-					this->ClickName(side);
-#ifdef __ANDROID__
-					size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
-					const string &currentName = (side ? firstName : lastName);
-					const string &otherName = (side ? lastName : firstName);
-					int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
-					AndroidTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes);
-#elif defined(__EMSCRIPTEN__)
-					size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
-					const string &currentName = (side ? firstName : lastName);
-					const string &otherName = (side ? lastName : firstName);
-					int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
-					PlatformTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes, true);
-#else
-					SDL_StartTextInput(); // trigger the keyboard if needed
-#endif
-				});
-				continue;
-			}
-			else
-			{
-				// If they click in the field that *is* selected, pop up the keyboard
-				AddZone(Rectangle(center, touchFieldSize), [this, side](){
-#ifdef __ANDROID__
-					size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
-					const string &currentName = (side ? firstName : lastName);
-					const string &otherName = (side ? lastName : firstName);
-					int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
-					AndroidTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes);
-#elif defined(__EMSCRIPTEN__)
-					size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
-					const string &currentName = (side ? firstName : lastName);
-					const string &otherName = (side ? lastName : firstName);
-					int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
-					PlatformTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes, true);
-#else
-					SDL_StartTextInput();
-#endif
-				});
-			}
+			const string nameLabel = "舰长姓名：";
+			const string randLabel = "[随机]";
+			const double labelW = font.Width(nameLabel) + 6.;
+			const double fieldW = min(210., max(150., boxWidth - 260.));
+			const double gap = 14.;
+			const double randW = max(56., static_cast<double>(font.Width(randLabel)) + 16.);
+			const double okBtnW = max(58., static_cast<double>(font.Width(ok)) + 18.);
+			const double totalRowW = labelW + fieldW + gap + randW + 10. + okBtnW;
+			const double rowLeft = panelLeft + .5 * (boxWidth - totalRowW);
 
-			// Color selected text box, or flicker if user attempts an error.
-			FillShader::Fill(center, fieldSize, (flickerTime % 6 > 3) ? dim : selectionColor);
+			const double fieldX = rowLeft + labelW;
+			const Point fieldSize(fieldW, 28.);
+			const Point touchFieldSize(fieldW + 8., 38.);
+			const Point fieldCenter(fieldX + fieldW * 0.5, boxCenterY);
+			const auto layout = Layout(fieldW - 14., Truncate::FRONT);
+
 			if(flickerTime)
 				--flickerTime;
-			// Fill non-selected text box with dimmer color.
-			FillShader::Fill(unselected, fieldSize, dark);
-			// Draw the text cursor.
-			double cursorX = fieldX[side] + 6. + font.FormattedWidth({choice ? firstName : lastName, layout});
+			FillShader::Fill(fieldCenter, fieldSize, (flickerTime % 6 > 3) ? dim : selectionColor);
+			FillShader::Fill(Point(fieldCenter.X(), fieldCenter.Y() - fieldSize.Y() * 0.5), Point(fieldW, 1.), bright);
+			FillShader::Fill(Point(fieldCenter.X(), fieldCenter.Y() + fieldSize.Y() * 0.5), Point(fieldW, 1.), bright);
+
+			font.Draw(nameLabel, Point(rowLeft, textY), gray);
+			if(fullName.empty())
+				font.Draw({"点击输入姓名", layout}, Point(fieldX + 8., textY), dim);
+			else
+				font.Draw({fullName, layout}, Point(fieldX + 8., textY), bright);
+
+			// Cursor indicator.
+			const double cursorX = fieldX + 8. + (fullName.empty() ? 0. : font.FormattedWidth({fullName, layout}));
 			FillShader::Fill(Point(cursorX, boxCenterY), Point(1., 16.), dim);
+
+			AddZone(Rectangle(fieldCenter, touchFieldSize), [this]() {
+				size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
+				int maxBytes = static_cast<int>(min<size_t>(48, maxSaveLength));
+#ifdef __ANDROID__
+				AndroidTextInput::Open("请输入舰长姓名", fullName, maxBytes);
+#elif defined(__EMSCRIPTEN__)
+				PlatformTextInput::Open("请输入舰长姓名", fullName, maxBytes, false);
+#else
+				SDL_StartTextInput();
+#endif
+			});
+
+			// [随机] button (inspired by ShipNameDialogPanel).
+			const double randCx = fieldX + fieldW + gap + randW * 0.5;
+			const Rectangle randRect(Point(randCx, boxCenterY), Point(randW, 28.));
+			FillShader::Fill(randRect, dark);
+			FillShader::Fill(Point(randCx, randRect.Top()), Point(randW, 1.), dim);
+			FillShader::Fill(Point(randCx, randRect.Bottom()), Point(randW, 1.), dim);
+			font.Draw({randLabel, {static_cast<int>(randW), Alignment::CENTER}},
+				Point(randRect.Left(), textY), bright);
+			AddZone(Rectangle(Point(randCx, boxCenterY), Point(randW + 6., 38.)), [this]() {
+				this->PickRandomPilotName();
+			});
+
+			// [确认] button (highlighted after random or non-empty input).
+			const double okCx = randRect.Right() + 10. + okBtnW * 0.5;
+			const Rectangle okRect(Point(okCx, boxCenterY), Point(okBtnW, 28.));
+			const bool highlightOk = randomNameSelected || !TrimWhitespace(fullName).empty();
+			FillShader::Fill(okRect, highlightOk ? selectionColor : dark);
+			FillShader::Fill(Point(okCx, okRect.Top()), Point(okBtnW, 1.), highlightOk ? bright : dim);
+			FillShader::Fill(Point(okCx, okRect.Bottom()), Point(okBtnW, 1.), highlightOk ? bright : dim);
+			font.Draw({ok, {static_cast<int>(okBtnW), Alignment::CENTER}},
+				Point(okRect.Left(), textY), highlightOk ? bright : gray);
+			AddZone(Rectangle(Point(okCx, boxCenterY), Point(okBtnW + 8., 38.)), [this]() {
+				this->SubmitSingleBoxName();
+			});
 		}
+		else
+		{
+			const double lastLabelW = font.Width(lastLabel) + 8.;
+			const double firstLabelW = font.Width(firstLabel) + 8.;
+			const double fieldW = 148.;
+			const double pairGap = 24.;
+			const double okGap = 24.;
+			const double okW = font.Width(ok);
+			const double totalRowW = lastLabelW + fieldW + pairGap + firstLabelW + fieldW + okGap + okW;
+			const double rowLeft = panelLeft + .5 * (boxWidth - totalRowW);
 
-		font.Draw(lastLabel, Point(labelX[0], textY), dim);
-		font.Draw({lastName, layout}, Point(fieldX[0] + 6., textY), choice ? gray : bright);
+			Point fieldSize(fieldW, 24.);
+			Point touchFieldSize(fieldW + 6., 34.);
+			bottomExtra = 44.;
+			const auto layout = Layout(fieldSize.X() - 12., Truncate::FRONT);
 
-		font.Draw(firstLabel, Point(labelX[1], textY), dim);
-		font.Draw({firstName, layout}, Point(fieldX[1] + 6., textY), choice ? bright : gray);
+			const double fieldX[2] = {
+				rowLeft + lastLabelW,
+				rowLeft + lastLabelW + fieldW + pairGap + firstLabelW
+			};
+			const double labelX[2] = {
+				rowLeft,
+				rowLeft + lastLabelW + fieldW + pairGap
+			};
 
-		// Draw the OK button, and remember its location.
-		int height = font.Height();
-		Point off(fieldX[1] + fieldW + okGap, textY);
-		font.Draw(ok, off, bright);
+			for(int side = 0; side < 2; ++side)
+			{
+				Point center(fieldX[side] + fieldW * 0.5, boxCenterY);
+				Point unselected(fieldX[side ? 0 : 1] + fieldW * 0.5, boxCenterY);
+				if(side != choice)
+				{
+					AddZone(Rectangle(center, touchFieldSize), [this, side](){
+						this->ClickName(side);
+#ifdef __ANDROID__
+						size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
+						const string &currentName = (side ? firstName : lastName);
+						const string &otherName = (side ? lastName : firstName);
+						int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
+						AndroidTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes);
+#elif defined(__EMSCRIPTEN__)
+						size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
+						const string &currentName = (side ? firstName : lastName);
+						const string &otherName = (side ? lastName : firstName);
+						int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
+						PlatformTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes, true);
+#else
+						SDL_StartTextInput();
+#endif
+					});
+					continue;
+				}
+				else
+				{
+					AddZone(Rectangle(center, touchFieldSize), [this, side](){
+#ifdef __ANDROID__
+						size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
+						const string &currentName = (side ? firstName : lastName);
+						const string &otherName = (side ? lastName : firstName);
+						int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
+						AndroidTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes);
+#elif defined(__EMSCRIPTEN__)
+						size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
+						const string &currentName = (side ? firstName : lastName);
+						const string &otherName = (side ? lastName : firstName);
+						int maxBytes = static_cast<int>(maxSaveLength > otherName.size() ? maxSaveLength - otherName.size() : 0);
+						PlatformTextInput::Open(side ? "请输入名字" : "请输入姓氏", currentName, maxBytes, true);
+#else
+						SDL_StartTextInput();
+#endif
+					});
+				}
 
-		// Handle clicks on this button (with generous touch padding).
-		AddZone(Rectangle::FromCorner(off - Point(14, 10), Point(okW + 28, height + 20)), SDLK_RETURN);
+				FillShader::Fill(center, fieldSize, (flickerTime % 6 > 3) ? dim : selectionColor);
+				if(flickerTime)
+					--flickerTime;
+				FillShader::Fill(unselected, fieldSize, dark);
+				double cursorX = fieldX[side] + 6. + font.FormattedWidth({choice ? firstName : lastName, layout});
+				FillShader::Fill(Point(cursorX, boxCenterY), Point(1., 16.), dim);
+			}
+
+			font.Draw(lastLabel, Point(labelX[0], textY), dim);
+			font.Draw({lastName, layout}, Point(fieldX[0] + 6., textY), choice ? gray : bright);
+
+			font.Draw(firstLabel, Point(labelX[1], textY), dim);
+			font.Draw({firstName, layout}, Point(fieldX[1] + 6., textY), choice ? bright : gray);
+
+			int height = font.Height();
+			Point off(fieldX[1] + fieldW + okGap, textY);
+			font.Draw(ok, off, bright);
+			AddZone(Rectangle::FromCorner(off - Point(14, 10), Point(okW + 28, height + 20)), SDLK_RETURN);
+		}
 	}
 	else
 	{
@@ -390,6 +570,28 @@ bool ConversationPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comm
 	}
 	if(choices.empty())
 	{
+		if(UseSingleBoxNaming())
+		{
+			size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
+			auto NameCharFilter = [](char32_t ch) -> bool { return Files::IsValidCharacter(ch) && ch != '~'; };
+			if(Clipboard::KeyDown(fullName, key, mod, maxSaveLength, NameCharFilter))
+			{
+				randomNameSelected = false;
+			}
+			else if(key >= ' ' && key <= '~' && !(mod & (KMOD_CTRL | KMOD_GUI)))
+			{
+			}
+			else if((key == SDLK_DELETE || key == SDLK_BACKSPACE) && !fullName.empty())
+			{
+				fullName.erase(Utf8::CodePointStart(fullName, fullName.size() - 1));
+				randomNameSelected = false;
+			}
+			else if(key == SDLK_RETURN || key == SDLK_KP_ENTER)
+				SubmitSingleBoxName();
+			else
+				return false;
+			return true;
+		}
 		// Right now we're asking the player to enter their name.
 		string &name = (choice ? firstName : lastName);
 		string &otherName = (choice ? lastName : firstName);
@@ -489,6 +691,36 @@ bool ConversationPanel::TextInput(const string &text)
 	if(node < 0 || !choices.empty())
 		return false;
 
+	if(UseSingleBoxNaming())
+	{
+		size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
+		auto NameCharFilter = [](char32_t ch) -> bool { return Files::IsValidCharacter(ch) && ch != '~'; };
+		bool modified = false;
+		for(size_t pos = 0; pos < text.size(); )
+		{
+			size_t start = pos;
+			char32_t cp = Utf8::DecodeCodePoint(text, pos);
+			if(cp == 0xFFFFFFFF || cp < 0x20)
+				continue;
+			size_t len = (pos == string::npos ? text.size() : pos) - start;
+			if(len == 1 && !NameCharFilter(cp))
+			{
+				flickerTime = 18;
+				continue;
+			}
+			if(fullName.size() + len <= min<size_t>(48, maxSaveLength))
+			{
+				fullName.append(text, start, len);
+				modified = true;
+			}
+			else
+				flickerTime = 18;
+		}
+		if(modified)
+			randomNameSelected = false;
+		return modified || !text.empty();
+	}
+
 	string &name = (choice ? firstName : lastName);
 	string &otherName = (choice ? lastName : firstName);
 	size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
@@ -524,6 +756,15 @@ bool ConversationPanel::ReplaceText(const string &text)
 {
 	if(node < 0 || !choices.empty())
 		return false;
+
+	if(UseSingleBoxNaming())
+	{
+		fullName.clear();
+		randomNameSelected = false;
+		if(!text.empty())
+			TextInput(text);
+		return true;
+	}
 
 	string &name = (choice ? firstName : lastName);
 	name.clear();
@@ -697,6 +938,47 @@ void ConversationPanel::Exit()
 void ConversationPanel::ClickName(int side)
 {
 	choice = side;
+}
+
+
+
+bool ConversationPanel::UseSingleBoxNaming() const
+{
+	return InputMode::IsTouch() || InputMode::IsMinigameSandbox();
+}
+
+
+
+void ConversationPanel::PickRandomPilotName()
+{
+	const string s = PILOT_SURNAMES[Random::Int(PILOT_SURNAMES.size())];
+	const string g = PILOT_GIVEN_NAMES[Random::Int(PILOT_GIVEN_NAMES.size())];
+	fullName = s + g;
+	randomNameSelected = true;
+	UI::PlaySound(UI::UISound::NORMAL);
+}
+
+
+
+void ConversationPanel::SubmitSingleBoxName()
+{
+	string f, l;
+	SplitFullName(fullName, f, l);
+	if(f.empty() || l.empty())
+	{
+		flickerTime = 18;
+		UI::PlaySound(UI::UISound::FAILURE);
+		return;
+	}
+	firstName = std::move(f);
+	lastName = std::move(l);
+	string name = "\t\t姓名：" + CjkDisplay::FormatPilotName(firstName, lastName) + "。\n";
+	text.emplace_back(name);
+	player.SetName(firstName, lastName);
+	subs["<first>"] = player.FirstName();
+	subs["<last>"] = player.LastName();
+	Goto(node + 1);
+	SDL_StopTextInput();
 }
 
 
