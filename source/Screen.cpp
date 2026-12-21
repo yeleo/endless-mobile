@@ -17,6 +17,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "CustomEvents.h"
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
+
 #include <algorithm>
 
 using namespace std;
@@ -199,4 +203,94 @@ Point Screen::BottomLeft()
 Point Screen::BottomRight()
 {
 	return Point(.5 * WIDTH, .5 * HEIGHT);
+}
+
+
+
+namespace {
+#ifdef __EMSCRIPTEN__
+	double QuerySafeInset(int field, bool isVertical)
+	{
+		double winSize = EM_ASM_DOUBLE({
+			var g = (typeof globalThis !== 'undefined') ? globalThis
+				: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+			var sa = g && g.__esSafeArea;
+			if (!sa) return 0;
+			return ($0 ? sa.windowHeight : sa.windowWidth) || 0;
+		}, isVertical ? 1 : 0);
+		if(winSize <= 0.)
+			return 0.;
+		double rawVal = EM_ASM_DOUBLE({
+			var g = (typeof globalThis !== 'undefined') ? globalThis
+				: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+			var sa = g && g.__esSafeArea;
+			if (!sa) return 0;
+			if ($0 === 0) return sa.safeLeft || 0;
+			if ($0 === 1) return sa.safeRight || 0;
+			if ($0 === 2) return sa.safeTop || 0;
+			if ($0 === 3) return sa.safeBottom || 0;
+			if ($0 === 4) return sa.capsuleAvoidTop || 0;
+			return 0;
+		}, field);
+		if(rawVal <= 0.)
+			return 0.;
+		double uiSize = isVertical ? static_cast<double>(HEIGHT) : static_cast<double>(WIDTH);
+		return rawVal * (uiSize / winSize);
+	}
+#endif
+}
+
+
+
+double Screen::SafeLeft()
+{
+#ifdef __EMSCRIPTEN__
+	return QuerySafeInset(0, false);
+#else
+	return 0.;
+#endif
+}
+
+
+
+double Screen::SafeRight()
+{
+#ifdef __EMSCRIPTEN__
+	return QuerySafeInset(1, false);
+#else
+	return 0.;
+#endif
+}
+
+
+
+double Screen::SafeTop()
+{
+#ifdef __EMSCRIPTEN__
+	return QuerySafeInset(2, true);
+#else
+	return 0.;
+#endif
+}
+
+
+
+double Screen::SafeBottom()
+{
+#ifdef __EMSCRIPTEN__
+	return QuerySafeInset(3, true);
+#else
+	return 0.;
+#endif
+}
+
+
+
+double Screen::CapsuleAvoidTop()
+{
+#ifdef __EMSCRIPTEN__
+	return QuerySafeInset(4, true);
+#else
+	return 0.;
+#endif
 }

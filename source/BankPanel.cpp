@@ -43,8 +43,9 @@ using namespace std;
 namespace {
 	// Column headings.
 	const string HEADING[6] = {"Type", "Principal", "Interest", "Term", "Payment", ""};
-	// X coordinates of the columns of the table.
-	const int COLUMN[5] = {20, 130, 210, 280, 330};
+	// X coordinates of the columns of the table (widened before payment so
+	// localized "每日总支出：" never overlaps the numeric column).
+	const int COLUMN[5] = {20, 120, 195, 255, 355};
 	const int EXTRA_X = 410;
 
 	// Maximum number of rows of mortages, etc. to draw.

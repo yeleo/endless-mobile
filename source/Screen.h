@@ -68,4 +68,11 @@ public:
 	static Point TopRight();
 	static Point BottomLeft();
 	static Point BottomRight();
+
+	// Safe area insets converted to virtual UI coordinates (0 on desktop).
+	static double SafeLeft();
+	static double SafeRight();
+	static double SafeTop();
+	static double SafeBottom();
+	static double CapsuleAvoidTop();
 };

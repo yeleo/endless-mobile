@@ -558,20 +558,27 @@ def build_cdn_assets_and_index(
             out_rel_sound = rel_sound
             data = raw_data
 
-            if f.suffix.lower() == ".wav" and ffmpeg_bin:
-                try:
-                    data, was_hit = transcode_wav_to_mp3(f, raw_data, mp3_cache_dir, ffmpeg_bin, bitrate="96k")
+            if f.suffix.lower() == ".wav" and not no_transcode:
+                digest = sha8_bytes(raw_data)
+                cached_path = mp3_cache_dir / f"{digest}_96k.mp3"
+                if cached_path.is_file() and cached_path.stat().st_size > 0:
+                    data = cached_path.read_bytes()
                     out_rel_sound = rel_sound_path.with_suffix(".mp3").as_posix()
-                    if was_hit:
-                        wav_cache_hits += 1
-                    else:
-                        wav_transcoded += 1
-                except Exception as exc:
-                    wav_failed += 1
-                    if verbose:
-                        print(f"[audio] WARN: transcode failed for {rel_sound}: {exc}")
-                    data = raw_data
-                    out_rel_sound = rel_sound
+                    wav_cache_hits += 1
+                elif ffmpeg_bin:
+                    try:
+                        data, was_hit = transcode_wav_to_mp3(f, raw_data, mp3_cache_dir, ffmpeg_bin, bitrate="96k")
+                        out_rel_sound = rel_sound_path.with_suffix(".mp3").as_posix()
+                        if was_hit:
+                            wav_cache_hits += 1
+                        else:
+                            wav_transcoded += 1
+                    except Exception as exc:
+                        wav_failed += 1
+                        if verbose:
+                            print(f"[audio] WARN: transcode failed for {rel_sound}: {exc}")
+                        data = raw_data
+                        out_rel_sound = rel_sound
 
             sound_bytes_after += len(data)
             digest8 = sha8_bytes(data)

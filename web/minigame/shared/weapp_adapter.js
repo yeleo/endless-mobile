@@ -72,21 +72,67 @@
     };
   }
 
-  // 4. Viewport info
+  // 4. Viewport & SafeArea info
   var sysInfo = { windowWidth: 1280, windowHeight: 720, screenWidth: 1280, screenHeight: 720, pixelRatio: 1, platform: 'devtools' };
-  if (sdk && typeof sdk.getSystemInfoSync === 'function') {
-    try {
-      var info = sdk.getSystemInfoSync();
-      if (info) {
-        sysInfo.windowWidth = info.windowWidth || info.screenWidth || 1280;
-        sysInfo.windowHeight = info.windowHeight || info.screenHeight || 720;
-        sysInfo.screenWidth = info.screenWidth || sysInfo.windowWidth;
-        sysInfo.screenHeight = info.screenHeight || sysInfo.windowHeight;
-        sysInfo.pixelRatio = info.pixelRatio || 1;
-        sysInfo.platform = info.platform || 'minigame';
-      }
-    } catch (_) {}
+  function computeSafeArea(winInfo, menuRect) {
+    var w = (winInfo && winInfo.windowWidth) || sysInfo.windowWidth || 1280;
+    var h = (winInfo && winInfo.windowHeight) || sysInfo.windowHeight || 720;
+    var sa = (winInfo && winInfo.safeArea) || null;
+    var safeLeft = sa && typeof sa.left === 'number' ? Math.max(0, sa.left) : 0;
+    var safeRight = sa && typeof sa.right === 'number' ? Math.max(0, w - sa.right) : 0;
+    var safeTop = sa && typeof sa.top === 'number' ? Math.max(0, sa.top) : 0;
+    var safeBottom = sa && typeof sa.bottom === 'number' ? Math.max(0, h - sa.bottom) : 0;
+    var capsuleAvoidTop = 0;
+    if (menuRect && typeof menuRect.bottom === 'number' && menuRect.bottom > 0) {
+      capsuleAvoidTop = Math.max(48, Math.ceil(menuRect.bottom + 4));
+    } else if (sdk) {
+      capsuleAvoidTop = 48;
+    }
+    return {
+      windowWidth: w,
+      windowHeight: h,
+      safeLeft: safeLeft,
+      safeRight: safeRight,
+      safeTop: safeTop,
+      safeBottom: safeBottom,
+      capsuleAvoidTop: capsuleAvoidTop
+    };
   }
+  function updateSafeArea() {
+    var runtimeSdk = sdk || ((typeof wx !== 'undefined' && wx) ? wx : ((typeof tt !== 'undefined' && tt) ? tt : null));
+    var winInfo = null;
+    var menuRect = null;
+    if (runtimeSdk) {
+      if (typeof runtimeSdk.getWindowInfo === 'function') {
+        try { winInfo = runtimeSdk.getWindowInfo(); } catch (_) {}
+      }
+      if (!winInfo && typeof runtimeSdk.getSystemInfoSync === 'function') {
+        try { winInfo = runtimeSdk.getSystemInfoSync(); } catch (_) {}
+      }
+      if (typeof runtimeSdk.getMenuButtonBoundingClientRect === 'function') {
+        try { menuRect = runtimeSdk.getMenuButtonBoundingClientRect(); } catch (_) {}
+      }
+    }
+    if (winInfo) {
+      sysInfo.windowWidth = winInfo.windowWidth || winInfo.screenWidth || sysInfo.windowWidth;
+      sysInfo.windowHeight = winInfo.windowHeight || winInfo.screenHeight || sysInfo.windowHeight;
+      sysInfo.screenWidth = winInfo.screenWidth || sysInfo.windowWidth;
+      sysInfo.screenHeight = winInfo.screenHeight || sysInfo.windowHeight;
+      sysInfo.pixelRatio = winInfo.pixelRatio || sysInfo.pixelRatio;
+      sysInfo.platform = winInfo.platform || sysInfo.platform;
+    }
+    if (runtimeSdk) {
+      var safe = computeSafeArea(winInfo || sysInfo, menuRect);
+      safeSet(g, '__esSafeArea', safe, false);
+      if (typeof globalThis !== 'undefined' && globalThis !== g) safeSet(globalThis, '__esSafeArea', safe, false);
+      if (typeof GameGlobal !== 'undefined' && GameGlobal !== g) safeSet(GameGlobal, '__esSafeArea', safe, false);
+      if (typeof window !== 'undefined' && window !== g) safeSet(window, '__esSafeArea', safe, false);
+    }
+  }
+  updateSafeArea();
+  safeSet(g, '__esUpdateSafeArea', updateSafeArea, false);
+  if (typeof globalThis !== 'undefined' && globalThis !== g) safeSet(globalThis, '__esUpdateSafeArea', updateSafeArea, false);
+  if (typeof GameGlobal !== 'undefined' && GameGlobal !== g) safeSet(GameGlobal, '__esUpdateSafeArea', updateSafeArea, false);
 
   safeSet(g, 'innerWidth', sysInfo.windowWidth, false);
   safeSet(g, 'innerHeight', sysInfo.windowHeight, false);
@@ -242,6 +288,7 @@
         var h = (res && res.windowHeight) || sysInfo.windowHeight;
         sysInfo.windowWidth = w;
         sysInfo.windowHeight = h;
+        updateSafeArea();
         safeSet(g, 'innerWidth', w, false);
         safeSet(g, 'innerHeight', h, false);
         safeSet(g, 'outerWidth', w, false);

@@ -25,7 +25,7 @@ class PlayerInfo;
 
 
 
-// Free "Deep Space Intel Station" panel listing major storyline & alien
+// "Deep Space Intel Station" panel listing major storyline & alien
 // faction triggers with live condition status and one-click star-map jump.
 class IntelPanel : public Panel {
 public:
@@ -53,6 +53,7 @@ private:
 	struct HitZone {
 		Rectangle rect;
 		std::string systemName;
+		int selectIndex = -1;
 		bool isClose = false;
 	};
 
@@ -64,5 +65,6 @@ private:
 	PlayerInfo &player;
 	std::vector<GuideEntry> guides;
 	std::vector<HitZone> zones;
+	size_t selectedIndex = 0;
 	double scroll = 0.;
 };

@@ -337,4 +337,5 @@ private:
 	std::map<std::string, Element> points;
 	std::map<std::string, double> values;
 	std::map<std::string, std::vector<double>> lists;
+	bool applySafeArea = false;
 };

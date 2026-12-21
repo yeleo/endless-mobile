@@ -181,8 +181,8 @@
     },
     {
       "file": "source/OutfitterPanel.cpp",
-      "line": "\tfont.Draw(\"Quantity:\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);",
-      "zh": "\tfont.Draw(\"数量：\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);"
+      "line": "\tfont.Draw(\"Quantity:\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33 + safeBottom), dim);",
+      "zh": "\tfont.Draw(\"数量：\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33 + safeBottom), dim);"
     },
     {
       "file": "source/OutfitterPanel.cpp",
@@ -331,8 +331,8 @@
     },
     {
       "file": "source/ShipyardPanel.cpp",
-      "line": "\tfont.Draw(\"Quantity:\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);",
-      "zh": "\tfont.Draw(\"数量：\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);"
+      "line": "\tfont.Draw(\"Quantity:\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33 + safeBottom), dim);",
+      "zh": "\tfont.Draw(\"数量：\", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33 + safeBottom), dim);"
     },
     {
       "file": "source/ShipyardPanel.cpp",
@@ -1133,13 +1133,13 @@
     },
     {
       "file": "source/ConversationPanel.cpp",
-      "line": "\t\tfont.Draw(\"Last name:\", point + Point(40, 0), dim);",
-      "zh": "\t\tfont.Draw(\"姓：\", point + Point(40, 0), dim);"
+      "line": "\t\tconst string lastLabel = \"姓：\";",
+      "zh": "\t\tconst string lastLabel = \"姓：\";"
     },
     {
       "file": "source/ConversationPanel.cpp",
-      "line": "\t\tfont.Draw(\"First name:\", point + Point(270, 0), dim);",
-      "zh": "\t\tfont.Draw(\"名：\", point + Point(270, 0), dim);"
+      "line": "\t\tconst string firstLabel = \"名：\";",
+      "zh": "\t\tconst string firstLabel = \"名：\";"
     },
     {
       "file": "source/ConversationPanel.cpp",

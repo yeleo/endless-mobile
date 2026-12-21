@@ -79,9 +79,13 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/WrappedText.h"
 
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <string>
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
 
 using namespace std;
 
@@ -2010,7 +2014,69 @@ void Engine::CalculateUnpaused(const Ship *flagship, const System *playerSystem)
 	ships.splice(ships.end(), newShips);
 	Append(projectiles, newProjectiles);
 	flotsam.splice(flotsam.end(), newFlotsam);
+#ifdef __EMSCRIPTEN__
+	{
+		static array<double, 30> frameSamples{};
+		static size_t sampleIdx = 0;
+		static size_t sampleCount = 0;
+		static auto lastStepTime = chrono::steady_clock::now();
+		static uint32_t throttleCounter = 0;
+
+		const auto now = chrono::steady_clock::now();
+		const double dtMs = chrono::duration<double, milli>(now - lastStepTime).count();
+		lastStepTime = now;
+		if(dtMs > 0. && dtMs < 500.)
+		{
+			frameSamples[sampleIdx] = dtMs;
+			sampleIdx = (sampleIdx + 1) % frameSamples.size();
+			if(sampleCount < frameSamples.size())
+				++sampleCount;
+		}
+		double sumMs = 0.;
+		for(size_t i = 0; i < sampleCount; ++i)
+			sumMs += frameSamples[i];
+		const double avgFrameMs = sampleCount ? (sumMs / sampleCount) : 16.6;
+		const size_t activeShips = ships.size();
+
+		// Adaptive decorative visual throttling (never drops projectiles, ships, or collisions).
+		int keepMod = 1; // 1 = keep all, 2 = keep 50%, 4 = keep 25%
+		if(activeShips > 30 || avgFrameMs > 45.)
+			keepMod = 4;
+		else if(activeShips > 20 || avgFrameMs > 33.)
+			keepMod = 2;
+
+		if(keepMod > 1 && !newVisuals.empty())
+		{
+			vector<Visual> kept;
+			kept.reserve(newVisuals.size() / keepMod + 1);
+			for(Visual &v : newVisuals)
+			{
+				if((throttleCounter++ % keepMod) == 0)
+					kept.push_back(std::move(v));
+			}
+			Append(visuals, kept);
+		}
+		else
+			Append(visuals, newVisuals);
+
+		if((throttleCounter & 15u) == 0u || keepMod > 1)
+		{
+			EM_ASM({
+				var g = (typeof globalThis !== 'undefined') ? globalThis
+					: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g) {
+					var s = g.__esPerfStats || (g.__esPerfStats = {});
+					s.activeShips = $0;
+					s.avgFrameMs = $1;
+					s.keepMod = $2;
+					s.particleThrottle = ($2 > 1);
+				}
+			}, static_cast<int>(activeShips), avgFrameMs, keepMod);
+		}
+	}
+#else
 	Append(visuals, newVisuals);
+#endif
 
 	// Decrement the count of how long it's been since a ship last asked for help.
 	if(grudgeTime)

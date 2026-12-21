@@ -47,6 +47,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 using namespace std;
 
 namespace {
+	bool gSafeAreaActive = false;
+
+	struct SafeAreaScope {
+		bool prev;
+		explicit SafeAreaScope(bool enable) : prev(gSafeAreaActive) { gSafeAreaActive = enable; }
+		~SafeAreaScope() { gSafeAreaActive = prev; }
+	};
+
 	// Strip keyboard shortcut suffixes like [X] or [_X] from non-keyboard labels.
 	string StripShortcutTags(string text, bool requireUnderscore)
 	{
@@ -104,6 +112,9 @@ void Interface::Load(const DataNode &node)
 	// Skip unnamed interfaces.
 	if(node.Size() < 2)
 		return;
+
+	if(node.Token(1) == "hud")
+		applySafeArea = true;
 
 	// First, figure out the anchor point of this interface.
 	Point anchor = ParseAlignment(node, 2);
@@ -196,6 +207,7 @@ void Interface::Load(const DataNode &node)
 // Draw this interface.
 void Interface::Draw(const Information &info, Panel *panel) const
 {
+	SafeAreaScope scope(applySafeArea);
 	for(const unique_ptr<Element> &element : elements)
 		element->Draw(info, panel);
 }
@@ -217,6 +229,7 @@ Point Interface::GetPoint(const string &name) const
 	if(it == points.end())
 		return Point();
 
+	SafeAreaScope scope(applySafeArea);
 	return it->second.Bounds().Center();
 }
 
@@ -228,6 +241,7 @@ Rectangle Interface::GetBox(const string &name) const
 	if(it == points.end())
 		return Rectangle();
 
+	SafeAreaScope scope(applySafeArea);
 	return it->second.Bounds();
 }
 
@@ -257,7 +271,17 @@ const vector<double> &Interface::GetList(const string &name) const
 // Get the point's location, given the current screen dimensions.
 Point Interface::AnchoredPoint::Get() const
 {
-	return position + .5 * Screen::Dimensions() * anchor;
+	Point p = position + .5 * Screen::Dimensions() * anchor;
+	if(gSafeAreaActive)
+	{
+		if(anchor.X() < 0.)
+			p.X() += Screen::SafeLeft();
+		if(anchor.X() > 0. && anchor.Y() < 0.)
+			p.Y() += Screen::CapsuleAvoidTop();
+		if(anchor.Y() > 0.)
+			p.Y() -= Screen::SafeBottom();
+	}
+	return p;
 }
 
 

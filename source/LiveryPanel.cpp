@@ -164,22 +164,28 @@ void LiveryPanel::Draw()
 	const Color btnBase(0.08f, 0.08f, 0.08f, 1.f);
 	const Color btnAccent(0.14f, 0.14f, 0.14f, 1.f);
 
-	double panelW = min(980., Screen::Width() - 40.);
-	double panelH = min(560., Screen::Height() - 40.);
-	Point center(0., 0.);
+	const double safeLeft = Screen::SafeLeft();
+	const double safeRight = Screen::SafeRight();
+	const double safeTop = max(Screen::SafeTop(), Screen::CapsuleAvoidTop());
+	const double safeBottom = Screen::SafeBottom();
+	const double availW = max(320., Screen::Width() - safeLeft - safeRight - 24.);
+	const double availH = max(240., Screen::Height() - safeTop - safeBottom - 16.);
+	double panelW = min(980., availW);
+	double panelH = min(560., availH);
+	Point center(
+		Screen::Left() + safeLeft + 12. + availW * 0.5,
+		Screen::Top() + safeTop + 8. + availH * 0.5);
 	Rectangle frame(center, Point(panelW, panelH));
 	FillShader::Fill(frame, bg);
-	FillShader::Fill(Point(0., frame.Top()), Point(panelW, 1.), border);
-	FillShader::Fill(Point(0., frame.Bottom()), Point(panelW, 1.), border);
-	FillShader::Fill(Point(frame.Left(), 0.), Point(1., panelH), border);
-	FillShader::Fill(Point(frame.Right(), 0.), Point(1., panelH), border);
+	FillShader::Fill(Point(center.X(), frame.Top()), Point(panelW, 1.), border);
+	FillShader::Fill(Point(center.X(), frame.Bottom()), Point(panelW, 1.), border);
+	FillShader::Fill(Point(frame.Left(), center.Y()), Point(1., panelH), border);
+	FillShader::Fill(Point(frame.Right(), center.Y()), Point(1., panelH), border);
 
 	// Title bar.
-	titleFont.Draw("星港舰体涂装坞（免费 · 原生 29 套配色）",
+	titleFont.Draw("星港涂装坞",
 		Point(frame.Left() + 20., frame.Top() + 14.), bright);
-	font.Draw({"零费用 · 实时预览 · 存档原生兼容", {240, Alignment::RIGHT, Truncate::BACK}},
-		Point(frame.Right() - 260., frame.Top() + 18.), medium);
-	FillShader::Fill(Point(0., frame.Top() + 44.), Point(panelW - 32., 1.), hairline);
+	FillShader::Fill(Point(center.X(), frame.Top() + 44.), Point(panelW - 32., 1.), hairline);
 
 	// Left: live ship preview area.
 	double previewW = panelW * 0.34;
@@ -268,7 +274,7 @@ void LiveryPanel::Draw()
 	}
 
 	// Footer separator & native action buttons.
-	FillShader::Fill(Point(0., frame.Bottom() - 52.), Point(panelW - 32., 1.), hairline);
+	FillShader::Fill(Point(center.X(), frame.Bottom() - 52.), Point(panelW - 32., 1.), hairline);
 	const Sprite *wideBtn = SpriteSet::Get("ui/wide button");
 	double btnY = frame.Bottom() - 26.;
 	double btnH = 30.;
@@ -391,12 +397,12 @@ void LiveryPanel::ApplySwizzle(int swizzleIndex, bool wholeFleet)
 		for(const auto &ship : player.Ships())
 			if(ship)
 				ship->SetCustomSwizzle(swizzle);
-		statusMessage = string("已将「") + SWIZZLE_LABELS[swizzleIndex] + "」免费应用至全舰队并保存。";
+		statusMessage = string("已为全舰队应用「") + SWIZZLE_LABELS[swizzleIndex] + "」涂装。";
 	}
 	else if(targetShip)
 	{
 		targetShip->SetCustomSwizzle(swizzle);
-		statusMessage = string("已将「") + SWIZZLE_LABELS[swizzleIndex] + "」免费应用至本舰并保存。";
+		statusMessage = string("已应用「") + SWIZZLE_LABELS[swizzleIndex] + "」涂装。";
 	}
 	player.Save();
 	Files::SyncSaves();
@@ -409,7 +415,7 @@ void LiveryPanel::ResetDefault()
 	if(targetShip)
 		targetShip->SetCustomSwizzle(nullptr);
 	selectedSwizzle = 0;
-	statusMessage = "已恢复本舰默认势力涂装并保存。";
+	statusMessage = "已恢复本舰默认势力涂装。";
 	player.Save();
 	Files::SyncSaves();
 }

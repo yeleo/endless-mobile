@@ -47,9 +47,10 @@ async function fetchAndMountCore(mod) {
 }
 
 async function boot() {
+  if (typeof g.__esUpdateSafeArea === "function") g.__esUpdateSafeArea();
   const sysInfo = api.getSystemInfo();
   const canvas = g.__esMainCanvas || api.createCanvas(sysInfo.screenWidth, sysInfo.screenHeight);
-  console.log("[ES-Minigame] boot platform=", api.platform, "viewport=", sysInfo.screenWidth, "x", sysInfo.screenHeight);
+  console.log("[ES-Minigame] boot platform=", api.platform, "viewport=", sysInfo.screenWidth, "x", sysInfo.screenHeight, "safeArea=", JSON.stringify(g.__esSafeArea || null));
 
   const createEndlessSkyModule = require("./endless-sky-web.js");
   const mod = await createEndlessSkyModule({

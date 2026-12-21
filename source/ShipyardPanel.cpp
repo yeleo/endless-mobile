@@ -28,6 +28,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GameData.h"
 #include "Gamerules.h"
 #include "Government.h"
+#include "InputMode.h"
 #include "LiveryPanel.h"
 #include "Mission.h"
 #include "Phrase.h"
@@ -205,18 +206,19 @@ void ShipyardPanel::DrawButtons()
 	// There will be two rows of buttons:
 	//  [    Buy    ] [    Sell    ] [ Sell Hull ]
 	//    Quantity [Dropdown]        [   Leave   ]
+	const double safeBottom = Screen::SafeBottom();
 	const double rowOffsetY = BUTTON_HEIGHT + BUTTON_ROW_PAD;
-	const double rowBaseY = Screen::BottomRight().Y() - rowOffsetY - .5 * BUTTON_HEIGHT - BUTTON_ROW_START_PAD;
+	const double rowBaseY = Screen::BottomRight().Y() - safeBottom - rowOffsetY - .5 * BUTTON_HEIGHT - BUTTON_ROW_START_PAD;
 	const double buttonOffsetX = BUTTON_WIDTH + BUTTON_COL_PAD;
 	const double buttonCenterX = Screen::Right() - SIDEBAR_WIDTH / 2 - 1.;
 	const Point buttonSize{BUTTON_WIDTH, BUTTON_HEIGHT};
 
 	// Draw the button panel (shop side panel footer).
-	const Point buttonPanelSize(SIDEBAR_WIDTH, ButtonPanelHeight());
+	const Point buttonPanelSize(SIDEBAR_WIDTH, ButtonPanelHeight() + safeBottom);
 	const Rectangle buttonsFooter(Screen::BottomRight() - .5 * buttonPanelSize, buttonPanelSize);
 	FillShader::Fill(buttonsFooter, *GameData::Colors().Get("shop side panel background"));
 	FillShader::Fill(
-		Point(Screen::Right() - SIDEBAR_WIDTH / 2, Screen::Bottom() - ButtonPanelHeight()),
+		Point(Screen::Right() - SIDEBAR_WIDTH / 2, Screen::Bottom() - safeBottom - ButtonPanelHeight()),
 		Point(SIDEBAR_WIDTH, 1), *GameData::Colors().Get("shop side panel footer"));
 
 	// Set up font size and colors for the credits.
@@ -227,7 +229,7 @@ void ShipyardPanel::DrawButtons()
 	// Draw the row for credits display.
 	const Point creditsPoint(
 		Screen::Right() - SIDEBAR_WIDTH + 10,
-		Screen::Bottom() - ButtonPanelHeight() + 10);
+		Screen::Bottom() - safeBottom - ButtonPanelHeight() + 10);
 	font.Draw("You have:", creditsPoint, dim);
 	const string credits = Format::CreditString(player.Accounts().Credits());
 	font.Draw({credits, {SIDEBAR_WIDTH - 20, Alignment::RIGHT}}, creditsPoint, bright);
@@ -237,7 +239,7 @@ void ShipyardPanel::DrawButtons()
 	{
 		const Point fleetCapPoint(
 			Screen::Right() - SIDEBAR_WIDTH + 10,
-			Screen::Bottom() - ButtonPanelHeight() + 30);
+			Screen::Bottom() - safeBottom - ButtonPanelHeight() + 30);
 		font.Draw("Fleet Capacity:", fleetCapPoint, dim);
 		string limit = Format::AbbreviatedNumber(player.FleetCost()) + " / "
 			+ Format::AbbreviatedNumber(player.FleetCapacity());
@@ -247,8 +249,9 @@ void ShipyardPanel::DrawButtons()
 	// Clear the buttonZones, they will be populated again as buttons are drawn.
 	buttonZones.clear();
 
-	// Row 0 (free hangar livery dock)
-	DrawButton("涂装[_V]",
+	// Row 0 (hangar livery dock)
+	const string liveryLabel = (InputMode::Current() == InputMode::KEYBOARD_MOUSE) ? "涂装[V]" : "涂装";
+	DrawButton(liveryLabel,
 		Rectangle(Point(buttonCenterX, rowBaseY + rowOffsetY * -1),
 			Point(BUTTON_WIDTH * 3 + BUTTON_COL_PAD * 2, BUTTON_HEIGHT)),
 		!player.Ships().empty(), hoverButton == 'v', 'v');
@@ -268,9 +271,9 @@ void ShipyardPanel::DrawButtons()
 		Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 1), buttonSize),
 		true, hoverButton == 'l', 'l');
 
-	font.Draw("Quantity:", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);
+	font.Draw("Quantity:", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33 + safeBottom), dim);
 
-	const Point sqCenter = Screen::BottomRight() - Point(135, 25);
+	const Point sqCenter = Screen::BottomRight() - Point(135, 25 + safeBottom);
 	selectedQuantity->SetPosition(Rectangle(sqCenter, {86, 20}));
 
 	// Draw tooltips for the button being hovered over:

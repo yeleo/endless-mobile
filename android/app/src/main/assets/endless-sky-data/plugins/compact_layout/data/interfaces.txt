@@ -112,15 +112,14 @@ interface "planet"
 		align right
 		pad 10 0
 
-	visible
+	visible if "on planet overview"
 	sprite "ui/planet dialog button"
-		center 280 189
+		center -60 220
 	button g "深空情报[_G]"
-		center 280 189
+		center -60 220
 		dimensions 140 40
 		size 18
-		align right
-		pad 10 0
+		align center
 
 overwrite
 interface "planet (small screen)"
@@ -236,15 +235,14 @@ interface "planet (small screen)"
 		align right
 		pad 10 0
 
-	visible
+	visible if "on planet overview"
 	sprite "ui/planet dialog button"
-		center 280 189
+		center -60 220
 	button g "深空情报[_G]"
-		center 280 189
+		center -60 220
 		dimensions 140 40
 		size 18
-		align right
-		pad 10 0
+		align center
 
 overwrite
 interface "spaceport"

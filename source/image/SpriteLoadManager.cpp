@@ -37,6 +37,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include <algorithm>
 #include <atomic>
+#include <deque>
 #include <map>
 #include <queue>
 #include <set>
@@ -63,6 +64,9 @@ namespace {
 	// Up to 20 landscape images will be preloaded at a time, with the oldest being culled to make room for new ones.
 	const int LANDSCAPE_LIMIT = 20;
 	map<const Sprite *, int> preloadedLandscapes;
+	// Cap GPU-resident thumbnails and stellar objects to bound WebGL VRAM growth.
+	const int THUMBNAIL_LIMIT = 80;
+	const int STELLAR_LIMIT = 80;
 	// Stellar objects and thumbnails remain loaded for up to 100 in-game days before they're culled. This prevents
 	// us from repeatedly reloading sprites that the player is frequently encountering.
 	const int DAY_LIMIT = 100;
@@ -86,8 +90,34 @@ namespace {
 	unordered_map<const Sprite *, bool> remoteHadFailure;
 	unordered_map<string, vector<const Sprite *>> remoteWaiters;
 	vector<pair<string, bool>> remoteReadyQueue;
+	deque<pair<string, bool>> remotePendingProcess;
 	mutex remoteReadyMutex;
 	unordered_set<string> requestedRelPaths;
+
+	void TouchAndCapLruImmediate(map<const Sprite *, int> &lru, const Sprite *sprite, int limit)
+	{
+		auto pit = lru.find(sprite);
+		if(pit != lru.end())
+		{
+			for(auto &it : lru)
+				if(it.second < pit->second)
+					++it.second;
+			pit->second = 0;
+			return;
+		}
+		for(pit = lru.begin(); pit != lru.end(); )
+		{
+			++pit->second;
+			if(pit->second >= limit)
+			{
+				SpriteSet::Modify(pit->first->Name())->Unload();
+				pit = lru.erase(pit);
+			}
+			else
+				++pit;
+		}
+		lru[sprite] = 0;
+	}
 
 	void RegisterRemoteLoaded(const Sprite *sprite)
 	{
@@ -95,33 +125,11 @@ namespace {
 			return;
 		const string &name = sprite->Name();
 		if(name.starts_with("land/"))
-		{
-			auto pit = preloadedLandscapes.find(sprite);
-			if(pit != preloadedLandscapes.end())
-			{
-				for(auto &it : preloadedLandscapes)
-					if(it.second < pit->second)
-						++it.second;
-				pit->second = 0;
-				return;
-			}
-			for(pit = preloadedLandscapes.begin(); pit != preloadedLandscapes.end(); )
-			{
-				++pit->second;
-				if(pit->second >= LANDSCAPE_LIMIT)
-				{
-					SpriteSet::Modify(pit->first->Name())->Unload();
-					pit = preloadedLandscapes.erase(pit);
-				}
-				else
-					++pit;
-			}
-			preloadedLandscapes[sprite] = 0;
-		}
+			TouchAndCapLruImmediate(preloadedLandscapes, sprite, LANDSCAPE_LIMIT);
 		else if(name.starts_with("thumbnail/") || name.starts_with("outfit/"))
-			loadedThumbnails[sprite] = 0;
+			TouchAndCapLruImmediate(loadedThumbnails, sprite, THUMBNAIL_LIMIT);
 		else if(name.starts_with("star/") || name.starts_with("planet/"))
-			loadedStellarObjects[sprite] = 0;
+			TouchAndCapLruImmediate(loadedStellarObjects, sprite, STELLAR_LIMIT);
 		else if(name.starts_with("scene/"))
 			loadedScenes.insert(sprite);
 	}
@@ -425,8 +433,22 @@ void SpriteLoadManager::LoadStellarObject(TaskQueue &queue, const Sprite *sprite
 	map<const Sprite *, int>::iterator it = loadedStellarObjects.find(sprite);
 	if(it != loadedStellarObjects.end())
 	{
+		for(auto &entry : loadedStellarObjects)
+			if(entry.second < it->second)
+				++entry.second;
 		it->second = 0;
 		return;
+	}
+	for(it = loadedStellarObjects.begin(); it != loadedStellarObjects.end(); )
+	{
+		++it->second;
+		if(it->second >= STELLAR_LIMIT)
+		{
+			UnloadSprite(queue, it->first);
+			it = loadedStellarObjects.erase(it);
+		}
+		else
+			++it;
 	}
 	loadedStellarObjects[sprite] = 0;
 	LoadSprite(queue, image);
@@ -439,8 +461,22 @@ void SpriteLoadManager::LoadThumbnail(TaskQueue &queue, const Sprite *sprite, co
 	map<const Sprite *, int>::iterator it = loadedThumbnails.find(sprite);
 	if(it != loadedThumbnails.end())
 	{
+		for(auto &entry : loadedThumbnails)
+			if(entry.second < it->second)
+				++entry.second;
 		it->second = 0;
 		return;
+	}
+	for(it = loadedThumbnails.begin(); it != loadedThumbnails.end(); )
+	{
+		++it->second;
+		if(it->second >= THUMBNAIL_LIMIT)
+		{
+			UnloadSprite(queue, it->first);
+			it = loadedThumbnails.erase(it);
+		}
+		else
+			++it;
 	}
 	loadedThumbnails[sprite] = 0;
 	LoadSprite(queue, image);
@@ -538,17 +574,33 @@ void SpriteLoadManager::RequestRemoteSprite(const Sprite *sprite, int priority)
 
 void SpriteLoadManager::ProcessRemoteCallbacks()
 {
-	vector<pair<string, bool>> batch;
 	{
 		lock_guard lock(remoteReadyMutex);
-		if(remoteReadyQueue.empty())
-			return;
-		batch.swap(remoteReadyQueue);
+		if(!remoteReadyQueue.empty())
+		{
+			for(auto &item : remoteReadyQueue)
+				remotePendingProcess.push_back(std::move(item));
+			remoteReadyQueue.clear();
+		}
 	}
+	if(remotePendingProcess.empty())
+		return;
+
+	// Time-slice decoding + Mask::Create + GPU upload to <= 5ms per frame
+	// (always processing at least 1 item to prevent starvation).
+	constexpr uint32_t FRAME_BUDGET_MS = 5;
+	const uint32_t t0 = SDL_GetTicks();
+	size_t processed = 0;
 
 	vector<string> unlinkPaths;
-	for(const auto &[relPath, ok] : batch)
+	while(!remotePendingProcess.empty())
 	{
+		if(processed > 0 && (SDL_GetTicks() - t0) >= FRAME_BUDGET_MS)
+			break;
+		auto [relPath, ok] = std::move(remotePendingProcess.front());
+		remotePendingProcess.pop_front();
+		++processed;
+
 		requestedRelPaths.erase(relPath);
 		auto wit = remoteWaiters.find(relPath);
 		if(wit == remoteWaiters.end())
@@ -631,10 +683,14 @@ void SpriteLoadManager::PreloadSystemNeighbors(const System *sys)
 		{
 			if(const Sprite *sp = obj.GetSprite())
 				RequestRemoteSprite(sp, priority);
-			if(const Planet *p = obj.GetPlanet())
+			// Only prefetch planet landscape images for the active system (priority 0).
+			if(priority == 0)
 			{
-				if(const Sprite *land = p->Landscape())
-					RequestRemoteSprite(land, priority);
+				if(const Planet *p = obj.GetPlanet())
+				{
+					if(const Sprite *land = p->Landscape())
+						RequestRemoteSprite(land, 0);
+				}
 			}
 		}
 		if(priority == 0)

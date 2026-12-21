@@ -150,13 +150,18 @@ void ConversationPanel::Draw()
 
 	// Draw the panel itself. On desktop keep it docked to the left; on ultrawide
 	// mobile landscape or touch devices center it horizontally inside safe area.
+	const double safeLeft = Screen::SafeLeft();
+	const double safeRight = Screen::SafeRight();
+	const double safeTop = max(Screen::SafeTop(), Screen::CapsuleAvoidTop());
+	const double safeBottom = Screen::SafeBottom();
+	const double availW = max(360., Screen::Width() - safeLeft - safeRight);
 	const Color &back = *GameData::Colors().Get("conversation background");
-	double boxWidth = WIDTH + 2. * MARGIN - 10.;
+	double boxWidth = min(WIDTH + 2. * MARGIN - 10., availW);
 	bool isMobileLandscape = InputMode::IsTouch()
 		|| (Screen::Height() > 0 && static_cast<double>(Screen::Width()) / Screen::Height() > 1.8);
-	double panelLeft = Screen::Left();
-	if(isMobileLandscape && Screen::Width() > boxWidth)
-		panelLeft = Screen::Left() + .5 * (Screen::Width() - boxWidth);
+	double panelLeft = Screen::Left() + safeLeft;
+	if(isMobileLandscape && availW > boxWidth)
+		panelLeft = Screen::Left() + safeLeft + .5 * (availW - boxWidth);
 	FillShader::Fill(
 		Point(panelLeft + .5 * boxWidth, 0.),
 		Point(boxWidth, Screen::Height()),
@@ -180,7 +185,7 @@ void ConversationPanel::Draw()
 	// Figure out where we should start drawing.
 	Point point(
 		panelLeft + MARGIN,
-		Screen::Top() + MARGIN + scroll);
+		Screen::Top() + safeTop + MARGIN + scroll);
 	// Draw all the conversation text up to this point.
 	for(const Paragraph &it : text)
 		point = it.Draw(point, gray);
@@ -202,14 +207,38 @@ void ConversationPanel::Draw()
 	else if(choices.empty())
 	{
 		// This conversation node is prompting the player to enter their name.
-		Point fieldSize(150, 20);
-		Point touchFieldSize(154, 34);
+		const string lastLabel = "姓：";
+		const string firstLabel = "名：";
+		static const string ok = "[ok]";
+		const double lastLabelW = font.Width(lastLabel) + 8.;
+		const double firstLabelW = font.Width(firstLabel) + 8.;
+		const double fieldW = 148.;
+		const double pairGap = 24.;
+		const double okGap = 24.;
+		const double okW = font.Width(ok);
+		const double totalRowW = lastLabelW + fieldW + pairGap + firstLabelW + fieldW + okGap + okW;
+		const double rowLeft = panelLeft + .5 * (boxWidth - totalRowW);
+
+		Point fieldSize(fieldW, 24.);
+		Point touchFieldSize(fieldW + 6., 34.);
 		bottomExtra = 44.;
-		const auto layout = Layout(fieldSize.X() - 10, Truncate::FRONT);
+		const auto layout = Layout(fieldSize.X() - 12., Truncate::FRONT);
+
+		const double fieldX[2] = {
+			rowLeft + lastLabelW,
+			rowLeft + lastLabelW + fieldW + pairGap + firstLabelW
+		};
+		const double labelX[2] = {
+			rowLeft,
+			rowLeft + lastLabelW + fieldW + pairGap
+		};
+		const double textY = point.Y();
+		const double boxCenterY = textY + font.Height() * 0.5;
+
 		for(int side = 0; side < 2; ++side)
 		{
-			Point center = point + Point(side ? 420 : 190, 7);
-			Point unselected = point + Point(side ? 190 : 420, 7);
+			Point center(fieldX[side] + fieldW * 0.5, boxCenterY);
+			Point unselected(fieldX[side ? 0 : 1] + fieldW * 0.5, boxCenterY);
 			// Handle mouse/touch clicks in whatever field is not selected.
 			if(side != choice)
 			{
@@ -235,8 +264,7 @@ void ConversationPanel::Draw()
 			}
 			else
 			{
-				// If they click in the field that *is* selected, pop up the
-				// keyboard
+				// If they click in the field that *is* selected, pop up the keyboard
 				AddZone(Rectangle(center, touchFieldSize), [this, side](){
 #ifdef __ANDROID__
 					size_t maxSaveLength = Files::MaxFilenameLength(Files::Saves());
@@ -263,25 +291,23 @@ void ConversationPanel::Draw()
 			// Fill non-selected text box with dimmer color.
 			FillShader::Fill(unselected, fieldSize, dark);
 			// Draw the text cursor.
-			center.X() += font.FormattedWidth({choice ? firstName : lastName, layout}) - 67;
-			FillShader::Fill(center, Point(1., 16.), dim);
+			double cursorX = fieldX[side] + 6. + font.FormattedWidth({choice ? firstName : lastName, layout});
+			FillShader::Fill(Point(cursorX, boxCenterY), Point(1., 16.), dim);
 		}
 
-		font.Draw("Last name:", point + Point(40, 0), dim);
-		font.Draw({lastName, layout}, point + Point(120, 0), choice ? gray : bright);
+		font.Draw(lastLabel, Point(labelX[0], textY), dim);
+		font.Draw({lastName, layout}, Point(fieldX[0] + 6., textY), choice ? gray : bright);
 
-		font.Draw("First name:", point + Point(270, 0), dim);
-		font.Draw({firstName, layout}, point + Point(350, 0), choice ? bright : gray);
+		font.Draw(firstLabel, Point(labelX[1], textY), dim);
+		font.Draw({firstName, layout}, Point(fieldX[1] + 6., textY), choice ? bright : gray);
 
 		// Draw the OK button, and remember its location.
-		static const string ok = "[ok]";
-		int width = font.Width(ok);
 		int height = font.Height();
-		Point off(panelLeft + MARGIN + WIDTH - width, point.Y());
+		Point off(fieldX[1] + fieldW + okGap, textY);
 		font.Draw(ok, off, bright);
 
 		// Handle clicks on this button (with generous touch padding).
-		AddZone(Rectangle::FromCorner(off - Point(14, 10), Point(width + 28, height + 20)), SDLK_RETURN);
+		AddZone(Rectangle::FromCorner(off - Point(14, 10), Point(okW + 28, height + 20)), SDLK_RETURN);
 	}
 	else
 	{
@@ -313,8 +339,8 @@ void ConversationPanel::Draw()
 	}
 	// Store the total height of the text and compute scroll bounds so content
 	// fills the screen nicely without leaving a giant empty gap below the input row.
-	double contentHeight = (point.Y() - scroll) - (Screen::Top() + MARGIN) + bottomExtra;
-	double viewHeight = Screen::Height() - 2. * MARGIN;
+	double contentHeight = (point.Y() - scroll) - (Screen::Top() + safeTop + MARGIN) + bottomExtra;
+	double viewHeight = Screen::Height() - safeTop - safeBottom - 2. * MARGIN;
 	maxScroll = min(0., viewHeight - contentHeight);
 	if(scrollToBottom)
 	{

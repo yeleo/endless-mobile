@@ -1038,14 +1038,17 @@ bool OutfitterPanel::ShouldHighlight(const Ship *ship)
 void OutfitterPanel::DrawKey()
 {
 	const Sprite *back = SpriteSet::Get("ui/outfitter key");
+	const double safeLeft = Screen::SafeLeft();
+	const double safeBottom = Screen::SafeBottom();
+	const Point keyOrigin = Screen::BottomLeft() + Point(safeLeft, -safeBottom);
 
-	SpriteShader::Draw(back, Screen::BottomLeft() + .5 * Point(back->Width(), -back->Height()));
+	SpriteShader::Draw(back, keyOrigin + .5 * Point(back->Width(), -back->Height()));
 
 	const Font &font = FontSet::Get(14);
 	const Color color[2] = {*GameData::Colors().Get("medium"), *GameData::Colors().Get("bright")};
 	const Sprite *box[2] = {SpriteSet::Get("ui/unchecked"), SpriteSet::Get("ui/checked")};
 
-	Point pos = Screen::BottomLeft() +
+	Point pos = keyOrigin +
 		Point{keyPad.X() + .5 * checkboxSize.X(), -VisibilityCheckboxesSize() + .5 * checkboxSize.Y() + keyPad.Y()};
 	const Point labelOffset{.5 * checkboxSize.X(), -.5 * font.Height()};
 	const Point activeAreaSize{180., checkboxSize.Y()};
@@ -1079,7 +1082,7 @@ void OutfitterPanel::DrawKey()
 optional<Rectangle> OutfitterPanel::KeyArea() const
 {
 	const Sprite *back = SpriteSet::Get("ui/outfitter key");
-	return Rectangle::FromCorner(Screen::BottomLeft() + Point(0., -back->Height()),
+	return Rectangle::FromCorner(Screen::BottomLeft() + Point(Screen::SafeLeft(), -Screen::SafeBottom() - back->Height()),
 		Point(back->Width(), back->Height()));
 }
 
@@ -1341,18 +1344,19 @@ void OutfitterPanel::DrawButtons()
 	//  [ Buy  ] [  Install  ] [  Cargo  ]
 	//  [ Sell ] [ Uninstall ] [ Storage ]
 	//   Quantity [Dropdown]   [  Leave  ]
+	const double safeBottom = Screen::SafeBottom();
 	const double rowOffsetY = BUTTON_HEIGHT + BUTTON_ROW_PAD;
-	const double rowBaseY = Screen::BottomRight().Y() - 2 * rowOffsetY - .5 * BUTTON_HEIGHT - BUTTON_ROW_START_PAD;
+	const double rowBaseY = Screen::BottomRight().Y() - safeBottom - 2 * rowOffsetY - .5 * BUTTON_HEIGHT - BUTTON_ROW_START_PAD;
 	const double buttonOffsetX = BUTTON_WIDTH + BUTTON_COL_PAD;
 	const double buttonCenterX = Screen::Right() - SIDEBAR_WIDTH / 2 - 1.;
 	const Point buttonSize{BUTTON_WIDTH, BUTTON_HEIGHT};
 
 	// Draw the button panel (shop side panel footer).
-	const Point buttonPanelSize(SIDEBAR_WIDTH, ButtonPanelHeight());
+	const Point buttonPanelSize(SIDEBAR_WIDTH, ButtonPanelHeight() + safeBottom);
 	const Rectangle buttonsFooter(Screen::BottomRight() - .5 * buttonPanelSize, buttonPanelSize);
 	FillShader::Fill(buttonsFooter, *GameData::Colors().Get("shop side panel background"));
 	FillShader::Fill(
-		Point(Screen::Right() - SIDEBAR_WIDTH / 2, Screen::Bottom() - ButtonPanelHeight()),
+		Point(Screen::Right() - SIDEBAR_WIDTH / 2, Screen::Bottom() - safeBottom - ButtonPanelHeight()),
 		Point(SIDEBAR_WIDTH, 1), *GameData::Colors().Get("shop side panel footer"));
 
 	// Set up font size and colors for the credits.
@@ -1363,7 +1367,7 @@ void OutfitterPanel::DrawButtons()
 	// Draw the row for credits display.
 	const Point creditsPoint(
 		Screen::Right() - SIDEBAR_WIDTH + 10,
-		Screen::Bottom() - ButtonPanelHeight() + 10);
+		Screen::Bottom() - safeBottom - ButtonPanelHeight() + 10);
 	font.Draw("You have:", creditsPoint, dim);
 	const string credits = Format::CreditString(player.Accounts().Credits());
 	font.Draw({credits, {SIDEBAR_WIDTH - 20, Alignment::RIGHT}}, creditsPoint, bright);
@@ -1371,7 +1375,7 @@ void OutfitterPanel::DrawButtons()
 	// Draw the row for Fleet Cargo Space free.
 	const Point cargoPoint(
 		Screen::Right() - SIDEBAR_WIDTH + 10,
-		Screen::Bottom() - ButtonPanelHeight() + 30);
+		Screen::Bottom() - safeBottom - ButtonPanelHeight() + 30);
 	font.Draw("Cargo Free:", cargoPoint, dim);
 	string space = Format::Number(player.Cargo().Free()) + " / " + Format::Number(player.Cargo().Size());
 	font.Draw({space, {SIDEBAR_WIDTH - 20, Alignment::RIGHT}}, cargoPoint, bright);
@@ -1399,9 +1403,9 @@ void OutfitterPanel::DrawButtons()
 	DrawButton("_Leave", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 2), buttonSize),
 		true, hoverButton == 'l', 'l');
 
-	font.Draw("Quantity:", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33), dim);
+	font.Draw("Quantity:", Screen::BottomRight() - Point(SIDEBAR_WIDTH - 10, 33 + safeBottom), dim);
 
-	const Point sqCenter = Screen::BottomRight() - Point(135, 25);
+	const Point sqCenter = Screen::BottomRight() - Point(135, 25 + safeBottom);
 	selectedQuantity->SetPosition(Rectangle(sqCenter, {86, 20}));
 
 	// Draw tooltips for the button being hovered over:

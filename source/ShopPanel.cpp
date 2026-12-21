@@ -194,7 +194,7 @@ void ShopPanel::Draw()
 	DrawKey();
 
 	// Draw the Find button. Note: buttonZones are cleared in DrawButtons.
-	const Point findCenter = Screen::BottomRight() - Point(580, 20);
+	const Point findCenter = Screen::BottomRight() - Point(580, 20 + Screen::SafeBottom());
 	const Sprite *findIcon = SpriteSet::Get(hoverButton == 'f' ? "ui/find selected" : "ui/find unselected");
 	SpriteShader::Draw(findIcon, findCenter);
 	buttonZones.emplace_back(Rectangle(findCenter, {findIcon->Width(), findIcon->Height()}), 'f');
@@ -1042,15 +1042,17 @@ void ShopPanel::DrawShipsSidebar()
 		Point(1, Screen::Height()),
 		*GameData::Colors().Get("shop side panel background"));
 
+	const double safeTop = Screen::CapsuleAvoidTop();
+	const double safeBottom = Screen::SafeBottom();
 	// Draw this string, centered in the side panel:
 	static const string YOURS = "Your Ships:";
-	Point yoursPoint(Screen::Right() - SIDEBAR_WIDTH, Screen::Top() + 10 - sidebarScroll.AnimatedValue());
+	Point yoursPoint(Screen::Right() - SIDEBAR_WIDTH, Screen::Top() + safeTop + 10 - sidebarScroll.AnimatedValue());
 	font.Draw({YOURS, {SIDEBAR_WIDTH, Alignment::CENTER}}, yoursPoint, bright);
 
 	// Start below the "Your Ships" label, and draw them.
 	Point point(
 		Screen::Right() - SIDEBAR_CONTENT / 2 - SIDEBAR_PADDING - 93,
-		Screen::Top() + SIDEBAR_CONTENT / 2 - sidebarScroll.AnimatedValue() + 40 - 93);
+		Screen::Top() + safeTop + SIDEBAR_CONTENT / 2 - sidebarScroll.AnimatedValue() + 40 - 93);
 
 	const Planet *here = player.GetPlanet();
 	int shipsHere = 0;
@@ -1097,7 +1099,7 @@ void ShopPanel::DrawShipsSidebar()
 
 		shipZones.emplace_back(point, Point(ICON_TILE/2.0, ICON_TILE/2.0), ship.get());
 
-		if(mouse.Y() < Screen::Bottom() - ButtonPanelHeight() && shipZones.back().Contains(mouse))
+		if(mouse.Y() < Screen::Bottom() - safeBottom - ButtonPanelHeight() && shipZones.back().Contains(mouse))
 		{
 			shipName = ship->GivenName() + (ship->IsParked() ? "\n" + GameData::Tooltip("parked") : "");
 			shipsTooltip.SetZone(shipZones.back());
@@ -1138,13 +1140,13 @@ void ShopPanel::DrawShipsSidebar()
 		const int detailHeight = DrawPlayerShipInfo(point + offset);
 		point.Y() += detailHeight + SHIP_SIZE / 2;
 	}
-	sidebarScroll.SetDisplaySize(Screen::Height() - ButtonPanelHeight());
-	sidebarScroll.SetMaxValue(max(0., point.Y() + sidebarScroll.AnimatedValue() - Screen::Bottom() + Screen::Height()));
+	sidebarScroll.SetDisplaySize(Screen::Height() - ButtonPanelHeight() - safeTop - safeBottom);
+	sidebarScroll.SetMaxValue(max(0., point.Y() + sidebarScroll.AnimatedValue() - Screen::Bottom() + Screen::Height() + safeBottom));
 
 	if(sidebarScroll.Scrollable())
 	{
-		Point top(Screen::Right() - 3, Screen::Top() + 10);
-		Point bottom(Screen::Right() - 3, Screen::Bottom() - ButtonPanelHeight() - 10);
+		Point top(Screen::Right() - 3, Screen::Top() + safeTop + 10);
+		Point bottom(Screen::Right() - 3, Screen::Bottom() - safeBottom - ButtonPanelHeight() - 10);
 
 		sidebarScrollbar.SyncDraw(sidebarScroll, top, bottom);
 	}
@@ -1170,19 +1172,21 @@ void ShopPanel::DrawDetailsSidebar()
 		Point(INFOBAR_WIDTH - 1., Screen::Height()),
 		activePane == ShopPane::Info ? backSelected : back);
 
+	const double safeTop = Screen::CapsuleAvoidTop();
+	const double safeBottom = Screen::SafeBottom();
 	Point point(
 		Screen::Right() - SIDE_WIDTH + INFOBAR_WIDTH / 2,
-		Screen::Top() + 10 - infobarScroll.AnimatedValue());
+		Screen::Top() + safeTop + 10 - infobarScroll.AnimatedValue());
 
 	double heightOffset = DrawDetails(point);
 
-	infobarScroll.SetDisplaySize(Screen::Height());
-	infobarScroll.SetMaxValue(max(0., heightOffset + infobarScroll.AnimatedValue() - Screen::Bottom()) + Screen::Height());
+	infobarScroll.SetDisplaySize(Screen::Height() - safeTop - safeBottom);
+	infobarScroll.SetMaxValue(max(0., heightOffset + infobarScroll.AnimatedValue() - Screen::Bottom() + safeBottom) + Screen::Height() - safeTop - safeBottom);
 
 	if(infobarScroll.Scrollable())
 	{
-		Point top{Screen::Right() - SIDEBAR_WIDTH - 7., Screen::Top() + 10.};
-		Point bottom{Screen::Right() - SIDEBAR_WIDTH - 7., Screen::Bottom() - 10.};
+		Point top{Screen::Right() - SIDEBAR_WIDTH - 7., Screen::Top() + safeTop + 10.};
+		Point bottom{Screen::Right() - SIDEBAR_WIDTH - 7., Screen::Bottom() - safeBottom - 10.};
 
 		infobarScrollbar.SyncDraw(infobarScroll, top, bottom);
 	}
@@ -1206,18 +1210,21 @@ void ShopPanel::DrawMain()
 	// Draw all the available items.
 	// First, figure out how many columns we can draw.
 	const int TILE_SIZE = TileSize();
-	const int mainWidth = (Screen::Width() - SIDE_WIDTH - 1);
+	const double safeLeft = Screen::SafeLeft();
+	const double mainLeft = Screen::Left() + safeLeft;
+	const int fullMainWidth = (Screen::Width() - SIDE_WIDTH - 1);
+	const int mainWidth = static_cast<int>(fullMainWidth - safeLeft);
 	// If the user horizontally compresses the window too far, draw nothing.
 	if(mainWidth < TILE_SIZE)
 		return;
 	const int columns = mainWidth / TILE_SIZE;
 	const int columnWidth = mainWidth / columns;
 
-	Rectangle bgArea(Point(Screen::Left() + mainWidth/2.0, 0), Point(mainWidth, Screen::Height()));
+	Rectangle bgArea(Point(Screen::Left() + fullMainWidth/2.0, 0), Point(fullMainWidth, Screen::Height()));
 	FillShader::Fill(bgArea.Center(), bgArea.Dimensions(), activePane == ShopPane::Main ? bgSelected : bg);
 
 	const Point begin(
-		(Screen::Width() - columnWidth) / -2,
+		mainLeft + columnWidth / 2.,
 		(Screen::Height() - TILE_SIZE) / -2 - mainScroll.AnimatedValue());
 	Point point = begin;
 	const float endX = Screen::Right() - (SIDE_WIDTH + 1);
@@ -1235,7 +1242,7 @@ void ShopPanel::DrawMain()
 		if(!planet)
 			break;
 
-		Point side(Screen::Left() + 5., point.Y() - TILE_SIZE / 2 + 10);
+		Point side(mainLeft + 5., point.Y() - TILE_SIZE / 2 + 10);
 		point.Y() += bigFont.Height() + 20;
 		nextY += bigFont.Height() + 20;
 
@@ -1264,7 +1271,7 @@ void ShopPanel::DrawMain()
 		{
 			const string displayCategory = CjkDisplay::Label(category);
 			Point size(bigFont.Width(displayCategory) + 25., bigFont.Height());
-			categoryZones.emplace_back(Point(Screen::Left(), side.Y()) + .5 * size, size, category);
+			categoryZones.emplace_back(Point(mainLeft, side.Y()) + .5 * size, size, category);
 			SpriteShader::Draw(isCollapsed ? collapsedArrow : expandedArrow, side + Point(10., 10.));
 			bigFont.Draw(displayCategory, side + Point(25., 0.), isCollapsed ? dim : bright);
 

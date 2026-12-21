@@ -2025,19 +2025,9 @@ interface "planet"
 	
 	visible if "has job board"
 	sprite "ui/planet dialog button"
-		center -340 145
+		center -340 150
 	button j "委托板[_J]"
-		center -340 145
-		dimensions 140 40
-		size 18
-		align left
-		pad 10 0
-	
-	visible
-	sprite "ui/planet dialog button"
-		center -340 200
-	button i "指挥官档案[_I]"
-		center -340 200
+		center -340 150
 		dimensions 140 40
 		size 18
 		align left
@@ -2045,9 +2035,9 @@ interface "planet"
 	
 	visible if "has bank"
 	sprite "ui/planet dialog button"
-		center -340 255
+		center -340 210
 	button b "银行[_B]"
-		center -340 255
+		center -340 210
 		dimensions 140 40
 		size 18
 		align left
@@ -2055,9 +2045,19 @@ interface "planet"
 	
 	visible if "has port"
 	sprite "ui/planet dialog button"
-		center -340 310
+		center -340 270
 	"dynamic button" p "port name"
-		center -340 310
+		center -340 270
+		dimensions 140 40
+		size 18
+		align left
+		pad 10 0
+	
+	visible if "!has port"
+	sprite "ui/planet dialog button"
+		center -340 270
+	button i "指挥官档案[_I]"
+		center -340 270
 		dimensions 140 40
 		size 18
 		align left
@@ -2075,9 +2075,9 @@ interface "planet"
 	
 	visible if "has outfitter"
 	sprite "ui/planet dialog button"
-		center 340 145
+		center 340 150
 	button o "整备库[_O]"
-		center 340 145
+		center 340 150
 		dimensions 140 40
 		size 18
 		align right
@@ -2085,19 +2085,9 @@ interface "planet"
 	
 	visible if "can hire crew"
 	sprite "ui/planet dialog button"
-		center 340 200
+		center 340 210
 	button h "招募船员[_H]"
-		center 340 200
-		dimensions 140 40
-		size 18
-		align right
-		pad 10 0
-	
-	visible
-	sprite "ui/planet dialog button"
-		center 340 255
-	button g "深空情报[_G]"
-		center 340 255
+		center 340 210
 		dimensions 140 40
 		size 18
 		align right
@@ -2106,13 +2096,22 @@ interface "planet"
 	visible
 	active if "has ship"
 	sprite "ui/planet dialog button"
-		center 340 310
+		center 340 270
 	button d "离港[_D]"
-		center 340 310
+		center 340 270
 		dimensions 140 40
 		size 18
 		align right
 		pad 10 0
+	
+	visible if "on planet overview"
+	sprite "ui/planet dialog button"
+		center 0 295
+	button g "深空情报[_G]"
+		center 0 295
+		dimensions 140 40
+		size 18
+		align center
 
 
 
@@ -2140,19 +2139,9 @@ interface "planet (small screen)"
 	
 	visible if "has job board"
 	sprite "ui/planet dialog button"
-		center -400 145
+		center -400 150
 	button j "委托板[_J]"
-		center -400 145
-		dimensions 140 40
-		size 18
-		align left
-		pad 10 0
-	
-	visible
-	sprite "ui/planet dialog button"
-		center -400 200
-	button i "指挥官档案[_I]"
-		center -400 200
+		center -400 150
 		dimensions 140 40
 		size 18
 		align left
@@ -2160,9 +2149,9 @@ interface "planet (small screen)"
 	
 	visible if "has bank"
 	sprite "ui/planet dialog button"
-		center -400 255
+		center -400 210
 	button b "银行[_B]"
-		center -400 255
+		center -400 210
 		dimensions 140 40
 		size 18
 		align left
@@ -2170,9 +2159,19 @@ interface "planet (small screen)"
 	
 	visible if "has port"
 	sprite "ui/planet dialog button"
-		center -400 310
+		center -400 270
 	"dynamic button" p "port name"
-		center -400 310
+		center -400 270
+		dimensions 140 40
+		size 18
+		align left
+		pad 10 0
+	
+	visible if "!has port"
+	sprite "ui/planet dialog button"
+		center -400 270
+	button i "指挥官档案[_I]"
+		center -400 270
 		dimensions 140 40
 		size 18
 		align left
@@ -2190,9 +2189,9 @@ interface "planet (small screen)"
 	
 	visible if "has outfitter"
 	sprite "ui/planet dialog button"
-		center 280 145
+		center 280 150
 	button o "整备库[_O]"
-		center 280 145
+		center 280 150
 		dimensions 140 40
 		size 18
 		align right
@@ -2200,19 +2199,9 @@ interface "planet (small screen)"
 	
 	visible if "can hire crew"
 	sprite "ui/planet dialog button"
-		center 280 200
+		center 280 210
 	button h "招募船员[_H]"
-		center 280 200
-		dimensions 140 40
-		size 18
-		align right
-		pad 10 0
-	
-	visible
-	sprite "ui/planet dialog button"
-		center 280 255
-	button g "深空情报[_G]"
-		center 280 255
+		center 280 210
 		dimensions 140 40
 		size 18
 		align right
@@ -2221,13 +2210,22 @@ interface "planet (small screen)"
 	visible
 	active if "has ship"
 	sprite "ui/planet dialog button"
-		center 280 310
+		center 280 270
 	button d "离港[_D]"
-		center 280 310
+		center 280 270
 		dimensions 140 40
 		size 18
 		align right
 		pad 10 0
+	
+	visible if "on planet overview"
+	sprite "ui/planet dialog button"
+		center -60 295
+	button g "深空情报[_G]"
+		center -60 295
+		dimensions 140 40
+		size 18
+		align center
 
 
 

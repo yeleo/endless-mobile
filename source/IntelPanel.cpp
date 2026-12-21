@@ -37,6 +37,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "text/Truncate.h"
+#include "text/WrappedText.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -125,6 +126,7 @@ void IntelPanel::Draw()
 	const Color &medium = *GameData::Colors().Get("medium");
 	const Color &dimText = *GameData::Colors().Get("dim");
 	const Color &bg = *GameData::Colors().Get("panel background");
+	const Color &selectedBg = *GameData::Colors().Get("panel background selected");
 	const Color &rowBg = *GameData::Colors().Get("logbook background");
 	const Color &rowAltBg = *GameData::Colors().Get("logbook sidebar");
 	const Color &border = *GameData::Colors().Get("panel outline");
@@ -133,23 +135,84 @@ void IntelPanel::Draw()
 	const Color &inProgressColor = *GameData::Colors().Get("available job");
 	const Sprite *wideBtn = SpriteSet::Get("ui/wide button");
 
-	double panelW = min(920., Screen::Width() - 40.);
-	double panelH = min(584., Screen::Height() - 16.);
-	Rectangle frame(Point(0., 0.), Point(panelW, panelH));
+	const double safeLeft = Screen::SafeLeft();
+	const double safeRight = Screen::SafeRight();
+	const double safeTop = max(Screen::SafeTop(), Screen::CapsuleAvoidTop());
+	const double safeBottom = Screen::SafeBottom();
+	const double availW = max(360., Screen::Width() - safeLeft - safeRight - 24.);
+	const double availH = max(240., Screen::Height() - safeTop - safeBottom - 16.);
+	double panelW = min(920., availW);
+	double panelH = min(540., availH);
+	Point center(
+		Screen::Left() + safeLeft + 12. + availW * 0.5,
+		Screen::Top() + safeTop + 8. + availH * 0.5);
+	Rectangle frame(center, Point(panelW, panelH));
 	FillShader::Fill(frame, bg);
-	FillShader::Fill(Point(0., frame.Top()), Point(panelW, 1.), border);
-	FillShader::Fill(Point(0., frame.Bottom()), Point(panelW, 1.), border);
-	FillShader::Fill(Point(frame.Left(), 0.), Point(1., panelH), border);
-	FillShader::Fill(Point(frame.Right(), 0.), Point(1., panelH), border);
+	FillShader::Fill(Point(center.X(), frame.Top()), Point(panelW, 1.), border);
+	FillShader::Fill(Point(center.X(), frame.Bottom()), Point(panelW, 1.), border);
+	FillShader::Fill(Point(frame.Left(), center.Y()), Point(1., panelH), border);
+	FillShader::Fill(Point(frame.Right(), center.Y()), Point(1., panelH), border);
 
-	titleFont.Draw("深空情报站（免费 · 主线与异星线索导航）",
+	titleFont.Draw("深空航路情报",
 		Point(frame.Left() + 20., frame.Top() + 14.), bright);
-	font.Draw({"不剧透核心反转 · 仅指引开启星区", {240, Alignment::RIGHT, Truncate::BACK}},
-		Point(frame.Right() - 260., frame.Top() + 18.), medium);
-	FillShader::Fill(Point(0., frame.Top() + 44.), Point(panelW - 32., 1.), hairline);
+	FillShader::Fill(Point(center.X(), frame.Top() + 44.), Point(panelW - 32., 1.), hairline);
 
-	// Footer divider & native close button in bottom-right footer.
-	FillShader::Fill(Point(0., frame.Bottom() - 48.), Point(panelW - 32., 1.), hairline);
+	// Split layout: left 36% route list, right 64% detail page (LogbookPanel style).
+	double bodyTop = frame.Top() + 45.;
+	double bodyBottom = frame.Bottom() - 1.;
+	double bodyH = max(120., bodyBottom - bodyTop);
+	double listW = panelW * 0.36;
+	double splitX = frame.Left() + listW;
+	Rectangle sidebarRect(Point(frame.Left() + listW * 0.5, bodyTop + bodyH * 0.5), Point(listW, bodyH));
+	FillShader::Fill(sidebarRect, rowAltBg);
+	FillShader::Fill(Point(splitX, bodyTop + bodyH * 0.5), Point(1., bodyH), hairline);
+
+	// Left: scrollable route list.
+	double rowH = max(38., min(52., bodyH / 7.2));
+	double maxScroll = max(0., guides.size() * rowH - bodyH);
+	scroll = max(0., min(maxScroll, scroll));
+	if(selectedIndex >= guides.size() && !guides.empty())
+		selectedIndex = 0;
+
+	const auto &conds = player.Conditions();
+	for(size_t i = 0; i < guides.size(); ++i)
+	{
+		const GuideEntry &g = guides[i];
+		double cy = bodyTop + i * rowH + rowH * 0.5 - scroll;
+		if(cy - rowH * 0.5 > bodyBottom || cy + rowH * 0.5 < bodyTop)
+			continue;
+
+		bool isSelected = (i == selectedIndex);
+		bool unlocked = !g.unlockCondition.empty() && conds.Get(g.unlockCondition) > 0;
+		bool inProgress = !unlocked && !g.progressCondition.empty() && conds.Get(g.progressCondition) > 0;
+		string statusLabel = unlocked ? "已解锁" : (inProgress ? "进行中" : "待探索");
+		const Color &statusColor = unlocked ? unlockedColor
+			: (inProgress ? inProgressColor : dimText);
+
+		Rectangle row(Point(frame.Left() + listW * 0.5, cy), Point(listW - 1., rowH));
+		if(isSelected)
+			FillShader::Fill(row, selectedBg);
+		else if(i % 2 == 0)
+			FillShader::Fill(row, rowBg);
+		FillShader::Fill(Point(frame.Left() + listW * 0.5, row.Bottom()), Point(listW - 2., 1.), hairline);
+
+		if(isSelected)
+			FillShader::Fill(Point(row.Left() + 1.5, cy), Point(3., rowH - 6.), unlocked ? unlockedColor : bright);
+		else if(unlocked || inProgress)
+			FillShader::Fill(Point(row.Left() + 1., cy), Point(2., rowH - 12.), statusColor);
+
+		double statusW = 54.;
+		double titleW = max(80., listW - statusW - 24.);
+		font.Draw({g.title, {static_cast<int>(titleW), Alignment::LEFT, Truncate::BACK}},
+			Point(row.Left() + 12., cy - 8.), isSelected ? bright : medium);
+		font.Draw({statusLabel, {static_cast<int>(statusW), Alignment::RIGHT}},
+			Point(row.Right() - statusW - 10., cy - 8.), statusColor);
+
+		zones.push_back({row, "", static_cast<int>(i), false});
+		AddZone(row, [this, i]() { selectedIndex = i; });
+	}
+
+	// Native button drawer.
 	auto drawNativeBtn = [&](const Rectangle &rect, const string &label, bool emphasize) {
 		if(wideBtn && wideBtn->IsLoaded() && wideBtn->Width() > 20.f && wideBtn->Height() > 20.f)
 		{
@@ -171,60 +234,53 @@ void IntelPanel::Draw()
 			Point(rect.Left() + 4., rect.Center().Y() - 8.), emphasize ? bright : medium);
 	};
 
-	Rectangle closeBtn(Point(frame.Right() - 78., frame.Bottom() - 24.), Point(112., 30.));
-	drawNativeBtn(closeBtn, "返回", false);
-	zones.push_back({closeBtn, "", true});
-	AddZone(closeBtn, SDLK_ESCAPE);
+	// Right: selected route detail view.
+	double detailLeft = splitX + 24.;
+	double detailW = max(160., frame.Right() - detailLeft - 24.);
+	double footerLineY = frame.Bottom() - 52.;
+	FillShader::Fill(Point(splitX + (frame.Right() - splitX) * 0.5, footerLineY),
+		Point(frame.Right() - splitX - 24., 1.), hairline);
 
-	double listTop = frame.Top() + 52.;
-	double listBottom = frame.Bottom() - 54.;
-	double rowH = 56.;
-	double rowGap = 2.;
-	double rowW = panelW - 40.;
-	double maxScroll = max(0., guides.size() * (rowH + rowGap) - (listBottom - listTop));
-	scroll = max(0., min(maxScroll, scroll));
-
-	const auto &conds = player.Conditions();
-	for(size_t i = 0; i < guides.size(); ++i)
+	if(!guides.empty())
 	{
-		const GuideEntry &g = guides[i];
-		double cy = listTop + i * (rowH + rowGap) + rowH * 0.5 - scroll;
-		if(cy - rowH * 0.5 > listBottom || cy + rowH * 0.5 < listTop)
-			continue;
-
-		Rectangle row(Point(0., cy), Point(rowW, rowH));
-		FillShader::Fill(row, (i % 2 == 0) ? rowBg : rowAltBg);
-		FillShader::Fill(Point(0., row.Bottom()), Point(rowW, 1.), hairline);
-
-		bool unlocked = !g.unlockCondition.empty() && conds.Get(g.unlockCondition) > 0;
-		bool inProgress = !unlocked && !g.progressCondition.empty() && conds.Get(g.progressCondition) > 0;
-		string statusLabel = unlocked ? "[已解锁]" : (inProgress ? "[进行中]" : "[待探索]");
+		const GuideEntry &sel = guides[selectedIndex];
+		bool unlocked = !sel.unlockCondition.empty() && conds.Get(sel.unlockCondition) > 0;
+		bool inProgress = !unlocked && !sel.progressCondition.empty() && conds.Get(sel.progressCondition) > 0;
+		string statusLabel = unlocked ? "已解锁" : (inProgress ? "进行中" : "待探索");
 		const Color &statusColor = unlocked ? unlockedColor
 			: (inProgress ? inProgressColor : medium);
 
-		// Subtle left vertical indicator bar for unlocked/in-progress entries.
-		if(unlocked || inProgress)
-			FillShader::Fill(Point(row.Left() + 1., cy), Point(2., rowH - 8.), statusColor);
+		const System *sys = GameData::Systems().Find(sel.systemName);
+		string sysLabel = sys ? CjkDisplay::ObjectLabel("system", sys->DisplayName()) : sel.systemName;
 
-		// Status text tag (LogbookPanel/MissionPanel restrained terminal style).
-		font.Draw({statusLabel, {66, Alignment::LEFT}},
-			Point(row.Left() + 12., row.Top() + 10.), statusColor);
+		titleFont.Draw(sel.title, Point(detailLeft, bodyTop + 20.), bright);
+		font.Draw(statusLabel, Point(detailLeft + detailW - 56., bodyTop + 23.), statusColor);
 
-		// Title + localized system name.
-		const System *sys = GameData::Systems().Find(g.systemName);
-		string sysLabel = sys ? CjkDisplay::ObjectLabel("system", sys->DisplayName()) : g.systemName;
-		font.Draw(g.title + "   —  " + sysLabel,
-			Point(row.Left() + 82., row.Top() + 10.), bright);
+		font.Draw("目标星系：" + sysLabel, Point(detailLeft, bodyTop + 56.), bright);
+		FillShader::Fill(Point(detailLeft + detailW * 0.5, bodyTop + 82.), Point(detailW, 1.), hairline);
 
-		// Clue line.
-		font.Draw({g.clue, {static_cast<int>(rowW - 148.), Alignment::LEFT, Truncate::BACK}},
-			Point(row.Left() + 12., row.Top() + 32.), medium);
+		WrappedText clueText(font);
+		clueText.SetWrapWidth(static_cast<int>(detailW));
+		clueText.SetParagraphBreak(10);
+		clueText.Wrap(sel.clue);
+		clueText.Draw(Point(detailLeft, bodyTop + 98.), medium);
 
-		// Locate on star map button (native charcoal button).
-		Rectangle locBtn(Point(row.Right() - 64., cy), Point(106., 30.));
+		// Bottom-right action buttons.
+		Rectangle closeBtn(Point(frame.Right() - 78., frame.Bottom() - 26.), Point(112., 30.));
+		Rectangle locBtn(Point(frame.Right() - 204., frame.Bottom() - 26.), Point(116., 30.));
 		drawNativeBtn(locBtn, "星图定位", true);
-		zones.push_back({locBtn, g.systemName, false});
-		AddZone(locBtn, [this, sysName = g.systemName]() { LocateSystem(sysName); });
+		drawNativeBtn(closeBtn, "返回", false);
+		zones.push_back({locBtn, sel.systemName, -1, false});
+		AddZone(locBtn, [this, sysName = sel.systemName]() { LocateSystem(sysName); });
+		zones.push_back({closeBtn, "", -1, true});
+		AddZone(closeBtn, SDLK_ESCAPE);
+	}
+	else
+	{
+		Rectangle closeBtn(Point(frame.Right() - 78., frame.Bottom() - 26.), Point(112., 30.));
+		drawNativeBtn(closeBtn, "返回", false);
+		zones.push_back({closeBtn, "", -1, true});
+		AddZone(closeBtn, SDLK_ESCAPE);
 	}
 }
 
@@ -239,12 +295,14 @@ bool IntelPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bo
 	}
 	else if(key == SDLK_UP)
 	{
-		scroll = max(0., scroll - 40.);
+		if(selectedIndex > 0)
+			--selectedIndex;
 		return true;
 	}
 	else if(key == SDLK_DOWN)
 	{
-		scroll += 40.;
+		if(selectedIndex + 1 < guides.size())
+			++selectedIndex;
 		return true;
 	}
 	return false;
@@ -264,6 +322,8 @@ bool IntelPanel::Click(int x, int y, MouseButton button, int clicks)
 			continue;
 		if(z.isClose)
 			GetUI().Pop(this);
+		else if(z.selectIndex >= 0)
+			selectedIndex = static_cast<size_t>(z.selectIndex);
 		else if(!z.systemName.empty())
 			LocateSystem(z.systemName);
 		return true;

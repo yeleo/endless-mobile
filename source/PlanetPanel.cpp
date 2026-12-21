@@ -239,6 +239,8 @@ void PlanetPanel::Draw()
 		if(hasOutfitter)
 			info.SetCondition("has outfitter");
 	}
+	if(!selectedPanel)
+		info.SetCondition("on planet overview");
 
 	const Interface *ui = GameData::Interfaces().Get(Screen::Width() < 1280 ? "planet (small screen)" : "planet");
 	ui->Draw(info, this);

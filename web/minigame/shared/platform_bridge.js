@@ -255,6 +255,16 @@
   function createSaveSync(sdk) {
     const fs = sdk && typeof sdk.getFileSystemManager === "function" ? sdk.getFileSystemManager() : null;
     const baseDir = sdk && sdk.env && sdk.env.USER_DATA_PATH ? sdk.env.USER_DATA_PATH + "/saves" : "";
+    const syncedMeta = new Map();
+
+    function fnv1a(bytes) {
+      let h = 0x811c9dc5;
+      for (let i = 0; i < bytes.length; i++) {
+        h ^= bytes[i];
+        h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+      }
+      return h >>> 0;
+    }
 
     function ensureHostDir(dir) {
       if (!fs || !dir) return;
@@ -277,6 +287,7 @@
       ensureMemfsDir(FS, "/saves");
       if (!fs || !baseDir) return 0;
       ensureHostDir(baseDir);
+      syncedMeta.clear();
       let count = 0;
       function walk(hostDir, memDir) {
         let names = [];
@@ -293,7 +304,9 @@
           } else {
             try {
               const data = fs.readFileSync(hp);
-              FS.writeFile(mp, new Uint8Array(data));
+              const u8 = new Uint8Array(data);
+              FS.writeFile(mp, u8);
+              syncedMeta.set(mp, { hostPath: hp, size: u8.length, hash: fnv1a(u8) });
               count++;
             } catch (_) {}
           }
@@ -306,7 +319,8 @@
     function flushSaves(FS) {
       if (!FS || !fs || !baseDir) return 0;
       ensureHostDir(baseDir);
-      let count = 0;
+      let written = 0;
+      const seen = new Set();
       function walk(memDir, hostDir) {
         let names = [];
         try { names = FS.readdir(memDir) || []; } catch (_) { return; }
@@ -320,17 +334,33 @@
             ensureHostDir(hp);
             walk(mp, hp);
           } else {
+            seen.add(mp);
             try {
               const data = FS.readFile(mp);
+              const hash = fnv1a(data);
+              const prev = syncedMeta.get(mp);
+              if (prev && prev.size === data.length && prev.hash === hash) {
+                continue;
+              }
               const ab = data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
               fs.writeFileSync(hp, ab);
-              count++;
+              syncedMeta.set(mp, { hostPath: hp, size: data.length, hash });
+              written++;
             } catch (_) {}
           }
         }
       }
       walk("/saves", baseDir);
-      return count;
+      // Remove host files deleted from MEMFS since last flush.
+      for (const [mp, meta] of syncedMeta.entries()) {
+        if (!seen.has(mp)) {
+          if (meta && meta.hostPath) {
+            try { fs.unlinkSync(meta.hostPath); } catch (_) {}
+          }
+          syncedMeta.delete(mp);
+        }
+      }
+      return written;
     }
 
     return { hydrateSaves, flushSaves, baseDir };
