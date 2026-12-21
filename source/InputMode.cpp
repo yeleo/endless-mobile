@@ -210,7 +210,7 @@ bool InputMode::HandleEvent(const SDL_Event &event)
 #else
 			SDL_Keycode sym = event.key.keysym.sym;
 #endif
-			if(!forceTouchUrlParam && sym != SDLK_AC_BACK)
+			if(!forceTouchUrlParam && !isMinigameSandbox && sym != SDLK_AC_BACK)
 			{
 				candidate = KEYBOARD_MOUSE;
 				detected = true;
@@ -219,7 +219,7 @@ bool InputMode::HandleEvent(const SDL_Event &event)
 		}
 
 		case SDL_MOUSEWHEEL:
-			if(event.wheel.which != SDL_TOUCH_MOUSEID && !forceTouchUrlParam)
+			if(event.wheel.which != SDL_TOUCH_MOUSEID && !forceTouchUrlParam && !isMinigameSandbox)
 			{
 				candidate = KEYBOARD_MOUSE;
 				detected = true;
@@ -227,7 +227,7 @@ bool InputMode::HandleEvent(const SDL_Event &event)
 			break;
 
 		case SDL_MOUSEBUTTONDOWN:
-			if(event.button.which != SDL_TOUCH_MOUSEID && !forceTouchUrlParam)
+			if(event.button.which != SDL_TOUCH_MOUSEID && !forceTouchUrlParam && !isMinigameSandbox)
 			{
 				candidate = KEYBOARD_MOUSE;
 				detected = true;
@@ -235,7 +235,7 @@ bool InputMode::HandleEvent(const SDL_Event &event)
 			break;
 
 		case SDL_MOUSEMOTION:
-			if(event.motion.which != SDL_TOUCH_MOUSEID && !forceTouchUrlParam
+			if(event.motion.which != SDL_TOUCH_MOUSEID && !forceTouchUrlParam && !isMinigameSandbox
 				&& (std::abs(event.motion.xrel) + std::abs(event.motion.yrel)) >= 4)
 			{
 				candidate = KEYBOARD_MOUSE;

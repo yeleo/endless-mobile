@@ -198,6 +198,13 @@ RenderBuffer::RenderTargetGuard RenderBuffer::SetTarget()
 	//       are done.
 	glGetIntegerv(GL_FRAMEBUFFER_BINDING, reinterpret_cast<int*>(&lastFramebuffer));
 	glGetIntegerv(GL_VIEWPORT, lastViewport);
+	if(lastViewport[2] <= 0 || lastViewport[3] <= 0)
+	{
+		lastViewport[0] = 0;
+		lastViewport[1] = 0;
+		lastViewport[2] = GameWindow::DrawWidth();
+		lastViewport[3] = GameWindow::DrawHeight();
+	}
 	if(OpenGL::GetFboSupport() == OpenGL::FeatureSupport::CORE)
 		glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
 	else

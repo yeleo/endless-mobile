@@ -191,22 +191,45 @@
       }
       return out;
     };
+    var makeDomEvent = function (type, target, props) {
+      var evt;
+      var EvtCtor = (typeof g.Event === 'function') ? g.Event : (typeof Event === 'function' ? Event : null);
+      if (EvtCtor) {
+        try {
+          evt = new EvtCtor(type, { bubbles: true, cancelable: true });
+        } catch (_) {
+          evt = { type: type, target: target, currentTarget: target, preventDefault: function () {}, stopPropagation: function () {} };
+        }
+      } else {
+        evt = { type: type, target: target, currentTarget: target, preventDefault: function () {}, stopPropagation: function () {} };
+      }
+      if (props) {
+        var keys = Object.keys(props);
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          try {
+            Object.defineProperty(evt, k, { value: props[k], configurable: true, enumerable: true, writable: true });
+          } catch (_) {
+            try { evt[k] = props[k]; } catch (__) {}
+          }
+        }
+      }
+      return evt;
+    };
     var bindTouch = function (wxFn, domType) {
       if (typeof sdk[wxFn] !== 'function') return;
       sdk[wxFn](function (e) {
         var touches = normalizeTouches(e && e.touches);
         var changed = normalizeTouches(e && e.changedTouches);
-        c.dispatchEvent({
-          type: domType,
-          target: c,
-          currentTarget: c,
+        var evt = makeDomEvent(domType, c, {
           touches: touches,
           targetTouches: touches,
           changedTouches: changed,
-          timeStamp: (e && e.timeStamp) || Date.now(),
-          preventDefault: function () {},
-          stopPropagation: function () {}
+          timeStamp: (e && e.timeStamp) || Date.now()
         });
+        try {
+          c.dispatchEvent(evt);
+        } catch (_) {}
       });
     };
     bindTouch('onTouchStart', 'touchstart');
@@ -235,7 +258,9 @@
         safeSet(c, 'clientHeight', h, false);
         c.width = Math.round(w * sysInfo.pixelRatio);
         c.height = Math.round(h * sysInfo.pixelRatio);
-        g.dispatchEvent({ type: 'resize', target: g });
+        try {
+          g.dispatchEvent(makeDomEvent('resize', g, null));
+        } catch (_) {}
       });
     }
   }
