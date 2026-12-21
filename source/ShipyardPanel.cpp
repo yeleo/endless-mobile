@@ -64,11 +64,18 @@ namespace {
 ShipyardPanel::ShipyardPanel(PlayerInfo &player, const Sale<Ship> &stock)
 	: ShopPanel(player, false), modifier(0), shipyard(stock), initialFleetUsage(player.FleetCost())
 {
-	for(const auto &it : GameData::Ships())
-		catalog[it.second.Attributes().Category()].push_back(it.first);
-
-	for(pair<const string, vector<string>> &it : catalog)
-		sort(it.second.begin(), it.second.end(), BySeriesAndIndex<Ship>());
+	static map<string, vector<string>> cachedCatalog;
+	static size_t cachedShipCount = 0;
+	if(cachedShipCount != GameData::Ships().size())
+	{
+		cachedCatalog.clear();
+		for(const auto &it : GameData::Ships())
+			cachedCatalog[it.second.Attributes().Category()].push_back(it.first);
+		for(pair<const string, vector<string>> &it : cachedCatalog)
+			sort(it.second.begin(), it.second.end(), BySeriesAndIndex<Ship>());
+		cachedShipCount = GameData::Ships().size();
+	}
+	catalog = cachedCatalog;
 }
 
 

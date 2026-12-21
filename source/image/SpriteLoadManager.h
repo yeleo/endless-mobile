@@ -62,7 +62,8 @@ public:
 	// Drain completed CDN downloads on the main thread and upload them to WebGL2.
 	static void ProcessRemoteCallbacks();
 	// Prefetch stellar objects and landscapes for the current system and its 1-hop links.
-	static void PreloadSystemNeighbors(const System *sys);
+	// When landedOnly is true, skip fleets, asteroids, and 1-hop neighbors so docking/new-game stays fast.
+	static void PreloadSystemNeighbors(const System *sys, bool landedOnly = false);
 #endif
 
 

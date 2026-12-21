@@ -218,6 +218,7 @@ void MenuPanel::Draw()
 	// Native dark-starship invite modal when launched/resumed with ?invite=...
 	if(ShareCodec::HasPendingInvite() && GetUI().IsTop(this))
 	{
+		ClearZones();
 		const SharePayload &inv = ShareCodec::PeekPendingInvite();
 		const Font &titleFont = FontSet::Get(18);
 		const Font &font = FontSet::Get(14);
@@ -311,7 +312,7 @@ void MenuPanel::Draw()
 
 		drawBtn("立刻登舰试驾", center.X() - (btnW + gap) * 0.5, true, [this]() {
 			SharePayload p = ShareCodec::ConsumePendingInvite();
-			if(!p.giftId.empty())
+			if(!p.giftId.empty() && !player.IsLoaded())
 				ShareCodec::SetPendingGiftClaim(p.giftId);
 			GetUI().Push(new TacticalDrillPanel(player, gamePanels, p, nullptr, true));
 		});
@@ -325,6 +326,12 @@ void MenuPanel::Draw()
 
 bool MenuPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress)
 {
+	if(ShareCodec::HasPendingInvite())
+	{
+		if(key == SDLK_ESCAPE || key == SDLK_AC_BACK)
+			ShareCodec::ClearPendingInvite();
+		return true;
+	}
 	bool canEnterPlayer = player.IsLoaded() && (!player.Pilot()->IsLocked()
 		|| (!player.IsDead() && !player.GetPlanet()));
 	if((key == 'e' || command.Has(Command::MENU) || key == SDLK_AC_BACK) && canEnterPlayer)
@@ -390,6 +397,8 @@ bool MenuPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 
 bool MenuPanel::Click(int x, int y, MouseButton button, int clicks)
 {
+	if(ShareCodec::HasPendingInvite())
+		return true;
 	if(button != MouseButton::LEFT)
 		return false;
 

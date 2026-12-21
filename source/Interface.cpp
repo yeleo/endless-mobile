@@ -113,7 +113,7 @@ void Interface::Load(const DataNode &node)
 	if(node.Size() < 2)
 		return;
 
-	if(node.Token(1) == "hud")
+	if(node.Token(1) == "hud" || node.Token(1) == "main buttons")
 		applySafeArea = true;
 
 	// First, figure out the anchor point of this interface.
@@ -276,6 +276,8 @@ Point Interface::AnchoredPoint::Get() const
 	{
 		if(anchor.X() < 0.)
 			p.X() += Screen::SafeLeft();
+		if(anchor.X() > 0.)
+			p.X() -= Screen::SafeRight();
 		if(anchor.X() > 0. && anchor.Y() < 0.)
 			p.Y() += Screen::CapsuleAvoidTop();
 		if(anchor.Y() > 0.)

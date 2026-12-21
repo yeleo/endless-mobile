@@ -88,10 +88,31 @@
   }
 
   function forceEventTarget(obj, et) {
-    var methods = ['addEventListener', 'removeEventListener', 'dispatchEvent'];
-    for (var i = 0; i < methods.length; i++) {
-      var name = methods[i];
-      var fn = et[name];
+    var origAdd = (obj && typeof obj.addEventListener === 'function') ? obj.addEventListener.bind(obj) : null;
+    var origRemove = (obj && typeof obj.removeEventListener === 'function') ? obj.removeEventListener.bind(obj) : null;
+    var passthroughTypes = { webglcontextlost: true, webglcontextrestored: true };
+    var wrappedAdd = function (type, fn, opts) {
+      var key = String(type);
+      if (passthroughTypes[key] && origAdd) {
+        try { origAdd(type, fn, opts); } catch (_) {}
+      }
+      return et.addEventListener.call(this, type, fn, opts);
+    };
+    var wrappedRemove = function (type, fn, opts) {
+      var key = String(type);
+      if (passthroughTypes[key] && origRemove) {
+        try { origRemove(type, fn, opts); } catch (_) {}
+      }
+      return et.removeEventListener.call(this, type, fn, opts);
+    };
+    var pairs = [
+      ['addEventListener', wrappedAdd],
+      ['removeEventListener', wrappedRemove],
+      ['dispatchEvent', et.dispatchEvent]
+    ];
+    for (var i = 0; i < pairs.length; i++) {
+      var name = pairs[i][0];
+      var fn = pairs[i][1];
       try {
         Object.defineProperty(obj, name, {
           value: fn,
@@ -131,7 +152,7 @@
       capsuleAvoidTop: capsuleAvoidTop
     };
   }
-  function updateSafeArea() {
+  function updateSafeArea(overrideW, overrideH) {
     var runtimeSdk = sdk || ((typeof wx !== 'undefined' && wx) ? wx : ((typeof tt !== 'undefined' && tt) ? tt : null));
     var winInfo = null;
     var menuRect = null;
@@ -147,15 +168,19 @@
       }
     }
     if (winInfo) {
-      sysInfo.windowWidth = winInfo.windowWidth || winInfo.screenWidth || sysInfo.windowWidth;
-      sysInfo.windowHeight = winInfo.windowHeight || winInfo.screenHeight || sysInfo.windowHeight;
-      sysInfo.screenWidth = winInfo.screenWidth || sysInfo.windowWidth;
-      sysInfo.screenHeight = winInfo.screenHeight || sysInfo.windowHeight;
+      sysInfo.windowWidth = overrideW || winInfo.windowWidth || winInfo.screenWidth || sysInfo.windowWidth;
+      sysInfo.windowHeight = overrideH || winInfo.windowHeight || winInfo.screenHeight || sysInfo.windowHeight;
+      sysInfo.screenWidth = overrideW || winInfo.screenWidth || sysInfo.windowWidth;
+      sysInfo.screenHeight = overrideH || winInfo.screenHeight || sysInfo.windowHeight;
       sysInfo.pixelRatio = winInfo.pixelRatio || sysInfo.pixelRatio;
       sysInfo.platform = winInfo.platform || sysInfo.platform;
+    } else if (overrideW && overrideH) {
+      sysInfo.windowWidth = overrideW;
+      sysInfo.windowHeight = overrideH;
     }
     if (runtimeSdk) {
-      var safe = computeSafeArea(winInfo || sysInfo, menuRect);
+      var safeInfo = Object.assign({}, winInfo || sysInfo, { windowWidth: sysInfo.windowWidth, windowHeight: sysInfo.windowHeight });
+      var safe = computeSafeArea(safeInfo, menuRect);
       safeSet(g, '__esSafeArea', safe, false);
       if (typeof globalThis !== 'undefined' && globalThis !== g) safeSet(globalThis, '__esSafeArea', safe, false);
       if (typeof GameGlobal !== 'undefined' && GameGlobal !== g) safeSet(GameGlobal, '__esSafeArea', safe, false);
@@ -261,6 +286,7 @@
   // Eagerly create and bind the single main screen canvas
   if (sdk && typeof sdk.createCanvas === 'function') {
     var c = getMainCanvas();
+    var canvasUsesDpr = (sysInfo.pixelRatio > 1.05 && c.width >= Math.round(sysInfo.windowWidth * sysInfo.pixelRatio * 0.95));
     var activeTouches = Object.create(null);
     var normalizeTouches = function (list) {
       if (!list || !list.length) return [];
@@ -378,6 +404,7 @@
             changed.push(rawChanged[m]);
             activeTouches[rawChanged[m].identifier] = rawChanged[m];
           }
+          if (!changed.length) changed = touches.slice();
         }
         var evt = makeDomEvent(domType, c, {
           touches: touches,
@@ -401,7 +428,6 @@
     }
     if (typeof sdk.onWindowResize === 'function') {
       sdk.onWindowResize(function (res) {
-        updateSafeArea();
         var sizeObj = (res && res.size) ? res.size : res;
         var w = (sizeObj && sizeObj.windowWidth) || sysInfo.windowWidth;
         var h = (sizeObj && sizeObj.windowHeight) || sysInfo.windowHeight;
@@ -425,9 +451,14 @@
         } catch (_) {}
         safeSet(c, 'clientWidth', w, false);
         safeSet(c, 'clientHeight', h, false);
-        c.width = Math.round(w * dpr);
-        c.height = Math.round(h * dpr);
-        if (typeof g.__esUpdateSafeArea === 'function') g.__esUpdateSafeArea();
+        if (canvasUsesDpr) {
+          c.width = Math.round(w * dpr);
+          c.height = Math.round(h * dpr);
+        } else {
+          c.width = w;
+          c.height = h;
+        }
+        updateSafeArea(w, h);
         try {
           g.dispatchEvent(makeDomEvent('resize', g, null));
         } catch (err) {

@@ -253,6 +253,14 @@ void PilotProfile::Load()
 
 void PilotProfile::Save()
 {
+	SaveWithoutSync();
+	Files::SyncSaves();
+}
+
+
+
+void PilotProfile::SaveWithoutSync()
+{
 	if(filePath.empty())
 		return;
 	DataWriter out(filePath);
@@ -281,7 +289,6 @@ void PilotProfile::Save()
 
 	out.Write("playtime", playTime);
 	out.Write("idle time", idleTime);
-	Files::SyncSaves();
 }
 
 

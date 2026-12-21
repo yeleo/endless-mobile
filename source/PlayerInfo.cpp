@@ -276,8 +276,8 @@ void PlayerInfo::New(const StartConditions &start, const shared_ptr<PilotProfile
 	// fleet, not the planet's stock.
 	depreciation.Init(ships, date.DaysSinceEpoch());
 
-	SetSystem(start.GetSystem());
 	SetPlanet(&start.GetPlanet());
+	SetSystem(start.GetSystem());
 	accounts = start.GetAccounts();
 	RegisterDerivedConditions();
 	start.GetConditions().Apply();
@@ -674,16 +674,16 @@ void PlayerInfo::Save() const
 				string file = rootPrevious + "1.txt";
 				Files::Move(filePath, file);
 				pilot->AddSave(file);
+				if(planet->HasServices())
+					Save(rootPrevious + "spaceport.txt");
 			}
-			if(planet->HasServices())
-				Save(rootPrevious + "spaceport.txt");
 		}
 	}
 
 	Save(filePath);
 
 	// Save pilot data:
-	pilot->Save();
+	pilot->SaveWithoutSync();
 	// Save global conditions:
 	DataWriter globalConditions(Files::Config() / "global conditions.txt");
 	GameData::GlobalConditions().Save(globalConditions);
@@ -987,13 +987,16 @@ SystemEntry PlayerInfo::GetSystemEntry() const
 
 
 // Set the player's current start system, and mark that system as visited.
-void PlayerInfo::SetSystem(const System &system)
+void PlayerInfo::SetSystem(const System &system, bool preloadNeighbors)
 {
 	this->previousSystem = this->system;
 	this->system = &system;
 	Visit(system);
 #ifdef __EMSCRIPTEN__
-	SpriteLoadManager::PreloadSystemNeighbors(&system);
+	if(preloadNeighbors)
+		SpriteLoadManager::PreloadSystemNeighbors(&system, planet != nullptr);
+#else
+	(void)preloadNeighbors;
 #endif
 }
 
@@ -1901,6 +1904,9 @@ bool PlayerInfo::TakeOff(UI &ui, const bool distributeCargo)
 
 	shouldLaunch = false;
 	Audio::Play(Audio::Get("takeoff"), SoundCategory::ENGINE);
+#ifdef __EMSCRIPTEN__
+	SpriteLoadManager::PreloadSystemNeighbors(system, false);
+#endif
 
 	// Jobs are only available when you are landed.
 	availableJobs.clear();

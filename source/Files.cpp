@@ -835,12 +835,14 @@ void Files::SyncSaves()
 	EM_ASM({
 		try {
 			var g = (typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : null));
-			if (g && g.__esMinigameBridge && typeof g.__esMinigameBridge.flushSaves === 'function') {
-				g.__esMinigameBridge.flushSaves();
-				return;
-			}
+			if (g) g.__esSaveSyncCount = (g.__esSaveSyncCount || 0) + 1;
 			if (g && typeof g.__esFlushSaves === 'function') {
 				g.__esFlushSaves(false);
+				return;
+			}
+			if (g && g.__esMinigameBridge && typeof g.__esMinigameBridge.flushSaves === 'function') {
+				var fsApi = (typeof FS !== 'undefined') ? FS : (g.Module && g.Module.FS ? g.Module.FS : null);
+				if (fsApi) g.__esMinigameBridge.flushSaves(fsApi);
 				return;
 			}
 			if (typeof FS !== 'undefined' && g && g.__esIdbfsMounted) {

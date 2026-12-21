@@ -153,6 +153,13 @@ void StarField::SetHaze(const Sprite *sprite, bool allowAnimation)
 
 
 
+const Sprite *StarField::GetHaze() const
+{
+	return lastSprite;
+}
+
+
+
 void StarField::Step(Point vel, double zoom)
 {
 	if(Preferences::Has("Fixed starfield zoom"))

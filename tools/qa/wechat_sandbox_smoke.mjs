@@ -376,6 +376,88 @@ async function run() {
     assert.equal(touchEndCount, 1, 'Expected touchend listener to fire via pure-JS registry');
     console.log('[PASS] 10. Cross-context dispatchEvent bypass verified (0 TypeError, touchstart/touchend fired)');
 
+    // 11. Verify flushSaves fallback works even when called with no FS arg (uses Module.FS)
+    const fallbackMemfs = createMockMemfs();
+    fallbackMemfs.mkdir('/saves');
+    fallbackMemfs.writeFile('/saves/fallback_save.txt', Buffer.from('pilot "兜底"\n', 'utf8'));
+    const origModuleFs = sandbox.Module.FS;
+    sandbox.Module.FS = fallbackMemfs;
+    const fbCount = gameMod.api.flushSaves();
+    assert.ok(fbCount >= 1, `Expected flushSaves() with no arg to fall back to Module.FS and write >=1 file, got ${fbCount}`);
+    const hydratedFb = createMockMemfs();
+    gameMod.api.hydrateSaves(hydratedFb);
+    assert.equal(hydratedFb.readFile('/saves/fallback_save.txt', { encoding: 'utf8' }), 'pilot "兜底"\n');
+    sandbox.Module.FS = origModuleFs;
+    console.log(`[PASS] 11. flushSaves() Module.FS fallback persisted USER_DATA_PATH/saves (flushed=${fbCount})`);
+
+    // 12. Verify malformed ?invite=%ZZ does not throw URIError, and duplicate onShow invite fires once
+    const inviteCalls = [];
+    const origCcall2 = sandbox.Module.ccall;
+    sandbox.Module._esOnShareInviteReceived = () => {};
+    sandbox.Module.ccall = (fnName, ret, types, args) => {
+      if (fnName === 'esOnShareInviteReceived') inviteCalls.push(args[0]);
+      return origCcall2(fnName, ret, types, args);
+    };
+    const origLocation = sandbox.location;
+    sandbox.location = { search: '?invite=%ZZ', href: 'https://minigame.local/?invite=%ZZ' };
+    const inviteBridge = bridgeMod.createBridge({ maxCacheBytes: 2500 });
+    assert.ok(inviteBridge && typeof inviteBridge.flushSaves === 'function', 'Malformed ?invite=%ZZ must not break bridge creation');
+    assert.equal(inviteCalls.length, 0, 'Malformed ?invite=%ZZ must be ignored');
+    sandbox.location = origLocation;
+    sandbox.__esReceiveShareInvite('VALID_TOK_123');
+    sandbox.__esReceiveShareInvite('VALID_TOK_123');
+    assert.equal(inviteCalls.length, 1, `Duplicate invite token must trigger exactly 1 callback, got ${inviteCalls.length}`);
+    assert.equal(inviteCalls[0], 'VALID_TOK_123');
+    sandbox.Module.ccall = origCcall2;
+    delete sandbox.Module._esOnShareInviteReceived;
+    console.log('[PASS] 12. ?invite=%ZZ safe ignore & duplicate invite deduplication verified');
+
+    // 13. Verify webglcontextlost passthrough to native canvas listener & missing changedTouches fallback
+    let nativeLostRegistered = false;
+    let nativeLostRemoved = false;
+    const origWxCreateCanvas = mockWx.sdk.createCanvas;
+    mockWx.sdk.createCanvas = () => ({
+      width: 844,
+      height: 390,
+      getContext: () => ({}),
+      addEventListener(type) { if (type === 'webglcontextlost') nativeLostRegistered = true; },
+      removeEventListener(type) { if (type === 'webglcontextlost') nativeLostRemoved = true; },
+      dispatchEvent() { throw new TypeError('blocked'); },
+    });
+    // Reload adapter in a fresh mini-sandbox to verify passthrough on mainCanvas
+    const miniTouchEvents = [];
+    let miniTouchStart = null;
+    const miniWx = {
+      env: { USER_DATA_PATH: tmpDir },
+      getSystemInfoSync: () => ({ windowWidth: 844, windowHeight: 390, screenWidth: 844, screenHeight: 390, pixelRatio: 3, platform: 'ios' }),
+      createCanvas: mockWx.sdk.createCanvas,
+      onTouchStart: (fn) => { miniTouchStart = fn; },
+      onTouchMove() {},
+      onTouchEnd() {},
+      onTouchCancel() {},
+      onHide() {},
+      onShow() {},
+      onWindowResize() {},
+    };
+    const miniSandbox = { console, setTimeout, clearTimeout, Date, Math, Object, Array, Map, Set, String, Number, Boolean, Error, TypeError, Uint8Array, wx: miniWx };
+    miniSandbox.GameGlobal = miniSandbox;
+    miniSandbox.globalThis = miniSandbox;
+    const miniCtx = vm.createContext(miniSandbox);
+    const adapterCode = fs.readFileSync(path.join(PKG_DIR, 'js/weapp_adapter.js'), 'utf8');
+    vm.runInContext(adapterCode, miniCtx, { filename: 'weapp_adapter.js' });
+    const dummyLost = () => {};
+    miniSandbox.__esMainCanvas.addEventListener('webglcontextlost', dummyLost);
+    assert.equal(nativeLostRegistered, true, 'webglcontextlost must pass through to native canvas addEventListener');
+    miniSandbox.__esMainCanvas.removeEventListener('webglcontextlost', dummyLost);
+    assert.equal(nativeLostRemoved, true, 'webglcontextlost must pass through to native canvas removeEventListener');
+    miniSandbox.__esMainCanvas.addEventListener('touchstart', (e) => { miniTouchEvents.push(e); });
+    miniTouchStart({ touches: [{ identifier: 9, clientX: 200, clientY: 150 }], changedTouches: [] });
+    assert.equal(miniTouchEvents.length, 1, 'touchstart with empty changedTouches must still dispatch');
+    assert.equal(miniTouchEvents[0].changedTouches.length, 1, 'Empty changedTouches must fall back to touches.slice()');
+    assert.equal(miniTouchEvents[0].changedTouches[0].identifier, 9);
+    mockWx.sdk.createCanvas = origWxCreateCanvas;
+    console.log('[PASS] 13. webglcontextlost native passthrough & empty changedTouches fallback verified');
+
     console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

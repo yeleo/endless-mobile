@@ -75,6 +75,7 @@ public:
 	void Load();
 	// Save this pilot's shared information. (Saving individual save files is done through PlayerInfo.)
 	void Save();
+	void SaveWithoutSync();
 
 	const std::string &Path() const;
 	std::string Identifier() const;

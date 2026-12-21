@@ -68,7 +68,7 @@ class Weather;
 // situations where there are many objects on screen at once.
 class Engine {
 public:
-	explicit Engine(PlayerInfo &player);
+	explicit Engine(PlayerInfo &player, bool sandboxMode = false);
 	~Engine();
 
 	// Place all the player's ships, and "enter" the system the player is in.
@@ -243,6 +243,7 @@ private:
 
 private:
 	PlayerInfo &player;
+	bool sandboxMode = false;
 
 	std::list<std::shared_ptr<Ship>> ships;
 	std::vector<Projectile> projectiles;

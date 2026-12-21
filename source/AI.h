@@ -71,7 +71,7 @@ public:
 	void UpdateKeys(PlayerInfo &player, const Command &activeCommands);
 
 	// Allow the AI to track any events it is interested in.
-	void UpdateEvents(const std::list<ShipEvent> &events);
+	void UpdateEvents(const std::list<ShipEvent> &events, bool offendGovernments = true);
 	// Reset the AI's memory of events.
 	void Clean();
 	// Clear ship orders. This should be done when the player lands on a planet,

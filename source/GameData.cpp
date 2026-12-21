@@ -77,6 +77,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "test/Test.h"
 #include "test/TestData.h"
 #include "UniverseObjects.h"
+#include <chrono>
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
 #include "UiRectShader.h"
 
 #include <algorithm>
@@ -116,6 +120,7 @@ namespace {
 	map<const System *, map<string, int>> purchases;
 
 	ConditionsStore globalConditions;
+	bool isDirty = false;
 
 	void LoadPlugin(TaskQueue &queue, const filesystem::path &path)
 	{
@@ -205,6 +210,7 @@ void GameData::FinishLoading()
 
 	politics.Reset();
 	background.FinishLoading();
+	isDirty = false;
 }
 
 
@@ -365,30 +371,56 @@ UniverseObjects &GameData::Objects()
 // Revert any changes that have been made to the universe.
 void GameData::Revert()
 {
-	objects.fleets.Revert(defaultFleets);
-	objects.governments.Revert(defaultGovernments);
-	objects.planets.Revert(defaultPlanets);
-	objects.systems.Revert(defaultSystems);
-	objects.galaxies.Revert(defaultGalaxies);
-	objects.shipSales.Revert(defaultShipSales);
-	objects.outfitSales.Revert(defaultOutfitSales);
-	objects.wormholes.Revert(defaultWormholes);
-	objects.persons.Revert(defaultPersons);
-	objects.substitutions.Revert(defaultSubstitutions);
+#ifdef __EMSCRIPTEN__
+	const auto t0 = chrono::steady_clock::now();
+	const bool didRevert = isDirty;
+#endif
+	if(isDirty)
+	{
+		objects.fleets.Revert(defaultFleets);
+		objects.governments.Revert(defaultGovernments);
+		objects.planets.Revert(defaultPlanets);
+		objects.systems.Revert(defaultSystems);
+		objects.galaxies.Revert(defaultGalaxies);
+		objects.shipSales.Revert(defaultShipSales);
+		objects.outfitSales.Revert(defaultOutfitSales);
+		objects.wormholes.Revert(defaultWormholes);
+		objects.persons.Revert(defaultPersons);
+		objects.substitutions.Revert(defaultSubstitutions);
+
+		for(auto &it : objects.persons)
+			it.second.Restore();
+
+		isDirty = false;
+	}
 
 	activeGamerules = objects.gamerulesPresets.Get("Default");
 
-	for(auto &it : objects.persons)
-		it.second.Restore();
-
 	politics.Reset();
 	purchases.clear();
+#ifdef __EMSCRIPTEN__
+	const double revertMs = chrono::duration<double, milli>(
+		chrono::steady_clock::now() - t0).count();
+	EM_ASM({
+		var g = (typeof globalThis !== 'undefined') ? globalThis
+			: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+		if (g) {
+			var s = g.__esPerfStats || (g.__esPerfStats = {});
+			s.lastRevertMs = $0;
+			s.lastRevertSkipped = ($1 !== 0);
+			s.revertCalls = (s.revertCalls || 0) + 1;
+			if ($1 === 0) s.revertFullCount = (s.revertFullCount || 0) + 1;
+			else s.revertSkipCount = (s.revertSkipCount || 0) + 1;
+		}
+	}, revertMs, didRevert ? 0 : 1);
+#endif
 }
 
 
 
 void GameData::SetDate(const Date &date)
 {
+	isDirty = true;
 	for(auto &it : objects.systems)
 		it.second.SetDate(date);
 	politics.ResetDaily();
@@ -401,6 +433,7 @@ void GameData::ReadEconomy(const DataNode &node)
 	if(!node.Size() || node.Token(0) != "economy")
 		return;
 
+	isDirty = true;
 	vector<string> headings;
 	for(const DataNode &child : node)
 	{
@@ -477,6 +510,7 @@ void GameData::WriteEconomy(DataWriter &out)
 
 void GameData::StepEconomy()
 {
+	isDirty = true;
 	// First, apply any purchases the player made. These are deferred until now
 	// so that prices will not change as you are buying or selling goods.
 	for(const auto &pit : purchases)
@@ -525,6 +559,7 @@ void GameData::AddPurchase(const System &system, const string &commodity, int to
 // Apply the given change to the universe.
 void GameData::Change(const DataNode &node, PlayerInfo &player)
 {
+	isDirty = true;
 	objects.Change(node, player);
 }
 
@@ -534,6 +569,7 @@ void GameData::Change(const DataNode &node, PlayerInfo &player)
 // This must be done any time that a change creates or moves a system.
 void GameData::UpdateSystems()
 {
+	isDirty = true;
 	objects.UpdateSystems();
 }
 
@@ -541,6 +577,7 @@ void GameData::UpdateSystems()
 
 void GameData::RecomputeWormholeRequirements()
 {
+	isDirty = true;
 	objects.RecomputeWormholeRequirements();
 }
 
@@ -548,6 +585,7 @@ void GameData::RecomputeWormholeRequirements()
 
 void GameData::AddJumpRange(double neighborDistance)
 {
+	isDirty = true;
 	objects.neighborDistances.insert(neighborDistance);
 }
 
@@ -557,6 +595,7 @@ void GameData::AddJumpRange(double neighborDistance)
 // still alive.
 void GameData::ResetPersons()
 {
+	isDirty = true;
 	for(auto &it : objects.persons)
 		it.second.ClearPlacement();
 }
@@ -566,6 +605,7 @@ void GameData::ResetPersons()
 // Mark all persons in the given list as dead.
 void GameData::DestroyPersons(vector<string> &names)
 {
+	isDirty = true;
 	for(const string &name : names)
 		objects.persons.Get(name)->Destroy();
 }
@@ -574,6 +614,7 @@ void GameData::DestroyPersons(vector<string> &names)
 
 void GameData::HandleEvent(const ShipEvent &event)
 {
+	isDirty = true;
 	for(Person &person : objects.persons | views::values)
 		if(person.Do(event))
 			break;
@@ -902,6 +943,13 @@ void GameData::SetBackgroundPosition(const Point &position)
 void GameData::SetHaze(const Sprite *sprite, bool allowAnimation)
 {
 	background.SetHaze(sprite, allowAnimation);
+}
+
+
+
+const Sprite *GameData::GetHaze()
+{
+	return background.GetHaze();
 }
 
 

@@ -42,6 +42,7 @@ public:
 	const Point &Position() const;
 	void SetPosition(const Point &position);
 	void SetHaze(const Sprite *sprite, bool allowAnimation);
+	const Sprite *GetHaze() const;
 
 	void Step(Point vel, double zoom = 1.);
 	void Draw(const Point &blur, const System *system = nullptr) const;

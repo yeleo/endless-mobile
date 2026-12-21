@@ -120,7 +120,7 @@ namespace {
 			FillShader::Fill(Point(box.Left(), 0.), Point(1., boxH), outline);
 			FillShader::Fill(Point(box.Right(), 0.), Point(1., boxH), outline);
 
-			const Font &titleFont = FontSet::Get(16);
+			const Font &titleFont = FontSet::Get(18);
 			const Font &bodyFont = FontSet::Get(14);
 			titleFont.Draw({"【星穹白金特勤】", {static_cast<int>(boxW - 32.), Alignment::CENTER, Truncate::NONE}},
 				Point(-boxW * 0.5 + 16., -24.), bright);

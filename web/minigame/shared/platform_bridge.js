@@ -317,26 +317,28 @@
     }
 
     function flushSaves(FS) {
-      if (!FS || !fs || !baseDir) return 0;
+      const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
+      const fsApi = FS || (g && g.Module && g.Module.FS);
+      if (!fsApi || !fs || !baseDir) return 0;
       ensureHostDir(baseDir);
       let written = 0;
       const seen = new Set();
       function walk(memDir, hostDir) {
         let names = [];
-        try { names = FS.readdir(memDir) || []; } catch (_) { return; }
+        try { names = fsApi.readdir(memDir) || []; } catch (_) { return; }
         for (const n of names) {
           if (!n || n === "." || n === "..") continue;
           const mp = memDir + "/" + n;
           const hp = hostDir + "/" + n;
           let st = null;
-          try { st = FS.stat(mp); } catch (_) { continue; }
-          if (st && typeof FS.isDir === "function" && FS.isDir(st.mode)) {
+          try { st = fsApi.stat(mp); } catch (_) { continue; }
+          if (st && typeof fsApi.isDir === "function" && fsApi.isDir(st.mode)) {
             ensureHostDir(hp);
             walk(mp, hp);
           } else {
             seen.add(mp);
             try {
-              const data = FS.readFile(mp);
+              const data = fsApi.readFile(mp);
               const hash = fnv1a(data);
               const prev = syncedMeta.get(mp);
               if (prev && prev.size === data.length && prev.hash === hash) {
@@ -532,16 +534,25 @@
       }
     }
 
+    let lastHandledInviteToken = "";
     function handleInviteQuery(queryObj) {
       if (!queryObj) return;
       let token = "";
       if (typeof queryObj === "string") {
         const m = queryObj.match(/(?:^|[?&])invite=([^&#]+)/);
-        if (m && m[1]) token = decodeURIComponent(m[1]);
+        if (m && m[1]) {
+          try {
+            token = decodeURIComponent(m[1]);
+          } catch (_) {
+            return;
+          }
+        }
       } else if (typeof queryObj === "object" && queryObj.invite) {
         token = String(queryObj.invite);
       }
       if (!token) return;
+      if (token === lastHandledInviteToken) return;
+      lastHandledInviteToken = token;
       const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
       if (g) g.__esPendingInviteToken = token;
       if (g && g.Module && typeof g.Module._esOnShareInviteReceived === "function") {

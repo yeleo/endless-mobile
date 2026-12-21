@@ -228,6 +228,10 @@ def main() -> int:
             press_key(page, "Enter", wait_ms=500)  # Dismiss first-time Bank help
             click_ui(page, 40, 214, wait_ms=800)  # 债务冻结 button (key 'f')
             press_key(page, "Enter", wait_ms=250)  # Confirm -> AdPendingPanel active for 2000ms
+            p4_pending = out_dir / "04a_ad_pending.png"
+            page.screenshot(path=str(p4_pending))
+            shots.append(("04a AdPendingPanel (Font 18 title)", p4_pending))
+            print(f"[shot] {p4_pending.name}")
             # Spam Esc & clicks during active 2000ms ad lock: must NOT dismiss or double-grant!
             press_key(page, "Escape", wait_ms=150)
             click_ui(page, 40, 214, wait_ms=150)

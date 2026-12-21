@@ -61,12 +61,13 @@ namespace {
 	set<string> deferredFolders;
 	// The sprites that use deferred loading.
 	map<const Sprite *, shared_ptr<ImageSet>> deferred;
-	// Up to 20 landscape images will be preloaded at a time, with the oldest being culled to make room for new ones.
-	const int LANDSCAPE_LIMIT = 20;
+	// Cap GPU-resident landscapes, thumbnails, stellar objects, ships, and other remote sprites.
+	const size_t LANDSCAPE_LRU_LIMIT = 20;
+	const size_t THUMBNAIL_LRU_LIMIT = 80;
+	const size_t STELLAR_LRU_LIMIT = 80;
+	const size_t SHIP_LRU_LIMIT = 96;
+	const size_t OTHER_REMOTE_LRU_LIMIT = 64;
 	map<const Sprite *, int> preloadedLandscapes;
-	// Cap GPU-resident thumbnails and stellar objects to bound WebGL VRAM growth.
-	const int THUMBNAIL_LIMIT = 80;
-	const int STELLAR_LIMIT = 80;
 	// Stellar objects and thumbnails remain loaded for up to 100 in-game days before they're culled. This prevents
 	// us from repeatedly reloading sprites that the player is frequently encountering.
 	const int DAY_LIMIT = 100;
@@ -94,42 +95,96 @@ namespace {
 	mutex remoteReadyMutex;
 	unordered_set<string> requestedRelPaths;
 
-	void TouchAndCapLruImmediate(map<const Sprite *, int> &lru, const Sprite *sprite, int limit)
+	// Monotonic LRU clock (decoupled from in-game day counters used by CullOldImages).
+	uint64_t lruClock = 0;
+	unordered_map<const Sprite *, uint64_t> lruLandscapes;
+	unordered_map<const Sprite *, uint64_t> lruThumbnails;
+	unordered_map<const Sprite *, uint64_t> lruStellarObjects;
+	unordered_map<const Sprite *, uint64_t> lruShips;
+	unordered_map<const Sprite *, uint64_t> lruOtherRemote;
+
+	void TouchLruAndCap(unordered_map<const Sprite *, uint64_t> &lru, const Sprite *sprite, size_t limit)
 	{
-		auto pit = lru.find(sprite);
-		if(pit != lru.end())
-		{
-			for(auto &it : lru)
-				if(it.second < pit->second)
-					++it.second;
-			pit->second = 0;
+		if(!sprite)
 			return;
-		}
-		for(pit = lru.begin(); pit != lru.end(); )
+		lru[sprite] = ++lruClock;
+		while(lru.size() > limit)
 		{
-			++pit->second;
-			if(pit->second >= limit)
+			auto oldest = lru.end();
+			for(auto it = lru.begin(); it != lru.end(); ++it)
 			{
-				SpriteSet::Modify(pit->first->Name())->Unload();
-				pit = lru.erase(pit);
+				if(it->first == sprite)
+					continue;
+				if(oldest == lru.end() || it->second < oldest->second)
+					oldest = it;
 			}
-			else
-				++pit;
+			if(oldest == lru.end())
+				break;
+			const Sprite *victim = oldest->first;
+			lru.erase(oldest);
+			if(victim)
+				SpriteSet::Modify(victim->Name())->Unload();
 		}
-		lru[sprite] = 0;
+	}
+
+	unordered_map<const Sprite *, uint64_t> *SelectRemoteLru(const Sprite *sprite, size_t &limitOut)
+	{
+		if(!sprite)
+			return nullptr;
+		const string &name = sprite->Name();
+		if(name.starts_with("land/"))
+		{
+			limitOut = LANDSCAPE_LRU_LIMIT;
+			return &lruLandscapes;
+		}
+		if(name.starts_with("thumbnail/") || name.starts_with("outfit/"))
+		{
+			limitOut = THUMBNAIL_LRU_LIMIT;
+			return &lruThumbnails;
+		}
+		if(name.starts_with("star/") || name.starts_with("planet/"))
+		{
+			limitOut = STELLAR_LRU_LIMIT;
+			return &lruStellarObjects;
+		}
+		if(name.starts_with("ship/"))
+		{
+			limitOut = SHIP_LRU_LIMIT;
+			return &lruShips;
+		}
+		if(name.starts_with("effect/") || name.starts_with("asteroid/") || name.starts_with("projectile/"))
+		{
+			limitOut = OTHER_REMOTE_LRU_LIMIT;
+			return &lruOtherRemote;
+		}
+		return nullptr;
+	}
+
+	void RefreshRemoteLru(const Sprite *sprite)
+	{
+		if(!sprite || preventSpriteUpload)
+			return;
+		size_t limit = 0;
+		if(auto *lru = SelectRemoteLru(sprite, limit))
+		{
+			auto it = lru->find(sprite);
+			if(it != lru->end())
+				it->second = ++lruClock;
+		}
 	}
 
 	void RegisterRemoteLoaded(const Sprite *sprite)
 	{
 		if(!sprite || preventSpriteUpload)
 			return;
+		size_t limit = 0;
+		if(auto *lru = SelectRemoteLru(sprite, limit))
+			TouchLruAndCap(*lru, sprite, limit);
 		const string &name = sprite->Name();
-		if(name.starts_with("land/"))
-			TouchAndCapLruImmediate(preloadedLandscapes, sprite, LANDSCAPE_LIMIT);
-		else if(name.starts_with("thumbnail/") || name.starts_with("outfit/"))
-			TouchAndCapLruImmediate(loadedThumbnails, sprite, THUMBNAIL_LIMIT);
+		if(name.starts_with("thumbnail/") || name.starts_with("outfit/"))
+			loadedThumbnails[sprite] = 0;
 		else if(name.starts_with("star/") || name.starts_with("planet/"))
-			TouchAndCapLruImmediate(loadedStellarObjects, sprite, STELLAR_LIMIT);
+			loadedStellarObjects[sprite] = 0;
 		else if(name.starts_with("scene/"))
 			loadedScenes.insert(sprite);
 	}
@@ -412,7 +467,7 @@ void SpriteLoadManager::LoadLandscape(TaskQueue &queue, const Sprite *sprite, co
 	while(pit != preloadedLandscapes.end())
 	{
 		++pit->second;
-		if(pit->second >= LANDSCAPE_LIMIT)
+		if(pit->second >= static_cast<int>(LANDSCAPE_LRU_LIMIT))
 		{
 			UnloadSprite(queue, pit->first);
 			pit = preloadedLandscapes.erase(pit);
@@ -442,7 +497,7 @@ void SpriteLoadManager::LoadStellarObject(TaskQueue &queue, const Sprite *sprite
 	for(it = loadedStellarObjects.begin(); it != loadedStellarObjects.end(); )
 	{
 		++it->second;
-		if(it->second >= STELLAR_LIMIT)
+		if(it->second >= static_cast<int>(STELLAR_LRU_LIMIT))
 		{
 			UnloadSprite(queue, it->first);
 			it = loadedStellarObjects.erase(it);
@@ -470,7 +525,7 @@ void SpriteLoadManager::LoadThumbnail(TaskQueue &queue, const Sprite *sprite, co
 	for(it = loadedThumbnails.begin(); it != loadedThumbnails.end(); )
 	{
 		++it->second;
-		if(it->second >= THUMBNAIL_LIMIT)
+		if(it->second >= static_cast<int>(THUMBNAIL_LRU_LIMIT))
 		{
 			UnloadSprite(queue, it->first);
 			it = loadedThumbnails.erase(it);
@@ -507,8 +562,13 @@ extern "C" EMSCRIPTEN_KEEPALIVE void esOnCdnAssetReady(const char *relPath, int 
 
 void SpriteLoadManager::RequestRemoteSprite(const Sprite *sprite, int priority)
 {
-	if(!sprite || sprite->IsLoaded())
+	if(!sprite)
 		return;
+	if(sprite->IsLoaded())
+	{
+		RefreshRemoteLru(sprite);
+		return;
+	}
 	auto dit = deferred.find(sprite);
 	if(dit == deferred.end())
 		return;
@@ -526,21 +586,28 @@ void SpriteLoadManager::RequestRemoteSprite(const Sprite *sprite, int priority)
 		remoteFailedAt.erase(fit);
 	}
 
-	// If local files are already present (either core UI or previously fetched), upload directly.
+	// If local files are already present (either core UI or previously fetched), queue
+	// through remotePendingProcess so decoding/upload obeys the 5ms per-frame budget.
 	if(!image->IsRemote() || image->AllFramesLocal())
 	{
-		image->Load();
-		image->Upload(SpriteSet::Modify(image->Name()), !preventSpriteUpload);
-		RegisterRemoteLoaded(sprite);
+		remoteFetching.insert(sprite);
+		remotePendingCount[sprite] = 1;
+		remoteHadFailure[sprite] = false;
+		const string key = "__local__" + sprite->Name();
+		remoteWaiters[key].push_back(sprite);
+		remotePendingProcess.emplace_back(key, true);
 		return;
 	}
 
 	auto missing = image->MissingRemoteFrames();
 	if(missing.empty())
 	{
-		image->Load();
-		image->Upload(SpriteSet::Modify(image->Name()), !preventSpriteUpload);
-		RegisterRemoteLoaded(sprite);
+		remoteFetching.insert(sprite);
+		remotePendingCount[sprite] = 1;
+		remoteHadFailure[sprite] = false;
+		const string key = "__local__" + sprite->Name();
+		remoteWaiters[key].push_back(sprite);
+		remotePendingProcess.emplace_back(key, true);
 		return;
 	}
 
@@ -601,7 +668,9 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 		remotePendingProcess.pop_front();
 		++processed;
 
-		requestedRelPaths.erase(relPath);
+		const bool isLocalQueued = relPath.starts_with("__local__");
+		if(!isLocalQueued)
+			requestedRelPaths.erase(relPath);
 		auto wit = remoteWaiters.find(relPath);
 		if(wit == remoteWaiters.end())
 			continue;
@@ -639,12 +708,15 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 				RegisterRemoteLoaded(sprite);
 				// Collect ALL remote frame paths of this ImageSet so multi-frame
 				// sprites never leak frames 0..N-2 in MEMFS.
-				for(const auto &framePath : dit->second->AllRemoteFramePaths())
-					unlinkPaths.push_back(framePath);
-				uploadedAny = true;
+				if(dit->second->IsRemote())
+				{
+					for(const auto &framePath : dit->second->AllRemoteFramePaths())
+						unlinkPaths.push_back(framePath);
+					uploadedAny = true;
+				}
 			}
 		}
-		if(uploadedAny)
+		if(uploadedAny && !isLocalQueued)
 			unlinkPaths.push_back(relPath);
 	}
 	// Deduplicate before unlinking and notifying cdn_loader.
@@ -672,11 +744,11 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 
 
 
-void SpriteLoadManager::PreloadSystemNeighbors(const System *sys)
+void SpriteLoadManager::PreloadSystemNeighbors(const System *sys, bool landedOnly)
 {
 	if(!sys)
 		return;
-	auto PrefetchSystem = [](const System *s, int priority) {
+	auto PrefetchSystem = [landedOnly](const System *s, int priority) {
 		if(!s)
 			return;
 		for(const auto &obj : s->Objects())
@@ -693,7 +765,7 @@ void SpriteLoadManager::PreloadSystemNeighbors(const System *sys)
 				}
 			}
 		}
-		if(priority == 0)
+		if(priority == 0 && !landedOnly)
 		{
 			for(const auto &ast : s->Asteroids())
 			{
@@ -728,7 +800,10 @@ void SpriteLoadManager::PreloadSystemNeighbors(const System *sys)
 		}
 	};
 	PrefetchSystem(sys, 0);
-	for(const System *neighbor : sys->Links())
-		PrefetchSystem(neighbor, 1);
+	if(!landedOnly)
+	{
+		for(const System *neighbor : sys->Links())
+			PrefetchSystem(neighbor, 1);
+	}
 }
 #endif

@@ -204,8 +204,8 @@ namespace {
 
 
 
-Engine::Engine(PlayerInfo &player)
-	: player(player), ai(player, ships, asteroids.Minables(), flotsam),
+Engine::Engine(PlayerInfo &player, bool sandboxMode)
+	: player(player), sandboxMode(sandboxMode), ai(player, ships, asteroids.Minables(), flotsam),
 	ammoDisplay(player), minimap(player), shipCollisions(256u, 32u, CollisionType::SHIP)
 {
 	zoom.base = Preferences::ViewZoom();
@@ -255,8 +255,11 @@ Engine::Engine(PlayerInfo &player)
 				(system == targetSystem) ? Radar::SPECIAL : Radar::INACTIVE,
 				system->Position() - player.GetSystem()->Position());
 
-	GameData::SetHaze(player.GetSystem()->Haze(), true);
-	GameData::SetBackgroundPosition(camera.Center());
+	if(!sandboxMode)
+	{
+		GameData::SetHaze(player.GetSystem()->Haze(), true);
+		GameData::SetBackgroundPosition(camera.Center());
+	}
 }
 
 
@@ -515,7 +518,7 @@ void Engine::Step(bool isActive)
 	else
 		// If there is no flagship, stop the camera.
 		camera.SnapTo(camera.Center());
-	ai.UpdateEvents(events);
+	ai.UpdateEvents(events, !sandboxMode);
 	if(isActive)
 	{
 		HandleKeyboardInputs();
@@ -728,7 +731,7 @@ void Engine::Step(bool isActive)
 			label.Update(camera.Center(), zoom, labels, *player.GetSystem());
 	}
 
-	if(flagship && flagship->IsOverheated())
+	if(!sandboxMode && flagship && flagship->IsOverheated())
 		Messages::Add(*GameData::Messages().Get("overheated"));
 
 	// Clear the HUD information from the previous frame.
@@ -1615,17 +1618,21 @@ void Engine::EnterSystem()
 
 	doEnter = true;
 	doEnterLabels = true;
-	player.AdvanceDate();
+	if(!sandboxMode)
+		player.AdvanceDate();
 	const Date &today = player.GetDate();
 
 	const System *system = flagship->GetSystem();
-	Audio::PlayMusic(system->MusicName());
-	GameData::SetHaze(system->Haze(), false);
+	if(!sandboxMode)
+	{
+		Audio::PlayMusic(system->MusicName());
+		GameData::SetHaze(system->Haze(), false);
 
 	Messages::Add({"Entering the " + system->DisplayName() + " system on "
 		+ today.ToString() + (system->IsInhabited(flagship) ?
 		"." : ". No inhabited planets detected."),
 		GameData::MessageCategories().Get("daily")});
+	}
 
 	// Preload landscapes and determine if the player used a wormhole.
 	// (It is allowed for a wormhole's exit point to have no sprite.)
@@ -1643,20 +1650,23 @@ void Engine::EnterSystem()
 		}
 	}
 	// Cull images that haven't been seen in a while.
-	SpriteLoadManager::CullOldImages(asyncQueue);
+	if(!sandboxMode)
+	{
+		SpriteLoadManager::CullOldImages(asyncQueue);
 
-	// Advance the positions of every StellarObject and update politics.
-	// Remove expired bribes, clearance, and grace periods from past fines.
-	GameData::SetDate(today);
-	GameData::StepEconomy();
-	// SetDate() clears any bribes from yesterday, so restore any auto-clearance.
-	for(const Mission &mission : player.Missions())
-		if(mission.ClearanceMessage() == "auto")
-		{
-			mission.Destination()->Bribe(mission.HasFullClearance());
-			for(const Planet *planet : mission.Stopovers())
-				planet->Bribe(mission.HasFullClearance());
-		}
+		// Advance the positions of every StellarObject and update politics.
+		// Remove expired bribes, clearance, and grace periods from past fines.
+		GameData::SetDate(today);
+		GameData::StepEconomy();
+		// SetDate() clears any bribes from yesterday, so restore any auto-clearance.
+		for(const Mission &mission : player.Missions())
+			if(mission.ClearanceMessage() == "auto")
+			{
+				mission.Destination()->Bribe(mission.HasFullClearance());
+				for(const Planet *planet : mission.Stopovers())
+					planet->Bribe(mission.HasFullClearance());
+			}
+	}
 
 	if(usedWormhole)
 	{
@@ -1692,47 +1702,50 @@ void Engine::EnterSystem()
 	// Place five seconds worth of fleets and weather events. Check for
 	// undefined fleets by not trying to create anything with no
 	// government set.
-	double fleetMultiplier = GameData::GetGamerules().FleetMultiplier();
-	for(int i = 0; i < 5; ++i)
+	if(!sandboxMode)
 	{
-		if(fleetMultiplier)
-			for(const auto &fleet : system->Fleets())
-				if(fleet.Get()->GetGovernment() && Random::Int(fleet.Period() / fleetMultiplier) < 60
-						&& fleet.CanTrigger())
-					fleet.Get()->Place(*system, newShips);
-
-		auto CreateWeather = [this](const RandomEvent<Hazard> &hazard, Point origin)
+		double fleetMultiplier = GameData::GetGamerules().FleetMultiplier();
+		for(int i = 0; i < 5; ++i)
 		{
-			if(hazard.Get()->IsValid() && Random::Int(hazard.Period()) < 60 && hazard.CanTrigger())
+			if(fleetMultiplier)
+				for(const auto &fleet : system->Fleets())
+					if(fleet.Get()->GetGovernment() && Random::Int(fleet.Period() / fleetMultiplier) < 60
+							&& fleet.CanTrigger())
+						fleet.Get()->Place(*system, newShips);
+
+			auto CreateWeather = [this](const RandomEvent<Hazard> &hazard, Point origin)
 			{
-				const Hazard *weather = hazard.Get();
-				int hazardLifetime = weather->RandomDuration();
-				// Elapse this weather event by a random amount of time.
-				int elapsedLifetime = hazardLifetime - Random::Int(hazardLifetime + 1);
-				activeWeather.emplace_back(weather, hazardLifetime, elapsedLifetime, weather->RandomStrength(), origin);
-			}
-		};
-		for(const auto &hazard : system->Hazards())
-			CreateWeather(hazard, Point());
-		for(const auto &stellar : system->Objects())
-			for(const auto &hazard : stellar.Hazards())
-				CreateWeather(hazard, stellar.Position());
-	}
+				if(hazard.Get()->IsValid() && Random::Int(hazard.Period()) < 60 && hazard.CanTrigger())
+				{
+					const Hazard *weather = hazard.Get();
+					int hazardLifetime = weather->RandomDuration();
+					// Elapse this weather event by a random amount of time.
+					int elapsedLifetime = hazardLifetime - Random::Int(hazardLifetime + 1);
+					activeWeather.emplace_back(weather, hazardLifetime, elapsedLifetime, weather->RandomStrength(), origin);
+				}
+			};
+			for(const auto &hazard : system->Hazards())
+				CreateWeather(hazard, Point());
+			for(const auto &stellar : system->Objects())
+				for(const auto &hazard : stellar.Hazards())
+					CreateWeather(hazard, stellar.Position());
+		}
 
-	if(GameData::GetGamerules().SpawnRaidFleets())
-		for(const auto &raidFleet : system->RaidFleets())
-		{
-			double attraction = player.RaidFleetAttraction(raidFleet, system);
-			if(attraction > 0.)
-				for(int i = 0; i < 10; ++i)
-					if(Random::Real() < attraction)
-					{
-						raidFleet.GetFleet()->Place(*system, newShips);
+		if(GameData::GetGamerules().SpawnRaidFleets())
+			for(const auto &raidFleet : system->RaidFleets())
+			{
+				double attraction = player.RaidFleetAttraction(raidFleet, system);
+				if(attraction > 0.)
+					for(int i = 0; i < 10; ++i)
+						if(Random::Real() < attraction)
+						{
+							raidFleet.GetFleet()->Place(*system, newShips);
 						Messages::Add({"Your fleet has attracted the interest of a "
 							+ raidFleet.GetFleet()->GetGovernment()->DisplayName() + " raiding party.",
 							GameData::MessageCategories().Get("high")});
-					}
-		}
+						}
+			}
+	}
 
 	grudge.clear();
 
@@ -1759,7 +1772,7 @@ void Engine::EnterSystem()
 
 	// Help message for new players. Show this message for the first four days,
 	// since the new player ships can make at most four jumps before landing.
-	if(today <= player.StartData().GetDate() + 4)
+	if(!sandboxMode && today <= player.StartData().GetDate() + 4)
 	{
 		Messages::Add(*GameData::Messages().Get("basics 1"));
 		Messages::Add(*GameData::Messages().Get("basics 2"));
@@ -2010,10 +2023,13 @@ void Engine::CalculateUnpaused(const Ship *flagship, const System *playerSystem)
 	Prune(visuals);
 
 	// Perform various minor actions.
-	SpawnFleets();
-	SpawnPersons();
-	GenerateWeather();
-	SendHails();
+	if(!sandboxMode)
+	{
+		SpawnFleets();
+		SpawnPersons();
+		GenerateWeather();
+		SendHails();
+	}
 	HandleMouseClicks();
 	HandleTouchEvents();
 
@@ -2070,7 +2086,7 @@ void Engine::CalculateUnpaused(const Ship *flagship, const System *playerSystem)
 		else
 			Append(visuals, newVisuals);
 
-		if((throttleCounter & 15u) == 0u || keepMod > 1)
+		if((throttleCounter & 15u) == 0u)
 		{
 			EM_ASM({
 				var g = (typeof globalThis !== 'undefined') ? globalThis
@@ -2512,8 +2528,11 @@ void Engine::HandleMouseClicks()
 					if(&object == flagship->GetTargetStellar())
 					{
 						if(!planet->CanLand(*flagship))
+						{
+							if(!sandboxMode)
 							Messages::Add({"The authorities on " + planet->DisplayName()
 								+ " refuse to let you land.", GameData::MessageCategories().Get("high")});
+						}
 						else if(!flagship->IsDestroyed() && !flagship->Commands().Has(Command::LAND))
 							activeCommands |= Command::LAND;
 					}
@@ -3160,7 +3179,8 @@ void Engine::DoCollection(Flotsam &flotsam)
 		message += ".)";
 	else
 		message += ", " + Format::MassString(total) + " in fleet.)";
-	Messages::Add({message, GameData::MessageCategories().Get("normal")});
+	if(!sandboxMode)
+		Messages::Add({message, GameData::MessageCategories().Get("normal")});
 }
 
 

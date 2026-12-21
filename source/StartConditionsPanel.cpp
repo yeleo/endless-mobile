@@ -27,12 +27,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GamerulesPanel.h"
 #include "Information.h"
 #include "Interface.h"
+#include "LoadingCircle.h"
 #include "MainPanel.h"
 #include "PilotProfile.h"
 #include "Planet.h"
 #include "PlayerInfo.h"
 #include "Preferences.h"
 #include "Rectangle.h"
+#include "Screen.h"
 #include "Ship.h"
 #include "ShipyardPanel.h"
 #include "Shop.h"
@@ -46,8 +48,102 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "UI.h"
 
 #include <algorithm>
+#include <chrono>
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
 
 using namespace std;
+
+namespace {
+	// Lightweight native dark transition panel so clicking [完成] renders a
+	// responsive frame immediately before docking, saving, and opening ShipyardPanel.
+	class DockingTransitionPanel : public Panel {
+	public:
+		DockingTransitionPanel(PlayerInfo &player, UI &gamePanels)
+			: player(player), gamePanels(gamePanels), spinner(28.f, 12, 6.),
+			tStart(chrono::steady_clock::now())
+		{
+			SetTrapAllEvents(true);
+		}
+
+		void Step() override
+		{
+			spinner.Step();
+			if(stage == 0)
+			{
+#ifdef __EMSCRIPTEN__
+				const double firstFrameMs = chrono::duration<double, milli>(
+					chrono::steady_clock::now() - tStart).count();
+				EM_ASM({
+					var g = (typeof globalThis !== 'undefined') ? globalThis
+						: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+					if (g) {
+						var s = g.__esPerfStats || (g.__esPerfStats = {});
+						s.dockFirstFrameMs = $0;
+					}
+				}, firstFrameMs);
+#endif
+				stage = 1;
+				return;
+			}
+			if(stage == 1)
+			{
+				gamePanels.Reset();
+				gamePanels.CanSave(true);
+				gamePanels.Push(new MainPanel(player));
+				// Tell the main panel to re-draw itself (and pop up the planet panel).
+				gamePanels.StepAll();
+				stage = 2;
+				return;
+			}
+			// If the starting conditions don't specify any ships, let the player buy one.
+			if(player.Ships().empty() && player.GetPlanet())
+			{
+				Sale<Ship> shipyardStock;
+				for(const Shop<Ship> *shop : player.GetPlanet()->Shipyards())
+					shipyardStock.Add(shop->Stock());
+				gamePanels.Push(new ShipyardPanel(player, shipyardStock));
+				gamePanels.StepAll();
+			}
+#ifdef __EMSCRIPTEN__
+			const double totalMs = chrono::duration<double, milli>(
+				chrono::steady_clock::now() - tStart).count();
+			EM_ASM({
+				var g = (typeof globalThis !== 'undefined') ? globalThis
+					: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g) {
+					var s = g.__esPerfStats || (g.__esPerfStats = {});
+					s.dockTotalMs = $0;
+				}
+			}, totalMs);
+#endif
+			GetUI().Pop(GetUI().Root().get());
+			GetUI().Pop(this);
+		}
+
+		void Draw() override
+		{
+			const Color backdrop(0.03f, 0.04f, 0.06f, 0.92f);
+			const Color &bright = *GameData::Colors().Get("bright");
+			FillShader::Fill(Point(0., 0.), Point(Screen::Width(), Screen::Height()), backdrop);
+			spinner.Draw(Point(0., -14.));
+			const Font &font = FontSet::Get(14);
+			font.Draw({"正在对接星港终端…", {320, Alignment::CENTER, Truncate::NONE}},
+				Point(-160., 28.), bright);
+		}
+
+		bool KeyDown(SDL_Keycode, Uint16, const Command &, bool) override { return true; }
+		bool Click(int, int, MouseButton, int) override { return true; }
+
+	private:
+		PlayerInfo &player;
+		UI &gamePanels;
+		LoadingCircle spinner;
+		int stage = 0;
+		chrono::steady_clock::time_point tStart;
+	};
+}
 
 
 
@@ -272,24 +368,9 @@ bool StartConditionsPanel::Scroll(double /* dx */, double dy)
 // Transition from the completed "new pilot" conversation into the actual game.
 void StartConditionsPanel::OnConversationEnd(int)
 {
-	gamePanels.Reset();
-	gamePanels.CanSave(true);
-	gamePanels.Push(new MainPanel(player));
-	// Tell the main panel to re-draw itself (and pop up the planet panel).
-	gamePanels.StepAll();
-	// If the starting conditions don't specify any ships, let the player buy one.
-	if(player.Ships().empty())
-	{
-		Sale<Ship> shipyardStock;
-		for(const Shop<Ship> *shop : player.GetPlanet()->Shipyards())
-			shipyardStock.Add(shop->Stock());
-		gamePanels.Push(new ShipyardPanel(player, shipyardStock));
-		gamePanels.StepAll();
-	}
+	GetUI().Push(new DockingTransitionPanel(player, gamePanels));
 	if(parent)
 		GetUI().Pop(parent);
-
-	GetUI().Pop(GetUI().Root().get());
 	GetUI().Pop(this);
 }
 

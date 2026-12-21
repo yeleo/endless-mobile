@@ -23,6 +23,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Command.h"
 #include "Conversation.h"
 #include "ConversationPanel.h"
+#include "DataWriter.h"
 #include "DialogPanel.h"
 #include "text/DisplayLabel.h"
 #include "text/FontSet.h"
@@ -143,11 +144,17 @@ void PlanetPanel::Step()
 
 		// One-way newbie supply voucher from a friend's invite card (strictly one-time).
 		// NO reward is ever given to the sharer.
-		if(ShareCodec::HasPendingGiftClaim() && player.Conditions().Get("invite gift claimed") == 0)
+		if(ShareCodec::HasPendingGiftClaim()
+			&& player.Conditions().Get("invite gift claimed") == 0
+			&& GameData::GlobalConditions().Get("invite gift claimed") == 0
+			&& player.GetDate() <= player.StartData().GetDate() + 1)
 		{
 			ShareCodec::ConsumePendingGiftClaim();
 			player.Accounts().AddCredits(25000);
 			player.Conditions()["invite gift claimed"] = 1;
+			GameData::GlobalConditions()["invite gift claimed"] = 1;
+			DataWriter globalConditions(Files::Config() / "global conditions.txt");
+			GameData::GlobalConditions().Save(globalConditions);
 			player.Save();
 			Files::SyncSaves();
 			GetUI().Push(DialogPanel::Info("新手启航补给：已收到好友转交的 25,000 信用点启动补给。"));

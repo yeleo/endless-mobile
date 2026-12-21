@@ -16,15 +16,21 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "TacticalDrill.h"
 
 #include "Angle.h"
+#include "audio/Audio.h"
 #include "Color.h"
 #include "Command.h"
 #include "DrillResultPanel.h"
 #include "Engine.h"
 #include "GameData.h"
 #include "Government.h"
+#include "Information.h"
+#include "InputMode.h"
+#include "Interface.h"
 #include "NPC.h"
+#include "opengl.h"
 #include "PlayerInfo.h"
 #include "Point.h"
+#include "Preferences.h"
 #include "Screen.h"
 #include "Ship.h"
 #include "Swizzle.h"
@@ -71,6 +77,9 @@ TacticalDrillPanel::TacticalDrillPanel(PlayerInfo &realPlayer, UI &gamePanels,
 	: realPlayer(realPlayer), gamePanels(gamePanels), payload(payload), fromInvite(fromInvite)
 {
 	SetIsFullScreen(true);
+	savedBgPos = GameData::GetBackgroundPosition();
+	savedHaze = GameData::GetHaze();
+	Audio::Resume();
 	if(this->payload.seed == 0)
 		this->payload.seed = 0x20261221u;
 	if(this->payload.shipName.empty())
@@ -85,7 +94,14 @@ TacticalDrillPanel::TacticalDrillPanel(PlayerInfo &realPlayer, UI &gamePanels,
 TacticalDrillPanel::~TacticalDrillPanel()
 {
 	if(sandboxEngine)
+	{
 		sandboxEngine->Wait();
+		if(sandboxEngine->IsPaused())
+			Audio::Resume();
+	}
+	Audio::Pause();
+	GameData::SetBackgroundPosition(savedBgPos);
+	GameData::SetHaze(savedHaze, false);
 }
 
 
@@ -102,7 +118,7 @@ void TacticalDrillPanel::SetupSandbox(const shared_ptr<Ship> &templateShip)
 	if(!system && !GameData::Systems().empty())
 		system = &GameData::Systems().begin()->second;
 	if(system)
-		sandboxPlayer->SetSystem(*system);
+		sandboxPlayer->SetSystem(*system, false);
 
 	// Create flagship clone via GiftShip into sandboxPlayer (never saved).
 	const Ship *model = GameData::Ships().Find(payload.shipName);
@@ -132,7 +148,7 @@ void TacticalDrillPanel::SetupSandbox(const shared_ptr<Ship> &templateShip)
 		flagship->Recharge();
 	}
 
-	sandboxEngine = make_unique<Engine>(*sandboxPlayer);
+	sandboxEngine = make_unique<Engine>(*sandboxPlayer, true);
 	sandboxEngine->Place();
 
 	// Spawn deterministic pirate squad of 3-5 ships scaled by flagship mass.
@@ -183,6 +199,12 @@ void TacticalDrillPanel::SetupSandbox(const shared_ptr<Ship> &templateShip)
 		sandboxEngine->AddShip(enemy);
 	}
 	totalEnemies = static_cast<int>(enemyShips.size());
+
+	// Pre-warm the first double-buffered frame so frame 1 is never empty/ghosted.
+	sandboxEngine->Go();
+	sandboxEngine->Wait();
+	sandboxEngine->Step(true);
+	sandboxEngine->Go();
 }
 
 
@@ -237,6 +259,12 @@ void TacticalDrillPanel::Step()
 			flagship->SetTargetShip(nearest);
 	}
 
+	if(isActive)
+	{
+		Command zoneCommands = GetUI().ZoneCommands();
+		if(!(zoneCommands == Command()))
+			Command::InjectOnceNoEvent(zoneCommands);
+	}
 	sandboxEngine->Step(isActive);
 	if(isActive)
 		sandboxEngine->Go();
@@ -263,6 +291,8 @@ void TacticalDrillPanel::Step()
 
 void TacticalDrillPanel::Draw()
 {
+	glClearColor(0.f, 0.f, 0.f, 1.f);
+	glClear(GL_COLOR_BUFFER_BIT);
 	if(!sandboxEngine)
 		return;
 	sandboxEngine->Draw();
@@ -308,6 +338,21 @@ void TacticalDrillPanel::Draw()
 	font.Draw({"结束演习", {static_cast<int>(exitW - 8.), Alignment::CENTER}},
 		Point(exitRect.Left() + 4., barCy - 8.), medium);
 	AddZone(exitRect, [this]() { exitRequested = true; });
+
+	if(InputMode::IsTouch())
+	{
+		const Interface *mapButtonUi = GameData::Interfaces().Get("main buttons");
+		if(mapButtonUi)
+		{
+			Information info;
+			Ship *flagship = sandboxPlayer ? sandboxPlayer->Flagship() : nullptr;
+			if(flagship && flagship->GetTargetShip() && !flagship->GetTargetShip()->IsYours())
+				info.SetCondition("can attack");
+			if(Preferences::Has("Onscreen Joystick"))
+				info.SetCondition("onscreen joystick");
+			mapButtonUi->Draw(info, this);
+		}
+	}
 }
 
 
@@ -338,7 +383,25 @@ bool TacticalDrillPanel::Click(int x, int y, MouseButton button, int clicks)
 bool TacticalDrillPanel::FingerDown(int x, int y, int fid)
 {
 	if(sandboxEngine)
-		sandboxEngine->LeftClick(Point(x, y), false, false, 1);
+		return sandboxEngine->FingerDown(Point(x, y), fid);
+	return true;
+}
+
+
+
+bool TacticalDrillPanel::FingerMove(int x, int y, int fid)
+{
+	if(sandboxEngine)
+		return sandboxEngine->FingerMove(Point(x, y), fid);
+	return true;
+}
+
+
+
+bool TacticalDrillPanel::FingerUp(int x, int y, int fid)
+{
+	if(sandboxEngine)
+		return sandboxEngine->FingerUp(Point(x, y), fid);
 	return true;
 }
 
