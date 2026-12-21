@@ -60,12 +60,21 @@
         if (!evt || !evt.type) return true;
         var list = listeners[evt.type];
         if (!list || list.length === 0) return true;
-        if (typeof evt.preventDefault !== 'function') evt.preventDefault = function () {};
-        if (typeof evt.stopPropagation !== 'function') evt.stopPropagation = function () {};
-        if (!evt.target) evt.target = this;
+        if (typeof evt.preventDefault !== 'function') {
+          try { Object.defineProperty(evt, 'preventDefault', { value: function () {}, configurable: true, writable: true }); } catch (_) {}
+        }
+        if (typeof evt.stopPropagation !== 'function') {
+          try { Object.defineProperty(evt, 'stopPropagation', { value: function () {}, configurable: true, writable: true }); } catch (_) {}
+        }
+        if (!evt.target) {
+          try { Object.defineProperty(evt, 'target', { value: this, configurable: true, enumerable: true }); } catch (_) {}
+        }
+        try { Object.defineProperty(evt, 'currentTarget', { value: this, configurable: true, enumerable: true }); } catch (_) {}
         var copy = list.slice();
         for (var i = 0; i < copy.length; i++) {
-          try { copy[i].call(this, evt); } catch (_) {}
+          try { copy[i].call(this, evt); } catch (err) {
+            if (typeof console !== 'undefined' && console.warn) console.warn('[weapp_adapter] listener error for', evt.type, err);
+          }
         }
         return true;
       }
@@ -184,10 +193,16 @@
     if (typeof c.focus !== 'function') c.focus = function () {};
     if (typeof c.blur !== 'function') c.blur = function () {};
     if (typeof c.setAttribute !== 'function') c.setAttribute = function () {};
-    if (typeof c.getBoundingClientRect !== 'function') {
+    if (isMain) {
       c.getBoundingClientRect = function () {
-        var w = isMain ? sysInfo.windowWidth : (c.width || 0);
-        var h = isMain ? sysInfo.windowHeight : (c.height || 0);
+        var w = sysInfo.windowWidth;
+        var h = sysInfo.windowHeight;
+        return { x: 0, y: 0, left: 0, top: 0, right: w, bottom: h, width: w, height: h };
+      };
+    } else if (typeof c.getBoundingClientRect !== 'function') {
+      c.getBoundingClientRect = function () {
+        var w = c.width || 0;
+        var h = c.height || 0;
         return { x: 0, y: 0, left: 0, top: 0, right: w, bottom: h, width: w, height: h };
       };
     }
@@ -216,22 +231,29 @@
   // Eagerly create and bind the single main screen canvas
   if (sdk && typeof sdk.createCanvas === 'function') {
     var c = getMainCanvas();
+    var activeTouches = Object.create(null);
     var normalizeTouches = function (list) {
       if (!list || !list.length) return [];
       var out = [];
       for (var i = 0; i < list.length; i++) {
         var t = list[i] || {};
-        var cx = typeof t.clientX === 'number' ? t.clientX : (typeof t.x === 'number' ? t.x : 0);
-        var cy = typeof t.clientY === 'number' ? t.clientY : (typeof t.y === 'number' ? t.y : 0);
+        var rawId = (typeof t.identifier === 'number' && isFinite(t.identifier)) ? Math.floor(t.identifier) : i;
+        var id = rawId >= 0 ? (rawId & 0x7fffffff) : (Math.abs(rawId) & 0x7fffffff);
+        var cx = (typeof t.clientX === 'number' && isFinite(t.clientX)) ? t.clientX : ((typeof t.x === 'number' && isFinite(t.x)) ? t.x : 0);
+        var cy = (typeof t.clientY === 'number' && isFinite(t.clientY)) ? t.clientY : ((typeof t.y === 'number' && isFinite(t.y)) ? t.y : 0);
+        var px = (typeof t.pageX === 'number' && isFinite(t.pageX)) ? t.pageX : cx;
+        var py = (typeof t.pageY === 'number' && isFinite(t.pageY)) ? t.pageY : cy;
+        var sx = (typeof t.screenX === 'number' && isFinite(t.screenX)) ? t.screenX : cx;
+        var sy = (typeof t.screenY === 'number' && isFinite(t.screenY)) ? t.screenY : cy;
         out.push({
-          identifier: typeof t.identifier === 'number' ? t.identifier : i,
+          identifier: id,
           clientX: cx,
           clientY: cy,
-          pageX: typeof t.pageX === 'number' ? t.pageX : cx,
-          pageY: typeof t.pageY === 'number' ? t.pageY : cy,
-          screenX: typeof t.screenX === 'number' ? t.screenX : cx,
-          screenY: typeof t.screenY === 'number' ? t.screenY : cy,
-          force: typeof t.force === 'number' ? t.force : 1,
+          pageX: px,
+          pageY: py,
+          screenX: sx,
+          screenY: sy,
+          force: (typeof t.force === 'number' && isFinite(t.force)) ? t.force : 1,
           target: c
         });
       }
@@ -244,10 +266,14 @@
         try {
           evt = new EvtCtor(type, { bubbles: true, cancelable: true });
         } catch (_) {
-          evt = { type: type, target: target, currentTarget: target, preventDefault: function () {}, stopPropagation: function () {} };
+          evt = { type: type, preventDefault: function () {}, stopPropagation: function () {} };
         }
       } else {
-        evt = { type: type, target: target, currentTarget: target, preventDefault: function () {}, stopPropagation: function () {} };
+        evt = { type: type, preventDefault: function () {}, stopPropagation: function () {} };
+      }
+      if (target) {
+        try { Object.defineProperty(evt, 'target', { value: target, configurable: true, enumerable: true }); } catch (_) {}
+        try { Object.defineProperty(evt, 'currentTarget', { value: target, configurable: true, enumerable: true }); } catch (_) {}
       }
       if (props) {
         var keys = Object.keys(props);
@@ -262,37 +288,103 @@
       }
       return evt;
     };
+    var cancelAllActiveTouches = function () {
+      var ids = Object.keys(activeTouches);
+      if (!ids.length) return;
+      var canceled = [];
+      for (var i = 0; i < ids.length; i++) {
+        canceled.push(activeTouches[ids[i]]);
+        delete activeTouches[ids[i]];
+      }
+      var evt = makeDomEvent('touchcancel', c, {
+        touches: [],
+        targetTouches: [],
+        changedTouches: canceled,
+        timeStamp: Date.now()
+      });
+      try { c.dispatchEvent(evt); } catch (_) {}
+    };
+    safeSet(g, '__esCancelActiveTouches', cancelAllActiveTouches, false);
     var bindTouch = function (wxFn, domType) {
       if (typeof sdk[wxFn] !== 'function') return;
       sdk[wxFn](function (e) {
-        var touches = normalizeTouches(e && e.touches);
-        var changed = normalizeTouches(e && e.changedTouches);
+        var rawTouches = normalizeTouches(e && e.touches);
+        var rawChanged = normalizeTouches(e && e.changedTouches);
+        var isEnd = (domType === 'touchend' || domType === 'touchcancel');
+        var touches = [];
+        var changed = [];
+        if (isEnd) {
+          var endedIds = Object.create(null);
+          for (var i = 0; i < rawChanged.length; i++) {
+            endedIds[rawChanged[i].identifier] = true;
+            changed.push(rawChanged[i]);
+            delete activeTouches[rawChanged[i].identifier];
+          }
+          // Strictly exclude ended fingers from remaining touches to prevent stuck SDL2 fingers.
+          for (var j = 0; j < rawTouches.length; j++) {
+            if (!endedIds[rawTouches[j].identifier]) {
+              touches.push(rawTouches[j]);
+              activeTouches[rawTouches[j].identifier] = rawTouches[j];
+            }
+          }
+          if (!changed.length) {
+            // Defensive: if SDK omitted changedTouches, release any active touch not in remaining touches.
+            var remainingIds = Object.create(null);
+            for (var r = 0; r < touches.length; r++) remainingIds[touches[r].identifier] = true;
+            var prevIds = Object.keys(activeTouches);
+            for (var p = 0; p < prevIds.length; p++) {
+              if (!remainingIds[prevIds[p]]) {
+                changed.push(activeTouches[prevIds[p]]);
+                delete activeTouches[prevIds[p]];
+              }
+            }
+          }
+        } else {
+          for (var k = 0; k < rawTouches.length; k++) {
+            touches.push(rawTouches[k]);
+            activeTouches[rawTouches[k].identifier] = rawTouches[k];
+          }
+          for (var m = 0; m < rawChanged.length; m++) {
+            changed.push(rawChanged[m]);
+            activeTouches[rawChanged[m].identifier] = rawChanged[m];
+          }
+        }
         var evt = makeDomEvent(domType, c, {
           touches: touches,
-          targetTouches: touches,
+          targetTouches: touches.slice(),
           changedTouches: changed,
           timeStamp: (e && e.timeStamp) || Date.now()
         });
         try {
           c.dispatchEvent(evt);
-        } catch (_) {}
+        } catch (err) {
+          if (typeof console !== 'undefined' && console.warn) console.warn('[weapp_adapter] touch dispatch error:', domType, err);
+        }
       });
     };
     bindTouch('onTouchStart', 'touchstart');
     bindTouch('onTouchMove', 'touchmove');
     bindTouch('onTouchEnd', 'touchend');
     bindTouch('onTouchCancel', 'touchcancel');
+    if (typeof sdk.onHide === 'function') {
+      sdk.onHide(cancelAllActiveTouches);
+    }
     if (typeof sdk.onWindowResize === 'function') {
       sdk.onWindowResize(function (res) {
-        var w = (res && res.windowWidth) || sysInfo.windowWidth;
-        var h = (res && res.windowHeight) || sysInfo.windowHeight;
+        updateSafeArea();
+        var sizeObj = (res && res.size) ? res.size : res;
+        var w = (sizeObj && sizeObj.windowWidth) || sysInfo.windowWidth;
+        var h = (sizeObj && sizeObj.windowHeight) || sysInfo.windowHeight;
+        if (!w || !h || w <= 0 || h <= 0) return;
         sysInfo.windowWidth = w;
         sysInfo.windowHeight = h;
-        updateSafeArea();
+        var dpr = sysInfo.pixelRatio || 1;
+        cancelAllActiveTouches();
         safeSet(g, 'innerWidth', w, false);
         safeSet(g, 'innerHeight', h, false);
         safeSet(g, 'outerWidth', w, false);
         safeSet(g, 'outerHeight', h, false);
+        safeSet(g, 'devicePixelRatio', dpr, false);
         try {
           if (g.screen) {
             g.screen.width = w;
@@ -303,11 +395,14 @@
         } catch (_) {}
         safeSet(c, 'clientWidth', w, false);
         safeSet(c, 'clientHeight', h, false);
-        c.width = Math.round(w * sysInfo.pixelRatio);
-        c.height = Math.round(h * sysInfo.pixelRatio);
+        c.width = Math.round(w * dpr);
+        c.height = Math.round(h * dpr);
+        if (typeof g.__esUpdateSafeArea === 'function') g.__esUpdateSafeArea();
         try {
           g.dispatchEvent(makeDomEvent('resize', g, null));
-        } catch (_) {}
+        } catch (err) {
+          if (typeof console !== 'undefined' && console.warn) console.warn('[weapp_adapter] resize dispatch error:', err);
+        }
       });
     }
   }

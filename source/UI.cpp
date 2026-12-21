@@ -470,7 +470,10 @@ bool UI::IsEmpty() const
 void UI::AdjustViewport() const
 {
 	for(auto &it : stack)
+	{
+		it->ClearFingerState();
 		it->DoResize();
+	}
 }
 
 
@@ -583,6 +586,14 @@ void UI::PushOrPop()
 		GamepadCursor::SetEnabled(false);
 
 	// Handle any panels that should be added.
+	if(!toPush.empty())
+	{
+		// Clear any in-flight finger state on underlying panels so a tap that pushes
+		// a new trapping panel never leaves zoneFingerId/panelFingerId stuck.
+		for(auto &existing : stack)
+			if(existing)
+				existing->ClearFingerState();
+	}
 	for(shared_ptr<Panel> &panel : toPush)
 		if(panel)
 			stack.push_back(panel);

@@ -223,6 +223,7 @@ private:
 	bool DoFingerDown(int x, int y, int fid, int clicks);
 	bool DoFingerMove(int x, int y, double dx, double dy, int fid);
 	bool DoFingerUp(int x, int y, int fid);
+	void ClearFingerState();
 	bool DoGesture(Gesture::GestureEnum gesture);
 	bool DoControllersChanged();
 	bool DoControllerButtonDown(SDL_GameControllerButton button);

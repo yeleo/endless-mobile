@@ -78,7 +78,12 @@ void Logger::Log(const string &message, Level level)
 	lock_guard<mutex> lock(logMutex);
 	string formatted = Format::TimestampString(chrono::system_clock::now(), true)
 		+ " | " + static_cast<char>(level) + " | " + message;
+#ifdef __EMSCRIPTEN__
+	// Keep DevTools console error channel strictly for ERROR level.
+	(level == Level::ERROR ? cerr : cout) << formatted << endl;
+#else
 	(level == Level::INFO ? cout : cerr) << formatted << endl;
+#endif
 	// Perform additional logging through callback if any is registered.
 	if(logCallback)
 		logCallback(formatted, level);

@@ -856,6 +856,17 @@ bool Panel::DoFingerUp(int x, int y, int fid)
 
 
 
+void Panel::ClearFingerState()
+{
+	zoneFingerId = -1;
+	panelFingerId = -1;
+	for(auto &child : children)
+		if(child)
+			child->ClearFingerState();
+}
+
+
+
 bool Panel::DoGesture(Gesture::GestureEnum gesture)
 {
 	return EventVisit(&Panel::Gesture, gesture);

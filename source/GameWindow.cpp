@@ -173,11 +173,13 @@ bool GameWindow::Init(bool headless)
 	// Make the window just slightly smaller than the monitor resolution.
 	int maxWidth = mode.w;
 	int maxHeight = mode.h;
+#ifndef ES_MINIGAME
 	if(maxWidth < minWidth || maxHeight < minHeight)
 		Logger::Log("Monitor resolution is too small! Minimal requirement is "
 			+ to_string(minWidth) + 'x' + to_string(minHeight)
 			+ ", while your resolution is " + to_string(maxWidth) + 'x' + to_string(maxHeight) + '.',
 			Logger::Level::WARNING);
+#endif
 
 #ifdef ES_MINIGAME
 	int windowWidth = maxWidth;

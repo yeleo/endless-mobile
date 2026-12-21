@@ -997,6 +997,9 @@ void Engine::Step(bool isActive)
 	}
 	if(!Preferences::Has("Ship outlines in HUD"))
 		info.SetCondition("fast hud sprites");
+	// Avoid showing "无锁定目标" peeking out behind PlanetPanel's left buttons when landed.
+	if(player.GetPlanet())
+		info.SetString("target name", "");
 	if(target && target->IsTargetable() && target->GetSystem() == currentSystem)
 	{
 		double outfitScan = player.OutfitScanFraction(target);
