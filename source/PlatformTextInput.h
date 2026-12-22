@@ -25,7 +25,9 @@ namespace PlatformTextInput {
 	uint32_t EventID();
 
 	// Open the platform text input overlay (HTML <input> on Web, wx/tt.showKeyboard on Minigame).
-	void Open(const std::string &title, const std::string &initialText, int maxBytes = 0, bool submitOnConfirm = true);
+	// inputMode: "text" (default), "numeric", or "decimal".
+	void Open(const std::string &title, const std::string &initialText, int maxBytes = 0,
+		bool submitOnConfirm = true, const char *inputMode = "text");
 
 	// Pop the next submitted UTF-8 text and auto-submit flag from the queue.
 	bool PopText(std::string &out, bool &autoSubmit);

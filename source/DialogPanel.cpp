@@ -41,6 +41,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "shader/SpriteShader.h"
 #include "TextArea.h"
 #include "UI.h"
+#include "UiAudit.h"
 #include "text/Utf8.h"
 
 #include <cmath>
@@ -218,11 +219,21 @@ void DialogPanel::Draw()
 	const Color &dim = *GameData::Colors().Get("medium");
 	const Color &back = *GameData::Colors().Get("faint");
 	const Color &inactive = *GameData::Colors().Get("inactive");
+	const Color inputBg(.08f, .10f, .13f, .95f);
+	const Color inputBorder(.45f, .48f, .52f, .85f);
+	const Color inputPlaceholder(.42f, .46f, .52f, .90f);
 	okPos = pos + Point((top->Width() - RIGHT_MARGIN - cancel->Width()) * .5, 0.);
 	Point labelPos(
 		okPos.X() - .5 * font.Width(okText),
 		okPos.Y() - .5 * font.Height());
-	font.Draw(okText, labelPos, isOkDisabled ? inactive : (activeButton == 1 ? bright : dim));
+	const Color &okColor = isOkDisabled ? inactive : (activeButton == 1 ? bright : dim);
+	font.Draw(okText, labelPos, okColor);
+	if(UiAudit::Active())
+	{
+		Point okSize(cancel->Width() - BUTTON_HORIZONTAL_MARGIN, cancel->Height() - BUTTON_VERTICAL_MARGIN);
+		Rectangle okTextRect = Rectangle::FromCorner(labelPos, Point(font.Width(okText), font.Height()));
+		UiAudit::RecordButton(okText, Rectangle(okPos, okSize), true, okTextRect, !isOkDisabled, UiAudit::ColorRole(&okColor), "dialog");
+	}
 	if(canCancel)
 	{
 		cancelPos = pos + Point(okPos.X() - cancel->Width() + BUTTON_RIGHT_MARGIN, 0.);
@@ -230,7 +241,14 @@ void DialogPanel::Draw()
 		labelPos = {
 				cancelPos.X() - .5 * font.Width(cancelText),
 				cancelPos.Y() - .5 * font.Height()};
-		font.Draw(cancelText, labelPos, activeButton == 2 ? bright : dim);
+		const Color &cancelColor = activeButton == 2 ? bright : dim;
+		font.Draw(cancelText, labelPos, cancelColor);
+		if(UiAudit::Active())
+		{
+			Point cancelSize(cancel->Width() - BUTTON_HORIZONTAL_MARGIN, cancel->Height() - BUTTON_VERTICAL_MARGIN);
+			Rectangle cancelTextRect = Rectangle::FromCorner(labelPos, Point(font.Width(cancelText), font.Height()));
+			UiAudit::RecordButton(cancelText, Rectangle(cancelPos, cancelSize), true, cancelTextRect, true, UiAudit::ColorRole(&cancelColor), "dialog");
+		}
 
 		if(numButtons == 3)
 		{
@@ -241,7 +259,14 @@ void DialogPanel::Draw()
 			labelPos = {
 				thirdPos.X() - .5 * font.Width(buttonThree.buttonLabel),
 				thirdPos.Y() - .5 * font.Height()};
-			font.Draw(buttonThree.buttonLabel, labelPos, activeButton == 3 ? bright : dim);
+			const Color &thirdColor = activeButton == 3 ? bright : dim;
+			font.Draw(buttonThree.buttonLabel, labelPos, thirdColor);
+			if(UiAudit::Active())
+			{
+				Point thirdSize(thirdButtonSprite->Width() - BUTTON_HORIZONTAL_MARGIN, thirdButtonSprite->Height() - BUTTON_VERTICAL_MARGIN);
+				Rectangle thirdTextRect = Rectangle::FromCorner(labelPos, Point(font.Width(buttonThree.buttonLabel), font.Height()));
+				UiAudit::RecordButton(buttonThree.buttonLabel, Rectangle(thirdPos, thirdSize), true, thirdTextRect, true, UiAudit::ColorRole(&thirdColor), "dialog");
+			}
 		}
 	}
 
@@ -252,19 +277,33 @@ void DialogPanel::Draw()
 		hasInputRect = true;
 		lastInputPos = inputPos;
 		lastInputWidth = Width() - HORIZONTAL_PADDING;
-		FillShader::Fill(inputPos, Point(lastInputWidth, INPUT_HEIGHT), (flickerTime % 6 > 3) ? dim : back);
+		// Subtle metallic border + dark slate fill so input field is unmistakably visible.
+		FillShader::Fill(inputPos, Point(lastInputWidth + 2., INPUT_HEIGHT + 2.), (flickerTime % 6 > 3) ? dim : inputBorder);
+		FillShader::Fill(inputPos, Point(lastInputWidth, INPUT_HEIGHT), (flickerTime % 6 > 3) ? dim : inputBg);
 		if(flickerTime)
 			--flickerTime;
 
 		Point stringPos(
 			inputPos.X() - (Width() - HORIZONTAL_PADDING) * .5 + INPUT_LEFT_PADDING,
 			inputPos.Y() - .5 * font.Height());
-		const auto inputText = DisplayText(input, {static_cast<int>(Width() - HORIZONTAL_PADDING - INPUT_HORIZONTAL_PADDING),
-				Truncate::FRONT});
-		font.Draw(inputText, stringPos, bright);
-
-		Point barPos(stringPos.X() + font.FormattedWidth(inputText) + INPUT_TOP_PADDING, inputPos.Y());
-		FillShader::Fill(barPos, Point(1., INPUT_HEIGHT - INPUT_VERTICAL_PADDING), dim);
+		const bool isNumericInput = static_cast<bool>(intFun || doubleFun
+			|| (filterCharFun && !filterCharFun("", 'a') && filterCharFun("", '5')));
+		if(input.empty())
+		{
+			font.Draw(isNumericInput ? "点击输入数字…" : "点击输入…", stringPos, inputPlaceholder);
+			Point barPos(stringPos.X() + 1., inputPos.Y());
+			FillShader::Fill(barPos, Point(1., INPUT_HEIGHT - INPUT_VERTICAL_PADDING), dim);
+		}
+		else
+		{
+			const auto inputText = DisplayText(input, {static_cast<int>(Width() - HORIZONTAL_PADDING - INPUT_HORIZONTAL_PADDING),
+					Truncate::FRONT});
+			font.Draw(inputText, stringPos, bright);
+			Point barPos(stringPos.X() + font.FormattedWidth(inputText) + INPUT_TOP_PADDING, inputPos.Y());
+			FillShader::Fill(barPos, Point(1., INPUT_HEIGHT - INPUT_VERTICAL_PADDING), dim);
+		}
+		if(UiAudit::Active())
+			UiAudit::RecordInput("dialog_input", Rectangle(inputPos, Point(lastInputWidth, INPUT_HEIGHT)), input);
 	}
 }
 
@@ -479,6 +518,13 @@ bool DialogPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
 				}
 				GetUI().Pop(this);
 			}
+			else
+			{
+				// Keep dialog open (e.g. ShipNameDialogPanel [Random]): return primary
+				// highlight back to button 1 so [Random] never stays falsely lit.
+				activeButton = 1;
+				isOkDisabled = !ValidateInput();
+			}
 		}
 		else
 		{
@@ -642,10 +688,13 @@ bool DialogPanel::Click(int x, int y, MouseButton button, int clicks)
 		double halfH = INPUT_HEIGHT * 0.5 + 14.;
 		if(fabs(clickPos.X() - lastInputPos.X()) <= halfW && fabs(clickPos.Y() - lastInputPos.Y()) <= halfH)
 		{
+			const bool isNumeric = static_cast<bool>(intFun || doubleFun
+				|| (filterCharFun && !filterCharFun("", 'a') && filterCharFun("", '5')));
 #ifdef __ANDROID__
-			AndroidTextInput::Open((intFun || doubleFun) ? "请输入数字" : "请输入内容", input, 0);
+			AndroidTextInput::Open(isNumeric ? "请输入数字" : "请输入内容", input, 0);
 #elif defined(__EMSCRIPTEN__)
-			PlatformTextInput::Open((intFun || doubleFun) ? "请输入数字" : "请输入内容", input, 0, autoSubmitOnConfirm);
+			PlatformTextInput::Open(isNumeric ? "请输入数字" : "请输入内容", input, 0, autoSubmitOnConfirm,
+				doubleFun ? "decimal" : (isNumeric ? "numeric" : "text"));
 #else
 			// Clicked on edit field. popup touchscreen keyboard if needed.
 			SDL_StartTextInput();

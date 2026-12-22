@@ -27,10 +27,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Font.h"
 #include "text/FontSet.h"
 #include "GameData.h"
+#include "GameWindow.h"
 #include "Government.h"
 #include "Information.h"
 #include "Interface.h"
 #include "ItemInfoDisplay.h"
+#include "OutfitInfoDisplay.h"
 #include "text/Layout.h"
 #include "PlayerInfo.h"
 #include "Point.h"
@@ -46,10 +48,51 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "System.h"
 #include "text/Truncate.h"
 #include "UI.h"
+#include "UiAudit.h"
+
+#include "opengl.h"
 
 #include <algorithm>
+#include <cmath>
 
 using namespace std;
+
+namespace {
+	class ScissorGuard {
+	public:
+		ScissorGuard(double uiLeft, double uiTop, double uiRight, double uiBottom)
+		{
+			const int drawW = GameWindow::DrawWidth();
+			const int drawH = GameWindow::DrawHeight();
+			const int uiW = Screen::Width();
+			const int uiH = Screen::Height();
+			if(drawW <= 0 || drawH <= 0 || uiW <= 0 || uiH <= 0)
+				return;
+			const double scaleX = static_cast<double>(drawW) / uiW;
+			const double scaleY = static_cast<double>(drawH) / uiH;
+			GLint x0 = static_cast<GLint>(floor((uiLeft - Screen::Left()) * scaleX));
+			GLint x1 = static_cast<GLint>(ceil((uiRight - Screen::Left()) * scaleX));
+			GLint y0 = static_cast<GLint>(floor((Screen::Bottom() - uiBottom) * scaleY));
+			GLint y1 = static_cast<GLint>(ceil((Screen::Bottom() - uiTop) * scaleY));
+			x0 = clamp(x0, 0, drawW);
+			x1 = clamp(x1, 0, drawW);
+			y0 = clamp(y0, 0, drawH);
+			y1 = clamp(y1, 0, drawH);
+			glEnable(GL_SCISSOR_TEST);
+			glScissor(x0, y0, max(0, x1 - x0), max(0, y1 - y0));
+			active = true;
+		}
+		~ScissorGuard()
+		{
+			if(active)
+				glDisable(GL_SCISSOR_TEST);
+		}
+		ScissorGuard(const ScissorGuard &) = delete;
+		ScissorGuard &operator=(const ScissorGuard &) = delete;
+	private:
+		bool active = false;
+	};
+}
 
 const double MapSalesPanel::ICON_HEIGHT = 90.;
 const double MapSalesPanel::PAD = 8.;
@@ -145,6 +188,7 @@ bool MapSalesPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command,
 			selected = 0;
 
 		Compare(compare = -1);
+		infoScroll = 0.;
 		Select(selected);
 		ScrollTo(selected);
 	}
@@ -180,6 +224,7 @@ bool MapSalesPanel::Click(int x, int y, MouseButton button, int clicks)
 		}
 		else if((SDL_GetModState() & KMOD_SHIFT) == 0)
 		{
+			infoScroll = 0.;
 			Select(selected = zone->Value());
 			Compare(compare = -1);
 			UI::PlaySound(UI::UISound::NORMAL);
@@ -226,8 +271,9 @@ bool MapSalesPanel::Click(int x, int y, MouseButton button, int clicks)
 bool MapSalesPanel::Hover(int x, int y)
 {
 	isDragging = (x < Screen::SafeLeftEdge() + WIDTH);
+	isDraggingInfo = (!isDragging && selected >= 0 && infoCardRect.Contains(Point(x, y)));
 
-	return isDragging || MapPanel::Hover(x, y);
+	return isDragging || isDraggingInfo || MapPanel::Hover(x, y);
 }
 
 
@@ -236,6 +282,8 @@ bool MapSalesPanel::Drag(double dx, double dy)
 {
 	if(isDragging)
 		scroll = min(0., max(-maxScroll, scroll + dy));
+	else if(isDraggingInfo && maxInfoScroll > 0.)
+		infoScroll = min(0., max(-maxInfoScroll, infoScroll + dy));
 	else
 		return MapPanel::Drag(dx, dy);
 
@@ -248,6 +296,8 @@ bool MapSalesPanel::Scroll(double dx, double dy)
 {
 	if(isDragging)
 		scroll = min(0., max(-maxScroll, scroll + dy * 2.5 * Preferences::ScrollSpeed()));
+	else if(isDraggingInfo && maxInfoScroll > 0.)
+		infoScroll = min(0., max(-maxInfoScroll, infoScroll + dy * 2.5 * Preferences::ScrollSpeed()));
 	else
 		return MapPanel::Scroll(dx, dy);
 
@@ -292,6 +342,8 @@ void MapSalesPanel::DrawPanel() const
 		Point(Screen::Left() + bgWidth * .5, 0.),
 		Point(bgWidth, Screen::Height()),
 		back);
+	if(UiAudit::Active())
+		UiAudit::RecordCard("map_sales_left_list", Rectangle::FromCorner(Point(safeLeft, Screen::SafeTopEdge()), Point(WIDTH, Screen::SafeHeight())));
 
 	Panel::DrawEdgeSprite(SpriteSet::Get("ui/right edge"), safeLeft + WIDTH);
 }
@@ -303,50 +355,109 @@ void MapSalesPanel::DrawInfo() const
 	if(selected >= 0)
 	{
 		const Sprite *left = SpriteSet::Get("ui/left edge");
-		const Sprite *bottom = SpriteSet::Get(compare >= 0 ? "ui/bottom edges" : "ui/bottom edge");
 		const Sprite *box = SpriteSet::Get(compare >= 0 ? "ui/thumb boxes" : "ui/thumb box");
 
 		const ItemInfoDisplay &selectedInfo = SelectedInfo();
 		const ItemInfoDisplay &compareInfo = CompareInfo();
-		int height = max<int>(selectedInfo.AttributesHeight(), box->Height());
+		const auto *selOutfitInfo = dynamic_cast<const OutfitInfoDisplay *>(&selectedInfo);
+		const auto *cmpOutfitInfo = (compare >= 0) ? dynamic_cast<const OutfitInfoDisplay *>(&compareInfo) : nullptr;
+
+		// Include Requirements (cost / mass / space needed) for outfits so ammo racks
+		// and simple modules never display a barren box with only 1 attribute line.
+		auto ContentHeight = [](const ItemInfoDisplay &info, const OutfitInfoDisplay *outfitInfo) -> int {
+			int h = info.AttributesHeight();
+			if(outfitInfo)
+				h = outfitInfo->RequirementsHeight() + max(0, outfitInfo->AttributesHeight() - 10);
+			return h;
+		};
+
+		const int selContentH = ContentHeight(selectedInfo, selOutfitInfo);
+		const int cmpContentH = (compare >= 0) ? ContentHeight(compareInfo, cmpOutfitInfo) : 0;
+		const int rawHeight = max<int>(max(selContentH, cmpContentH), static_cast<int>(box->Height()));
+
+		const double cardTop = Screen::SafeTopRightEdge();
+		const double cardBottom = RightCardBottom();
+		const double maxCardH = max(80., cardBottom - cardTop);
+		const double visibleHeight = min<double>(rawHeight, maxCardH);
+		maxInfoScroll = max(0., static_cast<double>(rawHeight) - visibleHeight);
+		infoScroll = min(0., max(-maxInfoScroll, infoScroll));
+
 		int width = selectedInfo.PanelWidth();
 		if(compare >= 0)
-		{
-			height = max(height, compareInfo.AttributesHeight());
 			width += box->Width() + compareInfo.PanelWidth();
-		}
 
 		const Color &back = *GameData::Colors().Get("map side panel background");
-		Point size(width, height);
-		Point topLeft(Screen::SafeRightEdge() - size.X(), Screen::SafeTopRightEdge());
-		FillShader::Fill(Rectangle::FromCorner(topLeft, size), back);
+		const Color borderLine(.45f, .48f, .52f, .78f);
+		Point size(width, visibleHeight);
+		Point topLeft(Screen::SafeRightEdge() - size.X(), cardTop);
+		infoCardRect = Rectangle::FromCorner(topLeft, size);
+		FillShader::Fill(infoCardRect, back);
+		if(UiAudit::Active())
+			UiAudit::RecordCard("map_sales_info_card", infoCardRect);
 
-		Point leftPos = topLeft + Point(
-			-.5 * left->Width(),
-			size.Y() - .5 * left->Height());
-		SpriteShader::Draw(left, leftPos);
-		// The top left corner of the bottom sprite should be 10 x units right
-		// of the bottom left corner of the left edge sprite.
-		Point bottomPos = leftPos + Point(
-			10. + .5 * (bottom->Width() - left->Width()),
-			.5 * (left->Height() + bottom->Height()));
-		SpriteShader::Draw(bottom, bottomPos);
+		// Draw clipped panel contents strictly within [cardTop, cardTop + visibleHeight].
+		{
+			ScissorGuard scissor(topLeft.X() - left->Width() - 2., cardTop, topLeft.X() + size.X() + 2., cardTop + visibleHeight);
+			Point drawOrigin = topLeft + Point(0., infoScroll);
+			if(compare >= 0)
+			{
+				if(cmpOutfitInfo)
+				{
+					cmpOutfitInfo->DrawRequirements(drawOrigin);
+					cmpOutfitInfo->DrawAttributes(drawOrigin + Point(0., cmpOutfitInfo->RequirementsHeight() - 10.));
+				}
+				else
+					compareInfo.DrawAttributes(drawOrigin);
+				drawOrigin.X() += compareInfo.PanelWidth() + box->Width();
+			}
+			if(selOutfitInfo)
+			{
+				selOutfitInfo->DrawRequirements(drawOrigin);
+				selOutfitInfo->DrawAttributes(drawOrigin + Point(0., selOutfitInfo->RequirementsHeight() - 10.));
+			}
+			else
+				selectedInfo.DrawAttributes(drawOrigin);
+		}
 
+		// Clean closed metallic frame around the clipped right card.
+		FillShader::Fill(Point(topLeft.X() + .5 * size.X(), cardTop), Point(size.X(), 1.5), borderLine);
+		FillShader::Fill(Point(topLeft.X() + .5 * size.X(), cardTop + size.Y()), Point(size.X(), 1.5), borderLine);
+		FillShader::Fill(Point(topLeft.X(), cardTop + .5 * size.Y()), Point(1.2, size.Y()), borderLine);
+		FillShader::Fill(Point(topLeft.X() + size.X(), cardTop + .5 * size.Y()), Point(1.2, size.Y()), borderLine);
+
+		// Subtle metallic scrollbar indicator when content exceeds available height.
+		if(maxInfoScroll > 0.)
+		{
+			const double trackX = topLeft.X() + size.X() - 4.;
+			const double trackTop = cardTop + 4.;
+			const double trackH = max(20., size.Y() - 8.);
+			const double thumbH = max(18., trackH * (visibleHeight / static_cast<double>(rawHeight)));
+			const double frac = (-infoScroll) / maxInfoScroll;
+			const double thumbY = trackTop + frac * (trackH - thumbH) + 0.5 * thumbH;
+			FillShader::Fill(Point(trackX, trackTop + 0.5 * trackH), Point(3., trackH), Color(.20f, .23f, .28f, .70f));
+			FillShader::Fill(Point(trackX, thumbY), Point(3., thumbH), Color(.65f, .72f, .80f, .90f));
+		}
+
+		// Thumbnail box cleanly anchored beside the top of the card.
+		Point thumbAnchor = topLeft;
 		if(compare >= 0)
 		{
-			compareInfo.DrawAttributes(topLeft);
-			topLeft.X() += compareInfo.PanelWidth() + box->Width();
-
-			SpriteShader::Draw(box, topLeft + Point(-50., 100.));
-			DrawSprite(topLeft + Point(-95., 5.), SelectedSprite(), true, SelectedSpriteSwizzle());
-			DrawSprite(topLeft + Point(-95., 105.), CompareSprite(), true, CompareSpriteSwizzle());
+			thumbAnchor.X() += compareInfo.PanelWidth() + box->Width();
+			SpriteShader::Draw(box, thumbAnchor + Point(-50., 100.));
+			DrawSprite(thumbAnchor + Point(-95., 5.), SelectedSprite(), true, SelectedSpriteSwizzle());
+			DrawSprite(thumbAnchor + Point(-95., 105.), CompareSprite(), true, CompareSpriteSwizzle());
 		}
 		else
 		{
-			SpriteShader::Draw(box, topLeft + Point(-60., 50.));
-			DrawSprite(topLeft + Point(-95., 5.), SelectedSprite(), true, SelectedSpriteSwizzle());
+			SpriteShader::Draw(box, thumbAnchor + Point(-60., 50.));
+			DrawSprite(thumbAnchor + Point(-95., 5.), SelectedSprite(), true, SelectedSpriteSwizzle());
 		}
-		selectedInfo.DrawAttributes(topLeft);
+	}
+	else
+	{
+		maxInfoScroll = 0.;
+		infoScroll = 0.;
+		infoCardRect = Rectangle();
 	}
 }
 
@@ -473,6 +584,7 @@ void MapSalesPanel::ScrollTo(int index)
 		return;
 
 	const ClickZone<int> &it = zones[selected];
+	infoScroll = 0.;
 	if(it.Bottom() > Screen::Bottom())
 		scroll += Screen::Bottom() - it.Bottom();
 	if(it.Top() < Screen::Top())

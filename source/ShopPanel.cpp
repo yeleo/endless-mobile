@@ -53,6 +53,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "shader/SpriteShader.h"
 #include "text/Truncate.h"
 #include "UI.h"
+#include "UiAudit.h"
 
 #include "opengl.h"
 #include "SDL.h"
@@ -1735,7 +1736,13 @@ void ShopPanel::DrawButton(const string &name, const Rectangle &buttonShape, boo
 	const Color *color = !isActive ? &inactive : hovering ? &hover : &active;
 
 	FillShader::Fill(buttonShape, back);
-	bigFont.Draw(name, buttonShape.Center() - .5 * Point(bigFont.Width(name), bigFont.Height()), *color);
+	Point textTopLeft = buttonShape.Center() - .5 * Point(bigFont.Width(name), bigFont.Height());
+	bigFont.Draw(name, textTopLeft, *color);
+	if(UiAudit::Active())
+	{
+		Rectangle textRect = Rectangle::FromCorner(textTopLeft, Point(bigFont.Width(name), bigFont.Height()));
+		UiAudit::RecordButton(name, buttonShape, true, textRect, isActive, UiAudit::ColorRole(color), "shop");
+	}
 
 	// Add this button to the buttonZones:
 	buttonZones.emplace_back(buttonShape, keyCode);

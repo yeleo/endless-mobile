@@ -277,7 +277,7 @@ bool ShipInfoPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command,
 		{
 			GetUI().Push(DialogPanel::RequestPositiveInteger(this, &ShipInfoPanel::DumpInstalled,
 				AddUniqueMessage("How many " + selectedOutfit->PluralName() + " do you want to jettison?",
-				selectedOutfit), plunderAmount));
+				selectedOutfit), outfitAmount));
 		}
 		else if(commodities)
 		{

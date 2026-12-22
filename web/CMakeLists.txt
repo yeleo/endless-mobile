@@ -55,7 +55,7 @@ set(EMCC_FLAGS
     "-sMAXIMUM_MEMORY=201326592"
     "-sMEMORY_GROWTH_LINEAR_STEP=16777216"
     "-sFORCE_FILESYSTEM=1"
-    "-sEXPORTED_FUNCTIONS=['_main','_esOnRewardedAdResult','_esOnCdnAssetReady','_esOnPlatformTextInput']"
+    "-sEXPORTED_FUNCTIONS=['_main','_esOnRewardedAdResult','_esOnCdnAssetReady','_esOnPlatformTextInput','_esDumpUiAudit']"
     "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','FS','callMain']"
 )
 

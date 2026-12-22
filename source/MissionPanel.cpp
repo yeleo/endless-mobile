@@ -51,6 +51,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "TextArea.h"
 #include "text/Truncate.h"
 #include "UI.h"
+#include "UiAudit.h"
 
 #include "opengl.h"
 
@@ -1067,6 +1068,9 @@ Point MissionPanel::DrawPanel(Point pos, const string &label, int entries, bool 
 	const Sprite *bottom = SpriteSet::Get("ui/bottom edge");
 	if(drawBottom > drawTop)
 	{
+		if(UiAudit::Active())
+			UiAudit::RecordCard(sorter ? "mission_left_list" : "mission_right_list",
+				Rectangle::FromCorner(Point(pos.X(), drawTop), Point(size.X(), drawBottom - drawTop)));
 		ScissorGuard scissor(pos.X() - left->Width() - 2., drawTop - 2., pos.X() + size.X() + right->Width() + 2., drawBottom + 2.);
 		FillShader::Fill(Rectangle::FromCorner(Point(pos.X(), drawTop), Point(size.X(), drawBottom - drawTop)), back);
 
@@ -1259,6 +1263,8 @@ void MissionPanel::DrawMissionInfo()
 		info.SetCondition("has ad service");
 
 	missionInterface->Draw(info, this);
+	if(UiAudit::Active() && (availableIt != available.end() || acceptedIt != accepted.end()))
+		UiAudit::RecordCard("mission_desc_box", missionInterface->GetBox("description"));
 
 	// If a mission is selected, draw its descriptive text.
 	if(availableIt != available.end())

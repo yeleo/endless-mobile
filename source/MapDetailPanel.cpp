@@ -52,6 +52,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Trade.h"
 #include "text/Truncate.h"
 #include "UI.h"
+#include "UiAudit.h"
 
 #include <algorithm>
 #include <cmath>
@@ -626,6 +627,8 @@ void MapDetailPanel::DrawInfo()
 	// Background fills cleanly to physical left edge.
 	const double bgWidth = safeLeft + planetWidth - Screen::Left();
 	FillShader::Fill(Rectangle::FromCorner(Point(Screen::Left(), safeTop), Point(bgWidth, planetPanelHeight)), back);
+	if(UiAudit::Active() && planetPanelHeight > 0.)
+		UiAudit::RecordCard("map_planet_cards", Rectangle::FromCorner(Point(safeLeft, safeTop), Point(planetWidth, planetPanelHeight)));
 
 	const double startingX = mapInterface->GetValue("starting X");
 	Point uiPoint(safeLeft + startingX, safeTop);
@@ -700,6 +703,8 @@ void MapDetailPanel::DrawInfo()
 	// Trade sprite goes after at the bottom.
 	const Sprite *tradeSprite = SpriteSet::Get("ui/map trade");
 	SpriteShader::Draw(tradeSprite, uiPoint);
+	if(UiAudit::Active())
+		UiAudit::RecordCard("map_trade_panel", Rectangle(uiPoint, Point(tradeSprite->Width(), tradeSprite->Height())));
 	tradeY = uiPoint.Y() - tradeSprite->Height() / 2. + 15.;
 
 	// Adapt the coordinates for the text (the sprite is drawn from a center coordinate).

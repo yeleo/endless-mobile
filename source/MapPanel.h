@@ -96,6 +96,10 @@ public:
 	// escort/storage tooltips, and the non-routable system warning.
 	void FinishDrawing(const std::string &buttonCondition);
 
+	// Strict lower bound (in UI coords) for any right-side map card/legend so it
+	// always clears the bottom-right map mode & zoom buttons by >= 8 UI px.
+	static double RightCardBottom();
+
 	// Map panels allow fast-forward to stay active.
 	bool AllowsFastForward() const noexcept final;
 

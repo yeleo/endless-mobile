@@ -125,11 +125,15 @@ function createBootOverlay(mainCanvas) {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
       // Offscreen 2D canvas (2nd canvas call — never touches mainCanvas 2D context).
+      // Strictly preserve mainCanvas aspect ratio so title/progress bar never stretch.
       if (sdk && typeof sdk.createCanvas === "function") {
         offscreen = sdk.createCanvas();
         if (offscreen && offscreen !== mainCanvas && typeof offscreen.getContext === "function") {
-          offscreen.width = Math.max(320, Math.min(1280, mainCanvas.width || 844));
-          offscreen.height = Math.max(180, Math.min(720, mainCanvas.height || 390));
+          const mw = Math.max(1, mainCanvas.width || 844);
+          const mh = Math.max(1, mainCanvas.height || 390);
+          const scale = Math.min(1, 1280 / mw, 720 / mh);
+          offscreen.width = Math.max(1, Math.round(mw * scale));
+          offscreen.height = Math.max(1, Math.round(mh * scale));
           ctx2d = offscreen.getContext("2d");
         }
       }

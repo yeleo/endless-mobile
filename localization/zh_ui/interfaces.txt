@@ -2833,47 +2833,53 @@ interface "bank (small screen)"
 
 interface "mission" bottom
 	box "description"
-		from -240 -214 to 96 -118
+		from -242 -214 to 98 -122
 	visible if "has description"
-	sprite "ui/mission"
-		center -72 -115
-		dimensions 368 230
-	visible if "!has description"
-	sprite "ui/mission empty"
-		center -72 -55
-		dimensions 368 110
+	uirect
+		from -256 -226 to 112 -110
+		color "map side panel background"
+	visible
+	uirect
+		from -256 -104 to 112 -56
+		color "map side panel background"
 
 	visible
 	label "可用货舱："
-		center -188 -85
+		center -188 -88
 	string "cargo free"
-		center -188 -65
+		center -188 -68
 	
 	label "可用客舱："
-		center -72 -85
+		center -72 -88
 	string "bunks free"
-		center -72 -65
+		center -72 -68
 	
 	label "当前日期："
-		center 44 -85
+		center 44 -88
 	string "today"
-		center 44 -65
+		center 44 -68
 	
 	active if "can accept"
+	sprite "ui/wide button"
+		center -188 -25
 	button a "承接委托[_A]"
-		center -182 -25
-		dimensions 98 30
+		center -188 -25
+		dimensions 98 36
 	
 	active if "can abort"
+	sprite "ui/wide button"
+		center -72 -25
 	button A "中止放弃[_A]"
 		center -72 -25
-		dimensions 98 30
+		dimensions 98 36
 	
 	visible if "has ad service"
 	active
+	sprite "ui/wide button"
+		center 44 -25
 	button R "密使专单[_R]"
-		center 38 -25
-		dimensions 98 30
+		center 44 -25
+		dimensions 98 36
 
 
 
@@ -2988,14 +2994,16 @@ interface "map buttons (small screen)" bottom right
 		from -96 -92 to -4 -54
 
 	sprite "ui/zoom"
-		from -100 -148 to 0 -98
+		from -95 -148 to -5 -98
 	active if "!max zoom"
 	button + "+"
-		from -48 -146 to -4 -100
+		center -30 -124
+		dimensions 32 32
 		size 18
 	active if "!min zoom"
 	button - "-"
-		from -96 -146 to -52 -100
+		center -70 -124
+		dimensions 32 32
 		size 18
 
 
@@ -3014,14 +3022,16 @@ interface "map buttons (simplified)" bottom right
 		from -96 -92 to -4 -54
 
 	sprite "ui/zoom"
-		from -100 -148 to 0 -98
+		from -95 -148 to -5 -98
 	active if "!max zoom"
 	button + "+"
-		from -48 -146 to -4 -100
+		center -30 -124
+		dimensions 32 32
 		size 18
 	active if "!min zoom"
 	button - "-"
-		from -96 -146 to -52 -100
+		center -70 -124
+		dimensions 32 32
 		size 18
 
 

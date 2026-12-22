@@ -38,6 +38,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "image/SpriteSet.h"
 #include "shader/SpriteShader.h"
 #include "UI.h"
+#include "UiAudit.h"
 #include "UiRectShader.h"
 
 
@@ -427,8 +428,8 @@ void Interface::Element::Draw(const Information &info, Panel *panel) const
 	Rectangle box = (info.HasCustomRegion() ? Bounds(info) : Bounds());
 	// Check if this element is active.
 	int state = info.HasCondition(activeIf);
-	// Check if the mouse is hovering over this element.
-	state += (state && box.Contains(UI::GetMouse()));
+	// Check if the mouse is hovering over this element (suppress sticky virtual hover on touch).
+	state += (state && !InputMode::IsTouch() && box.Contains(UI::GetMouse()));
 	// Place buttons even if they are inactive, in case the UI wants to show a
 	// message explaining why the button is inactive.
 	if(panel)
@@ -440,6 +441,8 @@ void Interface::Element::Draw(const Information &info, Panel *panel) const
 	Rectangle rect(box.Center() + alignment * slack, nativeDimensions);
 
 	Draw(rect, info, state);
+	if(UiAudit::Active())
+		Audit(box, rect, info, state);
 }
 
 
@@ -595,6 +598,14 @@ void Interface::ImageElement::Draw(const Rectangle &rect, const Information &inf
 	{
 		const Swizzle *swizzle = info.GetSwizzle(name);
 		SpriteShader::Draw(sprite, rect.Center(), rect.Width() / sprite->Width(), swizzle, frame, unit);
+	}
+	if(UiAudit::Active() && name.empty() && sprite)
+	{
+		const string &spName = sprite->Name();
+		if(spName == "ui/mission key" || spName == "ui/sales key"
+			|| spName == "ui/mission" || spName == "ui/mission empty"
+			|| spName == "ui/message log key")
+			UiAudit::RecordCard(spName, rect);
 	}
 }
 
@@ -762,6 +773,16 @@ void Interface::BasicTextElement::Draw(const Rectangle &rect, const Information 
 	FontSet::Get(fontSize).Draw({GetString(info), layout}, rect.TopLeft(), *color[state]);
 }
 
+void Interface::BasicTextElement::Audit(const Rectangle &box, const Rectangle &rect, const Information &info, int state) const
+{
+	if(!buttonKey && command == Command::NONE)
+		return;
+	const string label = GetString(info);
+	if(label.empty())
+		return;
+	UiAudit::RecordButton(label, box, true, rect, state > 0, UiAudit::ColorRole(color[state]), "interface");
+}
+
 
 
 // Add any click handlers needed for this element. This will only be
@@ -850,6 +871,16 @@ void Interface::WrappedTextElement::Draw(const Rectangle &rect, const Informatio
 {
 	// The text has already been wrapped in NativeDimensions called by Element::Draw.
 	text.Draw(rect.TopLeft(), *color[state]);
+}
+
+void Interface::WrappedTextElement::Audit(const Rectangle &box, const Rectangle &rect, const Information &info, int state) const
+{
+	if(!buttonKey && command == Command::NONE)
+		return;
+	const string label = GetString(info);
+	if(label.empty())
+		return;
+	UiAudit::RecordButton(label, box, true, rect, state > 0, UiAudit::ColorRole(color[state]), "interface");
 }
 
 

@@ -215,7 +215,7 @@
     return overlay;
   }
 
-  global.__esOpenTextInput = function (title, initialText, maxBytes, submitOnConfirm) {
+  global.__esOpenTextInput = function (title, initialText, maxBytes, submitOnConfirm, inputMode) {
     if (typeof wx !== 'undefined' && wx && typeof wx.showKeyboard === 'function') {
       openMinigameKeyboard(wx, title, initialText, maxBytes, submitOnConfirm);
       return;
@@ -230,6 +230,9 @@
     }
     currentMaxBytes = maxBytes || 0;
     currentAutoSubmit = submitOnConfirm ? 1 : 0;
+    var mode = (inputMode === 'numeric' || inputMode === 'decimal') ? inputMode : 'text';
+    inputEl.setAttribute('inputmode', mode);
+    inputEl.setAttribute('placeholder', mode === 'text' ? '' : '请输入数字');
     titleEl.textContent = title || '请输入内容';
     inputEl.value = initialText || '';
     var canvas = document.getElementById('canvas');

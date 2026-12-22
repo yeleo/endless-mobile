@@ -62,6 +62,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Trade.h"
 #include "text/Truncate.h"
 #include "UI.h"
+#include "UiAudit.h"
 #include "Wormhole.h"
 
 #include "opengl.h"
@@ -381,6 +382,13 @@ void MapPanel::Draw()
 
 
 
+double MapPanel::RightCardBottom()
+{
+	return Screen::SafeBottomEdge() - 148. - 8.;
+}
+
+
+
 void MapPanel::DrawOrbits()
 {
 	if(commodity == SHOW_STARS && !player.CanView(*selectedSystem))
@@ -390,26 +398,53 @@ void MapPanel::DrawOrbits()
 	const Sprite *orbitSprite = SpriteSet::Get("ui/orbits and key");
 	const double safeRight = Screen::SafeRightEdge();
 	const double safeTopRight = Screen::SafeTopRightEdge();
+	const double cardBottom = RightCardBottom();
 	const bool compactRight = (Screen::SafeBottomEdge() - safeTopRight < 490.);
+	double panelH = orbitSprite->Height();
+	double legendH = 0.;
+	double rowStep = compactRight ? 14. : 20.;
+	int keyRows = 0;
+	if(commodity >= 0)
+		keyRows = 7; // header + 4 prices + uninhabited + unexplored
+	else if(commodity == SHOW_DANGER)
+		keyRows = 7; // header + none + 4 levels + unexplored
+	else if(commodity == SHOW_SHIPYARD || commodity == SHOW_OUTFITTER || commodity == SHOW_REPUTATION)
+		keyRows = 7; // header + 4 items + uninhabited + unexplored
+	else if(commodity == SHOW_VISITED)
+		keyRows = 6; // header + 3 items + uninhabited + unexplored
+	else if(commodity == SHOW_GOVERNMENT)
+		keyRows = 7; // header + up to 4 govs + uninhabited + unexplored
+	if(compactRight && keyRows > 0)
+		legendH = keyRows * rowStep + 10.;
+
 	if(!compactRight)
 		SpriteShader::Draw(orbitSprite, Point(safeRight, safeTopRight) + .5 * Point(-orbitSprite->Width(), orbitSprite->Height()));
 	else
 	{
-		// Keep a clean dark metallic panel matching upstream with crisp closed borders
-		// (eliminates hollow/cutout look beneath top-right capsule safe inset).
-		const double panelH = max(180., min(304., Screen::SafeBottomEdge() - 152. - safeTopRight));
+		// Keep a clean dark metallic panel matching upstream with crisp closed borders,
+		// strictly clamped above bottom-right map mode/zoom buttons (RightCardBottom).
+		panelH = max(120., min(304., cardBottom - safeTopRight));
+		if(keyRows > 0 && legendH > panelH - 52.)
+		{
+			rowStep = max(11., (panelH - 62.) / keyRows);
+			legendH = keyRows * rowStep + 8.;
+		}
 		const double panelW = orbitSprite->Width();
 		const Color &bg = *GameData::Colors().Get("map side panel background");
 		const Color borderLine(.45f, .48f, .52f, .78f);
 		const double panelLeft = safeRight - panelW;
 		FillShader::Fill(Point(safeRight - .5 * panelW, safeTopRight + .5 * panelH), Point(panelW, panelH), bg);
+		if(UiAudit::Active())
+			UiAudit::RecordCard("map_orbits_panel", Rectangle::FromCorner(Point(panelLeft, safeTopRight), Point(panelW, panelH)));
 		// Top, left, bottom, and right subtle metallic frame lines.
 		FillShader::Fill(Point(safeRight - .5 * panelW, safeTopRight), Point(panelW, 1.5), borderLine);
 		FillShader::Fill(Point(safeRight - .5 * panelW, safeTopRight + panelH), Point(panelW, 1.5), borderLine);
 		FillShader::Fill(Point(panelLeft, safeTopRight + .5 * panelH), Point(1.2, panelH), borderLine);
 		FillShader::Fill(Point(safeRight, safeTopRight + .5 * panelH), Point(1.2, panelH), borderLine);
 	}
-	Point orbitCenter = Point(safeRight - 120., safeTopRight + (compactRight ? 114. : 160.));
+	const double orbitsTop = safeTopRight + 24.;
+	const double orbitsAvailH = compactRight ? max(56., panelH - legendH - 28.) : 230.;
+	Point orbitCenter = Point(safeRight - 120., compactRight ? (orbitsTop + 0.5 * orbitsAvailH) : (safeTopRight + 160.));
 
 	if(!player.CanView(*selectedSystem))
 		return;
@@ -429,11 +464,11 @@ void MapPanel::DrawOrbits()
 		}
 		maxDistance = max(maxDistance, distance);
 	}
-	// 2400 -> 120 (or 78 on compact landscape so orbits clear the compact legend).
+	// Scale orbits to fit cleanly above the compact legend.
 	scale = .03;
 	maxDistance *= scale;
 
-	const double maxOrbitR = compactRight ? 78. : 115.;
+	const double maxOrbitR = compactRight ? max(22., min(78., 0.5 * orbitsAvailH - 4.)) : 115.;
 	if(maxDistance > maxOrbitR)
 		scale *= maxOrbitR / maxDistance;
 
@@ -539,9 +574,29 @@ void MapPanel::DrawKey() const
 	const Color &medium = *GameData::Colors().Get("medium");
 	const Font &font = FontSet::Get(14);
 
-	const bool compactRight = (Screen::SafeBottomEdge() - Screen::SafeTopRightEdge() < 490.);
-	const double rowStep = compactRight ? 15. : 20.;
-	Point pos(Screen::SafeRightEdge() - 130., Screen::SafeTopRightEdge() + (compactRight ? 202. : 310.));
+	const double safeTopRight = Screen::SafeTopRightEdge();
+	const double cardBottom = RightCardBottom();
+	const bool compactRight = (Screen::SafeBottomEdge() - safeTopRight < 490.);
+	double rowStep = compactRight ? 14. : 20.;
+	int keyRows = 0;
+	if(commodity >= 0 || commodity == SHOW_DANGER || commodity == SHOW_SHIPYARD
+		|| commodity == SHOW_OUTFITTER || commodity == SHOW_REPUTATION || commodity == SHOW_GOVERNMENT)
+		keyRows = 7;
+	else if(commodity == SHOW_VISITED)
+		keyRows = 6;
+	double keyStartY = safeTopRight + 310.;
+	if(compactRight)
+	{
+		const double panelH = max(120., min(304., cardBottom - safeTopRight));
+		double legendH = keyRows * rowStep + 10.;
+		if(keyRows > 0 && legendH > panelH - 52.)
+		{
+			rowStep = max(11., (panelH - 62.) / keyRows);
+			legendH = keyRows * rowStep + 8.;
+		}
+		keyStartY = safeTopRight + panelH - legendH + 0.5 * font.Height();
+	}
+	Point pos(Screen::SafeRightEdge() - 130., keyStartY);
 	Point headerOff(-5., -.5 * font.Height());
 	Point textOff(10., -.5 * font.Height());
 
@@ -691,6 +746,15 @@ void MapPanel::DrawKey() const
 	{
 		RingShader::Draw(pos, OUTER, INNER, UnexploredColor());
 		font.Draw("Unexplored", pos + textOff, dim);
+	}
+	if(UiAudit::Active() && commodity != SHOW_STARS)
+	{
+		const double keyTop = keyStartY - .5 * font.Height();
+		const double keyBottom = pos.Y() + .5 * font.Height();
+		const double keyLeft = Screen::SafeRightEdge() - 140.;
+		const double keyRight = Screen::SafeRightEdge();
+		if(keyBottom > keyTop)
+			UiAudit::RecordCard("map_key_legend", Rectangle::WithCorners(Point(keyLeft, keyTop), Point(keyRight, keyBottom)));
 	}
 }
 

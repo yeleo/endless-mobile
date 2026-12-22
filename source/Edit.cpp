@@ -23,6 +23,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Rectangle.h"
 #include "Screen.h"
 #include "UI.h"
+#ifdef __EMSCRIPTEN__
+#include "PlatformTextInput.h"
+#endif
 
 #include "SDL.h"
 
@@ -329,6 +332,11 @@ bool Edit::Click(int x, int y, MouseButton button, int clicks)
 
 	SetFocus(true);
 
+#ifdef __EMSCRIPTEN__
+	if(isEditable)
+		PlatformTextInput::Open("请输入数量", Text(), 16, false, "numeric");
+#endif
+
 	const string &s = Text();
 	size_t newPos = 0;
 	for( ; newPos < s.size(); ++newPos)
@@ -435,6 +443,17 @@ bool Edit::TextInput(const string &s)
 		return true;
 
 	UpdateText(newText, newPos);
+	return true;
+}
+
+
+
+bool Edit::ReplaceText(const string &s)
+{
+	if(!HasFocus() || !isEditable)
+		return false;
+	highlightPos = INVALID_POS;
+	UpdateText(s, s.size());
 	return true;
 }
 

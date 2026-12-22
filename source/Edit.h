@@ -77,6 +77,7 @@ protected:
 	virtual bool Release(int x, int y, MouseButton button) override;
 	virtual bool OnFocus(bool f) override;
 	virtual bool TextInput(const std::string &s) override;
+	virtual bool ReplaceText(const std::string &s) override;
 
 	void MoveCaret(size_t pos);
 	void UpdateCaret(size_t pos);

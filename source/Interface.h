@@ -122,6 +122,8 @@ private:
 		virtual Point NativeDimensions(const Information &info, int state) const;
 		// Draw this element in the given rectangle.
 		virtual void Draw(const Rectangle &rect, const Information &info, int state) const;
+		// Optional geometric audit hook (only called when UiAudit::Active()).
+		virtual void Audit(const Rectangle &box, const Rectangle &rect, const Information &info, int state) const {}
 		// Add any click handlers needed for this element. This will only be
 		// called if the element is visible and active.
 		virtual void Place(const Rectangle &bounds, Panel *panel, const Information &info) const;
@@ -208,6 +210,7 @@ private:
 		virtual Point NativeDimensions(const Information &info, int state) const override;
 		// Draw this element in the given rectangle.
 		virtual void Draw(const Rectangle &rect, const Information &info, int state) const override;
+		virtual void Audit(const Rectangle &box, const Rectangle &rect, const Information &info, int state) const override;
 	};
 
 	// This class handles "wrapped label", "wrapped string",
@@ -224,6 +227,7 @@ private:
 		virtual Point NativeDimensions(const Information &info, int state) const override;
 		// Draw this element in the given rectangle.
 		virtual void Draw(const Rectangle &rect, const Information &info, int state) const override;
+		virtual void Audit(const Rectangle &box, const Rectangle &rect, const Information &info, int state) const override;
 
 	private:
 		mutable WrappedText text;

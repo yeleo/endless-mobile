@@ -53,6 +53,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "test/Test.h"
 #include "test/TestContext.h"
 #include "UI.h"
+#include "UiAudit.h"
 #include "text/FontSet.h"
 
 #ifdef _WIN32
@@ -383,6 +384,10 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 	// menuPanels is used for the panels related to pilot creation, preferences,
 	// game loading and game saving.
 	UI menuPanels;
+
+	UiAudit::SetActiveUIGetter([&menuPanels, &gamePanels]() -> UI * {
+		return menuPanels.IsEmpty() ? &gamePanels : &menuPanels;
+	});
 
 	// Record statistics about the player's play session.
 	Statistics stats(player);

@@ -34,6 +34,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "shader/PointerShader.h"
 #include "Screen.h"
 #include "TouchScreen.h"
+#include "UiAudit.h"
 
 #include "SDL.h"
 
@@ -302,7 +303,11 @@ void UI::DrawAll()
 			break;
 
 	for( ; it != stack.end(); ++it)
+	{
+		if(UiAudit::Active())
+			UiAudit::SetCurrentPanel(UiAudit::PanelName(it->get()));
 		(*it)->DoDraw();
+	}
 
 	// If the panel has a valid ui element selected, draw a rotating indicator
 	// around it

@@ -104,7 +104,11 @@ protected:
 
 private:
 	bool isDragging = false;
+	bool isDraggingInfo = false;
 	bool isOutfitters = false;
+	mutable double infoScroll = 0.;
+	mutable double maxInfoScroll = 0.;
+	mutable Rectangle infoCardRect;
 
 	bool hidPrevious = true;
 	std::set<std::string> &collapsed;
