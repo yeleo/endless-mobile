@@ -41,6 +41,106 @@
     else if (typeof TTWebAssembly !== 'undefined') g.WebAssembly = TTWebAssembly;
   }
 
+  // 2b. Polyfill missing WebGL / DOM global constructors for Android/iOS minigames
+  // (e.g. Emscripten's getContextSafariWebGL2Fixed does `gl instanceof WebGLRenderingContext`,
+  // and glGetIndexed/glGetFramebufferAttachmentParameter check WebGLBuffer/Renderbuffer/Texture).
+  // CRITICAL: Do NOT call canvas.getContext() eagerly here (would lock contextAttributes).
+  var _webgl1CtxSet = typeof WeakSet === 'function' ? new WeakSet() : null;
+  var _webgl2CtxSet = typeof WeakSet === 'function' ? new WeakSet() : null;
+  var _realWebgl1Ctor = null;
+  var _realWebgl2Ctor = null;
+  var _isWebGL2Like = function (inst) {
+    if (!inst || typeof inst !== 'object') return false;
+    if (_webgl2CtxSet && _webgl2CtxSet.has(inst)) return true;
+    if (_webgl1CtxSet && _webgl1CtxSet.has(inst)) return false;
+    if (_realWebgl2Ctor && _realWebgl2Ctor !== Object && inst.constructor === _realWebgl2Ctor) return true;
+    return typeof inst.texImage3D === 'function' || typeof inst.createVertexArray === 'function' || typeof inst.bindVertexArray === 'function';
+  };
+  var _isWebGL1Like = function (inst) {
+    if (!inst || typeof inst !== 'object') return false;
+    if (_webgl1CtxSet && _webgl1CtxSet.has(inst)) return true;
+    if (_webgl2CtxSet && _webgl2CtxSet.has(inst)) return false;
+    if (_realWebgl1Ctor && _realWebgl1Ctor !== Object && inst.constructor === _realWebgl1Ctor) return true;
+    if (_isWebGL2Like(inst)) return false;
+    return typeof inst.getParameter === 'function' && typeof inst.drawArrays === 'function';
+  };
+  var _defineGlobalCtorShim = function (name, hasInstanceFn, ctorFn) {
+    if (typeof g[name] !== 'undefined') return;
+    var Shim = ctorFn || function () {};
+    try {
+      Object.defineProperty(Shim, 'name', { value: name, configurable: true });
+    } catch (_) {}
+    if (typeof Symbol !== 'undefined' && Symbol.hasInstance) {
+      try {
+        Object.defineProperty(Shim, Symbol.hasInstance, {
+          value: hasInstanceFn,
+          configurable: true,
+          writable: true
+        });
+      } catch (_) {}
+    }
+    safeSet(g, name, Shim, true);
+    if (typeof globalThis !== 'undefined' && globalThis !== g) safeSet(globalThis, name, Shim, true);
+    if (typeof window !== 'undefined' && window !== g) safeSet(window, name, Shim, true);
+  };
+  var _isNamedGlObject = function (inst) {
+    return !!inst && typeof inst === 'object' && typeof inst.name === 'number';
+  };
+  _defineGlobalCtorShim('WebGLRenderingContext', _isWebGL1Like);
+  _defineGlobalCtorShim('WebGL2RenderingContext', _isWebGL2Like);
+  _defineGlobalCtorShim('WebGLBuffer', _isNamedGlObject);
+  _defineGlobalCtorShim('WebGLRenderbuffer', _isNamedGlObject);
+  _defineGlobalCtorShim('WebGLTexture', _isNamedGlObject);
+  _defineGlobalCtorShim('WebGLFramebuffer', _isNamedGlObject);
+  _defineGlobalCtorShim('WebGLProgram', _isNamedGlObject);
+  _defineGlobalCtorShim('WebGLShader', _isNamedGlObject);
+  _defineGlobalCtorShim('WebGLUniformLocation', function (inst) { return !!inst && typeof inst === 'object'; });
+  _defineGlobalCtorShim('WebGLVertexArrayObject', _isNamedGlObject);
+  _defineGlobalCtorShim('HTMLCanvasElement', function (inst) {
+    return !!inst && typeof inst === 'object' && typeof inst.getContext === 'function' && typeof inst.width === 'number' && typeof inst.height === 'number';
+  });
+  _defineGlobalCtorShim('OffscreenCanvas', function (inst) {
+    return !!inst && typeof inst === 'object' && typeof inst.getContext === 'function';
+  }, function (w, h) {
+    if (sdk && typeof sdk.createOffscreenCanvas === 'function') {
+      try { return sdk.createOffscreenCanvas({ type: '2d', width: w || 1, height: h || 1 }); } catch (_) {}
+    }
+    return { width: w || 1, height: h || 1, getContext: function () { return null; } };
+  });
+
+  function _wrapCanvasGetContext(c) {
+    if (!c || c.__esGetContextWrapped || typeof c.getContext !== 'function') return;
+    var origGetContext = c.getContext;
+    var wrapped = function (type, attrs) {
+      var gl = origGetContext.call(this, type, attrs);
+      if (gl && typeof gl === 'object') {
+        var t = String(type || '').toLowerCase();
+        if (t === 'webgl2') {
+          if (_webgl2CtxSet) {
+            try { _webgl2CtxSet.add(gl); } catch (_) {}
+          }
+          if (!_realWebgl2Ctor && gl.constructor && gl.constructor !== Object) {
+            _realWebgl2Ctor = gl.constructor;
+          }
+        } else if (t === 'webgl' || t === 'experimental-webgl') {
+          if (_webgl1CtxSet) {
+            try { _webgl1CtxSet.add(gl); } catch (_) {}
+          }
+          if (!_realWebgl1Ctor && gl.constructor && gl.constructor !== Object) {
+            _realWebgl1Ctor = gl.constructor;
+          }
+        }
+      }
+      return gl;
+    };
+    try {
+      Object.defineProperty(c, 'getContext', { value: wrapped, writable: true, configurable: true });
+      Object.defineProperty(c, '__esGetContextWrapped', { value: true, writable: false, configurable: true, enumerable: false });
+    } catch (_) {
+      try { c.getContext = wrapped; c.__esGetContextWrapped = true; } catch (__) {}
+    }
+  }
+
   // 3. Minimal pure-JS event target mixin (Map-backed, avoids cross-context EventTarget checks)
   function createEventTarget() {
     var listeners = new Map();
@@ -253,6 +353,7 @@
 
   function patchCanvas(c, isMain) {
     if (!c) return c;
+    _wrapCanvasGetContext(c);
     var et = createEventTarget();
     if (isMain) {
       // Completely hijack mainCanvas event methods with a pure-JS registry so

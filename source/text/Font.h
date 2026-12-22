@@ -65,6 +65,11 @@ public:
 
 	static void ShowUnderlines(bool show) noexcept;
 
+	// Silently pre-rasterize high-frequency glyphs into the atlas to avoid main-thread stalls.
+	void PrewarmGlyphs(const std::string &utf8Chars) const;
+	static uint32_t LazyGlyphRasterMs() noexcept;
+	static uint32_t LazyGlyphRasterCount() noexcept;
+
 
 private:
 	const GlyphCache &GetGlyph(char32_t codepoint) const;

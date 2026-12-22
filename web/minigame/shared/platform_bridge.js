@@ -144,9 +144,14 @@
         }
         return entry.path;
       },
-      fetch(key, url, expectedBytes) {
+      fetch(key, url, expectedBytes, onProgress) {
         const cached = this.get(key);
-        if (cached) return Promise.resolve(cached);
+        if (cached) {
+          if (typeof onProgress === "function") {
+            try { onProgress({ progress: 100, totalBytesWritten: expectedBytes || 0, totalBytesExpectedToWrite: expectedBytes || 0, cached: true }); } catch (_) {}
+          }
+          return Promise.resolve(cached);
+        }
         if (!sdk || !fs || !cacheDir) {
           return Promise.resolve(url);
         }
@@ -154,7 +159,7 @@
         const safeName = key.replace(/[^a-zA-Z0-9._-]/g, "_");
         const destPath = cacheDir + "/" + safeName;
         return new Promise((resolve, reject) => {
-          sdk.downloadFile({
+          const task = sdk.downloadFile({
             url,
             filePath: destPath,
             success(res) {
@@ -199,6 +204,13 @@
             },
             fail: reject,
           });
+          if (task && typeof task.onProgressUpdate === "function" && typeof onProgress === "function") {
+            try {
+              task.onProgressUpdate((p) => {
+                try { onProgress(p); } catch (_) {}
+              });
+            } catch (_) {}
+          }
         });
       },
     };

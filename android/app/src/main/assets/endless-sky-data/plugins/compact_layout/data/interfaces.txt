@@ -866,8 +866,8 @@ interface "info panel"
 
 overwrite
 interface "hud"
-	# Ergonomic mobile HUD: horizontal thick fuel/energy/heat bars left of ship ring,
-	# compact 200x200 radar, target text right of ring, escorts below navigation.
+	# Ergonomic mobile HUD: compact horizontal fuel/energy/heat bars tucked directly
+	# below the ship ring (<=108 UI px wide column, zero center viewport intrusion).
 	anchor top right
 
 	sprite "ui/status compact"
@@ -891,57 +891,57 @@ interface "hud"
 
 	visible if "!fast hud sprites"
 	outline "player sprite"
-		center -64 128
-		dimensions 62 62
+		center -60 124
+		dimensions 60 60
 	visible if "fast hud sprites"
 	image "player sprite"
-		center -64 128
-		dimensions 62 62
+		center -60 124
+		dimensions 60 60
 	visible
 	ring "shields"
-		center -64 128
-		dimensions 108 108
+		center -60 124
+		dimensions 102 102
 		color "shields"
 		size 1.5
 	ring "hull"
-		center -64 128
-		dimensions 98 98
+		center -60 124
+		dimensions 92 92
 		color "hull"
 		size 1.5
 	ring "disabled hull"
-		center -64 128
-		dimensions 98 98
+		center -60 124
+		dimensions 92 92
 		color "disabled hull"
 		size 1.5
 	bar "fuel"
-		from -270 92
-		dimensions 130 0
+		from -91 195
+		dimensions 78 0
 		color "fuel"
-		size 5
+		size 2.2
 		reversed
 	bar "energy"
-		from -270 128
-		dimensions 130 0
+		from -91 211
+		dimensions 78 0
 		color "energy"
-		size 5
+		size 2.2
 		reversed
 	bar "heat"
-		from -270 164
-		dimensions 130 0
+		from -91 227
+		dimensions 78 0
 		color "heat"
-		size 5
+		size 2.2
 		reversed
 	bar "overheat"
-		from -270 164
-		dimensions 130 0
+		from -91 227
+		dimensions 78 0
 		color "overheat"
-		size 5
+		size 2.2
 		reversed
 	bar "overheat blink"
-		from -270 164
-		dimensions 130 0
+		from -91 227
+		dimensions 78 0
 		color "dim"
-		size 5
+		size 2.2
 		reversed
 
 	# Targets.

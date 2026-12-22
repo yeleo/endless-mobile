@@ -395,11 +395,19 @@ void MapPanel::DrawOrbits()
 		SpriteShader::Draw(orbitSprite, Point(safeRight, safeTopRight) + .5 * Point(-orbitSprite->Width(), orbitSprite->Height()));
 	else
 	{
-		// Keep a clean dark metallic panel matching upstream without overflowing into bottom map buttons.
-		const double panelH = 304.;
+		// Keep a clean dark metallic panel matching upstream with crisp closed borders
+		// (eliminates hollow/cutout look beneath top-right capsule safe inset).
+		const double panelH = max(180., min(304., Screen::SafeBottomEdge() - 152. - safeTopRight));
 		const double panelW = orbitSprite->Width();
 		const Color &bg = *GameData::Colors().Get("map side panel background");
+		const Color borderLine(.45f, .48f, .52f, .78f);
+		const double panelLeft = safeRight - panelW;
 		FillShader::Fill(Point(safeRight - .5 * panelW, safeTopRight + .5 * panelH), Point(panelW, panelH), bg);
+		// Top, left, bottom, and right subtle metallic frame lines.
+		FillShader::Fill(Point(safeRight - .5 * panelW, safeTopRight), Point(panelW, 1.5), borderLine);
+		FillShader::Fill(Point(safeRight - .5 * panelW, safeTopRight + panelH), Point(panelW, 1.5), borderLine);
+		FillShader::Fill(Point(panelLeft, safeTopRight + .5 * panelH), Point(1.2, panelH), borderLine);
+		FillShader::Fill(Point(safeRight, safeTopRight + .5 * panelH), Point(1.2, panelH), borderLine);
 	}
 	Point orbitCenter = Point(safeRight - 120., safeTopRight + (compactRight ? 114. : 160.));
 

@@ -29,6 +29,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "../Ship.h"
 #include "../StellarObject.h"
 #include "../System.h"
+#include "../text/Font.h"
 #include "SDL.h"
 #include <emscripten.h>
 #include <unordered_map>
@@ -99,6 +100,11 @@ namespace {
 	// Monotonic LRU clock (decoupled from in-game day counters used by CullOldImages).
 	constexpr uint32_t ACTIVE_PROTECT_FRAMES = 60;
 	uint64_t lruClock = 0;
+	uint32_t bootPerfDecodeMaskMs = 0;
+	uint32_t bootPerfUploadMs = 0;
+	uint32_t bootPerfSpriteCount = 0;
+	uint32_t bootPerfFirstLogMs = 0;
+	bool bootPerfSummaryEmitted = false;
 	unordered_map<const Sprite *, uint64_t> lruLandscapes;
 	unordered_map<const Sprite *, uint64_t> lruThumbnails;
 	unordered_map<const Sprite *, uint64_t> lruStellarObjects;
@@ -782,8 +788,16 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 					continue;
 				}
 				remoteFailedAt.erase(sprite);
+				const uint32_t tLoad0 = SDL_GetTicks();
 				dit->second->Load();
+				const uint32_t tUp0 = SDL_GetTicks();
 				dit->second->Upload(SpriteSet::Modify(dit->second->Name()), !preventSpriteUpload);
+				const uint32_t tUp1 = SDL_GetTicks();
+				if(!bootPerfFirstLogMs)
+					bootPerfFirstLogMs = tLoad0;
+				bootPerfDecodeMaskMs += (tUp0 - tLoad0);
+				bootPerfUploadMs += (tUp1 - tUp0);
+				++bootPerfSpriteCount;
 				RegisterRemoteLoaded(sprite);
 				// Collect ALL remote frame paths of this ImageSet so multi-frame
 				// sprites never leak frames 0..N-2 in MEMFS.
@@ -819,6 +833,25 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 			}
 		}, rel.c_str());
 	}
+}
+
+
+
+extern "C" EMSCRIPTEN_KEEPALIVE void esLogBootPerfWindow(uint32_t fontPrewarmMs)
+{
+	if(bootPerfSummaryEmitted)
+		return;
+	bootPerfSummaryEmitted = true;
+	const uint32_t lazyMs = Font::LazyGlyphRasterMs();
+	const uint32_t lazyCount = Font::LazyGlyphRasterCount();
+	EM_ASM({
+		console.log('[ES-BootPerf] engine15s'
+			+ ' remoteSprites=' + $0
+			+ ' decodeMask=' + $1 + 'ms'
+			+ ' gpuUpload=' + $2 + 'ms'
+			+ ' fontPrewarm=' + $3 + 'ms'
+			+ ' lazyGlyph=' + $4 + 'ms(' + $5 + 'ch)');
+	}, bootPerfSpriteCount, bootPerfDecodeMaskMs, bootPerfUploadMs, fontPrewarmMs, lazyMs, lazyCount);
 }
 
 

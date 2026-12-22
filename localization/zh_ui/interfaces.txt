@@ -2833,45 +2833,47 @@ interface "bank (small screen)"
 
 interface "mission" bottom
 	box "description"
-		from -190 -214 to 190 -118
+		from -240 -214 to 96 -118
 	visible if "has description"
 	sprite "ui/mission"
-		align bottom
+		center -72 -115
+		dimensions 368 230
 	visible if "!has description"
 	sprite "ui/mission empty"
-		align bottom
+		center -72 -55
+		dimensions 368 110
 
 	visible
 	label "可用货舱："
-		center -130 -85
+		center -188 -85
 	string "cargo free"
-		center -130 -65
+		center -188 -65
 	
 	label "可用客舱："
-		center 0 -85
+		center -72 -85
 	string "bunks free"
-		center 0 -65
+		center -72 -65
 	
 	label "当前日期："
-		center 130 -85
+		center 44 -85
 	string "today"
-		center 130 -65
+		center 44 -65
 	
 	active if "can accept"
 	button a "承接委托[_A]"
-		center -45 -25
-		dimensions 130 30
+		center -182 -25
+		dimensions 98 30
 	
 	active if "can abort"
 	button A "中止放弃[_A]"
-		center 70 -25
-		dimensions 80 30
+		center -72 -25
+		dimensions 98 30
 	
 	visible if "has ad service"
 	active
 	button R "密使专单[_R]"
-		center 155 -25
-		dimensions 80 30
+		center 38 -25
+		dimensions 98 30
 
 
 

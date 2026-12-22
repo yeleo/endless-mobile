@@ -693,6 +693,102 @@ async function run() {
       console.log('[INFO] 18. wechat_release not yet built (will verify after build_prod_release.py)');
     }
 
+    // 19. Verify WebGLRenderingContext/WebGL2RenderingContext/WebGL* shims when undefined (Android/iOS real device crash fix)
+    {
+      let getContextCalls = 0;
+      let capturedAttrs = null;
+      const fakeWebGL2Ctx = {
+        getParameter() { return ''; },
+        drawArrays() {},
+        texImage3D() {},
+        createVertexArray() { return {}; },
+        bindVertexArray() {},
+      };
+      const fakeWebGL1Ctx = {
+        getParameter() { return ''; },
+        drawArrays() {},
+      };
+      const androidWx = {
+        env: { USER_DATA_PATH: tmpDir },
+        getWindowInfo: () => ({ windowWidth: 844, windowHeight: 390, screenWidth: 844, screenHeight: 390, pixelRatio: 2, platform: 'android' }),
+        createCanvas: () => ({
+          width: 844,
+          height: 390,
+          getContext(type, attrs) {
+            getContextCalls++;
+            capturedAttrs = { type, attrs };
+            if (type === 'webgl2') return fakeWebGL2Ctx;
+            if (type === 'webgl') return fakeWebGL1Ctx;
+            return null;
+          },
+          addEventListener() {},
+          removeEventListener() {},
+          dispatchEvent() {},
+        }),
+        onTouchStart() {},
+        onTouchMove() {},
+        onTouchEnd() {},
+        onTouchCancel() {},
+        onHide() {},
+        onShow() {},
+        onWindowResize() {},
+      };
+      const androidSandbox = {
+        console, setTimeout, clearTimeout, Date, Math, Object, Array, Map, Set, WeakSet, Symbol,
+        String, Number, Boolean, Error, TypeError, ReferenceError, Uint8Array, ArrayBuffer, RegExp, Promise,
+        WebGLRenderingContext: undefined,
+        WebGL2RenderingContext: undefined,
+        WebGLTexture: undefined,
+        WebGLBuffer: undefined,
+        WebGLFramebuffer: undefined,
+        WebGLRenderbuffer: undefined,
+        WebGLProgram: undefined,
+        WebGLShader: undefined,
+        WebGLUniformLocation: undefined,
+        WebGLVertexArrayObject: undefined,
+        HTMLCanvasElement: undefined,
+        OffscreenCanvas: undefined,
+        wx: androidWx,
+      };
+      androidSandbox.GameGlobal = androidSandbox;
+      androidSandbox.globalThis = androidSandbox;
+      const androidCtx = vm.createContext(androidSandbox);
+      const adapterCode = fs.readFileSync(path.join(PKG_DIR, 'js/weapp_adapter.js'), 'utf8');
+      vm.runInContext(adapterCode, androidCtx, { filename: 'weapp_adapter.js' });
+
+      // CRITICAL: Adapter MUST NOT eagerly call getContext() before Emscripten
+      assert.equal(getContextCalls, 0, 'weapp_adapter must NOT call canvas.getContext() before Emscripten');
+
+      // Check real endless-sky-web.js loads cleanly with 0 ReferenceError and verify createContext snippet
+      const gluePath = fs.existsSync(path.join(PKG_DIR, 'js/endless-sky-web.js'))
+        ? path.join(PKG_DIR, 'js/endless-sky-web.js')
+        : path.join(path.dirname(PKG_DIR), 'wechat-build', 'endless-sky-web.js');
+      assert.ok(fs.existsSync(gluePath), `Missing endless-sky-web.js at ${gluePath}`);
+      const glueCode = fs.readFileSync(gluePath, 'utf8');
+      // Run glue factory definition in androidCtx (does not invoke main without Module)
+      vm.runInContext(glueCode, androidCtx, { filename: 'endless-sky-web.js' });
+
+      // Extract & execute the exact getContextSafariWebGL2Fixed + createContext body from glue JS
+      const match = glueCode.match(/if\(!canvas\.getContextSafariWebGL2Fixed\)\{[\s\S]*?var ctx=canvas\.getContext\("webgl2",webGLContextAttributes\);/);
+      assert.ok(match, 'Could not find getContextSafariWebGL2Fixed block in endless-sky-web.js');
+      const resultCtx = vm.runInContext(
+        `(function(canvas, webGLContextAttributes) { ${match[0]} return ctx; })(GameGlobal.__esMainCanvas, { antialias: false, alpha: false, majorVersion: 2 })`,
+        androidCtx
+      );
+      assert.equal(resultCtx, fakeWebGL2Ctx, 'getContextSafariWebGL2Fixed must return WebGL2 context (not null / not ReferenceError)');
+      assert.equal(getContextCalls, 1, 'Expected exactly 1 underlying getContext("webgl2") call');
+      assert.equal(capturedAttrs.type, 'webgl2');
+      assert.equal(capturedAttrs.attrs.majorVersion, 2);
+      assert.equal(vm.runInContext('GameGlobal.__esMainCanvas.getContext("webgl2") instanceof WebGL2RenderingContext', androidCtx), true);
+      assert.equal(vm.runInContext('GameGlobal.__esMainCanvas.getContext("webgl2") instanceof WebGLRenderingContext', androidCtx), false);
+      assert.equal(vm.runInContext('GameGlobal.__esMainCanvas.getContext("webgl") instanceof WebGLRenderingContext', androidCtx), true);
+      assert.equal(vm.runInContext('({ name: 5 }) instanceof WebGLBuffer', androidCtx), true);
+      assert.equal(vm.runInContext('({ name: 7 }) instanceof WebGLRenderbuffer', androidCtx), true);
+      assert.equal(vm.runInContext('({ name: 9 }) instanceof WebGLTexture', androidCtx), true);
+      assert.equal(vm.runInContext('GameGlobal.__esMainCanvas instanceof HTMLCanvasElement', androidCtx), true);
+      console.log('[PASS] 19. WebGLRenderingContext=undefined Android/iOS crash test passed (0 ReferenceError, lazy getContext, WebGL2 instanceof OK)');
+    }
+
     console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

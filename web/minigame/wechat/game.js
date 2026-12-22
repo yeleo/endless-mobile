@@ -23,6 +23,245 @@ require("./js/cdn_loader.js");
 require("./js/platform_input.js");
 require("./js/audio_bridge.js");
 
+const _now = () => (g.performance && typeof g.performance.now === "function") ? g.performance.now() : Date.now();
+
+// Stage 2 curated prefetch targets (Rutilicus starter core sprites + common UI SFX, <= 2.5 MB).
+const PREFETCH_SPRITES = [
+  "ui/milky way",
+  "ui/orbits and key",
+  "ui/mission",
+  "ui/mission empty",
+  "planet/forest2",
+  "planet/water0",
+  "planet/earth",
+  "star/g0",
+  "star/k0",
+  "ship/star barge",
+  "ship/shuttle",
+  "ship/sparrow",
+  "thumbnail/star barge",
+  "thumbnail/shuttle",
+  "thumbnail/sparrow",
+];
+const PREFETCH_SOUNDS = [
+  "ui/click",
+  "ui/click soft",
+  "ui/buzz soft",
+  "ui/fail",
+  "ui/target",
+  "landing",
+  "takeoff",
+  "blaster",
+  "hyperdrive",
+];
+const PREFETCH_MAX_BYTES = 2.5 * 1024 * 1024;
+const PREFETCH_CONCURRENCY = 6;
+
+// Pure WebGL2 + offscreen-2D dark starship splash loader.
+// NEVER calls mainCanvas.getContext('2d') — preserves mainCanvas strictly for WebGL2!
+function createBootOverlay(mainCanvas) {
+  const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
+  let gl = null;
+  let prog = null;
+  let vbo = null;
+  let tex = null;
+  let offscreen = null;
+  let ctx2d = null;
+  let disposed = false;
+  let lastDrawMs = 0;
+
+  // Deterministic subtle starfield seeds
+  const stars = [];
+  let seed = 133791;
+  for (let i = 0; i < 64; i++) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const x = (seed & 0xffff) / 65536;
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const y = (seed & 0xffff) / 65536;
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const a = 0.14 + ((seed & 0xff) / 255) * 0.42;
+    stars.push({ x, y, r: (i % 7 === 0) ? 1.5 : 0.9, a });
+  }
+
+  function ensureGl() {
+    if (disposed || !mainCanvas || typeof mainCanvas.getContext !== "function") return false;
+    if (gl) return true;
+    // Match exact SDL2/Emscripten WebGL2 attributes so the shared context is 100% compatible.
+    const attrs = { antialias: false, alpha: false, depth: true, stencil: true };
+    try {
+      gl = mainCanvas.getContext("webgl2", attrs) || mainCanvas.getContext("webgl", attrs);
+    } catch (_) {
+      return false;
+    }
+    if (!gl || typeof gl.createShader !== "function") {
+      gl = null;
+      return false;
+    }
+    try {
+      const vsSrc = "attribute vec2 aPos;varying vec2 vUv;void main(){vUv=vec2(aPos.x*0.5+0.5,0.5-aPos.y*0.5);gl_Position=vec4(aPos,0.0,1.0);}";
+      const fsSrc = "precision mediump float;varying vec2 vUv;uniform sampler2D uTex;void main(){gl_FragColor=texture2D(uTex,vUv);}";
+      const vs = gl.createShader(gl.VERTEX_SHADER);
+      gl.shaderSource(vs, vsSrc);
+      gl.compileShader(vs);
+      const fs = gl.createShader(gl.FRAGMENT_SHADER);
+      gl.shaderSource(fs, fsSrc);
+      gl.compileShader(fs);
+      prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+
+      vbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+      tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+      // Offscreen 2D canvas (2nd canvas call — never touches mainCanvas 2D context).
+      if (sdk && typeof sdk.createCanvas === "function") {
+        offscreen = sdk.createCanvas();
+        if (offscreen && offscreen !== mainCanvas && typeof offscreen.getContext === "function") {
+          offscreen.width = Math.max(320, Math.min(1280, mainCanvas.width || 844));
+          offscreen.height = Math.max(180, Math.min(720, mainCanvas.height || 390));
+          ctx2d = offscreen.getContext("2d");
+        }
+      }
+      return true;
+    } catch (_) {
+      dispose();
+      return false;
+    }
+  }
+
+  function render(pct, statusText, force) {
+    if (disposed) return;
+    const now = _now();
+    if (!force && (now - lastDrawMs) < 32) return;
+    lastDrawMs = now;
+    const p = Math.max(0, Math.min(1, Number(pct) || 0));
+
+    if (!ensureGl()) return;
+    try {
+      const w = mainCanvas.width || 844;
+      const h = mainCanvas.height || 390;
+      gl.viewport(0, 0, w, h);
+
+      if (ctx2d && offscreen) {
+        const ow = offscreen.width;
+        const oh = offscreen.height;
+        const sa = g.__esSafeArea || { safeLeft: 0, safeRight: 0, safeTop: 0, safeBottom: 0, windowWidth: ow };
+        const scale = sa.windowWidth > 0 ? (ow / sa.windowWidth) : 1;
+        const padL = (sa.safeLeft || 0) * scale;
+        const padR = (sa.safeRight || 0) * scale;
+        const cx = padL + (ow - padL - padR) * 0.5;
+        const cy = oh * 0.48;
+
+        // Pure deep-space dark backdrop
+        ctx2d.fillStyle = "#04060a";
+        ctx2d.fillRect(0, 0, ow, oh);
+
+        // Subtle starfield dust
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          ctx2d.fillStyle = "rgba(186,206,226," + s.a.toFixed(2) + ")";
+          ctx2d.fillRect(s.x * ow, s.y * oh, s.r, s.r);
+        }
+
+        // Title 《沧茫星穹》
+        const titleSize = Math.round(Math.max(20, Math.min(40, oh * 0.095)));
+        ctx2d.textAlign = "center";
+        ctx2d.textBaseline = "middle";
+        ctx2d.fillStyle = "#d9e2ec";
+        ctx2d.font = "600 " + titleSize + "px -apple-system, 'PingFang SC', 'Noto Sans CJK SC', sans-serif";
+        ctx2d.fillText("沧 茫 星 穹", cx, cy - titleSize * 0.9);
+
+        // Hairline metallic progress bar
+        const usableW = Math.max(180, ow - padL - padR - 80);
+        const barW = Math.min(360, usableW * 0.62);
+        const barH = Math.max(3, Math.round(oh * 0.008));
+        const bx = cx - barW * 0.5;
+        const by = cy + titleSize * 0.25;
+
+        ctx2d.fillStyle = "#12171f";
+        ctx2d.fillRect(bx - 1, by - 1, barW + 2, barH + 2);
+        ctx2d.strokeStyle = "rgba(128,142,160,0.45)";
+        ctx2d.lineWidth = 1;
+        ctx2d.strokeRect(bx - 1.5, by - 1.5, barW + 3, barH + 3);
+        ctx2d.fillStyle = "#8bb4d4";
+        ctx2d.fillRect(bx, by, barW * p, barH);
+
+        // Status text
+        const subSize = Math.round(Math.max(11, Math.min(18, oh * 0.036)));
+        ctx2d.font = "400 " + subSize + "px -apple-system, 'PingFang SC', 'Noto Sans CJK SC', sans-serif";
+        ctx2d.fillStyle = "#7e8a9a";
+        ctx2d.fillText(statusText || "正在初始化引擎...", cx, by + barH + subSize * 1.65);
+
+        gl.useProgram(prog);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, offscreen);
+        gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+        const loc = gl.getAttribLocation(prog, "aPos");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        gl.disableVertexAttribArray(loc);
+        gl.bindBuffer(gl.ARRAY_BUFFER, null);
+        gl.bindTexture(gl.TEXTURE_2D, null);
+        gl.useProgram(null);
+      } else {
+        // Fallback: pure WebGL2 scissor hairline bar (zero shaders/2D needed)
+        gl.disable(gl.SCISSOR_TEST);
+        gl.clearColor(0.016, 0.024, 0.039, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        const barW = Math.round(Math.min(w * 0.48, 360));
+        const barH = Math.max(3, Math.round(h * 0.008));
+        const bx = Math.round((w - barW) * 0.5);
+        const by = Math.round(h * 0.46);
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(bx - 1, by - 1, barW + 2, barH + 2);
+        gl.clearColor(0.10, 0.12, 0.15, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.scissor(bx, by, Math.max(1, Math.round(barW * p)), barH);
+        gl.clearColor(0.55, 0.71, 0.83, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.disable(gl.SCISSOR_TEST);
+      }
+    } catch (_) {}
+  }
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    try {
+      if (gl) {
+        if (tex) gl.deleteTexture(tex);
+        if (vbo) gl.deleteBuffer(vbo);
+        if (prog) gl.deleteProgram(prog);
+        gl.bindBuffer(gl.ARRAY_BUFFER, null);
+        gl.bindTexture(gl.TEXTURE_2D, null);
+        gl.useProgram(null);
+      }
+    } catch (_) {}
+    gl = null;
+    prog = null;
+    vbo = null;
+    tex = null;
+    ctx2d = null;
+    offscreen = null;
+  }
+
+  return { render, dispose };
+}
+
 function readFileBytes(localPath) {
   const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
   if (sdk && typeof sdk.getFileSystemManager === "function") {
@@ -32,26 +271,146 @@ function readFileBytes(localPath) {
   return null;
 }
 
-async function fetchAndMountCore(mod) {
+async function fetchAndMountCore(mod, overlay, perf) {
   const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
+  const tDl0 = _now();
+  let bytes = null;
+  let coreCached = false;
   if (sdk && api.lru && typeof api.lru.fetch === "function") {
-    const localTar = await api.lru.fetch("core.tar", CONFIG.coreTarUrl);
-    const bytes = readFileBytes(localTar);
+    const localTar = await api.lru.fetch("core.tar", CONFIG.coreTarUrl, 0, (p) => {
+      if (p && p.cached) {
+        coreCached = true;
+        overlay.render(0.56, "命中本地缓存，正在校验核心包...", true);
+        return;
+      }
+      const total = p.totalBytesExpectedToWrite || (4.0 * 1024 * 1024);
+      const written = p.totalBytesWritten || 0;
+      const frac = Math.max(0, Math.min(1, (p.progress || (written / Math.max(1, total)) * 100) / 100));
+      const curMb = (written / (1024 * 1024)).toFixed(1);
+      const totMb = (total / (1024 * 1024)).toFixed(1);
+      overlay.render(0.05 + frac * 0.53, "正在下载核心资源包 " + curMb + " / " + totMb + " MB (" + Math.round(frac * 100) + "%)", false);
+    });
+    perf.coreDownloadMs = Math.round(_now() - tDl0);
+    perf.coreCached = coreCached;
+    bytes = readFileBytes(localTar);
     if (!bytes) throw new Error("Failed to read cached core.tar: " + localTar);
-    return bridge.unpackTarToFs(bytes, mod.FS);
+  } else {
+    const resp = await fetch(CONFIG.coreTarUrl);
+    if (!resp.ok) throw new Error("Failed to fetch core.tar: HTTP " + resp.status);
+    bytes = await resp.arrayBuffer();
+    perf.coreDownloadMs = Math.round(_now() - tDl0);
   }
-  const resp = await fetch(CONFIG.coreTarUrl);
-  if (!resp.ok) throw new Error("Failed to fetch core.tar: HTTP " + resp.status);
-  const ab = await resp.arrayBuffer();
-  return bridge.unpackTarToFs(ab, mod.FS);
+  perf.coreBytes = bytes.byteLength || 0;
+  overlay.render(0.60, "正在解包星图与界面数据...", true);
+  const tUnpack0 = _now();
+  const count = bridge.unpackTarToFs(bytes, mod.FS);
+  perf.coreUnpackMs = Math.round(_now() - tUnpack0);
+  overlay.render(0.68, "核心数据就绪（" + count + " 项）", true);
+  return count;
+}
+
+async function prefetchStarterAssets(mod, overlay, perf) {
+  const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
+  if (!sdk || !api.lru || typeof api.lru.fetch !== "function" || !g.__esCdnLoader) {
+    perf.prefetchMs = 0;
+    perf.prefetchCount = 0;
+    perf.prefetchCached = 0;
+    return;
+  }
+  const t0 = _now();
+  let manifest = null;
+  try {
+    const raw = mod.FS.readFile("/asset_index.json", { encoding: "utf8" });
+    manifest = JSON.parse(raw);
+    g.__esCdnLoader.manifest = manifest;
+  } catch (_) {
+    perf.prefetchMs = 0;
+    return;
+  }
+  const sprites = manifest.sprites || {};
+  const sounds = manifest.sounds || {};
+  const targets = [];
+  let totalEst = 0;
+  const pushTarget = (url, size) => {
+    if (!url) return;
+    if (totalEst + (size || 0) > PREFETCH_MAX_BYTES) return;
+    targets.push({ key: url, fullUrl: g.__esCdnLoader.resolveUrl(url), size: size || 0 });
+    totalEst += (size || 0);
+  };
+  for (let i = 0; i < PREFETCH_SPRITES.length; i++) {
+    const entry = sprites[PREFETCH_SPRITES[i]];
+    if (!entry || !entry.frames || !entry.frames.length) continue;
+    const f = entry.frames[0];
+    pushTarget(f.url, f.size || 0);
+  }
+  for (let i = 0; i < PREFETCH_SOUNDS.length; i++) {
+    const url = sounds[PREFETCH_SOUNDS[i]];
+    if (url) pushTarget(url, 32768);
+  }
+
+  let done = 0;
+  let cachedHits = 0;
+  let idx = 0;
+  const total = targets.length;
+  if (!total) {
+    perf.prefetchMs = 0;
+    return;
+  }
+
+  const worker = async () => {
+    while (idx < total) {
+      const cur = targets[idx++];
+      try {
+        if (api.lru.get && api.lru.get(cur.key)) {
+          cachedHits++;
+        } else {
+          await api.lru.fetch(cur.key, cur.fullUrl, cur.size);
+        }
+      } catch (_) {}
+      done++;
+      const frac = done / total;
+      overlay.render(0.68 + frac * 0.20, "正在预热起始星系资源 (" + done + "/" + total + ")", false);
+    }
+  };
+
+  const workers = [];
+  const n = Math.min(PREFETCH_CONCURRENCY, total);
+  for (let i = 0; i < n; i++) workers.push(worker());
+  await Promise.all(workers);
+
+  perf.prefetchMs = Math.round(_now() - t0);
+  perf.prefetchCount = total;
+  perf.prefetchCached = cachedHits;
 }
 
 async function boot() {
+  const tBootStart = _now();
+  const perf = {
+    wasmInitMs: 0,
+    coreDownloadMs: 0,
+    coreCached: false,
+    coreBytes: 0,
+    coreUnpackMs: 0,
+    prefetchMs: 0,
+    prefetchCount: 0,
+    prefetchCached: 0,
+    hydrateSavesMs: 0,
+    callMainMs: 0,
+  };
+  g.__esBootPerf = perf;
+
   if (typeof g.__esUpdateSafeArea === "function") g.__esUpdateSafeArea();
   const sysInfo = api.getSystemInfo();
   const canvas = g.__esMainCanvas || api.createCanvas(sysInfo.screenWidth, sysInfo.screenHeight);
   console.log("[ES-Minigame] boot platform=", api.platform, "viewport=", sysInfo.screenWidth, "x", sysInfo.screenHeight, "safeArea=", JSON.stringify(g.__esSafeArea || null));
 
+  const overlay = createBootOverlay(canvas);
+  g.__esBootOverlay = overlay;
+  g.__esBootProgress = (pct, msg) => overlay.render(pct, msg, false);
+  g.__esBootComplete = () => overlay.dispose();
+  overlay.render(0.03, "正在初始化 WASM 运行时...", true);
+
+  const tWasm0 = _now();
   const createEndlessSkyModule = require("./endless-sky-web.js");
   const mod = await createEndlessSkyModule({
     noInitialRun: true,
@@ -62,19 +421,25 @@ async function boot() {
     print: (text) => console.log("[ES]", text),
     printErr: (text) => console.error("[ES]", text),
   });
+  perf.wasmInitMs = Math.round(_now() - tWasm0);
 
   g.Module = mod;
   g.__esFlushSaves = function (syncMode) {
     return api.flushSaves(mod.FS, Boolean(syncMode));
   };
 
-  // Mount remote core.tar into Emscripten MEMFS before C++ main() runs Files::Init().
-  const unpackedCount = await fetchAndMountCore(mod);
+  // Stage 1: Mount remote core.tar into Emscripten MEMFS before C++ main() runs Files::Init().
+  const unpackedCount = await fetchAndMountCore(mod, overlay, perf);
   console.log("[ES-Minigame] core.tar unpacked files=", unpackedCount);
 
   // Hydrate persistent saves from USER_DATA_PATH/saves into MEMFS /saves.
+  const tSave0 = _now();
   const saveCount = api.hydrateSaves(mod.FS);
+  perf.hydrateSavesMs = Math.round(_now() - tSave0);
   console.log("[ES-Minigame] saves hydrated files=", saveCount);
+
+  // Stage 2: Concurrent prefetch of starter Rutilicus sprites & common UI SFX (<= 2.5 MB, LRU-skipped).
+  await prefetchStarterAssets(mod, overlay, perf);
 
   // Persist saves and pause audio/main loop when the minigame moves to background.
   const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
@@ -109,7 +474,25 @@ async function boot() {
     });
   }
 
+  // Stage 3: Hand off clean WebGL2 context to C++ engine (GameLoadingPanel prewarms CJK glyphs).
+  overlay.render(0.92, "正在启动星舰引擎与字形图集...", true);
+  overlay.dispose();
+
+  const tMain0 = _now();
   mod.callMain([]);
+  perf.callMainMs = Math.round(_now() - tMain0);
+  perf.totalBootMs = Math.round(_now() - tBootStart);
+
+  console.log(
+    "[ES-BootPerf] js"
+    + " wasmInit=" + perf.wasmInitMs + "ms"
+    + " coreDl=" + perf.coreDownloadMs + "ms(" + (perf.coreCached ? "hit" : (perf.coreBytes / 1048576).toFixed(2) + "MB") + ")"
+    + " unpack=" + perf.coreUnpackMs + "ms"
+    + " prefetch=" + perf.prefetchMs + "ms(" + perf.prefetchCached + "/" + perf.prefetchCount + "hit)"
+    + " saves=" + perf.hydrateSavesMs + "ms"
+    + " callMain=" + perf.callMainMs + "ms"
+    + " total=" + perf.totalBootMs + "ms"
+  );
   return mod;
 }
 

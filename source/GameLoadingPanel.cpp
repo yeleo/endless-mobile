@@ -20,6 +20,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "ConversationPanel.h"
 #include "CrashState.h"
 #include "DialogPanel.h"
+#include "text/Font.h"
+#include "text/FontSet.h"
 #include "GameData.h"
 #include "image/MaskManager.h"
 #include "MenuAnimationPanel.h"
@@ -33,6 +35,20 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "UI.h"
 
 #include "opengl.h"
+#ifdef __EMSCRIPTEN__
+#include "SDL.h"
+#include <emscripten.h>
+extern "C" void esLogBootPerfWindow(uint32_t fontPrewarmMs);
+#endif
+
+namespace {
+#ifdef __EMSCRIPTEN__
+	// ~450 highest-frequency Chinese characters used across menus, HUD, map, missions,
+	// shipyard, trade, and starter dialogs so first-open UI panels never stall FreeType.
+	const char *const PREWARM_CJK_CHARS =
+		"的一是在不了有和人这中大为上个国我以要他时来用们生到作地于出就分对成会可主发年动同工也能下过子说产种面而方后多定行学法所民得经十三之进着等部度家电力里如水化高自二理起小物现实加量都两体制机当使点从业本去把性好应开它合还因由其些然前外天政四日那社义事平形相全表间样与关各重新线内数正心反你明看原又么利比或但质气第向道命此变条只没结解问意建月公无系军很情者最立代想已通并提直题党程展五果料象员革位入常文总次品式活设及管特件长求老头基资边流路级少图山统接知较将组见计别她手角期根论运农指几九区强放决西被干做必战先回则任取据处队南给色光门即保治北造百规热领七海口东导器压志世金增争济阶油思术极交受联什认六共权收证改清己美再采转更单风切打白教速花带安场身车例真务具万每目至达走积示议声报斗完类八离华名确才科张信马节话米整空元况今集温传土许步群广石记需段研界拉林律叫且究观越织装影算低持音众书布复容儿须际商非验连断深难近矿千周委素技备半办青省列习响约支般史感劳便团往酸历市克何除消构府称太准精值号率族维划选标写存候毛亲快效斯院查江型眼王按格养易置派层片始却专状育厂京识适属圆包火住调满县局照参红细引听该铁价严首底液官德随病苏失尔死讲配女黄推显谈罪神艺呢席含企望密批营项防举球英氧势告李台落纪冷拥误云星舰穹港飞航船舱货客委任托盟邦共图星系跃迁盾体能燃量热过载武器装备造整贸易银行招雇佣离停靠锁定目标雷达航向指引档案志设置音画触控按钮返取消确认继存档新开始读退出胜利失败警告提示危险";
+#endif
+}
 
 
 
@@ -53,6 +69,30 @@ void GameLoadingPanel::Step()
 	queue.ProcessSyncTasks();
 	if(GameData::IsLoaded())
 	{
+#ifdef __EMSCRIPTEN__
+		const uint32_t tPre0 = SDL_GetTicks();
+		FontSet::Get(14).PrewarmGlyphs(PREWARM_CJK_CHARS);
+		FontSet::Get(18).PrewarmGlyphs(PREWARM_CJK_CHARS);
+		const uint32_t fontPrewarmMs = SDL_GetTicks() - tPre0;
+		EM_ASM({
+			var g = (typeof globalThis !== 'undefined') ? globalThis
+				: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+			if (g && typeof g.__esBootComplete === 'function') g.__esBootComplete();
+			if (g && g.__esBootPerf) g.__esBootPerf.fontPrewarmMs = $0;
+			console.log('[ES-BootPerf] fontPrewarm=' + $0 + 'ms (sizes 14/18)');
+			if (g && typeof setTimeout === 'function' && !g.__esBootPerfTimerSet) {
+				g.__esBootPerfTimerSet = true;
+				setTimeout(function () {
+					var mod = g.Module || (typeof Module !== 'undefined' ? Module : null);
+					if (mod && typeof mod.ccall === 'function') {
+						try {
+							mod.ccall('esLogBootPerfWindow', null, ['number'], [$0]);
+						} catch (_) {}
+					}
+				}, 15000);
+			}
+		}, fontPrewarmMs);
+#endif
 		// Now that we have finished loading all the basic sprites and sounds, we can look for invalid file paths,
 		// e.g. due to capitalization errors or other typos.
 		SpriteSet::CheckReferences();

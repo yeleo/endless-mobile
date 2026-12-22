@@ -169,8 +169,8 @@ def main() -> int:
             # 1. VIP Contract on Job Board (j -> click 密使专单 -> Enter confirm -> wait mock_ad)
             press_key(page, "j", wait_ms=1200)
             press_key(page, "Enter", wait_ms=500)  # Dismiss first-time Job Board help
-            # Click button R "密使专单" (bottom-anchored center 155 -25 -> (795, 575))
-            page.mouse.click(795, 575)
+            # Click button R "密使专单" (bottom-anchored center 38 -25 -> (678, 575))
+            page.mouse.click(678, 575)
             wait_frames(page, 8, 800)
             press_key(page, "Enter", wait_ms=1400)
             p3 = out_dir / "03_vip_contract.png"

@@ -27,6 +27,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Utf8.h"
 
 #include <SDL2/SDL_rwops.h>
+#include <SDL2/SDL_timer.h>
 
 #include <algorithm>
 #include <cmath>
@@ -85,6 +86,10 @@ namespace {
 	GLint scaleI = 0;
 	GLint vertI = 0;
 	GLint texCoordI = 0;
+
+	bool isPrewarming = false;
+	uint32_t lazyGlyphMs = 0;
+	uint32_t lazyGlyphCount = 0;
 }
 
 
@@ -152,6 +157,8 @@ const GlyphCache &Font::GetGlyph(char32_t codepoint) const
 	if(it != cache.end())
 		return it->second;
 
+	const uint32_t glyphT0 = isPrewarming ? 0 : SDL_GetTicks();
+
 	// Try each face in the font stack.
 	for(auto &face : faces)
 	{
@@ -201,10 +208,46 @@ const GlyphCache &Font::GetGlyph(char32_t codepoint) const
 		}
 
 		cache[codepoint] = glyph;
+		if(!isPrewarming)
+		{
+			lazyGlyphMs += (SDL_GetTicks() - glyphT0);
+			++lazyGlyphCount;
+		}
 		return cache[codepoint];
 	}
 
 	return empty;
+}
+
+
+
+void Font::PrewarmGlyphs(const string &utf8Chars) const
+{
+	if(faces.empty() || !atlas || utf8Chars.empty())
+		return;
+	isPrewarming = true;
+	size_t pos = 0;
+	while(pos < utf8Chars.length())
+	{
+		char32_t cp = Utf8::DecodeCodePoint(utf8Chars, pos);
+		if(cp >= 0x20)
+			GetGlyph(cp);
+	}
+	isPrewarming = false;
+}
+
+
+
+uint32_t Font::LazyGlyphRasterMs() noexcept
+{
+	return lazyGlyphMs;
+}
+
+
+
+uint32_t Font::LazyGlyphRasterCount() noexcept
+{
+	return lazyGlyphCount;
 }
 
 

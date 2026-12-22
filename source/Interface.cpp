@@ -942,12 +942,12 @@ void Interface::BarElement::Draw(const Rectangle &rect, const Information &info,
 		bool useFlatSegments = false;
 		if(effectiveSegments > 0.)
 		{
-			if(width >= 3.f)
+			if(width >= 2.f)
 			{
-				double gap = min(3., width * 0.6);
+				double gap = min(width >= 3.f ? 3. : 1.5, width * 0.6);
 				double emptyCheck = gap / max(1., length);
 				double filledCheck = (1. - emptyCheck * (effectiveSegments - 1.)) / effectiveSegments;
-				if(filledCheck * length < 4.)
+				if(filledCheck * length < 3.5)
 					effectiveSegments = 0.;
 				else
 					useFlatSegments = true;
@@ -961,7 +961,7 @@ void Interface::BarElement::Draw(const Rectangle &rect, const Information &info,
 			}
 		}
 
-		double empty = effectiveSegments ? ((useFlatSegments ? min(3., width * 0.6) : width) / max(1., length)) : 0.;
+		double empty = effectiveSegments ? ((useFlatSegments ? min(width >= 3.f ? 3. : 1.5, width * 0.6) : width) / max(1., length)) : 0.;
 		double filled = effectiveSegments ? (1. - empty * (effectiveSegments - 1.)) / effectiveSegments : 1.;
 
 		// Draw segments until we've drawn the desired length.

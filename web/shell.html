@@ -5,16 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>沧茫星穹 V1.0</title>
   <style>
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #070b14; overflow: hidden; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #04060a; overflow: hidden; }
     #canvas { display: block; width: 100vw; height: 100vh; }
-    #status { position: fixed; left: 16px; bottom: 16px; color: #9ecae8; font: 14px/1.4 sans-serif; pointer-events: none; }
+    #status { display: none; }
+    #es-boot-loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(ellipse at 50% 45%, #0c121b 0%, #04060a 72%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      pointer-events: none; transition: opacity 0.35s ease;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    #es-boot-loader.es-hidden { opacity: 0; }
+    #es-boot-title {
+      color: #d9e2ec; font: 600 clamp(22px, 5vw, 36px)/1.2 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0.35em; margin-bottom: 22px; text-indent: 0.35em;
+    }
+    #es-boot-track {
+      width: min(360px, 62vw); height: 4px; background: #12171f;
+      border: 1px solid rgba(128,142,160,0.45); overflow: hidden;
+    }
+    #es-boot-fill {
+      width: 4%; height: 100%; background: linear-gradient(90deg, #628fb3, #a8cde8);
+      transition: width 0.2s ease;
+    }
+    #es-boot-msg {
+      margin-top: 14px; color: #7e8a9a;
+      font: 400 clamp(11px, 2vw, 13px)/1.4 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
   </style>
 </head>
 <body>
   <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
   <div id="status">正在初始化《沧茫星穹》WASM 引擎...</div>
+  <div id="es-boot-loader">
+    <div id="es-boot-title">沧茫星穹</div>
+    <div id="es-boot-track"><div id="es-boot-fill"></div></div>
+    <div id="es-boot-msg">正在初始化 WASM 引擎...</div>
+  </div>
   <script>
     window.__ES_CDN_BASE_URL = window.__ES_CDN_BASE_URL || '';
+    window.__esBootProgress = function (pct, msg) {
+      var fill = document.getElementById('es-boot-fill');
+      var txt = document.getElementById('es-boot-msg');
+      if (fill && typeof pct === 'number') fill.style.width = Math.max(4, Math.min(100, Math.round(pct * 100))) + '%';
+      if (txt && msg) txt.textContent = msg;
+    };
+    window.__esBootComplete = function () {
+      var el = document.getElementById('es-boot-loader');
+      if (!el) return;
+      el.classList.add('es-hidden');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 400);
+    };
   </script>
   <script src="js/cdn_loader.js"></script>
   <script src="js/platform_input.js"></script>

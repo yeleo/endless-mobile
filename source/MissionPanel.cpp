@@ -31,6 +31,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/FontSet.h"
 #include "text/Format.h"
 #include "GameData.h"
+#include "GameWindow.h"
 #include "Information.h"
 #include "Interface.h"
 #include "shader/LineShader.h"
@@ -51,6 +52,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Truncate.h"
 #include "UI.h"
 
+#include "opengl.h"
+
 #include <algorithm>
 #include <cmath>
 #include <sstream>
@@ -59,6 +62,44 @@ using namespace std;
 
 namespace {
 	constexpr int SIDE_WIDTH = 280;
+	// Clear bottom-left ui/mission key (140 tall) and bottom-right map buttons (148 tall).
+	constexpr double LEFT_BOTTOM_RESERVE = 144.;
+	constexpr double RIGHT_BOTTOM_RESERVE = 152.;
+
+	class ScissorGuard {
+	public:
+		ScissorGuard(double uiLeft, double uiTop, double uiRight, double uiBottom)
+		{
+			const int drawW = GameWindow::DrawWidth();
+			const int drawH = GameWindow::DrawHeight();
+			const int uiW = Screen::Width();
+			const int uiH = Screen::Height();
+			if(drawW <= 0 || drawH <= 0 || uiW <= 0 || uiH <= 0)
+				return;
+			const double scaleX = static_cast<double>(drawW) / uiW;
+			const double scaleY = static_cast<double>(drawH) / uiH;
+			GLint x0 = static_cast<GLint>(floor((uiLeft - Screen::Left()) * scaleX));
+			GLint x1 = static_cast<GLint>(ceil((uiRight - Screen::Left()) * scaleX));
+			GLint y0 = static_cast<GLint>(floor((Screen::Bottom() - uiBottom) * scaleY));
+			GLint y1 = static_cast<GLint>(ceil((Screen::Bottom() - uiTop) * scaleY));
+			x0 = clamp(x0, 0, drawW);
+			x1 = clamp(x1, 0, drawW);
+			y0 = clamp(y0, 0, drawH);
+			y1 = clamp(y1, 0, drawH);
+			glEnable(GL_SCISSOR_TEST);
+			glScissor(x0, y0, max(0, x1 - x0), max(0, y1 - y0));
+			active = true;
+		}
+		~ScissorGuard()
+		{
+			if(active)
+				glDisable(GL_SCISSOR_TEST);
+		}
+		ScissorGuard(const ScissorGuard &) = delete;
+		ScissorGuard &operator=(const ScissorGuard &) = delete;
+	private:
+		bool active = false;
+	};
 
 	// Check if the mission involves the given system,
 	bool Involves(const Mission &mission, const System *system)
@@ -86,7 +127,10 @@ namespace {
 
 	size_t MaxDisplayedMissions(bool onRight)
 	{
-		return static_cast<unsigned>(max(0, static_cast<int>(floor((Screen::Height() - (onRight ? 160. : 190.)) / 20.))));
+		const double topEdge = onRight ? Screen::SafeTopRightEdge() : Screen::SafeTopEdge();
+		const double botReserve = onRight ? RIGHT_BOTTOM_RESERVE : LEFT_BOTTOM_RESERVE;
+		const double usable = Screen::SafeBottomEdge() - botReserve - topEdge - 40.;
+		return static_cast<unsigned>(max(0, static_cast<int>(floor(usable / 20.))));
 	}
 
 	// Compute the required scroll amount for the given list of jobs/missions.
@@ -553,7 +597,7 @@ bool MissionPanel::Click(int x, int y, MouseButton button, int clicks)
 	const double safeTopLeft = Screen::SafeTopEdge();
 	const double safeTopRight = Screen::SafeTopRightEdge();
 
-	if(x >= Screen::Left() && x < safeLeft + SIDE_WIDTH)
+	if(x >= Screen::Left() && x < safeLeft + SIDE_WIDTH && y <= Screen::SafeBottomEdge() - LEFT_BOTTOM_RESERVE)
 	{
 		// Panel header (generous touch height for sorter buttons)
 		if(y + static_cast<int>(availableScroll) < safeTopLeft + 34)
@@ -619,7 +663,7 @@ bool MissionPanel::Click(int x, int y, MouseButton button, int clicks)
 			return true;
 		}
 	}
-	else if(x >= safeRight - SIDE_WIDTH && x <= Screen::Right())
+	else if(x >= safeRight - SIDE_WIDTH && x <= Screen::Right() && y <= Screen::SafeBottomEdge() - RIGHT_BOTTOM_RESERVE)
 	{
 		// Accepted missions
 		int index = max(0, static_cast<int>((y + acceptedScroll - 36. - safeTopRight) / 20.));
@@ -737,15 +781,13 @@ bool MissionPanel::Drag(double dx, double dy)
 {
 	if(dragSide < 0)
 	{
-		availableScroll = max(0.,
-			min(available.size() * 20. + 190. - Screen::Height(),
-				availableScroll - dy));
+		const double maxScroll = max(0., available.size() * 20. + 48. - (Screen::SafeBottomEdge() - LEFT_BOTTOM_RESERVE - Screen::SafeTopEdge()));
+		availableScroll = max(0., min(maxScroll, availableScroll - dy));
 	}
 	else if(dragSide > 0)
 	{
-		acceptedScroll = max(0.,
-			min(accepted.size() * 20. + 160. - Screen::Height(),
-				acceptedScroll - dy));
+		const double maxScroll = max(0., accepted.size() * 20. + 48. - (Screen::SafeBottomEdge() - RIGHT_BOTTOM_RESERVE - Screen::SafeTopRightEdge()));
+		acceptedScroll = max(0., min(maxScroll, acceptedScroll - dy));
 	}
 	else if(canDrag)
 		MapPanel::Drag(dx, dy);
@@ -765,7 +807,7 @@ bool MissionPanel::Hover(int x, int y)
 	const double safeRight = Screen::SafeRightEdge();
 	const double safeTopLeft = Screen::SafeTopEdge();
 	const double safeTopRight = Screen::SafeTopRightEdge();
-	if(x >= Screen::Left() && x < safeLeft + SIDE_WIDTH)
+	if(x >= Screen::Left() && x < safeLeft + SIDE_WIDTH && y <= Screen::SafeBottomEdge() - LEFT_BOTTOM_RESERVE)
 	{
 		int availIndex = max(0, static_cast<int>((y + availableScroll - 36. - safeTopLeft) / 20.));
 		if(availIndex < static_cast<int>(available.size()))
@@ -781,7 +823,7 @@ bool MissionPanel::Hover(int x, int y)
 				hoverSort = -1;
 		}
 	}
-	else if(x >= safeRight - SIDE_WIDTH && x <= Screen::Right())
+	else if(x >= safeRight - SIDE_WIDTH && x <= Screen::Right() && y <= Screen::SafeBottomEdge() - RIGHT_BOTTOM_RESERVE)
 	{
 		// Fix: use acceptedScroll and safeTopRight for right list.
 		int acceptedIndex = max(0, static_cast<int>((y + acceptedScroll - 36. - safeTopRight) / 20.));
@@ -1011,27 +1053,51 @@ Point MissionPanel::DrawPanel(Point pos, const string &label, int entries, bool 
 	const Color &title = *GameData::Colors().Get("bright");
 	const Color &highlight = *GameData::Colors().Get("dim");
 
-	// Draw the panel.
+	const double clipTop = sorter ? Screen::SafeTopEdge() : Screen::SafeTopRightEdge();
+	const double clipBottom = Screen::SafeBottomEdge() - (sorter ? LEFT_BOTTOM_RESERVE : RIGHT_BOTTOM_RESERVE);
+	const double rawBottom = pos.Y() + 20 * entries + 40;
+	const double drawTop = max(pos.Y(), clipTop);
+	const double drawBottom = min(rawBottom, clipBottom);
+
+	// Draw the panel clipped strictly to [clipTop, clipBottom] so side borders never poke
+	// up into the top-right capsule gap or down into the bottom-left mission key / map buttons.
 	Point size(SIDE_WIDTH, 20 * entries + 40);
-	FillShader::Fill(Rectangle::FromCorner(pos, size), back);
-
-	// Edges:
-	const Sprite *bottom = SpriteSet::Get("ui/bottom edge");
-	Point edgePos = pos + Point(.5 * size.X(), size.Y());
-	Point bottomOff(0., .5 * bottom->Height());
-	SpriteShader::Draw(bottom, edgePos + bottomOff);
-
 	const Sprite *left = SpriteSet::Get("ui/left edge");
 	const Sprite *right = SpriteSet::Get("ui/right edge");
-	double dy = .5 * left->Height();
-	Point leftOff(-.5 * (size.X() + left->Width()), 0.);
-	Point rightOff(.5 * (size.X() + right->Width()), 0.);
-	while(dy && edgePos.Y() > Screen::Top())
+	const Sprite *bottom = SpriteSet::Get("ui/bottom edge");
+	if(drawBottom > drawTop)
 	{
-		edgePos.Y() -= dy;
-		SpriteShader::Draw(left, edgePos + leftOff);
-		SpriteShader::Draw(right, edgePos + rightOff);
-		edgePos.Y() -= dy;
+		ScissorGuard scissor(pos.X() - left->Width() - 2., drawTop - 2., pos.X() + size.X() + right->Width() + 2., drawBottom + 2.);
+		FillShader::Fill(Rectangle::FromCorner(Point(pos.X(), drawTop), Point(size.X(), drawBottom - drawTop)), back);
+
+		// Side edges clipped cleanly to the panel vertical span.
+		double dy = .5 * left->Height();
+		Point edgePos(pos.X() + .5 * size.X(), drawBottom);
+		Point leftOff(-.5 * (size.X() + left->Width()), 0.);
+		Point rightOff(.5 * (size.X() + right->Width()), 0.);
+		while(dy && edgePos.Y() > drawTop)
+		{
+			edgePos.Y() -= dy;
+			SpriteShader::Draw(left, edgePos + leftOff);
+			SpriteShader::Draw(right, edgePos + rightOff);
+			edgePos.Y() -= dy;
+		}
+	}
+	// Clean closed top border (eliminates hollow/open frame below top-right capsule safe inset).
+	const Color borderLine(.45f, .48f, .52f, .78f);
+	if(clipTop > Screen::Top() + 1.)
+	{
+		FillShader::Fill(Point(pos.X() + .5 * size.X(), drawTop), Point(size.X() + 2., 1.5), borderLine);
+		FillShader::Fill(Point(pos.X() - .5, .5 * (drawTop + drawBottom)), Point(1.2, max(0., drawBottom - drawTop)), borderLine);
+		FillShader::Fill(Point(pos.X() + size.X() + .5, .5 * (drawTop + drawBottom)), Point(1.2, max(0., drawBottom - drawTop)), borderLine);
+	}
+	// Clean closed bottom edge right at the visible bottom (never overlaps bottom-left legend).
+	if(drawBottom >= drawTop)
+	{
+		if(rawBottom <= clipBottom + 1.)
+			SpriteShader::Draw(bottom, Point(pos.X() + .5 * size.X(), drawBottom + .5 * bottom->Height()));
+		else
+			FillShader::Fill(Point(pos.X() + .5 * size.X(), drawBottom), Point(size.X() + 2., 1.5), borderLine);
 	}
 
 	const Font &font = FontSet::Get(14);
@@ -1048,31 +1114,36 @@ Point MissionPanel::DrawPanel(Point pos, const string &label, int entries, bool 
 	const Sprite *arrow[2] = {
 			SpriteSet::Get("ui/sort descending"), SpriteSet::Get("ui/sort ascending") };
 
-	// Draw Sorting Columns (shifted left with 32px pitch so 4th arrow is fully inside panel & thumb-friendly)
-	if(entries && sorter)
+	// Draw header clipped to [clipTop, clipBottom].
+	if(pos.Y() + 16. >= clipTop && pos.Y() <= clipBottom)
 	{
-		SpriteShader::Draw(arrow[player.ShouldSortAscending()], pos + Point(SIDE_WIDTH - 32., 7.5));
-
-		SpriteShader::Draw(sortIcon[player.GetAvailableSortType()], pos + Point(SIDE_WIDTH - 64., 7.5));
-
-		SpriteShader::Draw(acceptable[player.ShouldSortSeparatePossible()], pos + Point(SIDE_WIDTH - 96., 7.5));
-
-		SpriteShader::Draw(rush[player.ShouldSortSeparateDeadline()], pos + Point(SIDE_WIDTH - 128., 7.5));
-
-		if(hoverSort >= 0)
+		ScissorGuard headerScissor(pos.X() - 10., clipTop, pos.X() + size.X() - 8., clipBottom);
+		// Draw Sorting Columns (shifted left with 32px pitch so 4th arrow is fully inside panel & thumb-friendly)
+		if(entries && sorter)
 		{
-			Rectangle zone = Rectangle(pos + Point(SIDE_WIDTH - 128. + 32 * hoverSort, 7.5), Point(28., 24.));
-			tooltip.SetZone(zone);
-			FillShader::Fill(zone, highlight);
-		}
-	}
+			SpriteShader::Draw(arrow[player.ShouldSortAscending()], pos + Point(SIDE_WIDTH - 32., 7.5));
 
-	// Panel title
-	font.Draw(label, pos, title);
-	FillShader::Fill(
-		pos + Point(.5 * size.X() - 5., 15.),
-		Point(size.X() - 10., 1.),
-		separatorLine);
+			SpriteShader::Draw(sortIcon[player.GetAvailableSortType()], pos + Point(SIDE_WIDTH - 64., 7.5));
+
+			SpriteShader::Draw(acceptable[player.ShouldSortSeparatePossible()], pos + Point(SIDE_WIDTH - 96., 7.5));
+
+			SpriteShader::Draw(rush[player.ShouldSortSeparateDeadline()], pos + Point(SIDE_WIDTH - 128., 7.5));
+
+			if(hoverSort >= 0)
+			{
+				Rectangle zone = Rectangle(pos + Point(SIDE_WIDTH - 128. + 32 * hoverSort, 7.5), Point(28., 24.));
+				tooltip.SetZone(zone);
+				FillShader::Fill(zone, highlight);
+			}
+		}
+
+		// Panel title
+		font.Draw(label, pos, title);
+		FillShader::Fill(
+			pos + Point(.5 * size.X() - 5., 15.),
+			Point(size.X() - 10., 1.),
+			separatorLine);
+	}
 
 	pos.Y() += 5.;
 
@@ -1092,8 +1163,9 @@ Point MissionPanel::DrawList(const list<Mission> &missionList, Point pos, const 
 	const Sprite *fast = SpriteSet::Get("ui/fast forward");
 	bool separated = false;
 
-	const double safeTop = Screen::SafeTopEdge();
-	const double safeBottom = Screen::SafeBottomEdge();
+	const bool isLeft = (&missionList == &available);
+	const double safeTop = isLeft ? Screen::SafeTopEdge() : Screen::SafeTopRightEdge();
+	const double safeBottom = Screen::SafeBottomEdge() - (isLeft ? LEFT_BOTTOM_RESERVE : RIGHT_BOTTOM_RESERVE);
 
 	for(auto it = missionList.begin(); it != missionList.end(); ++it)
 	{
@@ -1108,7 +1180,7 @@ Point MissionPanel::DrawList(const list<Mission> &missionList, Point pos, const 
 			pos.Y() += 8.;
 			separated = true;
 		}
-		if(pos.Y() < safeTop - 20. || pos.Y() > safeBottom - 16.)
+		if(pos.Y() < safeTop + 28. || pos.Y() + 18. > safeBottom)
 			continue;
 
 		bool isSelected = it == selectIt;
