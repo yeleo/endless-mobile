@@ -76,8 +76,7 @@ void EscortDisplay::Draw(const Rectangle &bounds) const
 	const Color &hereColor = *colors.Get("escort present");
 	const Color &hostileColor = *colors.Get("escort hostile");
 
-	// using bounding rect instead of icon zone
-	//	const Point iconZoneOffset = element->GetBox("icon click zone").Center();
+	// Fix hitbox alignment: Rectangle(center, size) previously received top-left corner.
 	const Point iconZoneSize = { element->GetValue("width"), element->GetValue("basic height") };
 	bool isFirstIcon = true;
 	for(const Icon &escort : icons)
@@ -123,7 +122,7 @@ void EscortDisplay::Draw(const Rectangle &bounds) const
 		// Figure out what scale should be applied to the ship sprite.
 		info.SetSprite("icon", escort.sprite);
 		info.SetOutlineColor(color);
-		zones.emplace_back(corner, iconZoneSize);
+		zones.emplace_back(Rectangle::FromCorner(corner, Point(iconZoneSize.X(), escort.Height())));
 		stacks.push_back(escort.ships);
 		// Draw the number of ships in this stack.
 		if(escort.ships.size() > 1)

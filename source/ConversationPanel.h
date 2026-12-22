@@ -68,6 +68,9 @@ protected:
 	virtual bool Drag(double dx, double dy) override;
 	virtual bool Scroll(double dx, double dy) override;
 	virtual bool Hover(int x, int y) override;
+	virtual bool FingerDown(int x, int y, int fid) override;
+	virtual bool FingerMove(int x, int y, int fid) override;
+	virtual bool FingerUp(int x, int y, int fid) override;
 
 
 private:
@@ -171,6 +174,13 @@ private:
 	Point hoverPoint;
 	// Snap scroll to bottom on next Draw() so the naming row is framed cleanly.
 	bool scrollToBottom = false;
+
+	// Touch tap-vs-drag choice handling so dragging over a choice scrolls cleanly.
+	std::vector<std::pair<Rectangle, int>> touchChoiceZones;
+	int choiceFingerId = -1;
+	int pendingTouchChoice = -1;
+	Point choiceFingerStart;
+	bool choiceFingerDragged = false;
 };
 
 

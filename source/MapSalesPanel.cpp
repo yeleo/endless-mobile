@@ -166,7 +166,7 @@ bool MapSalesPanel::Click(int x, int y, MouseButton button, int clicks)
 
 	const Interface *keyInterface = GameData::Interfaces().Get("map: sales key");
 	const Rectangle keyContentBox = keyInterface->GetBox("content");
-	if(x < Screen::Left() + WIDTH)
+	if(x < Screen::SafeLeftEdge() + WIDTH)
 	{
 		const Point point(x, y);
 		const auto zone = find_if(zones.begin(), zones.end(),
@@ -225,7 +225,7 @@ bool MapSalesPanel::Click(int x, int y, MouseButton button, int clicks)
 // Check to see if the mouse is over the scrolling pane.
 bool MapSalesPanel::Hover(int x, int y)
 {
-	isDragging = (x < Screen::Left() + WIDTH);
+	isDragging = (x < Screen::SafeLeftEdge() + WIDTH);
 
 	return isDragging || MapPanel::Hover(x, y);
 }
@@ -285,13 +285,15 @@ void MapSalesPanel::DrawSalesKey(Information &info) const
 
 void MapSalesPanel::DrawPanel() const
 {
+	const double safeLeft = Screen::SafeLeftEdge();
+	const double bgWidth = safeLeft + WIDTH - Screen::Left();
 	const Color &back = *GameData::Colors().Get("map side panel background");
 	FillShader::Fill(
-		Point(Screen::Left() + WIDTH * .5, 0.),
-		Point(WIDTH, Screen::Height()),
+		Point(Screen::Left() + bgWidth * .5, 0.),
+		Point(bgWidth, Screen::Height()),
 		back);
 
-	Panel::DrawEdgeSprite(SpriteSet::Get("ui/right edge"), Screen::Left() + WIDTH);
+	Panel::DrawEdgeSprite(SpriteSet::Get("ui/right edge"), safeLeft + WIDTH);
 }
 
 
@@ -316,7 +318,7 @@ void MapSalesPanel::DrawInfo() const
 
 		const Color &back = *GameData::Colors().Get("map side panel background");
 		Point size(width, height);
-		Point topLeft(Screen::Right() - size.X(), Screen::Top());
+		Point topLeft(Screen::SafeRightEdge() - size.X(), Screen::SafeTopRightEdge());
 		FillShader::Fill(Rectangle::FromCorner(topLeft, size), back);
 
 		Point leftPos = topLeft + Point(
@@ -426,7 +428,7 @@ void MapSalesPanel::Draw(Point &corner, const Drawable &drawable, const Swizzle 
 	}
 	Point blockSize(WIDTH, ICON_HEIGHT);
 
-	if(corner.Y() < Screen::Bottom() && corner.Y() + ICON_HEIGHT >= Screen::Top())
+	if(corner.Y() < Screen::SafeBottomEdge() && corner.Y() + ICON_HEIGHT >= Screen::SafeTopEdge())
 	{
 		if(isSelected)
 			FillShader::Fill(Rectangle::FromCorner(corner, blockSize), selectionColor);

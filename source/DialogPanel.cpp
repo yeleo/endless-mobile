@@ -341,8 +341,8 @@ void DialogPanel::Resize()
 	Point textRectSize(Width() - HORIZONTAL_PADDING, 0);
 	text->SetRect(Rectangle(Point(), textRectSize));
 	const Sprite *top = SpriteSet::Get("ui/dialog top");
-	// If the dialog is too tall, then switch to wide mode.
-	int maxHeight = Screen::Height() * 3 / 4;
+	// Constrain dialog height inside SafeRect so OK/Cancel never press the Home bar.
+	int maxHeight = min(Screen::Height() * 3 / 4, max(120, static_cast<int>(Screen::SafeHeight()) - 140));
 	if(text->GetTextHeight(false) > maxHeight)
 	{
 		textRectSize.Y() = maxHeight;
@@ -603,8 +603,8 @@ bool DialogPanel::Click(int x, int y, MouseButton button, int clicks)
 	Point clickPos(x, y);
 
 	const Sprite *sprite = SpriteSet::Get("ui/dialog cancel");
-	double toleranceX = (sprite->Width() - BUTTON_HORIZONTAL_MARGIN) / 2.;
-	double toleranceY = (sprite->Height() - BUTTON_VERTICAL_MARGIN) / 2.;
+	double toleranceX = max(44., (sprite->Width() - BUTTON_HORIZONTAL_MARGIN) / 2.);
+	double toleranceY = max(24., (sprite->Height() - BUTTON_VERTICAL_MARGIN) / 2.);
 
 	Point ok = clickPos - okPos;
 	if(fabs(ok.X()) < toleranceX && fabs(ok.Y()) < toleranceY)

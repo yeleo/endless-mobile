@@ -248,10 +248,10 @@ interface "news"
 		color "bright"
 	box "message portrait"
 		from -400 -201
-		to -50 10
+		to -50 -112
 	box "message"
 		from -400 -201
-		to 80 10
+		to 80 -112
 
 overwrite
 interface "news (small screen)"
@@ -265,10 +265,10 @@ interface "news (small screen)"
 		color "bright"
 	box "message portrait"
 		from -400 -201
-		to -50 10
+		to -50 -112
 	box "message"
 		from -400 -201
-		to 80 10
+		to 80 -112
 
 
 # The top of the text panel is the planet dialog is at +70, and it is 500 x 260.
@@ -506,11 +506,11 @@ interface "trade"
 	value "column: in cargo hold" 430
 
 	box "buy multiplier"
-		from -10 -63
-		dimensions 58 16
+		from 0 -65
+		dimensions 58 22
 	box "sell multiplier"
-		from 50 -63
-		dimensions 58 16
+		from 60 -65
+		dimensions 58 22
 
 	fill
 		center -60 -46
@@ -714,6 +714,7 @@ interface "info panel"
 		from 0 0 top left
 		to 0 0 bottom right
 		color "panel background"
+		ignore safe area
 	visible if "five buttons"
 	sprite "ui/five info buttons"
 		from -1020 -50 bottom right
@@ -737,19 +738,20 @@ interface "info panel"
 		# from -500 -240 to -250 230
 	box "outfits"
 		from 250 40 top left
-		to 500 0 bottom left
+		to 500 -88 bottom left
 	box "weapons"
 		from 500 40 top left
 		to -50 -50 bottom right
 	box "cargo"
 		from 250 -80 bottom left
-		to 500 0 bottom left
+		to 500 -50 bottom left
 
 	visible
 	fill
 		color "bright"
 		from 0 40 top left
-		to 6000 41 top right
+		to 0 41 top right
+		ignore safe area
 
 	visible if "ship tab"
 	button r
@@ -815,11 +817,17 @@ interface "info panel"
 	button D "解编弃船"
 		from -760 -50 to -670 0 bottom right
 
-	visible if "show dump"
-	active if "enable dump"
+	visible if "show dump/jettison button"
+	active if "enable dump/jettison"
 	sprite "ui/wide button"
 		from -760 -50 to -650 0 bottom right
+	visible if "show dump"
+	active if "enable dump/jettison"
 	button c "抛弃货物[_C]"
+		from -760 -50 to -650 0 bottom right
+	visible if "show jettison"
+	active if "enable dump/jettison"
+	button c "抛弃装备[_C]"
 		from -760 -50 to -650 0 bottom right
 	active
 
@@ -858,7 +866,8 @@ interface "info panel"
 
 overwrite
 interface "hud"
-	# Player status (compact vertical bars so touch buttons never overlap on 844x390 / 896x414).
+	# Ergonomic mobile HUD: horizontal thick fuel/energy/heat bars left of ship ring,
+	# compact 200x200 radar, target text right of ring, escorts below navigation.
 	anchor top right
 
 	sprite "ui/status compact"
@@ -866,69 +875,74 @@ interface "hud"
 		align top right
 
 	string "location"
-		from -160 25
+		from -199 14
 		color "medium"
 		align right
-		width 140
+		width 185
 		truncate back
 	string "date"
-		from -20 45
+		from -14 32
 		color "medium"
 		align right
 	string "credits"
-		from -20 65
+		from -14 50
 		color "medium"
 		align right
 
 	visible if "!fast hud sprites"
 	outline "player sprite"
-		center -75 147
-		dimensions 70 70
+		center -64 128
+		dimensions 62 62
 	visible if "fast hud sprites"
 	image "player sprite"
-		center -75 147
-		dimensions 70 70
+		center -64 128
+		dimensions 62 62
 	visible
 	ring "shields"
-		center -75 147
-		dimensions 120 120
+		center -64 128
+		dimensions 108 108
 		color "shields"
 		size 1.5
 	ring "hull"
-		center -75 147
-		dimensions 110 110
+		center -64 128
+		dimensions 98 98
 		color "hull"
 		size 1.5
 	ring "disabled hull"
-		center -75 147
-		dimensions 110 110
+		center -64 128
+		dimensions 98 98
 		color "disabled hull"
 		size 1.5
 	bar "fuel"
-		from -53.5 254
-		dimensions 0 -42
+		from -270 92
+		dimensions 130 0
 		color "fuel"
-		size 2
+		size 5
+		reversed
 	bar "energy"
-		from -33.5 254
-		dimensions 0 -52
+		from -270 128
+		dimensions 130 0
 		color "energy"
-		size 2
+		size 5
+		reversed
 	bar "heat"
-		from -13.5 254
-		dimensions 0 -70
+		from -270 164
+		dimensions 130 0
 		color "heat"
-		size 2
+		size 5
+		reversed
 	bar "overheat"
-		from -13.5 254
-		dimensions 0 -70
+		from -270 164
+		dimensions 130 0
 		color "overheat"
-		size 2
+		size 5
+		reversed
 	bar "overheat blink"
-		from -13.5 254
-		dimensions 0 -70
+		from -270 164
+		dimensions 130 0
 		color "dim"
-		size 2
+		size 5
+		reversed
 
 	# Targets.
 	anchor top left
@@ -942,195 +956,199 @@ interface "hud"
 	visible
 	sprite "ui/radar"
 		from 0 0
+		dimensions 200 200
 		align top left
 	point "radar"
-		center 128 128
-	value "radar radius" 110
-	value "radar scale" .025
-	value "radar pointer radius" 130
+		center 100 100
+	value "radar radius" 84
+	value "radar scale" .020
+	value "radar pointer radius" 100
 
 	sprite "ui/navigation"
-		from 224 0
+		from 206 0
+		dimensions 190 60
 		align top left
 	string "navigation mode"
-		from 239 20
+		from 222 20
 		align left
 		color "medium"
 	string "destination"
-		from 254 40
+		from 236 40
 		align left
 		color "medium"
-		width 135
+		width 148
 		truncate back
 
 	sprite "ui/target"
-		from 0 240
-		align top left
+		center 62 258
+		dimensions 116 116
 	point "target"
-		center 75 315
-		dimensions 140 140
-	value "target radius" 70
+		center 62 258
+		dimensions 116 116
+	value "target radius" 56
 	visible if "!fast hud sprites"
 	outline "target sprite"
-		center 75 315
-		dimensions 70 70
+		center 62 258
+		dimensions 58 58
 		colored
 	visible if "fast hud sprites"
 	image "target sprite"
-		center 75 315
-		dimensions 70 70
+		center 62 258
+		dimensions 58 58
 	visible
 	ring "target shields"
-		center 75 315
-		dimensions 120 120
+		center 62 258
+		dimensions 94 94
 		color "shields"
 		size 1.5
 	ring "target hull"
-		center 75 315
-		dimensions 110 110
+		center 62 258
+		dimensions 86 86
 		color "hull"
 		size 1.5
 	ring "target disabled hull"
-		center 75 315
-		dimensions 110 110
+		center 62 258
+		dimensions 86 86
 		color "disabled hull"
 		size 1.5
 	string "target name"
-		center 75 395
+		center 202 220
 		color "bright"
-		width 150
+		width 144
 		truncate middle
 	string "target type"
-		center 75 415
+		center 202 240
 		color "medium"
-		width 150
+		width 144
 		truncate middle
 	string "target government"
-		center 75 435
+		center 202 260
 		color "medium"
-		width 150
+		width 144
 		truncate middle
 	point "faction markers"
-		center 75 435
+		center 202 260
 	string "mission target"
-		center 75 455
+		center 202 280
 		color "medium"
+		width 144
+		truncate middle
 
 	visible if "range display"
 	sprite "ui/tactical/range"
-		from 130 263
+		from 126 296
 		align top left
 	string "target range"
-		from 160 260
+		from 154 294
 		align top left
 
 	visible if "strategic range display"
 	sprite "ui/tactical/range"
-		from 2 255
+		from 126 296
 		align top left
 	string "target range"
-		from 2 240
+		from 154 294
 		align top left
 
 	visible if "target crew display"
 	sprite "ui/tactical/crew"
-		from 148 286
+		from 196 296
 		align top left
 	string "target crew"
-		from 162 286
+		from 210 296
 		align top left
 
 	visible if "mobility crew display"
 	sprite "ui/tactical/crew"
-		from 13 354
+		from 196 296
 		align top left
 	string "target crew"
-		from 17 372
-		align top center
+		from 210 296
+		align top left
 
 	visible if "target fuel display"
 	sprite "ui/tactical/fuel"
-		from 146 308
+		from 126 314
 		align top left
 	string "target fuel"
-		from 162 306
+		from 142 312
 		align top left
 
 	visible if "target energy display"
 	sprite "ui/tactical/energy"
-		from 144 324
+		from 176 314
 		align top left
 	string "target energy"
-		from 157 325
+		from 190 314
 		align top left
 
 	visible if "target thermal display"
 	sprite "ui/tactical/thermal"
-		from 136 343
+		from 222 314
 		align top left
 	string "target heat"
-		from 147 346
+		from 234 314
 		align top left
 
 	visible if "target weapon range display"
 	sprite "ui/tactical/gun range"
-		from 154 252
+		from 256 292
 		align top center
 	sprite "ui/tactical/turret range"
-		from 190 252
+		from 290 292
 		align top center
 	string "target gun"
-		from 152 268
+		from 256 308
 		align top center
 	string "target turret"
-		from 190 268
+		from 290 308
 		align top center
 
 	visible if "turn while combined"
 	sprite "ui/tactical/turn"
-		from 118 370
+		from 126 330
 		align top left
 	string "target turnrate"
-		from 139 370
+		from 146 330
 		align top left
 
 	visible if "turn while not combined"
 	sprite "ui/tactical/turn"
-		from 145 288
+		from 126 330
 		align top left
 	string "target turnrate"
-		from 162 286
+		from 146 330
 		align top left
 
 	visible if "target velocity display"
 	sprite "ui/tactical/velocity"
-		from 142 288
+		from 188 330
 		align top left
 	string "target velocity"
-		from 158 286
+		from 204 330
 		align top left
 
 	visible if "target acceleration display"
 	sprite "ui/tactical/acceleration"
-		from 194 286
+		from 244 330
 		align top left
 	string "target acceleration"
-		from 208 286
+		from 258 330
 		align top left
 
 	# Other HUD elements:
 	box "escorts"
-		from 0 442 top left
-		to 160 0 bottom left
+		from 206 66 top left
+		to 376 196 top left
 	box "messages"
-		from 180 0 bottom left
-		to -335 -100 bottom right
+		from 196 0 bottom left
+		to -256 -96 bottom right
 	value "messages reversed" 0
 	value "message animation duration" 30
 	box "ammo"
-		from -110 295 top right
-		to 0 0 bottom right
-	value "ammo icon height" 30
+		from -216 -246 bottom right
+		to -126 -160 bottom right
+	value "ammo icon height" 28
 	value "ammo icon width" 80
 	anchor top
 	point "mini-map"

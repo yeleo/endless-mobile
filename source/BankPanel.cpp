@@ -172,7 +172,9 @@ void BankPanel::Draw()
 		}
 		const Rectangle pos = table.GetTextBounds("[pay extra]");
 		table.Draw("[pay extra]");
-		AddZone(pos, [this, pos]() { Click(pos.Center().X(), pos.Center().Y(), MouseButton::LEFT, 1); });
+		// Generous touch hitbox (at least 96x28) so mobile thumbs hit cleanly.
+		Rectangle payHit(pos.Center(), {max(96., pos.Width() + 16.), max(28., pos.Height() + 10.)});
+		AddZone(payHit, [this, pos]() { Click(pos.Center().X(), pos.Center().Y(), MouseButton::LEFT, 1); });
 
 		++row;
 
@@ -262,7 +264,8 @@ void BankPanel::Draw()
 		table.Advance(4);
 		Rectangle pos = table.GetTextBounds("[apply]");
 		table.Draw("[apply]", selected);
-		AddZone(pos, [this, pos]() { Click(pos.Center().X(), pos.Center().Y(), MouseButton::LEFT, 1); });
+		Rectangle applyHit(pos.Center(), {max(96., pos.Width() + 16.), max(28., pos.Height() + 10.)});
+		AddZone(applyHit, [this, pos]() { Click(pos.Center().X(), pos.Center().Y(), MouseButton::LEFT, 1); });
 	}
 
 	Information info;

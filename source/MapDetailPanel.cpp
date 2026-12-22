@@ -558,7 +558,7 @@ void MapDetailPanel::ResizeTextArea()
 	descriptionXOffset = mapInterface->GetValue("description x offset");
 	int descriptionWidth = mapInterface->GetValue("description width");
 	description->SetRect(Rectangle::FromCorner(
-		Point(Screen::Right() - descriptionXOffset - descriptionWidth, Screen::Top() + 50.),
+		Point(Screen::SafeRightEdge() - descriptionXOffset - descriptionWidth, Screen::SafeTopRightEdge() + 50.),
 		Point(descriptionWidth - 20, mapInterface->GetValue("description height"))
 	));
 }
@@ -614,16 +614,21 @@ void MapDetailPanel::DrawInfo()
 
 	bool canView = player.CanView(*selectedSystem);
 
+	const double safeLeft = Screen::SafeLeftEdge();
+	const double safeTop = Screen::SafeTopEdge();
+	const double safeBottom = Screen::SafeBottomEdge();
+
 	// Draw the panel for the planets. If the system was not visited, no planets will be shown.
-	const double minimumSize = max(minPlanetPanelHeight, Screen::Height() - bottomGovY - systemSprite->Height());
+	const double minimumSize = max(minPlanetPanelHeight, Screen::SafeHeight() - bottomGovY - systemSprite->Height());
 	planetPanelHeight = canView ? min(min(minimumSize, maxPlanetPanelHeight),
 		(planetCards.size()) * planetCardHeight) : 0.;
 	Point size(planetWidth, planetPanelHeight);
-	// This needs to fill from the start of the screen.
-	FillShader::Fill(Rectangle::FromCorner(Screen::TopLeft(), size), back);
+	// Background fills cleanly to physical left edge.
+	const double bgWidth = safeLeft + planetWidth - Screen::Left();
+	FillShader::Fill(Rectangle::FromCorner(Point(Screen::Left(), safeTop), Point(bgWidth, planetPanelHeight)), back);
 
 	const double startingX = mapInterface->GetValue("starting X");
-	Point uiPoint(Screen::Left() + startingX, Screen::Top());
+	Point uiPoint(safeLeft + startingX, safeTop);
 
 	// Draw the basic information for visitable planets in this system.
 	if(canView && !planetCards.empty())
@@ -640,7 +645,7 @@ void MapDetailPanel::DrawInfo()
 		scroll.SetDisplaySize(PlanetPanelHeight());
 
 		// Edges:
-		Point pos(Screen::Left(), Screen::Top());
+		Point pos(safeLeft, safeTop);
 		const Sprite *bottom = SpriteSet::Get("ui/bottom edge");
 		Point edgePos = pos + Point(.5 * size.X(), size.Y());
 		Point bottomOff(-23.5, .5 * bottom->Height() - 1);
@@ -655,17 +660,17 @@ void MapDetailPanel::DrawInfo()
 			const double arrowOffsetX = mapInterface->GetValue("arrow x offset");
 			const double arrowOffsetY = mapInterface->GetValue("arrow y offset");
 
-			Point top(Screen::Left() + planetWidth + arrowOffsetX,
-				Screen::Top() + arrowOffsetY);
-			Point bottom(Screen::Left() + planetWidth + arrowOffsetX,
-				Screen::Top() - arrowOffsetY + planetPanelHeight);
+			Point top(safeLeft + planetWidth + arrowOffsetX,
+				safeTop + arrowOffsetY);
+			Point bottom(safeLeft + planetWidth + arrowOffsetX,
+				safeTop - arrowOffsetY + planetPanelHeight);
 
 			scrollbar.SyncDraw(scroll, top, bottom);
 		}
 	}
 
 	const double textMargin = mapInterface->GetValue("text margin");
-	uiPoint = Point(Screen::Left() + textMargin, Screen::Bottom() - bottomGovY);
+	uiPoint = Point(safeLeft + textMargin, safeBottom - bottomGovY);
 
 	// Draw the information for the government of this system at the top of the trade sprite.
 	SpriteShader::Draw(systemSprite, uiPoint + Point(systemSprite->Width() / 2. - textMargin, 0.));
@@ -690,7 +695,7 @@ void MapDetailPanel::DrawInfo()
 			10.f, 10.f, 0.f, medium);
 
 	const double tradeHeight = mapInterface->GetValue("trade height");
-	uiPoint = Point(Screen::Left() + startingX, Screen::Bottom() - tradeHeight);
+	uiPoint = Point(safeLeft + startingX, safeBottom - tradeHeight);
 
 	// Trade sprite goes after at the bottom.
 	const Sprite *tradeSprite = SpriteSet::Get("ui/map trade");
@@ -701,18 +706,18 @@ void MapDetailPanel::DrawInfo()
 	uiPoint.X() -= (tradeSprite->Width() / 2. - textMargin);
 	uiPoint.Y() -= (tradeSprite->Height() / 2. - textMargin);
 
-	// Add the danger icon click zone.
-	clickZones.emplace_back(Rectangle::FromCorner(Point(Screen::Left(), governmentY - 30),
-		Point(mapInterface->GetValue("text margin"), 30)), SHOW_DANGER);
+	// Enlarged danger icon click zone (>= 34x34 inside safe area).
+	clickZones.emplace_back(Rectangle::FromCorner(Point(safeLeft - 4., governmentY - 32.),
+		Point(34., 34.)), SHOW_DANGER);
 
 	// Add the reputation click zone.
 	clickZones.emplace_back(Rectangle::FromCorner(
-		Point(Screen::Left() + mapInterface->GetValue("text margin"), governmentY - 30),
-		Point(160 - mapInterface->GetValue("text margin"), 30)), SHOW_REPUTATION);
+		Point(safeLeft + 30., governmentY - 30.),
+		Point(130., 30.)), SHOW_REPUTATION);
 
 	// Add the government click zone.
-	clickZones.emplace_back(Rectangle::FromCorner(Point(Screen::Left(), governmentY),
-		Point(160, 25)), SHOW_GOVERNMENT);
+	clickZones.emplace_back(Rectangle::FromCorner(Point(safeLeft, governmentY),
+		Point(160., 25.)), SHOW_GOVERNMENT);
 
 	// Don't "compare" prices if the current system is uninhabited and thus has no prices to compare to.
 	bool noCompare = !player.GetSystem() || !player.GetSystem()->IsInhabited(player.Flagship());
@@ -750,7 +755,7 @@ void MapDetailPanel::DrawInfo()
 
 		// The player clicked on a tradable commodity. Color the map by its price.
 		// Add the click zone for this commodity.
-		clickZones.emplace_back(Rectangle::FromCorner(Point(Screen::Left(), uiPoint.Y()), Point(170, 20)), i);
+		clickZones.emplace_back(Rectangle::FromCorner(Point(safeLeft, uiPoint.Y()), Point(170, 20)), i);
 
 		font.Draw(CjkDisplay::ObjectLabel("commodity", commodity.name), uiPoint, color);
 
@@ -818,8 +823,8 @@ void MapDetailPanel::DrawInfo()
 			&& player.HasVisited(*selectedPlanet) && !selectedPlanet->IsWormhole())
 	{
 		const Sprite *panelSprite = SpriteSet::Get("ui/description panel");
-		Point pos(Screen::Right() - descriptionXOffset - .5f * panelSprite->Width(),
-			Screen::Top() + 30. + .5f * panelSprite->Height());
+		Point pos(Screen::SafeRightEdge() - descriptionXOffset - .5f * panelSprite->Width(),
+			Screen::SafeTopRightEdge() + 30. + .5f * panelSprite->Height());
 		SpriteShader::Draw(panelSprite, pos);
 
 		description->SetText(selectedPlanet->Description().ToString());

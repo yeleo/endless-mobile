@@ -356,11 +356,16 @@ void MissionPanel::Draw()
 	if(acceptedIt != accepted.end() && acceptedIt->Destination())
 		DrawMissionSystem(*acceptedIt, IsSatisfied(*acceptedIt) ? currentColor : blockedColor);
 
+	const double safeLeft = Screen::SafeLeftEdge();
+	const double safeRight = Screen::SafeRightEdge();
+	const double safeTopLeft = Screen::SafeTopEdge();
+	const double safeTopRight = Screen::SafeTopRightEdge();
+
 	Point pos;
 	if(player.GetPlanet())
 	{
 		pos = DrawPanel(
-			Screen::TopLeft() + Point(0., -availableScroll),
+			Point(safeLeft, safeTopLeft - availableScroll),
 			"Missions available here:",
 			available.size(),
 			true);
@@ -368,7 +373,7 @@ void MissionPanel::Draw()
 	}
 
 	pos = DrawPanel(
-		Screen::TopRight() + Point(-SIDE_WIDTH, -acceptedScroll),
+		Point(safeRight - SIDE_WIDTH, safeTopRight - acceptedScroll),
 		"Your current missions:",
 		AcceptedVisible());
 	DrawList(accepted, pos, acceptedIt);
@@ -543,41 +548,60 @@ bool MissionPanel::Click(int x, int y, MouseButton button, int clicks)
 
 	dragSide = 0;
 
-	if(x > Screen::Right() - 80 && y > Screen::Bottom() - 50)
-		return DoKey('p');
+	const double safeLeft = Screen::SafeLeftEdge();
+	const double safeRight = Screen::SafeRightEdge();
+	const double safeTopLeft = Screen::SafeTopEdge();
+	const double safeTopRight = Screen::SafeTopRightEdge();
 
-	if(x < Screen::Left() + SIDE_WIDTH)
+	if(x >= Screen::Left() && x < safeLeft + SIDE_WIDTH)
 	{
-		// Panel header
-		if(y + static_cast<int>(availableScroll) < Screen::Top() + 30)
+		// Panel header (generous touch height for sorter buttons)
+		if(y + static_cast<int>(availableScroll) < safeTopLeft + 34)
 		{
 			dragSide = -1;
-			if(y + static_cast<int>(availableScroll) < Screen::Top() + 10)
-			{
-				// empty space
+			if(y + static_cast<int>(availableScroll) < safeTopLeft + 6)
 				return false;
-			}
-			// Sorter buttons
-			else if(hoverSort >= 0)
+			int sortIdx = -1;
+			if(x >= safeLeft + SIDE_WIDTH - 134 && x <= safeLeft + SIDE_WIDTH - 4)
+				sortIdx = clamp(static_cast<int>((x - (safeLeft + SIDE_WIDTH - 134)) / 32.), 0, 3);
+			if(sortIdx < 0)
+				sortIdx = hoverSort;
+			if(sortIdx >= 0)
 			{
-				if(hoverSort == 0)
+				if(sortIdx == 0)
 					player.ToggleSortSeparateDeadline();
-				else if(hoverSort == 1)
+				else if(sortIdx == 1)
 					player.ToggleSortSeparatePossible();
-				else if(hoverSort == 2)
+				else if(sortIdx == 2)
 				{
 					player.NextAvailableSortType();
 					tooltip.Clear();
 				}
-				else if(hoverSort == 3)
+				else if(sortIdx == 3)
 					player.ToggleSortAscending();
 				UI::PlaySound(UI::UISound::NORMAL);
 				return true;
 			}
 			return false;
 		}
-		// Available missions
-		unsigned index = max(0, (y + static_cast<int>(availableScroll) - 36 - Screen::Top()) / 20);
+		// Available missions (compensate for the 8px separator gap just like DrawList)
+		double rowY = safeTopLeft + 36. - availableScroll;
+		bool separated = false;
+		unsigned index = 0;
+		for(auto it = available.begin(); it != available.end(); ++it, ++index)
+		{
+			if(!it->IsVisible())
+				continue;
+			if(!separated && ((player.ShouldSortSeparateDeadline() && it->Deadline())
+				|| (player.ShouldSortSeparatePossible() && !it->CanAccept(player))))
+			{
+				rowY += 8.;
+				separated = true;
+			}
+			if(y >= rowY && y < rowY + 20.)
+				break;
+			rowY += 20.;
+		}
 		if(index < available.size())
 		{
 			const auto lastAvailableIt = availableIt;
@@ -595,10 +619,10 @@ bool MissionPanel::Click(int x, int y, MouseButton button, int clicks)
 			return true;
 		}
 	}
-	else if(x >= Screen::Right() - SIDE_WIDTH)
+	else if(x >= safeRight - SIDE_WIDTH && x <= Screen::Right())
 	{
 		// Accepted missions
-		int index = max(0, (y + static_cast<int>(acceptedScroll) - 36 - Screen::Top()) / 20);
+		int index = max(0, static_cast<int>((y + acceptedScroll - 36. - safeTopRight) / 20.));
 		if(index < AcceptedVisible())
 		{
 			const auto lastAcceptedIt = acceptedIt;
@@ -737,26 +761,31 @@ bool MissionPanel::Hover(int x, int y)
 	dragSide = 0;
 	int oldSort = hoverSort;
 	hoverSort = -1;
-	unsigned index = max(0, (y + static_cast<int>(availableScroll) - 36 - Screen::Top()) / 20);
-	if(x < Screen::Left() + SIDE_WIDTH)
+	const double safeLeft = Screen::SafeLeftEdge();
+	const double safeRight = Screen::SafeRightEdge();
+	const double safeTopLeft = Screen::SafeTopEdge();
+	const double safeTopRight = Screen::SafeTopRightEdge();
+	if(x >= Screen::Left() && x < safeLeft + SIDE_WIDTH)
 	{
-		if(index < available.size())
-		{
+		int availIndex = max(0, static_cast<int>((y + availableScroll - 36. - safeTopLeft) / 20.));
+		if(availIndex < static_cast<int>(available.size()))
 			dragSide = -1;
 
-			// Hovering over sort buttons
-			if(y + static_cast<int>(availableScroll) < Screen::Top() + 30 && y >= Screen::Top() + 10
-				&& x >= Screen::Left() + SIDE_WIDTH - 110)
-			{
-				hoverSort = (x - Screen::Left() - SIDE_WIDTH + 110) / 30;
-				if(hoverSort > 3)
-					hoverSort = -1;
-			}
+		// Hovering over sort buttons (4th arrow no longer clipped)
+		if(y + availableScroll < safeTopLeft + 34. && y >= safeTopLeft + 6.
+			&& x >= safeLeft + SIDE_WIDTH - 134. && x <= safeLeft + SIDE_WIDTH - 4.)
+		{
+			dragSide = -1;
+			hoverSort = static_cast<int>((x - (safeLeft + SIDE_WIDTH - 134.)) / 32.);
+			if(hoverSort > 3)
+				hoverSort = -1;
 		}
 	}
-	else if(x >= Screen::Right() - SIDE_WIDTH)
+	else if(x >= safeRight - SIDE_WIDTH && x <= Screen::Right())
 	{
-		if(static_cast<int>(index) < AcceptedVisible())
+		// Fix: use acceptedScroll and safeTopRight for right list.
+		int acceptedIndex = max(0, static_cast<int>((y + acceptedScroll - 36. - safeTopRight) / 20.));
+		if(acceptedIndex < AcceptedVisible())
 			dragSide = 1;
 	}
 
@@ -1019,20 +1048,20 @@ Point MissionPanel::DrawPanel(Point pos, const string &label, int entries, bool 
 	const Sprite *arrow[2] = {
 			SpriteSet::Get("ui/sort descending"), SpriteSet::Get("ui/sort ascending") };
 
-	// Draw Sorting Columns
+	// Draw Sorting Columns (shifted left with 32px pitch so 4th arrow is fully inside panel & thumb-friendly)
 	if(entries && sorter)
 	{
-		SpriteShader::Draw(arrow[player.ShouldSortAscending()], pos + Point(SIDE_WIDTH - 15., 7.5));
+		SpriteShader::Draw(arrow[player.ShouldSortAscending()], pos + Point(SIDE_WIDTH - 32., 7.5));
 
-		SpriteShader::Draw(sortIcon[player.GetAvailableSortType()], pos + Point(SIDE_WIDTH - 45., 7.5));
+		SpriteShader::Draw(sortIcon[player.GetAvailableSortType()], pos + Point(SIDE_WIDTH - 64., 7.5));
 
-		SpriteShader::Draw(acceptable[player.ShouldSortSeparatePossible()], pos + Point(SIDE_WIDTH - 75., 7.5));
+		SpriteShader::Draw(acceptable[player.ShouldSortSeparatePossible()], pos + Point(SIDE_WIDTH - 96., 7.5));
 
-		SpriteShader::Draw(rush[player.ShouldSortSeparateDeadline()], pos + Point(SIDE_WIDTH - 105., 7.5));
+		SpriteShader::Draw(rush[player.ShouldSortSeparateDeadline()], pos + Point(SIDE_WIDTH - 128., 7.5));
 
 		if(hoverSort >= 0)
 		{
-			Rectangle zone = Rectangle(pos + Point(SIDE_WIDTH - 105. + 30 * hoverSort, 7.5), Point(22., 16.));
+			Rectangle zone = Rectangle(pos + Point(SIDE_WIDTH - 128. + 32 * hoverSort, 7.5), Point(28., 24.));
 			tooltip.SetZone(zone);
 			FillShader::Fill(zone, highlight);
 		}
@@ -1063,6 +1092,9 @@ Point MissionPanel::DrawList(const list<Mission> &missionList, Point pos, const 
 	const Sprite *fast = SpriteSet::Get("ui/fast forward");
 	bool separated = false;
 
+	const double safeTop = Screen::SafeTopEdge();
+	const double safeBottom = Screen::SafeBottomEdge();
+
 	for(auto it = missionList.begin(); it != missionList.end(); ++it)
 	{
 		if(!it->IsVisible())
@@ -1076,6 +1108,8 @@ Point MissionPanel::DrawList(const list<Mission> &missionList, Point pos, const 
 			pos.Y() += 8.;
 			separated = true;
 		}
+		if(pos.Y() < safeTop - 20. || pos.Y() > safeBottom - 16.)
+			continue;
 
 		bool isSelected = it == selectIt;
 		if(isSelected)

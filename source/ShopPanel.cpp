@@ -236,7 +236,7 @@ void ShopPanel::Draw()
 	const Point findCenter(sidebarRight - SIDE_WIDTH - 28., Screen::Bottom() - Screen::SafeBottom() - 24.);
 	const Sprite *findIcon = SpriteSet::Get(hoverButton == 'f' ? "ui/find selected" : "ui/find unselected");
 	SpriteShader::Draw(findIcon, findCenter);
-	buttonZones.emplace_back(Rectangle(findCenter, {max<double>(findIcon->Width(), 36.), max<double>(findIcon->Height(), 36.)}), 'f');
+	buttonZones.emplace_back(Rectangle(findCenter, {max<double>(findIcon->Width(), 48.), max<double>(findIcon->Height(), 48.)}), 'f');
 	static const string FIND = "_Find";
 
 	shipInfo.DrawTooltips();
@@ -1147,7 +1147,8 @@ void ShopPanel::DrawShipsSidebar()
 			const bool inClip = point.Y() + ICON_TILE / 2. > clipTop && point.Y() - ICON_TILE / 2. < clipBottom;
 			if(inClip)
 			{
-				shipZones.emplace_back(point, Point(ICON_TILE/2.0, ICON_TILE/2.0), ship.get());
+				// Fix: ClickZone takes full dimensions (ICON_TILE x ICON_TILE), not half.
+				shipZones.emplace_back(point, Point(ICON_TILE, ICON_TILE), ship.get());
 
 				if(mouse.Y() >= clipTop && mouse.Y() < clipBottom && shipZones.back().Contains(mouse))
 				{
@@ -1225,7 +1226,7 @@ void ShopPanel::DrawDetailsSidebar()
 		Point(INFOBAR_WIDTH - 1., Screen::Height()),
 		activePane == ShopPane::Info ? backSelected : back);
 
-	const double safeTop = Screen::CapsuleAvoidTop();
+	const double safeTop = Screen::SafeTop();
 	const double safeBottom = Screen::SafeBottom();
 	const double clipTop = Screen::Top() + safeTop;
 	const double clipBottom = Screen::Bottom() - safeBottom - 4.;
@@ -1357,15 +1358,18 @@ void ShopPanel::DrawMain()
 	// bottom of the screen? (Also leave space for the "key" at the bottom,
 	// and a small (10px) amount of space between the last item and the bottom
 	// of the screen.)
-	mainScroll.SetDisplaySize(Screen::Height());
-	mainScroll.SetMaxValue(max(0., nextY + mainScroll.AnimatedValue() - Screen::Height() / 2 - TILE_SIZE / 2 +
-		VisibilityCheckboxesSize() + 10.) + Screen::Height());
+	const double safeTop = Screen::SafeTop();
+	const double safeBottom = Screen::SafeBottom();
+	const double safeHeight = Screen::SafeHeight();
+	mainScroll.SetDisplaySize(safeHeight);
+	mainScroll.SetMaxValue(max(0., nextY + mainScroll.AnimatedValue() - (Screen::Bottom() - safeBottom) - TILE_SIZE / 2 +
+		VisibilityCheckboxesSize() + 10.) + safeHeight);
 
 	if(mainScroll.Scrollable())
 	{
 		double scrollbarX = Screen::Right() - Screen::SafeRight() - 7 - SIDE_WIDTH;
-		Point top(scrollbarX, Screen::Top() + 10.);
-		Point bottom(scrollbarX, Screen::Bottom() - 10.);
+		Point top(scrollbarX, Screen::Top() + safeTop + 10.);
+		Point bottom(scrollbarX, Screen::Bottom() - safeBottom - 10.);
 
 		mainScrollbar.SyncDraw(mainScroll, top, bottom);
 	}
@@ -1580,12 +1584,12 @@ void ShopPanel::MainAutoScroll(const vector<Zone>::const_iterator &selected)
 {
 	int tileSize = TileSize();
 	int topY = selected->Top();
-	int offTop = topY + Screen::Bottom();
+	int offTop = topY - Screen::SafeTopEdge();
 	if(offTop < 0)
 		mainScroll += offTop;
 	else
 	{
-		int offBottom = topY + tileSize - Screen::Bottom();
+		int offBottom = topY + tileSize - Screen::SafeBottomEdge();
 		// If the selected item is far enough to the left to overlap with the key,
 		// scroll it past the key.
 		optional<Rectangle> key = KeyArea();

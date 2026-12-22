@@ -1515,7 +1515,7 @@ void PreferencesPanel::DrawPlugins()
 		bool displayed = table.GetPoint().Y() > pluginListClip->Top() - 20 &&
 			table.GetPoint().Y() < pluginListClip->Bottom() - table.GetRowBounds().Height() + 20;
 		if(displayed)
-			AddZone(zoneBounds, [&]() { PluginManager::TogglePlugin(plugin.name); });
+			AddZone(zoneBounds, [name = plugin.name]() { PluginManager::TogglePlugin(name); });
 		if(isSelected)
 			table.Draw(CjkDisplay::Label(plugin.name), bright);
 		else

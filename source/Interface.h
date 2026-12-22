@@ -134,6 +134,7 @@ private:
 		std::string visibleIf;
 		std::string activeIf;
 		float radius = 0;
+		bool ignoreSafeArea = false;
 	};
 
 	// This class handles "sprite", "image", and "outline" elements.
@@ -337,5 +338,5 @@ private:
 	std::map<std::string, Element> points;
 	std::map<std::string, double> values;
 	std::map<std::string, std::vector<double>> lists;
-	bool applySafeArea = false;
+	bool applySafeArea = true;
 };

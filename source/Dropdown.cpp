@@ -199,7 +199,7 @@ int Dropdown::IdxFromPoint(int x, int y) const
 	Point bgSize{Position().Width(), Position().Height() * options.size()};
 	// If the Dropdown is too close to the bottom, then display the DroppedPanel
 	// above the Dropdown instead of below it.
-	bool isDrawnDown = (Position().Bottom() + bgSize.Y() <= Screen::Bottom());
+	bool isDrawnDown = (Position().Bottom() + bgSize.Y() <= Screen::SafeBottomEdge());
 
 	const Rectangle optRect = isDrawnDown
 		? Rectangle::FromCorner({Position().Left(), Position().Bottom()}, bgSize)
@@ -239,7 +239,7 @@ void Dropdown::DroppedPanel::Draw()
 	Point bgSize{dd->Position().Width(), dd->Position().Height() * dd->options.size()};
 	// If the Dropdown is close to the bottom of the screen, then draw the
 	// DroppedPanel above the Dropdown instead of below it.
-	bool isDrawnDown = (dd->Position().Bottom() + bgSize.Y() <= Screen::Bottom());
+	bool isDrawnDown = (dd->Position().Bottom() + bgSize.Y() <= Screen::SafeBottomEdge());
 
 	const Rectangle bgRect = isDrawnDown
 		? Rectangle::FromCorner({dd->Position().Left(), dd->Position().Bottom()}, bgSize)

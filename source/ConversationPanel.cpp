@@ -557,6 +557,7 @@ void ConversationPanel::Draw()
 	else
 	{
 		string label = "0:";
+		touchChoiceZones.clear();
 		int index = 0;
 		for(const auto &it : choices)
 		{
@@ -567,14 +568,18 @@ void ConversationPanel::Draw()
 			Point center = point + paragraph.Center();
 			Point size(WIDTH, paragraph.Height());
 
-			auto zone = Rectangle::FromCorner(point, size);
+			auto zone = Rectangle::FromCorner(point - Point(15., 0.), size + Point(30., 0.));
 			// If the mouse is hovering over this choice then we need to highlight it.
 			if(isHovering && zone.Contains(hoverPoint))
 				choice = index;
 
 			if(index == choice)
-				FillShader::Fill(center + Point(-5, 0), size + Point(30, 0), selectionColor);
-			AddZone(zone, [this, index](){ this->ClickChoice(index); });
+				FillShader::Fill(zone.Center(), zone.Dimensions(), selectionColor);
+			// Choices on touch are handled by FingerDown/Move/Up so dragging over a choice scrolls cleanly.
+			if(!InputMode::IsTouch())
+				AddZone(zone, [this, index](){ this->ClickChoice(index); });
+			else
+				touchChoiceZones.emplace_back(zone, index);
 
 			font.Draw(label, point + Point(-15, 0), dim);
 			point = paragraph.Draw(point, conversation.ChoiceIsActive(node, MapChoice(index)) ? bright : dim);
@@ -845,6 +850,60 @@ bool ConversationPanel::Click(int x, int y, MouseButton button, int clicks)
 {
 	// Returning true here, so that drag will get called
 	return true;
+}
+
+
+
+bool ConversationPanel::FingerDown(int x, int y, int fid)
+{
+	if(!InputMode::IsTouch())
+		return false;
+	const Point pt(x, y);
+	for(const auto &[rect, index] : touchChoiceZones)
+	{
+		if(rect.Contains(pt))
+		{
+			choiceFingerId = fid;
+			pendingTouchChoice = index;
+			choiceFingerStart = pt;
+			choiceFingerDragged = false;
+			choice = index;
+			return false; // Let Panel::DoFingerDown still start panelFingerId for Drag!
+		}
+	}
+	return false;
+}
+
+
+
+bool ConversationPanel::FingerMove(int x, int y, int fid)
+{
+	if(fid == choiceFingerId)
+	{
+		if(Point(x, y).Distance(choiceFingerStart) > 10.)
+			choiceFingerDragged = true;
+	}
+	return false;
+}
+
+
+
+bool ConversationPanel::FingerUp(int x, int y, int fid)
+{
+	if(fid == choiceFingerId)
+	{
+		const int idx = pendingTouchChoice;
+		const bool dragged = choiceFingerDragged;
+		choiceFingerId = -1;
+		pendingTouchChoice = -1;
+		choiceFingerDragged = false;
+		if(!dragged && idx >= 0)
+		{
+			ClickChoice(idx);
+			return true;
+		}
+	}
+	return false;
 }
 
 

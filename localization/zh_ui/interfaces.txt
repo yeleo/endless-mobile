@@ -2939,61 +2939,61 @@ interface "map buttons" bottom right
 interface "map buttons (small screen)" bottom right
 	active
 	sprite "ui/dialog cancel"
-		from -350 -50 to -260 0
+		from -408 -50 to -318 0
 	button n "星图档案[_n]"
-		from -350 -40 to -260 -10
+		from -404 -46 to -322 -4
 
 	active if "!is shipyards"
 	sprite "ui/wide button"
-		from -270 -40 to -160 -90
+		from -312 -96 to -202 -50
 	button s "造船厂[_S]"
-		from -260 -50 to -170 -80
+		from -308 -92 to -206 -54
 
 	active if "!is outfitters"
 	sprite "ui/wide button"
-		from -270 -50 to -160 0
+		from -312 -50 to -202 0
 	button o "整备库[_O]"
-		from -260 -40 to -170 -10
+		from -308 -46 to -206 -4
 
 	active if "!is missions"
 	sprite "ui/dialog cancel"
-		from -170 -30 to -80 -180
+		from -196 -144 to -106 -98
 	button i "任务[_I]"
-		from -160 -60 to -90 -150
+		from -192 -140 to -110 -102
 
 	active if "!is ports"
 	sprite "ui/dialog cancel"
-		from -170 -50 to -80 0
+		from -196 -50 to -106 0
 	button p "星港[_P]"
-		from -160 -40 to -90 -10
+		from -192 -46 to -110 -4
 
 	active if "!is stars"
 	sprite "ui/dialog cancel"
-		from -170 -40 to -80 -90
+		from -196 -96 to -106 -50
 	button t "恒星[_T]"
-		from -160 -80 to -90 -50
+		from -192 -92 to -110 -54
 
 	active
 	sprite "ui/dialog cancel"
-		from -90 -50 to 0 0
+		from -100 -50 to 0 0
 	button d "完成[_D]"
-		from -80 -40 to -10 -10
+		from -96 -46 to -4 -4
 
 	active
 	sprite "ui/dialog cancel"
-		from 0 -40 to -90 -90
+		from -100 -96 to 0 -50
 	button f "检索[_f]"
-		from -80 -80 to -10 -50
+		from -96 -92 to -4 -54
 
 	sprite "ui/zoom"
-		from 0 -80 to -90 -130
+		from -100 -148 to 0 -98
 	active if "!max zoom"
 	button + "+"
-		from -10 -90 to -40 -120
+		from -48 -146 to -4 -100
 		size 18
 	active if "!min zoom"
 	button - "-"
-		from -50 -90 to -80 -120
+		from -96 -146 to -52 -100
 		size 18
 
 
@@ -3001,25 +3001,25 @@ interface "map buttons (small screen)" bottom right
 interface "map buttons (simplified)" bottom right
 	active
 	sprite "ui/dialog cancel"
-		from -90 -50 to 0 0
+		from -100 -50 to 0 0
 	button d "完成[_D]"
-		from -80 -40 to -10 -10
-	
+		from -96 -46 to -4 -4
+
 	active
 	sprite "ui/dialog cancel"
-		from 0 -40 to -90 -90
+		from -100 -96 to 0 -50
 	button f "检索[_f]"
-		from -80 -80 to -10 -50
+		from -96 -92 to -4 -54
 
 	sprite "ui/zoom"
-		from 0 -80 to -90 -130
+		from -100 -148 to 0 -98
 	active if "!max zoom"
 	button + "+"
-		from -10 -90 to -40 -120
+		from -48 -146 to -4 -100
 		size 18
 	active if "!min zoom"
 	button - "-"
-		from -50 -90 to -80 -120
+		from -96 -146 to -52 -100
 		size 18
 
 
@@ -3293,6 +3293,7 @@ interface "message log"
 	button d ""
 		from 570 0 top left
 		to 0 0 bottom right
+		ignore safe area
 	button "A" ""
 		center 710 -30 bottom left
 		dimensions 200 60
@@ -3300,26 +3301,26 @@ interface "message log"
 		center 710 -30 bottom left
 	visible if "!important messages only"
 	sprite "ui/unchecked"
-		center 640 -30 bottom left
+		center 640 -26 bottom left
 	visible if "important messages only"
 	sprite "ui/checked"
-		center 640 -30 bottom left
+		center 640 -26 bottom left
 	visible
 	active if "important messages only"
 	button i ""
-		center 706 -30 bottom left
+		center 706 -26 bottom left
 		dimensions 142 40
 	"wrapped label" "隐藏次要讯息[_i]"
-		center 714 -30 bottom left
+		center 714 -26 bottom left
 		width 130
 		color active
 		inactive medium
 	sprite "ui/dialog cancel"
-		center 654 -80 bottom left
+		center 620 -82 bottom left
 	active if "!empty"
 	button c "清空[_C]"
-		center 654 -80 bottom left
-		dimensions 70 30
+		center 620 -82 bottom left
+		dimensions 76 36
 
 	visible if "empty"
 	label "（通信日志暂无记录。）"
@@ -3329,11 +3330,11 @@ interface "message log"
 	visible
 	active
 	uirect
-		center 704 -80 bottom left
-		dimensions 172 40
+		center 748 -82 bottom left
+		dimensions 156 42
 	button "View message log" "关闭"
-		center 704 -80 bottom left
-		dimensions 172 40
+		center 748 -82 bottom left
+		dimensions 156 42
 
 
 
@@ -3480,91 +3481,91 @@ interface "map: sales key"
 interface "main buttons" bottom right
 	active
 	sprite "ui/round_button_bg"
-		center -40 -40
-		dimensions 60 60
+		center -56 -40
+		dimensions 68 68
 	sprite "ui/icon_map"
-		center -40 -40
-		dimensions 50 50
+		center -56 -40
+		dimensions 56 56
 	button "View star map"
-		center -40 -40
-		radius 25
+		center -56 -40
+		radius 30
 
 	active
 	sprite "ui/round_button_bg"
-		center -110 -40
-		dimensions 60 60
+		center -132 -44
+		dimensions 68 68
 	sprite "ui/icon_jump"
-		center -110 -40
-		dimensions 50 50
+		center -132 -44
+		dimensions 56 56
 	button "Initiate hyperspace jump"
-		center -110 -40
-		radius 25
+		center -132 -44
+		radius 30
 
 	visible if "can deploy"
 	sprite "ui/round_button_bg"
-		center -180 -40
-		dimensions 60 60
+		center -218 -116
+		dimensions 62 62
 	sprite "ui/icon_deploy"
-		center -180 -40
-		dimensions 50 50
+		center -218 -116
+		dimensions 52 52
 	button "Deploy / recall fighters"
-		center -180 -40
-		radius 25
+		center -218 -116
+		radius 28
 
 	visible if "can recall"
 	sprite "ui/round_button_bg"
-		center -180 -40
-		dimensions 60 60
+		center -218 -116
+		dimensions 62 62
 	sprite "ui/icon_recall"
-		center -180 -40
-		dimensions 50 50
+		center -218 -116
+		dimensions 52 52
 	button "Deploy / recall fighters"
-		center -180 -40
-		radius 25
+		center -218 -116
+		radius 28
 
 	visible if "has secondary"
 	active if "secondary selected"
 	sprite "ui/round_button_bg"
-		center -155 -110
-		dimensions 60 60
+		center -142 -120
+		dimensions 68 68
 	sprite "ui/icon_secondary"
-		center -155 -110
-		dimensions 50 50
+		center -142 -120
+		dimensions 56 56
 	button "Fire secondary weapon"
-		center -155 -110
-		radius 25
+		center -142 -120
+		radius 30
 	# The engine will draw the secondary weapons list here.
 	box "ammo"
-		from -200 -145 to -110 -300
+		from -216 -160 to -126 -246
 
 
 	visible
 	sprite "ui/round_button_bg"
-		center -75 -110
-		dimensions 80 80
+		center -54 -120
+		dimensions 88 88
 	sprite "ui/icon_fire"
-		center -75 -110
-		dimensions 64 64
+		center -54 -120
+		dimensions 72 72
 	visible if "!can attack"
 	button "Fire primary weapon"
-		center -75 -110
+		center -54 -120
 		radius 40
 	visible if "can attack"
 	button "Fire primary weapon"
-		center -75 -110
+		center -54 -120
 		radius 40
 		command "Fleet: Fight my target"
 
 	visible
 	sprite "ui/round_button_bg"
-		center -240 -30
-		dimensions 50 50
+		center -208 -44
+		dimensions 62 62
 	sprite "ui/icon_menu"
-		center -240 -30
-		dimensions 44 44
+		center -208 -44
+		dimensions 52 52
 	radial
-		center -240 -30
-		radius 22
+		center -208 -44
+		radius 28
 		selection_angles -1.5 1.5
 		selection_radius 185
 
@@ -3585,37 +3586,37 @@ interface "main buttons" bottom right
 
 	visible if "can scan"
 	sprite "ui/round_button_bg"
-		center -240 -86
-		dimensions 50 50
+		center -284 -44
+		dimensions 62 62
 	sprite "ui/icon_scan"
-		center -240 -86
-		dimensions 40 40
+		center -284 -44
+		dimensions 50 50
 	button "Scan selected ship"
-		center -240 -86
-		radius 22
+		center -284 -44
+		radius 28
 
 
 	visible if "can cloak"
 	sprite "ui/round_button_bg"
-		center -296 -86
-		dimensions 50 50
+		center -288 -112
+		dimensions 62 62
 	sprite "ui/icon_cloak"
-		center -296 -86
-		dimensions 40 40
+		center -288 -112
+		dimensions 50 50
 	button "Toggle cloaking device"
-		center -296 -86
-		radius 22
+		center -288 -112
+		radius 28
 
 	visible if "has fleet"
 	sprite "ui/round_button_bg"
-		center -296 -30
-		dimensions 50 50
+		center -354 -44
+		dimensions 62 62
 	sprite "ui/icon_fleet"
-		center -296 -30
-		dimensions 40 40
+		center -354 -44
+		dimensions 50 50
 	radial
-		center -296 -30
-		radius 22
+		center -354 -44
+		radius 28
 		selection_angles -1.5 1.1
 		selection_radius 150
 
@@ -3633,15 +3634,15 @@ interface "main buttons" bottom right
 	active
 	anchor top left
 	button "Select next ship"
-		center 75 315
-		radius 80
+		center 62 258
+		radius 62
 
 	# Overlayed on the navigational panel, which displays something like
 	# "Can land on: Earth"
 	visible
 	active
 	button "Land on planet / station"
-		from 224 0 to 404 60
+		from 206 0 to 396 60
 
 	# hidden button in top-left corner that turns on fast-forwarding
 	visible
@@ -3655,11 +3656,11 @@ interface "main buttons" bottom right
 	anchor bottom left
 	active if "onscreen joystick"
 	box "onscreen joystick"
-		center 128 -128
-		dimensions 192 192
+		center 96 -96
+		dimensions 164 164
 
 	# This button doesn't do anything. It is here to swallow any clicks on the
 	# onscreen joystick, in case some of these controls overlap
 	button ^ ""
-		center 128 -128
-		radius 96
+		center 96 -96
+		radius 82

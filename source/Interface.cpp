@@ -47,6 +47,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 using namespace std;
 
 namespace {
+	bool IsIgnoreSafeArea(const DataNode &node)
+	{
+		return (node.Size() >= 1 && node.Token(0) == "ignore safe area")
+			|| (node.Size() >= 3 && node.Token(0) == "ignore" && node.Token(1) == "safe" && node.Token(2) == "area");
+	}
+
 	bool gSafeAreaActive = false;
 
 	struct SafeAreaScope {
@@ -113,9 +119,6 @@ void Interface::Load(const DataNode &node)
 	if(node.Size() < 2)
 		return;
 
-	if(node.Token(1) == "hud" || node.Token(1) == "main buttons")
-		applySafeArea = true;
-
 	// First, figure out the anchor point of this interface.
 	Point anchor = ParseAlignment(node, 2);
 
@@ -126,7 +129,9 @@ void Interface::Load(const DataNode &node)
 	{
 		const string &key = child.Token(0);
 		bool hasValue = child.Size() >= 2;
-		if(key == "anchor")
+		if(IsIgnoreSafeArea(child))
+			applySafeArea = false;
+		else if(key == "anchor")
 			anchor = ParseAlignment(child);
 		else if(key == "value" && child.Size() >= 3)
 			values[child.Token(1)] = child.Value(2);
@@ -278,8 +283,8 @@ Point Interface::AnchoredPoint::Get() const
 			p.X() += Screen::SafeLeft();
 		if(anchor.X() > 0.)
 			p.X() -= Screen::SafeRight();
-		if(anchor.X() > 0. && anchor.Y() < 0.)
-			p.Y() += Screen::CapsuleAvoidTop();
+		if(anchor.Y() < 0.)
+			p.Y() += (anchor.X() > 0. ? max(Screen::SafeTop(), Screen::CapsuleAvoidTop()) : Screen::SafeTop());
 		if(anchor.Y() > 0.)
 			p.Y() -= Screen::SafeBottom();
 	}
@@ -379,6 +384,8 @@ void Interface::Element::Load(const DataNode &node, const Point &globalAnchor)
 			toPoint = Point(child.Value(1), child.Value(2));
 			hasTo = true;
 		}
+		else if(IsIgnoreSafeArea(child))
+			ignoreSafeArea = true;
 		else if(key == "pad" && child.Size() >= 3)
 		{
 			// Add this much padding when aligning the object within its bounding box.
@@ -415,6 +422,7 @@ void Interface::Element::Draw(const Information &info, Panel *panel) const
 	if(!info.HasCondition(visibleIf))
 		return;
 
+	SafeAreaScope scope(ignoreSafeArea ? false : gSafeAreaActive);
 	// Get the bounding box of this element, relative to the anchor point.
 	Rectangle box = (info.HasCustomRegion() ? Bounds(info) : Bounds());
 	// Check if this element is active.
@@ -929,8 +937,32 @@ void Interface::BarElement::Draw(const Rectangle &rect, const Information &info,
 		Point unit = dimensions.Unit();
 
 		// We will have (segments - 1) gaps between the segments.
-		double empty = segments ? (width / length) : 0.;
-		double filled = segments ? (1. - empty * (segments - 1.)) / segments : 1.;
+		// Clamp/disable segmentation if thick bars would collapse segments to zero or dots.
+		double effectiveSegments = segments;
+		bool useFlatSegments = false;
+		if(effectiveSegments > 0.)
+		{
+			if(width >= 3.f)
+			{
+				double gap = min(3., width * 0.6);
+				double emptyCheck = gap / max(1., length);
+				double filledCheck = (1. - emptyCheck * (effectiveSegments - 1.)) / effectiveSegments;
+				if(filledCheck * length < 4.)
+					effectiveSegments = 0.;
+				else
+					useFlatSegments = true;
+			}
+			else
+			{
+				double emptyCheck = width / max(1., length);
+				double filledCheck = (1. - emptyCheck * (effectiveSegments - 1.)) / effectiveSegments;
+				if(filledCheck * length <= 2. * width)
+					effectiveSegments = 0.;
+			}
+		}
+
+		double empty = effectiveSegments ? ((useFlatSegments ? min(3., width * 0.6) : width) / max(1., length)) : 0.;
+		double filled = effectiveSegments ? (1. - empty * (effectiveSegments - 1.)) / effectiveSegments : 1.;
 
 		// Draw segments until we've drawn the desired length.
 		double v = 0.;
@@ -944,13 +976,18 @@ void Interface::BarElement::Draw(const Rectangle &rect, const Information &info,
 			Color nToColor = Color::Combine(1 - lim, *fromColor, lim, *toColor);
 			v += empty;
 
-			// Rounded lines have a bit of padding, so account for that here.
-			float d = (to - from).Length() / 2.;
-			float twidth = d < width ? width * d / 2. : width;
-			from += unit * twidth;
-			to -= unit * twidth;
+			if(useFlatSegments)
+				LineShader::DrawGradient(from, to, width * 2.f, nFromColor, nToColor, false);
+			else
+			{
+				// Rounded lines have a bit of padding, so account for that here.
+				float d = (to - from).Length() / 2.;
+				float twidth = d < width ? width * d / 2. : width;
+				from += unit * twidth;
+				to -= unit * twidth;
 
-			LineShader::DrawGradient(from, to, twidth, nFromColor, nToColor);
+				LineShader::DrawGradient(from, to, twidth, nFromColor, nToColor);
+			}
 		}
 	}
 }

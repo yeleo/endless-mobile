@@ -24,6 +24,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "shader/BatchDrawList.h"
 #include "CargoHold.h"
 #include "DialogPanel.h"
+#include "shader/FillShader.h"
 #include "text/DisplayText.h"
 #include "Fleet.h"
 #include "shader/FogShader.h"
@@ -387,8 +388,20 @@ void MapPanel::DrawOrbits()
 
 	planets.clear();
 	const Sprite *orbitSprite = SpriteSet::Get("ui/orbits and key");
-	SpriteShader::Draw(orbitSprite, Screen::TopRight() + .5 * Point(-orbitSprite->Width(), orbitSprite->Height()));
-	Point orbitCenter = Screen::TopRight() + Point(-120., 160.);
+	const double safeRight = Screen::SafeRightEdge();
+	const double safeTopRight = Screen::SafeTopRightEdge();
+	const bool compactRight = (Screen::SafeBottomEdge() - safeTopRight < 490.);
+	if(!compactRight)
+		SpriteShader::Draw(orbitSprite, Point(safeRight, safeTopRight) + .5 * Point(-orbitSprite->Width(), orbitSprite->Height()));
+	else
+	{
+		// Keep a clean dark metallic panel matching upstream without overflowing into bottom map buttons.
+		const double panelH = 304.;
+		const double panelW = orbitSprite->Width();
+		const Color &bg = *GameData::Colors().Get("map side panel background");
+		FillShader::Fill(Point(safeRight - .5 * panelW, safeTopRight + .5 * panelH), Point(panelW, panelH), bg);
+	}
+	Point orbitCenter = Point(safeRight - 120., safeTopRight + (compactRight ? 114. : 160.));
 
 	if(!player.CanView(*selectedSystem))
 		return;
@@ -408,12 +421,13 @@ void MapPanel::DrawOrbits()
 		}
 		maxDistance = max(maxDistance, distance);
 	}
-	// 2400 -> 120.
+	// 2400 -> 120 (or 78 on compact landscape so orbits clear the compact legend).
 	scale = .03;
 	maxDistance *= scale;
 
-	if(maxDistance > 115.)
-		scale *= 115. / maxDistance;
+	const double maxOrbitR = compactRight ? 78. : 115.;
+	if(maxDistance > maxOrbitR)
+		scale *= maxOrbitR / maxDistance;
 
 	// Draw the orbits.
 	static const Color habitColor[7] = {
@@ -504,7 +518,7 @@ void MapPanel::DrawOrbits()
 
 	// Draw the name of the selected planet.
 	const string name = selectedPlanet ? CjkDisplay::ObjectLabel("planet", selectedPlanet->DisplayName()) : CjkDisplay::ObjectLabel("system", selectedSystem->DisplayName());
-	Point namePos(Screen::Right() - 190., Screen::Top() + 7.);
+	Point namePos(safeRight - 190., safeTopRight + 7.);
 	font.Draw({name, {180, Alignment::CENTER, Truncate::BACK}},
 		namePos, *GameData::Colors().Get("medium"));
 }
@@ -517,7 +531,9 @@ void MapPanel::DrawKey() const
 	const Color &medium = *GameData::Colors().Get("medium");
 	const Font &font = FontSet::Get(14);
 
-	Point pos = Screen::TopRight() + Point(-130., 310.);
+	const bool compactRight = (Screen::SafeBottomEdge() - Screen::SafeTopRightEdge() < 490.);
+	const double rowStep = compactRight ? 15. : 20.;
+	Point pos(Screen::SafeRightEdge() - 130., Screen::SafeTopRightEdge() + (compactRight ? 202. : 310.));
 	Point headerOff(-5., -.5 * font.Height());
 	Point textOff(10., -.5 * font.Height());
 
@@ -534,7 +550,7 @@ void MapPanel::DrawKey() const
 	};
 	const string &header = HEADER[-min(0, max(-8, commodity))];
 	font.Draw(header, pos + headerOff, medium);
-	pos.Y() += 20.;
+	pos.Y() += rowStep;
 
 	if(commodity >= 0)
 	{
@@ -550,7 +566,7 @@ void MapPanel::DrawKey() const
 			RingShader::Draw(pos, OUTER, INNER, MapColor(i * (2. / 3.) - 1.));
 			int price = range.low + ((range.high - range.low) * i) / 3;
 			font.Draw(to_string(price), pos + textOff, dim);
-			pos.Y() += 20.;
+			pos.Y() += rowStep;
 		}
 	}
 	else if(commodity >= SHOW_OUTFITTER)
@@ -565,7 +581,7 @@ void MapPanel::DrawKey() const
 		{
 			RingShader::Draw(pos, OUTER, INNER, MapColor(VALUE[i]));
 			font.Draw(LABEL[commodity == SHOW_OUTFITTER][i], pos + textOff, dim);
-			pos.Y() += 20.;
+			pos.Y() += rowStep;
 		}
 	}
 	else if(commodity == SHOW_VISITED)
@@ -579,7 +595,7 @@ void MapPanel::DrawKey() const
 		{
 			RingShader::Draw(pos, OUTER, INNER, MapColor(1 - i));
 			font.Draw(LABEL[i], pos + textOff, dim);
-			pos.Y() += 20.;
+			pos.Y() += rowStep;
 		}
 	}
 	else if(commodity == SHOW_GOVERNMENT)
@@ -606,7 +622,7 @@ void MapPanel::DrawKey() const
 				continue;
 			RingShader::Draw(pos, OUTER, INNER, GovernmentColor(it.second));
 			font.Draw(displayName, pos + textOff, dim);
-			pos.Y() += 20.;
+			pos.Y() += rowStep;
 			alreadyDisplayed.emplace_back(displayName, displayColor);
 			++drawn;
 			if(drawn >= 4)
@@ -622,27 +638,27 @@ void MapPanel::DrawKey() const
 		RingShader::Draw(pos + Point(12., 0.), OUTER, INNER, ReputationColor(1e2, true, false));
 		RingShader::Draw(pos + Point(24., 0.), OUTER, INNER, ReputationColor(1e4, true, false));
 		font.Draw("Friendly", pos + textOff + Point(24., 0.), dim);
-		pos.Y() += 20.;
+		pos.Y() += rowStep;
 
 		RingShader::Draw(pos, OUTER, INNER, ReputationColor(-1e-1, false, false));
 		RingShader::Draw(pos + Point(12., 0.), OUTER, INNER, ReputationColor(-1e2, false, false));
 		RingShader::Draw(pos + Point(24., 0.), OUTER, INNER, ReputationColor(-1e4, false, false));
 		font.Draw("Hostile", pos + textOff + Point(24., 0.), dim);
-		pos.Y() += 20.;
+		pos.Y() += rowStep;
 
 		RingShader::Draw(pos, OUTER, INNER, ReputationColor(0., false, false));
 		font.Draw("Restricted", pos + textOff, dim);
-		pos.Y() += 20.;
+		pos.Y() += rowStep;
 
 		RingShader::Draw(pos, OUTER, INNER, ReputationColor(0., false, true));
 		font.Draw("Dominated", pos + textOff, dim);
-		pos.Y() += 20.;
+		pos.Y() += rowStep;
 	}
 	else if(commodity == SHOW_DANGER)
 	{
 		RingShader::Draw(pos, OUTER, INNER, DangerColor(numeric_limits<double>::quiet_NaN()));
 		font.Draw("None", pos + textOff, dim);
-		pos.Y() += 20.;
+		pos.Y() += rowStep;
 		// Each system is colored in accordance with its danger to the player,
 		// including threats from any "raid fleet" presence.
 		static const string labels[4] = {"Minimal", "Low", "Moderate", "High"};
@@ -650,7 +666,7 @@ void MapPanel::DrawKey() const
 		{
 			RingShader::Draw(pos, OUTER, INNER, DangerColor(i / 3.));
 			font.Draw(labels[i], pos + textOff, dim);
-			pos.Y() += 20.;
+			pos.Y() += rowStep;
 		}
 	}
 	else if(commodity == SHOW_STARS)
@@ -661,7 +677,7 @@ void MapPanel::DrawKey() const
 	{
 		RingShader::Draw(pos, OUTER, INNER, UninhabitedColor());
 		font.Draw("Uninhabited", pos + textOff, dim);
-		pos.Y() += 20.;
+		pos.Y() += rowStep;
 	}
 	if(commodity != SHOW_STARS)
 	{
@@ -689,8 +705,9 @@ void MapPanel::FinishDrawing(const string &buttonCondition)
 		info.SetCondition("max zoom");
 	if(player.MapZoom() <= static_cast<int>(mapInterface->GetValue("min zoom")))
 		info.SetCondition("min zoom");
-	// Always use small screen layout for android
-	const Interface *mapButtonUi = GameData::Interfaces().Get("map buttons (small screen)");
+	// Use simplified buttons in LogbookPanel, otherwise small screen layout.
+	const Interface *mapButtonUi = GameData::Interfaces().Get(
+		isSimplified ? "map buttons (simplified)" : "map buttons (small screen)");
 	mapButtonUi->Draw(info, this);
 
 	// Draw the tooltips.
@@ -1140,15 +1157,26 @@ double MapPanel::SystemValue(const System *system) const
 
 const System *MapPanel::ClickedSystem(int x, int y) const
 {
-	Point click = Point(x, y) / Zoom() - center;
+	const double z = Zoom();
+	const double hitRadius = max(10., 28. / z);
+	Point click = Point(x, y) / z - center;
+	const System *best = nullptr;
+	double bestDist = hitRadius;
 	for(const auto &it : GameData::Systems())
 	{
 		const System &system = it.second;
-		if(system.IsValid() && !system.Inaccessible() && click.Distance(system.Position()) < 10.
+		if(system.IsValid() && !system.Inaccessible()
 				&& (player.HasSeen(system) || &system == specialSystem))
-			return &system;
+		{
+			double d = click.Distance(system.Position());
+			if(d < bestDist)
+			{
+				bestDist = d;
+				best = &system;
+			}
+		}
 	}
-	return nullptr;
+	return best;
 }
 
 
@@ -1628,8 +1656,9 @@ void MapPanel::DrawTravelPlan()
 // Display the name of and distance to the selected system.
 void MapPanel::DrawSelectedSystem()
 {
+	const double safeTop = Screen::SafeTopEdge();
 	const Sprite *sprite = SpriteSet::Get("ui/selected system");
-	SpriteShader::Draw(sprite, Point(0., Screen::Top() + .5f * sprite->Height()));
+	SpriteShader::Draw(sprite, Point(0., safeTop + .5f * sprite->Height()));
 
 	string text;
 	if(!player.KnowsName(*selectedSystem, isSimplified))
@@ -1651,7 +1680,7 @@ void MapPanel::DrawSelectedSystem()
 		text += " (" + to_string(jumps) + " jumps away)";
 
 	const Font &font = FontSet::Get(14);
-	Point pos(-175., Screen::Top() + .5 * (30. - font.Height()));
+	Point pos(-175., safeTop + .5 * (30. - font.Height()));
 	font.Draw({text, {350, Alignment::CENTER, Truncate::MIDDLE}},
 		pos, *GameData::Colors().Get("bright"));
 }

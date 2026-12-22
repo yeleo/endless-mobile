@@ -363,24 +363,29 @@ void LogbookPanel::DrawLogbook()
 	selectionZones.clear();
 	logZones.clear();
 
-	// Draw the panel. The sidebar should be slightly darker than the rest.
+	const double safeLeft = Screen::SafeLeftEdge();
+	const double safeTop = Screen::SafeTopEdge();
+	const double safeBottom = Screen::SafeBottomEdge();
+	const double sideBgWidth = safeLeft + SIDEBAR_WIDTH - Screen::Left();
+
+	// Draw the panel. Background extends cleanly to physical left edge (no black gap).
 	const Color &sideColor = *GameData::Colors().Get("logbook sidebar");
 	FillShader::Fill(
-		Point(Screen::Left() + .5 * SIDEBAR_WIDTH, 0.),
-		Point(SIDEBAR_WIDTH, Screen::Height()),
+		Point(Screen::Left() + .5 * sideBgWidth, 0.),
+		Point(sideBgWidth, Screen::Height()),
 		sideColor);
 	const Color &backColor = *GameData::Colors().Get("logbook background");
 	FillShader::Fill(
-		Point(Screen::Left() + SIDEBAR_WIDTH + .5 * TEXT_WIDTH, 0.),
+		Point(safeLeft + SIDEBAR_WIDTH + .5 * TEXT_WIDTH, 0.),
 		Point(TEXT_WIDTH, Screen::Height()),
 		backColor);
 	const Color &lineColor = *GameData::Colors().Get("logbook line");
 	FillShader::Fill(
-		Point(Screen::Left() + SIDEBAR_WIDTH - .5, 0.),
+		Point(safeLeft + SIDEBAR_WIDTH - .5, 0.),
 		Point(1., Screen::Height()),
 		lineColor);
 
-	Panel::DrawEdgeSprite(SpriteSet::Get("ui/right edge"), Screen::Left() + WIDTH);
+	Panel::DrawEdgeSprite(SpriteSet::Get("ui/right edge"), safeLeft + WIDTH);
 
 	// Colors to be used for drawing the log.
 	const Font &font = FontSet::Get(14);
@@ -392,13 +397,11 @@ void LogbookPanel::DrawLogbook()
 	Color entrySelected = medium.Transparent(.125);
 
 	// Draw the sidebar.
-	// The currently selected sidebar item should be highlighted. This is how
-	// big the highlight rectangle is.
 	Point highlightSize(SIDEBAR_WIDTH - 4., LINE_HEIGHT);
 	Point highlightOffset = Point(4. - PAD, 0.) + .5 * highlightSize;
 	Point textOffset(0., .5 * (LINE_HEIGHT - font.Height()));
-	// Start at this point on the screen:
-	Point pos = Screen::TopLeft() + Point(PAD, PAD - categoryScroll);
+	// Start at this point on the screen (inside SafeRect):
+	Point pos(safeLeft + PAD, safeTop + PAD - categoryScroll);
 	Point zoneStart;
 	Point zoneSize = Point(SIDEBAR_WIDTH, LINE_HEIGHT);
 	for(const auto &[name, section] : sections)
@@ -430,7 +433,7 @@ void LogbookPanel::DrawLogbook()
 		}
 	}
 
-	maxCategoryScroll = max(0., maxCategoryScroll + pos.Y() - Screen::Bottom());
+	maxCategoryScroll = max(0., maxCategoryScroll + pos.Y() - safeBottom);
 
 	auto it = sections.find(selection.first);
 	if(it == sections.end())
@@ -447,15 +450,13 @@ void LogbookPanel::DrawLogbook()
 	wrap.SetWrapWidth(TEXT_WIDTH - 2. * PAD);
 
 	// Draw the main text.
-	pos = Screen::TopLeft() + Point(SIDEBAR_WIDTH + PAD, PAD + .5 * (LINE_HEIGHT - mainFont.Height()) - scroll);
+	pos = Point(safeLeft + SIDEBAR_WIDTH + PAD, safeTop + PAD + .5 * (LINE_HEIGHT - mainFont.Height()) - scroll);
 
 	const auto layout = Layout(static_cast<int>(TEXT_WIDTH - 2. * PAD), Alignment::RIGHT);
 	for(const Entry &entry : page.entries)
 	{
 		zoneStart = pos - Point(.5 * PAD, 0);
 
-		// Dates and special pages only have a heading.
-		// The date page headings are shifted to the right and dimmed.
 		if(page.type == PageType::DATE)
 			mainFont.Draw({entry.heading, layout}, pos + Point(0., textOffset.Y()), dim);
 		else
@@ -477,7 +478,7 @@ void LogbookPanel::DrawLogbook()
 		pos.Y() += GAP;
 	}
 
-	maxScroll = max(0., scroll + pos.Y() - Screen::Bottom());
+	maxScroll = max(0., scroll + pos.Y() - safeBottom);
 }
 
 

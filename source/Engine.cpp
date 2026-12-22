@@ -762,10 +762,9 @@ void Engine::Step(bool isActive)
 				info.SetCondition("red alert");
 		}
 		double fuelCap = flagship->MaxFuel();
-		// If the flagship has a large amount of fuel, display a solid bar.
-		// Otherwise, display a segment for every 100 units of fuel.
-		if(fuelCap <= MAX_FUEL_DISPLAY)
-			info.SetBar("fuel", flagship->FuelFraction(), fuelCap * .01);
+		// Cap fuel bar segments at <= 10 so high-fuel ships never collapse or vanish.
+		if(fuelCap <= 1000.)
+			info.SetBar("fuel", flagship->FuelFraction(), min(10., max(1., floor(fuelCap * .01 + .5))));
 		else
 			info.SetBar("fuel", flagship->FuelFraction());
 		info.SetBar("energy", flagship->EnergyFraction());
@@ -1396,7 +1395,8 @@ void Engine::Draw() const
 	minimap.Draw(uiStep);
 
 	// map buttons cover up these icons, and provide their own version anyways.
-	if (!Preferences::Has("Show buttons on map"))
+	// Also hide ammo counters while landed so they never ghost behind PlanetPanel buttons.
+	if(!Preferences::Has("Show buttons on map") && !player.GetPlanet())
 	{
 		// Draw ammo status.
 		double ammoIconWidth = hud->GetValue("ammo icon width");

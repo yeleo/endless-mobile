@@ -148,15 +148,15 @@ void Screen::SetZoom(int percent, bool noEvent)
 	int minZoomX = 100 * RAW_WIDTH / MIN_WIDTH;
 	int minZoomY = 100 * RAW_HEIGHT / MIN_HEIGHT;
 	int minZoom = min(minZoomX, minZoomY);
-	// Never go below 100% zoom, no matter how small the window is
+	// Never go below 50% zoom, no matter how small the window is
 	minZoom = max(minZoom, 50);
-	// Use increments of 10, like the user setting
-	minZoom -= minZoom % 10;
-#ifdef ES_MINIGAME
-	// On ultra-short landscape screens (e.g. 844x390), drop default auto-zoom to 60%
-	// so shipyard/outfitter sidebars and space HUD messages stay unclipped.
+	// Use increments of 5% for comfortable mobile landscape scaling
+	minZoom -= minZoom % 5;
+#if defined(ES_MINIGAME) || defined(__EMSCRIPTEN__)
+	// Restore comfortable mobile landscape scaling: 70% for 844x390+ (RAW_HEIGHT >= 385),
+	// 65% for shorter screens such as 812x375.
 	if(RAW_HEIGHT > 0 && RAW_HEIGHT <= 420)
-		minZoom = min(minZoom, 60);
+		minZoom = min(minZoom, RAW_HEIGHT >= 385 ? 70 : 65);
 #endif
 	EFFECTIVE_ZOOM = min(minZoom, UserZoom());
 
@@ -356,4 +356,53 @@ double Screen::CapsuleAvoidTop()
 #else
 	return 0.;
 #endif
+}
+
+
+
+double Screen::SafeLeftEdge()
+{
+	return Left() + SafeLeft();
+}
+
+
+
+double Screen::SafeRightEdge()
+{
+	return Right() - SafeRight();
+}
+
+
+
+double Screen::SafeTopEdge()
+{
+	return Top() + SafeTop();
+}
+
+
+
+double Screen::SafeBottomEdge()
+{
+	return Bottom() - SafeBottom();
+}
+
+
+
+double Screen::SafeTopRightEdge()
+{
+	return Top() + max(SafeTop(), CapsuleAvoidTop());
+}
+
+
+
+double Screen::SafeWidth()
+{
+	return max(0., static_cast<double>(Width()) - SafeLeft() - SafeRight());
+}
+
+
+
+double Screen::SafeHeight()
+{
+	return max(0., static_cast<double>(Height()) - SafeTop() - SafeBottom());
 }

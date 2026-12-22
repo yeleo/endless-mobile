@@ -274,7 +274,7 @@ void ShipyardPanel::DrawButtons()
 	font.Draw("Quantity:", Point(sidebarRight, Screen::Bottom()) - Point(SIDEBAR_WIDTH - 10, 33 + safeBottom), dim);
 
 	const Point sqCenter = Point(sidebarRight, Screen::Bottom()) - Point(135, 25 + safeBottom);
-	selectedQuantity->SetPosition(Rectangle(sqCenter, {86, 20}));
+	selectedQuantity->SetPosition(Rectangle(sqCenter, {88, 28}));
 
 	// Draw tooltips for the button being hovered over:
 	string tooltip = GameData::Tooltip(string("shipyard: ") + hoverButton);

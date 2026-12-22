@@ -208,7 +208,7 @@ void MapShipyardPanel::DrawItems()
 	if(GetUI().IsTop(this) && player.GetPlanet() && player.GetDate() >= player.StartData().GetDate() + 12)
 		DoHelp("map advanced shops");
 	list.clear();
-	Point corner = Screen::TopLeft() + Point(0, scroll);
+	Point corner = Point(Screen::SafeLeftEdge(), Screen::SafeTopEdge() + scroll);
 	for(const auto &cat : categories)
 	{
 		const string &category = cat.Name();
@@ -265,7 +265,7 @@ void MapShipyardPanel::DrawItems()
 			list.push_back(ship);
 		}
 	}
-	maxScroll = corner.Y() - scroll - .5 * Screen::Height();
+	maxScroll = max(0., corner.Y() - scroll - Screen::SafeBottomEdge());
 }
 
 

@@ -246,8 +246,15 @@ def stop_raf_monitor(page) -> dict:
             const avg = sum / d.length;
             const p95 = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))];
             const max = sorted[sorted.length - 1];
-            const heapBytes = (typeof Module !== 'undefined' && Module.HEAPU8) ? Module.HEAPU8.byteLength
-                : ((typeof wasmMemory !== 'undefined' && wasmMemory.buffer) ? wasmMemory.buffer.byteLength : 0);
+            let heapBytes = 0;
+            try {
+                if (typeof Module !== 'undefined' && Module.HEAPU8) heapBytes = Module.HEAPU8.byteLength;
+            } catch (e) {}
+            if (!heapBytes) {
+                try {
+                    if (typeof wasmMemory !== 'undefined' && wasmMemory.buffer) heapBytes = wasmMemory.buffer.byteLength;
+                } catch (e) {}
+            }
             return {
                 count: d.length,
                 avg_ms: Number(avg.toFixed(2)),

@@ -124,7 +124,7 @@ void TradingPanel::Draw()
 	int selectedRow = player.MapColoring();
 	if(selectedRow >= 0 && selectedRow < COMMODITY_COUNT)
 	{
-		const Point center(box.Center().X(), firstY + 20 * selectedRow + 33);
+		const Point center(box.Center().X(), firstY + 20 * selectedRow + 35);
 		const Point dimensions(box.Width() - 20., 20.);
 		FillShader::Fill(center, dimensions, back);
 	}

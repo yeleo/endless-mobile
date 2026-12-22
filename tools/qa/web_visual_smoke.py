@@ -249,7 +249,9 @@ def ui_scale(mode: str, vp_w: int, vp_h: int) -> float:
     zx = (100 * vp_w) // 1000
     zy = (100 * vp_h) // 500
     z = max(50, min(zx, zy))
-    z -= z % 10
+    z -= z % 5
+    if 0 < vp_h <= 420:
+        z = min(z, 70 if vp_h >= 385 else 65)
     return min(z, 100) / 100.0
 
 

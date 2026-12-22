@@ -39,6 +39,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "PlayerInfo.h"
 #include "Preferences.h"
 #include "Rectangle.h"
+#include "Screen.h"
 #include "Ship.h"
 #include "ShipInfoPanel.h"
 #include "System.h"
@@ -56,7 +57,10 @@ using namespace std;
 namespace {
 	int LinesPerPage()
 	{
-		auto bounds = GameData::Interfaces().Get("info panel")->GetBox("fleet");
+		auto rawBounds = GameData::Interfaces().Get("info panel")->GetBox("fleet");
+	auto bounds = Rectangle::WithCorners(
+		Point(rawBounds.Left(), max(rawBounds.Top(), Screen::SafeTopRightEdge())),
+		rawBounds.BottomRight());
 		return (bounds.Height() - 8 - 20 - 5) / 20;
 	}
 
@@ -759,13 +763,17 @@ void PlayerInfoPanel::DrawPlayer(const Rectangle &bounds)
 	for(const string &it : player.Licenses())
 		licenses.emplace_back(it, 1);
 	DrawList(licenses, licenseArea, start, columnWidth, "licenses:", licenses.size(),
-		250. - start.Y(), false);
+		max(40., Screen::SafeBottomEdge() - 60. - start.Y()), false);
 }
 
 
 
-void PlayerInfoPanel::DrawFleet(const Rectangle &bounds)
+void PlayerInfoPanel::DrawFleet(const Rectangle &rawBounds)
 {
+	// Keep fleet table header clear of the top-right WeChat capsule.
+	const double fleetTop = max(rawBounds.Top(), Screen::SafeTopRightEdge());
+	const Rectangle bounds = Rectangle::WithCorners(
+		Point(rawBounds.Left(), fleetTop), rawBounds.BottomRight());
 	// Check that the specified area is big enough.
 	if(bounds.Width() < 750.)
 		return;
@@ -1054,7 +1062,10 @@ PlayerInfoPanel::SortableColumn::SortableColumn(
 
 int PlayerInfoPanel::GetShipIndexFromPoint(int x, int y)
 {
-	auto bounds = GameData::Interfaces().Get("info panel")->GetBox("fleet");
+	auto rawBounds = GameData::Interfaces().Get("info panel")->GetBox("fleet");
+	auto bounds = Rectangle::WithCorners(
+		Point(rawBounds.Left(), max(rawBounds.Top(), Screen::SafeTopRightEdge())),
+		rawBounds.BottomRight());
 
 	// Duplicate the table drawing logic. This would be much nicer if table was
 	// persistent class, instead of just a formatting aid.
@@ -1066,9 +1077,8 @@ int PlayerInfoPanel::GetShipIndexFromPoint(int x, int y)
 	if(menuZones.empty())
 		return -1;
 
-	// Only allow selection from first column.
-	Rectangle columnRect = menuZones.front();
-	if(x < columnRect.Left() || x > columnRect.Right())
+	// Allow clicking any column in the fleet row to select the ship (better touch ergonomics).
+	if(x < bounds.Left() || x > bounds.Right())
 		return -1;
 
 	int index = panelState.Scroll();

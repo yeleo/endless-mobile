@@ -62,14 +62,20 @@ void MessageLogPanel::Draw()
 	// Dim out everything outside this panel.
 	DrawBackdrop();
 
-	// Draw the panel.
+	const double safeLeft = Screen::SafeLeftEdge();
+	const double safeTop = Screen::SafeTopEdge();
+	const double safeBottom = Screen::SafeBottomEdge();
+	const double panelRight = safeLeft + width;
+	const double bgWidth = panelRight - Screen::Left();
+
+	// Draw the panel background extending cleanly to the physical left edge (no black gap).
 	const Color &backColor = *GameData::Colors().Get("message log background");
 	FillShader::Fill(
-		Point(Screen::Left() + .5 * width, 0.),
-		Point(width, Screen::Height()),
+		Point(Screen::Left() + .5 * bgWidth, 0.),
+		Point(bgWidth, Screen::Height()),
 		backColor);
 
-	Panel::DrawEdgeSprite(SpriteSet::Get("ui/right edge"), Screen::Left() + width);
+	Panel::DrawEdgeSprite(SpriteSet::Get("ui/right edge"), panelRight);
 
 	Information info;
 	if(messages.empty())
@@ -83,8 +89,8 @@ void MessageLogPanel::Draw()
 		messageLine.SetAlignment(Preferences::GetTextAlignment());
 		messageLine.SetWrapWidth(width - 2. * PAD);
 
-		// Draw messages.
-		Point pos = Screen::BottomLeft() + Point(PAD, scroll);
+		// Draw messages inside SafeRect so Dynamic Island and Home bar never clip text.
+		Point pos(safeLeft + PAD, safeBottom - PAD + scroll);
 		for(const auto &[text, category] : messages)
 		{
 			if(importantOnly && !category->IsImportant())
@@ -92,17 +98,26 @@ void MessageLogPanel::Draw()
 
 			messageLine.Wrap(text);
 			pos.Y() -= messageLine.Height();
-			if(pos.Y() >= Screen::Top() - 3 * font.Height())
+			if(pos.Y() >= safeTop - 3 * font.Height() && pos.Y() <= safeBottom)
 				messageLine.Draw(pos, category->LogColor());
 		}
 
-		maxScroll = max(0., scroll - pos.Y() + Screen::Top());
+		maxScroll = max(0., scroll - pos.Y() + safeTop);
 	}
 
 	if(importantOnly)
 		info.SetCondition("important messages only");
 
 	GameData::Interfaces().Get("message log")->Draw(info, this);
+}
+
+
+
+bool MessageLogPanel::Click(int x, int y, MouseButton button, int clicks)
+{
+	if(button != MouseButton::LEFT)
+		return false;
+	return x >= Screen::Left() && x <= Screen::SafeLeftEdge() + width;
 }
 
 

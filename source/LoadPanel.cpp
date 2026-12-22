@@ -230,8 +230,7 @@ void LoadPanel::Draw()
 			const int textWidth = pilotBox.Width() - 2. * hTextPad;
 			double textColor = .2 + .3 * !pilot->IsLocked() + .2 * isHighlighted;
 			font.Draw({FormatPilotDisplayName(identifier), {textWidth, Truncate::BACK}}, textPoint, Color(textColor * alpha, 0.));
-			if (alpha > 0)
-				AddZone(zone, [this, zone]() { Click(zone.Center().X(), zone.Center().Y(), MouseButton::LEFT, 1); });
+			// Note: rows are handled directly by LoadPanel::Click() so touch drag-scrolling works smoothly.
 		}
 	}
 
@@ -285,8 +284,7 @@ void LoadPanel::Draw()
 			const string name = FormatSnapshotDisplayName(file);
 			const int textWidth = snapshotBox.Width() - 2. * hTextPad;
 			font.Draw({name, {textWidth, Truncate::BACK}}, textPoint, Color((isHighlighted ? .7 : .5) * alpha, 0.));
-			if (alpha > 0)
-				AddZone(zone, [this, zone]() { Click(zone.Center().X(), zone.Center().Y(), MouseButton::LEFT, 1); });
+			// Note: rows are handled directly by LoadPanel::Click() so touch drag-scrolling works smoothly.
 		}
 	}
 

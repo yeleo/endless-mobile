@@ -76,4 +76,13 @@ public:
 	static double SafeTop();
 	static double SafeBottom();
 	static double CapsuleAvoidTop();
+
+	// Pure in-memory SafeRect edge helpers (zero EM_ASM).
+	static double SafeLeftEdge();
+	static double SafeRightEdge();
+	static double SafeTopEdge();
+	static double SafeBottomEdge();
+	static double SafeTopRightEdge();
+	static double SafeWidth();
+	static double SafeHeight();
 };

@@ -110,7 +110,7 @@ MapPlanetCard::ClickAction MapPlanetCard::Click(int x, int y, int clicks)
 		if(relativeY > 0. && relativeY < AvailableSpace())
 		{
 			// The first category is the planet name and is not selectable.
-			if(x > Screen::Left() + planetIconMaxSize &&
+			if(x > Screen::SafeLeftEdge() + planetIconMaxSize &&
 					relativeY > textStart + categorySize && relativeY < textStart + categorySize * (categories + hasGovernments))
 				selectedCategory = (relativeY - textStart - categorySize) / categorySize;
 			else
@@ -171,7 +171,7 @@ bool MapPlanetCard::DrawIfFits(const Point &uiPoint)
 		const Interface *mapInterface = GameData::Interfaces().Get("map detail panel");
 
 		// Wait until the sprite is loaded fully before attempting to draw it.
-		Point iconPos = Point(Screen::Left() + iconMaxSize / 2., uiPoint.Y() + height / 2.);
+		Point iconPos = Point(Screen::SafeLeftEdge() + iconMaxSize / 2., uiPoint.Y() + height / 2.);
 		if(sprite->IsLoaded())
 		{
 			auto spriteItem = SpriteShader::Prepare(sprite, iconPos, spriteScale);
@@ -241,7 +241,7 @@ bool MapPlanetCard::DrawIfFits(const Point &uiPoint)
 			Highlight(availableBottomSpace);
 	}
 	else
-		yCoordinate = Screen::Bottom();
+		yCoordinate = Screen::SafeBottomEdge();
 
 	return isShown;
 }
@@ -305,7 +305,7 @@ void MapPlanetCard::Highlight(double availableSpace) const
 	const Interface *planetCardInterface = GameData::Interfaces().Get("map planet card");
 	const double width = planetCardInterface->GetValue("width");
 
-	Rectangle highlightRegion = Rectangle::FromCorner(Point(Screen::Left(), yCoordinate), Point(width, availableSpace));
+	Rectangle highlightRegion = Rectangle::FromCorner(Point(Screen::SafeLeftEdge(), yCoordinate), Point(width, availableSpace));
 	FillShader::Fill(highlightRegion, *GameData::Colors().Get("item selected"));
 }
 
@@ -324,6 +324,6 @@ double MapPlanetCard::AvailableBottomSpace() const
 	const Interface *mapInterface = GameData::Interfaces().Get("map detail panel");
 	double maxPlanetPanelHeight = mapInterface->GetValue("max planet panel height");
 
-	return min(Height(), max(0., Screen::Top() +
+	return min(Height(), max(0., Screen::SafeTopEdge() +
 		min(MapDetailPanel::PlanetPanelHeight(), maxPlanetPanelHeight) - yCoordinate));
 }
