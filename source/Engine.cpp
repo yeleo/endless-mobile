@@ -1279,36 +1279,39 @@ void Engine::Draw() const
 	WrappedText messageLine(font);
 	messageLine.SetWrapWidth(messageBox.Width());
 	messageLine.SetParagraphBreak(0.);
+	constexpr int MESSAGE_GAP = 4;
 	Point messagePoint{messageBox.Left(), messagesReversed ? messageBox.Top() : messageBox.Bottom()};
 	for(auto it = messages.rbegin(); it != messages.rend(); ++it)
 	{
 		messageLine.Wrap(it->message);
-		int height = messageLine.Height();
-		if(messagesReversed && it == messages.rbegin())
-			messagePoint.Y() -= height;
+		const int fullHeight = messageLine.Height();
+		if(fullHeight <= 0)
+			continue;
 		// Dying messages are those scheduled for removal as duplicates.
 		bool isDying = it->deathStep >= 0;
 		int naturalAge = uiStep - it->step;
 		// New messages should fade in, while dying ones should fade out.
 		int age = isDying ? it->deathStep - uiStep : naturalAge;
 		bool isAnimating = age < animationDuration;
-		if(isAnimating)
-			height *= messageAnimation(age);
+		// Always step using the full wrapped height plus gap so multi-line messages never overlap while animating.
 		if(messagesReversed)
 		{
-			messagePoint.Y() += height;
-			if(messagePoint.Y() > messageBox.Bottom())
+			if(it != messages.rbegin())
+				messagePoint.Y() += MESSAGE_GAP;
+			if(messagePoint.Y() + fullHeight > messageBox.Bottom())
 				break;
 		}
 		else
 		{
-			messagePoint.Y() -= height;
+			messagePoint.Y() -= fullHeight + (it == messages.rbegin() ? 0 : MESSAGE_GAP);
 			if(messagePoint.Y() < messageBox.Top())
 				break;
 		}
 		float alpha = isAnimating ? isDying ? min<double>(messageAnimation(age), naturalDecay(naturalAge))
 			: messageAnimation(age) : naturalDecay(age);
 		messageLine.Draw(messagePoint, it->category->MainColor().Additive(alpha));
+		if(messagesReversed)
+			messagePoint.Y() += fullHeight;
 	}
 
 	// Draw crosshairs around anything that is targeted.

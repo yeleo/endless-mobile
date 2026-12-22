@@ -243,9 +243,22 @@ def press_key(page, key: str, wait_ms: int = 800) -> None:
     page.wait_for_timeout(wait_ms)
 
 
-def click_ui(page, dx: float, dy: float, wait_ms: int = 800) -> None:
-    """Click at Endless Sky UI coordinates relative to 1280x600 screen center."""
-    page.mouse.click(640 + dx, 300 + dy)
+def ui_scale(mode: str, vp_w: int, vp_h: int) -> float:
+    if mode != "touch":
+        return 1.0
+    zx = (100 * vp_w) // 1000
+    zy = (100 * vp_h) // 500
+    z = max(50, min(zx, zy))
+    z -= z % 10
+    return min(z, 100) / 100.0
+
+
+def click_ui(page, dx: float, dy: float, wait_ms: int = 800, scale: float = 1.0) -> None:
+    """Click at Endless Sky UI coordinates relative to current viewport center."""
+    vp = page.viewport_size or {"width": 1280, "height": 600}
+    cx = vp["width"] * 0.5
+    cy = vp["height"] * 0.5
+    page.mouse.click(cx + dx * scale, cy + dy * scale)
     page.wait_for_timeout(wait_ms)
 
 
@@ -333,8 +346,29 @@ def run_smoke(args: argparse.Namespace) -> int:
                 browser = p.chromium.launch(headless=True, args=launch_args)
             except Exception:
                 browser = p.chromium.launch(headless=True, channel="chrome", args=launch_args)
-            context = browser.new_context(viewport={"width": 1280, "height": 600})
+            vp_w, vp_h = (844, 390) if args.mode == "touch" else (1280, 600)
+            scale = ui_scale(args.mode, vp_w, vp_h)
+            context = browser.new_context(
+                viewport={"width": vp_w, "height": vp_h},
+                device_scale_factor=2 if args.mode == "touch" else 1,
+                has_touch=(args.mode == "touch"),
+                is_mobile=(args.mode == "touch"),
+            )
             page = context.new_page()
+            if args.mode == "touch":
+                page.add_init_script(
+                    """(() => {
+                        window.__esSafeArea = {
+                            windowWidth: 844,
+                            windowHeight: 390,
+                            safeLeft: 47,
+                            safeRight: 47,
+                            safeTop: 0,
+                            safeBottom: 21,
+                            capsuleAvoidTop: 48,
+                        };
+                    })();"""
+                )
 
             page.on(
                 "console",
@@ -406,7 +440,7 @@ def run_smoke(args: argparse.Namespace) -> int:
 
             # Select Rich Explorer (click inside pilots box; sorted alphabetically or select directly)
             # Click first pilot row in left panel (box "pilots" center -360 -19, dims 230x280)
-            click_ui(page, -360, -135, wait_ms=400)
+            click_ui(page, -360, -135, wait_ms=400, scale=scale)
             # Load selected pilot (button l "读取存档")
             press_key(page, "l", wait_ms=1800)
 
@@ -416,15 +450,15 @@ def run_smoke(args: argparse.Namespace) -> int:
             # 06: Shipyard (Rich Explorer already has a flagship with bactrian.png staged)
             press_key(page, "s", wait_ms=1000)
             press_key(page, "Enter", wait_ms=600)  # Dismiss first-time Shipyard help dialog
-            click_ui(page, -430, -140, wait_ms=500)
+            click_ui(page, -430, -140, wait_ms=500, scale=scale)
             save_shot(page, shot_dir, "06_shipyard.png")
             press_key(page, "l", wait_ms=900)  # Leave shipyard button (l)
 
             # 07: Outfitter (select two outfits to verify detail pane)
             press_key(page, "o", wait_ms=1000)
             press_key(page, "Enter", wait_ms=600)  # Dismiss first-time Outfitter help dialog
-            click_ui(page, -430, -140, wait_ms=500)
-            click_ui(page, -230, -140, wait_ms=500)
+            click_ui(page, -430, -140, wait_ms=500, scale=scale)
+            click_ui(page, -230, -140, wait_ms=500, scale=scale)
             save_shot(page, shot_dir, "07_outfitter.png")
             press_key(page, "l", wait_ms=900)  # Leave outfitter button (l)
 
@@ -469,7 +503,7 @@ def run_smoke(args: argparse.Namespace) -> int:
 
             # 08: Star map & Chinese search
             if args.mode == "touch":
-                page.mouse.click(1240, 560)
+                page.mouse.click(vp_w - 40 * scale - 47, vp_h - 40 * scale - 21)
                 page.wait_for_timeout(1200)
                 save_shot(page, shot_dir, "08b_map_help.png")
             else:
@@ -477,7 +511,7 @@ def run_smoke(args: argparse.Namespace) -> int:
             press_key(page, "Enter", wait_ms=600)  # Dismiss first-time map help if shown
             press_key(page, "f", wait_ms=400)
             # Click inside the DialogPanel input box to trigger #es-text-input-overlay
-            page.mouse.click(640, 305)
+            page.mouse.click(vp_w * 0.5, vp_h * 0.5 + 5 * scale)
             page.wait_for_selector("#es-text-input-field", state="visible", timeout=5000)
             page.fill("#es-text-input-field", "井宿三")
             page.click("#es-text-input-ok")

@@ -108,6 +108,12 @@ void Screen::SetZoom(int percent, bool noEvent)
 	minZoom = max(minZoom, 50);
 	// Use increments of 10, like the user setting
 	minZoom -= minZoom % 10;
+#ifdef ES_MINIGAME
+	// On ultra-short landscape screens (e.g. 844x390), drop default auto-zoom to 60%
+	// so shipyard/outfitter sidebars and space HUD messages stay unclipped.
+	if(RAW_HEIGHT > 0 && RAW_HEIGHT <= 420)
+		minZoom = min(minZoom, 60);
+#endif
 	EFFECTIVE_ZOOM = min(minZoom, UserZoom());
 
 	WIDTH = RAW_WIDTH * 100 / EFFECTIVE_ZOOM;

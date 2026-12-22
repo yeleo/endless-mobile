@@ -30,6 +30,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/FontSet.h"
 #include "GameData.h"
 #include "Gamerules.h"
+#include "GameWindow.h"
 #include "Government.h"
 #include "MapOutfitterPanel.h"
 #include "MapShipyardPanel.h"
@@ -57,6 +58,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "SDL.h"
 
 #include <algorithm>
+#include <cmath>
 
 using namespace std;
 
@@ -79,6 +81,41 @@ namespace {
 			return false;
 		scrollbar.SyncInto(scroll, animate ? 5 : 0);
 		return true;
+	};
+
+	class ScissorGuard {
+	public:
+		ScissorGuard(double uiLeft, double uiTop, double uiRight, double uiBottom)
+		{
+			const int drawW = GameWindow::DrawWidth();
+			const int drawH = GameWindow::DrawHeight();
+			const int uiW = Screen::Width();
+			const int uiH = Screen::Height();
+			if(drawW <= 0 || drawH <= 0 || uiW <= 0 || uiH <= 0)
+				return;
+			const double scaleX = static_cast<double>(drawW) / uiW;
+			const double scaleY = static_cast<double>(drawH) / uiH;
+			GLint x0 = static_cast<GLint>(floor((uiLeft - Screen::Left()) * scaleX));
+			GLint x1 = static_cast<GLint>(ceil((uiRight - Screen::Left()) * scaleX));
+			GLint y0 = static_cast<GLint>(floor((Screen::Bottom() - uiBottom) * scaleY));
+			GLint y1 = static_cast<GLint>(ceil((Screen::Bottom() - uiTop) * scaleY));
+			x0 = clamp(x0, 0, drawW);
+			x1 = clamp(x1, 0, drawW);
+			y0 = clamp(y0, 0, drawH);
+			y1 = clamp(y1, 0, drawH);
+			glEnable(GL_SCISSOR_TEST);
+			glScissor(x0, y0, max(0, x1 - x0), max(0, y1 - y0));
+			active = true;
+		}
+		~ScissorGuard()
+		{
+			if(active)
+				glDisable(GL_SCISSOR_TEST);
+		}
+		ScissorGuard(const ScissorGuard &) = delete;
+		ScissorGuard &operator=(const ScissorGuard &) = delete;
+	private:
+		bool active = false;
 	};
 }
 
@@ -193,11 +230,13 @@ void ShopPanel::Draw()
 	DrawButtons();
 	DrawKey();
 
-	// Draw the Find button. Note: buttonZones are cleared in DrawButtons.
-	const Point findCenter = Screen::BottomRight() - Point(580, 20 + Screen::SafeBottom());
+	// Draw the Find button at the bottom-right of the main catalog list so it never overlaps detail text.
+	// Note: buttonZones are cleared in DrawButtons.
+	const double sidebarRight = Screen::Right() - Screen::SafeRight();
+	const Point findCenter(sidebarRight - SIDE_WIDTH - 28., Screen::Bottom() - Screen::SafeBottom() - 24.);
 	const Sprite *findIcon = SpriteSet::Get(hoverButton == 'f' ? "ui/find selected" : "ui/find unselected");
 	SpriteShader::Draw(findIcon, findCenter);
-	buttonZones.emplace_back(Rectangle(findCenter, {findIcon->Width(), findIcon->Height()}), 'f');
+	buttonZones.emplace_back(Rectangle(findCenter, {max<double>(findIcon->Width(), 36.), max<double>(findIcon->Height(), 36.)}), 'f');
 	static const string FIND = "_Find";
 
 	shipInfo.DrawTooltips();
@@ -1047,10 +1086,11 @@ void ShopPanel::DrawShipsSidebar()
 
 	const double safeTop = Screen::CapsuleAvoidTop();
 	const double safeBottom = Screen::SafeBottom();
+	const double clipTop = Screen::Top() + safeTop;
+	const double clipBottom = Screen::Bottom() - safeBottom - ButtonPanelHeight();
 	// Draw this string, centered in the side panel:
 	static const string YOURS = "Your Ships:";
 	Point yoursPoint(sidebarRight - SIDEBAR_WIDTH, Screen::Top() + safeTop + 10 - sidebarScroll.AnimatedValue());
-	font.Draw({YOURS, {SIDEBAR_WIDTH, Alignment::CENTER}}, yoursPoint, bright);
 
 	// Start below the "Your Ships" label, and draw them.
 	Point point(
@@ -1073,75 +1113,84 @@ void ShopPanel::DrawShipsSidebar()
 
 	static const Color selected(.8f, 1.f);
 	static const Color unselected(.4f, 1.f);
-	for(const shared_ptr<Ship> &ship : player.Ships())
 	{
-		// Skip any ships that are "absent" for whatever reason.
-		if(!CanShowInSidebar(*ship, here))
-			continue;
+		ScissorGuard scissor(sidebarRight - SIDEBAR_WIDTH, clipTop, Screen::Right(), clipBottom);
+		font.Draw({YOURS, {SIDEBAR_WIDTH, Alignment::CENTER}}, yoursPoint, bright);
 
-		if(point.X() > sidebarRight)
+		for(const shared_ptr<Ship> &ship : player.Ships())
 		{
-			point.X() -= ICON_TILE * ICON_COLS;
-			point.Y() += ICON_TILE;
-		}
+			// Skip any ships that are "absent" for whatever reason.
+			if(!CanShowInSidebar(*ship, here))
+				continue;
 
-		bool isSelected = playerShips.contains(ship.get());
-		const Sprite *background = SpriteSet::Get(isSelected ? "ui/icon selected" : "ui/icon unselected");
-		SpriteShader::Draw(background, point);
-		// If this is one of the selected ships, check if the currently hovered
-		// button (if any) applies to it. If so, brighten the background.
-		if(isSelected && ShouldHighlight(ship.get()))
+			if(point.X() > sidebarRight)
+			{
+				point.X() -= ICON_TILE * ICON_COLS;
+				point.Y() += ICON_TILE;
+			}
+
+			bool isSelected = playerShips.contains(ship.get());
+			const Sprite *background = SpriteSet::Get(isSelected ? "ui/icon selected" : "ui/icon unselected");
 			SpriteShader::Draw(background, point);
+			// If this is one of the selected ships, check if the currently hovered
+			// button (if any) applies to it. If so, brighten the background.
+			if(isSelected && ShouldHighlight(ship.get()))
+				SpriteShader::Draw(background, point);
 
-		if(!isDraggingShip || dragShip != ship.get())
-		{
-			const Swizzle *swizzle = ship->CustomSwizzle() ? ship->CustomSwizzle()
-				: GameData::PlayerGovernment()->GetSwizzle();
-			DrawShipIcon(*ship, point, isSelected ? selected : unselected, swizzle);
+			if(!isDraggingShip || dragShip != ship.get())
+			{
+				const Swizzle *swizzle = ship->CustomSwizzle() ? ship->CustomSwizzle()
+					: GameData::PlayerGovernment()->GetSwizzle();
+				DrawShipIcon(*ship, point, isSelected ? selected : unselected, swizzle);
+			}
+
+			const bool inClip = point.Y() + ICON_TILE / 2. > clipTop && point.Y() - ICON_TILE / 2. < clipBottom;
+			if(inClip)
+			{
+				shipZones.emplace_back(point, Point(ICON_TILE/2.0, ICON_TILE/2.0), ship.get());
+
+				if(mouse.Y() >= clipTop && mouse.Y() < clipBottom && shipZones.back().Contains(mouse))
+				{
+					shipName = ship->GivenName() + (ship->IsParked() ? "\n" + GameData::Tooltip("parked") : "");
+					shipsTooltip.SetZone(shipZones.back());
+				}
+			}
+
+			const auto checkIt = flightChecks.find(ship);
+			if(checkIt != flightChecks.end())
+			{
+				const string &check = (*checkIt).second.front();
+				const Sprite *icon = SpriteSet::Get(check.back() == '!' ? "ui/error" : "ui/warning");
+				SpriteShader::Draw(icon, point + .5 * Point(ICON_TILE - icon->Width(), ICON_TILE - icon->Height()));
+				if(inClip && shipZones.back().Contains(mouse))
+					warningType = check;
+			}
+
+			if(isSelected && playerShips.size() > 1 && ship->OutfitCount(selectedOutfit))
+				PointerShader::Draw(Point(point.X() - static_cast<int>(ICON_TILE / 3), point.Y()),
+					Point(1., 0.), 14.f, 12.f, 0., Color(.9f, .9f, .9f, .2f));
+
+			if(ship->IsParked())
+			{
+				static const Point CORNER = .35 * Point(ICON_TILE, ICON_TILE);
+				FillShader::Fill(point + CORNER, Point(6., 6.), dark);
+				FillShader::Fill(point + CORNER, Point(4., 4.), isSelected ? bright : medium);
+			}
+
+			point.X() += ICON_TILE;
 		}
+		point.Y() += ICON_TILE;
 
-		shipZones.emplace_back(point, Point(ICON_TILE/2.0, ICON_TILE/2.0), ship.get());
-
-		if(mouse.Y() < Screen::Bottom() - safeBottom - ButtonPanelHeight() && shipZones.back().Contains(mouse))
+		if(playerShip)
 		{
-			shipName = ship->GivenName() + (ship->IsParked() ? "\n" + GameData::Tooltip("parked") : "");
-			shipsTooltip.SetZone(shipZones.back());
+			point.Y() += SHIP_SIZE / 2;
+			point.X() = (sidebarRight - SIDEBAR_CONTENT / 2) - SIDEBAR_PADDING;
+			DrawShip(*playerShip, point, true);
+
+			Point offset(SIDEBAR_CONTENT / -2, SHIP_SIZE / 2);
+			const int detailHeight = DrawPlayerShipInfo(point + offset);
+			point.Y() += detailHeight + SHIP_SIZE / 2;
 		}
-
-		const auto checkIt = flightChecks.find(ship);
-		if(checkIt != flightChecks.end())
-		{
-			const string &check = (*checkIt).second.front();
-			const Sprite *icon = SpriteSet::Get(check.back() == '!' ? "ui/error" : "ui/warning");
-			SpriteShader::Draw(icon, point + .5 * Point(ICON_TILE - icon->Width(), ICON_TILE - icon->Height()));
-			if(shipZones.back().Contains(mouse))
-				warningType = check;
-		}
-
-		if(isSelected && playerShips.size() > 1 && ship->OutfitCount(selectedOutfit))
-			PointerShader::Draw(Point(point.X() - static_cast<int>(ICON_TILE / 3), point.Y()),
-				Point(1., 0.), 14.f, 12.f, 0., Color(.9f, .9f, .9f, .2f));
-
-		if(ship->IsParked())
-		{
-			static const Point CORNER = .35 * Point(ICON_TILE, ICON_TILE);
-			FillShader::Fill(point + CORNER, Point(6., 6.), dark);
-			FillShader::Fill(point + CORNER, Point(4., 4.), isSelected ? bright : medium);
-		}
-
-		point.X() += ICON_TILE;
-	}
-	point.Y() += ICON_TILE;
-
-	if(playerShip)
-	{
-		point.Y() += SHIP_SIZE / 2;
-		point.X() = (Screen::Right() - SIDEBAR_CONTENT / 2) - SIDEBAR_PADDING;
-		DrawShip(*playerShip, point, true);
-
-		Point offset(SIDEBAR_CONTENT / -2, SHIP_SIZE / 2);
-		const int detailHeight = DrawPlayerShipInfo(point + offset);
-		point.Y() += detailHeight + SHIP_SIZE / 2;
 	}
 	sidebarScroll.SetDisplaySize(Screen::Height() - ButtonPanelHeight() - safeTop - safeBottom);
 	sidebarScroll.SetMaxValue(max(0., point.Y() + sidebarScroll.AnimatedValue() - Screen::Bottom() + Screen::Height() + safeBottom));
@@ -1178,11 +1227,17 @@ void ShopPanel::DrawDetailsSidebar()
 
 	const double safeTop = Screen::CapsuleAvoidTop();
 	const double safeBottom = Screen::SafeBottom();
+	const double clipTop = Screen::Top() + safeTop;
+	const double clipBottom = Screen::Bottom() - safeBottom - 4.;
 	Point point(
 		sidebarRight - SIDE_WIDTH + INFOBAR_WIDTH / 2,
 		Screen::Top() + safeTop + 10 - infobarScroll.AnimatedValue());
 
-	double heightOffset = DrawDetails(point);
+	double heightOffset = 0.;
+	{
+		ScissorGuard scissor(sidebarRight - SIDE_WIDTH, clipTop, sidebarRight - SIDEBAR_WIDTH, clipBottom);
+		heightOffset = DrawDetails(point);
+	}
 
 	infobarScroll.SetDisplaySize(Screen::Height() - safeTop - safeBottom);
 	infobarScroll.SetMaxValue(max(0., heightOffset + infobarScroll.AnimatedValue() - Screen::Bottom() + safeBottom) + Screen::Height() - safeTop - safeBottom);
