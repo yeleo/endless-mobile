@@ -598,7 +598,75 @@ async function run() {
       console.log(`[PASS] 16. Audio interruption handlers & interrupted-state resume verified (pausedBgm=${pausedBgm}, resumed=${resumedCount})`);
     }
 
-    // 17. Verify production wechat_release constraints if directory exists alongside PKG_DIR
+    // 17. Verify 180-degree device orientation flip & onShow safe area refresh
+    {
+      let curSafeArea = { left: 47, right: 797, top: 0, bottom: 369 };
+      let orientCb = null;
+      let showCb = null;
+      const esSetCalls = [];
+      const flipWx = {
+        env: { USER_DATA_PATH: tmpDir },
+        getWindowInfo: () => ({
+          windowWidth: 844,
+          windowHeight: 390,
+          screenWidth: 844,
+          screenHeight: 390,
+          pixelRatio: 2,
+          platform: 'android',
+          safeArea: curSafeArea,
+        }),
+        getMenuButtonBoundingClientRect: () => ({ left: 746, top: 12, right: 834, bottom: 44, width: 88, height: 32 }),
+        createCanvas: () => ({ width: 844, height: 390, getContext: () => ({}), addEventListener() {}, removeEventListener() {}, dispatchEvent() {} }),
+        onTouchStart() {},
+        onTouchMove() {},
+        onTouchEnd() {},
+        onTouchCancel() {},
+        onHide() {},
+        onShow: (fn) => { showCb = fn; },
+        onDeviceOrientationChange: (fn) => { orientCb = fn; },
+        onWindowResize() {},
+      };
+      const flipSandbox = {
+        console, setTimeout, clearTimeout, Date, Math, Object, Array, Map, Set, String, Number, Boolean, Error, TypeError, Uint8Array,
+        wx: flipWx,
+        Module: {
+          _esSetSafeArea(w, h, l, r, t, b, cap) {
+            esSetCalls.push({ w, h, l, r, t, b, cap });
+          },
+        },
+      };
+      flipSandbox.GameGlobal = flipSandbox;
+      flipSandbox.globalThis = flipSandbox;
+      const flipCtx = vm.createContext(flipSandbox);
+      const adapterCode = fs.readFileSync(path.join(PKG_DIR, 'js/weapp_adapter.js'), 'utf8');
+      vm.runInContext(adapterCode, flipCtx, { filename: 'weapp_adapter.js' });
+      assert.equal(typeof orientCb, 'function', 'weapp_adapter must register wx.onDeviceOrientationChange');
+      assert.equal(typeof showCb, 'function', 'weapp_adapter must register wx.onShow safeArea fallback');
+      assert.equal(flipSandbox.__esSafeArea.safeLeft, 47);
+      assert.equal(flipSandbox.__esSafeArea.safeRight, 47);
+
+      // Simulate 180-degree flip on Android (notch moves from left to right)
+      curSafeArea = { left: 0, right: 797, top: 0, bottom: 369 };
+      orientCb({ value: 'landscapeReverse' });
+      // Must wait for the 80ms delay before refreshing
+      assert.equal(flipSandbox.__esSafeArea.safeLeft, 47, 'Safe area must refresh after 80ms debounce');
+      await new Promise((r) => setTimeout(r, 120));
+      assert.equal(flipSandbox.__esSafeArea.safeLeft, 0, 'After 180-degree flip safeLeft must become 0');
+      assert.equal(flipSandbox.__esSafeArea.safeRight, 47, 'After 180-degree flip safeRight must remain 47');
+      const lastOrientPush = esSetCalls[esSetCalls.length - 1];
+      assert.ok(lastOrientPush && lastOrientPush.l === 0 && lastOrientPush.r === 47, 'C++ _esSetSafeArea cache must be synced after flip');
+
+      // Simulate returning from background with changed safe area via onShow fallback
+      curSafeArea = { left: 47, right: 844, top: 0, bottom: 369 };
+      showCb();
+      assert.equal(flipSandbox.__esSafeArea.safeLeft, 47, 'onShow must refresh safeLeft');
+      assert.equal(flipSandbox.__esSafeArea.safeRight, 0, 'onShow must refresh safeRight');
+      const lastShowPush = esSetCalls[esSetCalls.length - 1];
+      assert.ok(lastShowPush && lastShowPush.l === 47 && lastShowPush.r === 0, 'C++ _esSetSafeArea cache must be synced on onShow');
+      console.log('[PASS] 17. 180-degree orientation flip (80ms delay) & onShow safeArea refresh synced to _esSetSafeArea');
+    }
+
+    // 18. Verify production wechat_release constraints if directory exists alongside PKG_DIR
     const releaseDir = path.join(path.dirname(PKG_DIR), 'wechat_release');
     if (fs.existsSync(releaseDir)) {
       const projCfg = JSON.parse(fs.readFileSync(path.join(releaseDir, 'project.config.json'), 'utf8'));
@@ -620,9 +688,9 @@ async function run() {
       };
       walk(releaseDir);
       assert.ok(relTotal <= 2 * 1024 * 1024, `wechat_release exceeds 2 MB: ${relTotal}`);
-      console.log(`[PASS] 17. wechat_release assertions verified (${relTotal} B <= 2 MB, urlCheck=true, zero example.com)`);
+      console.log(`[PASS] 18. wechat_release assertions verified (${relTotal} B <= 2 MB, urlCheck=true, zero example.com)`);
     } else {
-      console.log('[INFO] 17. wechat_release not yet built (will verify after build_prod_release.py)');
+      console.log('[INFO] 18. wechat_release not yet built (will verify after build_prod_release.py)');
     }
 
     console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');

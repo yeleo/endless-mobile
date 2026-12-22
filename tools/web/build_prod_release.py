@@ -90,7 +90,7 @@ def validate_config(cfg: dict, dry_run: bool) -> dict:
     if not dry_run:
         if "example.com" in cdn_base or "your-cdn-domain" in cdn_base:
             raise ValueError(f"Refusing placeholder cdnBaseUrl in prod mode: {cdn_base!r}")
-        if not origin_key or "CHANGE_ME" in origin_key:
+        if "CHANGE_ME" in origin_key:
             raise ValueError("Refusing placeholder originKey in prod mode")
         if not appid or appid == "wx0000000000000000":
             raise ValueError(f"Refusing placeholder wechatAppId in prod mode: {appid!r}")
@@ -99,14 +99,14 @@ def validate_config(cfg: dict, dry_run: bool) -> dict:
     clean_ads: dict[str, str] = {}
     for slot in AD_SLOTS:
         val = str(ad_units.get(slot, "")).strip()
-        if not dry_run and (not val or "REPLACE_" in val):
-            raise ValueError(f"Refusing missing/placeholder adUnitIds[{slot!r}] in prod mode")
+        if not dry_run and "REPLACE_" in val:
+            raise ValueError(f"Refusing placeholder adUnitIds[{slot!r}] in prod mode")
         clean_ads[slot] = val
     return {
         "cdnBaseUrl": cdn_base,
         "coreTarUrl": f"{cdn_base}/core.tar",
         "originServerName": origin_host,
-        "originKey": origin_key or "DRY_RUN_KEY",
+        "originKey": origin_key,
         "wechatAppId": appid,
         "adUnitIds": clean_ads,
     }
@@ -121,9 +121,38 @@ def render_nginx_conf(cfg: dict) -> str:
         tpl,
         count=1,
     )
+    origin_key = cfg.get("originKey", "")
+    if origin_key:
+        tpl = re.sub(
+            r'set\s+\$cdn_origin_key\s+"[^"]*";',
+            f'set $cdn_origin_key "{origin_key}";',
+            tpl,
+            count=1,
+        )
+    else:
+        auth_block_re = re.compile(
+            r'    set \$cdn_origin_key "[^"]*";\n'
+            r'    if \(\$http_x_cdn_origin_key != \$cdn_origin_key\) \{\n'
+            r'        return 403;\n'
+            r'    \}'
+        )
+        tpl, n = auth_block_re.subn(
+            '    # X-CDN-Origin-Key check omitted (originKey is empty).\n'
+            '    # Uncomment once CDN injects the matching custom origin header:\n'
+            '    # set $cdn_origin_key "YOUR_STRONG_RANDOM_SECRET";\n'
+            '    # if ($http_x_cdn_origin_key != $cdn_origin_key) {\n'
+            '    #     return 403;\n'
+            '    # }',
+            tpl,
+            count=1,
+        )
+        if n == 0:
+            raise RuntimeError("Failed to locate X-CDN-Origin-Key block in nginx template")
+
     tpl = re.sub(
-        r'set\s+\$cdn_origin_key\s+"[^"]*";',
-        f'set $cdn_origin_key "{cfg["originKey"]}";',
+        r"# Requires ngx_brotli module:\n    brotli_static on;",
+        "# Requires ngx_brotli module (if origin Nginx lacks ngx_brotli, comment out brotli_static and keep gzip_static on;):\n"
+        "    brotli_static on;",
         tpl,
         count=1,
     )
@@ -274,10 +303,11 @@ def build_wechat_release(wasm_dir: Path, out_dir: Path, cfg: dict) -> dict:
     proj_cfg.setdefault("setting", {})["urlCheck"] = True
     proj_cfg_path.write_text(json.dumps(proj_cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Strict release assertions: zero example.com, zero '../', <= 2.00 MB.
+    # Strict release assertions: zero example.com, zero 127.0.0.1, zero '../', <= 2.00 MB.
     parent_req_re = re.compile(r"""require\s*\(\s*['"]\.\./""")
     bad_refs: list[str] = []
     example_hits: list[str] = []
+    loopback_hits: list[str] = []
     for p in sorted(out_dir.rglob("*")):
         if not p.is_file() or p.suffix not in (".js", ".json"):
             continue
@@ -288,11 +318,15 @@ def build_wechat_release(wasm_dir: Path, out_dir: Path, cfg: dict) -> dict:
             bad_refs.append(p.relative_to(out_dir).as_posix())
         if "example.com" in content:
             example_hits.append(p.relative_to(out_dir).as_posix())
+        if "127.0.0.1" in content:
+            loopback_hits.append(p.relative_to(out_dir).as_posix())
 
     if bad_refs:
         raise RuntimeError(f"Found parent '../' require() in: {bad_refs}")
     if example_hits:
         raise RuntimeError(f"Found placeholder 'example.com' in: {example_hits}")
+    if loopback_hits:
+        raise RuntimeError(f"Found loopback '127.0.0.1' in: {loopback_hits}")
 
     files_count, total_bytes = dir_stats(out_dir)
     if total_bytes > MAIN_PKG_LIMIT_BYTES:

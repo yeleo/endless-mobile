@@ -479,6 +479,21 @@
     if (typeof sdk.onHide === 'function') {
       sdk.onHide(cancelAllActiveTouches);
     }
+    if (typeof sdk.onShow === 'function') {
+      sdk.onShow(function () {
+        updateSafeArea();
+      });
+    }
+    if (typeof sdk.onDeviceOrientationChange === 'function') {
+      var orientationTimer = null;
+      sdk.onDeviceOrientationChange(function () {
+        if (orientationTimer !== null) clearTimeout(orientationTimer);
+        orientationTimer = setTimeout(function () {
+          orientationTimer = null;
+          updateSafeArea();
+        }, 80);
+      });
+    }
     if (typeof sdk.onWindowResize === 'function') {
       sdk.onWindowResize(function (res) {
         var sizeObj = (res && res.size) ? res.size : res;
