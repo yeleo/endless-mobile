@@ -104,6 +104,8 @@ public:
 	// Revert any changes that have been made to the universe.
 	static void Revert();
 	static void SetDate(const Date &date);
+	static bool HasOrbitalDate() noexcept;
+	static int CurrentOrbitalDay() noexcept;
 	// Functions for the dynamic economy.
 	static void ReadEconomy(const DataNode &node);
 	static void WriteEconomy(DataWriter &out);

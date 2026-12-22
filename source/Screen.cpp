@@ -36,6 +36,49 @@ namespace {
 	int USER_ZOOM = 200; // for android, default to maximum zoom, instead of minimum
 #endif
 	int EFFECTIVE_ZOOM = 100;
+
+#ifdef __EMSCRIPTEN__
+	double SAFE_WIN_W = 0.;
+	double SAFE_WIN_H = 0.;
+	double SAFE_RAW_LEFT = 0.;
+	double SAFE_RAW_RIGHT = 0.;
+	double SAFE_RAW_TOP = 0.;
+	double SAFE_RAW_BOTTOM = 0.;
+	double SAFE_RAW_CAP_TOP = 0.;
+	double SAFE_LEFT = 0.;
+	double SAFE_RIGHT = 0.;
+	double SAFE_TOP = 0.;
+	double SAFE_BOTTOM = 0.;
+	double SAFE_CAP_TOP = 0.;
+
+	void RecalcSafeArea()
+	{
+		if(SAFE_WIN_W > 0. && WIDTH > 0)
+		{
+			const double sx = static_cast<double>(WIDTH) / SAFE_WIN_W;
+			SAFE_LEFT = SAFE_RAW_LEFT > 0. ? SAFE_RAW_LEFT * sx : 0.;
+			SAFE_RIGHT = SAFE_RAW_RIGHT > 0. ? SAFE_RAW_RIGHT * sx : 0.;
+		}
+		else
+		{
+			SAFE_LEFT = 0.;
+			SAFE_RIGHT = 0.;
+		}
+		if(SAFE_WIN_H > 0. && HEIGHT > 0)
+		{
+			const double sy = static_cast<double>(HEIGHT) / SAFE_WIN_H;
+			SAFE_TOP = SAFE_RAW_TOP > 0. ? SAFE_RAW_TOP * sy : 0.;
+			SAFE_BOTTOM = SAFE_RAW_BOTTOM > 0. ? SAFE_RAW_BOTTOM * sy : 0.;
+			SAFE_CAP_TOP = SAFE_RAW_CAP_TOP > 0. ? SAFE_RAW_CAP_TOP * sy : 0.;
+		}
+		else
+		{
+			SAFE_TOP = 0.;
+			SAFE_BOTTOM = 0.;
+			SAFE_CAP_TOP = 0.;
+		}
+	}
+#endif
 }
 
 
@@ -73,6 +116,7 @@ void Screen::SetRaw(int width, int height, bool noResizeEvent)
 	RAW_WIDTH = width;
 	RAW_HEIGHT = height;
 	SetZoom(USER_ZOOM, noResizeEvent);
+	RefreshSafeArea();
 }
 
 
@@ -118,6 +162,9 @@ void Screen::SetZoom(int percent, bool noEvent)
 
 	WIDTH = RAW_WIDTH * 100 / EFFECTIVE_ZOOM;
 	HEIGHT = RAW_HEIGHT * 100 / EFFECTIVE_ZOOM;
+#ifdef __EMSCRIPTEN__
+	RecalcSafeArea();
+#endif
 }
 
 
@@ -213,36 +260,46 @@ Point Screen::BottomRight()
 
 
 
-namespace {
 #ifdef __EMSCRIPTEN__
-	double QuerySafeInset(int field, bool isVertical)
-	{
-		double winSize = EM_ASM_DOUBLE({
-			var g = (typeof globalThis !== 'undefined') ? globalThis
-				: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
-			var sa = g && g.__esSafeArea;
-			if (!sa) return 0;
-			return ($0 ? sa.windowHeight : sa.windowWidth) || 0;
-		}, isVertical ? 1 : 0);
-		if(winSize <= 0.)
-			return 0.;
-		double rawVal = EM_ASM_DOUBLE({
-			var g = (typeof globalThis !== 'undefined') ? globalThis
-				: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
-			var sa = g && g.__esSafeArea;
-			if (!sa) return 0;
-			if ($0 === 0) return sa.safeLeft || 0;
-			if ($0 === 1) return sa.safeRight || 0;
-			if ($0 === 2) return sa.safeTop || 0;
-			if ($0 === 3) return sa.safeBottom || 0;
-			if ($0 === 4) return sa.capsuleAvoidTop || 0;
-			return 0;
-		}, field);
-		if(rawVal <= 0.)
-			return 0.;
-		double uiSize = isVertical ? static_cast<double>(HEIGHT) : static_cast<double>(WIDTH);
-		return rawVal * (uiSize / winSize);
-	}
+extern "C" EMSCRIPTEN_KEEPALIVE void esSetSafeArea(double winW, double winH,
+	double safeL, double safeR, double safeT, double safeB, double capTop)
+{
+	SAFE_WIN_W = winW > 0. ? winW : 0.;
+	SAFE_WIN_H = winH > 0. ? winH : 0.;
+	SAFE_RAW_LEFT = safeL > 0. ? safeL : 0.;
+	SAFE_RAW_RIGHT = safeR > 0. ? safeR : 0.;
+	SAFE_RAW_TOP = safeT > 0. ? safeT : 0.;
+	SAFE_RAW_BOTTOM = safeB > 0. ? safeB : 0.;
+	SAFE_RAW_CAP_TOP = capTop > 0. ? capTop : 0.;
+	RecalcSafeArea();
+}
+#endif
+
+
+
+void Screen::RefreshSafeArea()
+{
+#ifdef __EMSCRIPTEN__
+	EM_ASM({
+		var g = (typeof globalThis !== 'undefined') ? globalThis
+			: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+		var sa = g && g.__esSafeArea;
+		var mod = (typeof Module !== 'undefined') ? Module : (g ? g.Module : null);
+		if (!mod || typeof mod._esSetSafeArea !== 'function') return;
+		if (!sa) {
+			mod._esSetSafeArea(0, 0, 0, 0, 0, 0, 0);
+			return;
+		}
+		mod._esSetSafeArea(
+			sa.windowWidth || 0,
+			sa.windowHeight || 0,
+			sa.safeLeft || 0,
+			sa.safeRight || 0,
+			sa.safeTop || 0,
+			sa.safeBottom || 0,
+			sa.capsuleAvoidTop || 0
+		);
+	});
 #endif
 }
 
@@ -251,7 +308,7 @@ namespace {
 double Screen::SafeLeft()
 {
 #ifdef __EMSCRIPTEN__
-	return QuerySafeInset(0, false);
+	return SAFE_LEFT;
 #else
 	return 0.;
 #endif
@@ -262,7 +319,7 @@ double Screen::SafeLeft()
 double Screen::SafeRight()
 {
 #ifdef __EMSCRIPTEN__
-	return QuerySafeInset(1, false);
+	return SAFE_RIGHT;
 #else
 	return 0.;
 #endif
@@ -273,7 +330,7 @@ double Screen::SafeRight()
 double Screen::SafeTop()
 {
 #ifdef __EMSCRIPTEN__
-	return QuerySafeInset(2, true);
+	return SAFE_TOP;
 #else
 	return 0.;
 #endif
@@ -284,7 +341,7 @@ double Screen::SafeTop()
 double Screen::SafeBottom()
 {
 #ifdef __EMSCRIPTEN__
-	return QuerySafeInset(3, true);
+	return SAFE_BOTTOM;
 #else
 	return 0.;
 #endif
@@ -295,7 +352,7 @@ double Screen::SafeBottom()
 double Screen::CapsuleAvoidTop()
 {
 #ifdef __EMSCRIPTEN__
-	return QuerySafeInset(4, true);
+	return SAFE_CAP_TOP;
 #else
 	return 0.;
 #endif

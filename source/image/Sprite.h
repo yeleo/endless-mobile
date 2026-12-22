@@ -75,6 +75,12 @@ public:
 	uint32_t Texture() const;
 	uint32_t SwizzleMask() const;
 
+#ifdef __EMSCRIPTEN__
+	// Lightweight O(1) active-frame stamp used by SpriteLoadManager true LRU protection.
+	void TouchUsedFrame(uint32_t frame) const noexcept { lastUsedFrame = frame; }
+	uint32_t LastUsedFrame() const noexcept { return lastUsedFrame; }
+#endif
+
 
 private:
 	std::string name;
@@ -88,4 +94,7 @@ private:
 	int frames = 0;
 	int swizzleMaskFrames = 0;
 	double area = 0.;
+#ifdef __EMSCRIPTEN__
+	mutable uint32_t lastUsedFrame = 0;
+#endif
 };

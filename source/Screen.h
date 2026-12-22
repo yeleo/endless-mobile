@@ -70,6 +70,7 @@ public:
 	static Point BottomRight();
 
 	// Safe area insets converted to virtual UI coordinates (0 on desktop).
+	static void RefreshSafeArea();
 	static double SafeLeft();
 	static double SafeRight();
 	static double SafeTop();

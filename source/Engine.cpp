@@ -1262,9 +1262,18 @@ void Engine::Draw() const
 		FillShader::Fill(Point(), Screen::Dimensions(), Color(flash, flash));
 
 	// Draw messages. Draw the most recent messages first, as some messages
-	// may be wrapped onto multiple lines.
-	const Font &font = FontSet::Get(Preferences::GetFontSize());
+	// may be wrapped onto multiple lines. Cache wrapped layouts so 60Hz flight
+	// does not re-wrap unchanged messages every frame.
+	const int messageFontSize = Preferences::GetFontSize();
+	const Font &font = FontSet::Get(messageFontSize);
 	Rectangle messageBox = hud->GetBox("messages");
+	const int messageWrapWidth = static_cast<int>(messageBox.Width());
+	if(cachedMessageWrapWidth != messageWrapWidth || cachedMessageFontSize != messageFontSize)
+	{
+		cachedMessages.clear();
+		cachedMessageWrapWidth = messageWrapWidth;
+		cachedMessageFontSize = messageFontSize;
+	}
 	bool messagesReversed = hud->GetValue("messages reversed");
 	double animationDuration = hud->GetValue("message animation duration");
 	const vector<Messages::Entry> &messages = Messages::Get(uiStep, animationDuration);
@@ -1276,15 +1285,36 @@ void Engine::Draw() const
 	{
 		return (1000 + animationDuration - age) * .001f;
 	};
-	WrappedText messageLine(font);
-	messageLine.SetWrapWidth(messageBox.Width());
-	messageLine.SetParagraphBreak(0.);
 	constexpr int MESSAGE_GAP = 4;
 	Point messagePoint{messageBox.Left(), messagesReversed ? messageBox.Top() : messageBox.Bottom()};
+	vector<CachedWrappedMessage> nextCachedMessages;
+	nextCachedMessages.reserve(messages.size());
 	for(auto it = messages.rbegin(); it != messages.rend(); ++it)
 	{
-		messageLine.Wrap(it->message);
-		const int fullHeight = messageLine.Height();
+		// Reuse cached WrappedText when (step, text) matches.
+		const WrappedText *wrappedPtr = nullptr;
+		auto found = find_if(cachedMessages.begin(), cachedMessages.end(),
+			[&it](const CachedWrappedMessage &entry) {
+				return entry.step == it->step && entry.text == it->message;
+			});
+		if(found != cachedMessages.end())
+		{
+			nextCachedMessages.push_back(std::move(*found));
+			wrappedPtr = &nextCachedMessages.back().wrapped;
+		}
+		else
+		{
+			CachedWrappedMessage entry;
+			entry.step = it->step;
+			entry.text = it->message;
+			entry.wrapped.SetFont(font);
+			entry.wrapped.SetWrapWidth(messageWrapWidth);
+			entry.wrapped.SetParagraphBreak(0.);
+			entry.wrapped.Wrap(it->message);
+			nextCachedMessages.push_back(std::move(entry));
+			wrappedPtr = &nextCachedMessages.back().wrapped;
+		}
+		const int fullHeight = wrappedPtr->Height();
 		if(fullHeight <= 0)
 			continue;
 		// Dying messages are those scheduled for removal as duplicates.
@@ -1309,22 +1339,25 @@ void Engine::Draw() const
 		}
 		float alpha = isAnimating ? isDying ? min<double>(messageAnimation(age), naturalDecay(naturalAge))
 			: messageAnimation(age) : naturalDecay(age);
-		messageLine.Draw(messagePoint, it->category->MainColor().Additive(alpha));
+		wrappedPtr->Draw(messagePoint, it->category->MainColor().Additive(alpha));
 		if(messagesReversed)
 			messagePoint.Y() += fullHeight;
 	}
+	cachedMessages.swap(nextCachedMessages);
 
 	// Draw crosshairs around anything that is targeted.
-	for(const Target &target : targets)
+	if(!targets.empty())
 	{
-		Angle a = target.angle;
-		Angle da(360. / target.count);
-
 		PointerShader::Bind();
-		for(int i = 0; i < target.count; ++i)
+		for(const Target &target : targets)
 		{
-			PointerShader::Add(target.center * zoom, a.Unit(), 12.f, 14.f, -target.radius * zoom, target.color);
-			a += da;
+			Angle a = target.angle;
+			Angle da(360. / target.count);
+			for(int i = 0; i < target.count; ++i)
+			{
+				PointerShader::Add(target.center * zoom, a.Unit(), 12.f, 14.f, -target.radius * zoom, target.color);
+				a += da;
+			}
 		}
 		PointerShader::Unbind();
 	}
@@ -1628,10 +1661,20 @@ void Engine::EnterSystem()
 	for(const StellarObject &object : system->Objects())
 	{
 		if(object.HasSprite())
+		{
+#ifdef __EMSCRIPTEN__
+			SpriteLoadManager::EnqueueDeferred(object.GetSprite(), 0);
+#else
 			SpriteLoadManager::LoadDeferred(asyncQueue, object.GetSprite());
+#endif
+		}
 		if(object.HasValidPlanet())
 		{
+#ifdef __EMSCRIPTEN__
+			SpriteLoadManager::EnqueueDeferred(object.GetPlanet()->Landscape(true), 0);
+#else
 			SpriteLoadManager::LoadDeferred(asyncQueue, object.GetPlanet()->Landscape(true));
+#endif
 			if(object.GetPlanet()->IsWormhole() && !usedWormhole
 					&& flagship->Position().Distance(object.Position()) < 1.)
 				usedWormhole = &object;
@@ -1643,6 +1686,8 @@ void Engine::EnterSystem()
 	// Advance the positions of every StellarObject and update politics.
 	// Remove expired bribes, clearance, and grace periods from past fines.
 	GameData::SetDate(today);
+	// Update the current system immediately (other systems update lazily on access).
+	const_cast<System *>(system)->SetDate(today);
 	GameData::StepEconomy();
 	// SetDate() clears any bribes from yesterday, so restore any auto-clearance.
 	for(const Mission &mission : player.Missions())
@@ -2065,7 +2110,8 @@ void Engine::CalculateUnpaused(const Ship *flagship, const System *playerSystem)
 		else
 			Append(visuals, newVisuals);
 
-		if((throttleCounter & 15u) == 0u)
+		static uint32_t perfReportFrame = 0;
+		if((++perfReportFrame % 60u) == 0u)
 		{
 			EM_ASM({
 				var g = (typeof globalThis !== 'undefined') ? globalThis

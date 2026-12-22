@@ -191,6 +191,20 @@
       if (typeof globalThis !== 'undefined' && globalThis !== g) safeSet(globalThis, '__esSafeArea', safe, false);
       if (typeof GameGlobal !== 'undefined' && GameGlobal !== g) safeSet(GameGlobal, '__esSafeArea', safe, false);
       if (typeof window !== 'undefined' && window !== g) safeSet(window, '__esSafeArea', safe, false);
+      var mod = g.Module || (typeof globalThis !== 'undefined' && globalThis.Module) || null;
+      if (mod && typeof mod._esSetSafeArea === 'function') {
+        try {
+          mod._esSetSafeArea(
+            safe.windowWidth || 0,
+            safe.windowHeight || 0,
+            safe.safeLeft || 0,
+            safe.safeRight || 0,
+            safe.safeTop || 0,
+            safe.safeBottom || 0,
+            safe.capsuleAvoidTop || 0
+          );
+        } catch (_) {}
+      }
     }
   }
   updateSafeArea();
@@ -281,6 +295,32 @@
       if (typeof console !== 'undefined' && console.log) {
         console.log('[weapp_adapter] DPR raw=' + sysInfo.rawPixelRatio + ' effective=' + sysInfo.pixelRatio + ' canvas=' + c.width + 'x' + c.height + ' logical=' + sysInfo.windowWidth + 'x' + sysInfo.windowHeight);
       }
+      // Guard against silent black screen on iOS WebGL context loss/restore.
+      g.__esWebglContextLostCount = g.__esWebglContextLostCount || 0;
+      g.__esWebglContextRestoredCount = g.__esWebglContextRestoredCount || 0;
+      c.addEventListener('webglcontextlost', function (e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        g.__esWebglContextLostCount += 1;
+        g.__esWebglContextLost = true;
+        if (typeof console !== 'undefined' && console.warn) {
+          console.warn('[ES-WebGL] webglcontextlost count=' + g.__esWebglContextLostCount);
+        }
+        var mod = g.Module || (typeof globalThis !== 'undefined' && globalThis.Module) || null;
+        if (mod && typeof mod.pauseMainLoop === 'function') {
+          try { mod.pauseMainLoop(); } catch (_) {}
+        }
+      }, false);
+      c.addEventListener('webglcontextrestored', function () {
+        g.__esWebglContextRestoredCount += 1;
+        g.__esWebglContextLost = false;
+        if (typeof console !== 'undefined' && console.log) {
+          console.log('[ES-WebGL] webglcontextrestored count=' + g.__esWebglContextRestoredCount);
+        }
+        var mod = g.Module || (typeof globalThis !== 'undefined' && globalThis.Module) || null;
+        if (mod && typeof mod.resumeMainLoop === 'function') {
+          try { mod.resumeMainLoop(); } catch (_) {}
+        }
+      }, false);
     }
     return c;
   }

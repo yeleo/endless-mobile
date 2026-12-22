@@ -206,13 +206,29 @@ void ImageSet::Load() noexcept(false)
 {
 	assert(framePaths[0].empty() && "should call ValidateFrames before calling Load");
 
-	if (Preferences::LargeGraphicsReduction() != Preferences::LargeGraphicsReduction::OFF && paths[0].size() > 10)
+	const bool userReduce = Preferences::GetLargeGraphicsReduction() != Preferences::LargeGraphicsReduction::OFF
+		&& paths[0].size() > 10;
+#ifdef __EMSCRIPTEN__
+	// Under WASM/Minigame, decimate oversized animations (>16 frames) by dropping
+	// odd frames (keeping frame 0) so 31-60 frame ships/asteroids don't blow the
+	// 4ms decode budget or 192MB linear heap.
+	const bool wasmDecimate = paths[0].size() > 16;
+	const bool shouldDecimate = userReduce || wasmDecimate;
+#else
+	const bool shouldDecimate = userReduce;
+#endif
+	if(shouldDecimate)
 	{
-		// remove every other frame
-		for (ssize_t i = paths[0].size() - 1; i >= 0; i -= 2)
-		{
-			paths[0].erase(paths[0].begin() + i);
-		}
+		const size_t oldCount = paths[0].size();
+		const bool syncMasks = (paths[2].size() == oldCount);
+		// Keep frame 0 and every even-indexed frame (drop odd indices from the back).
+		for(size_t i = oldCount; i-- > 0; )
+			if(i & 1u)
+			{
+				paths[0].erase(paths[0].begin() + i);
+				if(syncMasks)
+					paths[2].erase(paths[2].begin() + i);
+			}
 	}
 
 	// Determine how many frames there will be, total. The image buffers will

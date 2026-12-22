@@ -297,6 +297,9 @@ void WrappedText::Wrap()
 	bool traversingWord = false;
 	bool currentLineHasWords = false;
 
+	// Also keep track of each word's pixel width so AdjustLine can merge
+	// contiguous CJK/text runs on the same line into a single draw call.
+	vector<int> wordWidths;
 	// Keep track of how wide the current line is. This is just so we know how
 	// much extra space must be allotted by the alignment code.
 	int lineWidth = 0;
@@ -326,10 +329,11 @@ void WrappedText::Wrap()
 				word.x = 0;
 
 				// Adjust the spacing of words in the now-complete line.
-				AdjustLine(lineBegin, lineWidth, false);
+				AdjustLine(lineBegin, lineWidth, false, wordWidths);
 			}
 			// Store this word, then advance the x position to the end of it.
 			words.push_back(word);
+			wordWidths.push_back(width);
 			word.x += width;
 			// Keep track of how wide this line is now that this word is added.
 			lineWidth = word.x;
@@ -343,7 +347,7 @@ void WrappedText::Wrap()
 			word.x = 0;
 
 			// Adjust the word spacings on the now-completed line.
-			AdjustLine(lineBegin, lineWidth, true);
+			AdjustLine(lineBegin, lineWidth, true, wordWidths);
 			currentLineHasWords = false;
 		}
 		// Otherwise, whitespace just adds to the x position.
@@ -362,9 +366,10 @@ void WrappedText::Wrap()
 				{
 					word.y += lineHeight;
 					word.x = 0;
-					AdjustLine(lineBegin, lineWidth, false);
+					AdjustLine(lineBegin, lineWidth, false, wordWidths);
 				}
 				words.push_back(word);
+				wordWidths.push_back(width);
 				word.x += width;
 				lineWidth = word.x;
 			}
@@ -383,7 +388,7 @@ void WrappedText::Wrap()
 			{
 				word.y += lineHeight;
 				word.x = 0;
-				AdjustLine(lineBegin, lineWidth, false);
+				AdjustLine(lineBegin, lineWidth, false, wordWidths);
 			}
 
 			// Store the run as one word.
@@ -393,6 +398,7 @@ void WrappedText::Wrap()
 			cjkWord.x = word.x;
 			cjkWord.y = word.y;
 			words.push_back(cjkWord);
+			wordWidths.push_back(cjkWidth);
 			word.x += cjkWidth;
 			lineWidth = word.x;
 			currentLineHasWords = true;
@@ -419,10 +425,11 @@ void WrappedText::Wrap()
 			word.x = 0;
 
 			// Adjust the spacing of words in the now-complete line.
-			AdjustLine(lineBegin, lineWidth, false);
+			AdjustLine(lineBegin, lineWidth, false, wordWidths);
 		}
 		// Store this word, then advance the x position to the end of it.
 		words.push_back(word);
+		wordWidths.push_back(width);
 		word.x += width;
 		// Keep track of how wide this line is now that this word is added.
 		lineWidth = word.x;
@@ -431,7 +438,7 @@ void WrappedText::Wrap()
 	// Ensure the very last line is aligned if it hasn't been yet.
 	if(lineBegin < words.size())
 	{
-		AdjustLine(lineBegin, lineWidth, true);
+		AdjustLine(lineBegin, lineWidth, true, wordWidths);
 	}
 
 	// Calculate the total wrapped height, including the last line.
@@ -443,7 +450,7 @@ void WrappedText::Wrap()
 
 
 
-void WrappedText::AdjustLine(size_t &lineBegin, int &lineWidth, bool isEnd)
+void WrappedText::AdjustLine(size_t &lineBegin, int &lineWidth, bool isEnd, vector<int> &wordWidths)
 {
 	int wordCount = static_cast<int>(words.size() - lineBegin);
 	int extraSpace = wrapWidth - lineWidth;
@@ -451,6 +458,7 @@ void WrappedText::AdjustLine(size_t &lineBegin, int &lineWidth, bool isEnd)
 	if(lineWidth > longestLineWidth)
 		longestLineWidth = lineWidth;
 
+	bool justifiedSpread = false;
 	// Figure out how much space is left over. Depending on the alignment, we
 	// will add that space to the left, to the right, to both sides, or to the
 	// space in between the words. Exception: the last line of a "justified"
@@ -463,14 +471,47 @@ void WrappedText::AdjustLine(size_t &lineBegin, int &lineWidth, bool isEnd)
 			return IsCJK(Utf8::DecodeCodePoint(text, pos));
 		});
 		if(!hasCJK)
+		{
+			justifiedSpread = true;
 			for(int i = 0; i < wordCount; ++i)
 				words[lineBegin + i].x += extraSpace * i / (wordCount - 1);
+		}
 	}
 	else if(alignment == Alignment::CENTER || alignment == Alignment::RIGHT)
 	{
 		int shift = (alignment == Alignment::CENTER) ? extraSpace / 2 : extraSpace;
 		for(int i = 0; i < wordCount; ++i)
 			words[lineBegin + i].x += shift;
+	}
+
+	// Merge contiguous runs on the same line (especially per-character CJK words)
+	// into a single Font::Draw call so Chinese messages emit 1-2 draw calls/line
+	// instead of 25-45 per-character glBufferData + glDrawArrays calls.
+	if(!justifiedSpread && wordCount > 1)
+	{
+		size_t write = lineBegin;
+		int curWidth = wordWidths[write];
+		for(size_t read = lineBegin + 1; read < words.size(); ++read)
+		{
+			Word &prev = words[write];
+			const Word &cur = words[read];
+			const int nextWidth = wordWidths[read];
+			if(prev.y == cur.y && prev.index + prev.length == cur.index && prev.x + curWidth == cur.x)
+			{
+				prev.length += cur.length;
+				curWidth += nextWidth;
+				wordWidths[write] = curWidth;
+			}
+			else
+			{
+				++write;
+				words[write] = cur;
+				wordWidths[write] = nextWidth;
+				curWidth = nextWidth;
+			}
+		}
+		words.resize(write + 1);
+		wordWidths.resize(write + 1);
 	}
 
 	lineBegin = words.size();

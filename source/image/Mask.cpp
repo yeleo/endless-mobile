@@ -50,7 +50,7 @@ namespace {
 			// Find a pixel with some renderable color data (i.e. a non-zero alpha component).
 			for( ; start < numPixels; ++start)
 			{
-				if(image.GetAlpha(0, start % width, start / width))
+				if(image.GetAlpha(frame, start % width, start / width))
 				{
 					// If this pixel is not part of an existing outline, trace it.
 					if(!hasOutline[start])
@@ -58,7 +58,7 @@ namespace {
 					// Otherwise, advance to the next transparent pixel.
 					// (any non-transparent pixels will belong to the existing outline).
 					for(++start; start < numPixels; ++start)
-						if(!(image.GetAlpha(0, start % width, start / width)))
+						if(!(image.GetAlpha(frame, start % width, start / width)))
 							break;
 				}
 			}
@@ -101,7 +101,7 @@ namespace {
 					// First, ensure an offset in this direction would access a valid pixel index.
 					if(next[0] >= 0 && next[0] < width && next[1] >= 0 && next[1] < height)
 						// If that pixel has color data, then add it to the outline.
-						if(image.GetAlpha(0, next[0], next[1]))
+						if(image.GetAlpha(frame, next[0], next[1]))
 							break;
 
 					// Otherwise, advance to the next direction.
@@ -154,7 +154,7 @@ namespace {
 				Point shift = Point(
 					step[out0][0] * scale[out0 & 1] + step[out1][0] * scale[out1 & 1],
 					step[out0][1] * scale[out0 & 1] + step[out1][1] * scale[out1 & 1]).Unit();
-				shift *= image.GetAlpha(0, p[0], p[1]) * (1. / 255.) - .5;
+				shift *= image.GetAlpha(frame, p[0], p[1]) * (1. / 255.) - .5;
 				points.push_back(shift + Point(p[0], p[1]));
 
 				p[0] += step[next][0];

@@ -172,6 +172,7 @@
               success: (res) => finishRead(res.data),
               fail: (err) => {
                 console.warn('[cdn] async disk cache read failed for', normRel, err);
+                if (typeof gBridge.lru.remove === 'function') gBridge.lru.remove(key);
                 this.stats.failed += 1;
                 this.inFlight.delete(normRel);
                 this._updateQueueStats();
@@ -184,6 +185,7 @@
                 finishRead(fsm.readFileSync(cachedPath));
               } catch (err) {
                 console.warn('[cdn] disk cache read failed for', normRel, err);
+                if (typeof gBridge.lru.remove === 'function') gBridge.lru.remove(key);
                 this.stats.failed += 1;
                 this.inFlight.delete(normRel);
                 this._updateQueueStats();
@@ -259,10 +261,22 @@
         let bytes = null;
 
         if (sdk && gBridge && gBridge.lru && typeof gBridge.lru.fetch === 'function' && typeof sdk.getFileSystemManager === 'function') {
-          // Minigame sandbox (no fetch API): disk-backed USER_DATA_PATH LRU cache.
+          // Minigame sandbox (no fetch API): disk-backed USER_DATA_PATH LRU cache (async readFile).
           const key = task.cdnUrl || task.relPath;
           const localPath = await gBridge.lru.fetch(key, fullUrl);
-          const raw = sdk.getFileSystemManager().readFileSync(localPath);
+          const fsm = sdk.getFileSystemManager();
+          const raw = (typeof fsm.readFile === 'function')
+            ? await new Promise((resolve, reject) => {
+              fsm.readFile({
+                filePath: localPath,
+                success: (res) => resolve(res.data),
+                fail: (err) => {
+                  if (typeof gBridge.lru.remove === 'function') gBridge.lru.remove(key);
+                  reject(err);
+                }
+              });
+            })
+            : fsm.readFileSync(localPath);
           bytes = raw instanceof Uint8Array ? raw : new Uint8Array(raw);
         } else {
           // Web browser: fetch with 15s AbortController timeout.

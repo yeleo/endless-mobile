@@ -131,6 +131,7 @@ SpriteShader::Item SpriteShader::Prepare(const Sprite *sprite, const Point &posi
 		SpriteLoadManager::RequestRemoteSprite(sprite, 0);
 		return {};
 	}
+	SpriteLoadManager::TouchActiveSprite(sprite);
 #endif
 
 	Item item;

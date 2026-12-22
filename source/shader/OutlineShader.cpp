@@ -116,6 +116,9 @@ void OutlineShader::Draw(const Sprite *sprite, const Point &pos, const Point &si
 #endif
 		return;
 	}
+#ifdef __EMSCRIPTEN__
+	SpriteLoadManager::TouchActiveSprite(sprite);
+#endif
 
 	glUseProgram(shader->Object());
 	if(OpenGL::HasVaoSupport())

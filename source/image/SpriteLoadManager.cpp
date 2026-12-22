@@ -61,12 +61,13 @@ namespace {
 	set<string> deferredFolders;
 	// The sprites that use deferred loading.
 	map<const Sprite *, shared_ptr<ImageSet>> deferred;
-	// Cap GPU-resident landscapes, thumbnails, stellar objects, ships, and other remote sprites.
+	// Cap GPU-resident landscapes, thumbnails, stellar objects, ships, backgrounds, and other remote sprites.
 	const size_t LANDSCAPE_LRU_LIMIT = 20;
 	const size_t THUMBNAIL_LRU_LIMIT = 80;
 	const size_t STELLAR_LRU_LIMIT = 80;
 	const size_t SHIP_LRU_LIMIT = 96;
 	const size_t OTHER_REMOTE_LRU_LIMIT = 64;
+	const size_t BACKGROUND_LRU_LIMIT = 4;
 	map<const Sprite *, int> preloadedLandscapes;
 	// Stellar objects and thumbnails remain loaded for up to 100 in-game days before they're culled. This prevents
 	// us from repeatedly reloading sprites that the player is frequently encountering.
@@ -96,24 +97,31 @@ namespace {
 	unordered_set<string> requestedRelPaths;
 
 	// Monotonic LRU clock (decoupled from in-game day counters used by CullOldImages).
+	constexpr uint32_t ACTIVE_PROTECT_FRAMES = 60;
 	uint64_t lruClock = 0;
 	unordered_map<const Sprite *, uint64_t> lruLandscapes;
 	unordered_map<const Sprite *, uint64_t> lruThumbnails;
 	unordered_map<const Sprite *, uint64_t> lruStellarObjects;
 	unordered_map<const Sprite *, uint64_t> lruShips;
 	unordered_map<const Sprite *, uint64_t> lruOtherRemote;
+	unordered_map<const Sprite *, uint64_t> lruBackgrounds;
 
 	void TouchLruAndCap(unordered_map<const Sprite *, uint64_t> &lru, const Sprite *sprite, size_t limit)
 	{
 		if(!sprite)
 			return;
 		lru[sprite] = ++lruClock;
+		sprite->TouchUsedFrame(SpriteLoadManager::activeFrameStamp);
 		while(lru.size() > limit)
 		{
 			auto oldest = lru.end();
 			for(auto it = lru.begin(); it != lru.end(); ++it)
 			{
 				if(it->first == sprite)
+					continue;
+				// True LRU protection: never evict sprites actively rendered within the last 60 frames.
+				const uint32_t lastFrame = it->first ? it->first->LastUsedFrame() : 0;
+				if(lastFrame != 0 && (SpriteLoadManager::activeFrameStamp - lastFrame) <= ACTIVE_PROTECT_FRAMES)
 					continue;
 				if(oldest == lru.end() || it->second < oldest->second)
 					oldest = it;
@@ -123,7 +131,11 @@ namespace {
 			const Sprite *victim = oldest->first;
 			lru.erase(oldest);
 			if(victim)
+			{
+				loadedStellarObjects.erase(victim);
+				loadedThumbnails.erase(victim);
 				SpriteSet::Modify(victim->Name())->Unload();
+			}
 		}
 	}
 
@@ -156,6 +168,11 @@ namespace {
 		{
 			limitOut = OTHER_REMOTE_LRU_LIMIT;
 			return &lruOtherRemote;
+		}
+		if(name.starts_with("_menu/haze") || name.starts_with("ui/milky way"))
+		{
+			limitOut = BACKGROUND_LRU_LIMIT;
+			return &lruBackgrounds;
 		}
 		return nullptr;
 	}
@@ -393,7 +410,24 @@ void SpriteLoadManager::CullOldImages(TaskQueue &queue)
 			++it->second;
 			if(it->second >= DAY_LIMIT)
 			{
+#ifdef __EMSCRIPTEN__
+				const Sprite *victim = it->first;
+				if(victim)
+				{
+					const uint32_t lastFrame = victim->LastUsedFrame();
+					if(lastFrame != 0 && (activeFrameStamp - lastFrame) <= ACTIVE_PROTECT_FRAMES)
+					{
+						++it;
+						continue;
+					}
+					lruStellarObjects.erase(victim);
+					lruThumbnails.erase(victim);
+					if(!preventSpriteUpload)
+						SpriteSet::Modify(victim->Name())->Unload();
+				}
+#else
 				UnloadSprite(queue, it->first);
+#endif
 				it = loadedSprites.erase(it);
 			}
 			else
@@ -405,7 +439,14 @@ void SpriteLoadManager::CullOldImages(TaskQueue &queue)
 	Cull(loadedThumbnails);
 
 	for(const Sprite *sprite : loadedScenes)
+	{
+#ifdef __EMSCRIPTEN__
+		if(sprite && !preventSpriteUpload)
+			SpriteSet::Modify(sprite->Name())->Unload();
+#else
 		UnloadSprite(queue, sprite);
+#endif
+	}
 	loadedScenes.clear();
 }
 
@@ -550,6 +591,14 @@ void SpriteLoadManager::LoadScene(TaskQueue &queue, const Sprite *sprite, const 
 
 
 #ifdef __EMSCRIPTEN__
+uint32_t SpriteLoadManager::activeFrameStamp = 1;
+
+void SpriteLoadManager::AdvanceFrame() noexcept
+{
+	if(++activeFrameStamp == 0)
+		activeFrameStamp = 1;
+}
+
 extern "C" EMSCRIPTEN_KEEPALIVE void esOnCdnAssetReady(const char *relPath, int ok)
 {
 	if(!relPath)
@@ -643,6 +692,14 @@ namespace {
 	// Deferred smooth prefetch queue so takeoff/jump never bursts dozens of CDN requests on frame 0.
 	deque<pair<const Sprite *, int>> deferredPrefetchQueue;
 	unordered_set<const Sprite *> deferredPrefetchSet;
+}
+
+void SpriteLoadManager::EnqueueDeferred(const Sprite *sprite, int priority)
+{
+	if(!sprite || sprite->IsLoaded())
+		return;
+	if(deferredPrefetchSet.insert(sprite).second)
+		deferredPrefetchQueue.emplace_back(sprite, priority);
 }
 
 void SpriteLoadManager::ProcessRemoteCallbacks()

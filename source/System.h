@@ -22,6 +22,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "StellarObject.h"
 #include "WeightedList.h"
 
+#include <limits>
 #include <optional>
 #include <set>
 #include <string>
@@ -46,6 +47,7 @@ class Sprite;
 // what prices the trade goods have in that system. It also includes the stellar
 // objects in each system, and the hyperspace links between systems.
 class System {
+	friend class GameData;
 public:
 	static const double DEFAULT_NEIGHBOR_DISTANCE;
 
@@ -198,16 +200,19 @@ private:
 	// or links, figure out which stars are "neighbors" of this one, i.e.
 	// close enough to see or to reach via jump drive.
 	void UpdateNeighbors(const Set<System> &systems, double distance);
+	void UpdateOrbitalPositions(int day) const;
 
 
 private:
 	class Price {
 	public:
 		void SetBase(int base);
-		void Update();
+		void Update() const;
+		int GetPrice() const;
 
 		int base = 0;
-		int price = 0;
+		mutable int price = 0;
+		mutable bool dirty = false;
 		double supply = 0.;
 		double exports = 0.;
 	};
@@ -250,7 +255,8 @@ private:
 	// guaranteed to appear before it (so that if we traverse the vector in
 	// order, updating positions, an object's parents will already be at the
 	// proper position before that object is updated).
-	std::vector<StellarObject> objects;
+	mutable int lastOrbitalDay = std::numeric_limits<int>::min();
+	mutable std::vector<StellarObject> objects;
 	std::vector<Asteroid> asteroids;
 	std::set<const Outfit *> payloads;
 	const Sprite *haze = nullptr;

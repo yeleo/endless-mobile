@@ -56,6 +56,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "PluginManager.h"
 #include "shader/PointerShader.h"
 #include "Politics.h"
+#include "Random.h"
 #include "RenderBuffer.h"
 #include "shader/RingShader.h"
 #include "Ship.h"
@@ -88,6 +89,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include <filesystem>
 #include <queue>
 #include <ranges>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -121,6 +123,8 @@ namespace {
 
 	ConditionsStore globalConditions;
 	bool isDirty = false;
+	bool hasOrbitalDate = false;
+	int currentOrbitalDay = 0;
 
 	void LoadPlugin(TaskQueue &queue, const filesystem::path &path)
 	{
@@ -393,6 +397,8 @@ void GameData::Revert()
 
 		isDirty = false;
 	}
+	hasOrbitalDate = false;
+	currentOrbitalDay = 0;
 
 	activeGamerules = objects.gamerulesPresets.Get("Default");
 
@@ -421,9 +427,25 @@ void GameData::Revert()
 void GameData::SetDate(const Date &date)
 {
 	isDirty = true;
-	for(auto &it : objects.systems)
-		it.second.SetDate(date);
+	// Lazy orbital update: record the global day and let System::Objects()
+	// recompute positions only for systems that are actually accessed.
+	currentOrbitalDay = date.DaysSinceEpoch();
+	hasOrbitalDate = true;
 	politics.ResetDaily();
+}
+
+
+
+bool GameData::HasOrbitalDate() noexcept
+{
+	return hasOrbitalDate;
+}
+
+
+
+int GameData::CurrentOrbitalDay() noexcept
+{
+	return currentOrbitalDay;
 }
 
 
@@ -521,29 +543,95 @@ void GameData::StepEconomy()
 	}
 	purchases.clear();
 
-	// Then, have each system generate new goods for local use and trade.
-	for(auto &it : objects.systems)
-		it.second.StepEconomy();
+	// Fast flat-array economy step: avoids ~30,000 std::map<string> lookups and
+	// ~9,600 redundant std::erf() calls per hyperspace jump.
+	const auto &commodities = Commodities();
+	const size_t numCommodities = commodities.size();
+	if(!numCommodities)
+		return;
 
-	// Finally, send out the trade goods. This has to be done in a separate step
-	// because otherwise whichever systems trade last would already have gotten
-	// supplied by the other systems.
+	const size_t numSystems = objects.systems.size();
+	static constexpr double KEEP = .89;
+	static constexpr double EXPORT = .10;
+	static constexpr double VOLUME = 2000.;
+
+	unordered_map<const System *, size_t> sysIndex;
+	sysIndex.reserve(numSystems);
+	vector<System *> sysList;
+	sysList.reserve(numSystems);
 	for(auto &it : objects.systems)
 	{
-		System &system = it.second;
-		if(!system.Links().empty())
-			for(const Trade::Commodity &commodity : Commodities())
-			{
-				double supply = system.Supply(commodity.name);
-				for(const System *neighbor : system.Links())
-				{
-					double scale = neighbor->Links().size();
-					if(scale)
-						supply += neighbor->Exports(commodity.name) / scale;
-				}
-				system.SetSupply(commodity.name, supply);
-			}
+		sysIndex.emplace(&it.second, sysList.size());
+		sysList.push_back(&it.second);
 	}
+
+	const size_t totalSlots = numSystems * numCommodities;
+	vector<double> exports(totalSlots, 0.);
+	vector<double> supplies(totalSlots, 0.);
+	vector<System::Price *> pricePtrs(totalSlots, nullptr);
+
+	// Pass 1: local production & export calculation (no std::map::find, no erf).
+	for(size_t i = 0; i < numSystems; ++i)
+	{
+		System &sys = *sysList[i];
+		const size_t base = i * numCommodities;
+		for(auto &[name, p] : sys.trade)
+		{
+			size_t c = numCommodities;
+			for(size_t k = 0; k < numCommodities; ++k)
+				if(commodities[k].name == name)
+				{
+					c = k;
+					break;
+				}
+			if(c >= numCommodities)
+			{
+				p.exports = EXPORT * p.supply;
+				p.supply *= KEEP;
+				p.supply += Random::Normal() * VOLUME;
+				p.dirty = true;
+				continue;
+			}
+			const double expVal = EXPORT * p.supply;
+			const double supVal = p.supply * KEEP + Random::Normal() * VOLUME;
+			p.exports = expVal;
+			p.supply = supVal;
+			p.dirty = true;
+			exports[base + c] = expVal;
+			supplies[base + c] = supVal;
+			pricePtrs[base + c] = &p;
+		}
+	}
+
+	// Pass 2: distribute neighbor exports using contiguous indexed arrays.
+	for(size_t i = 0; i < numSystems; ++i)
+	{
+		const auto &links = sysList[i]->links;
+		if(links.empty())
+			continue;
+		const size_t base = i * numCommodities;
+		for(const System *neighbor : links)
+		{
+			const size_t linkCount = neighbor->links.size();
+			if(!linkCount)
+				continue;
+			auto nit = sysIndex.find(neighbor);
+			if(nit == sysIndex.end())
+				continue;
+			const double invLinks = 1. / static_cast<double>(linkCount);
+			const size_t nBase = nit->second * numCommodities;
+			for(size_t c = 0; c < numCommodities; ++c)
+				supplies[base + c] += exports[nBase + c] * invLinks;
+		}
+	}
+
+	// Pass 3: write back final supply and leave erf() lazy until Trade() reads price.
+	for(size_t k = 0; k < totalSlots; ++k)
+		if(pricePtrs[k])
+		{
+			pricePtrs[k]->supply = supplies[k];
+			pricePtrs[k]->dirty = true;
+		}
 }
 
 

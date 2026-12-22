@@ -85,13 +85,16 @@
       }
     }
 
+    let cacheDirReady = false;
     function ensureDir() {
-      if (!fs || !cacheDir) return;
+      if (cacheDirReady || !fs || !cacheDir) return;
       try {
         fs.accessSync(cacheDir);
+        cacheDirReady = true;
       } catch (_) {
         try {
           fs.mkdirSync(cacheDir, true);
+          cacheDirReady = true;
         } catch (__) {}
       }
     }
@@ -107,9 +110,11 @@
         if (total <= maxBytes) break;
         const target = index[e.key] && index[e.key].path;
         if (fs && target) {
-          try {
-            fs.unlinkSync(target);
-          } catch (_) {}
+          if (typeof fs.unlink === "function") {
+            try { fs.unlink({ filePath: target, success() {}, fail() {} }); } catch (_) {}
+          } else {
+            try { fs.unlinkSync(target); } catch (_) {}
+          }
         }
         delete index[e.key];
         total -= e.size;
@@ -119,19 +124,19 @@
     return {
       maxBytes,
       flush: flushIndexNow,
+      remove(key) {
+        const index = loadIndex();
+        if (index[key]) {
+          delete index[key];
+          saveIndex(index);
+        }
+      },
       get(key) {
         const index = loadIndex();
         const entry = index[key];
         if (!entry) return null;
-        if (fs) {
-          try {
-            fs.accessSync(entry.path);
-          } catch (_) {
-            delete index[key];
-            saveIndex(index);
-            return null;
-          }
-        }
+        // Trust in-memory LRU index on hot path (zero fs.accessSync stalls).
+        // Missing files are pruned automatically when async fs.readFile reports ENOENT.
         const now = Date.now();
         if (!entry.ts || (now - entry.ts) > 5000) {
           entry.ts = now;
@@ -157,15 +162,39 @@
                 reject(new Error("download failed: HTTP " + res.statusCode));
                 return;
               }
-              let size = expectedBytes || 0;
-              try {
-                const st = fs.statSync(destPath);
-                if (st && typeof st.size === "number") size = st.size;
-              } catch (_) {}
               const index = loadIndex();
-              evictIfNeeded(index, size);
-              index[key] = { path: destPath, size, ts: Date.now() };
+              const initialSize = expectedBytes || res.totalBytesWritten || 0;
+              evictIfNeeded(index, initialSize);
+              index[key] = { path: destPath, size: initialSize, ts: Date.now() };
               saveIndex(index);
+              if (!initialSize && typeof fs.stat === "function") {
+                try {
+                  fs.stat({
+                    path: destPath,
+                    success(stRes) {
+                      const st = stRes && stRes.stats ? stRes.stats : stRes;
+                      if (st && typeof st.size === "number" && st.size > 0) {
+                        const curIdx = loadIndex();
+                        if (curIdx[key] && curIdx[key].path === destPath) {
+                          curIdx[key].size = st.size;
+                          evictIfNeeded(curIdx, 0);
+                          saveIndex(curIdx);
+                        }
+                      }
+                    },
+                    fail() {},
+                  });
+                } catch (_) {}
+              } else if (!initialSize && typeof fs.statSync === "function") {
+                try {
+                  const st = fs.statSync(destPath);
+                  if (st && typeof st.size === "number") {
+                    index[key].size = st.size;
+                    evictIfNeeded(index, 0);
+                    saveIndex(index);
+                  }
+                } catch (_) {}
+              }
               resolve(destPath);
             },
             fail: reject,
@@ -273,10 +302,17 @@
       return h >>> 0;
     }
 
+    const ensuredHostDirs = new Set();
     function ensureHostDir(dir) {
-      if (!fs || !dir) return;
-      try { fs.accessSync(dir); } catch (_) {
-        try { fs.mkdirSync(dir, true); } catch (__) {}
+      if (!fs || !dir || ensuredHostDirs.has(dir)) return;
+      try {
+        fs.accessSync(dir);
+        ensuredHostDirs.add(dir);
+      } catch (_) {
+        try {
+          fs.mkdirSync(dir, true);
+          ensuredHostDirs.add(dir);
+        } catch (__) {}
       }
     }
 
@@ -325,6 +361,16 @@
 
     const asyncQueue = [];
     let asyncDraining = false;
+    // Monotonic generation lock: prevents stale async gameplay writes from ever
+    // overwriting newer saves committed by synchronous wx.onHide flushSaves(FS, true).
+    let syncEpoch = 0;
+    const pathVersion = new Map();
+
+    function nextPathVersion(mp) {
+      const v = (pathVersion.get(mp) || 0) + 1;
+      pathVersion.set(mp, v);
+      return v;
+    }
 
     function drainAsyncQueue() {
       if (asyncDraining || !fs) return;
@@ -337,6 +383,11 @@
           setTimeout(drainAsyncQueue, 0);
         }
       };
+      // Discard superseded operations immediately.
+      if (item.epoch !== syncEpoch || item.version !== pathVersion.get(item.memPath)) {
+        finish();
+        return;
+      }
       try {
         if (item.op === "write") {
           if (typeof fs.writeFile === "function") {
@@ -345,9 +396,11 @@
               data: item.ab,
               success: () => { finish(); },
               fail: () => {
-                // Allow retry on next flush.
-                const cur = syncedMeta.get(item.memPath);
-                if (cur && cur.hash === item.hash) syncedMeta.delete(item.memPath);
+                // Allow retry only if this write is still the latest version.
+                if (item.epoch === syncEpoch && item.version === pathVersion.get(item.memPath)) {
+                  const cur = syncedMeta.get(item.memPath);
+                  if (cur && cur.hash === item.hash) syncedMeta.delete(item.memPath);
+                }
                 finish();
               },
             });
@@ -374,6 +427,10 @@
       const fsApi = FS || (g && g.Module && g.Module.FS);
       if (!fsApi || !fs || !baseDir) return 0;
       const doSync = Boolean(syncMode);
+      if (doSync) {
+        // Invalidate any in-flight async writes immediately so they cannot overwrite sync commits.
+        syncEpoch += 1;
+      }
       ensureHostDir(baseDir);
       let written = 0;
       const seen = new Set();
@@ -399,16 +456,20 @@
                 continue;
               }
               const ab = data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
+              const version = nextPathVersion(mp);
               if (doSync) {
+                for (let i = asyncQueue.length - 1; i >= 0; i--) {
+                  if (asyncQueue[i].memPath === mp) asyncQueue.splice(i, 1);
+                }
                 fs.writeFileSync(hp, ab);
               } else {
                 // Replace any stale queued write for the same memPath.
                 for (let i = asyncQueue.length - 1; i >= 0; i--) {
                   if (asyncQueue[i].memPath === mp) asyncQueue.splice(i, 1);
                 }
-                asyncQueue.push({ op: "write", memPath: mp, hostPath: hp, ab, size: data.length, hash });
+                asyncQueue.push({ op: "write", memPath: mp, hostPath: hp, ab, size: data.length, hash, epoch: syncEpoch, version });
               }
-              syncedMeta.set(mp, { hostPath: hp, size: data.length, hash });
+              syncedMeta.set(mp, { hostPath: hp, size: data.length, hash, version });
               written++;
             } catch (_) {}
           }
@@ -419,17 +480,24 @@
       for (const [mp, meta] of syncedMeta.entries()) {
         if (!seen.has(mp)) {
           if (meta && meta.hostPath) {
+            const version = nextPathVersion(mp);
             if (doSync) {
+              for (let i = asyncQueue.length - 1; i >= 0; i--) {
+                if (asyncQueue[i].memPath === mp) asyncQueue.splice(i, 1);
+              }
               try { fs.unlinkSync(meta.hostPath); } catch (_) {}
             } else {
-              asyncQueue.push({ op: "unlink", memPath: mp, hostPath: meta.hostPath });
+              for (let i = asyncQueue.length - 1; i >= 0; i--) {
+                if (asyncQueue[i].memPath === mp) asyncQueue.splice(i, 1);
+              }
+              asyncQueue.push({ op: "unlink", memPath: mp, hostPath: meta.hostPath, epoch: syncEpoch, version });
             }
           }
           syncedMeta.delete(mp);
         }
       }
       if (doSync) {
-        // Flush any previously queued async items synchronously before backgrounding.
+        // Flush any remaining queued items synchronously before backgrounding.
         while (asyncQueue.length > 0) {
           const item = asyncQueue.shift();
           try {
@@ -443,7 +511,13 @@
       return written;
     }
 
-    return { hydrateSaves, flushSaves, baseDir };
+    return {
+      hydrateSaves,
+      flushSaves,
+      baseDir,
+      getSyncEpoch: () => syncEpoch,
+      getPendingCount: () => asyncQueue.length,
+    };
   }
 
   function createBridge(config) {
@@ -491,10 +565,14 @@
 
     function showRewardedAd(slotId, onResult) {
       let settled = false;
+      const g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : null);
       const finish = (ok) => {
         if (settled) return;
         settled = true;
         adInFlight = false;
+        if (g && g.__esAudioBridge && typeof g.__esAudioBridge.resumeAll === "function") {
+          try { g.__esAudioBridge.resumeAll(); } catch (_) {}
+        }
         if (typeof onResult === "function") onResult(Boolean(ok));
       };
       if (adInFlight) {
@@ -502,6 +580,12 @@
         return;
       }
       adInFlight = true;
+      if (g && typeof g.__esCancelActiveTouches === "function") {
+        try { g.__esCancelActiveTouches(); } catch (_) {}
+      }
+      if (g && g.__esAudioBridge && typeof g.__esAudioBridge.pauseAll === "function") {
+        try { g.__esAudioBridge.pauseAll(); } catch (_) {}
+      }
       if (isMockAdEnabled()) {
         const slotName = AD_SLOT_NAMES[slotId] || String(slotId);
         const stats = ensureAdStats();

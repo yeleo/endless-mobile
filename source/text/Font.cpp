@@ -288,7 +288,7 @@ void Font::Draw(const string &str, const Point &point, const Color &color) const
 
 void Font::DrawAliased(const string &str, double x, double y, const Color &color) const
 {
-	if(!shader || faces.empty())
+	if(!shader || faces.empty() || str.empty())
 		return;
 
 	glUseProgram(shader->Object());
@@ -319,7 +319,8 @@ void Font::DrawAliased(const string &str, double x, double y, const Color &color
 
 	// Build vertex data for all glyphs. If the atlas overflows and resets mid-string,
 	// restart once from pos=0 so all vertices share the same atlas generation.
-	vector<GLfloat> vertices;
+	static vector<GLfloat> vertices;
+	vertices.clear();
 	float textX = static_cast<float>(x - 1.);
 	float textY = static_cast<float>(y);
 	bool underlineChar = false;
@@ -466,15 +467,14 @@ void Font::DrawAliased(const string &str, double x, double y, const Color &color
 
 int Font::Width(const string &str, char after) const
 {
-	return WidthRawString(str.c_str(), after);
+	return WidthRawString(str, after);
 }
 
 
 
 int Font::Width(const char *str, size_t length, char after) const
 {
-	string substr(str, length);
-	return WidthRawString(substr.c_str(), after);
+	return WidthRawString(string_view(str, length), after);
 }
 
 
@@ -509,11 +509,10 @@ void Font::ShowUnderlines(bool show) noexcept
 
 
 
-int Font::WidthRawString(const char *str, char after) const noexcept
+int Font::WidthRawString(string_view sv, char after) const noexcept
 {
 	int width = 0;
 	size_t pos = 0;
-	string_view sv(str);
 
 	while(pos < sv.length())
 	{

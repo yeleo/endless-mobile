@@ -185,6 +185,7 @@ void DrawList::Push(const Drawable &drawable, const Point &pos, const Angle &fac
 			SpriteLoadManager::RequestRemoteSprite(sp, 0);
 		return;
 	}
+	SpriteLoadManager::TouchActiveSprite(sp);
 #endif
 	SpriteShader::Item item;
 

@@ -2197,7 +2197,7 @@ void AI::MoveIndependent(Ship &ship, Command &command)
 	{
 		MoveToPlanet(ship, command);
 		const StellarObject *targetStellar = ship.GetTargetStellar();
-		bool shouldLandOnTarget = [shouldStay, targetStellar, ship]() {
+		bool shouldLandOnTarget = [shouldStay, targetStellar, &ship]() {
 			if(shouldStay)
 				return false;
 			if(!targetStellar->HasSprite())
@@ -3633,14 +3633,14 @@ void AI::DoScatter(const Ship &ship, Command &command, bool recheckCloseShips)
 
 bool AI::DoSecretive(Ship &ship, Command &command) const
 {
-	shared_ptr<Ship> scanningShip;
+	const Ship *scanningShip = nullptr;
 	// Figure out if any ship is currently scanning us. If that is the case, move away from it.
 	for(auto &otherShip : GetShipsList(ship, false))
 		if(!ship.GetGovernment()->Trusts(otherShip->GetGovernment()) &&
 				otherShip->Commands().Has(Command::SCAN) &&
 				otherShip->GetTargetShip().get() == &ship &&
 				!otherShip->IsDisabled() && !otherShip->IsDestroyed())
-			scanningShip = make_shared<Ship>(*otherShip);
+			scanningShip = otherShip;
 
 	if(scanningShip)
 	{
@@ -4268,7 +4268,9 @@ void AI::AutoFire(const Ship &ship, FireCommand &command, bool secondary, bool i
 				command.SetFire(index);
 			continue;
 		}
-		// For non-homing weapons:
+		// For non-homing weapons: skip weapons still on cooldown before running expensive Mask::Collide.
+		if(!CanFire(hardpoint))
+			continue;
 		for(const auto &target : enemies)
 		{
 			// NPCs shoot ships that they just plundered.
@@ -4306,13 +4308,8 @@ void AI::AutoFire(const Ship &ship, FireCommand &command, bool secondary, bool i
 			const Mask &mask = target->GetMask(step);
 			if(mask.Collide(-p, v, target->Facing()) < 1.)
 			{
-				// Set the current weapon as "on target."
+				// Set the current weapon as "on target" and fire (CanFire was checked before the loop).
 				command.SetOnTarget(index);
-
-				// Skip weapons that are not ready to fire.
-				if(!CanFire(hardpoint))
-					continue;
-
 				command.SetFire(index);
 				break;
 			}

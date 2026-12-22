@@ -455,7 +455,150 @@ async function run() {
     mockWx.sdk.createCanvas = origWxCreateCanvas;
     console.log('[PASS] 13. webglcontextlost native passthrough & empty changedTouches fallback verified');
 
-    // 14. Verify production wechat_release constraints if directory exists alongside PKG_DIR
+    // 14. Verify zero hot-path fs.*Sync on LRU cache hit + async cdn_loader readFile
+    {
+      let syncHotCalls = 0;
+      let asyncReadCalls = 0;
+      const syncTrackedFs = {
+        accessSync() { syncHotCalls++; throw new Error('ENOENT'); },
+        mkdirSync() {},
+        readdirSync: (p) => fs.readdirSync(p),
+        statSync() { syncHotCalls++; return { size: 64 }; },
+        readFileSync() { syncHotCalls++; return new ArrayBuffer(0); },
+        writeFileSync(p, data) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, Buffer.from(data)); },
+        unlinkSync() { syncHotCalls++; },
+        readFile({ filePath, success, fail }) {
+          asyncReadCalls++;
+          setTimeout(() => {
+            try {
+              const b = fs.readFileSync(filePath);
+              success({ data: b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) });
+            } catch (e) { if (fail) fail(e); }
+          }, 0);
+        },
+        unlink({ success }) { if (success) success({}); },
+        stat({ path: sp, success }) {
+          try { const st = fs.statSync(sp); success({ stats: st }); } catch (_) {}
+        },
+        writeFile({ filePath, data, success }) {
+          fs.mkdirSync(path.dirname(filePath), { recursive: true });
+          fs.writeFileSync(filePath, Buffer.from(data));
+          if (success) setTimeout(() => success({}), 0);
+        },
+      };
+      const origGetFs = mockWx.sdk.getFileSystemManager;
+      mockWx.sdk.getFileSystemManager = () => syncTrackedFs;
+      const hotBridge = bridgeMod.createBridge({ maxCacheBytes: 1024 * 1024 });
+      await hotBridge.lru.fetch('hot.png', 'https://cdn.example.com/hot.png', 1024);
+      syncHotCalls = 0;
+      // Warm hit must perform zero sync fs calls
+      const hitPath = hotBridge.lru.get('hot.png');
+      assert.ok(hitPath, 'Expected cached hot.png path');
+      assert.equal(syncHotCalls, 0, `Hot lru.get() performed ${syncHotCalls} sync fs calls`);
+      // cdn_loader enqueue on cached path must use async readFile, zero readFileSync/accessSync
+      const savedBridge = sandbox.__esMinigameBridge;
+      sandbox.__esMinigameBridge = hotBridge;
+      await new Promise((resolve) => {
+        const origNotify = sandbox.__esCdnLoader.notifyEngine.bind(sandbox.__esCdnLoader);
+        sandbox.__esCdnLoader.notifyEngine = (rel, ok) => {
+          sandbox.__esCdnLoader.notifyEngine = origNotify;
+          resolve(ok);
+        };
+        sandbox.__esCdnLoader.enqueue('/images/hot.png', 'hot.png', 0);
+      });
+      sandbox.__esMinigameBridge = savedBridge;
+      mockWx.sdk.getFileSystemManager = origGetFs;
+      assert.equal(syncHotCalls, 0, `Hot cdn_loader cache read performed ${syncHotCalls} sync fs calls`);
+      assert.ok(asyncReadCalls >= 1, 'Expected async fs.readFile to be invoked on hot cache hit');
+      console.log(`[PASS] 14. Zero hot-path fs.*Sync on LRU hit & async cdn_loader readFile (asyncReads=${asyncReadCalls}, syncCalls=0)`);
+    }
+
+    // 15. Verify save sync/async generation lock prevents stale async writes from overwriting onHide sync commit
+    {
+      const deferredWrites = [];
+      const diskContents = new Map();
+      const raceFs = {
+        accessSync() {},
+        mkdirSync() {},
+        readdirSync: () => [],
+        statSync: () => ({ size: 0, isDirectory: () => false }),
+        readFileSync: () => new ArrayBuffer(0),
+        unlinkSync() {},
+        writeFileSync(p, ab) {
+          diskContents.set(p, Buffer.from(ab).toString('utf8'));
+        },
+        writeFile({ filePath, data, success }) {
+          deferredWrites.push({ filePath, text: Buffer.from(data).toString('utf8'), commit: () => {
+            diskContents.set(filePath, Buffer.from(data).toString('utf8'));
+            if (success) success({});
+          } });
+        },
+        unlink({ success }) { if (success) success({}); },
+      };
+      const origGetFs = mockWx.sdk.getFileSystemManager;
+      mockWx.sdk.getFileSystemManager = () => raceFs;
+      const raceBridge = bridgeMod.createBridge({ maxCacheBytes: 1024 * 1024 });
+      const raceMemfs = createMockMemfs();
+      raceMemfs.writeFile('/saves/slot1.txt', Buffer.from('OLD_ASYNC', 'utf8'));
+      raceBridge.flushSaves(raceMemfs, false); // enqueue stale async write
+      raceMemfs.writeFile('/saves/slot1.txt', Buffer.from('NEW_ONHIDE_SYNC', 'utf8'));
+      raceBridge.flushSaves(raceMemfs, true); // onHide sync commit bumps syncEpoch & writes newest
+      const targetKey = Array.from(diskContents.keys()).find((k) => k.endsWith('slot1.txt'));
+      assert.equal(diskContents.get(targetKey), 'NEW_ONHIDE_SYNC', 'Sync onHide commit must persist newest save');
+      // Wait one tick to ensure queued stale async drain discards itself instead of writing OLD_ASYNC
+      await new Promise((r) => setTimeout(r, 20));
+      assert.equal(diskContents.get(targetKey), 'NEW_ONHIDE_SYNC', 'Stale async write must NEVER overwrite newer sync save');
+      mockWx.sdk.getFileSystemManager = origGetFs;
+      console.log('[PASS] 15. Save sync/async generation lock verified (no stale overwrite after onHide)');
+    }
+
+    // 16. Verify audio interruption callbacks registered & 'interrupted' context recovery
+    {
+      let intBegin = null;
+      let intEnd = null;
+      let resumedCount = 0;
+      let pausedBgm = 0;
+      const audioWx = {
+        createInnerAudioContext: () => ({ loop: false, src: '', volume: 1, play() {}, pause() { pausedBgm++; }, stop() {}, onError() {}, destroy() {} }),
+        createWebAudioContext: () => ({
+          state: 'interrupted',
+          currentTime: 0,
+          destination: {},
+          resume: () => { resumedCount++; return Promise.resolve(); },
+          suspend: () => Promise.resolve(),
+          decodeAudioData: (ab) => Promise.resolve({ duration: 0.1, byteLength: ab.byteLength }),
+          createBufferSource: () => ({ buffer: null, loop: false, onended: null, connect() {}, start() {}, stop() {}, disconnect() {} }),
+          createGain: () => ({ gain: { value: 1, setValueAtTime() {}, cancelScheduledValues() {}, linearRampToValueAtTime() {}, setTargetAtTime() {} }, connect() {}, disconnect() {} }),
+        }),
+        onTouchStart() {},
+        onAudioInterruptionBegin: (fn) => { intBegin = fn; },
+        onAudioInterruptionEnd: (fn) => { intEnd = fn; },
+        getFileSystemManager: () => ({
+          readFile({ success }) { success({ data: new ArrayBuffer(16) }); },
+        }),
+      };
+      const audioSandbox = {
+        console, setTimeout, clearTimeout, Date, Math, Object, Array, JSON, Promise, Uint8Array, ArrayBuffer,
+        wx: audioWx,
+        __esMinigameBridge: { lru: { fetch: () => Promise.resolve('/cache/landing.mp3'), remove() {} } },
+        __esCdnLoader: { manifest: { sounds: { landing: 'sounds/landing.mp3' } }, resolveUrl: (u) => 'https://cdn.example.com/' + u },
+      };
+      audioSandbox.globalThis = audioSandbox;
+      audioSandbox.GameGlobal = audioSandbox;
+      const audioCtxVm = vm.createContext(audioSandbox);
+      vm.runInContext(fs.readFileSync(path.join(PKG_DIR, 'js/audio_bridge.js'), 'utf8'), audioCtxVm, { filename: 'audio_bridge.js' });
+      assert.equal(typeof intBegin, 'function', 'audio_bridge must register wx.onAudioInterruptionBegin');
+      assert.equal(typeof intEnd, 'function', 'audio_bridge must register wx.onAudioInterruptionEnd');
+      audioSandbox.__esAudioBridge.playMusic('landing', 0.8);
+      intBegin();
+      assert.ok(pausedBgm >= 1, 'onAudioInterruptionBegin must pause BGM');
+      audioSandbox.__esAudioBridge.playSfx('landing', 0.8); // creates audioCtx with state='interrupted'
+      intEnd();
+      assert.ok(resumedCount >= 1, 'onAudioInterruptionEnd must resume interrupted WebAudioContext');
+      console.log(`[PASS] 16. Audio interruption handlers & interrupted-state resume verified (pausedBgm=${pausedBgm}, resumed=${resumedCount})`);
+    }
+
+    // 17. Verify production wechat_release constraints if directory exists alongside PKG_DIR
     const releaseDir = path.join(path.dirname(PKG_DIR), 'wechat_release');
     if (fs.existsSync(releaseDir)) {
       const projCfg = JSON.parse(fs.readFileSync(path.join(releaseDir, 'project.config.json'), 'utf8'));
@@ -477,9 +620,9 @@ async function run() {
       };
       walk(releaseDir);
       assert.ok(relTotal <= 2 * 1024 * 1024, `wechat_release exceeds 2 MB: ${relTotal}`);
-      console.log(`[PASS] 15. wechat_release assertions verified (${relTotal} B <= 2 MB, urlCheck=true, zero example.com)`);
+      console.log(`[PASS] 17. wechat_release assertions verified (${relTotal} B <= 2 MB, urlCheck=true, zero example.com)`);
     } else {
-      console.log('[INFO] 15. wechat_release not yet built (will verify after build_prod_release.py)');
+      console.log('[INFO] 17. wechat_release not yet built (will verify after build_prod_release.py)');
     }
 
     console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');

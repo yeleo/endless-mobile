@@ -38,6 +38,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Rectangle.h"
 #include "TaskQueue.h"
 
+#include "text/WrappedText.h"
+
 #include <chrono>
 #include <condition_variable>
 #include <list>
@@ -362,4 +364,14 @@ private:
 	Zoom zoom;
 	// Tracks the next zoom change so that objects aren't drawn at different zooms in a single frame.
 	Zoom nextZoom;
+
+	// Cached wrapped layouts for HUD messages so 60Hz flight avoids re-wrapping unchanged lines.
+	struct CachedWrappedMessage {
+		int step = -1;
+		std::string text;
+		WrappedText wrapped;
+	};
+	mutable int cachedMessageWrapWidth = -1;
+	mutable int cachedMessageFontSize = -1;
+	mutable std::vector<CachedWrappedMessage> cachedMessages;
 };

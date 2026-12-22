@@ -93,7 +93,7 @@ public:
 
 private:
 	void Wrap();
-	void AdjustLine(size_t &lineBegin, int &lineWidth, bool isEnd);
+	void AdjustLine(size_t &lineBegin, int &lineWidth, bool isEnd, std::vector<int> &wordWidths);
 	int Space(char c) const;
 
 

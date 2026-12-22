@@ -17,7 +17,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include <random>
 
-#ifndef __linux__
+#if !defined(__linux__) && !defined(__EMSCRIPTEN__)
 #include <mutex>
 #endif
 
@@ -25,7 +25,7 @@ using namespace std;
 
 // Right now thread_local storage is only supported under Linux.
 namespace {
-#ifndef __linux__
+#if !defined(__linux__) && !defined(__EMSCRIPTEN__)
 	mutex workaroundMutex;
 	mt19937_64 gen;
 	uniform_int_distribution<uint32_t> uniform;
@@ -48,7 +48,7 @@ namespace {
 // numbers it produced previously).
 void Random::Seed(uint64_t seed)
 {
-#ifndef __linux__
+#if !defined(__linux__) && !defined(__EMSCRIPTEN__)
 	lock_guard<mutex> lock(workaroundMutex);
 #endif
 	gen.seed(useFixedSeed ? fixedSeed : seed);
@@ -66,7 +66,7 @@ void Random::SetFixedSeed(uint64_t seed)
 
 uint32_t Random::Int()
 {
-#ifndef __linux__
+#if !defined(__linux__) && !defined(__EMSCRIPTEN__)
 	lock_guard<mutex> lock(workaroundMutex);
 #endif
 	return uniform(gen);
@@ -76,7 +76,7 @@ uint32_t Random::Int()
 
 uint32_t Random::Int(uint32_t upper_bound)
 {
-#ifndef __linux__
+#if !defined(__linux__) && !defined(__EMSCRIPTEN__)
 	lock_guard<mutex> lock(workaroundMutex);
 #endif
 	const uint32_t x = uniform(gen);
@@ -87,7 +87,7 @@ uint32_t Random::Int(uint32_t upper_bound)
 
 double Random::Real()
 {
-#ifndef __linux__
+#if !defined(__linux__) && !defined(__EMSCRIPTEN__)
 	lock_guard<mutex> lock(workaroundMutex);
 #endif
 	return real(gen);
@@ -100,7 +100,7 @@ double Random::Real()
 uint32_t Random::Polya(uint32_t k, double p)
 {
 	negative_binomial_distribution<uint32_t> polya(k, p);
-#ifndef __linux__
+#if !defined(__linux__) && !defined(__EMSCRIPTEN__)
 	lock_guard<mutex> lock(workaroundMutex);
 #endif
 	return polya(gen);
@@ -112,7 +112,7 @@ uint32_t Random::Polya(uint32_t k, double p)
 uint32_t Random::Binomial(uint32_t t, double p)
 {
 	binomial_distribution<uint32_t> binomial(t, p);
-#ifndef __linux__
+#if !defined(__linux__) && !defined(__EMSCRIPTEN__)
 	lock_guard<mutex> lock(workaroundMutex);
 #endif
 	return binomial(gen);
@@ -123,7 +123,7 @@ uint32_t Random::Binomial(uint32_t t, double p)
 // Get a normally distributed number with standard or specified mean and stddev.
 double Random::Normal(double mean, double sigma)
 {
-#ifndef __linux__
+#if !defined(__linux__) && !defined(__EMSCRIPTEN__)
 	lock_guard<mutex> lock(workaroundMutex);
 #endif
 	return sigma * normal(gen) + mean;

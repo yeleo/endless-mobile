@@ -78,10 +78,19 @@ async function boot() {
 
   // Persist saves and pause audio/main loop when the minigame moves to background.
   const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
+  function dispatchVisibilityChange() {
+    try {
+      if (g.document && typeof g.document.dispatchEvent === "function") {
+        const evt = (typeof Event === "function") ? new Event("visibilitychange") : { type: "visibilitychange" };
+        g.document.dispatchEvent(evt);
+      }
+    } catch (_) {}
+  }
   if (sdk && typeof sdk.onHide === "function") {
     sdk.onHide(() => {
       try {
         if (g.document) { g.document.hidden = true; g.document.visibilityState = "hidden"; }
+        dispatchVisibilityChange();
         if (g.__esAudioBridge && typeof g.__esAudioBridge.pauseAll === "function") g.__esAudioBridge.pauseAll();
         if (typeof mod.pauseMainLoop === "function") mod.pauseMainLoop();
         if (api.lru && typeof api.lru.flush === "function") api.lru.flush(true);
@@ -93,6 +102,7 @@ async function boot() {
     sdk.onShow(() => {
       try {
         if (g.document) { g.document.hidden = false; g.document.visibilityState = "visible"; }
+        dispatchVisibilityChange();
         if (typeof mod.resumeMainLoop === "function") mod.resumeMainLoop();
         if (g.__esAudioBridge && typeof g.__esAudioBridge.resumeAll === "function") g.__esAudioBridge.resumeAll();
       } catch (_) {}

@@ -30,18 +30,25 @@
   // Web Audio state
   var audioCtx = null;
   var sfxBufferCache = Object.create(null);
+  var sfxBufferOrder = [];
+  var sfxBufferBytes = 0;
+  var SFX_BUFFER_CACHE_MAX_BYTES = 16 * 1024 * 1024; // 16 MB cap to prevent iOS Jetsam
   var sfxFetching = Object.create(null);
   var sfxWaiters = Object.create(null);
   var activeLoops = Object.create(null);
   var bgmEl = null;
   var currentBgmName = '';
   var pendingBgm = null;
+  var bgmRequestId = 0;
+  var audioInterrupted = false;
+  var unlockBound = false;
 
   // Minigame InnerAudioContext pool
   var MINIGAME_SFX_POOL_MAX = 6;
   var minigameSfxPool = [];
   var minigameSfxIdx = 0;
   var minigameBgm = null;
+  var minigameBgmUrl = '';
 
   function updateActiveLoopStat() {
     stats.activeLoops = Object.keys(activeLoops).length;
@@ -131,26 +138,102 @@
     return audioCtx;
   }
 
+  function needsAudioResume(ctx) {
+    return ctx && (ctx.state === 'suspended' || ctx.state === 'interrupted');
+  }
+
   function unlockWebAudio() {
-    if (audioCtx && audioCtx.state === 'suspended' && !isPaused) {
-      audioCtx.resume().catch(function () {});
+    if (audioInterrupted || isPaused) return;
+    if (needsAudioResume(audioCtx)) {
+      try {
+        var rp = audioCtx.resume();
+        if (rp && typeof rp.catch === 'function') rp.catch(function () {});
+      } catch (_) {}
     }
-    if (bgmEl && bgmEl.paused && currentBgmName && !isPaused) {
+    if (bgmEl && bgmEl.paused && currentBgmName) {
       var p = bgmEl.play();
       if (p && typeof p.catch === 'function') p.catch(function () {});
     }
+    if (minigameBgm && currentBgmName && typeof minigameBgm.play === 'function') {
+      try { minigameBgm.play(); } catch (_) {}
+    }
   }
 
-  if (typeof document !== 'undefined') {
-    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
-      document.addEventListener(ev, unlockWebAudio, { passive: true, capture: true });
-    });
+  function bindAudioUnlockAndInterruption() {
+    if (unlockBound) return;
+    unlockBound = true;
+    var sdk = getMinigameSdk();
+    if (sdk) {
+      if (global.__esMainCanvas && typeof global.__esMainCanvas.addEventListener === 'function') {
+        try { global.__esMainCanvas.addEventListener('touchstart', unlockWebAudio); } catch (_) {}
+      } else if (typeof sdk.onTouchStart === 'function') {
+        try { sdk.onTouchStart(unlockWebAudio); } catch (_) {}
+      }
+      if (typeof sdk.onAudioInterruptionBegin === 'function') {
+        try {
+          sdk.onAudioInterruptionBegin(function () {
+            audioInterrupted = true;
+            try {
+              if (minigameBgm && typeof minigameBgm.pause === 'function') minigameBgm.pause();
+            } catch (_) {}
+            var keys = Object.keys(activeLoops);
+            for (var i = 0; i < keys.length; i++) applyLoopGain(activeLoops[keys[i]]);
+          });
+        } catch (_) {}
+      }
+      if (typeof sdk.onAudioInterruptionEnd === 'function') {
+        try {
+          sdk.onAudioInterruptionEnd(function () {
+            audioInterrupted = false;
+            if (!isPaused) bridge.resumeAll();
+          });
+        } catch (_) {}
+      }
+    } else if (typeof document !== 'undefined') {
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+        document.addEventListener(ev, unlockWebAudio, { passive: true, capture: true });
+      });
+    }
+  }
+  bindAudioUnlockAndInterruption();
+
+  function estimateBufferBytes(decoded) {
+    if (!decoded) return 0;
+    if (typeof decoded.byteLength === 'number') return decoded.byteLength;
+    var ch = decoded.numberOfChannels || 1;
+    var len = decoded.length || 0;
+    return ch * len * 4;
+  }
+
+  function cacheDecodedBuffer(url, decoded) {
+    var sz = estimateBufferBytes(decoded);
+    if (sfxBufferCache[url]) {
+      var prevIdx = sfxBufferOrder.indexOf(url);
+      if (prevIdx >= 0) sfxBufferOrder.splice(prevIdx, 1);
+      sfxBufferBytes -= estimateBufferBytes(sfxBufferCache[url]);
+    }
+    sfxBufferCache[url] = decoded;
+    sfxBufferOrder.push(url);
+    sfxBufferBytes += sz;
+    while (sfxBufferBytes > SFX_BUFFER_CACHE_MAX_BYTES && sfxBufferOrder.length > 1) {
+      var oldest = sfxBufferOrder.shift();
+      if (sfxBufferCache[oldest]) {
+        sfxBufferBytes -= estimateBufferBytes(sfxBufferCache[oldest]);
+        delete sfxBufferCache[oldest];
+      }
+    }
+    if (sfxBufferBytes < 0) sfxBufferBytes = 0;
   }
 
   function loadWebAudioBuffer(url, cb) {
     var ctx = ensureAudioContext();
     if (!ctx) return;
     if (sfxBufferCache[url]) {
+      var hitIdx = sfxBufferOrder.indexOf(url);
+      if (hitIdx >= 0) {
+        sfxBufferOrder.splice(hitIdx, 1);
+        sfxBufferOrder.push(url);
+      }
       cb(ctx, sfxBufferCache[url]);
       return;
     }
@@ -163,10 +246,24 @@
     var loadBytesPromise;
     if (sdk && gBridge && gBridge.lru && typeof gBridge.lru.fetch === 'function' && typeof sdk.getFileSystemManager === 'function') {
       loadBytesPromise = gBridge.lru.fetch(url, url).then(function (localPath) {
-        var raw = sdk.getFileSystemManager().readFileSync(localPath);
-        if (raw instanceof ArrayBuffer) return raw;
-        var u8 = raw instanceof Uint8Array ? raw : new Uint8Array(raw);
-        return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
+        var fsm = sdk.getFileSystemManager();
+        var readPromise = (typeof fsm.readFile === 'function')
+          ? new Promise(function (resolve, reject) {
+            fsm.readFile({
+              filePath: localPath,
+              success: function (res) { resolve(res.data); },
+              fail: function (err) {
+                if (typeof gBridge.lru.remove === 'function') gBridge.lru.remove(url);
+                reject(err);
+              }
+            });
+          })
+          : Promise.resolve(fsm.readFileSync(localPath));
+        return readPromise.then(function (raw) {
+          if (raw instanceof ArrayBuffer) return raw;
+          var u8 = raw instanceof Uint8Array ? raw : new Uint8Array(raw);
+          return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
+        });
       });
     } else {
       loadBytesPromise = fetch(url).then(function (resp) {
@@ -179,7 +276,7 @@
         return ctx.decodeAudioData(arr);
       })
       .then(function (decoded) {
-        sfxBufferCache[url] = decoded;
+        cacheDecodedBuffer(url, decoded);
         var waiters = sfxWaiters[url] || [];
         delete sfxWaiters[url];
         for (var i = 0; i < waiters.length; i++) {
@@ -203,11 +300,14 @@
   function playWebSfx(url, vol) {
     var ctx = ensureAudioContext();
     if (!ctx) return;
-    if (ctx.state === 'suspended' && !isPaused) {
-      ctx.resume().catch(function () {});
+    if (needsAudioResume(ctx) && !isPaused && !audioInterrupted) {
+      try {
+        var rp = ctx.resume();
+        if (rp && typeof rp.catch === 'function') rp.catch(function () {});
+      } catch (_) {}
     }
     loadWebAudioBuffer(url, function (activeCtx, buf) {
-      if (!buf || isPaused || sfxVol <= 0 || masterVol <= 0) return;
+      if (!buf || isPaused || audioInterrupted || sfxVol <= 0 || masterVol <= 0) return;
       try {
         var src = activeCtx.createBufferSource();
         var gainNode = activeCtx.createGain();
@@ -215,6 +315,10 @@
         gainNode.gain.value = clampVol(vol);
         src.connect(gainNode);
         gainNode.connect(activeCtx.destination);
+        src.onended = function () {
+          try { src.disconnect(); } catch (_) {}
+          try { gainNode.disconnect(); } catch (_) {}
+        };
         src.start(0);
         stats.sfxPlayed += 1;
       } catch (e) {
@@ -262,7 +366,7 @@
 
   function applyLoopGain(entry) {
     if (!entry) return;
-    var effective = (isPaused || loopsPaused || sfxVol <= 0 || masterVol <= 0) ? 0 : clampVol(entry.targetVol);
+    var effective = (isPaused || audioInterrupted || loopsPaused || sfxVol <= 0 || masterVol <= 0) ? 0 : clampVol(entry.targetVol);
     if (entry.gainNode && audioCtx) {
       try {
         var now = audioCtx.currentTime;
@@ -355,8 +459,11 @@
       }
 
       var webCtx = ensureAudioContext();
-      if (webCtx && webCtx.state === 'suspended' && !isPaused) {
-        webCtx.resume().catch(function () {});
+      if (needsAudioResume(webCtx) && !isPaused && !audioInterrupted) {
+        try {
+          var rp = webCtx.resume();
+          if (rp && typeof rp.catch === 'function') rp.catch(function () {});
+        } catch (_) {}
       }
       loadWebAudioBuffer(url, function (activeCtx, buf) {
         if (!buf || entry.cancelled || activeLoops[name] !== entry) return;
@@ -426,12 +533,16 @@
     },
 
     playMusic: function (name, vol) {
+      var reqId = ++bgmRequestId;
       currentBgmName = name || '';
       var clampedVol = clampVol(typeof vol === 'number' ? vol : (musicVol * masterVol));
       var sdk = getMinigameSdk();
       if (!currentBgmName) {
         pendingBgm = null;
-        if (sdk && minigameBgm) minigameBgm.stop();
+        minigameBgmUrl = '';
+        if (sdk && minigameBgm) {
+          try { minigameBgm.stop(); } catch (_) {}
+        }
         if (bgmEl) { bgmEl.pause(); bgmEl.removeAttribute('src'); }
         return;
       }
@@ -452,10 +563,32 @@
         if (!minigameBgm) {
           minigameBgm = sdk.createInnerAudioContext();
           minigameBgm.loop = true;
+          if (typeof minigameBgm.onError === 'function') {
+            minigameBgm.onError(function () { stats.errors += 1; });
+          }
         }
-        if (minigameBgm.src !== url) minigameBgm.src = url;
-        minigameBgm.volume = clampedVol;
-        if (!isPaused) minigameBgm.play();
+        var applyMinigameBgm = function (srcPath) {
+          if (reqId !== bgmRequestId || !minigameBgm) return;
+          if (minigameBgmUrl !== srcPath) {
+            try { minigameBgm.stop(); } catch (_) {}
+            minigameBgmUrl = srcPath;
+            minigameBgm.src = srcPath;
+          }
+          minigameBgm.volume = clampedVol;
+          if (!isPaused && !audioInterrupted) {
+            try { minigameBgm.play(); } catch (_) {}
+          }
+        };
+        var gBridge = (typeof global.__esMinigameBridge !== 'undefined') ? global.__esMinigameBridge : null;
+        if (gBridge && gBridge.lru && typeof gBridge.lru.fetch === 'function') {
+          gBridge.lru.fetch(url, url).then(function (localPath) {
+            applyMinigameBgm(localPath || url);
+          }).catch(function () {
+            applyMinigameBgm(url);
+          });
+        } else {
+          applyMinigameBgm(url);
+        }
         return;
       }
 
@@ -503,7 +636,13 @@
 
     resumeAll: function () {
       isPaused = false;
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+      if (audioInterrupted) return;
+      if (needsAudioResume(audioCtx)) {
+        try {
+          var rp = audioCtx.resume();
+          if (rp && typeof rp.catch === 'function') rp.catch(function () {});
+        } catch (_) {}
+      }
       var keys = Object.keys(activeLoops);
       for (var i = 0; i < keys.length; i++) {
         applyLoopGain(activeLoops[keys[i]]);

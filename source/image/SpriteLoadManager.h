@@ -15,9 +15,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #pragma once
 
+#include <cstdint>
 #include <map>
 #include <memory>
 #include <string>
+
+#include "Sprite.h"
 
 class Drawable;
 class ImageSet;
@@ -64,6 +67,17 @@ public:
 	// Prefetch stellar objects and landscapes for the current system and its 1-hop links.
 	// When landedOnly is true, skip fleets, asteroids, and 1-hop neighbors so docking/new-game stays fast.
 	static void PreloadSystemNeighbors(const System *sys, bool landedOnly = false);
+	// Enqueue a single deferred sprite through the frame-budgeted prefetch queue.
+	static void EnqueueDeferred(const Sprite *sprite, int priority = 0);
+	// True-LRU active sprite tracking: call AdvanceFrame() once per rendered frame
+	// and TouchActiveSprite() whenever a loaded sprite is rendered.
+	static void AdvanceFrame() noexcept;
+	static uint32_t activeFrameStamp;
+	static inline void TouchActiveSprite(const Sprite *sprite) noexcept
+	{
+		if(sprite)
+			sprite->TouchUsedFrame(activeFrameStamp);
+	}
 #endif
 
 

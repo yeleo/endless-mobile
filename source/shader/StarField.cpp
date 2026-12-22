@@ -219,8 +219,17 @@ void StarField::Draw(const Point &blur, const System *system) const
 			if(isParallax)
 				zoom = baseZoom * STAR_ZOOM * pow(pass, 0.2);
 
-			float length = blur.Length();
-			Point unit = length ? blur.Unit() : Point(1., 0.);
+			Point clampedBlur = blur;
+#ifdef __EMSCRIPTEN__
+			// Clamp hyperspace streak length to prevent extreme tile overdraw (e.g. ExtJump=HEAVY 20.87x).
+			const double maxBlur = max(120., hypot(static_cast<double>(Screen::Width()),
+				static_cast<double>(Screen::Height())) * 0.25);
+			const double rawLen = clampedBlur.Length();
+			if(rawLen > maxBlur)
+				clampedBlur *= (maxBlur / rawLen);
+#endif
+			float length = clampedBlur.Length();
+			Point unit = length ? clampedBlur.Unit() : Point(1., 0.);
 			// Don't zoom the stars at the same rate as the field; otherwise, at the
 			// farthest out zoom they are too small to draw well.
 			unit /= pow(zoom, .75);
@@ -238,8 +247,8 @@ void StarField::Draw(const Point &blur, const System *system) const
 			glUniform1f(brightnessI, min(1., pow(zoom, .5)));
 
 			// Stars this far beyond the border may still overlap the screen.
-			double borderX = fabs(blur.X()) + 1.;
-			double borderY = fabs(blur.Y()) + 1.;
+			double borderX = fabs(clampedBlur.X()) + 1.;
+			double borderY = fabs(clampedBlur.Y()) + 1.;
 			// Find the absolute bounds of the star field we must draw.
 			int minX = pos.X() + (Screen::Left() - borderX) / zoom;
 			int minY = pos.Y() + (Screen::Top() - borderY) / zoom;
@@ -253,6 +262,11 @@ void StarField::Draw(const Point &blur, const System *system) const
 			{
 				for(int gx = minX; gx < maxX; gx += TILE_SIZE)
 				{
+					int index = (gx & widthMod) / TILE_SIZE + ((gy & widthMod) / TILE_SIZE) * tileCols;
+					int first = tileIndex[index];
+					int count = (tileIndex[index + 1] - first) * density / layers;
+					if(count <= 0)
+						continue;
 					Point off = Point(gx, gy) - pos;
 					GLfloat translate[2] = {
 						static_cast<float>(off.X()),
@@ -260,9 +274,6 @@ void StarField::Draw(const Point &blur, const System *system) const
 					};
 					glUniform2fv(translateI, 1, translate);
 
-					int index = (gx & widthMod) / TILE_SIZE + ((gy & widthMod) / TILE_SIZE) * tileCols;
-					int first = tileIndex[index];
-					int count = (tileIndex[index + 1] - first) * density / layers;
 					glDrawArrays(GL_TRIANGLES, 6 * (first + (pass - 1) * count), 6 * (count / pass));
 				}
 			}

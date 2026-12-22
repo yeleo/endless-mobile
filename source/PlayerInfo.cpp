@@ -2284,6 +2284,13 @@ bool PlayerInfo::HasAvailableInflightMissions() const
 void PlayerInfo::CacheMissionInformation(bool onlyDeadlines)
 {
 	remainingDeadlines.clear();
+	if(onlyDeadlines)
+	{
+		const bool hasDeadline = any_of(missions.begin(), missions.end(),
+			[](const Mission &mission) { return static_cast<bool>(mission.Deadline()); });
+		if(!hasDeadline)
+			return;
+	}
 	DistanceMap here(*this, system);
 	for(Mission &mission : missions)
 		CacheMissionInformation(mission, here, onlyDeadlines);
@@ -2623,16 +2630,43 @@ Mission *PlayerInfo::BoardingMission(const shared_ptr<Ship> &ship)
 
 
 
+namespace {
+	void EnsureMissionLocationCaches(const Set<Mission> &allMissions,
+		vector<const Mission *> &entering, vector<const Mission *> &transition)
+	{
+		static const Set<Mission> *cachedSet = nullptr;
+		static size_t cachedCount = 0;
+		if(cachedSet == &allMissions && cachedCount == allMissions.size())
+			return;
+		cachedSet = &allMissions;
+		cachedCount = allMissions.size();
+		entering.clear();
+		transition.clear();
+		for(const auto &[name, mission] : allMissions)
+		{
+			if(mission.IsAtLocation(Mission::ENTERING))
+				entering.push_back(&mission);
+			if(mission.IsAtLocation(Mission::TRANSITION))
+				transition.push_back(&mission);
+		}
+	}
+}
+
+
+
 void PlayerInfo::CreateEnteringMissions()
 {
 	availableEnteringMissions.clear();
+	static vector<const Mission *> enteringCache;
+	static vector<const Mission *> transitionCache;
+	EnsureMissionLocationCaches(GameData::Missions(), enteringCache, transitionCache);
 
 	bool hasPriorityMissions = false;
 	unsigned nonBlockingMissions = 0;
-	for(const auto &[name, mission] : GameData::Missions())
-		if(mission.IsAtLocation(Mission::ENTERING) && mission.CanOffer(*this))
+	for(const Mission *mission : enteringCache)
+		if(mission->CanOffer(*this))
 		{
-			availableEnteringMissions.push_back(mission.Instantiate(*this));
+			availableEnteringMissions.push_back(mission->Instantiate(*this));
 			if(availableEnteringMissions.back().IsFailed())
 				availableEnteringMissions.pop_back();
 			else
@@ -2650,13 +2684,16 @@ void PlayerInfo::CreateEnteringMissions()
 void PlayerInfo::CreateTransitionMissions()
 {
 	availableTransitionMissions.clear();
+	static vector<const Mission *> enteringCache;
+	static vector<const Mission *> transitionCache;
+	EnsureMissionLocationCaches(GameData::Missions(), enteringCache, transitionCache);
 
 	bool hasPriorityMissions = false;
 	unsigned nonBlockingMissions = 0;
-	for(const auto &[name, mission] : GameData::Missions())
-		if(mission.IsAtLocation(Mission::TRANSITION) && mission.CanOffer(*this))
+	for(const Mission *mission : transitionCache)
+		if(mission->CanOffer(*this))
 		{
-			availableTransitionMissions.push_back(mission.Instantiate(*this));
+			availableTransitionMissions.push_back(mission->Instantiate(*this));
 			if(availableTransitionMissions.back().IsFailed())
 				availableTransitionMissions.pop_back();
 			else

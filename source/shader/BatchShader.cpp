@@ -128,6 +128,7 @@ void BatchShader::Add(const Sprite *sprite, const vector<float> &data)
 			SpriteLoadManager::RequestRemoteSprite(sprite, 0);
 		return;
 	}
+	SpriteLoadManager::TouchActiveSprite(sprite);
 #endif
 
 	// First, bind the proper texture.

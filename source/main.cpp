@@ -631,7 +631,7 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 		int step = 0;
 		int drawStep = 0;
 
-		auto RunOneFrame = [&]() -> bool {
+		auto RunOneFrame = [&](bool doDraw) -> bool {
 			if(menuPanels.IsDone())
 				return false;
 			if(++step == 60)
@@ -719,11 +719,22 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 			Audio::Step(isFastForward);
 
 			cpuLoadSum += chrono::steady_clock::now() - start;
+			if(!doDraw)
+			{
+#ifdef __EMSCRIPTEN__
+				SpriteLoadManager::ProcessRemoteCallbacks();
+#endif
+				stats.AddPlayTime(chrono::steady_clock::now() - start, menuPanels.IsEmpty(), !GameWindow::IsInFocus());
+				return true;
+			}
 			++drawStep;
 			chrono::steady_clock::time_point drawStart = chrono::steady_clock::now();
 
 			// Events in this frame may have cleared out the menu, in which case
 			// we should draw the game panels instead:
+#ifdef __EMSCRIPTEN__
+			SpriteLoadManager::AdvanceFrame();
+#endif
 			(menuPanels.IsEmpty() ? gamePanels : menuPanels).DrawAll();
 
 			MainPanel *mainPanel = static_cast<MainPanel *>(gamePanels.Root().get());
@@ -810,17 +821,49 @@ void GameLoop(PlayerInfo &player, TaskQueue &queue, const Conversation &conversa
 		};
 
 #ifdef __EMSCRIPTEN__
-		auto *frameFn = new function<bool()>(RunOneFrame);
+		struct EmscriptenLoopState {
+			function<bool(bool)> fn;
+			double accumMs = 0.;
+			chrono::steady_clock::time_point lastTime = chrono::steady_clock::now();
+		};
+		auto *loopState = new EmscriptenLoopState{RunOneFrame};
 		emscripten_set_main_loop_arg([](void *arg) {
-			auto *fn = static_cast<function<bool()> *>(arg);
-			if(!(*fn)())
+			constexpr double FIXED_STEP_MS = 1000. / 60.;
+			auto *state = static_cast<EmscriptenLoopState *>(arg);
+			const auto now = chrono::steady_clock::now();
+			double elapsedMs = chrono::duration<double, milli>(now - state->lastTime).count();
+			state->lastTime = now;
+			if(elapsedMs > 100.)
+				elapsedMs = 100.;
+			else if(elapsedMs < 0.)
+				elapsedMs = 0.;
+			state->accumMs += elapsedMs;
+			// On 120Hz displays wait until a full ~60Hz step has elapsed (1.5ms jitter tolerance for 60Hz panels).
+			if(state->accumMs < FIXED_STEP_MS - 1.5)
+				return;
+			int stepsToRun = static_cast<int>(state->accumMs / FIXED_STEP_MS);
+			if(stepsToRun < 1)
+				stepsToRun = 1;
+			if(stepsToRun > 2)
+				stepsToRun = 2;
+			state->accumMs -= stepsToRun * FIXED_STEP_MS;
+			if(state->accumMs < 0.)
+				state->accumMs = 0.;
+			else if(state->accumMs > FIXED_STEP_MS)
+				state->accumMs = FIXED_STEP_MS;
+			for(int s = 0; s < stepsToRun; ++s)
 			{
-				emscripten_cancel_main_loop();
-				delete fn;
+				const bool doDraw = (s == stepsToRun - 1);
+				if(!state->fn(doDraw))
+				{
+					emscripten_cancel_main_loop();
+					delete state;
+					return;
+				}
 			}
-		}, frameFn, 0, true);
+		}, loopState, 0, true);
 #else
-		while(RunOneFrame())
+		while(RunOneFrame(true))
 		{
 		}
 #endif

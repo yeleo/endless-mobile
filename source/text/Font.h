@@ -70,7 +70,7 @@ private:
 	const GlyphCache &GetGlyph(char32_t codepoint) const;
 	void SetUpShader();
 
-	int WidthRawString(const char *str, char after = ' ') const noexcept;
+	int WidthRawString(std::string_view sv, char after = ' ') const noexcept;
 
 	std::string TruncateText(const DisplayText &text, int &width) const;
 	std::string TruncateBack(const std::string &str, int &width) const;

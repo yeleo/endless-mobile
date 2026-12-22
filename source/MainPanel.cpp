@@ -90,10 +90,10 @@ void MainPanel::Step()
 
 	// PLATINUM_RESCUE (A): Intercept flagship destruction once per sortie
 	// before the death loop finishes, offering Trauma Team extraction.
-	if(isActive && !platinumRescueOffered && !player.IsDead() && PlatformMonetization::IsAvailable())
+	if(isActive && !platinumRescueOffered && !player.IsDead())
 	{
 		Ship *flagship = player.Flagship();
-		if(flagship && flagship->IsDestroyed())
+		if(flagship && flagship->IsDestroyed() && PlatformMonetization::IsAvailable())
 		{
 			platinumRescueOffered = true;
 			isActive = false;

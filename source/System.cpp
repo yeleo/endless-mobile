@@ -33,6 +33,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 using namespace std;
 
@@ -100,6 +101,7 @@ void System::Load(const DataNode &node, Set<Planet> &planets, const ConditionsSt
 		return;
 	trueName = node.Token(1);
 	isDefined = true;
+	lastOrbitalDay = numeric_limits<int>::min();
 
 	// Track planets associated with removed objects. Check if remaining objects
 	// refer to any of the same planets and only unlink planets that have no
@@ -913,7 +915,15 @@ const set<const System *> &System::VisibleNeighbors() const
 // Move the stellar objects to their positions on the given date.
 void System::SetDate(const Date &date)
 {
-	double now = date.DaysSinceEpoch();
+	UpdateOrbitalPositions(date.DaysSinceEpoch());
+}
+
+
+
+void System::UpdateOrbitalPositions(int day) const
+{
+	lastOrbitalDay = day;
+	const double now = static_cast<double>(day);
 
 	for(StellarObject &object : objects)
 	{
@@ -940,6 +950,12 @@ void System::SetDate(const Date &date)
 // Get the stellar object locations on the most recently set date.
 const vector<StellarObject> &System::Objects() const
 {
+	if(GameData::HasOrbitalDate())
+	{
+		const int day = GameData::CurrentOrbitalDay();
+		if(lastOrbitalDay != day)
+			UpdateOrbitalPositions(day);
+	}
 	return objects;
 }
 
@@ -1085,7 +1101,7 @@ const Sprite *System::Haze() const
 int System::Trade(const string &commodity) const
 {
 	auto it = trade.find(commodity);
-	return (it == trade.end()) ? 0 : it->second.price;
+	return (it == trade.end()) ? 0 : it->second.GetPrice();
 }
 
 
@@ -1105,7 +1121,7 @@ void System::StepEconomy()
 		it.second.exports = EXPORT * it.second.supply;
 		it.second.supply *= KEEP;
 		it.second.supply += Random::Normal() * VOLUME;
-		it.second.Update();
+		it.second.dirty = true;
 	}
 }
 
@@ -1118,7 +1134,7 @@ void System::SetSupply(const string &commodity, double tons)
 		return;
 
 	it->second.supply = tons;
-	it->second.Update();
+	it->second.dirty = true;
 }
 
 
@@ -1298,11 +1314,22 @@ void System::Price::SetBase(int base)
 {
 	this->base = base;
 	this->price = base;
+	this->dirty = false;
 }
 
 
 
-void System::Price::Update()
+void System::Price::Update() const
 {
 	price = base + static_cast<int>(-100. * erf(supply / LIMIT));
+	dirty = false;
+}
+
+
+
+int System::Price::GetPrice() const
+{
+	if(dirty)
+		Update();
+	return price;
 }
