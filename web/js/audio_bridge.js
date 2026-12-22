@@ -42,6 +42,24 @@
   var bgmRequestId = 0;
   var audioInterrupted = false;
   var unlockBound = false;
+  var coreSoundsPrewarmed = false;
+  var CORE_PREWARM_SOUNDS = [
+    'ui/click',
+    'ui/click soft',
+    'ui/buzz soft',
+    'takeoff',
+    'landing',
+    'hyperdrive',
+    'ion tiny',
+    'ion small',
+    'plasma tiny',
+    'plasma small',
+    'atomic tiny',
+    'blaster',
+    'laser',
+    'explosion tiny',
+    'explosion small'
+  ];
 
   // Minigame InnerAudioContext pool
   var MINIGAME_SFX_POOL_MAX = 6;
@@ -97,7 +115,10 @@
     }
     if (!soundMapLoading && typeof fetch === 'function') {
       soundMapLoading = true;
-      fetch(resolveCdnUrl('asset_index.json'))
+      var manifestUrl = (typeof global.__ES_ASSET_INDEX_URL === 'string' && global.__ES_ASSET_INDEX_URL)
+        ? global.__ES_ASSET_INDEX_URL
+        : resolveCdnUrl('asset_index.json');
+      fetch(manifestUrl)
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (json) {
           if (json && json.sounds) {
@@ -111,10 +132,14 @@
     return null;
   }
 
-  function lookupSoundUrl(name) {
+  function lookupSoundRel(name) {
     var map = ensureSoundMap();
     if (!map || !name) return '';
-    var rel = map[name];
+    return map[name] || '';
+  }
+
+  function lookupSoundUrl(name) {
+    var rel = lookupSoundRel(name);
     return rel ? resolveCdnUrl(rel) : '';
   }
 
@@ -156,6 +181,10 @@
     }
     if (minigameBgm && currentBgmName && typeof minigameBgm.play === 'function') {
       try { minigameBgm.play(); } catch (_) {}
+    }
+    if (!coreSoundsPrewarmed && typeof bridge.prewarmCoreSounds === 'function') {
+      coreSoundsPrewarmed = true;
+      try { bridge.prewarmCoreSounds(true); } catch (_) {}
     }
   }
 
@@ -225,7 +254,7 @@
     if (sfxBufferBytes < 0) sfxBufferBytes = 0;
   }
 
-  function loadWebAudioBuffer(url, cb) {
+  function loadWebAudioBuffer(url, cb, lruKeyOverride) {
     var ctx = ensureAudioContext();
     if (!ctx) return;
     if (sfxBufferCache[url]) {
@@ -243,9 +272,10 @@
     sfxFetching[url] = true;
     var sdk = getMinigameSdk();
     var gBridge = (typeof global.__esMinigameBridge !== 'undefined') ? global.__esMinigameBridge : null;
+    var lruKey = lruKeyOverride || url;
     var loadBytesPromise;
     if (sdk && gBridge && gBridge.lru && typeof gBridge.lru.fetch === 'function' && typeof sdk.getFileSystemManager === 'function') {
-      loadBytesPromise = gBridge.lru.fetch(url, url).then(function (localPath) {
+      loadBytesPromise = gBridge.lru.fetch(lruKey, url).then(function (localPath) {
         var fsm = sdk.getFileSystemManager();
         var readPromise = (typeof fsm.readFile === 'function')
           ? new Promise(function (resolve, reject) {
@@ -253,7 +283,7 @@
               filePath: localPath,
               success: function (res) { resolve(res.data); },
               fail: function (err) {
-                if (typeof gBridge.lru.remove === 'function') gBridge.lru.remove(url);
+                if (typeof gBridge.lru.remove === 'function') gBridge.lru.remove(lruKey);
                 reject(err);
               }
             });
@@ -297,7 +327,7 @@
     return Math.max(0, Math.min(1, v));
   }
 
-  function playWebSfx(url, vol) {
+  function playWebSfx(url, vol, lruKey) {
     var ctx = ensureAudioContext();
     if (!ctx) return;
     if (needsAudioResume(ctx) && !isPaused && !audioInterrupted) {
@@ -324,7 +354,7 @@
       } catch (e) {
         stats.errors += 1;
       }
-    });
+    }, lruKey);
   }
 
   function playMinigameSfx(sdk, url, vol) {
@@ -402,7 +432,9 @@
       lastSfxTime[name] = now;
 
       stats.sfxRequests += 1;
-      var url = lookupSoundUrl(name);
+      var rel = lookupSoundRel(name);
+      if (!rel) return;
+      var url = resolveCdnUrl(rel);
       if (!url) return;
 
       var effVol = (typeof vol === 'number') ? clampVol(vol) : clampVol(masterVol * sfxVol);
@@ -412,8 +444,28 @@
       if (sdk && typeof sdk.createWebAudioContext !== 'function') {
         playMinigameSfx(sdk, url, effVol);
       } else {
-        playWebSfx(url, effVol);
+        playWebSfx(url, effVol, rel);
       }
+    },
+
+    prewarmCoreSounds: function (cachedOnly) {
+      var map = ensureSoundMap();
+      if (!map) return 0;
+      var sdk = getMinigameSdk();
+      var gBridge = (typeof global.__esMinigameBridge !== 'undefined') ? global.__esMinigameBridge : null;
+      var queued = 0;
+      for (var i = 0; i < CORE_PREWARM_SOUNDS.length; i++) {
+        var rel = map[CORE_PREWARM_SOUNDS[i]];
+        if (!rel) continue;
+        if (cachedOnly && sdk && gBridge && gBridge.lru && typeof gBridge.lru.get === 'function') {
+          if (!gBridge.lru.get(rel)) continue;
+        }
+        var url = resolveCdnUrl(rel);
+        if (!url || sfxBufferCache[url] || sfxFetching[url]) continue;
+        loadWebAudioBuffer(url, function () {}, rel);
+        queued += 1;
+      }
+      return queued;
     },
 
     startLoop: function (name, vol) {
@@ -425,7 +477,9 @@
         return;
       }
 
-      var url = lookupSoundUrl(name);
+      var rel = lookupSoundRel(name);
+      if (!rel) return;
+      var url = resolveCdnUrl(rel);
       if (!url) return;
 
       var entry = {
@@ -487,7 +541,7 @@
             updateActiveLoopStat();
           }
         }
-      });
+      }, rel);
     },
 
     updateLoop: function (name, vol) {
@@ -581,7 +635,7 @@
         };
         var gBridge = (typeof global.__esMinigameBridge !== 'undefined') ? global.__esMinigameBridge : null;
         if (gBridge && gBridge.lru && typeof gBridge.lru.fetch === 'function') {
-          gBridge.lru.fetch(url, url).then(function (localPath) {
+          gBridge.lru.fetch(rel, url).then(function (localPath) {
             applyMinigameBgm(localPath || url);
           }).catch(function () {
             applyMinigameBgm(url);

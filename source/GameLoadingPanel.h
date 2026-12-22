@@ -46,4 +46,9 @@ private:
 
 	double progress = 0;
 	LoadingCircle loadingCircle;
+#ifdef __EMSCRIPTEN__
+	bool prewarmStarted = false;
+	bool prewarmFinished = false;
+	uint32_t fontPrewarmMs = 0;
+#endif
 };

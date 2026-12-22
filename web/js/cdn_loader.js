@@ -8,6 +8,117 @@
   const DEFAULT_MAX_CACHE_BYTES = 180 * 1024 * 1024; // Douyin lowest-common-denominator LRU cap (180 MB)
   const MAX_CONCURRENT_L0 = 8; // WeChat downloadFile limit is 10; keep 2 slots headroom
   const MAX_CONCURRENT_L1 = 3;
+  const DEFAULT_PREFETCH_MAX_BYTES = 4.2 * 1024 * 1024;
+
+  // Curated first-flight starter pack definitions (ordered P0 -> P3).
+  const STARTER_P0_SPRITES = [
+    'ui/milky way',
+    'ui/orbits and key',
+    'ui/mission',
+    'ui/mission empty',
+    'star/g5',
+    'star/g0',
+    'star/k0',
+    'planet/cloud6',
+    'planet/rock6',
+    'planet/rock13-b',
+    'planet/gas14',
+    'planet/ice7-b',
+    'planet/gas16-b',
+    'planet/ganymede',
+    'planet/rock0',
+    'planet/forest2',
+    'planet/water0',
+    'planet/earth',
+    'land/water2',
+    'ship/shuttle',
+    'ship/heavy shuttle',
+    'ship/star barge',
+    'ship/sparrow',
+    'ship/flivver',
+    'ship/bounder',
+    'thumbnail/shuttle',
+    'thumbnail/heavy shuttle',
+    'thumbnail/star barge',
+    'thumbnail/sparrow',
+    'thumbnail/flivver',
+    'thumbnail/bounder',
+  ];
+
+  const STARTER_P1_SPRITES = [
+    'effect/ion flare/tiny',
+    'effect/ion flare/small',
+    'effect/ion flare/medium',
+    'effect/plasma flare/tiny',
+    'effect/plasma flare/small',
+    'effect/plasma flare/medium',
+    'effect/atomic flare/tiny',
+    'effect/atomic flare/small',
+    'effect/atomic flare/medium',
+    'effect/jump drive',
+    'effect/spark',
+    'effect/blaster impact',
+    'effect/laser impact',
+    'effect/explosion/tiny',
+    'effect/explosion/small',
+    'projectile/blaster',
+    'projectile/heavy blaster',
+    'projectile/mod blaster',
+    'projectile/laser',
+    'projectile/heavy laser',
+    'projectile/particle beam',
+  ];
+
+  const STARTER_P2_SOUNDS = [
+    'ui/click',
+    'ui/click soft',
+    'ui/buzz soft',
+    'ui/fail',
+    'ui/target',
+    'takeoff',
+    'landing',
+    'hyperdrive',
+    'jump in',
+    'jump out',
+    'ion tiny',
+    'ion small',
+    'ion medium',
+    'plasma tiny',
+    'plasma small',
+    'plasma medium',
+    'atomic tiny',
+    'atomic small',
+    'blaster',
+    'heavy blaster',
+    'laser',
+    'explosion tiny',
+    'explosion small',
+    'explosion medium',
+    'scan',
+  ];
+
+  const STARTER_P3_SPRITES = [
+    'asteroid/small rock/spin',
+    'asteroid/medium rock/spin',
+    'asteroid/large rock/spin',
+    'asteroid/small metal/spin',
+    'asteroid/medium metal/spin',
+    'asteroid/large metal/spin',
+  ];
+
+  function extractVersionedKey(url, fallbackName) {
+    if (typeof url === 'string' && url) {
+      const m = url.match(/([^/?#]+)(\?[^#]*)?$/);
+      if (m && m[1]) {
+        const q = m[2] || '';
+        const vm = q.match(/[?&]v=([a-zA-Z0-9._-]+)/);
+        if (vm) return m[1] + '?v=' + vm[1];
+        if (q) return m[1] + q;
+        return m[1];
+      }
+    }
+    return fallbackName || '';
+  }
 
   function mkdirp(fs, filePath) {
     const parts = filePath.split('/').filter(Boolean);
@@ -55,10 +166,85 @@
     }
 
     async loadManifest(manifestUrl) {
+      const gBridge = (typeof global.__esMinigameBridge !== 'undefined') ? global.__esMinigameBridge : null;
+      const sdk = (typeof wx !== 'undefined' && wx) ? wx : ((typeof tt !== 'undefined' && tt) ? tt : null);
+      if (sdk && gBridge && gBridge.lru && typeof gBridge.lru.fetch === 'function' && typeof sdk.getFileSystemManager === 'function') {
+        const cacheKey = extractVersionedKey(manifestUrl, 'asset_index.json');
+        const fullUrl = this.resolveUrl(manifestUrl);
+        const localPath = await gBridge.lru.fetch(cacheKey, fullUrl, 0);
+        if (typeof gBridge.lru.prunePrefix === 'function') {
+          gBridge.lru.prunePrefix('asset_index.json', cacheKey);
+        }
+        const fsm = sdk.getFileSystemManager();
+        const raw = (typeof fsm.readFile === 'function')
+          ? await new Promise((resolve, reject) => {
+            fsm.readFile({
+              filePath: localPath,
+              encoding: 'utf8',
+              success: (res) => resolve(res.data),
+              fail: reject
+            });
+          })
+          : fsm.readFileSync(localPath, 'utf8');
+        this.manifest = typeof raw === 'string' ? JSON.parse(raw) : JSON.parse(String.fromCharCode.apply(null, new Uint8Array(raw)));
+        return this.manifest;
+      }
       const resp = await fetch(manifestUrl);
       if (!resp.ok) throw new Error('Failed to fetch asset manifest: ' + resp.status);
       this.manifest = await resp.json();
       return this.manifest;
+    }
+
+    collectStarterPrefetchPlan(manifest, maxBytes) {
+      const m = manifest || this.manifest;
+      if (!m) return { targets: [], totalBytes: 0, skipped: 0 };
+      const budget = (typeof maxBytes === 'number' && maxBytes > 0) ? maxBytes : DEFAULT_PREFETCH_MAX_BYTES;
+      const sprites = m.sprites || {};
+      const sounds = m.sounds || {};
+      const seen = new Set();
+      const targets = [];
+      let totalBytes = 0;
+      let skipped = 0;
+
+      const pushItem = (kind, name, relUrl, size, priority) => {
+        if (!relUrl || seen.has(relUrl)) return;
+        const est = (typeof size === 'number' && size > 0) ? size : 0;
+        if (totalBytes + est > budget) {
+          skipped += 1;
+          return;
+        }
+        seen.add(relUrl);
+        totalBytes += est;
+        targets.push({
+          kind,
+          name,
+          key: relUrl,
+          fullUrl: this.resolveUrl(relUrl),
+          size: est,
+          priority,
+        });
+      };
+
+      const pushSprite = (name, priority) => {
+        const entry = sprites[name];
+        if (!entry || !Array.isArray(entry.frames)) return;
+        for (let i = 0; i < entry.frames.length; i++) {
+          const f = entry.frames[i];
+          if (!f || !f.url) continue;
+          if (f.rel && f.rel.indexOf('@2x') !== -1) continue;
+          pushItem('sprite', name, f.url, f.size || 0, priority);
+        }
+      };
+
+      for (let i = 0; i < STARTER_P0_SPRITES.length; i++) pushSprite(STARTER_P0_SPRITES[i], 0);
+      for (let i = 0; i < STARTER_P1_SPRITES.length; i++) pushSprite(STARTER_P1_SPRITES[i], 1);
+      for (let i = 0; i < STARTER_P2_SOUNDS.length; i++) {
+        const sName = STARTER_P2_SOUNDS[i];
+        if (sounds[sName]) pushItem('sound', sName, sounds[sName], 24576, 2);
+      }
+      for (let i = 0; i < STARTER_P3_SPRITES.length; i++) pushSprite(STARTER_P3_SPRITES[i], 3);
+
+      return { targets, totalBytes, skipped };
     }
 
     touchLru(relPath, url, size) {

@@ -789,6 +789,111 @@ async function run() {
       console.log('[PASS] 19. WebGLRenderingContext=undefined Android/iOS crash test passed (0 ReferenceError, lazy getContext, WebGL2 instanceof OK)');
     }
 
+    // 20. Verify ?v=<sha8> version change forces re-download & auto-deletes old cached core.tar / asset_index.json files
+    {
+      const downloadedUrls = [];
+      const prunedFiles = [];
+      const cacheDir = path.join(tmpDir, 'ver_cache_test');
+      const verFs = {
+        accessSync(p) { if (!fs.existsSync(p)) throw new Error('ENOENT: ' + p); },
+        mkdirSync(p, recursive) { fs.mkdirSync(p, { recursive: Boolean(recursive) }); },
+        readdirSync: (p) => fs.readdirSync(p),
+        statSync: (p) => fs.statSync(p),
+        readFileSync(p) {
+          const b = fs.readFileSync(p);
+          return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+        },
+        writeFileSync(p, data) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, Buffer.from(data)); },
+        unlinkSync(p) {
+          prunedFiles.push(p);
+          if (fs.existsSync(p)) fs.unlinkSync(p);
+        },
+        unlink({ filePath, success }) {
+          prunedFiles.push(filePath);
+          if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+          if (success) success({});
+        },
+        stat({ path: sp, success }) {
+          try { success({ stats: fs.statSync(sp) }); } catch (_) {}
+        },
+      };
+      const verStorage = new Map();
+      const verWx = {
+        env: { USER_DATA_PATH: cacheDir },
+        getFileSystemManager: () => verFs,
+        getStorageSync: (k) => verStorage.get(k),
+        setStorageSync: (k, v) => verStorage.set(k, v),
+        setStorage({ key, data }) { verStorage.set(key, data); },
+        downloadFile({ url, filePath, success }) {
+          downloadedUrls.push(url);
+          fs.mkdirSync(path.dirname(filePath), { recursive: true });
+          fs.writeFileSync(filePath, Buffer.from('PAYLOAD:' + url, 'utf8'));
+          success({ statusCode: 200, tempFilePath: filePath, totalBytesWritten: 64 });
+        },
+      };
+      const origGetFs = mockWx.sdk.getFileSystemManager;
+      const origDownload = mockWx.sdk.downloadFile;
+      const origGetSt = mockWx.sdk.getStorageSync;
+      const origSetSt = mockWx.sdk.setStorageSync;
+      const origEnv = mockWx.sdk.env;
+      mockWx.sdk.env = verWx.env;
+      mockWx.sdk.getFileSystemManager = verWx.getFileSystemManager;
+      mockWx.sdk.downloadFile = verWx.downloadFile;
+      mockWx.sdk.getStorageSync = verWx.getStorageSync;
+      mockWx.sdk.setStorageSync = verWx.setStorageSync;
+
+      const verBridge = bridgeMod.createBridge({ maxCacheBytes: 10 * 1024 * 1024 });
+      // Seed an unversioned legacy core.tar + v=11111111
+      const urlLegacy = 'https://cdn.example.com/core.tar';
+      const urlV1 = 'https://cdn.example.com/core.tar?v=11111111';
+      const urlV2 = 'https://cdn.example.com/core.tar?v=22222222';
+      const kLegacy = bridgeMod.extractVersionedCacheKey(urlLegacy, 'core.tar');
+      const kV1 = bridgeMod.extractVersionedCacheKey(urlV1, 'core.tar');
+      const kV2 = bridgeMod.extractVersionedCacheKey(urlV2, 'core.tar');
+      assert.equal(kLegacy, 'core.tar');
+      assert.equal(kV1, 'core.tar?v=11111111');
+      assert.equal(kV2, 'core.tar?v=22222222');
+
+      const pLegacy = await verBridge.lru.fetch(kLegacy, urlLegacy, 64);
+      const pV1 = await verBridge.lru.fetch(kV1, urlV1, 64);
+      assert.ok(fs.existsSync(pLegacy) && fs.existsSync(pV1));
+      assert.equal(downloadedUrls.length, 2);
+
+      // Hit v1 cache -> must NOT download again
+      const pV1Hit = await verBridge.lru.fetch(kV1, urlV1, 64);
+      assert.equal(pV1Hit, pV1);
+      assert.equal(downloadedUrls.length, 2, 'Same ?v=11111111 must hit LRU without re-downloading');
+
+      // Hash changes to v2 -> MUST bypass old cache, download v2, and prune both legacy & v1
+      const pV2 = await verBridge.lru.fetch(kV2, urlV2, 64);
+      const prunedCount = verBridge.lru.prunePrefix('core.tar', kV2);
+      assert.equal(downloadedUrls.length, 3, 'New ?v=22222222 must force re-download');
+      assert.equal(downloadedUrls[2], urlV2);
+      assert.ok(prunedCount >= 2, `Expected >=2 old core.tar entries pruned, got ${prunedCount}`);
+      assert.ok(!fs.existsSync(pLegacy), 'Legacy unversioned core.tar must be deleted from disk');
+      assert.ok(!fs.existsSync(pV1), 'Old core.tar?v=11111111 must be deleted from disk');
+      assert.ok(fs.existsSync(pV2), 'New core.tar?v=22222222 must remain on disk');
+      assert.equal(verBridge.lru.get(kV1), null, 'Old LRU index key must be removed');
+      assert.equal(verBridge.lru.get(kV2), pV2, 'New LRU index key must stay cached');
+
+      // Also verify starter prefetch plan from real asset_index.json respects <= 4.5 MB budget
+      const realManifest = JSON.parse(memfs.readFile('/asset_index.json', { encoding: 'utf8' }));
+      const plan = sandbox.__esCdnLoader.collectStarterPrefetchPlan(realManifest, 4.2 * 1024 * 1024);
+      assert.ok(plan.targets.length > 80, `Expected >80 starter prefetch targets, got ${plan.targets.length}`);
+      assert.ok(plan.totalBytes <= 4.2 * 1024 * 1024, `Prefetch plan exceeded 4.2 MB budget: ${plan.totalBytes}`);
+      const names = new Set(plan.targets.map((t) => t.name));
+      assert.ok(names.has('ship/shuttle') && names.has('ship/flivver') && names.has('ship/bounder'), 'Starter ships missing from prefetch plan');
+      assert.ok(names.has('effect/ion flare/tiny') && names.has('effect/plasma flare/small') && names.has('effect/atomic flare/tiny'), 'Thruster flares missing from prefetch plan');
+      assert.ok(names.has('takeoff') && names.has('ion tiny') && names.has('blaster'), 'Core MP3 sounds missing from prefetch plan');
+
+      mockWx.sdk.env = origEnv;
+      mockWx.sdk.getFileSystemManager = origGetFs;
+      mockWx.sdk.downloadFile = origDownload;
+      mockWx.sdk.getStorageSync = origGetSt;
+      mockWx.sdk.setStorageSync = origSetSt;
+      console.log(`[PASS] 20. ?v=<sha8> cache-busting forced re-download, pruned ${prunedCount} old files & starter prefetch plan verified (${plan.targets.length} items, ${(plan.totalBytes / 1048576).toFixed(2)} MB)`);
+    }
+
     console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

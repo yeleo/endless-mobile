@@ -105,6 +105,49 @@ namespace {
 	uint32_t bootPerfSpriteCount = 0;
 	uint32_t bootPerfFirstLogMs = 0;
 	bool bootPerfSummaryEmitted = false;
+
+	// Stage 3 first-flight prewarm state (flares, starter ships, basic FX & Rutilicus bodies).
+	const char *const STARTER_PREWARM_SPRITES[] = {
+		"ship/shuttle",
+		"ship/heavy shuttle",
+		"ship/star barge",
+		"ship/sparrow",
+		"ship/flivver",
+		"ship/bounder",
+		"effect/ion flare/tiny",
+		"effect/ion flare/small",
+		"effect/ion flare/medium",
+		"effect/plasma flare/tiny",
+		"effect/plasma flare/small",
+		"effect/plasma flare/medium",
+		"effect/atomic flare/tiny",
+		"effect/atomic flare/small",
+		"effect/atomic flare/medium",
+		"effect/jump drive",
+		"effect/spark",
+		"effect/explosion/tiny",
+		"effect/explosion/small",
+		"effect/blaster impact",
+		"effect/laser impact",
+		"projectile/blaster",
+		"projectile/heavy blaster",
+		"projectile/laser",
+		"projectile/particle beam",
+		"star/g5",
+		"planet/cloud6",
+		"planet/rock6",
+		"planet/rock13-b",
+		"planet/gas14",
+		"planet/ice7-b",
+	};
+	constexpr uint32_t STARTER_PREWARM_TIMEOUT_MS = 1500;
+	vector<const Sprite *> starterPrewarmList;
+	uint32_t starterPrewarmStartMs = 0;
+	uint32_t starterPrewarmElapsedMs = 0;
+	uint32_t starterPrewarmLoaded = 0;
+	uint32_t starterPrewarmTotal = 0;
+	bool starterPrewarmDone = false;
+
 	unordered_map<const Sprite *, uint64_t> lruLandscapes;
 	unordered_map<const Sprite *, uint64_t> lruThumbnails;
 	unordered_map<const Sprite *, uint64_t> lruStellarObjects;
@@ -708,7 +751,7 @@ void SpriteLoadManager::EnqueueDeferred(const Sprite *sprite, int priority)
 		deferredPrefetchQueue.emplace_back(sprite, priority);
 }
 
-void SpriteLoadManager::ProcessRemoteCallbacks()
+static void DrainRemoteCallbacks(uint32_t frameBudgetMs, size_t maxItemsPerFrame)
 {
 	{
 		lock_guard lock(remoteReadyMutex);
@@ -722,10 +765,6 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 	if(remotePendingProcess.empty() && deferredPrefetchQueue.empty())
 		return;
 
-	// Time-slice decoding + Mask::Create + GPU upload to <= 4ms & <= 1 item per frame
-	// (always processing at least 1 item to prevent starvation).
-	constexpr uint32_t FRAME_BUDGET_MS = 4;
-	constexpr size_t MAX_ITEMS_PER_FRAME = 1;
 	constexpr size_t MAX_PREFETCH_ENQUEUE_PER_FRAME = 2;
 	const uint32_t t0 = SDL_GetTicks();
 	size_t processed = 0;
@@ -739,7 +778,7 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 		deferredPrefetchSet.erase(sp);
 		if(sp && !sp->IsLoaded())
 		{
-			RequestRemoteSprite(sp, prio);
+			SpriteLoadManager::RequestRemoteSprite(sp, prio);
 			++enqueued;
 		}
 	}
@@ -747,7 +786,7 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 	vector<string> unlinkPaths;
 	while(!remotePendingProcess.empty())
 	{
-		if(processed >= MAX_ITEMS_PER_FRAME || (processed > 0 && (SDL_GetTicks() - t0) >= FRAME_BUDGET_MS))
+		if(processed >= maxItemsPerFrame || (processed > 0 && (SDL_GetTicks() - t0) >= frameBudgetMs))
 			break;
 		auto [relPath, ok] = std::move(remotePendingProcess.front());
 		remotePendingProcess.pop_front();
@@ -837,6 +876,88 @@ void SpriteLoadManager::ProcessRemoteCallbacks()
 
 
 
+void SpriteLoadManager::ProcessRemoteCallbacks()
+{
+	// Time-slice decoding + Mask::Create + GPU upload to <= 4ms & <= 1 item per frame during gameplay.
+	DrainRemoteCallbacks(4, 1);
+}
+
+
+
+void SpriteLoadManager::BeginStarterPrewarm()
+{
+	starterPrewarmList.clear();
+	starterPrewarmStartMs = SDL_GetTicks();
+	starterPrewarmElapsedMs = 0;
+	starterPrewarmLoaded = 0;
+	starterPrewarmDone = false;
+
+	for(const char *name : STARTER_PREWARM_SPRITES)
+	{
+		const Sprite *sp = SpriteSet::Get(name);
+		if(!sp)
+			continue;
+		if(!sp->IsLoaded() && !deferred.contains(sp))
+			continue;
+		starterPrewarmList.push_back(sp);
+		if(!sp->IsLoaded())
+			RequestRemoteSprite(sp, 0);
+	}
+	starterPrewarmTotal = static_cast<uint32_t>(starterPrewarmList.size());
+	if(starterPrewarmTotal == 0)
+		starterPrewarmDone = true;
+}
+
+
+
+bool SpriteLoadManager::StepStarterPrewarm(uint32_t frameBudgetMs)
+{
+	if(starterPrewarmDone)
+		return true;
+
+	DrainRemoteCallbacks(frameBudgetMs, 4);
+
+	uint32_t loaded = 0;
+	uint32_t resolved = 0;
+	for(const Sprite *sp : starterPrewarmList)
+	{
+		if(!sp)
+		{
+			++resolved;
+			continue;
+		}
+		if(sp->IsLoaded())
+		{
+			++loaded;
+			++resolved;
+		}
+		else if(remoteFailedAt.contains(sp))
+		{
+			++resolved;
+		}
+	}
+	starterPrewarmLoaded = loaded;
+	starterPrewarmElapsedMs = SDL_GetTicks() - starterPrewarmStartMs;
+
+	if(resolved >= starterPrewarmTotal || starterPrewarmElapsedMs >= STARTER_PREWARM_TIMEOUT_MS)
+	{
+		starterPrewarmDone = true;
+		return true;
+	}
+	return false;
+}
+
+
+
+void SpriteLoadManager::GetStarterPrewarmStats(uint32_t &loadedOut, uint32_t &totalOut, uint32_t &elapsedMsOut)
+{
+	loadedOut = starterPrewarmLoaded;
+	totalOut = starterPrewarmTotal;
+	elapsedMsOut = starterPrewarmElapsedMs;
+}
+
+
+
 extern "C" EMSCRIPTEN_KEEPALIVE void esLogBootPerfWindow(uint32_t fontPrewarmMs)
 {
 	if(bootPerfSummaryEmitted)
@@ -850,8 +971,10 @@ extern "C" EMSCRIPTEN_KEEPALIVE void esLogBootPerfWindow(uint32_t fontPrewarmMs)
 			+ ' decodeMask=' + $1 + 'ms'
 			+ ' gpuUpload=' + $2 + 'ms'
 			+ ' fontPrewarm=' + $3 + 'ms'
+			+ ' starterPrewarm=' + $6 + 'ms(' + $7 + '/' + $8 + ')'
 			+ ' lazyGlyph=' + $4 + 'ms(' + $5 + 'ch)');
-	}, bootPerfSpriteCount, bootPerfDecodeMaskMs, bootPerfUploadMs, fontPrewarmMs, lazyMs, lazyCount);
+	}, bootPerfSpriteCount, bootPerfDecodeMaskMs, bootPerfUploadMs, fontPrewarmMs, lazyMs, lazyCount,
+		starterPrewarmElapsedMs, starterPrewarmLoaded, starterPrewarmTotal);
 }
 
 

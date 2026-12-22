@@ -489,6 +489,28 @@ def capture_viewport(p, server_url: str, vp: dict[str, Any], save_text: str, sho
         print(f"  [{vp_name}] {view_name:22s} top={audit.get('topPanel','?'):20s} btns={len(filter_top_panel_items(audit)[0]):2d} issues={len(view_issues)}")
         return audit
 
+    def dismiss_dialogs(max_tries: int = 8) -> int:
+        dismissed = 0
+        for _ in range(max_tries):
+            a = dump_audit(page)
+            if a.get("topPanel") != "DialogPanel":
+                break
+            btns = [b for b in a.get("buttons", []) if b.get("panel") == "DialogPanel"]
+            ok_btn = next(
+                (b for b in btns if any(k in b.get("label", "") for k in ("确定", "确认", "OK", "Confirm", "好"))),
+                btns[-1] if btns else None,
+            )
+            if ok_btn and "viewport" in a:
+                v = a["viewport"]
+                cx_px = (ok_btn["boxRect"]["cx"] - v["uiLeft"]) * vp["w"] / v["uiW"]
+                cy_px = (ok_btn["boxRect"]["cy"] - v["uiTop"]) * vp["h"] / v["uiH"]
+                page.mouse.click(cx_px, cy_px)
+                page.wait_for_timeout(400)
+            else:
+                wvs.press_key(page, "Enter", 400)
+            dismissed += 1
+        return dismissed
+
     try:
         print(f"\n=== Auditing viewport {vp_name} (safe L={vp['safeLeft']} R={vp['safeRight']} B={vp['safeBottom']} cap={vp['capsuleAvoidTop']}) ===")
         page.goto(server_url + "?touch=1&mock_ad=1", wait_until="domcontentloaded", timeout=60000)
@@ -660,20 +682,55 @@ def capture_viewport(p, server_url: str, vp: dict[str, Any], save_text: str, sho
         # 19: LogbookPanel
         wvs.press_key(page, "l", 1100)
         record("19_logbook", settle_ms=500)
-        wvs.press_key(page, "d", 700)
-        wvs.press_key(page, "d", 700)
-
-        # 20: Space HUD
-        wvs.press_key(page, "d", 2200)
+        # Close LogbookPanel -> PlayerInfoPanel -> PlanetPanel deterministically.
         for _ in range(4):
-            if dump_audit(page).get("topPanel") == "DialogPanel":
-                wvs.press_key(page, "Enter", 350)
-        wvs.press_key(page, "n", 500)
-        record("20_space_hud", settle_ms=500)
+            top = dump_audit(page).get("topPanel", "")
+            if top in ("LogbookPanel", "PlayerInfoPanel"):
+                wvs.press_key(page, "d", 650)
+            else:
+                break
+        dismiss_dialogs(6)
 
-        # 21: MessageLogPanel
+        # 20: Space HUD (depart planet from PlanetPanel or any planet subpanel, then dismiss ALL dialogs)
+        a_before_dep = dump_audit(page)
+        depart_btn = next(
+            (b for b in a_before_dep.get("buttons", []) if any(k in b.get("label", "") for k in ("离港", "Depart"))),
+            None,
+        )
+        if depart_btn and "viewport" in a_before_dep:
+            v = a_before_dep["viewport"]
+            cx_px = (depart_btn["boxRect"]["cx"] - v["uiLeft"]) * vp["w"] / v["uiW"]
+            cy_px = (depart_btn["boxRect"]["cy"] - v["uiTop"]) * vp["h"] / v["uiH"]
+            page.mouse.click(cx_px, cy_px)
+        else:
+            wvs.press_key(page, "d", 500)
+        # Wait for takeoff transition and any delayed first-flight help DialogPanel,
+        # dismissing until topPanel settles on MainPanel cleanly.
+        page.wait_for_timeout(2400)
+        for _ in range(10):
+            dismiss_dialogs(6)
+            page.wait_for_timeout(550)
+            if dump_audit(page).get("topPanel") != "DialogPanel":
+                break
+        hud_audit = record("20_space_hud", settle_ms=400)
+        if hud_audit.get("topPanel") not in ("", "MainPanel"):
+            all_issues.append({
+                "viewport": vp_name,
+                "view": "20_space_hud",
+                "rule": "wrong_top_panel",
+                "detail": f"Expected space HUD (MainPanel/empty), got {hud_audit.get('topPanel')}",
+            })
+
+        # 21: MessageLogPanel (open via '/' only after confirming we're in MainPanel)
         wvs.press_key(page, "/", 900)
-        record("21_message_log", settle_ms=400)
+        msg_audit = record("21_message_log", settle_ms=400)
+        if msg_audit.get("topPanel") != "MessageLogPanel":
+            all_issues.append({
+                "viewport": vp_name,
+                "view": "21_message_log",
+                "rule": "wrong_top_panel",
+                "detail": f"Expected MessageLogPanel, got {msg_audit.get('topPanel')}",
+            })
 
     finally:
         browser.close()

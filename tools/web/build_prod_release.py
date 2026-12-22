@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import json
 import re
 import shutil
@@ -48,6 +49,17 @@ def copy_file(src: Path, dst: Path) -> int:
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(src, dst)
     return dst.stat().st_size
+
+
+def file_sha8(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        while True:
+            chunk = fh.read(1024 * 1024)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()[:8]
 
 
 def copy_if_exists(src: Path, dst: Path) -> int:
@@ -112,8 +124,104 @@ def validate_config(cfg: dict, dry_run: bool) -> dict:
     }
 
 
-def render_nginx_conf(cfg: dict) -> str:
+def render_nginx_conf(cfg: dict, include_web: bool = False) -> str:
     tpl_path = REPO_ROOT / "web" / "minigame" / "deploy" / "nginx_cdn_origin.conf.example"
+    if not include_web:
+        origin_key = cfg.get("originKey", "")
+        if origin_key:
+            auth_block = (
+                f'    set $cdn_origin_key "{origin_key}";\n'
+                "    if ($http_x_cdn_origin_key != $cdn_origin_key) {\n"
+                "        return 403;\n"
+                "    }"
+            )
+        else:
+            auth_block = (
+                "    # X-CDN-Origin-Key check omitted (originKey is empty).\n"
+                "    # Uncomment once CDN injects the matching custom origin header:\n"
+                '    # set $cdn_origin_key "YOUR_STRONG_RANDOM_SECRET";\n'
+                "    # if ($http_x_cdn_origin_key != $cdn_origin_key) {\n"
+                "    #     return 403;\n"
+                "    # }"
+            )
+        return f"""# Single Static Nginx Origin Config for 《沧茫星穹》 (Pure Minigame Static Asset Mode)
+# Architecture: WeChat Minigame + 1 Static Nginx Origin + Fronted CDN (no web app entry).
+# Serves ONLY /core.tar(.br/.gz), /asset_index.json(.gz), and /assets/<sha8>/...
+# Note: Nginx gzip_static / brotli_static / try_files match on $uri (query string ignored),
+# so /core.tar?v=<sha8> and /asset_index.json?v=<sha8> always hit pre-compressed .br/.gz files.
+
+server {{
+    listen 443 ssl http2;
+    server_name {cfg['originServerName']};
+
+    # ssl_certificate     /etc/nginx/ssl/origin.crt;
+    # ssl_certificate_key /etc/nginx/ssl/origin.key;
+
+    root /var/www/endless-sky;
+
+{auth_block}
+
+    # Pre-compressed static serving (.gz / .br built during release packaging).
+    gzip_static on;
+    gzip_vary on;
+    # Requires ngx_brotli module (if origin Nginx lacks ngx_brotli, comment out brotli_static and keep gzip_static on;):
+    brotli_static on;
+
+    # Security headers for static origin.
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # Minimal MIME types for minigame static asset pool.
+    types {{
+        application/json json;
+        application/x-tar tar;
+        font/otf otf;
+        image/png png;
+        image/jpeg jpg jpeg;
+        image/webp webp;
+        audio/mpeg mp3;
+        audio/ogg ogg;
+        audio/wav wav;
+    }}
+
+    # Content-hashed immutable sprites & audio (supports HTTP Range 206 + CORS).
+    location /assets/ {{
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Access-Control-Allow-Methods "GET, HEAD, OPTIONS" always;
+        add_header Access-Control-Allow-Headers "Range, Origin, Accept" always;
+        add_header Access-Control-Expose-Headers "Content-Length, Content-Range, Accept-Ranges" always;
+
+        if ($request_method = OPTIONS) {{
+            return 204;
+        }}
+
+        try_files $uri =404;
+    }}
+
+    # Manifest index (supports ?v=<sha8>; Nginx matches asset_index.json.gz on $uri).
+    location = /asset_index.json {{
+        add_header Cache-Control "public, max-age=60, must-revalidate" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Access-Control-Expose-Headers "Content-Length, Content-Encoding" always;
+        try_files $uri =404;
+    }}
+
+    # Solid Core startup package (supports ?v=<sha8>; Nginx matches core.tar.br/.gz on $uri).
+    location = /core.tar {{
+        add_header Cache-Control "public, max-age=300, must-revalidate" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Access-Control-Expose-Headers "Content-Length, Content-Encoding" always;
+        try_files $uri =404;
+    }}
+
+    # Static-only minigame origin: reject everything else.
+    location / {{
+        return 404;
+    }}
+}}
+"""
+
     tpl = tpl_path.read_text(encoding="utf-8")
     tpl = re.sub(
         r"server_name\s+[^;]+;",
@@ -159,43 +267,44 @@ def render_nginx_conf(cfg: dict) -> str:
     return tpl
 
 
-def build_site_dist(web_dir: Path, bundle_dir: Path, out_dir: Path, cfg: dict) -> dict:
+def build_site_dist(web_dir: Path, bundle_dir: Path, out_dir: Path, cfg: dict, include_web: bool = False) -> dict:
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Web build entry (index.html + endless-sky-web.* + compressed variants).
-    html_src = web_dir / "endless-sky-web.html"
-    if not html_src.is_file():
-        html_src = web_dir / "index.html"
-    copy_file(html_src, out_dir / "index.html")
-    ensure_gz(out_dir / "index.html", out_dir / "index.html.gz")
+    if include_web:
+        # 1. Optional Web build entry (index.html + endless-sky-web.* + compressed variants).
+        html_src = web_dir / "endless-sky-web.html"
+        if not html_src.is_file():
+            html_src = web_dir / "index.html"
+        copy_file(html_src, out_dir / "index.html")
+        ensure_gz(out_dir / "index.html", out_dir / "index.html.gz")
 
-    for name in (
-        "endless-sky-web.js",
-        "endless-sky-web.js.gz",
-        "endless-sky-web.js.br",
-        "endless-sky-web.wasm",
-        "endless-sky-web.wasm.gz",
-        "endless-sky-web.wasm.br",
-        "endless-sky-web.data",
-        "endless-sky-web.data.gz",
-        "endless-sky-web.data.br",
-    ):
-        copy_if_exists(web_dir / name, out_dir / name)
+        for name in (
+            "endless-sky-web.js",
+            "endless-sky-web.js.gz",
+            "endless-sky-web.js.br",
+            "endless-sky-web.wasm",
+            "endless-sky-web.wasm.gz",
+            "endless-sky-web.wasm.br",
+            "endless-sky-web.data",
+            "endless-sky-web.data.gz",
+            "endless-sky-web.data.br",
+        ):
+            copy_if_exists(web_dir / name, out_dir / name)
 
-    # Ensure .gz exists for js/wasm if not pre-generated.
-    for base in ("endless-sky-web.js", "endless-sky-web.wasm"):
-        if (out_dir / base).is_file() and not (out_dir / f"{base}.gz").is_file():
-            ensure_gz(out_dir / base, out_dir / f"{base}.gz")
+        # Ensure .gz exists for js/wasm if not pre-generated.
+        for base in ("endless-sky-web.js", "endless-sky-web.wasm"):
+            if (out_dir / base).is_file() and not (out_dir / f"{base}.gz").is_file():
+                ensure_gz(out_dir / base, out_dir / f"{base}.gz")
 
-    # 2. Web JS bridges & shared platform_bridge.js.
-    for js_name in ("cdn_loader.js", "platform_input.js", "audio_bridge.js"):
-        copy_file(REPO_ROOT / "web" / "js" / js_name, out_dir / "js" / js_name)
-    copy_file(
-        REPO_ROOT / "web" / "minigame" / "shared" / "platform_bridge.js",
-        out_dir / "minigame" / "shared" / "platform_bridge.js",
-    )
+        # 2. Web JS bridges & shared platform_bridge.js.
+        for js_name in ("cdn_loader.js", "platform_input.js", "audio_bridge.js"):
+            copy_file(REPO_ROOT / "web" / "js" / js_name, out_dir / "js" / js_name)
+        copy_file(
+            REPO_ROOT / "web" / "minigame" / "shared" / "platform_bridge.js",
+            out_dir / "minigame" / "shared" / "platform_bridge.js",
+        )
 
     # 3. Shared asset pool (core.tar/.gz/.br, asset_index.json/.gz, assets/<sha8>/...).
     # Prefer core.tar(.gz/.br), fall back to core.pack(.gz/.br) if present.
@@ -237,24 +346,38 @@ def build_site_dist(web_dir: Path, bundle_dir: Path, out_dir: Path, cfg: dict) -
         raise FileNotFoundError(f"Missing assets directory in {bundle_dir} (or cdn_assets/assets)")
     shutil.copytree(assets_src, out_dir / "assets")
 
+    core_tar_out = out_dir / "core.tar"
+    core_sha8 = file_sha8(core_tar_out)
+    asset_idx_out = out_dir / "asset_index.json"
+    asset_idx_sha8 = file_sha8(asset_idx_out)
+
     # 4. Rendered nginx_site.conf ready for deployment.
-    nginx_conf = render_nginx_conf(cfg)
+    nginx_conf = render_nginx_conf(cfg, include_web=include_web)
     (out_dir / "nginx_site.conf").write_text(nginx_conf, encoding="utf-8")
 
     # Guard against accidental example.com leak in nginx_site.conf.
     if "example.com" in nginx_conf:
         raise RuntimeError("Rendered nginx_site.conf still contains example.com!")
 
+    # Guard against web files leaking into pure-minigame site_dist.
+    if not include_web:
+        for forbidden in ("index.html", "endless-sky-web.js", "endless-sky-web.wasm", "endless-sky-web.data", "js", "minigame"):
+            if (out_dir / forbidden).exists():
+                raise RuntimeError(f"Pure-minigame site_dist must not contain {forbidden}!")
+
     files_count, total_bytes = dir_stats(out_dir)
     assets_count, assets_bytes = dir_stats(out_dir / "assets")
     return {
         "path": str(out_dir),
+        "include_web": include_web,
         "total_files": files_count,
         "total_bytes": total_bytes,
         "assets_files": assets_count,
         "assets_bytes": assets_bytes,
-        "core_tar_bytes": (out_dir / "core.tar").stat().st_size,
+        "core_tar_bytes": core_tar_out.stat().st_size,
         "core_tar_br_bytes": core_br_bytes,
+        "core_tar_sha8": core_sha8,
+        "asset_index_sha8": asset_idx_sha8,
         "sounds_total": len(sounds),
         "sounds_mp3": mp3_count,
         "sounds_wav": wav_count,
@@ -285,15 +408,16 @@ def build_wechat_release(wasm_dir: Path, out_dir: Path, cfg: dict) -> dict:
     for src, dst in files_to_copy:
         copy_file(src, dst)
 
-    # Inject production CONFIG into output game.js ONLY.
+    # Inject production CONFIG (including ?v=<sha8> cache-busting query) into output game.js ONLY.
     game_js_out = out_dir / "game.js"
     txt = game_js_out.read_text(encoding="utf-8")
     txt, n1 = re.subn(r'cdnBaseUrl:\s*"[^"]*"', f'cdnBaseUrl: "{cfg["cdnBaseUrl"]}"', txt, count=1)
     txt, n2 = re.subn(r'coreTarUrl:\s*"[^"]*"', f'coreTarUrl: "{cfg["coreTarUrl"]}"', txt, count=1)
+    txt, n3 = re.subn(r'assetIndexUrl:\s*"[^"]*"', f'assetIndexUrl: "{cfg["assetIndexUrl"]}"', txt, count=1)
     ad_json = json.dumps(cfg["adUnitIds"], ensure_ascii=False, indent=4).replace("\n", "\n  ")
-    txt, n3 = re.subn(r"adUnitIds:\s*\{[^}]*\}", f"adUnitIds: {ad_json}", txt, count=1)
-    if n1 == 0 or n2 == 0 or n3 == 0:
-        raise RuntimeError(f"Failed to patch game.js CONFIG (n1={n1}, n2={n2}, n3={n3})")
+    txt, n4 = re.subn(r"adUnitIds:\s*\{[^}]*\}", f"adUnitIds: {ad_json}", txt, count=1)
+    if n1 == 0 or n2 == 0 or n3 == 0 or n4 == 0:
+        raise RuntimeError(f"Failed to patch game.js CONFIG (n1={n1}, n2={n2}, n3={n3}, n4={n4})")
     game_js_out.write_text(txt, encoding="utf-8")
 
     # Inject appid + urlCheck: true into project.config.json ONLY.
@@ -340,6 +464,8 @@ def build_wechat_release(wasm_dir: Path, out_dir: Path, cfg: dict) -> dict:
         "total_bytes": total_bytes,
         "urlCheck": proj_cfg["setting"]["urlCheck"],
         "appid": proj_cfg["appid"],
+        "coreTarUrl": cfg["coreTarUrl"],
+        "assetIndexUrl": cfg["assetIndexUrl"],
     }
 
 
@@ -347,6 +473,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build single-origin production release bundles")
     parser.add_argument("--config", type=Path, default=None, help="Path to deploy_config.local.json")
     parser.add_argument("--dry-run", action="store_true", help="Use safe placeholder config (no real secrets required)")
+    parser.add_argument("--include-web", action="store_true", help="Include Web browser entry (index.html, wasm, js/) in site_dist/")
     parser.add_argument("--web-dir", type=Path, default=Path.home() / "es_build" / "web-build")
     parser.add_argument("--wechat-wasm-dir", type=Path, default=Path.home() / "es_build" / "wechat-build")
     parser.add_argument("--bundle-dir", type=Path, default=Path.home() / "es_build" / "web_dist")
@@ -379,8 +506,10 @@ def main() -> int:
     site_out = args.site_out.expanduser().resolve()
     wechat_out = args.wechat_out.expanduser().resolve()
 
-    print(f"[prod_release] mode={'DRY_RUN' if dry_run else 'PROD'} cdn={cfg['cdnBaseUrl']}")
-    site_stats = build_site_dist(web_dir, bundle_dir, site_out, cfg)
+    print(f"[prod_release] mode={'DRY_RUN' if dry_run else 'PROD'} include_web={args.include_web} cdn={cfg['cdnBaseUrl']}")
+    site_stats = build_site_dist(web_dir, bundle_dir, site_out, cfg, include_web=bool(args.include_web))
+    cfg["coreTarUrl"] = f"{cfg['cdnBaseUrl']}/core.tar?v={site_stats['core_tar_sha8']}"
+    cfg["assetIndexUrl"] = f"{cfg['cdnBaseUrl']}/asset_index.json?v={site_stats['asset_index_sha8']}"
     wechat_stats = build_wechat_release(wasm_dir, wechat_out, cfg)
 
     mirrored_to = ""

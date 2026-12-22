@@ -17,11 +17,23 @@ Verifies main package size <= 2 MB and zero '../' require() paths.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
 import sys
 from pathlib import Path
+
+
+def file_sha8(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        while True:
+            chunk = fh.read(1024 * 1024)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()[:8]
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MAIN_PKG_LIMIT_BYTES = 2 * 1024 * 1024
@@ -50,7 +62,13 @@ def main() -> int:
         help="Output WeChat minigame project directory",
     )
     parser.add_argument("--clean", action="store_true", help="Remove existing output directory first")
-    parser.add_argument("--cdn-base", default="", help="Override cdnBaseUrl/coreTarUrl in output game.js only (never modifies repo source)")
+    parser.add_argument(
+        "--bundle-dir",
+        type=Path,
+        default=Path.home() / "es_build" / "web_dist",
+        help="Bundle directory containing core.tar and asset_index.json for ?v=<sha8> cache-busting",
+    )
+    parser.add_argument("--cdn-base", default="", help="Override cdnBaseUrl/coreTarUrl/assetIndexUrl in output game.js only (never modifies repo source)")
     parser.add_argument("--appid", default="", help="Override appid in output project.config.json only (never modifies repo source)")
     args = parser.parse_args()
 
@@ -87,28 +105,53 @@ def main() -> int:
         total_bytes += size
         print(f"  + {dst.relative_to(out_dir).as_posix():<36} {size:>10,} B")
 
-    # Inject optional dev/prod overrides into output directory ONLY (never pollute repo).
+    # Compute optional ?v=<sha8> hashes from bundle_dir (core.tar & asset_index.json).
+    bundle_dir = args.bundle_dir.expanduser().resolve()
+    core_sha8 = ""
+    for cand in (bundle_dir / "core.tar", bundle_dir / "core.pack"):
+        if cand.is_file():
+            core_sha8 = file_sha8(cand)
+            break
+    idx_sha8 = ""
+    for cand in (bundle_dir / "asset_index.json", bundle_dir / "cdn_assets" / "asset_index.json", bundle_dir / "core" / "asset_index.json"):
+        if cand.is_file():
+            idx_sha8 = file_sha8(cand)
+            break
+
+    # Inject optional dev/prod overrides & ?v=<sha8> into output directory ONLY (never pollute repo).
+    game_js_out = out_dir / "game.js"
+    orig_txt = game_js_out.read_text(encoding="utf-8")
+    txt_new = orig_txt
     if args.cdn_base:
         base = args.cdn_base.rstrip("/")
-        game_js_out = out_dir / "game.js"
-        txt = game_js_out.read_text(encoding="utf-8")
-        txt_new, n1 = re.subn(
-            r'cdnBaseUrl:\s*"[^"]*"',
-            f'cdnBaseUrl: "{base}"',
-            txt,
-            count=1,
-        )
-        txt_new, n2 = re.subn(
-            r'coreTarUrl:\s*"[^"]*"',
-            f'coreTarUrl: "{base}/core.tar"',
-            txt_new,
-            count=1,
-        )
-        if n1 == 0 or n2 == 0:
-            raise RuntimeError(f"Failed to patch cdnBaseUrl/coreTarUrl in {game_js_out} (n1={n1}, n2={n2})")
+        core_url = f"{base}/core.tar?v={core_sha8}" if core_sha8 else f"{base}/core.tar"
+        idx_url = f"{base}/asset_index.json?v={idx_sha8}" if idx_sha8 else f"{base}/asset_index.json"
+        txt_new, n1 = re.subn(r'cdnBaseUrl:\s*"[^"]*"', f'cdnBaseUrl: "{base}"', txt_new, count=1)
+        txt_new, n2 = re.subn(r'coreTarUrl:\s*"[^"]*"', f'coreTarUrl: "{core_url}"', txt_new, count=1)
+        txt_new, n3 = re.subn(r'assetIndexUrl:\s*"[^"]*"', f'assetIndexUrl: "{idx_url}"', txt_new, count=1)
+        if n1 == 0 or n2 == 0 or n3 == 0:
+            raise RuntimeError(f"Failed to patch URLs in {game_js_out} (n1={n1}, n2={n2}, n3={n3})")
+        print(f"[wechat_pkg] injected cdnBaseUrl={base} coreTarUrl={core_url} assetIndexUrl={idx_url}")
+    elif core_sha8 or idx_sha8:
+        if core_sha8:
+            txt_new = re.sub(
+                r'(coreTarUrl:\s*"[^"?]+)(?:\?[^"]*)?(")',
+                rf'\g<1>?v={core_sha8}\g<2>',
+                txt_new,
+                count=1,
+            )
+        if idx_sha8:
+            txt_new = re.sub(
+                r'(assetIndexUrl:\s*"[^"?]+)(?:\?[^"]*)?(")',
+                rf'\g<1>?v={idx_sha8}\g<2>',
+                txt_new,
+                count=1,
+            )
+        print(f"[wechat_pkg] injected cache-busting hashes core=?v={core_sha8 or 'none'} index=?v={idx_sha8 or 'none'}")
+
+    if txt_new != orig_txt:
         game_js_out.write_text(txt_new, encoding="utf-8")
-        total_bytes += game_js_out.stat().st_size - len(txt.encode("utf-8"))
-        print(f"[wechat_pkg] injected cdnBaseUrl={base} into output game.js")
+        total_bytes += game_js_out.stat().st_size - len(orig_txt.encode("utf-8"))
 
     if args.appid or (args.cdn_base and ("127.0.0.1" in args.cdn_base or "localhost" in args.cdn_base)):
         cfg_path = out_dir / "project.config.json"

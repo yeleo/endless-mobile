@@ -64,6 +64,11 @@ public:
 	static void RequestRemoteSprite(const Sprite *sprite, int priority = 0);
 	// Drain completed CDN downloads on the main thread and upload them to WebGL2.
 	static void ProcessRemoteCallbacks();
+	// Stage 3 loading-screen prewarm for core flares, starter ships, and Rutilicus bodies.
+	static void BeginStarterPrewarm();
+	// Returns true once all starter sprites are uploaded/resolved or safety timeout elapses.
+	static bool StepStarterPrewarm(uint32_t frameBudgetMs = 6);
+	static void GetStarterPrewarmStats(uint32_t &loadedOut, uint32_t &totalOut, uint32_t &elapsedMsOut);
 	// Prefetch stellar objects and landscapes for the current system and its 1-hop links.
 	// When landedOnly is true, skip fleets, asteroids, and 1-hop neighbors so docking/new-game stays fast.
 	static void PreloadSystemNeighbors(const System *sys, bool landedOnly = false);

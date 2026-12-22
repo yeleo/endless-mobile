@@ -8,6 +8,7 @@ const CONFIG = {
   wasmPath: "wasm/endless-sky-web.wasm.br",
   cdnBaseUrl: "https://cdn.example.com/endless-sky",
   coreTarUrl: "https://cdn.example.com/endless-sky/core.tar",
+  assetIndexUrl: "https://cdn.example.com/endless-sky/asset_index.json",
   // LRU cache cap: Douyin 180 MB / WeChat 512 MB
   maxCacheBytes: bridge.platform === "douyin" ? 180 * 1024 * 1024 : 512 * 1024 * 1024,
   adUnitIds: {},
@@ -17,6 +18,8 @@ const api = bridge.createBridge(CONFIG);
 const g = typeof globalThis !== "undefined" ? globalThis : (typeof GameGlobal !== "undefined" ? GameGlobal : {});
 g.__esMinigameBridge = api;
 g.__ES_CDN_BASE_URL = CONFIG.cdnBaseUrl;
+g.__ES_CORE_TAR_URL = CONFIG.coreTarUrl;
+g.__ES_ASSET_INDEX_URL = CONFIG.assetIndexUrl;
 
 // Initialize cross-platform bridges in the unified global scope.
 require("./js/cdn_loader.js");
@@ -25,36 +28,8 @@ require("./js/audio_bridge.js");
 
 const _now = () => (g.performance && typeof g.performance.now === "function") ? g.performance.now() : Date.now();
 
-// Stage 2 curated prefetch targets (Rutilicus starter core sprites + common UI SFX, <= 2.5 MB).
-const PREFETCH_SPRITES = [
-  "ui/milky way",
-  "ui/orbits and key",
-  "ui/mission",
-  "ui/mission empty",
-  "planet/forest2",
-  "planet/water0",
-  "planet/earth",
-  "star/g0",
-  "star/k0",
-  "ship/star barge",
-  "ship/shuttle",
-  "ship/sparrow",
-  "thumbnail/star barge",
-  "thumbnail/shuttle",
-  "thumbnail/sparrow",
-];
-const PREFETCH_SOUNDS = [
-  "ui/click",
-  "ui/click soft",
-  "ui/buzz soft",
-  "ui/fail",
-  "ui/target",
-  "landing",
-  "takeoff",
-  "blaster",
-  "hyperdrive",
-];
-const PREFETCH_MAX_BYTES = 2.5 * 1024 * 1024;
+// Stage 2 first-flight prefetch budget (3.5-4.5 MB target; skipped instantaneously on LRU hit).
+const PREFETCH_MAX_BYTES = 4.2 * 1024 * 1024;
 const PREFETCH_CONCURRENCY = 6;
 
 // Pure WebGL2 + offscreen-2D dark starship splash loader.
@@ -280,11 +255,15 @@ async function fetchAndMountCore(mod, overlay, perf) {
   const tDl0 = _now();
   let bytes = null;
   let coreCached = false;
+  const coreKey = (typeof bridge.extractVersionedCacheKey === "function")
+    ? bridge.extractVersionedCacheKey(CONFIG.coreTarUrl, "core.tar")
+    : "core.tar";
+  perf.coreCacheKey = coreKey;
   if (sdk && api.lru && typeof api.lru.fetch === "function") {
-    const localTar = await api.lru.fetch("core.tar", CONFIG.coreTarUrl, 0, (p) => {
+    const localTar = await api.lru.fetch(coreKey, CONFIG.coreTarUrl, 0, (p) => {
       if (p && p.cached) {
         coreCached = true;
-        overlay.render(0.56, "命中本地缓存，正在校验核心包...", true);
+        overlay.render(0.44, "命中本地缓存，正在校验核心包...", true);
         return;
       }
       const total = p.totalBytesExpectedToWrite || (4.0 * 1024 * 1024);
@@ -292,12 +271,18 @@ async function fetchAndMountCore(mod, overlay, perf) {
       const frac = Math.max(0, Math.min(1, (p.progress || (written / Math.max(1, total)) * 100) / 100));
       const curMb = (written / (1024 * 1024)).toFixed(1);
       const totMb = (total / (1024 * 1024)).toFixed(1);
-      overlay.render(0.05 + frac * 0.53, "正在下载核心资源包 " + curMb + " / " + totMb + " MB (" + Math.round(frac * 100) + "%)", false);
+      overlay.render(0.05 + frac * 0.39, "正在下载核心资源包 " + curMb + " / " + totMb + " MB (" + Math.round(frac * 100) + "%)", false);
     });
+    if (!coreCached && typeof api.lru.prunePrefix === "function") {
+      perf.corePruned = api.lru.prunePrefix("core.tar", coreKey);
+    }
     perf.coreDownloadMs = Math.round(_now() - tDl0);
     perf.coreCached = coreCached;
     bytes = readFileBytes(localTar);
-    if (!bytes) throw new Error("Failed to read cached core.tar: " + localTar);
+    if (!bytes) {
+      if (typeof api.lru.remove === "function") api.lru.remove(coreKey);
+      throw new Error("Failed to read cached core.tar: " + localTar);
+    }
   } else {
     const resp = await fetch(CONFIG.coreTarUrl);
     if (!resp.ok) throw new Error("Failed to fetch core.tar: HTTP " + resp.status);
@@ -305,11 +290,11 @@ async function fetchAndMountCore(mod, overlay, perf) {
     perf.coreDownloadMs = Math.round(_now() - tDl0);
   }
   perf.coreBytes = bytes.byteLength || 0;
-  overlay.render(0.60, "正在解包星图与界面数据...", true);
+  overlay.render(0.46, "正在解包星图与界面数据...", true);
   const tUnpack0 = _now();
   const count = bridge.unpackTarToFs(bytes, mod.FS);
   perf.coreUnpackMs = Math.round(_now() - tUnpack0);
-  overlay.render(0.68, "核心数据就绪（" + count + " 项）", true);
+  overlay.render(0.50, "核心数据就绪（" + count + " 项）", true);
   return count;
 }
 
@@ -319,48 +304,84 @@ async function prefetchStarterAssets(mod, overlay, perf) {
     perf.prefetchMs = 0;
     perf.prefetchCount = 0;
     perf.prefetchCached = 0;
+    perf.prefetchBytes = 0;
     return;
   }
   const t0 = _now();
   let manifest = null;
-  try {
-    const raw = mod.FS.readFile("/asset_index.json", { encoding: "utf8" });
-    manifest = JSON.parse(raw);
-    g.__esCdnLoader.manifest = manifest;
-  } catch (_) {
-    perf.prefetchMs = 0;
-    return;
-  }
-  const sprites = manifest.sprites || {};
-  const sounds = manifest.sounds || {};
-  const targets = [];
-  let totalEst = 0;
-  const pushTarget = (url, size) => {
-    if (!url) return;
-    if (totalEst + (size || 0) > PREFETCH_MAX_BYTES) return;
-    targets.push({ key: url, fullUrl: g.__esCdnLoader.resolveUrl(url), size: size || 0 });
-    totalEst += (size || 0);
-  };
-  for (let i = 0; i < PREFETCH_SPRITES.length; i++) {
-    const entry = sprites[PREFETCH_SPRITES[i]];
-    if (!entry || !entry.frames || !entry.frames.length) continue;
-    const f = entry.frames[0];
-    pushTarget(f.url, f.size || 0);
-  }
-  for (let i = 0; i < PREFETCH_SOUNDS.length; i++) {
-    const url = sounds[PREFETCH_SOUNDS[i]];
-    if (url) pushTarget(url, 32768);
+
+  // Versioned asset_index.json check (if ?v=<sha8> is injected, fetch & prune old cached indexes).
+  if (CONFIG.assetIndexUrl && CONFIG.assetIndexUrl.indexOf("?v=") !== -1) {
+    const idxKey = (typeof bridge.extractVersionedCacheKey === "function")
+      ? bridge.extractVersionedCacheKey(CONFIG.assetIndexUrl, "asset_index.json")
+      : "asset_index.json";
+    perf.assetIndexCacheKey = idxKey;
+    try {
+      const idxCachedBefore = Boolean(api.lru.get && api.lru.get(idxKey));
+      const localIdx = await api.lru.fetch(idxKey, CONFIG.assetIndexUrl, 0);
+      if (!idxCachedBefore && typeof api.lru.prunePrefix === "function") {
+        perf.assetIndexPruned = api.lru.prunePrefix("asset_index.json", idxKey);
+      }
+      const idxBytes = readFileBytes(localIdx);
+      if (idxBytes) {
+        const dec = typeof TextDecoder !== "undefined" ? new TextDecoder("utf-8") : null;
+        const text = dec ? dec.decode(new Uint8Array(idxBytes)) : String.fromCharCode.apply(null, new Uint8Array(idxBytes));
+        manifest = JSON.parse(text);
+        if (mod && mod.FS) {
+          mod.FS.writeFile("/asset_index.json", new Uint8Array(idxBytes));
+        }
+        g.__esCdnLoader.manifest = manifest;
+      }
+    } catch (_) {
+      // Fall back to /asset_index.json bundled inside core.tar.
+    }
   }
 
-  let done = 0;
-  let cachedHits = 0;
-  let idx = 0;
+  if (!manifest) {
+    try {
+      const raw = mod.FS.readFile("/asset_index.json", { encoding: "utf8" });
+      manifest = JSON.parse(raw);
+      g.__esCdnLoader.manifest = manifest;
+    } catch (_) {
+      perf.prefetchMs = 0;
+      return;
+    }
+  }
+
+  const plan = (typeof g.__esCdnLoader.collectStarterPrefetchPlan === "function")
+    ? g.__esCdnLoader.collectStarterPrefetchPlan(manifest, PREFETCH_MAX_BYTES)
+    : { targets: [], totalBytes: 0, skipped: 0 };
+  const targets = plan.targets;
   const total = targets.length;
+  perf.prefetchPlannedBytes = plan.totalBytes || 0;
+  perf.prefetchSkipped = plan.skipped || 0;
   if (!total) {
     perf.prefetchMs = 0;
     return;
   }
 
+  let done = 0;
+  let cachedHits = 0;
+  let downloadedBytes = 0;
+  let idx = 0;
+  const totalMb = ((plan.totalBytes || 0) / (1024 * 1024)).toFixed(2);
+
+  // Fast check: if 100% already in LRU, advance instantaneously with 0 network tasks.
+  let missingCount = 0;
+  for (let i = 0; i < total; i++) {
+    if (api.lru.get && api.lru.get(targets[i].key)) cachedHits++;
+    else missingCount++;
+  }
+  if (missingCount === 0) {
+    perf.prefetchMs = Math.round(_now() - t0);
+    perf.prefetchCount = total;
+    perf.prefetchCached = cachedHits;
+    perf.prefetchBytes = 0;
+    overlay.render(0.85, "命中首航缓存（" + total + " 项）", true);
+    return;
+  }
+
+  cachedHits = 0;
   const worker = async () => {
     while (idx < total) {
       const cur = targets[idx++];
@@ -369,11 +390,13 @@ async function prefetchStarterAssets(mod, overlay, perf) {
           cachedHits++;
         } else {
           await api.lru.fetch(cur.key, cur.fullUrl, cur.size);
+          downloadedBytes += cur.size || 0;
         }
       } catch (_) {}
       done++;
       const frac = done / total;
-      overlay.render(0.68 + frac * 0.20, "正在预热起始星系资源 (" + done + "/" + total + ")", false);
+      const curMb = (downloadedBytes / (1024 * 1024)).toFixed(2);
+      overlay.render(0.50 + frac * 0.35, "正在预热首航资源 " + done + "/" + total + " (" + curMb + "/" + totalMb + " MB)", false);
     }
   };
 
@@ -385,6 +408,7 @@ async function prefetchStarterAssets(mod, overlay, perf) {
   perf.prefetchMs = Math.round(_now() - t0);
   perf.prefetchCount = total;
   perf.prefetchCached = cachedHits;
+  perf.prefetchBytes = downloadedBytes;
 }
 
 async function boot() {
@@ -478,8 +502,8 @@ async function boot() {
     });
   }
 
-  // Stage 3: Hand off clean WebGL2 context to C++ engine (GameLoadingPanel prewarms CJK glyphs).
-  overlay.render(0.92, "正在启动星舰引擎与字形图集...", true);
+  // Stage 3: Hand off clean WebGL2 context to C++ engine (GameLoadingPanel prewarms CJK glyphs & core sprites).
+  overlay.render(0.85, "正在启动星舰引擎与尾焰预热...", true);
   overlay.dispose();
 
   const tMain0 = _now();
@@ -490,9 +514,9 @@ async function boot() {
   console.log(
     "[ES-BootPerf] js"
     + " wasmInit=" + perf.wasmInitMs + "ms"
-    + " coreDl=" + perf.coreDownloadMs + "ms(" + (perf.coreCached ? "hit" : (perf.coreBytes / 1048576).toFixed(2) + "MB") + ")"
+    + " coreDl=" + perf.coreDownloadMs + "ms(" + (perf.coreCached ? "hit" : (perf.coreBytes / 1048576).toFixed(2) + "MB") + ",key=" + (perf.coreCacheKey || "core.tar") + ",pruned=" + (perf.corePruned || 0) + ")"
     + " unpack=" + perf.coreUnpackMs + "ms"
-    + " prefetch=" + perf.prefetchMs + "ms(" + perf.prefetchCached + "/" + perf.prefetchCount + "hit)"
+    + " prefetch=" + perf.prefetchMs + "ms(" + perf.prefetchCached + "/" + perf.prefetchCount + "hit," + ((perf.prefetchBytes || 0) / 1048576).toFixed(2) + "MB/" + ((perf.prefetchPlannedBytes || 0) / 1048576).toFixed(2) + "MB)"
     + " saves=" + perf.hydrateSavesMs + "ms"
     + " callMain=" + perf.callMainMs + "ms"
     + " total=" + perf.totalBootMs + "ms"

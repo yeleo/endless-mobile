@@ -29,6 +29,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "PilotProfile.h"
 #include "PlayerInfo.h"
 #include "Point.h"
+#include "image/SpriteLoadManager.h"
 #include "image/SpriteSet.h"
 #include "shader/StarField.h"
 #include "TaskQueue.h"
@@ -64,35 +65,88 @@ GameLoadingPanel::GameLoadingPanel(PlayerInfo &player, TaskQueue &queue, const C
 
 void GameLoadingPanel::Step()
 {
+#ifdef __EMSCRIPTEN__
+	progress = 0.85 * GameData::GetProgress();
+#else
 	progress = GameData::GetProgress();
+#endif
 
 	queue.ProcessSyncTasks();
 	if(GameData::IsLoaded())
 	{
 #ifdef __EMSCRIPTEN__
-		const uint32_t tPre0 = SDL_GetTicks();
-		FontSet::Get(14).PrewarmGlyphs(PREWARM_CJK_CHARS);
-		FontSet::Get(18).PrewarmGlyphs(PREWARM_CJK_CHARS);
-		const uint32_t fontPrewarmMs = SDL_GetTicks() - tPre0;
-		EM_ASM({
-			var g = (typeof globalThis !== 'undefined') ? globalThis
-				: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
-			if (g && typeof g.__esBootComplete === 'function') g.__esBootComplete();
-			if (g && g.__esBootPerf) g.__esBootPerf.fontPrewarmMs = $0;
-			console.log('[ES-BootPerf] fontPrewarm=' + $0 + 'ms (sizes 14/18)');
-			if (g && typeof setTimeout === 'function' && !g.__esBootPerfTimerSet) {
-				g.__esBootPerfTimerSet = true;
-				setTimeout(function () {
-					var mod = g.Module || (typeof Module !== 'undefined' ? Module : null);
-					if (mod && typeof mod.ccall === 'function') {
-						try {
-							mod.ccall('esLogBootPerfWindow', null, ['number'], [$0]);
-						} catch (_) {}
-					}
-				}, 15000);
-			}
-		}, fontPrewarmMs);
-#endif
+		if(!prewarmStarted)
+		{
+			prewarmStarted = true;
+			const uint32_t tPre0 = SDL_GetTicks();
+			FontSet::Get(14).PrewarmGlyphs(PREWARM_CJK_CHARS);
+			FontSet::Get(18).PrewarmGlyphs(PREWARM_CJK_CHARS);
+			fontPrewarmMs = SDL_GetTicks() - tPre0;
+
+			// Finish loading game data before querying starter sprites for GPU prewarm.
+			SpriteSet::CheckReferences();
+			Audio::CheckReferences();
+			GameData::FinishLoading();
+
+			PilotProfile::LoadProfiles();
+			player.LoadRecent();
+			GameData::GetMaskManager().ScaleMasks();
+
+			SpriteLoadManager::BeginStarterPrewarm();
+			progress = 0.85;
+			EM_ASM({
+				var g = (typeof globalThis !== 'undefined') ? globalThis
+					: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && typeof g.__esBootProgress === 'function')
+					g.__esBootProgress(0.85, '正在预热尾焰与起始舰船...');
+			});
+			return;
+		}
+		if(!prewarmFinished)
+		{
+			const bool done = SpriteLoadManager::StepStarterPrewarm(6);
+			uint32_t spLoaded = 0, spTotal = 0, spMs = 0;
+			SpriteLoadManager::GetStarterPrewarmStats(spLoaded, spTotal, spMs);
+			const double preFrac = spTotal > 0 ? static_cast<double>(spLoaded) / spTotal : 1.0;
+			progress = 0.85 + 0.15 * preFrac;
+			EM_ASM({
+				var g = (typeof globalThis !== 'undefined') ? globalThis
+					: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && typeof g.__esBootProgress === 'function')
+					g.__esBootProgress($0, '正在预热尾焰与起始舰船 (' + $1 + '/' + $2 + ')');
+			}, progress, spLoaded, spTotal);
+			if(!done)
+				return;
+
+			prewarmFinished = true;
+			progress = 1.0;
+			EM_ASM({
+				var g = (typeof globalThis !== 'undefined') ? globalThis
+					: ((typeof GameGlobal !== 'undefined') ? GameGlobal : (typeof window !== 'undefined' ? window : null));
+				if (g && typeof g.__esBootProgress === 'function')
+					g.__esBootProgress(1.0, '就绪');
+				if (g && typeof g.__esBootComplete === 'function') g.__esBootComplete();
+				if (g && g.__esBootPerf) {
+					g.__esBootPerf.fontPrewarmMs = $0;
+					g.__esBootPerf.starterPrewarmMs = $1;
+					g.__esBootPerf.starterPrewarmLoaded = $2;
+					g.__esBootPerf.starterPrewarmTotal = $3;
+				}
+				console.log('[ES-BootPerf] stage3 fontPrewarm=' + $0 + 'ms starterPrewarm=' + $1 + 'ms(' + $2 + '/' + $3 + ')');
+				if (g && typeof setTimeout === 'function' && !g.__esBootPerfTimerSet) {
+					g.__esBootPerfTimerSet = true;
+					setTimeout(function () {
+						var mod = g.Module || (typeof Module !== 'undefined' ? Module : null);
+						if (mod && typeof mod.ccall === 'function') {
+							try {
+								mod.ccall('esLogBootPerfWindow', null, ['number'], [$0]);
+							} catch (_) {}
+						}
+					}, 15000);
+				}
+			}, fontPrewarmMs, spMs, spLoaded, spTotal);
+		}
+#else
 		// Now that we have finished loading all the basic sprites and sounds, we can look for invalid file paths,
 		// e.g. due to capitalization errors or other typos.
 		SpriteSet::CheckReferences();
@@ -106,6 +160,7 @@ void GameLoadingPanel::Step()
 		// All sprites with collision masks should also have their 1x scaled versions, so create
 		// any additional scaled masks from the default one.
 		GameData::GetMaskManager().ScaleMasks();
+#endif
 
 		GetUI().Pop(this);
 		if(conversation.IsEmpty())

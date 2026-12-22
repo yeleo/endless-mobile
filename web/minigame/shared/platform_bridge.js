@@ -36,6 +36,20 @@
 
   const runtime = detectRuntime();
 
+  function extractVersionedCacheKey(url, fallbackName) {
+    if (typeof url === "string" && url) {
+      const m = url.match(/([^/?#]+)(\?[^#]*)?$/);
+      if (m && m[1]) {
+        const q = m[2] || "";
+        const vm = q.match(/[?&]v=([a-zA-Z0-9._-]+)/);
+        if (vm) return m[1] + "?v=" + vm[1];
+        if (q) return m[1] + q;
+        return m[1];
+      }
+    }
+    return fallbackName || "";
+  }
+
   function createLruCache(sdk, maxBytes) {
     const INDEX_KEY = "es_lru_index_v1";
     const FLUSH_DEBOUNCE_MS = 1500;
@@ -130,6 +144,30 @@
           delete index[key];
           saveIndex(index);
         }
+      },
+      prunePrefix(baseName, keepKey) {
+        if (!baseName) return 0;
+        const index = loadIndex();
+        const keys = Object.keys(index);
+        let removed = 0;
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          if (k === keepKey) continue;
+          if (k === baseName || k.startsWith(baseName + "?")) {
+            const target = index[k] && index[k].path;
+            if (fs && target) {
+              if (typeof fs.unlink === "function") {
+                try { fs.unlink({ filePath: target, success() {}, fail() {} }); } catch (_) {}
+              } else {
+                try { fs.unlinkSync(target); } catch (_) {}
+              }
+            }
+            delete index[k];
+            removed++;
+          }
+        }
+        if (removed > 0) saveIndex(index);
+        return removed;
       },
       get(key) {
         const index = loadIndex();
@@ -726,6 +764,7 @@
       platform: runtime.platform,
       adSlotNames: AD_SLOT_NAMES,
       lru,
+      extractVersionedCacheKey,
       audio,
       unpackTarToFs,
       hydrateSaves: saveSync.hydrateSaves,
@@ -743,6 +782,7 @@
   return {
     platform: runtime.platform,
     AD_SLOT_NAMES,
+    extractVersionedCacheKey,
     unpackTarToFs,
     createBridge,
   };
