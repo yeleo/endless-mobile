@@ -8,6 +8,7 @@ const CONFIG = {
   wasmPath: "wasm/endless-sky-web.wasm.br",
   cdnBaseUrl: "https://cdn.example.com/endless-sky",
   coreTarUrl: "https://cdn.example.com/endless-sky/core.tar",
+  starterTarUrl: "https://cdn.example.com/endless-sky/starter.tar",
   assetIndexUrl: "https://cdn.example.com/endless-sky/asset_index.json",
   // LRU cache cap: Douyin 180 MB / WeChat 512 MB
   maxCacheBytes: bridge.platform === "douyin" ? 180 * 1024 * 1024 : 512 * 1024 * 1024,
@@ -19,6 +20,7 @@ const g = typeof globalThis !== "undefined" ? globalThis : (typeof GameGlobal !=
 g.__esMinigameBridge = api;
 g.__ES_CDN_BASE_URL = CONFIG.cdnBaseUrl;
 g.__ES_CORE_TAR_URL = CONFIG.coreTarUrl;
+g.__ES_STARTER_TAR_URL = CONFIG.starterTarUrl;
 g.__ES_ASSET_INDEX_URL = CONFIG.assetIndexUrl;
 
 // Initialize cross-platform bridges in the unified global scope.
@@ -28,9 +30,10 @@ require("./js/audio_bridge.js");
 
 const _now = () => (g.performance && typeof g.performance.now === "function") ? g.performance.now() : Date.now();
 
-// Stage 2 first-flight prefetch budget (3.5-4.5 MB target; skipped instantaneously on LRU hit).
+// Stage 2 fallback prefetch budget (used only when starter.tar is unavailable).
 const PREFETCH_MAX_BYTES = 4.2 * 1024 * 1024;
-const PREFETCH_CONCURRENCY = 6;
+const PREFETCH_CONCURRENCY = 5;
+const STARTER_MARKER_KEY = "es_starter_unpacked_key_v1";
 
 // Pure WebGL2 + offscreen-2D dark starship splash loader.
 // NEVER calls mainCanvas.getContext('2d') — preserves mainCanvas strictly for WebGL2!
@@ -223,12 +226,16 @@ function createBootOverlay(mainCanvas) {
     disposed = true;
     try {
       if (gl) {
+        if (typeof gl.activeTexture === "function") gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, null);
+        gl.bindBuffer(gl.ARRAY_BUFFER, null);
+        gl.useProgram(null);
+        gl.disable(gl.SCISSOR_TEST);
+        if (typeof gl.pixelStorei === "function") gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
         if (tex) gl.deleteTexture(tex);
         if (vbo) gl.deleteBuffer(vbo);
         if (prog) gl.deleteProgram(prog);
-        gl.bindBuffer(gl.ARRAY_BUFFER, null);
-        gl.bindTexture(gl.TEXTURE_2D, null);
-        gl.useProgram(null);
+        if (typeof gl.clearColor === "function") gl.clearColor(0, 0, 0, 1);
       }
     } catch (_) {}
     gl = null;
@@ -264,7 +271,7 @@ async function fetchAndMountCore(mod, overlay, perf) {
     const localTar = await api.lru.fetch(coreKey, CONFIG.coreTarUrl, 0, (p) => {
       if (p && p.cached) {
         coreCached = true;
-        overlay.render(0.44, "命中本地缓存，正在校验核心包...", true);
+        overlay.render(0.30, "命中本地缓存，正在校验核心包...", true);
         return;
       }
       const total = p.totalBytesExpectedToWrite || (4.0 * 1024 * 1024);
@@ -272,7 +279,7 @@ async function fetchAndMountCore(mod, overlay, perf) {
       const frac = Math.max(0, Math.min(1, (p.progress || (written / Math.max(1, total)) * 100) / 100));
       const curMb = (written / (1024 * 1024)).toFixed(1);
       const totMb = (total / (1024 * 1024)).toFixed(1);
-      overlay.render(0.05 + frac * 0.39, "正在下载核心资源包 " + curMb + " / " + totMb + " MB (" + Math.round(frac * 100) + "%)", false);
+      overlay.render(0.03 + frac * 0.27, "正在下载核心资源包 " + curMb + " / " + totMb + " MB (" + Math.round(frac * 100) + "%)", false);
     });
     if (!coreCached && typeof api.lru.prunePrefix === "function") {
       perf.corePruned = api.lru.prunePrefix("core.tar", coreKey);
@@ -291,12 +298,85 @@ async function fetchAndMountCore(mod, overlay, perf) {
     perf.coreDownloadMs = Math.round(_now() - tDl0);
   }
   perf.coreBytes = bytes.byteLength || 0;
-  overlay.render(0.46, "正在解包星图与界面数据...", true);
+  overlay.render(0.32, "正在解包星图与界面数据...", true);
   const tUnpack0 = _now();
   const count = bridge.unpackTarToFs(bytes, mod.FS);
   perf.coreUnpackMs = Math.round(_now() - tUnpack0);
-  overlay.render(0.50, "核心数据就绪（" + count + " 项）", true);
+  overlay.render(0.35, "核心数据就绪（" + count + " 项）", true);
   return count;
+}
+
+async function fetchAndUnpackStarterPack(mod, overlay, perf) {
+  const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
+  if (!sdk || !api.lru || typeof api.lru.fetch !== "function" || !CONFIG.starterTarUrl) {
+    return false;
+  }
+  const starterKey = (typeof bridge.extractVersionedCacheKey === "function")
+    ? bridge.extractVersionedCacheKey(CONFIG.starterTarUrl, "starter.tar")
+    : "starter.tar";
+  perf.starterCacheKey = starterKey;
+
+  // Instant 0ms fast path on repeat launches when starter.tar?v=<sha8> was already unpacked.
+  try {
+    if (typeof sdk.getStorageSync === "function" && sdk.getStorageSync(STARTER_MARKER_KEY) === starterKey) {
+      perf.starterCached = true;
+      perf.starterDownloadMs = 0;
+      perf.starterUnpackMs = 0;
+      perf.starterFiles = 0;
+      overlay.render(0.85, "命中首航资源包缓存", true);
+      return true;
+    }
+  } catch (_) {}
+
+  const tDl0 = _now();
+  let starterCached = false;
+  const localTar = await api.lru.fetch(starterKey, CONFIG.starterTarUrl, 0, (p) => {
+    if (p && p.cached) {
+      starterCached = true;
+      overlay.render(0.70, "命中起步资源包缓存，正在解包...", true);
+      return;
+    }
+    const total = p.totalBytesExpectedToWrite || (10.0 * 1024 * 1024);
+    const written = p.totalBytesWritten || 0;
+    const frac = Math.max(0, Math.min(1, (p.progress || (written / Math.max(1, total)) * 100) / 100));
+    const curMb = (written / (1024 * 1024)).toFixed(1);
+    const totMb = (total / (1024 * 1024)).toFixed(1);
+    overlay.render(0.35 + frac * 0.35, "正在下载首航资源包 " + curMb + " / " + totMb + " MB (" + Math.round(frac * 100) + "%)", false);
+  });
+  if (!starterCached && typeof api.lru.prunePrefix === "function") {
+    perf.starterPruned = api.lru.prunePrefix("starter.tar", starterKey);
+  }
+  perf.starterDownloadMs = Math.round(_now() - tDl0);
+  perf.starterCached = starterCached;
+
+  const bytes = readFileBytes(localTar);
+  if (!bytes) {
+    if (typeof api.lru.remove === "function") api.lru.remove(starterKey);
+    throw new Error("Failed to read starter.tar: " + localTar);
+  }
+  perf.starterBytes = bytes.byteLength || 0;
+
+  overlay.render(0.71, "正在写入本地资源缓存...", true);
+  const tUnpack0 = _now();
+  const unpacked = await api.unpackStarterTarToLru(bytes, (done, total) => {
+    const frac = total > 0 ? (done / total) : 1;
+    overlay.render(0.71 + frac * 0.14, "正在解包首航资源 " + done + "/" + total, false);
+  });
+  perf.starterUnpackMs = Math.round(_now() - tUnpack0);
+  perf.starterFiles = unpacked;
+
+  if (unpacked > 0) {
+    try {
+      if (typeof sdk.setStorageSync === "function") sdk.setStorageSync(STARTER_MARKER_KEY, starterKey);
+    } catch (_) {}
+    // Remove temporary starter.tar archive after successful unpack to reclaim USER_DATA_PATH quota.
+    if (typeof api.lru.deleteFile === "function") api.lru.deleteFile(localTar);
+    if (typeof api.lru.remove === "function") api.lru.remove(starterKey);
+    if (typeof api.lru.flush === "function") api.lru.flush(true);
+    overlay.render(0.85, "首航资源就绪（" + unpacked + " 项）", true);
+    return true;
+  }
+  return false;
 }
 
 async function prefetchStarterAssets(mod, overlay, perf) {
@@ -467,8 +547,22 @@ async function boot() {
   perf.hydrateSavesMs = Math.round(_now() - tSave0);
   console.log("[ES-Minigame] saves hydrated files=", saveCount);
 
-  // Stage 2: Concurrent prefetch of starter Rutilicus sprites & common UI SFX (<= 2.5 MB, LRU-skipped).
-  await prefetchStarterAssets(mod, overlay, perf);
+  // Stage 2: Load single merged starter.tar (35%->85% into es_cache/ + LRU index).
+  // Falls back to legacy per-file prefetch only if starter.tar is unavailable.
+  let starterOk = false;
+  try {
+    starterOk = await fetchAndUnpackStarterPack(mod, overlay, perf);
+  } catch (err) {
+    console.warn("[ES-Minigame] starter.tar failed, falling back to prefetch:", err);
+  }
+  if (!starterOk) {
+    await prefetchStarterAssets(mod, overlay, perf);
+  } else if (g.__esCdnLoader && !g.__esCdnLoader.manifest) {
+    try {
+      const raw = mod.FS.readFile("/asset_index.json", { encoding: "utf8" });
+      g.__esCdnLoader.manifest = JSON.parse(raw);
+    } catch (_) {}
+  }
 
   // Persist saves and pause audio/main loop when the minigame moves to background.
   const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
@@ -517,7 +611,9 @@ async function boot() {
     + " wasmInit=" + perf.wasmInitMs + "ms"
     + " coreDl=" + perf.coreDownloadMs + "ms(" + (perf.coreCached ? "hit" : (perf.coreBytes / 1048576).toFixed(2) + "MB") + ",key=" + (perf.coreCacheKey || "core.tar") + ",pruned=" + (perf.corePruned || 0) + ")"
     + " unpack=" + perf.coreUnpackMs + "ms"
-    + " prefetch=" + perf.prefetchMs + "ms(" + perf.prefetchCached + "/" + perf.prefetchCount + "hit," + ((perf.prefetchBytes || 0) / 1048576).toFixed(2) + "MB/" + ((perf.prefetchPlannedBytes || 0) / 1048576).toFixed(2) + "MB)"
+    + (perf.starterCacheKey
+      ? (" starterDl=" + (perf.starterDownloadMs || 0) + "ms(" + (perf.starterCached ? "hit" : ((perf.starterBytes || 0) / 1048576).toFixed(2) + "MB") + ",key=" + perf.starterCacheKey + ") starterUnpack=" + (perf.starterUnpackMs || 0) + "ms(" + (perf.starterFiles || 0) + "f)")
+      : (" prefetch=" + perf.prefetchMs + "ms(" + perf.prefetchCached + "/" + perf.prefetchCount + "hit," + ((perf.prefetchBytes || 0) / 1048576).toFixed(2) + "MB/" + ((perf.prefetchPlannedBytes || 0) / 1048576).toFixed(2) + "MB)"))
     + " saves=" + perf.hydrateSavesMs + "ms"
     + " callMain=" + perf.callMainMs + "ms"
     + " total=" + perf.totalBootMs + "ms"

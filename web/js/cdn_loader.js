@@ -6,8 +6,9 @@
   'use strict';
 
   const DEFAULT_MAX_CACHE_BYTES = 180 * 1024 * 1024; // Douyin lowest-common-denominator LRU cap (180 MB)
-  const MAX_CONCURRENT_L0 = 8; // WeChat downloadFile limit is 10; keep 2 slots headroom
-  const MAX_CONCURRENT_L1 = 3;
+  const MAX_CONCURRENT_L0 = 5; // Strict cap below WeChat's 10 concurrent downloadFile limit
+  const MAX_CONCURRENT_L1 = 2;
+  const RETRY_DELAYS_MS = [400, 1200];
   const DEFAULT_PREFETCH_MAX_BYTES = 4.2 * 1024 * 1024;
 
   // Curated first-flight starter pack definitions (ordered P0 -> P3).
@@ -402,7 +403,7 @@
         return;
       }
 
-      const task = { relPath: normRel, cdnUrl, priority: priority === 0 ? 0 : 1, retries: 1 };
+      const task = { relPath: normRel, cdnUrl, priority: priority === 0 ? 0 : 1, retries: RETRY_DELAYS_MS.length, attempt: 0 };
       if (task.priority === 0) this.queueL0.push(task);
       else this.queueL1.push(task);
       this.stats.requests += 1;
@@ -490,13 +491,21 @@
         ok = true;
       } catch (err) {
         if (task.retries > 0) {
+          const delay = RETRY_DELAYS_MS[task.attempt] || 1200;
+          task.attempt += 1;
           task.retries -= 1;
           this.inFlight.delete(task.relPath);
           if (lane === 0) this.activeL0 -= 1;
           else this.activeL1 -= 1;
-          if (lane === 0) this.queueL0.push(task);
-          else this.queueL1.push(task);
+          this._updateQueueStats();
           this._pump();
+          setTimeout(() => {
+            if (this.completed.has(task.relPath) || this.inFlight.has(task.relPath)) return;
+            if (lane === 0) this.queueL0.push(task);
+            else this.queueL1.push(task);
+            this._updateQueueStats();
+            this._pump();
+          }, delay);
           return;
         }
         this.stats.failed += 1;

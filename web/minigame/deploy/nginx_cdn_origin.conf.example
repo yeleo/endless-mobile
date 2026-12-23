@@ -79,6 +79,13 @@ server {
         try_files $uri =404;
     }
 
+    # Merged starter prewarm package (brotli_static serves starter.tar.br; gzip_static serves starter.tar.gz).
+    location = /starter.tar {
+        add_header Cache-Control "public, max-age=300, must-revalidate" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files $uri =404;
+    }
+
     # Unhashed WebAssembly binary, data bundle & JS loader (revalidate to avoid stale HTML/WASM mismatch).
     location ~* \.(wasm|data|js|mjs|css)$ {
         add_header Cache-Control "no-cache, must-revalidate" always;

@@ -215,6 +215,14 @@ server {{
         try_files $uri =404;
     }}
 
+    # Merged starter prewarm package (supports ?v=<sha8>; Nginx matches starter.tar.br/.gz on $uri).
+    location = /starter.tar {{
+        add_header Cache-Control "public, max-age=300, must-revalidate" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header Access-Control-Expose-Headers "Content-Length, Content-Encoding" always;
+        try_files $uri =404;
+    }}
+
     # Static-only minigame origin: reject everything else.
     location / {{
         return 404;
@@ -348,6 +356,18 @@ def build_site_dist(web_dir: Path, bundle_dir: Path, out_dir: Path, cfg: dict, i
 
     core_tar_out = out_dir / "core.tar"
     core_sha8 = file_sha8(core_tar_out)
+    starter_sha8 = ""
+    starter_tar_bytes = 0
+    starter_tar_br_bytes = 0
+    if (bundle_dir / "starter.tar").is_file():
+        copy_file(bundle_dir / "starter.tar", out_dir / "starter.tar")
+        for ext in (".gz", ".br"):
+            copy_if_exists(bundle_dir / f"starter.tar{ext}", out_dir / f"starter.tar{ext}")
+        starter_tar_out = out_dir / "starter.tar"
+        starter_sha8 = file_sha8(starter_tar_out)
+        starter_tar_bytes = starter_tar_out.stat().st_size
+        starter_br_out = out_dir / "starter.tar.br"
+        starter_tar_br_bytes = starter_br_out.stat().st_size if starter_br_out.is_file() else 0
     asset_idx_out = out_dir / "asset_index.json"
     asset_idx_sha8 = file_sha8(asset_idx_out)
 
@@ -377,6 +397,9 @@ def build_site_dist(web_dir: Path, bundle_dir: Path, out_dir: Path, cfg: dict, i
         "core_tar_bytes": core_tar_out.stat().st_size,
         "core_tar_br_bytes": core_br_bytes,
         "core_tar_sha8": core_sha8,
+        "starter_tar_bytes": starter_tar_bytes,
+        "starter_tar_br_bytes": starter_tar_br_bytes,
+        "starter_tar_sha8": starter_sha8,
         "asset_index_sha8": asset_idx_sha8,
         "sounds_total": len(sounds),
         "sounds_mp3": mp3_count,
@@ -413,11 +436,12 @@ def build_wechat_release(wasm_dir: Path, out_dir: Path, cfg: dict) -> dict:
     txt = game_js_out.read_text(encoding="utf-8")
     txt, n1 = re.subn(r'cdnBaseUrl:\s*"[^"]*"', f'cdnBaseUrl: "{cfg["cdnBaseUrl"]}"', txt, count=1)
     txt, n2 = re.subn(r'coreTarUrl:\s*"[^"]*"', f'coreTarUrl: "{cfg["coreTarUrl"]}"', txt, count=1)
+    txt, n2s = re.subn(r'starterTarUrl:\s*"[^"]*"', f'starterTarUrl: "{cfg["starterTarUrl"]}"', txt, count=1)
     txt, n3 = re.subn(r'assetIndexUrl:\s*"[^"]*"', f'assetIndexUrl: "{cfg["assetIndexUrl"]}"', txt, count=1)
     ad_json = json.dumps(cfg["adUnitIds"], ensure_ascii=False, indent=4).replace("\n", "\n  ")
     txt, n4 = re.subn(r"adUnitIds:\s*\{[^}]*\}", f"adUnitIds: {ad_json}", txt, count=1)
-    if n1 == 0 or n2 == 0 or n3 == 0 or n4 == 0:
-        raise RuntimeError(f"Failed to patch game.js CONFIG (n1={n1}, n2={n2}, n3={n3}, n4={n4})")
+    if n1 == 0 or n2 == 0 or n2s == 0 or n3 == 0 or n4 == 0:
+        raise RuntimeError(f"Failed to patch game.js CONFIG (n1={n1}, n2={n2}, n2s={n2s}, n3={n3}, n4={n4})")
     game_js_out.write_text(txt, encoding="utf-8")
 
     # Inject appid + urlCheck: true into project.config.json ONLY.
@@ -465,6 +489,7 @@ def build_wechat_release(wasm_dir: Path, out_dir: Path, cfg: dict) -> dict:
         "urlCheck": proj_cfg["setting"]["urlCheck"],
         "appid": proj_cfg["appid"],
         "coreTarUrl": cfg["coreTarUrl"],
+        "starterTarUrl": cfg["starterTarUrl"],
         "assetIndexUrl": cfg["assetIndexUrl"],
     }
 
@@ -509,6 +534,11 @@ def main() -> int:
     print(f"[prod_release] mode={'DRY_RUN' if dry_run else 'PROD'} include_web={args.include_web} cdn={cfg['cdnBaseUrl']}")
     site_stats = build_site_dist(web_dir, bundle_dir, site_out, cfg, include_web=bool(args.include_web))
     cfg["coreTarUrl"] = f"{cfg['cdnBaseUrl']}/core.tar?v={site_stats['core_tar_sha8']}"
+    cfg["starterTarUrl"] = (
+        f"{cfg['cdnBaseUrl']}/starter.tar?v={site_stats['starter_tar_sha8']}"
+        if site_stats.get("starter_tar_sha8")
+        else ""
+    )
     cfg["assetIndexUrl"] = f"{cfg['cdnBaseUrl']}/asset_index.json?v={site_stats['asset_index_sha8']}"
     wechat_stats = build_wechat_release(wasm_dir, wechat_out, cfg)
 

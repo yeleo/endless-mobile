@@ -38,6 +38,19 @@ namespace {
 
 	GLuint vao = -1;
 	GLuint vbo = -1;
+	// Track the active framebuffer on the CPU to avoid per-frame
+	// glGetIntegerv(GL_FRAMEBUFFER_BINDING), which stalls mobile GPUs and
+	// spams GL_INVALID_ENUM on Android WeChat WebGL2.
+	GLuint activeFramebuffer = 0;
+
+	void BindFramebufferTracked(GLuint fb)
+	{
+		if(OpenGL::GetFboSupport() == OpenGL::FeatureSupport::CORE)
+			glBindFramebuffer(GL_FRAMEBUFFER, fb);
+		else
+			glBindFramebufferEXT(GL_FRAMEBUFFER, fb);
+		activeFramebuffer = fb;
+	}
 
 	void EnableAttribArrays()
 	{
@@ -122,16 +135,12 @@ RenderBuffer::RenderBuffer(const Point &dimensions)
 {
 	OpenGL::FeatureSupport fboSupport = OpenGL::GetFboSupport();
 	// Generate a framebuffer.
+	BindFramebufferTracked(0);
 	if(fboSupport == OpenGL::FeatureSupport::CORE)
-	{
 		glGenFramebuffers(1, &framebuffer);
-		glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
-	}
 	else
-	{
 		glGenFramebuffersEXT(1, &framebuffer);
-		glBindFramebufferEXT(GL_FRAMEBUFFER, framebuffer);
-	}
+	BindFramebufferTracked(framebuffer);
 
 	// Generate the texture.
 	glGenTextures(1, &texid);
@@ -164,10 +173,7 @@ RenderBuffer::RenderBuffer(const Point &dimensions)
 
 
 	glBindTexture(GL_TEXTURE_2D, 0);
-	if(fboSupport == OpenGL::FeatureSupport::CORE)
-		glBindFramebuffer(GL_FRAMEBUFFER, 0);
-	else
-		glBindFramebufferEXT(GL_FRAMEBUFFER, 0);
+	BindFramebufferTracked(0);
 
 	// Default to the current viewport size at the time of construction.
 	glGetIntegerv(GL_VIEWPORT, lastViewport);
@@ -191,12 +197,8 @@ RenderBuffer::~RenderBuffer()
 // the Activation object goes out of scope.
 RenderBuffer::RenderTargetGuard RenderBuffer::SetTarget()
 {
-	// NOTE: These glGets can cause an unwanted state synchronization that can
-	//       cause performance problems. The only real reason we might want this
-	//       is if we are nesting render buffers. If only one framebuffer is
-	//       enabled at a time, then we can just reset the buffer to 0 when we
-	//       are done.
-	glGetIntegerv(GL_FRAMEBUFFER_BINDING, reinterpret_cast<int*>(&lastFramebuffer));
+	// Restore the tracked framebuffer instead of querying GL_FRAMEBUFFER_BINDING every frame.
+	lastFramebuffer = activeFramebuffer;
 	glGetIntegerv(GL_VIEWPORT, lastViewport);
 	if(lastViewport[2] <= 0 || lastViewport[3] <= 0)
 	{
@@ -205,10 +207,7 @@ RenderBuffer::RenderTargetGuard RenderBuffer::SetTarget()
 		lastViewport[2] = GameWindow::DrawWidth();
 		lastViewport[3] = GameWindow::DrawHeight();
 	}
-	if(OpenGL::GetFboSupport() == OpenGL::FeatureSupport::CORE)
-		glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
-	else
-		glBindFramebufferEXT(GL_FRAMEBUFFER, framebuffer);
+	BindFramebufferTracked(framebuffer);
 
 	const Point scaledSize = size * multiplier * Screen::Zoom() / 100.0;
 	glViewport(0, 0, scaledSize.X(), scaledSize.Y());
@@ -234,10 +233,7 @@ void RenderBuffer::Deactivate()
 {
 	// Restore the old settings.
 	glViewport(lastViewport[0], lastViewport[1], lastViewport[2], lastViewport[3]);
-	if(OpenGL::GetFboSupport() == OpenGL::FeatureSupport::CORE)
-		glBindFramebuffer(GL_FRAMEBUFFER, lastFramebuffer);
-	else
-		glBindFramebufferEXT(GL_FRAMEBUFFER, lastFramebuffer);
+	BindFramebufferTracked(lastFramebuffer);
 }
 
 

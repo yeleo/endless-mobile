@@ -1036,6 +1036,381 @@ async function run() {
       console.log(`[PASS] 21. Android GLES/WebGL2 hardening passed (RuntimeError shim on frozen WXWebAssembly, double getContext reuse, 1-line [ES-GL] diag, #version 300 es pin)`);
     }
 
+    // 22. Verify Android wx.getPerformance().now() microsecond -> millisecond auto-calibration
+    {
+      const clockLogs = [];
+      const makeClockConsole = () => ({
+        log: (...a) => clockLogs.push(a.join(' ')),
+        warn() {},
+        error() {},
+      });
+      const adapterCode = fs.readFileSync(path.join(PKG_DIR, 'js/weapp_adapter.js'), 'utf8');
+
+      // Case A: Epoch-scale microseconds (like Android WeChat ~1.79e15)
+      let fakeDateMs = 1766471647000;
+      let fakePerfUs = fakeDateMs * 1000;
+      const FakeDateA = function () { return new Date(fakeDateMs); };
+      FakeDateA.now = () => fakeDateMs;
+      const sbClockA = {
+        console: makeClockConsole(), setTimeout, clearTimeout, Date: FakeDateA, Math, Object, Array, Map, Set, WeakSet, Symbol,
+        String, Number, Boolean, Error, TypeError, ReferenceError, Uint8Array, ArrayBuffer, RegExp, Promise,
+        wx: {
+          env: { USER_DATA_PATH: tmpDir },
+          getWindowInfo: () => ({ windowWidth: 844, windowHeight: 390, screenWidth: 844, screenHeight: 390, pixelRatio: 2, platform: 'android' }),
+          getPerformance: () => ({ now: () => fakePerfUs }),
+          createCanvas: () => ({ width: 844, height: 390, getContext: () => ({}), addEventListener() {}, removeEventListener() {}, dispatchEvent() {} }),
+          onTouchStart() {}, onTouchMove() {}, onTouchEnd() {}, onTouchCancel() {}, onHide() {}, onShow() {}, onWindowResize() {},
+        },
+      };
+      sbClockA.GameGlobal = sbClockA;
+      sbClockA.globalThis = sbClockA;
+      vm.runInContext(adapterCode, vm.createContext(sbClockA), { filename: 'weapp_adapter.js' });
+      const t0a = sbClockA.performance.now();
+      fakeDateMs += 1370;
+      fakePerfUs += 1370 * 1000;
+      const t1a = sbClockA.performance.now();
+      assert.equal(sbClockA.__esClockInfo.src, 'perf_us', 'Epoch-scale us must be detected as perf_us');
+      assert.ok(Math.abs((t1a - t0a) - 1370) < 2, `Expected ~1370ms delta for epoch us clock, got ${t1a - t0a}`);
+
+      // Case B: Relative microseconds on Android (e.g. starting at 1369842 us) + dynamic verification
+      let fakeDateB = 1766471647000;
+      let fakePerfRelUs = 1369842;
+      const FakeDateB = function () { return new Date(fakeDateB); };
+      FakeDateB.now = () => fakeDateB;
+      const sbClockB = {
+        console: makeClockConsole(), setTimeout, clearTimeout, Date: FakeDateB, Math, Object, Array, Map, Set, WeakSet, Symbol,
+        String, Number, Boolean, Error, TypeError, ReferenceError, Uint8Array, ArrayBuffer, RegExp, Promise,
+        wx: {
+          env: { USER_DATA_PATH: tmpDir },
+          getWindowInfo: () => ({ windowWidth: 844, windowHeight: 390, screenWidth: 844, screenHeight: 390, pixelRatio: 2, platform: 'android' }),
+          getPerformance: () => ({ now: () => fakePerfRelUs }),
+          createCanvas: () => ({ width: 844, height: 390, getContext: () => ({}), addEventListener() {}, removeEventListener() {}, dispatchEvent() {} }),
+          onTouchStart() {}, onTouchMove() {}, onTouchEnd() {}, onTouchCancel() {}, onHide() {}, onShow() {}, onWindowResize() {},
+        },
+      };
+      sbClockB.GameGlobal = sbClockB;
+      sbClockB.globalThis = sbClockB;
+      vm.runInContext(adapterCode, vm.createContext(sbClockB), { filename: 'weapp_adapter.js' });
+      const t0b = sbClockB.performance.now();
+      fakeDateB += 50;
+      fakePerfRelUs += 50 * 1000;
+      const t1b = sbClockB.performance.now();
+      assert.equal(sbClockB.__esClockInfo.src, 'perf_us', 'Android relative us clock must resolve to perf_us');
+      assert.ok(Math.abs((t1b - t0b) - 50) < 2, `Expected ~50ms delta for relative us clock, got ${t1b - t0b}`);
+      // Simulate dynamic calibration on non-android when perf.now() returns microseconds
+      let fakeDateC = 1766471647000;
+      let fakePerfDevUs = 1000;
+      const FakeDateC = function () { return new Date(fakeDateC); };
+      FakeDateC.now = () => fakeDateC;
+      const sbClockC = {
+        console: makeClockConsole(), setTimeout, clearTimeout, Date: FakeDateC, Math, Object, Array, Map, Set, WeakSet, Symbol,
+        String, Number, Boolean, Error, TypeError, ReferenceError, Uint8Array, ArrayBuffer, RegExp, Promise,
+        wx: {
+          env: { USER_DATA_PATH: tmpDir },
+          getWindowInfo: () => ({ windowWidth: 844, windowHeight: 390, screenWidth: 844, screenHeight: 390, pixelRatio: 2, platform: 'devtools' }),
+          getPerformance: () => ({ now: () => fakePerfDevUs }),
+          createCanvas: () => ({ width: 844, height: 390, getContext: () => ({}), addEventListener() {}, removeEventListener() {}, dispatchEvent() {} }),
+          onTouchStart() {}, onTouchMove() {}, onTouchEnd() {}, onTouchCancel() {}, onHide() {}, onShow() {}, onWindowResize() {},
+        },
+      };
+      sbClockC.GameGlobal = sbClockC;
+      sbClockC.globalThis = sbClockC;
+      vm.runInContext(adapterCode, vm.createContext(sbClockC), { filename: 'weapp_adapter.js' });
+      fakeDateC += 40;
+      fakePerfDevUs += 40 * 1000;
+      const t1c = sbClockC.performance.now();
+      assert.equal(sbClockC.__esClockInfo.src, 'perf_us', 'Dynamic delta calibration must switch to perf_us when dp/dd ~= 1000');
+      assert.ok(t1c >= 0 && t1c < 500, `Dynamic recalibration must not jump to ~40000ms, got ${t1c}`);
+
+      const diagCount = clockLogs.filter((l) => l.startsWith('[ES-Clock] ')).length;
+      assert.equal(diagCount, 3, `Expected 1 [ES-Clock] diag line per boot, got ${diagCount}`);
+      console.log('[PASS] 22. Android performance.now() us->ms calibration verified (epoch us, relative us, dynamic delta & [ES-Clock] diag)');
+    }
+
+    // 23. Verify gl.getParameter(36006 / 36010) returning undefined yields cached FBO / null (0 GL_INVALID_ENUM)
+    {
+      let nativeFbCalls = 0;
+      const fakeFboA = { name: 11 };
+      const fakeFboB = { name: 22 };
+      const brokenGl2 = {
+        VERSION: 0x1F02,
+        SHADING_LANGUAGE_VERSION: 0x8B8C,
+        getParameter(p) {
+          if (p === 0x8CA6 || p === 0x8CAA) {
+            nativeFbCalls++;
+            return undefined; // Simulate Android WeChat glGet0v(36006) returning undefined
+          }
+          if (p === 0x1F02) return 'OpenGL ES 3.2';
+          if (p === 0x8B8C) return 'OpenGL ES GLSL ES 3.20';
+          return 0;
+        },
+        bindFramebuffer() {},
+        deleteFramebuffer() {},
+        isContextLost: () => false,
+        drawArrays() {},
+        texImage3D() {},
+        createVertexArray: () => ({}),
+        bindVertexArray() {},
+      };
+      const sbFbo = {
+        console, setTimeout, clearTimeout, Date, Math, Object, Array, Map, Set, WeakSet, Symbol,
+        String, Number, Boolean, Error, TypeError, ReferenceError, Uint8Array, ArrayBuffer, RegExp, Promise,
+        wx: {
+          env: { USER_DATA_PATH: tmpDir },
+          getWindowInfo: () => ({ windowWidth: 844, windowHeight: 390, screenWidth: 844, screenHeight: 390, pixelRatio: 2, platform: 'android' }),
+          createCanvas: () => ({ width: 844, height: 390, getContext: () => brokenGl2, addEventListener() {}, removeEventListener() {}, dispatchEvent() {} }),
+          onTouchStart() {}, onTouchMove() {}, onTouchEnd() {}, onTouchCancel() {}, onHide() {}, onShow() {}, onWindowResize() {},
+        },
+      };
+      sbFbo.GameGlobal = sbFbo;
+      sbFbo.globalThis = sbFbo;
+      const ctxFbo = vm.createContext(sbFbo);
+      vm.runInContext(fs.readFileSync(path.join(PKG_DIR, 'js/weapp_adapter.js'), 'utf8'), ctxFbo, { filename: 'weapp_adapter.js' });
+      const gl = vm.runInContext('GameGlobal.__esMainCanvas.getContext("webgl2")', ctxFbo);
+      assert.equal(gl.getParameter(0x8CA6), null, 'Default GL_FRAMEBUFFER_BINDING must return null instead of undefined');
+      assert.equal(gl.getParameter(0x8CAA), null, 'Default GL_READ_FRAMEBUFFER_BINDING must return null instead of undefined');
+      gl.bindFramebuffer(0x8D40, fakeFboA);
+      assert.equal(gl.getParameter(0x8CA6), fakeFboA, 'Cached DRAW_FRAMEBUFFER must return fakeFboA');
+      assert.equal(gl.getParameter(0x8CAA), fakeFboA, 'Cached READ_FRAMEBUFFER must return fakeFboA');
+      gl.bindFramebuffer(0x8CA9, fakeFboB);
+      assert.equal(gl.getParameter(0x8CA6), fakeFboB, 'GL_DRAW_FRAMEBUFFER bind must update DRAW cache only');
+      assert.equal(gl.getParameter(0x8CAA), fakeFboA, 'READ cache must remain fakeFboA');
+      gl.deleteFramebuffer(fakeFboB);
+      assert.equal(gl.getParameter(0x8CA6), null, 'Deleting bound FBO must reset cache to null');
+      assert.equal(nativeFbCalls, 1, `Native broken getParameter(36006) should latch after 1 probe, got ${nativeFbCalls}`);
+      console.log('[PASS] 23. gl.getParameter(36006/36010) undefined -> cached FBO/null verified (latched after 1 probe, 0 errors)');
+    }
+
+    // 24. Verify wx.onTouchStart -> __esUnlockAudio, setInnerAudioOption, callback decodeAudioData, and InnerAudioContext fallback
+    {
+      let innerOpt = null;
+      let touchStartFn = null;
+      let resumeCalls = 0;
+      let callbackDecodeCalls = 0;
+      let innerSfxPlayed = 0;
+      let lastInnerSrc = '';
+      let failDecode = false;
+      const audioLogs = [];
+      const audConsole = {
+        log: (...a) => audioLogs.push(a.join(' ')),
+        warn() {},
+        error() {},
+      };
+      const wxAud = {
+        env: { USER_DATA_PATH: tmpDir },
+        getWindowInfo: () => ({ windowWidth: 844, windowHeight: 390, screenWidth: 844, screenHeight: 390, pixelRatio: 2, platform: 'android' }),
+        createCanvas: () => ({ width: 844, height: 390, getContext: () => ({}), addEventListener() {}, removeEventListener() {}, dispatchEvent() {} }),
+        setInnerAudioOption: (opts) => { innerOpt = opts; },
+        onTouchStart: (fn) => { touchStartFn = fn; },
+        onTouchMove() {}, onTouchEnd() {}, onTouchCancel() {}, onHide() {}, onShow() {}, onWindowResize() {},
+        onAudioInterruptionBegin() {}, onAudioInterruptionEnd() {},
+        createWebAudioContext: () => ({
+          state: 'suspended',
+          currentTime: 0,
+          destination: {},
+          resume() { resumeCalls++; this.state = 'running'; return Promise.resolve(); },
+          suspend: () => Promise.resolve(),
+          // Android WeChat callback-only decodeAudioData returning undefined (NO Promise!)
+          decodeAudioData(ab, onOk, onErr) {
+            callbackDecodeCalls++;
+            assert.ok(ab instanceof ArrayBuffer || Object.prototype.toString.call(ab) === '[object ArrayBuffer]', 'Must pass standalone ArrayBuffer');
+            assert.equal(ab.byteLength, 12, 'Sliced ArrayBuffer byteLength must equal payload (not full backing buffer)');
+            if (failDecode) { setTimeout(() => onErr(new Error('decode failed')), 0); return undefined; }
+            setTimeout(() => onOk({ duration: 0.15, byteLength: ab.byteLength }), 0);
+            return undefined;
+          },
+          createBufferSource: () => ({ buffer: null, loop: false, onended: null, connect() {}, start() {}, stop() {}, disconnect() {} }),
+          createGain: () => ({ gain: { value: 1, setValueAtTime() {}, cancelScheduledValues() {}, linearRampToValueAtTime() {}, setTargetAtTime() {} }, connect() {}, disconnect() {} }),
+        }),
+        createInnerAudioContext: () => ({
+          loop: false, src: '', volume: 1,
+          play() { innerSfxPlayed++; lastInnerSrc = this.src; },
+          pause() {}, stop() {}, onError() {}, destroy() {},
+        }),
+        getFileSystemManager: () => ({
+          readFile({ success }) {
+            // Return a Uint8Array VIEW inside a larger 64-byte backing buffer to prove slicing works!
+            const big = new Uint8Array(64);
+            const slice = big.subarray(10, 22);
+            success({ data: slice });
+          },
+        }),
+      };
+      const sbAud = {
+        console: audConsole, setTimeout, clearTimeout, Date, Math, Object, Array, JSON, Map, Set, WeakSet, Symbol,
+        String, Number, Boolean, Error, TypeError, ReferenceError, Uint8Array, ArrayBuffer, RegExp, Promise,
+        wx: wxAud,
+        __esMinigameBridge: {
+          lru: {
+            get: () => 'wxfile://usr/es_cache/click.mp3',
+            fetch: () => Promise.resolve('wxfile://usr/es_cache/click.mp3'),
+            remove() {},
+          },
+        },
+        __esCdnLoader: {
+          manifest: { sounds: { 'ui/click': 'assets/deadbeef/sounds/ui/click.mp3', 'ui/fail': 'assets/cafebabe/sounds/ui/fail.mp3' } },
+          resolveUrl: (u) => 'https://cdn.example.com/' + u,
+        },
+      };
+      sbAud.GameGlobal = sbAud;
+      sbAud.globalThis = sbAud;
+      const ctxAud = vm.createContext(sbAud);
+      vm.runInContext(fs.readFileSync(path.join(PKG_DIR, 'js/weapp_adapter.js'), 'utf8'), ctxAud, { filename: 'weapp_adapter.js' });
+      vm.runInContext(fs.readFileSync(path.join(PKG_DIR, 'js/audio_bridge.js'), 'utf8'), ctxAud, { filename: 'audio_bridge.js' });
+
+      assert.ok(innerOpt && innerOpt.obeyMuteSwitch === false && innerOpt.mixWithOther === true, 'setInnerAudioOption({obeyMuteSwitch:false, mixWithOther:true}) must be called');
+      assert.equal(typeof sbAud.__esUnlockAudio, 'function', '__esUnlockAudio must be exported');
+      touchStartFn({ touches: [{ identifier: 1, clientX: 50, clientY: 50 }], changedTouches: [{ identifier: 1, clientX: 50, clientY: 50 }] });
+      assert.ok(resumeCalls >= 1, 'wx.onTouchStart must synchronously trigger __esUnlockAudio and resume WebAudioContext');
+      assert.equal(sbAud.__esAudioDiag.unlocked, true);
+
+      sbAud.__esAudioBridge.playSfx('ui/click', 0.9);
+      await new Promise((r) => setTimeout(r, 30));
+      assert.ok(callbackDecodeCalls >= 1, 'Callback-style decodeAudioData must be used');
+      assert.equal(sbAud.__esAudioStats.sfxPlayed, 1, 'Callback-decoded SFX must play');
+
+      // Test reliable InnerAudioContext fallback when first decodeAudioData fails on fresh audio_bridge
+      failDecode = true;
+      const sbFb = Object.assign({}, sbAud, { __esAudioBridge: undefined, __esAudioStats: undefined, __esAudioDiag: undefined });
+      sbFb.GameGlobal = sbFb;
+      sbFb.globalThis = sbFb;
+      const ctxFb = vm.createContext(sbFb);
+      vm.runInContext(fs.readFileSync(path.join(PKG_DIR, 'js/audio_bridge.js'), 'utf8'), ctxFb, { filename: 'audio_bridge.js' });
+      sbFb.__esAudioBridge.playSfx('ui/fail', 0.8);
+      await new Promise((r) => setTimeout(r, 40));
+      assert.ok(innerSfxPlayed >= 1, 'Failed first decodeAudioData must fall back to InnerAudioContext pool');
+      assert.equal(lastInnerSrc, 'wxfile://usr/es_cache/click.mp3', 'InnerAudioContext fallback must play from local cached path');
+      assert.equal(sbFb.__esAudioBridge.getDiag().mode, 'inner', 'Audio mode must switch to inner on decode failure');
+      assert.ok(audioLogs.some((l) => l.startsWith('[ES-Audio] ')), 'Must emit [ES-Audio] diagnostic log');
+      console.log(`[PASS] 24. Audio unlock + setInnerAudioOption + callback decodeAudioData (sliced AB) + InnerAudioContext fallback verified`);
+    }
+
+    // 25. Verify download concurrency <= 5, starter.tar unpack into es_cache/ + LRU, and GL state dispose cleanup
+    {
+      let curInFlight = 0;
+      let maxInFlight = 0;
+      let failOnce = true;
+      const dlStorage = new Map();
+      const writtenCacheFiles = new Map();
+      const concDir = path.join(tmpDir, 'conc_test');
+      const concFs = {
+        accessSync(p) { if (!fs.existsSync(p)) throw new Error('ENOENT'); },
+        mkdirSync(p, r) { fs.mkdirSync(p, { recursive: Boolean(r) }); },
+        writeFileSync(p, data) {
+          const buf = data instanceof ArrayBuffer ? Buffer.from(data) : Buffer.from(data);
+          writtenCacheFiles.set(p, buf);
+          fs.mkdirSync(path.dirname(p), { recursive: true });
+          fs.writeFileSync(p, buf);
+        },
+        writeFile({ filePath, data, success }) {
+          const buf = data instanceof ArrayBuffer ? Buffer.from(data) : Buffer.from(data);
+          writtenCacheFiles.set(filePath, buf);
+          fs.mkdirSync(path.dirname(filePath), { recursive: true });
+          fs.writeFileSync(filePath, buf);
+          if (success) setTimeout(() => success({}), 0);
+        },
+        unlink({ filePath, success }) { if (fs.existsSync(filePath)) fs.unlinkSync(filePath); if (success) success({}); },
+        unlinkSync(p) { if (fs.existsSync(p)) fs.unlinkSync(p); },
+        stat({ path: sp, success }) { try { success({ stats: fs.statSync(sp) }); } catch (_) {} },
+      };
+      const origGetFs = mockWx.sdk.getFileSystemManager;
+      const origDl = mockWx.sdk.downloadFile;
+      const origEnv = mockWx.sdk.env;
+      const origGetSt = mockWx.sdk.getStorageSync;
+      const origSetSt = mockWx.sdk.setStorageSync;
+      mockWx.sdk.env = { USER_DATA_PATH: concDir };
+      mockWx.sdk.getFileSystemManager = () => concFs;
+      mockWx.sdk.getStorageSync = (k) => dlStorage.get(k);
+      mockWx.sdk.setStorageSync = (k, v) => dlStorage.set(k, v);
+      mockWx.sdk.downloadFile = ({ url, filePath, success, fail }) => {
+        curInFlight++;
+        if (curInFlight > maxInFlight) maxInFlight = curInFlight;
+        setTimeout(() => {
+          curInFlight--;
+          if (failOnce && url.endsWith('/item_2')) {
+            failOnce = false;
+            fail(new Error('transient timeout'));
+            return;
+          }
+          fs.mkdirSync(path.dirname(filePath), { recursive: true });
+          fs.writeFileSync(filePath, Buffer.from('DATA:' + url, 'utf8'));
+          success({ statusCode: 200, tempFilePath: filePath, totalBytesWritten: 32 });
+        }, 15);
+      };
+
+      const concBridge = bridgeMod.createBridge({ maxCacheBytes: 10 * 1024 * 1024 });
+      const jobs = [];
+      for (let i = 0; i < 15; i++) {
+        jobs.push(concBridge.lru.fetch(`item_${i}`, `https://cdn.example.com/item_${i}`, 32));
+      }
+      await Promise.all(jobs);
+      const dlStats = concBridge.getDownloadStats();
+      assert.ok(maxInFlight <= 5, `Concurrent wx.downloadFile MUST be <= 5, observed ${maxInFlight}`);
+      assert.ok(dlStats.maxActive <= 5, `Scheduler maxActive MUST be <= 5, observed ${dlStats.maxActive}`);
+      assert.ok(dlStats.totalRetries >= 1, 'Transient failure must trigger exponential backoff retry');
+
+      // Verify cdn_loader also obeys <= 5 concurrency
+      const cdnCode = fs.readFileSync(path.join(PKG_DIR, 'js/cdn_loader.js'), 'utf8');
+      assert.ok(cdnCode.includes('MAX_CONCURRENT_L0 = 5'), 'cdn_loader MAX_CONCURRENT_L0 must be 5');
+
+      // Build a real tiny POSIX ustar starter.tar and unpack directly into es_cache/ + LRU index
+      function makeUstar(entries) {
+        const blocks = [];
+        for (const e of entries) {
+          const hdr = Buffer.alloc(512, 0);
+          hdr.write(e.name, 0, Math.min(100, e.name.length), 'utf8');
+          hdr.write('0000644\0', 100);
+          hdr.write('0000000\0', 108);
+          hdr.write('0000000\0', 116);
+          hdr.write(e.data.length.toString(8).padStart(11, '0') + '\0', 124);
+          hdr.write('00000000000\0', 136);
+          hdr.write('        ', 148);
+          hdr[156] = 48; // '0'
+          hdr.write('ustar\0', 257);
+          hdr.write('00', 263);
+          let chksum = 0;
+          for (let i = 0; i < 512; i++) chksum += hdr[i];
+          hdr.write(chksum.toString(8).padStart(6, '0') + '\0 ', 148);
+          blocks.push(hdr);
+          blocks.push(e.data);
+          const pad = (512 - (e.data.length % 512)) % 512;
+          if (pad) blocks.push(Buffer.alloc(pad, 0));
+        }
+        blocks.push(Buffer.alloc(1024, 0));
+        return Buffer.concat(blocks);
+      }
+      const starterTar = makeUstar([
+        { name: 'assets/aaaa1111/images/ship/shuttle.png', data: Buffer.from('SHUTTLE_PNG') },
+        { name: 'assets/bbbb2222/sounds/takeoff.mp3', data: Buffer.from('TAKEOFF_MP3') },
+      ]);
+      const unpackedCnt = await concBridge.unpackStarterTarToLru(starterTar);
+      assert.equal(unpackedCnt, 2, 'Expected 2 entries unpacked from starter.tar into es_cache/');
+      assert.ok(concBridge.lru.get('assets/aaaa1111/images/ship/shuttle.png'), 'shuttle.png must be indexed in LRU after unpack');
+      assert.ok(concBridge.lru.get('assets/bbbb2222/sounds/takeoff.mp3'), 'takeoff.mp3 must be indexed in LRU after unpack');
+
+      // Verify starter.tar?v=<sha8> cache-busting & old-pack pruning
+      const sk1 = bridgeMod.extractVersionedCacheKey('https://cdn.example.com/starter.tar?v=1111aaaa', 'starter.tar');
+      const sk2 = bridgeMod.extractVersionedCacheKey('https://cdn.example.com/starter.tar?v=2222bbbb', 'starter.tar');
+      assert.equal(sk1, 'starter.tar?v=1111aaaa');
+      assert.equal(sk2, 'starter.tar?v=2222bbbb');
+      await concBridge.lru.fetch(sk1, 'https://cdn.example.com/starter.tar?v=1111aaaa', 32);
+      const prunedStarter = concBridge.lru.prunePrefix('starter.tar', sk2);
+      assert.ok(prunedStarter >= 1, 'Old starter.tar?v=1111aaaa must be pruned');
+      assert.equal(concBridge.lru.get(sk1), null);
+
+      // Verify game.js createBootOverlay.dispose() resets GL state (P1-3)
+      const gameJsSrc = fs.readFileSync(path.join(PKG_DIR, 'game.js'), 'utf8');
+      assert.ok(gameJsSrc.includes('gl.disable(gl.SCISSOR_TEST)') && gameJsSrc.includes('UNPACK_FLIP_Y_WEBGL, false') && gameJsSrc.includes('gl.activeTexture(gl.TEXTURE0)'),
+        'game.js dispose() must fully reset GL state (P1-3)');
+
+      mockWx.sdk.env = origEnv;
+      mockWx.sdk.getFileSystemManager = origGetFs;
+      mockWx.sdk.downloadFile = origDl;
+      mockWx.sdk.getStorageSync = origGetSt;
+      mockWx.sdk.setStorageSync = origSetSt;
+      console.log(`[PASS] 25. Download concurrency <= 5 (max=${maxInFlight}, retries=${dlStats.totalRetries}), starter.tar unpack (${unpackedCnt} files), ?v=<sha8> prune & P1-3 GL cleanup verified`);
+    }
+
     console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

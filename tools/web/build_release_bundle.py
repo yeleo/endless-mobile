@@ -22,7 +22,10 @@ import tarfile
 from collections import defaultdict
 from pathlib import Path
 
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 
 try:
     import brotli as _brotli
@@ -71,6 +74,43 @@ CORE_UI_KEEP = {
 DATA_EXCLUDE_DIRS = {"_deprecated"}
 CORE_PACK_LIMIT_BYTES = int(3.95 * 1024 * 1024)
 CORE_UI_SMALL_MAX_BYTES = 12 * 1024
+STARTER_BR_MIN_BYTES = 8 * 1024 * 1024
+STARTER_BR_MAX_BYTES = 12 * 1024 * 1024
+
+STARTER_COMMON_SHIPS = (
+    # Starter 6
+    "shuttle", "heavy shuttle", "star barge", "sparrow", "flivver", "bounder",
+    # Common human merchant / freighter / transport
+    "freighter", "bulk freighter", "argosy", "modified argosy", "clipper", "scout",
+    "blackbird", "mule", "bastion", "behemoth", "star queen", "arrow", "hauler",
+    # Common human escorts / warships / Navy / Syndicate
+    "hawk", "fury", "berserker", "quicksilver", "splinter", "manta", "falcon",
+    "corvette", "headhunter", "raven", "firebird", "vanguard", "leviathan",
+    "gunboat", "frigate", "rainmaker", "cruiser", "combat drone", "surveillance drone",
+    # Common pirate / interceptor / fighters
+    "wasp", "interceptor", "boxwing", "finch", "dagger", "lance", "barb",
+)
+
+STARTER_CORE_SOUNDS = (
+    "ui/click", "ui/click soft", "ui/buzz soft", "ui/fail", "ui/target",
+    "ui/alarm", "ui/message", "ui/warning",
+    "takeoff", "landing", "hyperdrive", "jump in", "jump out", "jump drive",
+    "scan", "cloak", "uncloak", "afterburner",
+    "ion tiny", "ion small", "ion medium", "ion large",
+    "plasma tiny", "plasma small", "plasma medium", "plasma large",
+    "atomic tiny", "atomic small", "atomic medium", "atomic large",
+    "blaster", "heavy blaster", "mod blaster", "laser", "heavy laser",
+    "particle", "plasma", "proton", "anti-missile", "heavy anti-missile",
+    "meteor", "sidewinder", "javelin", "torpedo", "rocket", "gatling",
+    "explosion tiny", "explosion small", "explosion medium", "explosion large",
+    "final explosion small", "final explosion medium",
+    "crunch", "hit", "shield", "alarm",
+)
+
+STARTER_CORE_UI = (
+    "ui/milky way", "ui/orbits and key", "ui/mission", "ui/mission empty",
+    "ui/planet dialog button", "ui/status compact", "land/water2",
+)
 
 COMPACT_LAYOUT_SRC = (
     REPO_ROOT
@@ -158,6 +198,8 @@ def optimize_large_bg_image(src: Path, rel_after_images: str, raw_data: bytes) -
 
     Returns: (output_bytes, orig_w, orig_h, was_optimized)
     """
+    if Image is None:
+        return raw_data, 0, 0, False
     try:
         with Image.open(src) as im:
             orig_w, orig_h = im.size
@@ -243,6 +285,251 @@ def build_core_pack_br(core_dir: Path, out_pack_path: Path) -> tuple[int, int, s
     est_br = int(len(gz_bytes) * 0.78)
     out_pack_path.with_suffix(".gz").write_bytes(gz_bytes)
     return len(tar_bytes), est_br, "gzip-9-est"
+
+
+def _collect_human_core_system_sprites(repo_root: Path) -> tuple[set[str], set[str]]:
+    """Collect star/planet/landscape sprites within 2 hops of Rutilicus and 1 hop of Sol."""
+    import re
+    map_sys_path = repo_root / "data" / "map systems.txt"
+    map_pl_path = repo_root / "data" / "map planets.txt"
+    if not map_sys_path.is_file() or not map_pl_path.is_file():
+        return set(), set()
+
+    map_txt = map_sys_path.read_text(encoding="utf-8")
+    sys_links: dict[str, list[str]] = {}
+    cur_sys: str | None = None
+    for line in map_txt.splitlines():
+        m = re.match(r'^system\s+(?:"([^"]+)"|(\S+))', line)
+        if m:
+            cur_sys = m.group(1) or m.group(2)
+            sys_links.setdefault(cur_sys, [])
+            continue
+        if cur_sys:
+            ml = re.match(r'^\tlink\s+(?:"([^"]+)"|(\S+))', line)
+            if ml:
+                sys_links[cur_sys].append(ml.group(1) or ml.group(2))
+
+    def bfs(start: str, depth: int) -> set[str]:
+        seen = {start}
+        frontier = {start}
+        for _ in range(depth):
+            nxt: set[str] = set()
+            for s in frontier:
+                for nb in sys_links.get(s, []):
+                    if nb not in seen:
+                        seen.add(nb)
+                        nxt.add(nb)
+            frontier = nxt
+        return seen
+
+    nearby = bfs("Rutilicus", 2) | bfs("Sol", 1)
+    sys_sprites: set[str] = set()
+    planet_names: set[str] = set()
+    for blk in re.split(r'(?m)^(?=system\s+)', map_txt):
+        m = re.match(r'^system\s+(?:"([^"]+)"|(\S+))', blk)
+        if not m:
+            continue
+        sname = m.group(1) or m.group(2)
+        if sname not in nearby:
+            continue
+        for ms in re.finditer(r'^\t+sprite\s+(?:"([^"]+)"|(\S+))', blk, re.M):
+            sys_sprites.add(ms.group(1) or ms.group(2))
+        for mp in re.finditer(r'^\t+object\s+(?:"([^"]+)"|(\S+))', blk, re.M):
+            planet_names.add(mp.group(1) or mp.group(2))
+
+    planets_txt = map_pl_path.read_text(encoding="utf-8")
+    land_sprites: set[str] = set()
+    for blk in re.split(r'(?m)^(?=planet\s+)', planets_txt):
+        m = re.match(r'^planet\s+(?:"([^"]+)"|(\S+))', blk)
+        if not m:
+            continue
+        pname = m.group(1) or m.group(2)
+        if pname not in planet_names:
+            continue
+        ml = re.search(r'^\tlandscape\s+(?:"([^"]+)"|(\S+))', blk, re.M)
+        if ml:
+            land_sprites.add(ml.group(1) or ml.group(2))
+    return sys_sprites, land_sprites
+
+
+def _compress_brotli_file(src_path: Path, dst_br_path: Path) -> tuple[int, str]:
+    raw = src_path.read_bytes()
+    if _brotli is not None:
+        br = _brotli.compress(raw, quality=6)
+        dst_br_path.write_bytes(br)
+        return len(br), "python-brotli-6"
+    brotli_bin = shutil.which("brotli")
+    if brotli_bin:
+        subprocess.run([brotli_bin, "-q", "6", "-f", "-o", str(dst_br_path), str(src_path)], check=True)
+        return dst_br_path.stat().st_size, "cli-brotli-6"
+    node_bin = shutil.which("node")
+    if node_bin:
+        js = (
+            "const fs=require('fs'),z=require('zlib');"
+            "const d=fs.readFileSync(process.argv[1]);"
+            "const o=z.brotliCompressSync(d,{params:{[z.constants.BROTLI_PARAM_QUALITY]:6,[z.constants.BROTLI_PARAM_SIZE_HINT]:d.length}});"
+            "fs.writeFileSync(process.argv[2],o);"
+        )
+        subprocess.run([node_bin, "-e", js, str(src_path), str(dst_br_path)], check=True)
+        return dst_br_path.stat().st_size, "node-brotli-6"
+    gz = gzip.compress(raw, compresslevel=9)
+    dst_br_path.with_suffix(".gz").write_bytes(gz)
+    return len(gz), "gzip-9-fallback"
+
+
+def build_starter_pack(cdn_dir: Path, out_dir: Path) -> dict:
+    """Build single merged starter.tar / starter.tar.gz / starter.tar.br (8-12 MB compressed).
+
+    Each tar member arcname equals its exact CDN URL path (assets/<sha8>/...), so game.js
+    can unpack directly into USER_DATA_PATH/es_cache/ and populate the LRU index in 1 batch.
+    """
+    idx_path = cdn_dir / "asset_index.json"
+    idx_obj = json.loads(idx_path.read_text(encoding="utf-8"))
+    sprites = idx_obj.get("sprites", {})
+    sounds = idx_obj.get("sounds", {})
+
+    sys_sprites, land_sprites = _collect_human_core_system_sprites(REPO_ROOT)
+
+    # Ordered priority groups so the core experience is always included first.
+    p0_names: list[str] = []
+    p0_names.extend(STARTER_CORE_UI)
+    p0_names.extend(sorted(sys_sprites))
+    for s in STARTER_COMMON_SHIPS:
+        p0_names.append(f"ship/{s}")
+        p0_names.append(f"thumbnail/{s}")
+
+    # Common human basic outfit thumbnails
+    outfit_keywords = (
+        "blaster", "laser", "anti-missile", "meteor", "sidewinder", "javelin",
+        "torpedo", "particle", "proton", "plasma", "gatling", "rocket",
+        "hyperdrive", "scram drive", "shield", "battery", "solar", "rtg",
+        "dwarf core", "fission", "fusion", "fuel", "ramscoop", "bunk",
+        "cargo", "outfit expansion", "cooling", "water coolant", "nitrogen",
+        "ion ", "plasma ", "atomic ", "chipmunk", "greyhound", "impala", "orca",
+        "x1050", "x1700", "x2200", "x2700", "x3200", "x3700",
+        "scan", "local map", "rifle", "security",
+    )
+    p1_names: list[str] = sorted(
+        k for k in sprites
+        if k.startswith("outfit/") and any(w in k.lower() for w in outfit_keywords)
+        and "hai" not in k.lower() and "korath" not in k.lower() and "pug" not in k.lower()
+        and "wanderer" not in k.lower() and "remnant" not in k.lower() and "coalition" not in k.lower()
+        and "quarg" not in k.lower() and "drak" not in k.lower() and "bunrodea" not in k.lower()
+        and "gegno" not in k.lower() and "avgi" not in k.lower() and "rulei" not in k.lower()
+    )
+
+    p2_effects: list[str] = sorted(
+        k for k in sprites
+        if k.startswith("effect/ion flare/")
+        or k.startswith("effect/plasma flare/")
+        or k.startswith("effect/atomic flare/")
+        or k in {
+            "effect/jump drive", "effect/spark", "effect/smoke",
+            "effect/blaster impact", "effect/laser impact", "effect/heavy laser impact",
+            "effect/particle impact", "effect/plasma impact", "effect/proton impact",
+            "effect/meteor fire", "effect/sidewinder fire", "effect/javelin fire",
+            "effect/torpedo fire", "effect/anti-missile fire", "effect/missile death",
+            "effect/tiny flare", "effect/small flare", "effect/medium flare",
+            "effect/explosion/tiny", "effect/explosion/small", "effect/explosion/medium",
+        }
+    )
+    p2_projectiles: list[str] = sorted(
+        k for k in sprites
+        if k.startswith("projectile/") and any(w in k for w in (
+            "blaster", "laser", "particle", "plasma", "proton",
+            "meteor", "sidewinder", "javelin", "torpedo", "rocket",
+            "gatling", "anti-missile", "beam",
+        ))
+        and "hai" not in k and "korath" not in k and "pug" not in k
+        and "wanderer" not in k and "remnant" not in k and "quarg" not in k
+    )
+    p3_land = sorted(land_sprites)
+    p4_asteroids = [
+        "asteroid/small rock/spin",
+        "asteroid/medium rock/spin",
+        "asteroid/small metal/spin",
+    ]
+
+    selected_urls: dict[str, Path] = {}
+    selected_bytes = 0
+    # PNG/JPEG/MP3 tar compresses ~82% under Brotli-6, so 13.0 MB raw lands ~10.7 MB .br (inside 8-12 MB).
+    max_raw_budget = int(13.0 * 1024 * 1024)
+
+    def add_url(url_rel: str, enforce_budget: bool) -> bool:
+        nonlocal selected_bytes
+        if not url_rel or url_rel in selected_urls:
+            return False
+        src = cdn_dir / url_rel
+        if not src.is_file():
+            return False
+        sz = src.stat().st_size
+        if enforce_budget and (selected_bytes + sz) > max_raw_budget:
+            return False
+        selected_urls[url_rel] = src
+        selected_bytes += sz
+        return True
+
+    def add_sprite(name: str, enforce_budget: bool, max_frames: int = 0) -> None:
+        entry = sprites.get(name)
+        if not entry:
+            return
+        frames = [f for f in entry.get("frames", []) if "@2x" not in f.get("rel", "")]
+        if max_frames > 0 and len(frames) > max_frames:
+            frames = frames[:max_frames]
+        for f in frames:
+            add_url(f.get("url", ""), enforce_budget)
+
+    # P0: Core UI + nearby stars/planets + starter/common human ships & thumbnails
+    for nm in p0_names:
+        add_sprite(nm, enforce_budget=False)
+
+    # P1: Core 49+ MP3 SFX (always include)
+    for sk in STARTER_CORE_SOUNDS:
+        if sk in sounds:
+            add_url(sounds[sk], enforce_budget=False)
+
+    # P2: Thruster flares, impacts, basic explosions & projectiles
+    for nm in p2_effects:
+        cap = 4 if ("impact" in nm or "explosion" in nm or "flare/" in nm) else 6
+        add_sprite(nm, enforce_budget=True, max_frames=cap)
+    for nm in p2_projectiles:
+        add_sprite(nm, enforce_budget=True, max_frames=2)
+
+    # P3: Common human outfit thumbnails
+    for nm in p1_names:
+        add_sprite(nm, enforce_budget=True, max_frames=1)
+
+    # P4: Nearby planet landscapes
+    for nm in p3_land:
+        add_sprite(nm, enforce_budget=True, max_frames=1)
+
+    # P5: Light asteroid frames if budget remains
+    for nm in p4_asteroids:
+        add_sprite(nm, enforce_budget=True, max_frames=4)
+
+    starter_tar = out_dir / "starter.tar"
+    starter_gz = out_dir / "starter.tar.gz"
+    starter_br = out_dir / "starter.tar.br"
+    with tarfile.open(starter_tar, mode="w", format=tarfile.USTAR_FORMAT) as tf:
+        for url_rel in sorted(selected_urls.keys()):
+            tf.add(selected_urls[url_rel], arcname=url_rel, recursive=False)
+
+    tar_bytes = starter_tar.stat().st_size
+    gz_payload = gzip.compress(starter_tar.read_bytes(), compresslevel=6)
+    gz_bytes = len(gz_payload)
+    starter_gz.write_bytes(gz_payload)
+    br_bytes, br_method = _compress_brotli_file(starter_tar, starter_br)
+
+    return {
+        "files": len(selected_urls),
+        "raw_bytes": selected_bytes,
+        "tar_bytes": tar_bytes,
+        "gz_bytes": gz_bytes,
+        "br_bytes": br_bytes,
+        "br_mb": round(br_bytes / (1024 * 1024), 3),
+        "br_method": br_method,
+        "within_8_12_mb": STARTER_BR_MIN_BYTES <= br_bytes <= STARTER_BR_MAX_BYTES,
+    }
 
 
 def build_core(core_dir: Path, skip_font: bool) -> None:
@@ -630,6 +917,7 @@ def main() -> int:
     parser.add_argument("--skip-font", action="store_true", help="Reuse existing core subset font if present")
     parser.add_argument("--mp3-cache-dir", type=Path, default=DEFAULT_MP3_CACHE_DIR, help="Cache dir for transcoded MP3 files")
     parser.add_argument("--no-transcode", action="store_true", help="Skip WAV->MP3 transcoding and bundle original WAVs")
+    parser.add_argument("--starter-only", action="store_true", help="Rebuild only starter.tar/.gz/.br from existing cdn_assets/")
     parser.add_argument("--clean", action="store_true", help="Remove existing core/ and cdn_assets/ before building")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
@@ -637,6 +925,14 @@ def main() -> int:
     out_dir = args.out_dir.expanduser().resolve()
     core_dir = out_dir / "core"
     cdn_dir = out_dir / "cdn_assets"
+
+    if args.starter_only:
+        print(f"[bundle] building starter pack only -> {out_dir / 'starter.tar'}")
+        starter_stats = build_starter_pack(cdn_dir, out_dir)
+        print(json.dumps({"starter_pack": starter_stats}, ensure_ascii=False, indent=2))
+        if starter_stats["br_bytes"] > STARTER_BR_MAX_BYTES:
+            print(f"[warn] starter.tar.br exceeds 12 MB ceiling ({starter_stats['br_bytes']:,} > {STARTER_BR_MAX_BYTES:,})!", file=sys.stderr)
+        return 0
 
     # Always clean core/ by default to prevent stale ghost files from leaking into core.tar.
     saved_subset_font: bytes | None = None
@@ -692,6 +988,9 @@ def main() -> int:
             gzip.compress(asset_index_path.read_bytes(), compresslevel=9)
         )
 
+    print(f"[bundle] building starter pack -> {out_dir / 'starter.tar'}")
+    starter_stats = build_starter_pack(cdn_dir, out_dir)
+
     def mb(b: int) -> str:
         return f"{b / (1024 * 1024):.3f} MB"
 
@@ -725,16 +1024,20 @@ def main() -> int:
         "cdn_assets_files": cdn_stats["cdn_files"],
         "cdn_assets_raw_bytes": cdn_stats["cdn_raw_bytes"],
         "cdn_assets_raw_mb": round(cdn_stats["cdn_raw_bytes"] / (1024 * 1024), 3),
+        "starter_pack": starter_stats,
     }
     print("\n=== RELEASE BUNDLE SUMMARY ===")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     br_label = "exact" if _brotli is not None else "est"
     print(f"Core raw: {mb(core_raw)} | Core gzip: {mb(core_gz)} | Core brotli-11 ({br_label}): {mb(core_br)}")
     print(f"core.pack.br ({pack_method}): {pack_br_bytes:,} B ({mb(pack_br_bytes)}) [tar={pack_tar_bytes:,} B, limit={CORE_PACK_LIMIT_BYTES:,} B / 3.800 MB]")
+    print(f"starter.tar.br ({starter_stats['br_method']}): {starter_stats['br_bytes']:,} B ({mb(starter_stats['br_bytes'])}) [files={starter_stats['files']}, tar={starter_stats['tar_bytes']:,} B, gz={starter_stats['gz_bytes']:,} B]")
     print(f"asset_index.json raw: {cdn_stats['index_raw_bytes']:,} B | gzip: {cdn_stats['index_gzip_bytes']:,} B ({summary['asset_index_gzip_kb']} KB)")
     print(f"cdn_assets: {cdn_stats['cdn_files']} files, {cdn_stats['sprite_count']} sprites, {cdn_stats['sound_count']} sounds, {mb(cdn_stats['cdn_raw_bytes'])}")
     if pack_br_bytes > CORE_PACK_LIMIT_BYTES:
         print(f"[warn] core.pack.br exceeds 3.8 MB limit ({pack_br_bytes:,} > {CORE_PACK_LIMIT_BYTES:,})!", file=sys.stderr)
+    if starter_stats["br_bytes"] > STARTER_BR_MAX_BYTES:
+        print(f"[warn] starter.tar.br exceeds 12 MB ceiling ({starter_stats['br_bytes']:,} > {STARTER_BR_MAX_BYTES:,})!", file=sys.stderr)
     return 0
 
 

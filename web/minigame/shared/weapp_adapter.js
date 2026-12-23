@@ -158,6 +158,71 @@
     return { width: w || 1, height: h || 1, getContext: function () { return null; } };
   });
 
+  function _wrapCanvasGlFramebufferCache(gl) {
+    if (!gl || typeof gl !== 'object' || gl.__esFboCacheWrapped) return;
+    if (typeof gl.bindFramebuffer !== 'function' || typeof gl.getParameter !== 'function') return;
+    var GL_FRAMEBUFFER = 0x8D40;
+    var GL_READ_FRAMEBUFFER = 0x8CA8;
+    var GL_DRAW_FRAMEBUFFER = 0x8CA9;
+    var GL_FRAMEBUFFER_BINDING = 0x8CA6; // 36006 (alias of DRAW_FRAMEBUFFER_BINDING)
+    var GL_READ_FRAMEBUFFER_BINDING = 0x8CAA; // 36010
+    var cachedDrawFbo = null;
+    var cachedReadFbo = null;
+    var nativeFbQueryBroken = false;
+    var origBindFramebuffer = gl.bindFramebuffer;
+    var origGetParameter = gl.getParameter;
+    var origDeleteFramebuffer = typeof gl.deleteFramebuffer === 'function' ? gl.deleteFramebuffer : null;
+
+    var wrappedBind = function (target, fb) {
+      var normFb = fb ? fb : null;
+      if (target === GL_FRAMEBUFFER) {
+        cachedDrawFbo = normFb;
+        cachedReadFbo = normFb;
+      } else if (target === GL_DRAW_FRAMEBUFFER) {
+        cachedDrawFbo = normFb;
+      } else if (target === GL_READ_FRAMEBUFFER) {
+        cachedReadFbo = normFb;
+      }
+      return origBindFramebuffer.call(this, target, fb);
+    };
+    var wrappedGetParam = function (pname) {
+      if (pname === GL_FRAMEBUFFER_BINDING || pname === GL_READ_FRAMEBUFFER_BINDING) {
+        var cached = (pname === GL_READ_FRAMEBUFFER_BINDING) ? cachedReadFbo : cachedDrawFbo;
+        if (nativeFbQueryBroken) return cached;
+        try {
+          var res = origGetParameter.call(this, pname);
+          if (typeof res === 'undefined') {
+            nativeFbQueryBroken = true;
+            return cached;
+          }
+          return res;
+        } catch (_) {
+          nativeFbQueryBroken = true;
+          return cached;
+        }
+      }
+      return origGetParameter.call(this, pname);
+    };
+    try {
+      gl.bindFramebuffer = wrappedBind;
+      gl.getParameter = wrappedGetParam;
+      if (origDeleteFramebuffer) {
+        gl.deleteFramebuffer = function (fb) {
+          if (fb && fb === cachedDrawFbo) cachedDrawFbo = null;
+          if (fb && fb === cachedReadFbo) cachedReadFbo = null;
+          return origDeleteFramebuffer.call(this, fb);
+        };
+      }
+      Object.defineProperty(gl, '__esFboCacheWrapped', { value: true, writable: false, configurable: true, enumerable: false });
+    } catch (_) {
+      try {
+        Object.defineProperty(gl, 'bindFramebuffer', { value: wrappedBind, writable: true, configurable: true });
+        Object.defineProperty(gl, 'getParameter', { value: wrappedGetParam, writable: true, configurable: true });
+        gl.__esFboCacheWrapped = true;
+      } catch (__) {}
+    }
+  }
+
   function _wrapCanvasGetContext(c) {
     if (!c || c.__esGetContextWrapped || typeof c.getContext !== 'function') return;
     var origGetContext = c.getContext;
@@ -190,6 +255,9 @@
         gl = _cachedGl.webgl;
       }
       if (gl && typeof gl === 'object') {
+        if (t === 'webgl2' || t === 'webgl' || t === 'experimental-webgl') {
+          _wrapCanvasGlFramebufferCache(gl);
+        }
         if (t === 'webgl2') {
           _cachedGl.webgl2 = gl;
           if (_webgl2CtxSet) {
@@ -418,15 +486,160 @@
     colorDepth: 24,
     pixelDepth: 24
   }, true);
-  if (typeof g.performance === 'undefined' || typeof g.performance.now !== 'function') {
-    var wxPerf = (sdk && typeof sdk.getPerformance === 'function') ? sdk.getPerformance() : null;
-    if (wxPerf && typeof wxPerf.now === 'function') {
-      g.performance = wxPerf;
-    } else {
-      var perfStart = Date.now();
-      g.performance = { now: function () { return Date.now() - perfStart; } };
+  // Calibrate performance.now() strictly to monotonic milliseconds (ms) starting at 0.
+  // Android WeChat wx.getPerformance().now() returns microseconds (us), which otherwise
+  // inflates [ES-BootPerf] by 1000x and pushes main.cpp's 60Hz accumulator to run 2x-4x speed.
+  (function initCalibratedClock() {
+    var rawPerf = null;
+    var hasNativePerf = false;
+    if (sdk && typeof sdk.getPerformance === 'function') {
+      try {
+        var wp = sdk.getPerformance();
+        if (wp && typeof wp.now === 'function') {
+          rawPerf = wp;
+          hasNativePerf = true;
+        }
+      } catch (_) {}
     }
-  }
+    if (!rawPerf && typeof g.performance !== 'undefined' && g.performance && typeof g.performance.now === 'function') {
+      rawPerf = g.performance;
+      hasNativePerf = true;
+    }
+
+    var dateOrigin = Date.now();
+    var lastDate = dateOrigin;
+    var lastOut = 0;
+    var clockSrc = 'date';
+    var scale = 1;
+    var perfOrigin = 0;
+    var anchorPerf = 0;
+    var anchorDate = dateOrigin;
+    var calibrated = false;
+    var useDateFallback = !hasNativePerf;
+
+    function readRawPerf() {
+      try {
+        var v = Number(rawPerf.now());
+        return (isFinite(v) && v >= 0) ? v : NaN;
+      } catch (_) {
+        return NaN;
+      }
+    }
+
+    if (hasNativePerf) {
+      var p0 = readRawPerf();
+      if (!isFinite(p0)) {
+        useDateFallback = true;
+        clockSrc = 'date';
+      } else {
+        anchorPerf = p0;
+        anchorDate = dateOrigin;
+        var ratioAbs = dateOrigin > 0 ? (p0 / dateOrigin) : 0;
+        if (ratioAbs >= 500 && ratioAbs <= 2000) {
+          // Absolute epoch-scale microseconds (e.g. ~1.79e15)
+          clockSrc = 'perf_us';
+          scale = 0.001;
+          calibrated = true;
+        } else if (ratioAbs >= 0.5 && ratioAbs <= 2.0) {
+          // Absolute epoch-scale milliseconds (e.g. ~1.79e12)
+          clockSrc = 'perf_ms';
+          scale = 1;
+          calibrated = true;
+        } else if (sdk && String(sysInfo.platform || '').toLowerCase() === 'android') {
+          // WeChat Android API officially returns microseconds; verify dynamically against Date.now().
+          clockSrc = 'perf_us';
+          scale = 0.001;
+          calibrated = false;
+        } else {
+          // Default to ms for iOS/DevTools, still dynamically verified once >=20ms passes.
+          clockSrc = 'perf_ms';
+          scale = 1;
+          calibrated = false;
+        }
+        perfOrigin = p0;
+      }
+    }
+
+    function readDateMono() {
+      var d = Date.now();
+      if (d < lastDate) d = lastDate;
+      else lastDate = d;
+      var out = d - dateOrigin;
+      if (out < lastOut) out = lastOut;
+      lastOut = out;
+      return out;
+    }
+
+    var calibratedNow = function () {
+      if (useDateFallback) return readDateMono();
+      var p = readRawPerf();
+      if (!isFinite(p)) {
+        useDateFallback = true;
+        clockSrc = 'date';
+        return readDateMono();
+      }
+      var d = Date.now();
+      var dd = d - anchorDate;
+      var dp = p - anchorPerf;
+      if (!calibrated && dd >= 20) {
+        var r = dp / dd;
+        var newScale = scale;
+        var newSrc = clockSrc;
+        if (r >= 500 && r <= 2000) {
+          newScale = 0.001;
+          newSrc = 'perf_us';
+          calibrated = true;
+        } else if (r >= 0.5 && r <= 2.0) {
+          newScale = 1;
+          newSrc = 'perf_ms';
+          calibrated = true;
+        } else if (dd >= 100 && (r < 0.2 || r > 5.0)) {
+          useDateFallback = true;
+          clockSrc = 'date';
+          if (g.__esClockInfo) { g.__esClockInfo.src = clockSrc; g.__esClockInfo.scale = 1; }
+          return readDateMono();
+        }
+        if (newScale !== scale) {
+          // Rebase offset seamlessly so output remains monotonic across calibration switch.
+          perfOrigin = p - (lastOut / newScale);
+          scale = newScale;
+          clockSrc = newSrc;
+          if (g.__esClockInfo) { g.__esClockInfo.src = clockSrc; g.__esClockInfo.scale = scale; }
+        } else {
+          clockSrc = newSrc;
+        }
+      }
+      var val = (p - perfOrigin) * scale;
+      if (!isFinite(val) || val < 0) {
+        useDateFallback = true;
+        clockSrc = 'date';
+        return readDateMono();
+      }
+      if (calibrated && dd >= 500 && Math.abs(val - (d - dateOrigin)) > Math.max(5000, dd * 3)) {
+        // Guard against runaway/broken native clock drifting wildly from wall time.
+        useDateFallback = true;
+        clockSrc = 'date';
+        if (g.__esClockInfo) { g.__esClockInfo.src = clockSrc; g.__esClockInfo.scale = 1; }
+        return readDateMono();
+      }
+      if (val < lastOut) val = lastOut;
+      else lastOut = val;
+      return val;
+    };
+
+    var sampleMs = Number(calibratedNow().toFixed(2));
+    var perfShim = { now: calibratedNow };
+    if (rawPerf && typeof rawPerf.createBuffer === 'function') {
+      try { perfShim.createBuffer = rawPerf.createBuffer.bind(rawPerf); } catch (_) {}
+    }
+    safeSet(g, '__esClockInfo', { src: clockSrc, scale: scale, sample: sampleMs }, false);
+    safeSet(g, 'performance', perfShim, false);
+    if (typeof globalThis !== 'undefined' && globalThis !== g) safeSet(globalThis, 'performance', perfShim, false);
+    if (typeof window !== 'undefined' && window !== g) safeSet(window, 'performance', perfShim, false);
+    if (typeof console !== 'undefined' && console.log) {
+      console.log('[ES-Clock] src=' + clockSrc + ' sample=' + sampleMs + 'ms');
+    }
+  })();
   if (typeof g.requestAnimationFrame !== 'function') {
     g.requestAnimationFrame = function (cb) {
       return setTimeout(function () { cb(g.performance.now()); }, 16);
@@ -607,6 +820,9 @@
     var bindTouch = function (wxFn, domType) {
       if (typeof sdk[wxFn] !== 'function') return;
       sdk[wxFn](function (e) {
+        if (domType === 'touchstart' && typeof g.__esUnlockAudio === 'function') {
+          try { g.__esUnlockAudio(); } catch (_) {}
+        }
         var rawTouches = normalizeTouches(e && e.touches);
         var rawChanged = normalizeTouches(e && e.changedTouches);
         var isEnd = (domType === 'touchend' || domType === 'touchcancel');

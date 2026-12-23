@@ -50,11 +50,128 @@
     return fallbackName || "";
   }
 
+  const DOWNLOAD_MAX_CONCURRENT = 5; // Stay well under WeChat's 10 concurrent downloadFile limit
+  const DOWNLOAD_MAX_RETRIES = 2;
+  const DOWNLOAD_RETRY_DELAYS_MS = [400, 1200];
+
+  function createDownloadScheduler(sdk) {
+    const queue = [];
+    let active = 0;
+    const stats = {
+      active: 0,
+      maxActive: 0,
+      queued: 0,
+      maxConcurrent: DOWNLOAD_MAX_CONCURRENT,
+      totalStarted: 0,
+      totalCompleted: 0,
+      totalRetries: 0,
+      totalFailed: 0,
+    };
+
+    function syncStats() {
+      stats.active = active;
+      stats.queued = queue.length;
+    }
+
+    function isRetryableStatus(code) {
+      return code === 0 || code === 408 || code === 429 || (code >= 500 && code < 600);
+    }
+
+    function pump() {
+      while (active < DOWNLOAD_MAX_CONCURRENT && queue.length > 0) {
+        const job = queue.shift();
+        startJob(job);
+      }
+      syncStats();
+    }
+
+    function startJob(job) {
+      active += 1;
+      stats.totalStarted += 1;
+      if (active > stats.maxActive) stats.maxActive = active;
+      syncStats();
+
+      let finished = false;
+      const done = (err, res) => {
+        if (finished) return;
+        finished = true;
+        active = Math.max(0, active - 1);
+        syncStats();
+
+        if (!err) {
+          stats.totalCompleted += 1;
+          job.resolve(res);
+          pump();
+          return;
+        }
+        const retryable = err && err.nonRetryable ? false : true;
+        if (retryable && job.attempt < DOWNLOAD_MAX_RETRIES) {
+          const delay = DOWNLOAD_RETRY_DELAYS_MS[job.attempt] || 1200;
+          job.attempt += 1;
+          stats.totalRetries += 1;
+          pump();
+          setTimeout(() => {
+            queue.push(job);
+            pump();
+          }, delay);
+          return;
+        }
+        stats.totalFailed += 1;
+        job.reject(err);
+        pump();
+      };
+
+      try {
+        const task = sdk.downloadFile({
+          url: job.url,
+          filePath: job.filePath,
+          success(res) {
+            if (!res || res.statusCode !== 200) {
+              const code = res ? Number(res.statusCode) : 0;
+              const err = new Error("download failed: HTTP " + code);
+              err.statusCode = code;
+              err.nonRetryable = !isRetryableStatus(code);
+              done(err);
+              return;
+            }
+            done(null, res);
+          },
+          fail(err) {
+            done(err || new Error("download failed"));
+          },
+        });
+        if (task && typeof task.onProgressUpdate === "function" && typeof job.onProgress === "function") {
+          try {
+            task.onProgressUpdate((p) => {
+              try { job.onProgress(p); } catch (_) {}
+            });
+          } catch (_) {}
+        }
+      } catch (err) {
+        done(err);
+      }
+    }
+
+    return {
+      enqueue(url, filePath, onProgress) {
+        return new Promise((resolve, reject) => {
+          queue.push({ url, filePath, onProgress, attempt: 0, resolve, reject });
+          pump();
+        });
+      },
+      getStats() {
+        syncStats();
+        return Object.assign({}, stats);
+      },
+    };
+  }
+
   function createLruCache(sdk, maxBytes) {
     const INDEX_KEY = "es_lru_index_v1";
     const FLUSH_DEBOUNCE_MS = 1500;
     const cacheDir = sdk && sdk.env && sdk.env.USER_DATA_PATH ? sdk.env.USER_DATA_PATH + "/es_cache" : "";
     const fs = sdk && typeof sdk.getFileSystemManager === "function" ? sdk.getFileSystemManager() : null;
+    const scheduler = sdk && typeof sdk.downloadFile === "function" ? createDownloadScheduler(sdk) : null;
     let indexCache = null;
     let flushTimer = null;
     let dirty = false;
@@ -137,7 +254,36 @@
 
     return {
       maxBytes,
+      cacheDir,
       flush: flushIndexNow,
+      getDownloadStats() {
+        return scheduler ? scheduler.getStats() : {
+          active: 0, maxActive: 0, queued: 0, maxConcurrent: DOWNLOAD_MAX_CONCURRENT,
+          totalStarted: 0, totalCompleted: 0, totalRetries: 0, totalFailed: 0,
+        };
+      },
+      safeName(key) {
+        return String(key || "").replace(/[^a-zA-Z0-9._-]/g, "_");
+      },
+      setBatchEntry(key, destPath, size) {
+        if (!key || !destPath) return;
+        const index = loadIndex();
+        index[key] = { path: destPath, size: size || 0, ts: Date.now() };
+        dirty = true;
+      },
+      evictNow() {
+        const index = loadIndex();
+        evictIfNeeded(index, 0);
+        dirty = true;
+      },
+      deleteFile(targetPath) {
+        if (!fs || !targetPath) return;
+        if (typeof fs.unlink === "function") {
+          try { fs.unlink({ filePath: targetPath, success() {}, fail() {} }); } catch (_) {}
+        } else {
+          try { fs.unlinkSync(targetPath); } catch (_) {}
+        }
+      },
       remove(key) {
         const index = loadIndex();
         if (index[key]) {
@@ -196,59 +342,41 @@
         ensureDir();
         const safeName = key.replace(/[^a-zA-Z0-9._-]/g, "_");
         const destPath = cacheDir + "/" + safeName;
-        return new Promise((resolve, reject) => {
-          const task = sdk.downloadFile({
-            url,
-            filePath: destPath,
-            success(res) {
-              if (res.statusCode !== 200) {
-                reject(new Error("download failed: HTTP " + res.statusCode));
-                return;
-              }
-              const index = loadIndex();
-              const initialSize = expectedBytes || res.totalBytesWritten || 0;
-              evictIfNeeded(index, initialSize);
-              index[key] = { path: destPath, size: initialSize, ts: Date.now() };
-              saveIndex(index);
-              if (!initialSize && typeof fs.stat === "function") {
-                try {
-                  fs.stat({
-                    path: destPath,
-                    success(stRes) {
-                      const st = stRes && stRes.stats ? stRes.stats : stRes;
-                      if (st && typeof st.size === "number" && st.size > 0) {
-                        const curIdx = loadIndex();
-                        if (curIdx[key] && curIdx[key].path === destPath) {
-                          curIdx[key].size = st.size;
-                          evictIfNeeded(curIdx, 0);
-                          saveIndex(curIdx);
-                        }
-                      }
-                    },
-                    fail() {},
-                  });
-                } catch (_) {}
-              } else if (!initialSize && typeof fs.statSync === "function") {
-                try {
-                  const st = fs.statSync(destPath);
-                  if (st && typeof st.size === "number") {
-                    index[key].size = st.size;
-                    evictIfNeeded(index, 0);
-                    saveIndex(index);
-                  }
-                } catch (_) {}
-              }
-              resolve(destPath);
-            },
-            fail: reject,
-          });
-          if (task && typeof task.onProgressUpdate === "function" && typeof onProgress === "function") {
+        return scheduler.enqueue(url, destPath, onProgress).then((res) => {
+          const index = loadIndex();
+          const initialSize = expectedBytes || (res && res.totalBytesWritten) || 0;
+          evictIfNeeded(index, initialSize);
+          index[key] = { path: destPath, size: initialSize, ts: Date.now() };
+          saveIndex(index);
+          if (!initialSize && typeof fs.stat === "function") {
             try {
-              task.onProgressUpdate((p) => {
-                try { onProgress(p); } catch (_) {}
+              fs.stat({
+                path: destPath,
+                success(stRes) {
+                  const st = stRes && stRes.stats ? stRes.stats : stRes;
+                  if (st && typeof st.size === "number" && st.size > 0) {
+                    const curIdx = loadIndex();
+                    if (curIdx[key] && curIdx[key].path === destPath) {
+                      curIdx[key].size = st.size;
+                      evictIfNeeded(curIdx, 0);
+                      saveIndex(curIdx);
+                    }
+                  }
+                },
+                fail() {},
               });
             } catch (_) {}
+          } else if (!initialSize && typeof fs.statSync === "function") {
+            try {
+              const st = fs.statSync(destPath);
+              if (st && typeof st.size === "number") {
+                index[key].size = st.size;
+                evictIfNeeded(index, 0);
+                saveIndex(index);
+              }
+            } catch (_) {}
           }
+          return destPath;
         });
       },
     };
@@ -336,6 +464,102 @@
       offset += Math.ceil(size / 512) * 512;
     }
     return fileCount;
+  }
+
+  // Unpack POSIX ustar starter.tar directly into USER_DATA_PATH/es_cache/
+  // and register all entries in the LRU index with a single batch flush.
+  function unpackStarterTarToLru(arrayBuffer, sdk, lru, onProgress) {
+    if (!arrayBuffer || !sdk || !lru || !lru.cacheDir || typeof sdk.getFileSystemManager !== "function") {
+      return Promise.resolve(0);
+    }
+    const fs = sdk.getFileSystemManager();
+    const bytes = arrayBuffer instanceof Uint8Array ? arrayBuffer : new Uint8Array(arrayBuffer);
+    const dec = typeof TextDecoder !== "undefined" ? new TextDecoder("utf-8") : null;
+    function readStr(offset, len) {
+      let end = offset;
+      const limit = offset + len;
+      while (end < limit && bytes[end] !== 0) end++;
+      const slice = bytes.subarray(offset, end);
+      if (dec) return dec.decode(slice);
+      let s = "";
+      for (let i = 0; i < slice.length; i++) s += String.fromCharCode(slice[i]);
+      return s;
+    }
+
+    const entries = [];
+    let offset = 0;
+    while (offset + 512 <= bytes.length) {
+      if (bytes[offset] === 0) break;
+      const name = readStr(offset, 100);
+      const sizeStr = readStr(offset + 124, 12).trim();
+      const typeFlag = bytes[offset + 156];
+      const prefix = readStr(offset + 345, 155);
+      const size = sizeStr ? parseInt(sizeStr, 8) : 0;
+      const fullName = (prefix ? prefix + "/" + name : name).replace(/^\.\/+/, "").replace(/^\/+/, "");
+      offset += 512;
+
+      if (fullName && (typeFlag === 0 || typeFlag === 48 /* '0' regular file */) && !fullName.endsWith("/")) {
+        entries.push({ key: fullName, offset, size });
+      }
+      offset += Math.ceil(size / 512) * 512;
+    }
+
+    if (entries.length === 0) return Promise.resolve(0);
+    try { fs.accessSync(lru.cacheDir); } catch (_) {
+      try { fs.mkdirSync(lru.cacheDir, true); } catch (__) {}
+    }
+
+    const total = entries.length;
+    let done = 0;
+    let written = 0;
+    let idx = 0;
+    const WRITE_CONCURRENCY = 12;
+
+    const writeOne = (ent) => {
+      const safeName = lru.safeName ? lru.safeName(ent.key) : ent.key.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const destPath = lru.cacheDir + "/" + safeName;
+      const sliceAb = bytes.buffer.slice(bytes.byteOffset + ent.offset, bytes.byteOffset + ent.offset + ent.size);
+      if (typeof fs.writeFile === "function") {
+        return new Promise((resolve) => {
+          fs.writeFile({
+            filePath: destPath,
+            data: sliceAb,
+            success() {
+              lru.setBatchEntry(ent.key, destPath, ent.size);
+              written++;
+              resolve();
+            },
+            fail() { resolve(); },
+          });
+        });
+      }
+      try {
+        fs.writeFileSync(destPath, sliceAb);
+        lru.setBatchEntry(ent.key, destPath, ent.size);
+        written++;
+      } catch (_) {}
+      return Promise.resolve();
+    };
+
+    const worker = async () => {
+      while (idx < total) {
+        const ent = entries[idx++];
+        await writeOne(ent);
+        done++;
+        if (typeof onProgress === "function" && (done === total || (done % 16) === 0)) {
+          try { onProgress(done, total); } catch (_) {}
+        }
+      }
+    };
+
+    const workers = [];
+    const n = Math.min(WRITE_CONCURRENCY, total);
+    for (let i = 0; i < n; i++) workers.push(worker());
+    return Promise.all(workers).then(() => {
+      if (typeof lru.evictNow === "function") lru.evictNow();
+      if (typeof lru.flush === "function") lru.flush(true);
+      return written;
+    });
   }
 
   function createSaveSync(sdk) {
@@ -767,6 +991,8 @@
       extractVersionedCacheKey,
       audio,
       unpackTarToFs,
+      unpackStarterTarToLru: (ab, onProgress) => unpackStarterTarToLru(ab, sdk, lru, onProgress),
+      getDownloadStats: () => lru.getDownloadStats(),
       hydrateSaves: saveSync.hydrateSaves,
       flushSaves: saveSync.flushSaves,
       savesDir: saveSync.baseDir,
@@ -784,6 +1010,10 @@
     AD_SLOT_NAMES,
     extractVersionedCacheKey,
     unpackTarToFs,
+    unpackStarterTarToLru,
+    DOWNLOAD_MAX_CONCURRENT,
+    DOWNLOAD_MAX_RETRIES,
+    DOWNLOAD_RETRY_DELAYS_MS,
     createBridge,
   };
 });

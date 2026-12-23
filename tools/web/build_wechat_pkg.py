@@ -112,6 +112,9 @@ def main() -> int:
         if cand.is_file():
             core_sha8 = file_sha8(cand)
             break
+    starter_sha8 = ""
+    if (bundle_dir / "starter.tar").is_file():
+        starter_sha8 = file_sha8(bundle_dir / "starter.tar")
     idx_sha8 = ""
     for cand in (bundle_dir / "asset_index.json", bundle_dir / "cdn_assets" / "asset_index.json", bundle_dir / "core" / "asset_index.json"):
         if cand.is_file():
@@ -125,18 +128,27 @@ def main() -> int:
     if args.cdn_base:
         base = args.cdn_base.rstrip("/")
         core_url = f"{base}/core.tar?v={core_sha8}" if core_sha8 else f"{base}/core.tar"
+        starter_url = f"{base}/starter.tar?v={starter_sha8}" if starter_sha8 else f"{base}/starter.tar"
         idx_url = f"{base}/asset_index.json?v={idx_sha8}" if idx_sha8 else f"{base}/asset_index.json"
         txt_new, n1 = re.subn(r'cdnBaseUrl:\s*"[^"]*"', f'cdnBaseUrl: "{base}"', txt_new, count=1)
         txt_new, n2 = re.subn(r'coreTarUrl:\s*"[^"]*"', f'coreTarUrl: "{core_url}"', txt_new, count=1)
+        txt_new, n2s = re.subn(r'starterTarUrl:\s*"[^"]*"', f'starterTarUrl: "{starter_url}"', txt_new, count=1)
         txt_new, n3 = re.subn(r'assetIndexUrl:\s*"[^"]*"', f'assetIndexUrl: "{idx_url}"', txt_new, count=1)
-        if n1 == 0 or n2 == 0 or n3 == 0:
-            raise RuntimeError(f"Failed to patch URLs in {game_js_out} (n1={n1}, n2={n2}, n3={n3})")
-        print(f"[wechat_pkg] injected cdnBaseUrl={base} coreTarUrl={core_url} assetIndexUrl={idx_url}")
-    elif core_sha8 or idx_sha8:
+        if n1 == 0 or n2 == 0 or n2s == 0 or n3 == 0:
+            raise RuntimeError(f"Failed to patch URLs in {game_js_out} (n1={n1}, n2={n2}, n2s={n2s}, n3={n3})")
+        print(f"[wechat_pkg] injected cdnBaseUrl={base} coreTarUrl={core_url} starterTarUrl={starter_url} assetIndexUrl={idx_url}")
+    elif core_sha8 or starter_sha8 or idx_sha8:
         if core_sha8:
             txt_new = re.sub(
                 r'(coreTarUrl:\s*"[^"?]+)(?:\?[^"]*)?(")',
                 rf'\g<1>?v={core_sha8}\g<2>',
+                txt_new,
+                count=1,
+            )
+        if starter_sha8:
+            txt_new = re.sub(
+                r'(starterTarUrl:\s*"[^"?]+)(?:\?[^"]*)?(")',
+                rf'\g<1>?v={starter_sha8}\g<2>',
                 txt_new,
                 count=1,
             )
@@ -147,7 +159,7 @@ def main() -> int:
                 txt_new,
                 count=1,
             )
-        print(f"[wechat_pkg] injected cache-busting hashes core=?v={core_sha8 or 'none'} index=?v={idx_sha8 or 'none'}")
+        print(f"[wechat_pkg] injected cache-busting hashes core=?v={core_sha8 or 'none'} starter=?v={starter_sha8 or 'none'} index=?v={idx_sha8 or 'none'}")
 
     if txt_new != orig_txt:
         game_js_out.write_text(txt_new, encoding="utf-8")
