@@ -57,6 +57,10 @@ set(EMCC_FLAGS
     "-sFORCE_FILESYSTEM=1"
     "-sEXPORTED_FUNCTIONS=['_main','_esOnRewardedAdResult','_esOnCdnAssetReady','_esOnPlatformTextInput','_esDumpUiAudit']"
     "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap','FS','callMain']"
+    # Emscripten 7.0.5 marks MINIFY_WASM_IMPORTS_AND_EXPORTS as internal; linking
+    # -lexports.js officially disables import/export name minification (see link.py:1607)
+    # while preserving -O3, metadce, DECLARE_ASM_MODULE_EXPORTS=1, and JS minification.
+    "-lexports.js"
 )
 
 if(ES_MINIGAME)

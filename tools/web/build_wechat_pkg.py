@@ -88,6 +88,242 @@ def verify_wasm_cjk_injection(wasm_path: Path) -> None:
     print(f"[wasm_cjk_gate] PASS {wasm_path.name} ({len(data):,} B raw) zh={counts} leaked_en={leaked_counts}")
 
 
+def _read_uleb128(buf: bytes, pos: int) -> tuple[int, int]:
+    result = 0
+    shift = 0
+    while True:
+        b = buf[pos]
+        pos += 1
+        result |= (b & 0x7F) << shift
+        if (b & 0x80) == 0:
+            return result, pos
+        shift += 7
+
+
+def _skip_limits(buf: bytes, pos: int) -> int:
+    flags = buf[pos]
+    pos += 1
+    _, pos = _read_uleb128(buf, pos)
+    if flags & 0x01:
+        _, pos = _read_uleb128(buf, pos)
+    return pos
+
+
+def parse_wasm_imports_exports(wasm_bytes: bytes) -> tuple[list[tuple[str, str]], list[str]]:
+    if wasm_bytes[:8] != b"\x00asm\x01\x00\x00\x00":
+        raise RuntimeError("Invalid WASM binary header")
+    imports: list[tuple[str, str]] = []
+    exports: list[str] = []
+    pos = 8
+    total = len(wasm_bytes)
+    while pos < total:
+        sec_id = wasm_bytes[pos]
+        pos += 1
+        sec_size, pos = _read_uleb128(wasm_bytes, pos)
+        sec_end = pos + sec_size
+        if sec_id == 2:
+            cnt, p = _read_uleb128(wasm_bytes, pos)
+            for _ in range(cnt):
+                mlen, p = _read_uleb128(wasm_bytes, p)
+                mod = wasm_bytes[p:p + mlen].decode("utf-8")
+                p += mlen
+                nlen, p = _read_uleb128(wasm_bytes, p)
+                name = wasm_bytes[p:p + nlen].decode("utf-8")
+                p += nlen
+                kind = wasm_bytes[p]
+                p += 1
+                if kind == 0:
+                    _, p = _read_uleb128(wasm_bytes, p)
+                elif kind == 1:
+                    p += 1
+                    p = _skip_limits(wasm_bytes, p)
+                elif kind == 2:
+                    p = _skip_limits(wasm_bytes, p)
+                elif kind == 3:
+                    p += 2
+                elif kind == 4:
+                    p += 1
+                    _, p = _read_uleb128(wasm_bytes, p)
+                else:
+                    raise RuntimeError(f"Unknown WASM import kind {kind}")
+                imports.append((mod, name))
+        elif sec_id == 7:
+            cnt, p = _read_uleb128(wasm_bytes, pos)
+            for _ in range(cnt):
+                nlen, p = _read_uleb128(wasm_bytes, p)
+                name = wasm_bytes[p:p + nlen].decode("utf-8")
+                p += nlen
+                _kind = wasm_bytes[p]
+                p += 1
+                _, p = _read_uleb128(wasm_bytes, p)
+                exports.append(name)
+        pos = sec_end
+    return imports, exports
+
+
+def _extract_js_object_keys(js_text: str, anchor: str) -> set[str]:
+    idx = js_text.find(anchor)
+    if idx < 0:
+        raise RuntimeError(f"Could not find {anchor!r} in JS glue")
+    start = js_text.index("{", idx)
+    depth = 0
+    i = start
+    n = len(js_text)
+    keys: set[str] = set()
+    expect_key = False
+    prev_sig = ""
+    while i < n:
+        c = js_text[i]
+        if c == "/" and i + 1 < n and js_text[i + 1] == "/":
+            nl = js_text.find("\n", i)
+            i = n if nl < 0 else nl + 1
+            continue
+        if c == "/" and i + 1 < n and js_text[i + 1] == "*":
+            end_c = js_text.find("*/", i + 2)
+            i = n if end_c < 0 else end_c + 2
+            continue
+        if c in ("'", '"', "`"):
+            quote = c
+            if depth == 1 and expect_key:
+                j = i + 1
+                while j < n and js_text[j] != quote:
+                    if js_text[j] == "\\":
+                        j += 2
+                    else:
+                        j += 1
+                key_str = js_text[i + 1:j]
+                k = j + 1
+                while k < n and js_text[k].isspace():
+                    k += 1
+                if k < n and js_text[k] == ":":
+                    keys.add(key_str)
+                    expect_key = False
+                i = j + 1
+                prev_sig = quote
+                continue
+            i += 1
+            while i < n and js_text[i] != quote:
+                if js_text[i] == "\\":
+                    i += 2
+                else:
+                    i += 1
+            i += 1
+            prev_sig = quote
+            continue
+        if c == "/" and prev_sig in ("", "(", "[", ",", ":", ";", "!", "&", "|", "?", "{", "}", "~", "^", "+", "-", "*", "%", "<", ">", "="):
+            i += 1
+            in_class = False
+            while i < n:
+                rc = js_text[i]
+                if rc == "\\":
+                    i += 2
+                    continue
+                if rc == "[":
+                    in_class = True
+                elif rc == "]":
+                    in_class = False
+                elif rc == "/" and not in_class:
+                    i += 1
+                    while i < n and js_text[i].isalpha():
+                        i += 1
+                    break
+                i += 1
+            prev_sig = "/"
+            continue
+        if c == "{":
+            depth += 1
+            if depth == 1:
+                expect_key = True
+            prev_sig = "{"
+            i += 1
+            continue
+        if c == "}":
+            depth -= 1
+            if depth == 0:
+                return keys
+            prev_sig = "}"
+            i += 1
+            continue
+        if depth == 1:
+            if c == ",":
+                expect_key = True
+                prev_sig = ","
+                i += 1
+                continue
+            if expect_key and not c.isspace():
+                if c.isalpha() or c in ("_", "$"):
+                    j = i + 1
+                    while j < n and (js_text[j].isalnum() or js_text[j] in ("_", "$")):
+                        j += 1
+                    ident = js_text[i:j]
+                    k = j
+                    while k < n and js_text[k].isspace():
+                        k += 1
+                    if k < n and js_text[k] == ":":
+                        keys.add(ident)
+                        expect_key = False
+                    i = j
+                    prev_sig = ident[-1]
+                    continue
+        if not c.isspace():
+            prev_sig = c
+        i += 1
+    raise RuntimeError(f"Unterminated object starting at {anchor!r}")
+
+
+def _decompress_wasm_file(wasm_path: Path) -> bytes:
+    if wasm_path.suffix != ".br":
+        return wasm_path.read_bytes()
+    raw_br = wasm_path.read_bytes()
+    for mod_name in ("brotli", "brotlicffi"):
+        try:
+            return __import__(mod_name).decompress(raw_br)
+        except Exception:
+            pass
+    brotli_bin = shutil.which("brotli")
+    if brotli_bin:
+        proc = subprocess.run([brotli_bin, "-dc", str(wasm_path)], capture_output=True, check=False)
+        if proc.returncode == 0 and proc.stdout:
+            return proc.stdout
+    node_bin = _find_node()
+    if node_bin:
+        proc = subprocess.run(
+            [node_bin, "-e", "const fs=require('fs'),z=require('zlib');process.stdout.write(z.brotliDecompressSync(fs.readFileSync(process.argv[1])));", str(wasm_path)],
+            capture_output=True,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout:
+            return proc.stdout
+    raise RuntimeError(f"Cannot decompress {wasm_path}")
+
+
+def verify_wasm_js_abi_lockstep(wasm_path: Path, js_path: Path) -> None:
+    wasm_bytes = _decompress_wasm_file(wasm_path)
+    js_text = js_path.read_text(encoding="utf-8")
+    wasm_imports, wasm_exports = parse_wasm_imports_exports(wasm_bytes)
+    wasm_import_names = {name for _, name in wasm_imports}
+    wasm_import_mods = sorted({mod for mod, _ in wasm_imports})
+    wasm_export_set = set(wasm_exports)
+    js_import_keys = _extract_js_object_keys(js_text, "var wasmImports=")
+    missing_in_js = sorted(wasm_import_names - js_import_keys)
+    extra_in_js = sorted(js_import_keys - wasm_import_names)
+    assign_m = re.search(r"function assignWasmExports\(wasmExports\)\{([^}]*)\}", js_text)
+    js_export_refs = set(re.findall(r'wasmExports\["([^"]+)"\]', assign_m.group(1))) if assign_m else set()
+    missing_exports = sorted(js_export_refs - wasm_export_set)
+    required_named = ("fd_close", "glDisable")
+    missing_named = [s for s in required_named if s not in wasm_import_names]
+    if missing_in_js or extra_in_js or missing_exports or missing_named:
+        raise RuntimeError(
+            f"WASM/JS ABI lockstep gate FAILED ({wasm_path.name}): "
+            f"missing_in_js={missing_in_js[:10]} extra_in_js={extra_in_js[:10]} "
+            f"missing_exports={missing_exports[:10]} missing_named={missing_named}"
+        )
+    print(
+        f"[wasm_abi_gate] PASS {wasm_path.name}: imports={len(wasm_import_names)} (exact 1:1) "
+        f"mods={wasm_import_mods} export_refs={len(js_export_refs)}/{len(wasm_export_set)}"
+    )
+
+
 def file_sha8(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as fh:
@@ -152,6 +388,19 @@ def main() -> int:
     shared_src = REPO_ROOT / "web" / "minigame" / "shared"
     web_js_src = REPO_ROOT / "web" / "js"
 
+    wasm_br_src = wasm_dir / "endless-sky-web.wasm.br"
+    if not wasm_br_src.is_file():
+        raise FileNotFoundError(f"Missing required file: {wasm_br_src}")
+    wasm_sha8 = file_sha8(wasm_br_src)
+    wasm_rel_path = f"wasm/endless-sky-web.{wasm_sha8}.wasm.br"
+
+    # Remove stale legacy/old-hash .wasm.br files inside output wasm/ dir so only the active hash remains.
+    wasm_out_dir = out_dir / "wasm"
+    if wasm_out_dir.is_dir():
+        for stale in list(wasm_out_dir.glob("*.wasm.br")):
+            if stale.name != f"endless-sky-web.{wasm_sha8}.wasm.br":
+                stale.unlink()
+
     files_to_copy = [
         (wechat_src / "game.js", out_dir / "game.js"),
         (wechat_src / "game.json", out_dir / "game.json"),
@@ -162,7 +411,7 @@ def main() -> int:
         (web_js_src / "platform_input.js", out_dir / "js" / "platform_input.js"),
         (web_js_src / "audio_bridge.js", out_dir / "js" / "audio_bridge.js"),
         (wasm_dir / "endless-sky-web.js", out_dir / "endless-sky-web.js"),
-        (wasm_dir / "endless-sky-web.wasm.br", out_dir / "wasm" / "endless-sky-web.wasm.br"),
+        (wasm_br_src, out_dir / wasm_rel_path),
     ]
 
     total_bytes = 0
@@ -172,28 +421,51 @@ def main() -> int:
             continue
         size = copy_file(src, dst)
         total_bytes += size
-        print(f"  + {dst.relative_to(out_dir).as_posix():<36} {size:>10,} B")
+        print(f"  + {dst.relative_to(out_dir).as_posix():<44} {size:>10,} B")
 
-    # Compute optional ?v=<sha8> hashes from bundle_dir (core.tar & asset_index.json).
+    # Hard build-time ABI lockstep gate between assembled .wasm.br and endless-sky-web.js.
+    verify_wasm_js_abi_lockstep(out_dir / wasm_rel_path, out_dir / "endless-sky-web.js")
+
+    # Compute optional ?v=<sha8> hashes & expected uncompressed byte counts from bundle_dir.
     bundle_dir = args.bundle_dir.expanduser().resolve()
     core_sha8 = ""
+    core_expected_bytes = 0
+    core_transfer_bytes = 0
     for cand in (bundle_dir / "core.tar", bundle_dir / "core.pack"):
         if cand.is_file():
             core_sha8 = file_sha8(cand)
+            core_expected_bytes = cand.stat().st_size
+            br_cand = cand.with_name(cand.name + ".br")
+            if br_cand.is_file():
+                core_transfer_bytes = br_cand.stat().st_size
             break
     starter_sha8 = ""
+    starter_expected_bytes = 0
+    starter_transfer_bytes = 0
     if (bundle_dir / "starter.tar").is_file():
         starter_sha8 = file_sha8(bundle_dir / "starter.tar")
+        starter_expected_bytes = (bundle_dir / "starter.tar").stat().st_size
+        if (bundle_dir / "starter.tar.br").is_file():
+            starter_transfer_bytes = (bundle_dir / "starter.tar.br").stat().st_size
     idx_sha8 = ""
     for cand in (bundle_dir / "asset_index.json", bundle_dir / "cdn_assets" / "asset_index.json", bundle_dir / "core" / "asset_index.json"):
         if cand.is_file():
             idx_sha8 = file_sha8(cand)
             break
 
-    # Inject optional dev/prod overrides & ?v=<sha8> into output directory ONLY (never pollute repo).
+    # Inject hashed wasmPath/wasmSha8, expected archive byte counts & optional dev/prod overrides into output game.js ONLY.
     game_js_out = out_dir / "game.js"
     orig_txt = game_js_out.read_text(encoding="utf-8")
     txt_new = orig_txt
+    txt_new, nw = re.subn(r'wasmPath:\s*"[^"]*"', f'wasmPath: "{wasm_rel_path}"', txt_new, count=1)
+    txt_new, nws = re.subn(r'wasmSha8:\s*"[^"]*"', f'wasmSha8: "{wasm_sha8}"', txt_new, count=1)
+    txt_new = re.sub(r'coreTarExpectedBytes:\s*\d+', f'coreTarExpectedBytes: {core_expected_bytes}', txt_new, count=1)
+    txt_new = re.sub(r'starterTarExpectedBytes:\s*\d+', f'starterTarExpectedBytes: {starter_expected_bytes}', txt_new, count=1)
+    txt_new = re.sub(r'coreTarTransferBytes:\s*\d+', f'coreTarTransferBytes: {core_transfer_bytes}', txt_new, count=1)
+    txt_new = re.sub(r'starterTarTransferBytes:\s*\d+', f'starterTarTransferBytes: {starter_transfer_bytes}', txt_new, count=1)
+    if nw != 1 or nws != 1:
+        raise RuntimeError(f"Failed to patch wasmPath/wasmSha8 in {game_js_out} (nw={nw}, nws={nws})")
+    print(f"[wechat_pkg] injected wasmPath={wasm_rel_path} wasmSha8={wasm_sha8} coreExpected={core_expected_bytes:,} starterExpected={starter_expected_bytes:,}")
     if args.cdn_base:
         base = args.cdn_base.rstrip("/")
         core_url = f"{base}/core.tar?v={core_sha8}" if core_sha8 else f"{base}/core.tar"

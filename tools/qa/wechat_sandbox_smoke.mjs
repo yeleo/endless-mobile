@@ -11,10 +11,12 @@
  *   6. Disk LRU eviction deletes the oldest cached file from disk
  */
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
+import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -1546,6 +1548,169 @@ async function run() {
       }, true, false);
 
       console.log('[PASS] 26. Frozen/read-only native WebGL2 host objects + dispose() + Emscripten 2nd getContext("webgl2") + GLctx.disable + [ES-GL-2] verified');
+    }
+
+    // 27. Regression C7-A3: hashed WASM filename + unminified named imports + ABI lockstep + UpdateManager + unified monotonic progress bar
+    {
+      // (a) Verify wasm/ contains ONLY hashed endless-sky-web.<sha8>.wasm.br matching game.js CONFIG.wasmPath & CONFIG.wasmSha8
+      const wasmDir = path.join(PKG_DIR, 'wasm');
+      const wasmFiles = fs.readdirSync(wasmDir);
+      assert.equal(wasmFiles.length, 1, `wasm/ must contain exactly 1 file, got: ${wasmFiles.join(', ')}`);
+      const wasmName = wasmFiles[0];
+      assert.ok(/^endless-sky-web\.[0-9a-f]{8}\.wasm\.br$/.test(wasmName), `Expected hashed WASM filename, got ${wasmName}`);
+      assert.ok(!fs.existsSync(path.join(wasmDir, 'endless-sky-web.wasm.br')), 'Legacy unhashed endless-sky-web.wasm.br must NOT exist');
+      const wasmBrBytes = fs.readFileSync(path.join(wasmDir, wasmName));
+      const actualSha8 = crypto.createHash('sha256').update(wasmBrBytes).digest('hex').slice(0, 8);
+      assert.equal(wasmName, `endless-sky-web.${actualSha8}.wasm.br`, 'Hashed filename must match actual SHA256 prefix');
+
+      const gameJsSrc = fs.readFileSync(path.join(PKG_DIR, 'game.js'), 'utf8');
+      const wpMatch = gameJsSrc.match(/wasmPath:\s*"([^"]+)"/);
+      const wsMatch = gameJsSrc.match(/wasmSha8:\s*"([^"]+)"/);
+      assert.ok(wpMatch && wpMatch[1] === `wasm/${wasmName}`, `CONFIG.wasmPath mismatch: ${wpMatch && wpMatch[1]} vs wasm/${wasmName}`);
+      assert.ok(wsMatch && wsMatch[1] === actualSha8, `CONFIG.wasmSha8 mismatch: ${wsMatch && wsMatch[1]} vs ${actualSha8}`);
+      assert.ok(gameJsSrc.includes('getUpdateManager'), 'game.js must wire wx.getUpdateManager()');
+
+      // (b) Verify endless-sky-web.js import keys are NOT single-letter minified & match decompressed .wasm binary ABI 1:1
+      const glueSrc = fs.readFileSync(path.join(PKG_DIR, 'endless-sky-web.js'), 'utf8');
+      assert.ok(glueSrc.includes('fd_close:') || glueSrc.includes('"fd_close":'), 'wasmImports must preserve named symbol fd_close');
+      assert.ok(glueSrc.includes('emscripten_glDisable') && (glueSrc.includes('glDisable:') || glueSrc.includes('"glDisable":')), 'wasmImports must preserve named symbol glDisable/_emscripten_glDisable');
+      const rawWasm = zlib.brotliDecompressSync(wasmBrBytes);
+      const compiledMod = new WebAssembly.Module(rawWasm);
+      const modImports = WebAssembly.Module.imports(compiledMod);
+      assert.ok(modImports.length >= 400, `Expected >=400 WASM imports, got ${modImports.length}`);
+      const shortImports = modImports.filter((e) => e.name.length <= 2);
+      assert.equal(shortImports.length, 0, `Unexpected minified <=2 char WASM imports: ${shortImports.map((e) => e.name).join(',')}`);
+      assert.ok(modImports.some((e) => e.name === 'fd_close'), 'WASM binary must import named fd_close');
+      assert.ok(modImports.some((e) => e.name === 'glDisable'), 'WASM binary must import named glDisable');
+      // Verify every WASM import key exists in glue wasmImports object
+      const wiIdx = glueSrc.indexOf('var wasmImports=');
+      assert.ok(wiIdx >= 0, 'glue must define var wasmImports=');
+      for (const sym of ['fd_close', 'glDisable', '__cxa_throw', 'uuid_unparse_lower']) {
+        assert.ok(glueSrc.slice(wiIdx).includes(`${sym}:`), `glue wasmImports missing ${sym}`);
+      }
+
+      // (c) Verify runtime instantiateWasm ABI self-check emits [ES-Wasm] on success and fails fast on mismatch
+      const wasmDiagLogs = [];
+      const origWxWasm = mockWx.sdk.WXWebAssembly;
+      const origConsoleLog = console.log;
+      const origConsoleErr = console.error;
+      const badModObj = { __fakeBad: true };
+      const FakeModCtor = function () {};
+      FakeModCtor.imports = (m) => (m === badModObj
+        ? [{ module: 'env', name: 'nonexistent_import_xyz', kind: 'function' }]
+        : [{ module: 'env', name: 'ok_fn', kind: 'function' }]);
+      mockWx.sdk.WXWebAssembly = {
+        Module: FakeModCtor,
+        instantiate: () => Promise.resolve({ instance: { exports: { _main: () => {} } }, module: badModObj }),
+      };
+      // Reload platform_bridge inside an isolated VM so it binds the mocked WXWebAssembly
+      const pbCode = fs.readFileSync(path.join(PKG_DIR, 'js/platform_bridge.js'), 'utf8');
+      const pbMod = { exports: {} };
+      const pbSb = {
+        module: pbMod,
+        exports: pbMod.exports,
+        console: { log: (...a) => wasmDiagLogs.push(a.join(' ')), warn() {}, error: (...a) => wasmDiagLogs.push(a.join(' ')) },
+        setTimeout, clearTimeout, Date, Math, Object, Array, JSON, Map, Set, RegExp, Error, Promise, Uint8Array, ArrayBuffer,
+        wx: mockWx.sdk,
+        WXWebAssembly: mockWx.sdk.WXWebAssembly,
+        WebAssembly,
+      };
+      pbSb.globalThis = pbSb;
+      pbSb.GameGlobal = pbSb;
+      vm.runInContext(pbCode, vm.createContext(pbSb), { filename: 'platform_bridge.js' });
+      const abiBridge = pbMod.exports.createBridge({ wasmPath: `wasm/${wasmName}`, wasmSha8: actualSha8 });
+      await assert.rejects(
+        () => abiBridge.instantiateWasm(`wasm/${wasmName}`, { env: { ok_fn() {} } }, () => {}),
+        new RegExp(`ABI mismatch.*${actualSha8}.*nonexistent_import_xyz`),
+        'Mismatched runtime WASM imports must fail fast with wasmPath/sha8 diagnostic'
+      );
+      mockWx.sdk.WXWebAssembly = {
+        Module: FakeModCtor,
+        instantiate: () => Promise.resolve({ instance: { exports: { _main: () => {} } }, module: {} }),
+      };
+      const pbModOk = { exports: {} };
+      const pbSbOk = Object.assign({}, pbSb, { module: pbModOk, exports: pbModOk.exports, wx: mockWx.sdk, WXWebAssembly: mockWx.sdk.WXWebAssembly });
+      pbSbOk.globalThis = pbSbOk;
+      pbSbOk.GameGlobal = pbSbOk;
+      vm.runInContext(pbCode, vm.createContext(pbSbOk), { filename: 'platform_bridge.js' });
+      const okBridge = pbModOk.exports.createBridge({ wasmPath: `wasm/${wasmName}`, wasmSha8: actualSha8 });
+      await okBridge.instantiateWasm(`wasm/${wasmName}`, { env: { ok_fn() {} } }, () => {});
+      assert.ok(wasmDiagLogs.some((l) => l.includes('[ES-Wasm]') && l.includes(actualSha8)), 'Must emit [ES-Wasm] diagnostic line with sha8');
+      mockWx.sdk.WXWebAssembly = origWxWasm;
+      console.log = origConsoleLog;
+      console.error = origConsoleErr;
+
+      // (d) Verify unified single continuous 0%->100% progress bar under Brotli/Gzip transparent decompression
+      //     (totalBytesWritten > totalBytesExpectedToWrite) — strictly monotonic, curMb <= totMb, download <= 99%
+      const gameMod = { exports: {} };
+      const gameSb = {
+        module: gameMod,
+        exports: gameMod.exports,
+        require: (id) => {
+          if (id === './js/weapp_adapter.js') return {};
+          if (id === './js/platform_bridge.js') return { platform: 'wechat', createBridge: () => ({ platform: 'wechat', lru: { get: () => null } }), extractVersionedCacheKey: (u, f) => f };
+          if (id === './js/cdn_loader.js' || id === './js/platform_input.js' || id === './js/audio_bridge.js') return {};
+          throw new Error('Unexpected require: ' + id);
+        },
+        console, setTimeout, clearTimeout, Date, Math, Object, Array, JSON, Map, Set, RegExp, Error, Promise, Uint8Array, ArrayBuffer,
+        __ES_DEFER_AUTOBOOT: true,
+      };
+      gameSb.globalThis = gameSb;
+      gameSb.GameGlobal = gameSb;
+      vm.runInContext(gameJsSrc, vm.createContext(gameSb), { filename: 'game.js' });
+      const { computeDownloadByteProgress, createBootProgressTracker } = gameMod.exports;
+      assert.equal(typeof computeDownloadByteProgress, 'function');
+      assert.equal(typeof createBootProgressTracker, 'function');
+
+      // Direct clamp test: br Content-Length 4.1 MB, actual written 12.8 MB, expected uncompressed 13.056 MB
+      const clamped1 = computeDownloadByteProgress(12800000, 4100000, 13056000);
+      assert.ok(clamped1.written <= clamped1.denom, 'written must never exceed denom');
+      assert.ok(clamped1.frac <= 0.99, `download frac must be <= 0.99, got ${clamped1.frac}`);
+      // Extreme overshoot beyond configExpectedBytes too
+      const clamped2 = computeDownloadByteProgress(15000000, 4100000, 13056000);
+      assert.equal(clamped2.denom, 15000000);
+      assert.equal(clamped2.written, 15000000);
+      assert.equal(clamped2.frac, 0.99);
+
+      const frames = [];
+      const tracker = createBootProgressTracker(
+        { render: (pct, text) => frames.push({ pct, text }) },
+        { needCore: true, needStarter: true, coreExpectedBytes: 13056000, starterExpectedBytes: 13987840 }
+      );
+      tracker.renderMono(0.02, 'init', true, 0.99);
+      tracker.renderMono(0.04, 'start', true, 0.99);
+      // Simulate core.tar with br Content-Length (4.1MB) while written grows past it up to 13.5MB
+      for (const w of [0, 2000000, 4100000, 8500000, 13056000, 13500000]) {
+        tracker.renderDownload('core', { totalBytesWritten: w, totalBytesExpectedToWrite: 4097139 });
+      }
+      const coreEnd = tracker.getState().coreEndPct;
+      tracker.markStageDone('core', 'unpack core', coreEnd + 0.03, true);
+      // Simulate starter.tar with br Content-Length (11.4MB) while written grows past it up to 14.2MB
+      for (const w of [0, 3500000, 7200000, 11448193, 13987840, 14200000]) {
+        tracker.renderDownload('starter', { totalBytesWritten: w, totalBytesExpectedToWrite: 11448193 });
+      }
+      // Validate every rendered download frame: strictly non-decreasing, <= 99%, displayed curMb <= totMb
+      let prevPct = -1;
+      let sawDownloadLabel = false;
+      for (const f of frames) {
+        assert.ok(f.pct >= prevPct, `Progress regressed! ${f.pct} < ${prevPct} (${f.text})`);
+        assert.ok(f.pct <= 0.99, `Pre-unpack progress exceeded 99%: ${f.pct} (${f.text})`);
+        const mbMatch = f.text.match(/(\d+\.\d+)\s*\/\s*(\d+\.\d+)\s*MB\s*\((\d+)%\)/);
+        if (mbMatch) {
+          sawDownloadLabel = true;
+          const cur = parseFloat(mbMatch[1]);
+          const tot = parseFloat(mbMatch[2]);
+          const pctInt = parseInt(mbMatch[3], 10);
+          assert.ok(cur <= tot, `Displayed MB exceeded total: ${f.text}`);
+          assert.ok(pctInt <= 99, `Displayed % exceeded 99 during download: ${f.text}`);
+        }
+        prevPct = f.pct;
+      }
+      assert.ok(sawDownloadLabel, 'Expected formatted MB download label frames');
+      tracker.markStageDone('starter', 'starter ready', 0.85, true);
+      assert.equal(tracker.getState().pct, 0.85);
+
+      console.log(`[PASS] 27. C7-A3 hashed WASM (${wasmName}), unminified named ABI (${modImports.length} imports, 0 short), UpdateManager, runtime ABI self-check & unified monotonic progress bar (${frames.length} frames, curMb<=totMb) verified`);
     }
 
     console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');

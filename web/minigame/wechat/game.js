@@ -6,10 +6,17 @@ const bridge = require("./js/platform_bridge.js");
 
 const CONFIG = {
   wasmPath: "wasm/endless-sky-web.wasm.br",
+  wasmSha8: "",
   cdnBaseUrl: "https://cdn.example.com/endless-sky",
   coreTarUrl: "https://cdn.example.com/endless-sky/core.tar",
   starterTarUrl: "https://cdn.example.com/endless-sky/starter.tar",
   assetIndexUrl: "https://cdn.example.com/endless-sky/asset_index.json",
+  // Exact uncompressed archive sizes (matches wx.downloadFile totalBytesWritten after transparent br/gz decode).
+  coreTarExpectedBytes: 0,
+  starterTarExpectedBytes: 0,
+  // Reference compressed transfer sizes (Brotli) for diagnostics.
+  coreTarTransferBytes: 0,
+  starterTarTransferBytes: 0,
   // LRU cache cap: Douyin 180 MB / WeChat 512 MB
   maxCacheBytes: bridge.platform === "douyin" ? 180 * 1024 * 1024 : 512 * 1024 * 1024,
   adUnitIds: {},
@@ -22,6 +29,162 @@ g.__ES_CDN_BASE_URL = CONFIG.cdnBaseUrl;
 g.__ES_CORE_TAR_URL = CONFIG.coreTarUrl;
 g.__ES_STARTER_TAR_URL = CONFIG.starterTarUrl;
 g.__ES_ASSET_INDEX_URL = CONFIG.assetIndexUrl;
+
+// Wire WeChat UpdateManager so Android users never linger on stale cached wxapkg versions.
+function setupUpdateManager() {
+  const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
+  if (!sdk || typeof sdk.getUpdateManager !== "function") return;
+  try {
+    const um = sdk.getUpdateManager();
+    if (!um) return;
+    if (typeof um.onCheckForUpdate === "function") {
+      um.onCheckForUpdate((res) => {
+        if (res && res.hasUpdate) {
+          console.log("[ES-Update] new minigame version detected");
+        }
+      });
+    }
+    if (typeof um.onUpdateReady === "function") {
+      um.onUpdateReady(() => {
+        console.log("[ES-Update] new version ready, prompting applyUpdate");
+        if (typeof sdk.showModal === "function") {
+          sdk.showModal({
+            title: "发现新版本",
+            content: "新版本已准备就绪，重启后立即生效。",
+            showCancel: false,
+            confirmText: "立即重启",
+            success: (res) => {
+              if (!res || res.confirm !== false) {
+                try { um.applyUpdate(); } catch (_) {}
+              }
+            },
+            fail: () => {
+              try { um.applyUpdate(); } catch (_) {}
+            },
+          });
+        } else {
+          try { um.applyUpdate(); } catch (_) {}
+        }
+      });
+    }
+    if (typeof um.onUpdateFailed === "function") {
+      um.onUpdateFailed(() => {
+        console.warn("[ES-Update] failed to download new minigame version");
+      });
+    }
+  } catch (_) {}
+}
+
+// Compute safe, clamped download progress under transparent Brotli/Gzip decompression
+// where wx.downloadFile totalBytesWritten can exceed HTTP Content-Length totalBytesExpectedToWrite.
+function computeDownloadByteProgress(writtenBytes, reportedExpectedBytes, configExpectedBytes) {
+  const wRaw = Math.max(0, Number(writtenBytes) || 0);
+  const rExp = Math.max(0, Number(reportedExpectedBytes) || 0);
+  const cExp = Math.max(0, Number(configExpectedBytes) || 0);
+  const denom = Math.max(cExp, rExp, wRaw, 1);
+  const written = Math.min(wRaw, denom);
+  // Cap download-stage fraction strictly below 1.0 (0.99) until archive finishes & unpacks.
+  const frac = Math.min(0.99, written / denom);
+  return { written, denom, frac };
+}
+
+// Single continuous monotonically increasing 0% -> 100% boot progress tracker.
+function createBootProgressTracker(overlay, opts) {
+  const options = opts || {};
+  const needCore = options.needCore !== false;
+  const needStarter = options.needStarter !== false;
+  const coreExp = Math.max(1, Number(options.coreExpectedBytes) || (13 * 1024 * 1024));
+  const starterExp = Math.max(1, Number(options.starterExpectedBytes) || (14 * 1024 * 1024));
+
+  const coreState = { written: 0, denom: needCore ? coreExp : 0, active: needCore };
+  const starterState = { written: 0, denom: needStarter ? starterExp : 0, active: needStarter };
+
+  let lastPct = 0;
+  let lastLabel = "";
+  let lastDisplayWritten = 0;
+  let lastDisplayDenom = Math.max(coreState.denom + starterState.denom, 1);
+
+  const renderMono = (pct, msg, force, maxCap) => {
+    const cap = typeof maxCap === "number" ? maxCap : 1.0;
+    const clamped = Math.max(lastPct, Math.min(cap, Math.max(0, Number(pct) || 0)));
+    lastPct = clamped;
+    lastLabel = msg || lastLabel;
+    if (overlay && typeof overlay.render === "function") {
+      overlay.render(lastPct, lastLabel, Boolean(force));
+    }
+    return { pct: lastPct, text: lastLabel, written: lastDisplayWritten, denom: lastDisplayDenom };
+  };
+
+  function calcWeights() {
+    const c = coreState.active ? coreState.denom : 0;
+    const s = starterState.active ? starterState.denom : 0;
+    const total = c + s;
+    return { total, wCore: total > 0 ? (c / total) : 0, wStarter: total > 0 ? (s / total) : 0 };
+  }
+
+  function renderDownload(stage, p) {
+    const state = stage === "core" ? coreState : starterState;
+    const expCfg = stage === "core" ? coreExp : starterExp;
+    const res = computeDownloadByteProgress(
+      p && p.totalBytesWritten,
+      p && p.totalBytesExpectedToWrite,
+      Math.max(expCfg, state.denom)
+    );
+    state.denom = Math.max(state.denom, res.denom);
+    state.written = Math.max(state.written, res.written);
+
+    const weights = calcWeights();
+    const dlStart = 0.04;
+    const coreUnpackSpan = 0.03;
+    const dlSpan = 0.68; // 0.04 -> 0.75 (with 0.03 core unpack between)
+    const coreEnd = dlStart + dlSpan * weights.wCore;
+
+    let rawPct;
+    if (stage === "core") {
+      rawPct = dlStart + (dlSpan * weights.wCore) * res.frac;
+    } else {
+      const sStart = coreEnd + coreUnpackSpan;
+      const sEnd = 0.75;
+      rawPct = sStart + Math.max(0, sEnd - sStart) * res.frac;
+    }
+
+    const totalDenom = Math.max(weights.total, coreState.written + starterState.written, 1);
+    const totalWritten = Math.min(coreState.written + starterState.written, totalDenom);
+    lastDisplayDenom = Math.max(lastDisplayDenom, totalDenom);
+    lastDisplayWritten = Math.max(lastDisplayWritten, Math.min(totalWritten, lastDisplayDenom));
+
+    const cappedPct = Math.max(lastPct, Math.min(0.99, rawPct));
+    const dispPct = Math.min(99, Math.round(cappedPct * 100));
+    const curMb = (Math.min(lastDisplayWritten, lastDisplayDenom) / (1024 * 1024)).toFixed(1);
+    const totMb = (lastDisplayDenom / (1024 * 1024)).toFixed(1);
+    const text = "正在准备星图资源 " + curMb + " / " + totMb + " MB (" + dispPct + "%)";
+    return renderMono(cappedPct, text, false, 0.99);
+  }
+
+  function markStageDone(stage, msg, targetPct, force) {
+    if (stage === "core" && coreState.active) {
+      coreState.written = coreState.denom;
+    } else if (stage === "starter" && starterState.active) {
+      starterState.written = starterState.denom;
+    }
+    const pctNum = typeof targetPct === "number" ? targetPct : lastPct;
+    const text = msg || ("正在装载星图与舰船资源 (" + Math.round(Math.max(lastPct, pctNum) * 100) + "%)");
+    return renderMono(pctNum, text, force !== false, 1.0);
+  }
+
+  return {
+    renderMono,
+    renderDownload,
+    markStageDone,
+    getState: () => ({
+      pct: lastPct,
+      text: lastLabel,
+      written: lastDisplayWritten,
+      denom: lastDisplayDenom,
+      coreEndPct: 0.04 + 0.68 * calcWeights().wCore,
+    }),
+  };
+}
 
 // Initialize cross-platform bridges in the unified global scope.
 require("./js/cdn_loader.js");
@@ -265,7 +428,7 @@ function readFileBytes(localPath) {
   return null;
 }
 
-async function fetchAndMountCore(mod, overlay, perf) {
+async function fetchAndMountCore(mod, tracker, perf) {
   const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
   const tDl0 = _now();
   let bytes = null;
@@ -278,15 +441,10 @@ async function fetchAndMountCore(mod, overlay, perf) {
     const localTar = await api.lru.fetch(coreKey, CONFIG.coreTarUrl, 0, (p) => {
       if (p && p.cached) {
         coreCached = true;
-        overlay.render(0.30, "命中本地缓存，正在校验核心包...", true);
+        tracker.markStageDone("core", "命中本地缓存，正在装载星图数据...", tracker.getState().coreEndPct, true);
         return;
       }
-      const total = p.totalBytesExpectedToWrite || (4.0 * 1024 * 1024);
-      const written = p.totalBytesWritten || 0;
-      const frac = Math.max(0, Math.min(1, (p.progress || (written / Math.max(1, total)) * 100) / 100));
-      const curMb = (written / (1024 * 1024)).toFixed(1);
-      const totMb = (total / (1024 * 1024)).toFixed(1);
-      overlay.render(0.03 + frac * 0.27, "正在下载核心资源包 " + curMb + " / " + totMb + " MB (" + Math.round(frac * 100) + "%)", false);
+      tracker.renderDownload("core", p);
     });
     if (!coreCached && typeof api.lru.prunePrefix === "function") {
       perf.corePruned = api.lru.prunePrefix("core.tar", coreKey);
@@ -305,15 +463,16 @@ async function fetchAndMountCore(mod, overlay, perf) {
     perf.coreDownloadMs = Math.round(_now() - tDl0);
   }
   perf.coreBytes = bytes.byteLength || 0;
-  overlay.render(0.32, "正在解包星图与界面数据...", true);
+  const coreEnd = tracker.getState().coreEndPct;
+  tracker.markStageDone("core", "正在装载星图与界面数据...", coreEnd + 0.01, true);
   const tUnpack0 = _now();
   const count = bridge.unpackTarToFs(bytes, mod.FS);
   perf.coreUnpackMs = Math.round(_now() - tUnpack0);
-  overlay.render(0.35, "核心数据就绪（" + count + " 项）", true);
+  tracker.markStageDone("core", "正在准备首航星图资源...", coreEnd + 0.03, true);
   return count;
 }
 
-async function fetchAndUnpackStarterPack(mod, overlay, perf) {
+async function fetchAndUnpackStarterPack(mod, tracker, perf) {
   const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
   if (!sdk || !api.lru || typeof api.lru.fetch !== "function" || !CONFIG.starterTarUrl) {
     return false;
@@ -330,7 +489,7 @@ async function fetchAndUnpackStarterPack(mod, overlay, perf) {
       perf.starterDownloadMs = 0;
       perf.starterUnpackMs = 0;
       perf.starterFiles = 0;
-      overlay.render(0.85, "命中首航资源包缓存", true);
+      tracker.markStageDone("starter", "命中本地缓存，正在启动星舰引擎...", 0.85, true);
       return true;
     }
   } catch (_) {}
@@ -340,15 +499,10 @@ async function fetchAndUnpackStarterPack(mod, overlay, perf) {
   const localTar = await api.lru.fetch(starterKey, CONFIG.starterTarUrl, 0, (p) => {
     if (p && p.cached) {
       starterCached = true;
-      overlay.render(0.70, "命中起步资源包缓存，正在解包...", true);
+      tracker.markStageDone("starter", "命中本地缓存，正在装载舰船资源...", 0.75, true);
       return;
     }
-    const total = p.totalBytesExpectedToWrite || (10.0 * 1024 * 1024);
-    const written = p.totalBytesWritten || 0;
-    const frac = Math.max(0, Math.min(1, (p.progress || (written / Math.max(1, total)) * 100) / 100));
-    const curMb = (written / (1024 * 1024)).toFixed(1);
-    const totMb = (total / (1024 * 1024)).toFixed(1);
-    overlay.render(0.35 + frac * 0.35, "正在下载首航资源包 " + curMb + " / " + totMb + " MB (" + Math.round(frac * 100) + "%)", false);
+    tracker.renderDownload("starter", p);
   });
   if (!starterCached && typeof api.lru.prunePrefix === "function") {
     perf.starterPruned = api.lru.prunePrefix("starter.tar", starterKey);
@@ -363,11 +517,12 @@ async function fetchAndUnpackStarterPack(mod, overlay, perf) {
   }
   perf.starterBytes = bytes.byteLength || 0;
 
-  overlay.render(0.71, "正在写入本地资源缓存...", true);
+  tracker.markStageDone("starter", "正在写入本地资源缓存...", 0.75, true);
   const tUnpack0 = _now();
   const unpacked = await api.unpackStarterTarToLru(bytes, (done, total) => {
     const frac = total > 0 ? (done / total) : 1;
-    overlay.render(0.71 + frac * 0.14, "正在解包首航资源 " + done + "/" + total, false);
+    const pct = 0.75 + frac * 0.10;
+    tracker.renderMono(pct, "正在装载舰船与音效资源 (" + Math.min(99, Math.round(pct * 100)) + "%)", false, 0.99);
   });
   perf.starterUnpackMs = Math.round(_now() - tUnpack0);
   perf.starterFiles = unpacked;
@@ -380,13 +535,13 @@ async function fetchAndUnpackStarterPack(mod, overlay, perf) {
     if (typeof api.lru.deleteFile === "function") api.lru.deleteFile(localTar);
     if (typeof api.lru.remove === "function") api.lru.remove(starterKey);
     if (typeof api.lru.flush === "function") api.lru.flush(true);
-    overlay.render(0.85, "首航资源就绪（" + unpacked + " 项）", true);
+    tracker.markStageDone("starter", "星图与舰船资源就绪 (" + unpacked + " 项)", 0.85, true);
     return true;
   }
   return false;
 }
 
-async function prefetchStarterAssets(mod, overlay, perf) {
+async function prefetchStarterAssets(mod, tracker, perf) {
   const sdk = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
   if (!sdk || !api.lru || typeof api.lru.fetch !== "function" || !g.__esCdnLoader) {
     perf.prefetchMs = 0;
@@ -465,7 +620,7 @@ async function prefetchStarterAssets(mod, overlay, perf) {
     perf.prefetchCount = total;
     perf.prefetchCached = cachedHits;
     perf.prefetchBytes = 0;
-    overlay.render(0.85, "命中首航缓存（" + total + " 项）", true);
+    tracker.markStageDone("starter", "命中本地缓存，正在启动星舰引擎...", 0.85, true);
     return;
   }
 
@@ -483,8 +638,9 @@ async function prefetchStarterAssets(mod, overlay, perf) {
       } catch (_) {}
       done++;
       const frac = done / total;
-      const curMb = (downloadedBytes / (1024 * 1024)).toFixed(2);
-      overlay.render(0.50 + frac * 0.35, "正在预热首航资源 " + done + "/" + total + " (" + curMb + "/" + totalMb + " MB)", false);
+      const pct = 0.50 + frac * 0.35;
+      const curMb = (Math.min(downloadedBytes, plan.totalBytes || downloadedBytes) / (1024 * 1024)).toFixed(1);
+      tracker.renderMono(pct, "正在准备星图资源 " + curMb + " / " + totalMb + " MB (" + Math.min(99, Math.round(pct * 100)) + "%)", false, 0.99);
     }
   };
 
@@ -515,16 +671,40 @@ async function boot() {
   };
   g.__esBootPerf = perf;
 
+  setupUpdateManager();
   if (typeof g.__esUpdateSafeArea === "function") g.__esUpdateSafeArea();
   const sysInfo = api.getSystemInfo();
   const canvas = g.__esMainCanvas || api.createCanvas(sysInfo.screenWidth, sysInfo.screenHeight);
-  console.log("[ES-Minigame] boot platform=", api.platform, "viewport=", sysInfo.screenWidth, "x", sysInfo.screenHeight, "safeArea=", JSON.stringify(g.__esSafeArea || null));
+  console.log("[ES-Minigame] boot platform=", api.platform, "viewport=", sysInfo.screenWidth, "x", sysInfo.screenHeight, "safeArea=", JSON.stringify(g.__esSafeArea || null), "wasmPath=", CONFIG.wasmPath, "wasmSha8=", CONFIG.wasmSha8 || "none");
 
   const overlay = createBootOverlay(canvas);
+  const sdkCheck = typeof wx !== "undefined" ? wx : (typeof tt !== "undefined" ? tt : null);
+  const coreKeyPreview = (typeof bridge.extractVersionedCacheKey === "function")
+    ? bridge.extractVersionedCacheKey(CONFIG.coreTarUrl, "core.tar")
+    : "core.tar";
+  const starterKeyPreview = (typeof bridge.extractVersionedCacheKey === "function")
+    ? bridge.extractVersionedCacheKey(CONFIG.starterTarUrl, "starter.tar")
+    : "starter.tar";
+  const coreAlreadyCached = Boolean(api.lru && typeof api.lru.get === "function" && api.lru.get(coreKeyPreview));
+  let starterAlreadyCached = false;
+  try {
+    starterAlreadyCached = Boolean(
+      !CONFIG.starterTarUrl
+      || (sdkCheck && typeof sdkCheck.getStorageSync === "function" && sdkCheck.getStorageSync(STARTER_MARKER_KEY) === starterKeyPreview)
+    );
+  } catch (_) {}
+
+  const tracker = createBootProgressTracker(overlay, {
+    needCore: !coreAlreadyCached,
+    needStarter: !starterAlreadyCached,
+    coreExpectedBytes: CONFIG.coreTarExpectedBytes || (13 * 1024 * 1024),
+    starterExpectedBytes: CONFIG.starterTarExpectedBytes || (14 * 1024 * 1024),
+  });
   g.__esBootOverlay = overlay;
-  g.__esBootProgress = (pct, msg) => overlay.render(pct, msg, false);
+  g.__esBootProgressTracker = tracker;
+  g.__esBootProgress = (pct, msg) => tracker.renderMono(pct, msg, false, 1.0);
   g.__esBootComplete = () => overlay.dispose();
-  overlay.render(0.03, "正在初始化 WASM 运行时...", true);
+  tracker.renderMono(0.02, "正在初始化星舰引擎...", true, 0.99);
 
   const tWasm0 = _now();
   const createEndlessSkyModule = require("./endless-sky-web.js");
@@ -538,6 +718,7 @@ async function boot() {
     printErr: (text) => console.error("[ES]", text),
   });
   perf.wasmInitMs = Math.round(_now() - tWasm0);
+  tracker.renderMono(0.04, (coreAlreadyCached && starterAlreadyCached) ? "命中本地缓存，正在校验资源..." : "正在准备星图资源...", true, 0.99);
 
   g.Module = mod;
   g.__esFlushSaves = function (syncMode) {
@@ -545,7 +726,7 @@ async function boot() {
   };
 
   // Stage 1: Mount remote core.tar into Emscripten MEMFS before C++ main() runs Files::Init().
-  const unpackedCount = await fetchAndMountCore(mod, overlay, perf);
+  const unpackedCount = await fetchAndMountCore(mod, tracker, perf);
   console.log("[ES-Minigame] core.tar unpacked files=", unpackedCount);
 
   // Hydrate persistent saves from USER_DATA_PATH/saves into MEMFS /saves.
@@ -554,16 +735,16 @@ async function boot() {
   perf.hydrateSavesMs = Math.round(_now() - tSave0);
   console.log("[ES-Minigame] saves hydrated files=", saveCount);
 
-  // Stage 2: Load single merged starter.tar (35%->85% into es_cache/ + LRU index).
+  // Stage 2: Load single merged starter.tar (continuous unified 0%->100% tracker).
   // Falls back to legacy per-file prefetch only if starter.tar is unavailable.
   let starterOk = false;
   try {
-    starterOk = await fetchAndUnpackStarterPack(mod, overlay, perf);
+    starterOk = await fetchAndUnpackStarterPack(mod, tracker, perf);
   } catch (err) {
     console.warn("[ES-Minigame] starter.tar failed, falling back to prefetch:", err);
   }
   if (!starterOk) {
-    await prefetchStarterAssets(mod, overlay, perf);
+    await prefetchStarterAssets(mod, tracker, perf);
   } else if (g.__esCdnLoader && !g.__esCdnLoader.manifest) {
     try {
       const raw = mod.FS.readFile("/asset_index.json", { encoding: "utf8" });
@@ -605,7 +786,7 @@ async function boot() {
   }
 
   // Stage 3: Hand off clean WebGL2 context to C++ engine (GameLoadingPanel prewarms CJK glyphs & core sprites).
-  overlay.render(0.85, "正在启动星舰引擎与尾焰预热...", true);
+  tracker.renderMono(0.85, "正在启动星舰引擎与尾焰预热...", true, 1.0);
   overlay.dispose();
 
   const tMain0 = _now();
@@ -629,7 +810,7 @@ async function boot() {
 }
 
 if (typeof module === "object" && module.exports) {
-  module.exports = { boot, api, CONFIG };
+  module.exports = { boot, api, CONFIG, computeDownloadByteProgress, createBootProgressTracker };
 }
 
 if (!g.__ES_DEFER_AUTOBOOT) {

@@ -95,6 +95,239 @@ def verify_wasm_cjk_injection(wasm_dir: Path, label: str) -> dict:
         f"zh={counts} leaked_en={leaked_counts}"
     )
     return {"path": str(target), "raw_bytes": len(data), "zh_counts": counts, "leaked_en": leaked_counts}
+
+
+def _read_uleb128(buf: bytes, pos: int) -> tuple[int, int]:
+    result = 0
+    shift = 0
+    while True:
+        b = buf[pos]
+        pos += 1
+        result |= (b & 0x7F) << shift
+        if (b & 0x80) == 0:
+            return result, pos
+        shift += 7
+
+
+def _skip_limits(buf: bytes, pos: int) -> int:
+    flags = buf[pos]
+    pos += 1
+    _, pos = _read_uleb128(buf, pos)  # min
+    if flags & 0x01:
+        _, pos = _read_uleb128(buf, pos)  # max
+    return pos
+
+
+def parse_wasm_imports_exports(wasm_bytes: bytes) -> tuple[list[tuple[str, str]], list[str]]:
+    if wasm_bytes[:8] != b"\x00asm\x01\x00\x00\x00":
+        raise RuntimeError("Invalid WASM binary header")
+    imports: list[tuple[str, str]] = []
+    exports: list[str] = []
+    pos = 8
+    total = len(wasm_bytes)
+    while pos < total:
+        sec_id = wasm_bytes[pos]
+        pos += 1
+        sec_size, pos = _read_uleb128(wasm_bytes, pos)
+        sec_end = pos + sec_size
+        if sec_id == 2:  # Import section
+            cnt, p = _read_uleb128(wasm_bytes, pos)
+            for _ in range(cnt):
+                mlen, p = _read_uleb128(wasm_bytes, p)
+                mod = wasm_bytes[p:p + mlen].decode("utf-8")
+                p += mlen
+                nlen, p = _read_uleb128(wasm_bytes, p)
+                name = wasm_bytes[p:p + nlen].decode("utf-8")
+                p += nlen
+                kind = wasm_bytes[p]
+                p += 1
+                if kind == 0:  # func
+                    _, p = _read_uleb128(wasm_bytes, p)
+                elif kind == 1:  # table
+                    p += 1  # elemtype
+                    p = _skip_limits(wasm_bytes, p)
+                elif kind == 2:  # memory
+                    p = _skip_limits(wasm_bytes, p)
+                elif kind == 3:  # global
+                    p += 2  # valtype + mutability
+                elif kind == 4:  # tag
+                    p += 1  # attribute
+                    _, p = _read_uleb128(wasm_bytes, p)
+                else:
+                    raise RuntimeError(f"Unknown WASM import kind {kind}")
+                imports.append((mod, name))
+        elif sec_id == 7:  # Export section
+            cnt, p = _read_uleb128(wasm_bytes, pos)
+            for _ in range(cnt):
+                nlen, p = _read_uleb128(wasm_bytes, p)
+                name = wasm_bytes[p:p + nlen].decode("utf-8")
+                p += nlen
+                _kind = wasm_bytes[p]
+                p += 1
+                _, p = _read_uleb128(wasm_bytes, p)
+                exports.append(name)
+        pos = sec_end
+    return imports, exports
+
+
+def _extract_js_object_keys(js_text: str, anchor: str) -> set[str]:
+    idx = js_text.find(anchor)
+    if idx < 0:
+        raise RuntimeError(f"Could not find {anchor!r} in JS glue")
+    start = js_text.index("{", idx)
+    depth = 0
+    i = start
+    n = len(js_text)
+    keys: set[str] = set()
+    expect_key = False
+    prev_sig = ""
+    while i < n:
+        c = js_text[i]
+        # Skip line/block comments
+        if c == "/" and i + 1 < n and js_text[i + 1] == "/":
+            nl = js_text.find("\n", i)
+            i = n if nl < 0 else nl + 1
+            continue
+        if c == "/" and i + 1 < n and js_text[i + 1] == "*":
+            end_c = js_text.find("*/", i + 2)
+            i = n if end_c < 0 else end_c + 2
+            continue
+        # Skip string / template literals
+        if c in ("'", '"', "`"):
+            quote = c
+            if depth == 1 and expect_key:
+                j = i + 1
+                while j < n and js_text[j] != quote:
+                    if js_text[j] == "\\":
+                        j += 2
+                    else:
+                        j += 1
+                key_str = js_text[i + 1:j]
+                k = j + 1
+                while k < n and js_text[k].isspace():
+                    k += 1
+                if k < n and js_text[k] == ":":
+                    keys.add(key_str)
+                    expect_key = False
+                i = j + 1
+                prev_sig = quote
+                continue
+            i += 1
+            while i < n and js_text[i] != quote:
+                if js_text[i] == "\\":
+                    i += 2
+                else:
+                    i += 1
+            i += 1
+            prev_sig = quote
+            continue
+        # Skip regex literals (heuristic based on previous significant char)
+        if c == "/" and prev_sig in ("", "(", "[", ",", ":", ";", "!", "&", "|", "?", "{", "}", "~", "^", "+", "-", "*", "%", "<", ">", "="):
+            i += 1
+            in_class = False
+            while i < n:
+                rc = js_text[i]
+                if rc == "\\":
+                    i += 2
+                    continue
+                if rc == "[":
+                    in_class = True
+                elif rc == "]":
+                    in_class = False
+                elif rc == "/" and not in_class:
+                    i += 1
+                    while i < n and js_text[i].isalpha():
+                        i += 1
+                    break
+                i += 1
+            prev_sig = "/"
+            continue
+        if c == "{":
+            depth += 1
+            if depth == 1:
+                expect_key = True
+            prev_sig = "{"
+            i += 1
+            continue
+        if c == "}":
+            depth -= 1
+            if depth == 0:
+                return keys
+            prev_sig = "}"
+            i += 1
+            continue
+        if depth == 1:
+            if c == ",":
+                expect_key = True
+                prev_sig = ","
+                i += 1
+                continue
+            if expect_key and not c.isspace():
+                if c.isalpha() or c in ("_", "$"):
+                    j = i + 1
+                    while j < n and (js_text[j].isalnum() or js_text[j] in ("_", "$")):
+                        j += 1
+                    ident = js_text[i:j]
+                    k = j
+                    while k < n and js_text[k].isspace():
+                        k += 1
+                    if k < n and js_text[k] == ":":
+                        keys.add(ident)
+                        expect_key = False
+                    i = j
+                    prev_sig = ident[-1]
+                    continue
+        if not c.isspace():
+            prev_sig = c
+        i += 1
+    raise RuntimeError(f"Unterminated object starting at {anchor!r}")
+
+
+def verify_wasm_js_abi_lockstep(wasm_path: Path, js_path: Path, label: str) -> dict:
+    if not wasm_path.is_file():
+        raise FileNotFoundError(f"Missing WASM for ABI gate ({label}): {wasm_path}")
+    if not js_path.is_file():
+        raise FileNotFoundError(f"Missing JS glue for ABI gate ({label}): {js_path}")
+    wasm_bytes = _read_wasm_bytes(wasm_path)
+    js_text = js_path.read_text(encoding="utf-8")
+    wasm_imports, wasm_exports = parse_wasm_imports_exports(wasm_bytes)
+    wasm_import_names = {name for _, name in wasm_imports}
+    wasm_import_mods = {mod for mod, _ in wasm_imports}
+    wasm_export_set = set(wasm_exports)
+    js_import_keys = _extract_js_object_keys(js_text, "var wasmImports=")
+
+    missing_in_js = sorted(wasm_import_names - js_import_keys)
+    extra_in_js = sorted(js_import_keys - wasm_import_names)
+
+    # Check assignWasmExports referenced export keys exist in WASM exports.
+    assign_m = re.search(r"function assignWasmExports\(wasmExports\)\{([^}]*)\}", js_text)
+    js_export_refs = set(re.findall(r'wasmExports\["([^"]+)"\]', assign_m.group(1))) if assign_m else set()
+    missing_exports = sorted(js_export_refs - wasm_export_set)
+
+    # Ensure import names are NOT single-letter minified (keep readable ABI names).
+    single_letter_imports = sorted(name for name in wasm_import_names if len(name) <= 2)
+    required_named = ("fd_close", "glDisable")
+    missing_named = [s for s in required_named if s not in wasm_import_names]
+
+    if missing_in_js or extra_in_js or missing_exports or missing_named:
+        raise RuntimeError(
+            f"WASM/JS ABI lockstep gate FAILED for {label}: "
+            f"missing_in_js={missing_in_js[:10]} extra_in_js={extra_in_js[:10]} "
+            f"missing_exports={missing_exports[:10]} missing_named={missing_named} "
+            f"single_letter_imports={single_letter_imports[:10]} mods={sorted(wasm_import_mods)}"
+        )
+    print(
+        f"[wasm_abi_gate] PASS {label}: imports={len(wasm_import_names)} (exact 1:1) "
+        f"mods={sorted(wasm_import_mods)} export_refs={len(js_export_refs)}/{len(wasm_export_set)} "
+        f"single_letter={len(single_letter_imports)}"
+    )
+    return {
+        "import_count": len(wasm_import_names),
+        "import_modules": sorted(wasm_import_mods),
+        "export_count": len(wasm_export_set),
+        "js_export_refs": len(js_export_refs),
+        "single_letter_imports": len(single_letter_imports),
+    }
 AD_SLOTS = (
     "PLATINUM_RESCUE",
     "SALVAGE_TUG",
@@ -477,7 +710,7 @@ def build_site_dist(web_dir: Path, bundle_dir: Path, out_dir: Path, cfg: dict, i
     }
 
 
-def build_wechat_release(wasm_dir: Path, out_dir: Path, cfg: dict) -> dict:
+def build_wechat_release(wasm_dir: Path, out_dir: Path, cfg: dict, site_stats: dict | None = None) -> dict:
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -485,6 +718,13 @@ def build_wechat_release(wasm_dir: Path, out_dir: Path, cfg: dict) -> dict:
     wechat_src = REPO_ROOT / "web" / "minigame" / "wechat"
     shared_src = REPO_ROOT / "web" / "minigame" / "shared"
     web_js_src = REPO_ROOT / "web" / "js"
+
+    wasm_br_src = wasm_dir / "endless-sky-web.wasm.br"
+    js_glue_src = wasm_dir / "endless-sky-web.js"
+    if not wasm_br_src.is_file():
+        raise FileNotFoundError(f"Missing required WASM binary: {wasm_br_src}")
+    wasm_sha8 = file_sha8(wasm_br_src)
+    wasm_rel_path = f"wasm/endless-sky-web.{wasm_sha8}.wasm.br"
 
     files_to_copy = [
         (wechat_src / "game.js", out_dir / "game.js"),
@@ -495,23 +735,46 @@ def build_wechat_release(wasm_dir: Path, out_dir: Path, cfg: dict) -> dict:
         (web_js_src / "cdn_loader.js", out_dir / "js" / "cdn_loader.js"),
         (web_js_src / "platform_input.js", out_dir / "js" / "platform_input.js"),
         (web_js_src / "audio_bridge.js", out_dir / "js" / "audio_bridge.js"),
-        (wasm_dir / "endless-sky-web.js", out_dir / "endless-sky-web.js"),
-        (wasm_dir / "endless-sky-web.wasm.br", out_dir / "wasm" / "endless-sky-web.wasm.br"),
+        (js_glue_src, out_dir / "endless-sky-web.js"),
+        (wasm_br_src, out_dir / wasm_rel_path),
     ]
     for src, dst in files_to_copy:
         copy_file(src, dst)
 
-    # Inject production CONFIG (including ?v=<sha8> cache-busting query) into output game.js ONLY.
+    # Ensure wasm/ contains ONLY the single hashed .wasm.br (no stale legacy files).
+    wasm_out_dir = out_dir / "wasm"
+    for p in list(wasm_out_dir.glob("*.wasm.br")):
+        if p.name != f"endless-sky-web.{wasm_sha8}.wasm.br":
+            p.unlink()
+
+    # Hard build-time ABI lockstep gate on assembled package outputs.
+    abi_info = verify_wasm_js_abi_lockstep(out_dir / wasm_rel_path, out_dir / "endless-sky-web.js", "wechat_release")
+
+    core_expected_bytes = int((site_stats or {}).get("core_tar_bytes", 0))
+    starter_expected_bytes = int((site_stats or {}).get("starter_tar_bytes", 0))
+    core_transfer_bytes = int((site_stats or {}).get("core_tar_br_bytes", 0))
+    starter_transfer_bytes = int((site_stats or {}).get("starter_tar_br_bytes", 0))
+
+    # Inject production CONFIG (hashed wasmPath + ?v=<sha8> URLs + expected uncompressed sizes) into output game.js ONLY.
     game_js_out = out_dir / "game.js"
     txt = game_js_out.read_text(encoding="utf-8")
+    txt, nw = re.subn(r'wasmPath:\s*"[^"]*"', f'wasmPath: "{wasm_rel_path}"', txt, count=1)
+    txt, nws = re.subn(r'wasmSha8:\s*"[^"]*"', f'wasmSha8: "{wasm_sha8}"', txt, count=1)
     txt, n1 = re.subn(r'cdnBaseUrl:\s*"[^"]*"', f'cdnBaseUrl: "{cfg["cdnBaseUrl"]}"', txt, count=1)
     txt, n2 = re.subn(r'coreTarUrl:\s*"[^"]*"', f'coreTarUrl: "{cfg["coreTarUrl"]}"', txt, count=1)
     txt, n2s = re.subn(r'starterTarUrl:\s*"[^"]*"', f'starterTarUrl: "{cfg["starterTarUrl"]}"', txt, count=1)
     txt, n3 = re.subn(r'assetIndexUrl:\s*"[^"]*"', f'assetIndexUrl: "{cfg["assetIndexUrl"]}"', txt, count=1)
+    txt, nce = re.subn(r'coreTarExpectedBytes:\s*\d+', f'coreTarExpectedBytes: {core_expected_bytes}', txt, count=1)
+    txt, nse = re.subn(r'starterTarExpectedBytes:\s*\d+', f'starterTarExpectedBytes: {starter_expected_bytes}', txt, count=1)
+    txt, nct = re.subn(r'coreTarTransferBytes:\s*\d+', f'coreTarTransferBytes: {core_transfer_bytes}', txt, count=1)
+    txt, nst = re.subn(r'starterTarTransferBytes:\s*\d+', f'starterTarTransferBytes: {starter_transfer_bytes}', txt, count=1)
     ad_json = json.dumps(cfg["adUnitIds"], ensure_ascii=False, indent=4).replace("\n", "\n  ")
     txt, n4 = re.subn(r"adUnitIds:\s*\{[^}]*\}", f"adUnitIds: {ad_json}", txt, count=1)
-    if n1 == 0 or n2 == 0 or n2s == 0 or n3 == 0 or n4 == 0:
-        raise RuntimeError(f"Failed to patch game.js CONFIG (n1={n1}, n2={n2}, n2s={n2s}, n3={n3}, n4={n4})")
+    if any(x != 1 for x in (nw, nws, n1, n2, n2s, n3, nce, nse, nct, nst, n4)):
+        raise RuntimeError(
+            f"Failed to patch game.js CONFIG (nw={nw}, nws={nws}, n1={n1}, n2={n2}, n2s={n2s}, n3={n3}, "
+            f"nce={nce}, nse={nse}, nct={nct}, nst={nst}, n4={n4})"
+        )
     game_js_out.write_text(txt, encoding="utf-8")
 
     # Inject appid + urlCheck: true into project.config.json ONLY.
@@ -547,6 +810,8 @@ def build_wechat_release(wasm_dir: Path, out_dir: Path, cfg: dict) -> dict:
         raise RuntimeError(f"Found loopback '127.0.0.1' in: {loopback_hits}")
 
     files_count, total_bytes = dir_stats(out_dir)
+    if files_count != 10:
+        raise RuntimeError(f"wechat_release must contain exactly 10 files, got {files_count}")
     if total_bytes > MAIN_PKG_LIMIT_BYTES:
         raise RuntimeError(
             f"wechat_release exceeds 2.00 MB limit: {total_bytes:,} > {MAIN_PKG_LIMIT_BYTES:,}"
@@ -558,9 +823,17 @@ def build_wechat_release(wasm_dir: Path, out_dir: Path, cfg: dict) -> dict:
         "total_bytes": total_bytes,
         "urlCheck": proj_cfg["setting"]["urlCheck"],
         "appid": proj_cfg["appid"],
+        "wasmPath": wasm_rel_path,
+        "wasmSha8": wasm_sha8,
+        "wasmBrBytes": (out_dir / wasm_rel_path).stat().st_size,
         "coreTarUrl": cfg["coreTarUrl"],
         "starterTarUrl": cfg["starterTarUrl"],
         "assetIndexUrl": cfg["assetIndexUrl"],
+        "coreTarExpectedBytes": core_expected_bytes,
+        "starterTarExpectedBytes": starter_expected_bytes,
+        "coreTarTransferBytes": core_transfer_bytes,
+        "starterTarTransferBytes": starter_transfer_bytes,
+        "abiGate": abi_info,
     }
 
 
@@ -616,14 +889,23 @@ def main() -> int:
         else ""
     )
     cfg["assetIndexUrl"] = f"{cfg['cdnBaseUrl']}/asset_index.json?v={site_stats['asset_index_sha8']}"
-    wechat_stats = build_wechat_release(wasm_dir, wechat_out, cfg)
+    wechat_stats = build_wechat_release(wasm_dir, wechat_out, cfg, site_stats=site_stats)
 
     mirrored_to = ""
     if args.mirror_win is not None:
         mirror = args.mirror_win.expanduser()
         if mirror.exists():
-            shutil.rmtree(mirror)
-        shutil.copytree(wechat_out, mirror)
+            try:
+                shutil.rmtree(mirror)
+            except PermissionError:
+                # Folder itself may be locked as CWD (e.g. WeChat DevTools open); wipe children instead.
+                for child in list(mirror.iterdir()):
+                    if child.is_dir():
+                        shutil.rmtree(child)
+                    else:
+                        child.unlink()
+        mirror.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(wechat_out, mirror, dirs_exist_ok=True)
         mirrored_to = str(mirror)
 
     summary = {

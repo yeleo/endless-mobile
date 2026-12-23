@@ -910,26 +910,62 @@
       });
     }
 
+    function verifyInstantiatedAbi(wasmModule, imports, resolvedPath, sha8) {
+      if (!wasmModule || !runtime.wasmApi || typeof runtime.wasmApi.Module !== "function") {
+        // Still try global WebAssembly.Module.imports if available.
+      }
+      const modCtor = (runtime.wasmApi && runtime.wasmApi.Module) || (typeof WebAssembly !== "undefined" ? WebAssembly.Module : null);
+      if (!modCtor || typeof modCtor.imports !== "function") return 0;
+      let requiredImports = null;
+      try {
+        requiredImports = modCtor.imports(wasmModule);
+      } catch (_) {
+        return 0;
+      }
+      if (!Array.isArray(requiredImports)) return 0;
+      const missing = [];
+      for (let i = 0; i < requiredImports.length; i++) {
+        const entry = requiredImports[i];
+        if (!entry || !entry.module || !entry.name) continue;
+        const modObj = imports && imports[entry.module];
+        if (!modObj || !(entry.name in modObj) || typeof modObj[entry.name] === "undefined") {
+          missing.push(entry.module + "." + entry.name);
+          if (missing.length >= 8) break;
+        }
+      }
+      if (missing.length > 0) {
+        const msg = "[ES-Wasm] ABI mismatch path=" + resolvedPath + " sha8=" + (sha8 || "unknown") + " missing=" + missing.join(",");
+        console.error(msg);
+        throw new Error(msg);
+      }
+      return requiredImports.length;
+    }
+
     function instantiateWasm(wasmPath, imports, receiveInstance) {
+      const resolvedPath = wasmPath || cfg.wasmPath || "wasm/endless-sky-web.wasm.br";
+      const sha8 = cfg.wasmSha8 || ((String(resolvedPath).match(/\.([0-9a-f]{8})\.wasm\.br$/i) || [])[1] || "");
+      const onInstantiated = (res) => {
+        const importCount = verifyInstantiatedAbi(res.module, imports, resolvedPath, sha8);
+        const exportsObj = (res.instance && res.instance.exports) || {};
+        const exportCount = Object.keys(exportsObj).length;
+        console.log("[ES-Wasm] path=" + resolvedPath + " sha8=" + (sha8 || "none") + " imports=" + importCount + " exports=" + exportCount);
+        receiveInstance(res.instance, res.module);
+        return exportsObj;
+      };
+      const onError = (err) => {
+        console.error("[ES-Wasm] instantiate failed path=" + resolvedPath + " sha8=" + (sha8 || "none"), err);
+        throw err;
+      };
       if (runtime.platform === "wechat" && runtime.wasmApi) {
-        return runtime.wasmApi.instantiate(wasmPath, imports).then((res) => {
-          receiveInstance(res.instance, res.module);
-          return res.instance.exports;
-        });
+        return runtime.wasmApi.instantiate(resolvedPath, imports).then(onInstantiated, onError);
       }
       if (runtime.platform === "douyin" && runtime.wasmApi && typeof runtime.wasmApi.instantiate === "function") {
-        return runtime.wasmApi.instantiate(wasmPath, imports).then((res) => {
-          receiveInstance(res.instance, res.module);
-          return res.instance.exports;
-        });
+        return runtime.wasmApi.instantiate(resolvedPath, imports).then(onInstantiated, onError);
       }
-      return fetch(wasmPath)
+      return fetch(resolvedPath)
         .then((res) => res.arrayBuffer())
         .then((buf) => WebAssembly.instantiate(buf, imports))
-        .then((res) => {
-          receiveInstance(res.instance, res.module);
-          return res.instance.exports;
-        });
+        .then(onInstantiated, onError);
     }
 
     function getSystemInfo() {
