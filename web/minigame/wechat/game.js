@@ -61,10 +61,11 @@ function createBootOverlay(mainCanvas) {
   function ensureGl() {
     if (disposed || !mainCanvas || typeof mainCanvas.getContext !== "function") return false;
     if (gl) return true;
-    // Match exact SDL2/Emscripten WebGL2 attributes so the shared context is 100% compatible.
-    const attrs = { antialias: false, alpha: false, depth: true, stencil: true };
+    // Match exact Emscripten EGL/SDL2 WebGL2 attributes so the shared context is 100% compatible.
+    // NEVER fall back to getContext("webgl") here — that would lock mainCanvas to WebGL1 before SDL2 runs.
+    const attrs = { alpha: false, depth: false, stencil: false, antialias: false };
     try {
-      gl = mainCanvas.getContext("webgl2", attrs) || mainCanvas.getContext("webgl", attrs);
+      gl = mainCanvas.getContext("webgl2", attrs);
     } catch (_) {
       return false;
     }

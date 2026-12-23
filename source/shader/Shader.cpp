@@ -104,25 +104,40 @@ GLuint Shader::Compile(const char *str, GLenum type)
 		static string version;
 		if(version.empty())
 		{
+			const char *rawGlsl = reinterpret_cast<const char *>(glGetString(GL_SHADING_LANGUAGE_VERSION));
+#if defined(__EMSCRIPTEN__) && defined(ES_GLES)
+			// WebGL 2.0 (MIN/MAX_WEBGL_VERSION=2) strictly requires GLSL ES 3.00.
+			// Some Android minigame runtimes return raw "OpenGL ES GLSL ES 3.20" / "3.10" / "3.0" / "1.00"
+			// strings that bypass Emscripten's /^WebGL GLSL ES .../ rewrite and trigger
+			// "ERROR: Unsupported or invalid OpenGL ES version" when emitted verbatim as #version <digits> es.
+			Logger::Log(string("[ES-Shader] GL_SHADING_LANGUAGE_VERSION=")
+				+ (rawGlsl ? rawGlsl : "(null)") + " -> #version 300 es",
+				Logger::Level::INFO);
+			version = "#version 300 es\n";
+#else
 			version = "#version ";
-			string glsl = reinterpret_cast<const char *>(glGetString(GL_SHADING_LANGUAGE_VERSION));
+			string glsl = rawGlsl ? rawGlsl : "";
 			bool found = false;
 			for(char c : glsl)
 			{
-				if(!found && !isdigit(c))
+				const unsigned char uc = static_cast<unsigned char>(c);
+				if(!found && !isdigit(uc))
 					continue;
-				if(isspace(c))
+				if(isspace(uc) || (found && !isdigit(uc) && c != '.'))
 					break;
-				if(isdigit(c))
+				if(isdigit(uc))
 				{
 					found = true;
 					version += c;
 				}
 			}
 #ifdef ES_GLES
+			if(version == "#version ")
+				version = "#version 300";
 			version += " es\n";
 #else
 			version += '\n';
+#endif
 #endif
 		}
 		contents = version + contents;
@@ -141,7 +156,7 @@ GLuint Shader::Compile(const char *str, GLenum type)
 		GLsizei length;
 
 		glGetShaderInfoLog(object, SIZE, &length, message);
-		Logger::Log(contents + string(message, length), Logger::Level::ERROR);
+		Logger::Log(contents + "\n" + string(message, length), Logger::Level::ERROR);
 		throw runtime_error("Shader compilation failed.");
 	}
 

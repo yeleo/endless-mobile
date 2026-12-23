@@ -317,6 +317,12 @@ bool GameWindow::Init(bool headless)
 		return false;
 	}
 
+#ifdef __EMSCRIPTEN__
+	const char *glRenderer = reinterpret_cast<const char *>(glGetString(GL_RENDERER));
+	Logger::Log(string("[ES-GL-CPP] ver=") + glVersion + " glsl=" + glslVersion
+		+ " renderer=" + (glRenderer ? glRenderer : "(null)"), Logger::Level::INFO);
+#endif
+
 #ifndef ES_GLES
 	if(*glVersion == '2')
 	{

@@ -35,11 +35,61 @@
   safeSet(g, 'top', g, true);
   safeSet(g, 'parent', g, true);
 
-  // 2. Expose WebAssembly alias for Emscripten glue
+  // 2. Expose WebAssembly alias and ensure WebAssembly.RuntimeError exists for Emscripten glue.
+  // (Android WeChat WXWebAssembly may omit RuntimeError, turning abort() into a secondary TypeError.)
   if (typeof g.WebAssembly === 'undefined') {
     if (typeof WXWebAssembly !== 'undefined') g.WebAssembly = WXWebAssembly;
     else if (typeof TTWebAssembly !== 'undefined') g.WebAssembly = TTWebAssembly;
   }
+  (function ensureWebAssemblyRuntimeError() {
+    class RuntimeError extends Error {
+      constructor(message) {
+        super(message);
+        this.name = 'RuntimeError';
+      }
+    }
+    if (typeof g.WebAssembly === 'undefined' || !g.WebAssembly) {
+      var shimWA = { RuntimeError: RuntimeError };
+      safeSet(g, 'WebAssembly', shimWA, false);
+      if (typeof globalThis !== 'undefined' && globalThis !== g) safeSet(globalThis, 'WebAssembly', shimWA, false);
+      if (typeof window !== 'undefined' && window !== g) safeSet(window, 'WebAssembly', shimWA, false);
+      return;
+    }
+    if (typeof g.WebAssembly.RuntimeError === 'function') return;
+    try {
+      g.WebAssembly.RuntimeError = RuntimeError;
+    } catch (_) {}
+    if (typeof g.WebAssembly.RuntimeError !== 'function') {
+      try {
+        Object.defineProperty(g.WebAssembly, 'RuntimeError', {
+          value: RuntimeError,
+          writable: true,
+          configurable: true,
+          enumerable: false
+        });
+      } catch (_) {}
+    }
+    if (typeof g.WebAssembly.RuntimeError !== 'function') {
+      // Handle frozen / non-extensible WXWebAssembly objects without mutating the native object.
+      var origWA = g.WebAssembly;
+      var wrappedWA = {
+        RuntimeError: RuntimeError,
+        instantiate: typeof origWA.instantiate === 'function' ? origWA.instantiate.bind(origWA) : undefined,
+        compile: typeof origWA.compile === 'function' ? origWA.compile.bind(origWA) : undefined,
+        validate: typeof origWA.validate === 'function' ? origWA.validate.bind(origWA) : undefined,
+        Module: origWA.Module,
+        Instance: origWA.Instance,
+        Memory: origWA.Memory,
+        Table: origWA.Table,
+        Global: origWA.Global,
+        CompileError: origWA.CompileError || Error,
+        LinkError: origWA.LinkError || Error
+      };
+      safeSet(g, 'WebAssembly', wrappedWA, false);
+      if (typeof globalThis !== 'undefined' && globalThis !== g) safeSet(globalThis, 'WebAssembly', wrappedWA, false);
+      if (typeof window !== 'undefined' && window !== g) safeSet(window, 'WebAssembly', wrappedWA, false);
+    }
+  })();
 
   // 2b. Polyfill missing WebGL / DOM global constructors for Android/iOS minigames
   // (e.g. Emscripten's getContextSafariWebGL2Fixed does `gl instanceof WebGLRenderingContext`,
@@ -111,11 +161,37 @@
   function _wrapCanvasGetContext(c) {
     if (!c || c.__esGetContextWrapped || typeof c.getContext !== 'function') return;
     var origGetContext = c.getContext;
+    var _cachedGl = { webgl2: null, webgl: null };
+    var _glDiagLogged = Object.create(null);
+    var _isContextAlive = function (ctx) {
+      if (!ctx || typeof ctx !== 'object') return false;
+      if (typeof ctx.isContextLost === 'function') {
+        try { return !ctx.isContextLost(); } catch (_) { return false; }
+      }
+      return true;
+    };
     var wrapped = function (type, attrs) {
-      var gl = origGetContext.call(this, type, attrs);
+      var t = String(type || '').toLowerCase();
+      var gl = null;
+      try {
+        gl = origGetContext.call(this, type, attrs);
+      } catch (err) {
+        if (t === 'webgl2' && _isContextAlive(_cachedGl.webgl2)) {
+          gl = _cachedGl.webgl2;
+        } else if ((t === 'webgl' || t === 'experimental-webgl') && _isContextAlive(_cachedGl.webgl)) {
+          gl = _cachedGl.webgl;
+        } else {
+          throw err;
+        }
+      }
+      if (!gl && t === 'webgl2' && _isContextAlive(_cachedGl.webgl2)) {
+        gl = _cachedGl.webgl2;
+      } else if (!gl && (t === 'webgl' || t === 'experimental-webgl') && _isContextAlive(_cachedGl.webgl)) {
+        gl = _cachedGl.webgl;
+      }
       if (gl && typeof gl === 'object') {
-        var t = String(type || '').toLowerCase();
         if (t === 'webgl2') {
+          _cachedGl.webgl2 = gl;
           if (_webgl2CtxSet) {
             try { _webgl2CtxSet.add(gl); } catch (_) {}
           }
@@ -123,12 +199,25 @@
             _realWebgl2Ctor = gl.constructor;
           }
         } else if (t === 'webgl' || t === 'experimental-webgl') {
+          _cachedGl.webgl = gl;
           if (_webgl1CtxSet) {
             try { _webgl1CtxSet.add(gl); } catch (_) {}
           }
           if (!_realWebgl1Ctor && gl.constructor && gl.constructor !== Object) {
             _realWebgl1Ctor = gl.constructor;
           }
+        }
+      }
+      if ((t === 'webgl2' || t === 'webgl' || t === 'experimental-webgl') && !_glDiagLogged[t]) {
+        _glDiagLogged[t] = true;
+        var ver = '';
+        var glsl = '';
+        if (gl && typeof gl.getParameter === 'function') {
+          try { ver = String(gl.getParameter(gl.VERSION || 0x1F02) || ''); } catch (_) {}
+          try { glsl = String(gl.getParameter(gl.SHADING_LANGUAGE_VERSION || 0x8B8C) || ''); } catch (_) {}
+        }
+        if (typeof console !== 'undefined' && console.log) {
+          console.log('[ES-GL] req=' + t + ' ok=' + Boolean(gl) + ' ver=' + ver + ' glsl=' + glsl);
         }
       }
       return gl;

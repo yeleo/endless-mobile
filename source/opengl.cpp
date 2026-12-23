@@ -32,7 +32,7 @@ namespace {
 	bool HasOpenGLExtension(const char *name)
 	{
 		auto extensions = reinterpret_cast<const char *>(glGetString(GL_EXTENSIONS));
-		return strstr(extensions, name);
+		return extensions && strstr(extensions, name);
 	}
 }
 

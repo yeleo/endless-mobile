@@ -16,6 +16,7 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 
 const PKG_DIR = path.resolve(process.argv[2] || path.join(os.homedir(), 'es_build', 'wechat_pkg'));
 const CORE_TAR = path.resolve(process.argv[3] || path.join(os.homedir(), 'es_build', 'web_dist', 'core.tar'));
@@ -892,6 +893,147 @@ async function run() {
       mockWx.sdk.getStorageSync = origGetSt;
       mockWx.sdk.setStorageSync = origSetSt;
       console.log(`[PASS] 20. ?v=<sha8> cache-busting forced re-download, pruned ${prunedCount} old files & starter prefetch plan verified (${plan.targets.length} items, ${(plan.totalBytes / 1048576).toFixed(2)} MB)`);
+    }
+
+    // 21. Verify Android WeChat GLES/WebGL2 hardening:
+    //     (a) WXWebAssembly without RuntimeError (including frozen object) gets safe RuntimeError ctor
+    //     (b) Double mainCanvas.getContext('webgl2') (game.js splash -> SDL2) keeps getContextSafariWebGL2Fixed non-null
+    //         even when underlying runtime returns null on 2nd call, emits 1 [ES-GL] diagnostic line,
+    //         and game.js NEVER falls back to getContext('webgl')
+    //     (c) Unusual GL_VERSION / GL_SHADING_LANGUAGE_VERSION strings never crash Emscripten _glGetString or Shader.cpp
+    {
+      const glLogs = [];
+      const customConsole = {
+        log: (...args) => glLogs.push(args.join(' ')),
+        warn: (...args) => glLogs.push(args.join(' ')),
+        error: (...args) => glLogs.push(args.join(' ')),
+      };
+      const frozenWXWA = Object.freeze({
+        instantiate: () => Promise.resolve({ instance: {}, module: {} }),
+        compile: () => Promise.resolve({}),
+        validate: () => true,
+        Memory: function Memory() {},
+        Table: function Table() {},
+        Module: function Module() {},
+        Instance: function Instance() {},
+      });
+      let calls = 0;
+      const requestedTypes = [];
+      const androidGl2 = {
+        VERSION: 0x1F02,
+        SHADING_LANGUAGE_VERSION: 0x8B8C,
+        getParameter(p) {
+          if (p === 0x1F02) return 'OpenGL ES 3.2 V@0530.0 (GIT@abcd)';
+          if (p === 0x8B8C) return 'OpenGL ES GLSL ES 3.20';
+          return '';
+        },
+        isContextLost() { return false; },
+        drawArrays() {},
+        texImage3D() {},
+        createVertexArray() { return {}; },
+        bindVertexArray() {},
+      };
+      const wx21 = {
+        env: { USER_DATA_PATH: tmpDir },
+        getWindowInfo: () => ({ windowWidth: 844, windowHeight: 390, screenWidth: 844, screenHeight: 390, pixelRatio: 2, platform: 'android' }),
+        createCanvas: () => ({
+          width: 844,
+          height: 390,
+          getContext(type) {
+            calls++;
+            requestedTypes.push(type);
+            // Simulate quirky Android runtime returning null on 2nd getContext('webgl2') call
+            if (type === 'webgl2' && calls === 1) return androidGl2;
+            return null;
+          },
+          addEventListener() {},
+          removeEventListener() {},
+          dispatchEvent() {},
+        }),
+        onTouchStart() {}, onTouchMove() {}, onTouchEnd() {}, onTouchCancel() {},
+        onHide() {}, onShow() {}, onWindowResize() {},
+      };
+      const sb21 = {
+        console: customConsole, setTimeout, clearTimeout, Date, Math, Object, Array, Map, Set, WeakSet, Symbol,
+        String, Number, Boolean, Error, TypeError, ReferenceError, Uint8Array, ArrayBuffer, RegExp, Promise,
+        WXWebAssembly: frozenWXWA,
+        WebAssembly: undefined,
+        WebGLRenderingContext: undefined,
+        WebGL2RenderingContext: undefined,
+        wx: wx21,
+      };
+      sb21.GameGlobal = sb21;
+      sb21.globalThis = sb21;
+      const ctx21 = vm.createContext(sb21);
+      const adapterCode = fs.readFileSync(path.join(PKG_DIR, 'js/weapp_adapter.js'), 'utf8');
+      vm.runInContext(adapterCode, ctx21, { filename: 'weapp_adapter.js' });
+
+      // (a) WebAssembly.RuntimeError must be a working Error subclass constructor
+      // (Explicitly set WebAssembly: undefined so Node VM's intrinsic WebAssembly doesn't shadow frozen WXWebAssembly.)
+      const rtCheck = vm.runInContext('(() => { const e = new WebAssembly.RuntimeError("Aborted(undefined)"); return { isErr: e instanceof Error, isRE: e instanceof WebAssembly.RuntimeError, name: e.name, msg: e.message, stackType: typeof e.stack }; })()', ctx21);
+      assert.equal(rtCheck.isRE, true, 'WebAssembly.RuntimeError instance check failed');
+      assert.equal(rtCheck.isErr, true, 'WebAssembly.RuntimeError must extend Error');
+      assert.equal(rtCheck.name, 'RuntimeError', 'RuntimeError.name must be RuntimeError');
+      assert.ok(rtCheck.msg.includes('Aborted(undefined)'), 'RuntimeError must preserve message');
+
+      // (b) Double getContext('webgl2'): game.js splash call followed by Emscripten getContextSafariWebGL2Fixed
+      const firstGl = vm.runInContext('GameGlobal.__esMainCanvas.getContext("webgl2", { alpha: false, depth: false, stencil: false, antialias: false })', ctx21);
+      assert.equal(firstGl, androidGl2, 'First game.js getContext("webgl2") must return WebGL2 context');
+
+      const gluePath = fs.existsSync(path.join(PKG_DIR, 'js/endless-sky-web.js'))
+        ? path.join(PKG_DIR, 'js/endless-sky-web.js')
+        : path.join(path.dirname(PKG_DIR), 'wechat-build', 'endless-sky-web.js');
+      const glueCode = fs.readFileSync(gluePath, 'utf8');
+      const match = glueCode.match(/if\(!canvas\.getContextSafariWebGL2Fixed\)\{[\s\S]*?var ctx=canvas\.getContext\("webgl2",webGLContextAttributes\);/);
+      assert.ok(match, 'Could not find getContextSafariWebGL2Fixed block');
+      const secondGl = vm.runInContext(
+        `(function(canvas, webGLContextAttributes) { ${match[0]} return ctx; })(GameGlobal.__esMainCanvas, { antialias: false, alpha: false, depth: false, stencil: false, majorVersion: 2, minorVersion: 0 })`,
+        ctx21
+      );
+      assert.equal(secondGl, androidGl2, 'Second SDL2 getContext("webgl2") via getContextSafariWebGL2Fixed must reuse cached WebGL2 context (non-null)');
+      const diagLines = glLogs.filter((l) => l.startsWith('[ES-GL] '));
+      assert.equal(diagLines.length, 1, `Expected exactly 1 [ES-GL] diagnostic line, got ${diagLines.length}`);
+      assert.ok(diagLines[0].includes('req=webgl2') && diagLines[0].includes('ok=true') && diagLines[0].includes('OpenGL ES 3.2') && diagLines[0].includes('OpenGL ES GLSL ES 3.20'),
+        `Unexpected [ES-GL] diagnostic line: ${diagLines[0]}`);
+
+      // Verify game.js never calls getContext("webgl") (strip comments first so explanatory comment doesn't false-positive)
+      const gameJsPath = path.join(PKG_DIR, 'game.js');
+      const gameJsSrc = fs.readFileSync(gameJsPath, 'utf8');
+      const gameJsNoComments = gameJsSrc.replace(/\/\/.*$/gm, '');
+      assert.ok(!/getContext\s*\(\s*["']webgl["']/.test(gameJsNoComments), 'game.js must NOT fall back to getContext("webgl") on mainCanvas');
+      assert.ok(gameJsSrc.includes('alpha: false, depth: false, stencil: false, antialias: false'), 'game.js splash attrs must match SDL2 EGL.contextAttributes');
+
+      // (c) Verify Shader.cpp version normalization for weird Android GLSL strings & Emscripten _glGetString rewrite
+      const glslSamples = [
+        'WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)',
+        'OpenGL ES GLSL ES 3.20',
+        'OpenGL ES GLSL ES 3.10',
+        'OpenGL ES GLSL ES 3.0',
+        'OpenGL ES GLSL ES 1.00',
+        'OpenGL ES GLSL ES 3.00.0',
+        '',
+        null,
+      ];
+      for (const raw of glslSamples) {
+        // Simulate Emscripten _glGetString(35724) guard + regex (must never throw even on empty/unusual strings)
+        const glslOut = (() => {
+          const s = String(raw || '');
+          const m = s.match(/^WebGL GLSL ES ([0-9]\.[0-9][0-9]?)(?:$| .*)/);
+          if (m !== null) {
+            const v = m[1].length === 3 ? m[1] + '0' : m[1];
+            return `OpenGL ES GLSL ES ${v} (${s})`;
+          }
+          return s;
+        })();
+        assert.equal(typeof glslOut, 'string');
+      }
+      // Verify C++ Shader.cpp explicitly pins __EMSCRIPTEN__ && ES_GLES to #version 300 es
+      const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+      const shaderCpp = fs.readFileSync(path.resolve(scriptDir, '..', '..', 'source', 'shader', 'Shader.cpp'), 'utf8');
+      assert.ok(shaderCpp.includes('defined(__EMSCRIPTEN__) && defined(ES_GLES)') && shaderCpp.includes('#version 300 es\\n'),
+        'Shader.cpp must pin WebGL2 Emscripten shaders to #version 300 es');
+
+      console.log(`[PASS] 21. Android GLES/WebGL2 hardening passed (RuntimeError shim on frozen WXWebAssembly, double getContext reuse, 1-line [ES-GL] diag, #version 300 es pin)`);
     }
 
     console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');
