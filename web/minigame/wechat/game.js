@@ -224,20 +224,27 @@ function createBootOverlay(mainCanvas) {
   function dispose() {
     if (disposed) return;
     disposed = true;
-    try {
-      if (gl) {
-        if (typeof gl.activeTexture === "function") gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, null);
-        gl.bindBuffer(gl.ARRAY_BUFFER, null);
-        gl.useProgram(null);
-        gl.disable(gl.SCISSOR_TEST);
-        if (typeof gl.pixelStorei === "function") gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-        if (tex) gl.deleteTexture(tex);
-        if (vbo) gl.deleteBuffer(vbo);
-        if (prog) gl.deleteProgram(prog);
-        if (typeof gl.clearColor === "function") gl.clearColor(0, 0, 0, 1);
+    const safeGl = (fn) => {
+      try { fn(); } catch (_) {}
+    };
+    if (gl) {
+      let lost = false;
+      if (typeof gl.isContextLost === "function") {
+        try { lost = gl.isContextLost() === true; } catch (_) {}
       }
-    } catch (_) {}
+      if (!lost) {
+        if (typeof gl.activeTexture === "function" && typeof gl.TEXTURE0 === "number") safeGl(() => gl.activeTexture(gl.TEXTURE0));
+        if (typeof gl.bindTexture === "function" && typeof gl.TEXTURE_2D === "number") safeGl(() => gl.bindTexture(gl.TEXTURE_2D, null));
+        if (typeof gl.bindBuffer === "function" && typeof gl.ARRAY_BUFFER === "number") safeGl(() => gl.bindBuffer(gl.ARRAY_BUFFER, null));
+        if (typeof gl.useProgram === "function") safeGl(() => gl.useProgram(null));
+        if (typeof gl.disable === "function" && typeof gl.SCISSOR_TEST === "number") safeGl(() => gl.disable(gl.SCISSOR_TEST));
+        if (typeof gl.pixelStorei === "function" && typeof gl.UNPACK_FLIP_Y_WEBGL === "number") safeGl(() => gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false));
+        if (tex && typeof gl.deleteTexture === "function") safeGl(() => gl.deleteTexture(tex));
+        if (vbo && typeof gl.deleteBuffer === "function") safeGl(() => gl.deleteBuffer(vbo));
+        if (prog && typeof gl.deleteProgram === "function") safeGl(() => gl.deleteProgram(prog));
+        if (typeof gl.clearColor === "function") safeGl(() => gl.clearColor(0, 0, 0, 1));
+      }
+    }
     gl = null;
     prog = null;
     vbo = null;

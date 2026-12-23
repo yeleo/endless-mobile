@@ -21,8 +21,71 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
+
+REQUIRED_WASM_ZH_MARKERS = ("已选星系：", "信用点", "指挥官", "资产净值：")
+# NOTE: "net worth:" intentionally remains once as a CheckHover tooltip lookup key
+# at source/PlayerInfoPanel.cpp:680 (display text on line 681 becomes "资产净值：").
+FORBIDDEN_WASM_EN_MARKERS = ("Selected system: ", "You jettisoned ", "Nothing Selected", "Show outfits for sale")
+
+
+def _find_node() -> str | None:
+    node = shutil.which("node")
+    if node:
+        return node
+    emsdk_node = Path.home() / "toolchains" / "emsdk" / "node"
+    if emsdk_node.is_dir():
+        cands = sorted(emsdk_node.glob("*/bin/node"))
+        if cands:
+            return str(cands[-1])
+    return None
+
+
+def verify_wasm_cjk_injection(wasm_path: Path) -> None:
+    if wasm_path.suffix == ".br":
+        raw_br = wasm_path.read_bytes()
+        data = None
+        for mod_name in ("brotli", "brotlicffi"):
+            try:
+                mod = __import__(mod_name)
+                data = mod.decompress(raw_br)
+                break
+            except Exception:
+                pass
+        if data is None:
+            brotli_bin = shutil.which("brotli")
+            if brotli_bin:
+                proc = subprocess.run([brotli_bin, "-dc", str(wasm_path)], capture_output=True, check=False)
+                if proc.returncode == 0 and proc.stdout:
+                    data = proc.stdout
+        if data is None:
+            node_bin = _find_node()
+            if node_bin:
+                proc = subprocess.run(
+                    [node_bin, "-e", "const fs=require('fs'),z=require('zlib');process.stdout.write(z.brotliDecompressSync(fs.readFileSync(process.argv[1])));", str(wasm_path)],
+                    capture_output=True,
+                    check=False,
+                )
+                if proc.returncode == 0 and proc.stdout:
+                    data = proc.stdout
+        if data is None:
+            raise RuntimeError(
+                f"Cannot decompress {wasm_path} to verify Chinese injection (need brotli, brotlicffi, brotli CLI, or node)"
+            )
+    else:
+        data = wasm_path.read_bytes()
+    missing = [s for s in REQUIRED_WASM_ZH_MARKERS if s.encode("utf-8") not in data]
+    leaked = [s for s in FORBIDDEN_WASM_EN_MARKERS if s.encode("utf-8") in data]
+    counts = {s: data.count(s.encode("utf-8")) for s in REQUIRED_WASM_ZH_MARKERS}
+    leaked_counts = {s: data.count(s.encode("utf-8")) for s in FORBIDDEN_WASM_EN_MARKERS}
+    if missing or leaked:
+        raise RuntimeError(
+            f"WASM CJK injection gate FAILED ({wasm_path}): missing_zh={missing} leaked_en={leaked} "
+            f"counts={counts} leaked_counts={leaked_counts}. Rebuild via inject_hardcoded.py --inject -> compile -> --restore!"
+        )
+    print(f"[wasm_cjk_gate] PASS {wasm_path.name} ({len(data):,} B raw) zh={counts} leaked_en={leaked_counts}")
 
 
 def file_sha8(path: Path) -> str:
@@ -74,6 +137,12 @@ def main() -> int:
 
     wasm_dir = args.wasm_dir.expanduser().resolve()
     out_dir = args.out_dir.expanduser().resolve()
+
+    # Hard gate: block packaging if endless-sky-web.wasm.br missed inject_hardcoded.py --inject.
+    wasm_target = wasm_dir / "endless-sky-web.wasm.br"
+    if not wasm_target.is_file():
+        wasm_target = wasm_dir / "endless-sky-web.wasm"
+    verify_wasm_cjk_injection(wasm_target)
 
     if args.clean and out_dir.exists():
         shutil.rmtree(out_dir)

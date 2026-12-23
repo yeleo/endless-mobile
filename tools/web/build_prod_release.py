@@ -18,6 +18,7 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -25,6 +26,75 @@ from urllib.parse import urlparse
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MAIN_PKG_LIMIT_BYTES = 2 * 1024 * 1024
 CORE_BR_LIMIT_BYTES = int(3.95 * 1024 * 1024)
+REQUIRED_WASM_ZH_MARKERS = ("已选星系：", "信用点", "指挥官", "资产净值：")
+# NOTE: "net worth:" intentionally remains once as a CheckHover tooltip lookup key
+# at source/PlayerInfoPanel.cpp:680 (display text on line 681 becomes "资产净值：").
+FORBIDDEN_WASM_EN_MARKERS = ("Selected system: ", "You jettisoned ", "Nothing Selected", "Show outfits for sale")
+
+
+def _find_node() -> str | None:
+    node = shutil.which("node")
+    if node:
+        return node
+    emsdk_node = Path.home() / "toolchains" / "emsdk" / "node"
+    if emsdk_node.is_dir():
+        cands = sorted(emsdk_node.glob("*/bin/node"))
+        if cands:
+            return str(cands[-1])
+    return None
+
+
+def _read_wasm_bytes(path: Path) -> bytes:
+    if path.suffix == ".br":
+        raw_br = path.read_bytes()
+        for mod_name in ("brotli", "brotlicffi"):
+            try:
+                mod = __import__(mod_name)
+                return mod.decompress(raw_br)
+            except Exception:
+                pass
+        brotli_bin = shutil.which("brotli")
+        if brotli_bin:
+            proc = subprocess.run([brotli_bin, "-dc", str(path)], capture_output=True, check=False)
+            if proc.returncode == 0 and proc.stdout:
+                return proc.stdout
+        node_bin = _find_node()
+        if node_bin:
+            proc = subprocess.run(
+                [node_bin, "-e", "const fs=require('fs'),z=require('zlib');process.stdout.write(z.brotliDecompressSync(fs.readFileSync(process.argv[1])));", str(path)],
+                capture_output=True,
+                check=False,
+            )
+            if proc.returncode == 0 and proc.stdout:
+                return proc.stdout
+        raise RuntimeError(
+            f"Cannot decompress {path} to verify Chinese injection (need brotli, brotlicffi, brotli CLI, or node)"
+        )
+    return path.read_bytes()
+
+
+def verify_wasm_cjk_injection(wasm_dir: Path, label: str) -> dict:
+    br_path = wasm_dir / "endless-sky-web.wasm.br"
+    raw_path = wasm_dir / "endless-sky-web.wasm"
+    target = br_path if br_path.is_file() else raw_path
+    if not target.is_file():
+        raise FileNotFoundError(f"Missing WASM binary for CJK gate ({label}): {br_path} / {raw_path}")
+    data = _read_wasm_bytes(target)
+    missing = [s for s in REQUIRED_WASM_ZH_MARKERS if s.encode("utf-8") not in data]
+    leaked = [s for s in FORBIDDEN_WASM_EN_MARKERS if s.encode("utf-8") in data]
+    counts = {s: data.count(s.encode("utf-8")) for s in REQUIRED_WASM_ZH_MARKERS}
+    leaked_counts = {s: data.count(s.encode("utf-8")) for s in FORBIDDEN_WASM_EN_MARKERS}
+    if missing or leaked:
+        raise RuntimeError(
+            f"WASM CJK injection gate FAILED for {label} ({target}): "
+            f"missing_zh={missing} leaked_en={leaked} counts={counts} leaked_counts={leaked_counts}. "
+            f"Rebuild via inject_hardcoded.py --inject -> compile -> --restore!"
+        )
+    print(
+        f"[wasm_cjk_gate] PASS {label}: {target.name} ({len(data):,} B raw) "
+        f"zh={counts} leaked_en={leaked_counts}"
+    )
+    return {"path": str(target), "raw_bytes": len(data), "zh_counts": counts, "leaked_en": leaked_counts}
 AD_SLOTS = (
     "PLATINUM_RESCUE",
     "SALVAGE_TUG",
@@ -531,6 +601,12 @@ def main() -> int:
     site_out = args.site_out.expanduser().resolve()
     wechat_out = args.wechat_out.expanduser().resolve()
 
+    # Hard gate: block packaging if endless-sky-web.wasm(.br) missed inject_hardcoded.py --inject.
+    wasm_gate_wechat = verify_wasm_cjk_injection(wasm_dir, "wechat-build")
+    wasm_gate_web = None
+    if args.include_web or (web_dir / "endless-sky-web.wasm.br").is_file() or (web_dir / "endless-sky-web.wasm").is_file():
+        wasm_gate_web = verify_wasm_cjk_injection(web_dir, "web-build")
+
     print(f"[prod_release] mode={'DRY_RUN' if dry_run else 'PROD'} include_web={args.include_web} cdn={cfg['cdnBaseUrl']}")
     site_stats = build_site_dist(web_dir, bundle_dir, site_out, cfg, include_web=bool(args.include_web))
     cfg["coreTarUrl"] = f"{cfg['cdnBaseUrl']}/core.tar?v={site_stats['core_tar_sha8']}"
@@ -552,6 +628,7 @@ def main() -> int:
 
     summary = {
         "mode": "dry_run" if dry_run else "prod",
+        "wasm_cjk_gate": {"wechat": wasm_gate_wechat, "web": wasm_gate_web},
         "site_dist": site_stats,
         "wechat_release": wechat_stats,
         "mirrored_wechat_release": mirrored_to,

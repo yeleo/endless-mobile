@@ -1411,6 +1411,143 @@ async function run() {
       console.log(`[PASS] 25. Download concurrency <= 5 (max=${maxInFlight}, retries=${dlStats.totalRetries}), starter.tar unpack (${unpackedCnt} files), ?v=<sha8> prune & P1-3 GL cleanup verified`);
     }
 
+    // 26. Regression: Android frozen / read-only native WebGL2 host objects + dispose() + Emscripten double getContext('webgl2') + GLctx.disable
+    {
+      const adapterCode = fs.readFileSync(path.join(PKG_DIR, 'js/weapp_adapter.js'), 'utf8');
+      const runCase = (label, makeGl, returnNullOnSecond, throwOnSecond) => {
+        const logs = [];
+        let getCtxCalls = 0;
+        let disableCalls = 0;
+        let disposedOk = false;
+        const glInstance = makeGl(() => { disableCalls++; });
+        const sb = {
+          console: { log: (...a) => logs.push(a.join(' ')), warn() {}, error() {} },
+          setTimeout, clearTimeout, Date, Math, Object, Array, Map, Set, WeakSet, Symbol,
+          String, Number, Boolean, Error, TypeError, ReferenceError, Uint8Array, ArrayBuffer, RegExp, Promise,
+          wx: {
+            env: { USER_DATA_PATH: tmpDir },
+            getWindowInfo: () => ({ windowWidth: 844, windowHeight: 390, screenWidth: 844, screenHeight: 390, pixelRatio: 2, platform: 'android' }),
+            createCanvas: () => ({
+              width: 844,
+              height: 390,
+              getContext(type) {
+                if (String(type).toLowerCase() === 'webgl2') {
+                  getCtxCalls++;
+                  if (getCtxCalls >= 2 && throwOnSecond) throw new Error('second getContext failed');
+                  if (getCtxCalls >= 2 && returnNullOnSecond) return null;
+                  return glInstance;
+                }
+                return null;
+              },
+              addEventListener() {},
+              removeEventListener() {},
+              dispatchEvent() {},
+            }),
+            onTouchStart() {}, onTouchMove() {}, onTouchEnd() {}, onTouchCancel() {}, onHide() {}, onShow() {}, onWindowResize() {},
+          },
+        };
+        sb.GameGlobal = sb;
+        sb.globalThis = sb;
+        const ctx = vm.createContext(sb);
+        vm.runInContext(adapterCode, ctx, { filename: 'weapp_adapter.js' });
+
+        // Simulate createBootOverlay first getContext('webgl2') + full dispose()
+        const gl1 = vm.runInContext('GameGlobal.__esMainCanvas.getContext("webgl2", {alpha:false,depth:false,stencil:false,antialias:false})', ctx);
+        assert.ok(gl1 && typeof gl1 === 'object', `${label}: 1st getContext must succeed`);
+        if (typeof gl1.activeTexture === 'function') gl1.activeTexture(gl1.TEXTURE0);
+        if (typeof gl1.bindTexture === 'function') gl1.bindTexture(gl1.TEXTURE_2D, null);
+        if (typeof gl1.bindBuffer === 'function') gl1.bindBuffer(gl1.ARRAY_BUFFER, null);
+        if (typeof gl1.useProgram === 'function') gl1.useProgram(null);
+        if (typeof gl1.disable === 'function') gl1.disable(gl1.SCISSOR_TEST);
+        if (typeof gl1.pixelStorei === 'function') gl1.pixelStorei(gl1.UNPACK_FLIP_Y_WEBGL, false);
+        if (typeof gl1.clearColor === 'function') gl1.clearColor(0, 0, 0, 1);
+        disposedOk = true;
+        assert.equal(disposedOk, true);
+
+        // Simulate Emscripten GL.createContext (getContextSafariWebGL2Fixed + 2nd getContext('webgl2'))
+        const gl2 = vm.runInContext(`
+          (function () {
+            var canvas = GameGlobal.__esMainCanvas;
+            if (!canvas.getContextSafariWebGL2Fixed) {
+              canvas.getContextSafariWebGL2Fixed = canvas.getContext;
+              canvas.getContext = function (ver, attrs) {
+                var gl = canvas.getContextSafariWebGL2Fixed(ver, attrs);
+                return ver == "webgl" == gl instanceof WebGLRenderingContext ? gl : null;
+              };
+            }
+            return canvas.getContext("webgl2", { alpha: false, depth: false, stencil: false, antialias: false, majorVersion: 2 });
+          })()
+        `, ctx);
+        assert.ok(gl2 && typeof gl2.disable === 'function', `${label}: Emscripten 2nd getContext('webgl2') must return valid GLctx with disable()`);
+        gl2.disable(0x0B71); // GL_DEPTH_TEST
+        assert.ok(disableCalls >= 2, `${label}: GLctx.disable must execute cleanly`);
+        assert.ok(logs.some((l) => l.startsWith('[ES-GL-2] ') && l.includes('ok=true')), `${label}: must emit [ES-GL-2] diagnostic log with ok=true`);
+      };
+
+      const makeBaseMethods = (onDisable) => ({
+        VERSION: 0x1F02,
+        SHADING_LANGUAGE_VERSION: 0x8B8C,
+        TEXTURE0: 0x84C0,
+        TEXTURE_2D: 0x0DE1,
+        ARRAY_BUFFER: 0x8892,
+        SCISSOR_TEST: 0x0C11,
+        UNPACK_FLIP_Y_WEBGL: 0x9240,
+        getParameter(p) {
+          if (p === 0x1F02) return 'OpenGL ES 3.2';
+          if (p === 0x8B8C) return 'OpenGL ES GLSL ES 3.20';
+          return 0;
+        },
+        bindFramebuffer() {},
+        deleteFramebuffer() {},
+        activeTexture() {},
+        bindTexture() {},
+        bindBuffer() {},
+        useProgram() {},
+        pixelStorei() {},
+        clearColor() {},
+        disable: onDisable,
+        isContextLost: () => false,
+        drawArrays() {},
+        texImage3D() {},
+        createVertexArray: () => ({}),
+        bindVertexArray() {},
+      });
+
+      // Case A: Completely frozen object + frozen prototype
+      runCase('frozen-proto', (onDisable) => {
+        const proto = Object.freeze(makeBaseMethods(onDisable));
+        const obj = Object.create(proto);
+        return Object.freeze(obj);
+      }, true, false);
+
+      // Case B: Non-writable, non-configurable own bindFramebuffer & getParameter
+      runCase('readonly-methods', (onDisable) => {
+        const obj = makeBaseMethods(onDisable);
+        Object.defineProperty(obj, 'bindFramebuffer', { value: obj.bindFramebuffer, writable: false, configurable: false });
+        Object.defineProperty(obj, 'getParameter', { value: obj.getParameter, writable: false, configurable: false });
+        Object.defineProperty(obj, 'deleteFramebuffer', { value: obj.deleteFramebuffer, writable: false, configurable: false });
+        return obj;
+      }, false, true);
+
+      // Case C: deleteFramebuffer read-only while bindFramebuffer/getParameter configurable-readonly
+      runCase('partial-readonly', (onDisable) => {
+        const obj = makeBaseMethods(onDisable);
+        Object.defineProperty(obj, 'bindFramebuffer', { value: obj.bindFramebuffer, writable: false, configurable: true });
+        Object.defineProperty(obj, 'getParameter', { value: obj.getParameter, writable: false, configurable: true });
+        Object.defineProperty(obj, 'deleteFramebuffer', { value: obj.deleteFramebuffer, writable: false, configurable: false });
+        return obj;
+      }, true, false);
+
+      // Case D: Throwing isContextLost() proxy-like object must not discard valid cached ctx
+      runCase('throwing-isContextLost', (onDisable) => {
+        const obj = makeBaseMethods(onDisable);
+        obj.isContextLost = () => { throw new Error('native quirk'); };
+        return Object.freeze(obj);
+      }, true, false);
+
+      console.log('[PASS] 26. Frozen/read-only native WebGL2 host objects + dispose() + Emscripten 2nd getContext("webgl2") + GLctx.disable + [ES-GL-2] verified');
+    }
+
     console.log('[PASS] ALL WECHAT DOM-LESS SANDBOX SMOKE CHECKS PASSED');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

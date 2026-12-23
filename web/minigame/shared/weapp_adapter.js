@@ -158,9 +158,97 @@
     return { width: w || 1, height: h || 1, getContext: function () { return null; } };
   });
 
+  var _fboCacheWrappedSet = typeof WeakSet === 'function' ? new WeakSet() : null;
+  var _wrappedCanvases = typeof WeakSet === 'function' ? new WeakSet() : null;
+
+  function _tryDefineGlMethod(obj, name, fn) {
+    var desc = null;
+    var hadOwn = false;
+    try {
+      desc = Object.getOwnPropertyDescriptor(obj, name);
+      hadOwn = Boolean(desc);
+    } catch (_) {
+      return { ok: false, hadOwn: false, prevDesc: null };
+    }
+    if (desc) {
+      if (desc.writable) {
+        try {
+          obj[name] = fn;
+          if (obj[name] === fn) return { ok: true, hadOwn: true, prevDesc: desc };
+        } catch (_) {}
+      }
+      if (desc.configurable) {
+        try {
+          Object.defineProperty(obj, name, {
+            value: fn,
+            writable: true,
+            configurable: true,
+            enumerable: desc.enumerable
+          });
+          if (obj[name] === fn) return { ok: true, hadOwn: true, prevDesc: desc };
+        } catch (_) {}
+      }
+      return { ok: false, hadOwn: true, prevDesc: desc };
+    }
+    try {
+      if (!Object.isExtensible(obj)) return { ok: false, hadOwn: false, prevDesc: null };
+    } catch (_) {}
+    try {
+      Object.defineProperty(obj, name, {
+        value: fn,
+        writable: true,
+        configurable: true,
+        enumerable: false
+      });
+      if (obj[name] === fn) return { ok: true, hadOwn: false, prevDesc: null };
+    } catch (_) {}
+    try {
+      obj[name] = fn;
+      if (obj[name] === fn) return { ok: true, hadOwn: false, prevDesc: null };
+    } catch (_) {}
+    return { ok: false, hadOwn: false, prevDesc: null };
+  }
+
+  function _restoreGlMethod(obj, name, state) {
+    if (!state || !state.ok) return;
+    try {
+      if (state.hadOwn && state.prevDesc) {
+        Object.defineProperty(obj, name, state.prevDesc);
+      } else {
+        delete obj[name];
+      }
+    } catch (_) {}
+  }
+
   function _wrapCanvasGlFramebufferCache(gl) {
-    if (!gl || typeof gl !== 'object' || gl.__esFboCacheWrapped) return;
-    if (typeof gl.bindFramebuffer !== 'function' || typeof gl.getParameter !== 'function') return;
+    if (!gl || typeof gl !== 'object') return false;
+    try {
+      if (_fboCacheWrappedSet && _fboCacheWrappedSet.has(gl)) return true;
+      if (gl.__esFboCacheWrapped) return true;
+    } catch (_) {
+      return false;
+    }
+    // Never mutate frozen / non-extensible native WebGL2 host objects.
+    try {
+      if (typeof Object.isExtensible === 'function' && !Object.isExtensible(gl)) {
+        if (_fboCacheWrappedSet) { try { _fboCacheWrappedSet.add(gl); } catch (_) {} }
+        return false;
+      }
+    } catch (_) {
+      return false;
+    }
+    var origBindFramebuffer = null;
+    var origGetParameter = null;
+    var origDeleteFramebuffer = null;
+    try {
+      origBindFramebuffer = gl.bindFramebuffer;
+      origGetParameter = gl.getParameter;
+      if (typeof gl.deleteFramebuffer === 'function') origDeleteFramebuffer = gl.deleteFramebuffer;
+    } catch (_) {
+      return false;
+    }
+    if (typeof origBindFramebuffer !== 'function' || typeof origGetParameter !== 'function') return false;
+
     var GL_FRAMEBUFFER = 0x8D40;
     var GL_READ_FRAMEBUFFER = 0x8CA8;
     var GL_DRAW_FRAMEBUFFER = 0x8CA9;
@@ -169,9 +257,6 @@
     var cachedDrawFbo = null;
     var cachedReadFbo = null;
     var nativeFbQueryBroken = false;
-    var origBindFramebuffer = gl.bindFramebuffer;
-    var origGetParameter = gl.getParameter;
-    var origDeleteFramebuffer = typeof gl.deleteFramebuffer === 'function' ? gl.deleteFramebuffer : null;
 
     var wrappedBind = function (target, fb) {
       var normFb = fb ? fb : null;
@@ -183,14 +268,16 @@
       } else if (target === GL_READ_FRAMEBUFFER) {
         cachedReadFbo = normFb;
       }
-      return origBindFramebuffer.call(this, target, fb);
+      var self = (this && typeof this === 'object') ? this : gl;
+      return origBindFramebuffer.call(self, target, fb);
     };
     var wrappedGetParam = function (pname) {
+      var self = (this && typeof this === 'object') ? this : gl;
       if (pname === GL_FRAMEBUFFER_BINDING || pname === GL_READ_FRAMEBUFFER_BINDING) {
         var cached = (pname === GL_READ_FRAMEBUFFER_BINDING) ? cachedReadFbo : cachedDrawFbo;
         if (nativeFbQueryBroken) return cached;
         try {
-          var res = origGetParameter.call(this, pname);
+          var res = origGetParameter.call(self, pname);
           if (typeof res === 'undefined') {
             nativeFbQueryBroken = true;
             return cached;
@@ -201,82 +288,124 @@
           return cached;
         }
       }
-      return origGetParameter.call(this, pname);
+      return origGetParameter.call(self, pname);
     };
+    var wrappedDelete = origDeleteFramebuffer ? function (fb) {
+      if (fb && fb === cachedDrawFbo) cachedDrawFbo = null;
+      if (fb && fb === cachedReadFbo) cachedReadFbo = null;
+      var self = (this && typeof this === 'object') ? this : gl;
+      return origDeleteFramebuffer.call(self, fb);
+    } : null;
+
+    var bindState = _tryDefineGlMethod(gl, 'bindFramebuffer', wrappedBind);
+    if (!bindState.ok) {
+      if (_fboCacheWrappedSet) { try { _fboCacheWrappedSet.add(gl); } catch (_) {} }
+      return false;
+    }
+    var getParamState = _tryDefineGlMethod(gl, 'getParameter', wrappedGetParam);
+    if (!getParamState.ok) {
+      _restoreGlMethod(gl, 'bindFramebuffer', bindState);
+      if (_fboCacheWrappedSet) { try { _fboCacheWrappedSet.add(gl); } catch (_) {} }
+      return false;
+    }
+    if (wrappedDelete) {
+      // Optional best-effort wrapper; never roll back bind/getParameter if deleteFramebuffer is read-only.
+      _tryDefineGlMethod(gl, 'deleteFramebuffer', wrappedDelete);
+    }
+    if (_fboCacheWrappedSet) { try { _fboCacheWrappedSet.add(gl); } catch (_) {} }
     try {
-      gl.bindFramebuffer = wrappedBind;
-      gl.getParameter = wrappedGetParam;
-      if (origDeleteFramebuffer) {
-        gl.deleteFramebuffer = function (fb) {
-          if (fb && fb === cachedDrawFbo) cachedDrawFbo = null;
-          if (fb && fb === cachedReadFbo) cachedReadFbo = null;
-          return origDeleteFramebuffer.call(this, fb);
-        };
-      }
       Object.defineProperty(gl, '__esFboCacheWrapped', { value: true, writable: false, configurable: true, enumerable: false });
     } catch (_) {
-      try {
-        Object.defineProperty(gl, 'bindFramebuffer', { value: wrappedBind, writable: true, configurable: true });
-        Object.defineProperty(gl, 'getParameter', { value: wrappedGetParam, writable: true, configurable: true });
-        gl.__esFboCacheWrapped = true;
-      } catch (__) {}
+      try { gl.__esFboCacheWrapped = true; } catch (__) {}
     }
+    return true;
   }
 
   function _wrapCanvasGetContext(c) {
-    if (!c || c.__esGetContextWrapped || typeof c.getContext !== 'function') return;
+    if (!c || typeof c.getContext !== 'function') return;
+    try {
+      if (_wrappedCanvases && _wrappedCanvases.has(c)) return;
+      if (c.__esGetContextWrapped) return;
+    } catch (_) {
+      return;
+    }
     var origGetContext = c.getContext;
     var _cachedGl = { webgl2: null, webgl: null };
     var _glDiagLogged = Object.create(null);
+    var _glCallCounts = Object.create(null);
+    var _readContextLost = function (ctx) {
+      if (!ctx || typeof ctx !== 'object') return true;
+      if (typeof ctx.isContextLost === 'function') {
+        try { return ctx.isContextLost() === true; } catch (_) { return 'err'; }
+      }
+      return false;
+    };
     var _isContextAlive = function (ctx) {
       if (!ctx || typeof ctx !== 'object') return false;
-      if (typeof ctx.isContextLost === 'function') {
-        try { return !ctx.isContextLost(); } catch (_) { return false; }
-      }
-      return true;
+      // Treat unknown / throwing isContextLost() as alive so we never drop a valid ctx.
+      return _readContextLost(ctx) !== true;
     };
     var wrapped = function (type, attrs) {
       var t = String(type || '').toLowerCase();
+      var isGlReq = (t === 'webgl2' || t === 'webgl' || t === 'experimental-webgl');
+      var callNum = 0;
+      if (isGlReq) {
+        callNum = (_glCallCounts[t] || 0) + 1;
+        _glCallCounts[t] = callNum;
+      }
+      var target = (this && typeof this.getContext === 'function') ? this : c;
+      var cachedSlot = t === 'webgl2' ? _cachedGl.webgl2 : ((t === 'webgl' || t === 'experimental-webgl') ? _cachedGl.webgl : null);
       var gl = null;
+      var usedCached = false;
+      var rawSame = false;
+      var rawErr = '';
       try {
-        gl = origGetContext.call(this, type, attrs);
+        gl = origGetContext.call(target, type, attrs);
       } catch (err) {
-        if (t === 'webgl2' && _isContextAlive(_cachedGl.webgl2)) {
-          gl = _cachedGl.webgl2;
-        } else if ((t === 'webgl' || t === 'experimental-webgl') && _isContextAlive(_cachedGl.webgl)) {
-          gl = _cachedGl.webgl;
+        rawErr = err && err.message ? String(err.message) : 'throw';
+        if (isGlReq && _isContextAlive(cachedSlot)) {
+          gl = cachedSlot;
+          usedCached = true;
         } else {
+          if (isGlReq && callNum >= 2 && callNum <= 3 && typeof console !== 'undefined' && console.log) {
+            console.log('[ES-GL-2] req=' + t + ' call=' + callNum + ' ok=false cached=false err=' + rawErr);
+          }
           throw err;
         }
       }
-      if (!gl && t === 'webgl2' && _isContextAlive(_cachedGl.webgl2)) {
-        gl = _cachedGl.webgl2;
-      } else if (!gl && (t === 'webgl' || t === 'experimental-webgl') && _isContextAlive(_cachedGl.webgl)) {
-        gl = _cachedGl.webgl;
+      if (!gl && isGlReq && _isContextAlive(cachedSlot)) {
+        gl = cachedSlot;
+        usedCached = true;
+      } else if (gl && cachedSlot && gl === cachedSlot) {
+        rawSame = true;
       }
       if (gl && typeof gl === 'object') {
-        if (t === 'webgl2' || t === 'webgl' || t === 'experimental-webgl') {
-          _wrapCanvasGlFramebufferCache(gl);
+        if (isGlReq) {
+          try { _wrapCanvasGlFramebufferCache(gl); } catch (_) {}
         }
         if (t === 'webgl2') {
           _cachedGl.webgl2 = gl;
           if (_webgl2CtxSet) {
             try { _webgl2CtxSet.add(gl); } catch (_) {}
           }
-          if (!_realWebgl2Ctor && gl.constructor && gl.constructor !== Object) {
-            _realWebgl2Ctor = gl.constructor;
-          }
+          try {
+            if (!_realWebgl2Ctor && gl.constructor && gl.constructor !== Object) {
+              _realWebgl2Ctor = gl.constructor;
+            }
+          } catch (_) {}
         } else if (t === 'webgl' || t === 'experimental-webgl') {
           _cachedGl.webgl = gl;
           if (_webgl1CtxSet) {
             try { _webgl1CtxSet.add(gl); } catch (_) {}
           }
-          if (!_realWebgl1Ctor && gl.constructor && gl.constructor !== Object) {
-            _realWebgl1Ctor = gl.constructor;
-          }
+          try {
+            if (!_realWebgl1Ctor && gl.constructor && gl.constructor !== Object) {
+              _realWebgl1Ctor = gl.constructor;
+            }
+          } catch (_) {}
         }
       }
-      if ((t === 'webgl2' || t === 'webgl' || t === 'experimental-webgl') && !_glDiagLogged[t]) {
+      if (isGlReq && !_glDiagLogged[t]) {
         _glDiagLogged[t] = true;
         var ver = '';
         var glsl = '';
@@ -287,9 +416,23 @@
         if (typeof console !== 'undefined' && console.log) {
           console.log('[ES-GL] req=' + t + ' ok=' + Boolean(gl) + ' ver=' + ver + ' glsl=' + glsl);
         }
+      } else if (isGlReq && callNum >= 2 && callNum <= 3) {
+        var lostState = gl ? _readContextLost(gl) : 'none';
+        if (typeof console !== 'undefined' && console.log) {
+          console.log(
+            '[ES-GL-2] req=' + t
+            + ' call=' + callNum
+            + ' ok=' + Boolean(gl)
+            + ' cached=' + usedCached
+            + ' same=' + (usedCached || rawSame)
+            + ' lost=' + lostState
+            + (rawErr ? (' err=' + rawErr) : '')
+          );
+        }
       }
       return gl;
     };
+    if (_wrappedCanvases) { try { _wrappedCanvases.add(c); } catch (_) {} }
     try {
       Object.defineProperty(c, 'getContext', { value: wrapped, writable: true, configurable: true });
       Object.defineProperty(c, '__esGetContextWrapped', { value: true, writable: false, configurable: true, enumerable: false });
