@@ -246,6 +246,7 @@ interface "news"
 		from -400 -241
 		align center left
 		color "bright"
+		bold
 	box "message portrait"
 		from -400 -201
 		to -50 -112
@@ -263,6 +264,7 @@ interface "news (small screen)"
 		from -400 -241
 		align center left
 		color "bright"
+		bold
 	box "message portrait"
 		from -400 -201
 		to -50 -112
@@ -741,7 +743,7 @@ interface "info panel"
 		to 500 -88 bottom left
 	box "weapons"
 		from 500 40 top left
-		to -50 -50 bottom right
+		to -10 -50 bottom right
 	box "cargo"
 		from 250 -80 bottom left
 		to 500 -50 bottom left
@@ -1142,7 +1144,7 @@ interface "hud"
 		to 376 196 top left
 	box "messages"
 		from 196 0 bottom left
-		to -256 -96 bottom right
+		to -396 -96 bottom right
 	value "messages reversed" 0
 	value "message animation duration" 30
 	box "ammo"

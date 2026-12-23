@@ -49,6 +49,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Truncate.h"
 #include "UI.h"
 #include "UiAudit.h"
+#include "UiScissor.h"
 
 #include "opengl.h"
 
@@ -58,40 +59,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 using namespace std;
 
 namespace {
-	class ScissorGuard {
-	public:
-		ScissorGuard(double uiLeft, double uiTop, double uiRight, double uiBottom)
-		{
-			const int drawW = GameWindow::DrawWidth();
-			const int drawH = GameWindow::DrawHeight();
-			const int uiW = Screen::Width();
-			const int uiH = Screen::Height();
-			if(drawW <= 0 || drawH <= 0 || uiW <= 0 || uiH <= 0)
-				return;
-			const double scaleX = static_cast<double>(drawW) / uiW;
-			const double scaleY = static_cast<double>(drawH) / uiH;
-			GLint x0 = static_cast<GLint>(floor((uiLeft - Screen::Left()) * scaleX));
-			GLint x1 = static_cast<GLint>(ceil((uiRight - Screen::Left()) * scaleX));
-			GLint y0 = static_cast<GLint>(floor((Screen::Bottom() - uiBottom) * scaleY));
-			GLint y1 = static_cast<GLint>(ceil((Screen::Bottom() - uiTop) * scaleY));
-			x0 = clamp(x0, 0, drawW);
-			x1 = clamp(x1, 0, drawW);
-			y0 = clamp(y0, 0, drawH);
-			y1 = clamp(y1, 0, drawH);
-			glEnable(GL_SCISSOR_TEST);
-			glScissor(x0, y0, max(0, x1 - x0), max(0, y1 - y0));
-			active = true;
-		}
-		~ScissorGuard()
-		{
-			if(active)
-				glDisable(GL_SCISSOR_TEST);
-		}
-		ScissorGuard(const ScissorGuard &) = delete;
-		ScissorGuard &operator=(const ScissorGuard &) = delete;
-	private:
-		bool active = false;
-	};
+	using UiScissor::ScissorGuard;
 }
 
 const double MapSalesPanel::ICON_HEIGHT = 90.;
@@ -471,7 +439,7 @@ bool MapSalesPanel::DrawHeader(Point &corner, const string &category)
 	hidPrevious = hide;
 
 	const Sprite *arrow = SpriteSet::Get(hide ? "ui/collapsed" : "ui/expanded");
-	SpriteShader::Draw(arrow, corner + Point(15., 25.));
+	SpriteShader::Draw(arrow, corner + Point(15., 25.), 1.25f);
 
 	const Color &textColor = *GameData::Colors().Get(hide ? "medium" : "bright");
 	const Font &bigFont = FontSet::Get(18);

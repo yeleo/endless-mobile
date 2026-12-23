@@ -35,6 +35,11 @@ class Color;
 class DisplayText;
 class Point;
 
+enum class FontWeight {
+	Regular,
+	Bold
+};
+
 
 
 // Class for drawing text in OpenGL. Supports FreeType font rendering with
@@ -43,7 +48,7 @@ class Font {
 public:
 	Font() noexcept = default;
 
-	void Load(const std::vector<std::filesystem::path> &fontPaths, int size);
+	void Load(const std::vector<std::filesystem::path> &fontPaths, int size, FontWeight weight = FontWeight::Regular);
 
 	// Draw a text string, subject to the given layout and truncation strategy.
 	void Draw(const DisplayText &text, const Point &point, const Color &color) const;
@@ -100,6 +105,8 @@ private:
 	int ascender = 0;
 	int space = 0;
 	int renderScale = 2;
+	FontWeight weight = FontWeight::Regular;
+	long emboldenStrength = 0;
 	mutable int screenWidth = 0;
 	mutable int screenHeight = 0;
 	mutable GLfloat scale[2]{0.f, 0.f};
@@ -109,8 +116,12 @@ private:
 #ifdef __EMSCRIPTEN__
 	static constexpr int ATLAS_WIDTH = 2048;
 	static constexpr int ATLAS_HEIGHT = 2048;
+	static constexpr int BOLD_ATLAS_WIDTH = 1024;
+	static constexpr int BOLD_ATLAS_HEIGHT = 1024;
 #else
 	static constexpr int ATLAS_WIDTH = 4096;
 	static constexpr int ATLAS_HEIGHT = 4096;
+	static constexpr int BOLD_ATLAS_WIDTH = 2048;
+	static constexpr int BOLD_ATLAS_HEIGHT = 2048;
 #endif
 };

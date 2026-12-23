@@ -80,6 +80,7 @@ void GameLoadingPanel::Step()
 			prewarmStarted = true;
 			const uint32_t tPre0 = SDL_GetTicks();
 			FontSet::Get(14).PrewarmGlyphs(PREWARM_CJK_CHARS);
+			FontSet::Get(16).PrewarmGlyphs(PREWARM_CJK_CHARS);
 			FontSet::Get(18).PrewarmGlyphs(PREWARM_CJK_CHARS);
 			fontPrewarmMs = SDL_GetTicks() - tPre0;
 

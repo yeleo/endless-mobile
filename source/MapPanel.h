@@ -128,7 +128,9 @@ protected:
 	static Color UninhabitedColor();
 	static Color UnexploredColor();
 
+	virtual bool SupportsTouchDragScroll() const override { return true; }
 	virtual double SystemValue(const System *system) const;
+	virtual Point ViewportCenterOffset() const { return Point(); }
 
 	const System *ClickedSystem(int x, int y) const;
 	void Select(const System *system);

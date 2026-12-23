@@ -40,7 +40,8 @@ SpaceportPanel::SpaceportPanel(PlayerInfo &player)
 
 	description = make_shared<TextArea>();
 	description->SetFont(FontSet::Get(Preferences::GetFontSize()));
-	description->SetColor(*GameData::Colors().Get("bright"));
+	description->SetReadingStyle();
+	description->SetColor(*GameData::Colors().Get("narrative body"));
 	description->SetAlignment(Preferences::GetTextAlignment());
 	AddChild(description);
 }
@@ -121,10 +122,12 @@ void SpaceportPanel::UpdateTextDisplay()
 {
 	description->SetAlignment(Preferences::GetTextAlignment());
 	description->SetFont(FontSet::Get(Preferences::GetFontSize()));
+	description->SetReadingStyle();
 	if(newsMessage)
 	{
 		newsMessage->SetAlignment(Preferences::GetTextAlignment());
 		newsMessage->SetFont(FontSet::Get(Preferences::GetFontSize()));
+		newsMessage->SetReadingStyle();
 	}
 }
 
@@ -134,7 +137,8 @@ void SpaceportPanel::Resize()
 {
 	const Interface *ui = GameData::Interfaces().Get(Screen::Width() < 1280 ?
 		"spaceport (small screen)" : "spaceport");
-	description->SetRect(ui->GetBox("content"));
+	const Rectangle box = ui->GetBox("content");
+	description->SetRect(Rectangle(box.Center(), Point(max(10., box.Width() - 8.), box.Height())));
 
 	ResizeNewsTextArea();
 }
@@ -145,7 +149,8 @@ void SpaceportPanel::InitNewsTextArea()
 {
 	newsMessage = make_shared<TextArea>();
 	newsMessage->SetFont(FontSet::Get(Preferences::GetFontSize()));
-	newsMessage->SetColor(*GameData::Colors().Get("bright"));
+	newsMessage->SetReadingStyle();
+	newsMessage->SetColor(*GameData::Colors().Get("narrative body"));
 	newsMessage->SetAlignment(Preferences::GetTextAlignment());
 	AddChild(newsMessage);
 
@@ -162,7 +167,8 @@ void SpaceportPanel::ResizeNewsTextArea() const
 	const Interface *newsUi = GameData::Interfaces().Get(Screen::Width() < 1280 ? "news (small screen)" : "news");
 	Rectangle portraitWidth = newsUi->GetBox("message portrait");
 	Rectangle normalWidth = newsUi->GetBox("message");
-	newsMessage->SetRect(hasPortrait ? portraitWidth : normalWidth);
+	const Rectangle box = hasPortrait ? portraitWidth : normalWidth;
+	newsMessage->SetRect(Rectangle(box.Center(), Point(max(10., box.Width() - 8.), box.Height())));
 }
 
 

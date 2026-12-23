@@ -51,6 +51,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "image/SpriteSet.h"
 #include "shader/SpriteShader.h"
 #include "UI.h"
+#include "text/PilotNameHelper.h"
 #include "text/Utf8.h"
 #include <SDL2/SDL_keyboard.h>
 
@@ -64,182 +65,7 @@ namespace {
 	// Width of the conversation text.
 	const int WIDTH = 540;
 	// Margin on either side of the text.
-	const int MARGIN = 20;
-
-	const array<const char *, 32> PILOT_SURNAMES = {
-		"陆", "沈", "苏", "顾", "叶", "林", "江", "周",
-		"陈", "谢", "楚", "裴", "萧", "温", "白", "韩",
-		"唐", "宋", "程", "许", "秦", "梁", "卫", "蒋",
-		"霍", "穆", "欧阳", "上官", "司马", "南宫", "慕容", "宇文"
-	};
-
-	const array<const char *, 40> PILOT_GIVEN_NAMES = {
-		"星辞", "天穹", "流光", "凌云", "星澜", "辰光", "远航", "逐风",
-		"照夜", "浮生", "寒星", "清辉", "明远", "靖宇", "玄策", "知秋",
-		"望舒", "青冥", "长风", "破晓", "微澜", "景行", "星河", "云舟",
-		"衡山", "溯光", "灼华", "孤舟", "沧海", "曜灵", "岚风", "曦和",
-		"凛", "澈", "羽", "恒", "朔", "砚", "弋", "川"
-	};
-
-	const array<const char *, 36> COMPOUND_SURNAMES = {
-		"欧阳", "上官", "司马", "诸葛", "慕容", "宇文", "司徒", "皇甫",
-		"南宫", "独孤", "轩辕", "长孙", "夏侯", "尉迟", "公孙", "令狐",
-		"东方", "西门", "端木", "百里", "呼延", "太史", "司空", "闻人",
-		"宗政", "濮阳", "淳于", "单于", "公冶", "申屠", "仲孙", "钟离",
-		"拓跋", "夹谷", "梁丘", "赫连"
-	};
-
-	bool HasNonAsciiBytes(const string &s)
-	{
-		for(unsigned char c : s)
-			if(c >= 0x80)
-				return true;
-		return false;
-	}
-
-	string TrimWhitespace(const string &s)
-	{
-		size_t start = 0;
-		while(start < s.size() && (s[start] == ' ' || s[start] == '\t' || s[start] == '\r' || s[start] == '\n'))
-			++start;
-		size_t end = s.size();
-		while(end > start && (s[end - 1] == ' ' || s[end - 1] == '\t' || s[end - 1] == '\r' || s[end - 1] == '\n'))
-			--end;
-		return s.substr(start, end - start);
-	}
-
-	string NormalizeSpaces(const string &s)
-	{
-		string trimmed = TrimWhitespace(s);
-		string out;
-		out.reserve(trimmed.size());
-		bool prevSpace = false;
-		for(unsigned char c : trimmed)
-		{
-			if(c == ' ' || c == '\t' || c == '\r' || c == '\n')
-			{
-				if(!prevSpace && !out.empty())
-				{
-					out.push_back(' ');
-					prevSpace = true;
-				}
-			}
-			else
-			{
-				out.push_back(static_cast<char>(c));
-				prevSpace = false;
-			}
-		}
-		return out;
-	}
-
-	bool HasMeaningfulNameChar(const string &s)
-	{
-		for(size_t pos = 0; pos < s.size(); )
-		{
-			char32_t cp = Utf8::DecodeCodePoint(s, pos);
-			if(cp == 0xFFFFFFFF || pos == string::npos)
-				break;
-			if(cp == 0x7F || cp < 0x20)
-				continue;
-			if(cp >= 0x80 || (cp >= '0' && cp <= '9') || (cp >= 'A' && cp <= 'Z') || (cp >= 'a' && cp <= 'z'))
-				return true;
-		}
-		return false;
-	}
-
-	void SplitFullName(const string &raw, string &outFirst, string &outLast)
-	{
-		string s = NormalizeSpaces(raw);
-		// Strip leading/trailing dots to avoid hidden/degenerate filenames like "." or "...".
-		while(!s.empty() && s.front() == '.')
-			s.erase(s.begin());
-		while(!s.empty() && s.back() == '.')
-			s.pop_back();
-		s = TrimWhitespace(s);
-		if(s.empty() || !HasMeaningfulNameChar(s))
-		{
-			outFirst.clear();
-			outLast.clear();
-			return;
-		}
-		// 1. Space-separated (e.g. "Alex Chen", "叶 雷傲", "陆 星 辞").
-		size_t sp = s.find(' ');
-		if(sp != string::npos)
-		{
-			string a = TrimWhitespace(s.substr(0, sp));
-			string b = TrimWhitespace(s.substr(sp + 1));
-			if(HasNonAsciiBytes(s))
-			{
-				// Remove extra internal spaces in Chinese given name so LoadPanel splits reliably.
-				string bClean;
-				bClean.reserve(b.size());
-				for(char c : b)
-					if(c != ' ')
-						bClean.push_back(c);
-				outLast = a;
-				outFirst = bClean.empty() ? a : bClean;
-			}
-			else
-			{
-				outFirst = a;
-				outLast = b.empty() ? a : b;
-			}
-			return;
-		}
-		// 2. Count UTF-8 codepoints.
-		vector<size_t> starts;
-		for(size_t pos = 0; pos < s.size(); )
-		{
-			starts.push_back(pos);
-			char32_t cp = Utf8::DecodeCodePoint(s, pos);
-			if(cp == 0xFFFFFFFF || pos == string::npos)
-				break;
-		}
-		const size_t cpCount = starts.size();
-		if(HasNonAsciiBytes(s))
-		{
-			if(cpCount >= 3)
-			{
-				string prefix2 = s.substr(0, starts[2]);
-				for(const char *cs : COMPOUND_SURNAMES)
-				{
-					if(prefix2 == cs)
-					{
-						outLast = prefix2;
-						outFirst = s.substr(starts[2]);
-						return;
-					}
-				}
-			}
-			if(cpCount == 2)
-			{
-				// If a 2-char input is purely a compound surname (e.g. "欧阳"), keep it whole.
-				for(const char *cs : COMPOUND_SURNAMES)
-				{
-					if(s == cs)
-					{
-						outLast = s;
-						outFirst = s;
-						return;
-					}
-				}
-			}
-			if(cpCount >= 2)
-			{
-				outLast = s.substr(0, starts[1]);
-				outFirst = s.substr(starts[1]);
-				return;
-			}
-			// Single Chinese character: avoid hardcoding "舰长" which becomes "舰长舰长" in dialogue.
-			outLast = s;
-			outFirst = s;
-			return;
-		}
-		// Single ASCII token: avoid leaking English "Pilot" into Chinese UI.
-		outFirst = s;
-		outLast = s;
-	}
+	const int MARGIN = 28;
 }
 
 
@@ -352,9 +178,11 @@ void ConversationPanel::Draw()
 
 	// Get the font and colors we'll need for drawing everything.
 	const Font &font = FontSet::Get(Preferences::GetFontSize());
+	const Font &boldFont = FontSet::GetBold(Preferences::GetFontSize());
 	const Color &selectionColor = *GameData::Colors().Get("faint");
 	const Color &dim = *GameData::Colors().Get("dim");
 	const Color &gray = *GameData::Colors().Get("medium");
+	const Color &bodyColor = *GameData::Colors().Get("narrative body");
 	const Color &bright = *GameData::Colors().Get("bright");
 	const Color &dark = *GameData::Colors().Get("dark");
 
@@ -364,7 +192,7 @@ void ConversationPanel::Draw()
 		Screen::Top() + safeTop + MARGIN + scroll);
 	// Draw all the conversation text up to this point.
 	for(const Paragraph &it : text)
-		point = it.Draw(point, gray);
+		point = it.Draw(point, bodyColor);
 
 	// Draw whatever choices are being presented.
 	double bottomExtra = font.Height() + 24.;
@@ -452,7 +280,7 @@ void ConversationPanel::Draw()
 			// [确认] button (highlighted after random or non-empty input).
 			const double okCx = randRect.Right() + 10. + okBtnW * 0.5;
 			const Rectangle okRect(Point(okCx, boxCenterY), Point(okBtnW, 28.));
-			const bool highlightOk = randomNameSelected || !TrimWhitespace(fullName).empty();
+			const bool highlightOk = randomNameSelected || !PilotNameHelper::TrimWhitespace(fullName).empty();
 			FillShader::Fill(okRect, highlightOk ? selectionColor : dark);
 			FillShader::Fill(Point(okCx, okRect.Top()), Point(okBtnW, 1.), highlightOk ? bright : dim);
 			FillShader::Fill(Point(okCx, okRect.Bottom()), Point(okBtnW, 1.), highlightOk ? bright : dim);
@@ -559,30 +387,38 @@ void ConversationPanel::Draw()
 		string label = "0:";
 		touchChoiceZones.clear();
 		int index = 0;
+		const Color cardBg(.13f, .17f, .23f, .65f);
+		const Color cardBgSelected(.20f, .28f, .38f, .88f);
+		const Color accentBar(.34f, .40f, .48f, .80f);
+		const Color accentBarSelected(.58f, .76f, .92f, 1.f);
 		for(const auto &it : choices)
 		{
 			++label[0];
 
 			const auto &paragraph = it.first;
-
-			Point center = point + paragraph.Center();
-			Point size(WIDTH, paragraph.Height());
-
-			auto zone = Rectangle::FromCorner(point - Point(15., 0.), size + Point(30., 0.));
+			const double cardH = paragraph.Height() + 8.;
+			const double cardTop = point.Y() - 4.;
+			const double cardW = boxWidth - 2. * MARGIN + 24.;
+			auto zone = Rectangle::FromCorner(Point(panelLeft + MARGIN - 16., cardTop), Point(cardW, cardH));
 			// If the mouse is hovering over this choice then we need to highlight it.
 			if(isHovering && zone.Contains(hoverPoint))
 				choice = index;
 
-			if(index == choice)
-				FillShader::Fill(zone.Center(), zone.Dimensions(), selectionColor);
+			const bool isSelected = (index == choice);
+			FillShader::Fill(zone.Center(), zone.Dimensions(), isSelected ? cardBgSelected : cardBg);
+			FillShader::Fill(Point(zone.Left() + 1.5, zone.Center().Y()), Point(3., cardH),
+				isSelected ? accentBarSelected : accentBar);
 			// Choices on touch are handled by FingerDown/Move/Up so dragging over a choice scrolls cleanly.
 			if(!InputMode::IsTouch())
 				AddZone(zone, [this, index](){ this->ClickChoice(index); });
 			else
 				touchChoiceZones.emplace_back(zone, index);
 
-			font.Draw(label, point + Point(-15, 0), dim);
-			point = paragraph.Draw(point, conversation.ChoiceIsActive(node, MapChoice(index)) ? bright : dim);
+			const bool activeChoice = conversation.ChoiceIsActive(node, MapChoice(index));
+			boldFont.Draw(label, point + Point(-10., 0.), activeChoice ? (isSelected ? bright : bodyColor) : dim);
+			point = paragraph.Draw(point + Point(6., 0.), activeChoice ? (isSelected ? bright : bodyColor) : dim);
+			point.X() -= 6.;
+			point.Y() += 8.;
 
 			++index;
 		}
@@ -1075,9 +911,7 @@ bool ConversationPanel::UseSingleBoxNaming() const
 
 void ConversationPanel::PickRandomPilotName()
 {
-	const string s = PILOT_SURNAMES[Random::Int(PILOT_SURNAMES.size())];
-	const string g = PILOT_GIVEN_NAMES[Random::Int(PILOT_GIVEN_NAMES.size())];
-	fullName = s + g;
+	fullName = PilotNameHelper::RandomPilotName();
 	randomNameSelected = true;
 	UI::PlaySound(UI::UISound::NORMAL);
 }
@@ -1087,7 +921,7 @@ void ConversationPanel::PickRandomPilotName()
 void ConversationPanel::SubmitSingleBoxName()
 {
 	string f, l;
-	SplitFullName(fullName, f, l);
+	PilotNameHelper::SplitFullName(fullName, f, l);
 	if(f.empty() || l.empty())
 	{
 		flickerTime = 18;
@@ -1135,8 +969,9 @@ ConversationPanel::Paragraph::Paragraph(const string &text, const Sprite *scene,
 	: scene(scene), isFirst(isFirst)
 {
 	wrap.SetAlignment(Preferences::GetTextAlignment());
-	wrap.SetWrapWidth(WIDTH);
+	wrap.SetWrapWidth(WIDTH - 16);
 	wrap.SetFont(FontSet::Get(Preferences::GetFontSize()));
+	wrap.SetReadingStyle();
 
 	wrap.Wrap(text);
 }
@@ -1183,5 +1018,6 @@ void ConversationPanel::Paragraph::UpdateTextDisplay()
 {
 	wrap.SetAlignment(Preferences::GetTextAlignment());
 	wrap.SetFont(FontSet::Get(Preferences::GetFontSize()));
+	wrap.SetReadingStyle();
 	wrap.Rewrap();
 }

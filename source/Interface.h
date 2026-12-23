@@ -193,6 +193,7 @@ private:
 		// Color for inactive, active, and hover states.
 		const Color *color[3] = {nullptr, nullptr, nullptr};
 		int fontSize = 14;
+		bool isBold = false;
 		char buttonKey = '\0';
 		bool isDynamic = false;
 		Truncate truncate = Truncate::NONE;

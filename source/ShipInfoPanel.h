@@ -53,8 +53,10 @@ protected:
 	virtual bool KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress) override;
 	virtual bool Click(int x, int y, MouseButton button, int clicks) override;
 	virtual bool Hover(int x, int y) override;
+	virtual bool SupportsTouchDragScroll() const override { return true; }
 	virtual bool Drag(double dx, double dy) override;
 	virtual bool Release(int x, int y, MouseButton button) override;
+	virtual bool Scroll(double dx, double dy) override;
 
 
 private:
@@ -106,6 +108,10 @@ private:
 
 	// Track the current mouse location.
 	Point hoverPoint;
+	Rectangle statsBounds;
+	double statsScroll = 0.;
+	double maxStatsScroll = 0.;
+	bool hoverStats = false;
 	// Track whether a commodity, plundered outfit, or installed outfit is selected to jettison.
 	std::string selectedCommodity;
 	const Outfit *selectedPlunder = nullptr;

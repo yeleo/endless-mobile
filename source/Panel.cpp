@@ -777,26 +777,56 @@ bool Panel::DoReplaceText(const string &text)
 
 
 
+namespace {
+	constexpr double TOUCH_DRAG_SLOP = 10.;
+}
+
+
+
 bool Panel::DoFingerDown(int x, int y, int fid, int clicks)
 {
 	// Order:
 	//   0. Children first.
-	//   1. Zones (these will be buttons)
-	//   2. Finger down events (this will be game controls)
-	//      2.5 Trigger a hover as well, as some ui's use this to
-	//          determine where a drag begins from.
-	//   3. Clicks (fallback to mouse click)
+	//   1. Immediate zones (combat Command buttons & radial/hold controls): 0ms latency.
+	//   2. Finger down events (game controls / pinch zoom).
+	//   3. Deferred touch slop disambiguation for normal UI zones (collapsibles,
+	//      checkboxes, buttons) and scrollable panels (SupportsTouchDragScroll()).
+	//   4. Legacy fallback: Hover + Click immediately for non-scrolling panels without zones.
 	for(auto it = children.rbegin(); it != children.rend(); ++it)
 		if((*it)->DoFingerDown(x, y, fid, clicks))
 			return true;
 
-	if(ZoneFingerDown(Point(x, y), fid))
+	const Point pt(x, y);
+	bool hitImmediate = false;
+	bool hitDeferred = false;
+	for(const Zone &zone : zones)
+	{
+		if(zone.Contains(pt))
+		{
+			if(zone.IsImmediate())
+				hitImmediate = true;
+			else
+				hitDeferred = true;
+			break;
+		}
+	}
+	if(hitImmediate && ZoneFingerDown(pt, fid))
 	{
 		zoneFingerId = fid;
 		return true;
 	}
 	if(FingerDown(x, y, fid))
 		return true;
+	if(hitDeferred || SupportsTouchDragScroll())
+	{
+		Hover(x, y);
+		pendingFingerId = fid;
+		fingerDownPos = pt;
+		fingerDownClicks = clicks;
+		fingerCrossedSlop = false;
+		fingerHadDeferredZone = hitDeferred;
+		return true;
+	}
 	Hover(x, y);
 	if(DoClick(x, y, MouseButton::LEFT, clicks))
 	{
@@ -812,14 +842,30 @@ bool Panel::DoFingerMove(int x, int y, double dx, double dy, int fid)
 {
 	// Order:
 	//   0. Children
-	//   1. FingerMove events (These will be game controls)
-	//   2. Drag (ui events)
+	//   1. FingerMove events (game controls / pinch zoom)
+	//   2. Pending touch slop check -> promote to Drag once moved >= TOUCH_DRAG_SLOP
+	//   3. Drag (ui events)
 	for(auto it = children.rbegin(); it != children.rend(); ++it)
 		if((*it)->DoFingerMove(x, y, dx, dy, fid))
 			return true;
 
 	if(FingerMove(x, y, fid))
 		return true;
+	if(fid == pendingFingerId)
+	{
+		if(!fingerCrossedSlop)
+		{
+			const Point cur(x, y);
+			if(cur.Distance(fingerDownPos) >= TOUCH_DRAG_SLOP)
+			{
+				fingerCrossedSlop = true;
+				fingerHadDeferredZone = false;
+				return Drag(cur.X() - fingerDownPos.X(), cur.Y() - fingerDownPos.Y());
+			}
+			return true;
+		}
+		return Drag(dx, dy);
+	}
 	if(fid == panelFingerId)
 		return Drag(dx, dy);
 	return false;
@@ -831,9 +877,10 @@ bool Panel::DoFingerUp(int x, int y, int fid)
 {
 	// Order:
 	//   0. Children
-	//   1. Zones (these will be buttons)
-	//   2. Finger down events (this will be game controls)
-	//   3. Clicks (fallback to mouse click)
+	//   1. Immediate zones
+	//   2. FingerUp events (game controls / pinch zoom / custom choice touch)
+	//   3. Pending touch slop completion (tap vs drag release)
+	//   4. Legacy panel drag release
 	for(auto it = children.rbegin(); it != children.rend(); ++it)
 		if((*it)->DoFingerUp(x, y, fid))
 			return true;
@@ -841,12 +888,34 @@ bool Panel::DoFingerUp(int x, int y, int fid)
 	if(fid == zoneFingerId)
 	{
 		zoneFingerId = -1;
-		if (HasZone(Point(x, y)))
+		if(HasZone(Point(x, y)))
 			return true;
+	}
+	if(fid == pendingFingerId)
+	{
+		const bool dragged = fingerCrossedSlop;
+		const bool hadDeferred = fingerHadDeferredZone;
+		const Point downPos = fingerDownPos;
+		const int downClicks = fingerDownClicks;
+		pendingFingerId = -1;
+		fingerCrossedSlop = false;
+		fingerHadDeferredZone = false;
+
+		if(FingerUp(x, y, fid))
+			return true;
+		if(dragged)
+			return Release(x, y, MouseButton::LEFT);
+		if(hadDeferred)
+		{
+			if(ZoneFingerDown(Point(x, y), fid) || ZoneFingerDown(downPos, fid))
+				return true;
+		}
+		DoClick(static_cast<int>(downPos.X()), static_cast<int>(downPos.Y()), MouseButton::LEFT, downClicks);
+		return DoRelease(x, y, MouseButton::LEFT);
 	}
 	if(FingerUp(x, y, fid))
 		return true;
-	if (fid == panelFingerId)
+	if(fid == panelFingerId)
 	{
 		panelFingerId = -1;
 		return Release(x, y, MouseButton::LEFT);
@@ -860,6 +929,9 @@ void Panel::ClearFingerState()
 {
 	zoneFingerId = -1;
 	panelFingerId = -1;
+	pendingFingerId = -1;
+	fingerCrossedSlop = false;
+	fingerHadDeferredZone = false;
 	for(auto &child : children)
 		if(child)
 			child->ClearFingerState();

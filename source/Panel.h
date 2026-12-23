@@ -16,6 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #pragma once
 
 #include "MouseButton.h"
+#include "Point.h"
 #include "Rectangle.h"
 #include "Command.h"
 
@@ -149,6 +150,9 @@ protected:
 	virtual void EndEditing() {}
 	// Focus is being given to us. Return true to accept, false to reject.
 	virtual bool OnFocus(bool focus) { return false; }
+	// Return true on scrollable panels so touch drags over rows/headers scroll
+	// cleanly after passing the touch slop threshold without accidental clicks.
+	virtual bool SupportsTouchDragScroll() const { return false; }
 
 	void SetIsFullScreen(bool set);
 	void SetTrapAllEvents(bool set);
@@ -197,6 +201,7 @@ private:
 		void AxisDown(int id) const;
 
 		bool Contains(const Point &p) const;
+		bool IsImmediate() const { return static_cast<bool>(command) || static_cast<bool>(funDownEvent); }
 		const Command &ZoneCommand() const { return command; }
 
 	private:
@@ -262,6 +267,11 @@ private:
 
 	int zoneFingerId = -1;
 	int panelFingerId = -1;
+	int pendingFingerId = -1;
+	Point fingerDownPos;
+	int fingerDownClicks = 1;
+	bool fingerCrossedSlop = false;
+	bool fingerHadDeferredZone = false;
 
 	friend class UI;
 };

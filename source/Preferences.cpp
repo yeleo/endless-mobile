@@ -214,8 +214,12 @@ namespace {
 	int previousSaveCount = 3;
 
 	// The font size to be used for various UI panels that can support displaying larger text than the default.
-	const vector<int> FONT_SIZES = {14, 18};
+	const vector<int> FONT_SIZES = {14, 16, 18};
+#if defined(__EMSCRIPTEN__) || defined(__ANDROID__)
+	int fontSizeIndex = 1;
+#else
 	int fontSizeIndex = 0;
+#endif
 
 #ifdef _WIN32
 	const vector<string> TITLE_BAR_THEME_SETTINGS = {"system default", "light", "dark"};
@@ -375,7 +379,7 @@ void Preferences::Load()
 		else if(key == "Target asteroid based on")
 			targetAsteroidIndex = clamp<int>(node.Value(1), 0, TARGET_ASTEROID_SETTINGS.size() - 1);
 		else if(key == "font size")
-			fontSizeIndex = max<int>(0, node.Value(1));
+			fontSizeIndex = clamp<int>(node.Value(1), 0, FONT_SIZES.size() - 1);
 #ifdef _WIN32
 		else if(key == "Title bar theme")
 			titleBarThemeIndex = clamp<int>(node.Value(1), 0, TITLE_BAR_THEME_SETTINGS.size() - 1);
@@ -1230,7 +1234,7 @@ void Preferences::ToggleFontSize()
 
 int Preferences::GetFontSize()
 {
-	return FONT_SIZES[fontSizeIndex];
+	return FONT_SIZES[clamp<int>(fontSizeIndex, 0, FONT_SIZES.size() - 1)];
 }
 
 

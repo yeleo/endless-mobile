@@ -31,15 +31,41 @@ namespace {
 		return (c >= 0x2E80 && c <= 0x9FFF) ||   // CJK Radicals, Kangxi Radicals, CJK Unified Ideographs
 			   (c >= 0xAC00 && c <= 0xD7A3) ||   // Hangul Syllables
 			   (c >= 0xF900 && c <= 0xFAFF) ||   // CJK Compatibility Ideographs
-			   (c >= 0xFF00 && c <= 0xFFEF);      // Halfwidth and Fullwidth Forms
+			   (c >= 0xFF00 && c <= 0xFFEF) ||   // Halfwidth and Fullwidth Forms
+			   c == 0x2014 || c == 0x2026 ||     // Em dash, horizontal ellipsis
+			   (c >= 0x2018 && c <= 0x201D);     // Curly single/double quotes
+	}
+
+	bool IsCJKOpeningPunctuation(char32_t c)
+	{
+		// Opening quotes/brackets must never be stranded alone at the end of a line.
+		constexpr u32string_view opening = U"\u2018\u201C\u3008\u300A\u300C\u300E\u3010"
+			U"\u3014\u3016\u3018\u301A\uFF08\uFF3B\uFF5B\uFF5F\uFF62";
+		return opening.find(c) != u32string_view::npos;
 	}
 
 	bool IsCJKClosingPunctuation(char32_t c)
 	{
 		// Sentence punctuation and closing quotes or brackets that stay with preceding text.
-		constexpr u32string_view closing = U"\u2019\u201D\u2026\u3001\u3002\u3009\u300B\u300D\u300F\u3011"
+		constexpr u32string_view closing = U"\u2014\u2019\u201D\u2026\u3001\u3002\u3009\u300B\u300D\u300F\u3011"
 			U"\u3015\u3017\u3019\u301B\uFF01\uFF09\uFF0C\uFF0E\uFF1A\uFF1B\uFF1F\uFF3D\uFF5D\uFF60\uFF63";
 		return closing.find(c) != u32string_view::npos;
+	}
+
+	inline bool IsHanzi(char32_t c)
+	{
+		return (c >= 0x2E80 && c <= 0x9FFF) || (c >= 0xF900 && c <= 0xFAFF);
+	}
+
+	inline bool IsAsciiAlnum(char32_t c)
+	{
+		return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+	}
+
+	inline bool NeedsSeamGap(char32_t prev, char32_t cur)
+	{
+		return prev != 0 && ((IsHanzi(prev) && IsAsciiAlnum(cur))
+			|| (IsAsciiAlnum(prev) && IsHanzi(cur)));
 	}
 }
 
@@ -91,8 +117,18 @@ void WrappedText::SetFont(const Font &font)
 
 	space = font.Space();
 	SetTabWidth(4 * space);
-	SetLineHeight(font.Height() * 120 / 100);
-	SetParagraphBreak(font.Height() * 40 / 100);
+	SetLineHeight(font.Height() * 138 / 100);
+	SetParagraphBreak(font.Height() * 62 / 100);
+}
+
+
+
+void WrappedText::SetReadingStyle()
+{
+	if(!font)
+		return;
+	SetLineHeight(font->Height() * 148 / 100);
+	SetParagraphBreak(font->Height() * 72 / 100);
 }
 
 
@@ -307,6 +343,8 @@ void WrappedText::Wrap()
 	size_t lineBegin = 0;
 
 	size_t pos = 0;
+	char32_t lastWordChar = 0;
+	bool lastWasWhitespace = true;
 	while(pos < text.length())
 	{
 		size_t charStart = pos;
@@ -337,6 +375,8 @@ void WrappedText::Wrap()
 			word.x += width;
 			// Keep track of how wide this line is now that this word is added.
 			lineWidth = word.x;
+			lastWasWhitespace = true;
+			lastWordChar = 0;
 		}
 
 		// If that whitespace was a newline, we must handle that, too.
@@ -349,10 +389,16 @@ void WrappedText::Wrap()
 			// Adjust the word spacings on the now-completed line.
 			AdjustLine(lineBegin, lineWidth, true, wordWidths);
 			currentLineHasWords = false;
+			lastWasWhitespace = true;
+			lastWordChar = 0;
 		}
 		// Otherwise, whitespace just adds to the x position.
 		else if(c <= ' ')
+		{
 			word.x += Space(c);
+			lastWasWhitespace = true;
+			lastWordChar = 0;
+		}
 		// CJK characters can break before them.
 		else if(breakableCJK && !(traversingWord && IsCJKClosingPunctuation(c)))
 		{
@@ -372,15 +418,34 @@ void WrappedText::Wrap()
 				wordWidths.push_back(width);
 				word.x += width;
 				lineWidth = word.x;
+				lastWasWhitespace = false;
 			}
 
-			// Keep trailing punctuation in the same run so neither wrapping nor justification splits it off.
+			// Insert +2px optical gap across non-whitespace ASCII->Hanzi seam.
+			if(!lastWasWhitespace && NeedsSeamGap(lastWordChar, c) && word.x > 0)
+				word.x += 2;
+
+			// Keep opening punctuation glued to the following character so it is never stranded at line end.
+			char32_t runLastChar = c;
+			while(IsCJKOpeningPunctuation(runLastChar) && pos < text.length())
+			{
+				size_t next = pos;
+				char32_t nc = Utf8::DecodeCodePoint(text, next);
+				if(nc <= ' ')
+					break;
+				pos = next;
+				runLastChar = nc;
+			}
+
+			// Keep trailing punctuation (and paired ellipses/em-dashes) in the same run.
 			while(pos < text.length())
 			{
 				size_t next = pos;
-				if(!IsCJKClosingPunctuation(Utf8::DecodeCodePoint(text, next)))
+				char32_t nc = Utf8::DecodeCodePoint(text, next);
+				if(!IsCJKClosingPunctuation(nc))
 					break;
 				pos = next;
+				runLastChar = nc;
 			}
 			const size_t cjkLength = pos - charStart;
 			const int cjkWidth = font->Width(text.c_str() + charStart, cjkLength, '\0');
@@ -402,13 +467,24 @@ void WrappedText::Wrap()
 			word.x += cjkWidth;
 			lineWidth = word.x;
 			currentLineHasWords = true;
+			lastWordChar = runLastChar;
+			lastWasWhitespace = false;
 		}
 		// If we've reached the start of a new word, remember where it begins.
 		else if(!traversingWord)
 		{
+			if(!lastWasWhitespace && NeedsSeamGap(lastWordChar, c) && word.x > 0)
+				word.x += 2;
 			traversingWord = true;
 			currentLineHasWords = true;
 			word.index = charStart;
+			lastWordChar = c;
+			lastWasWhitespace = false;
+		}
+		else
+		{
+			lastWordChar = c;
+			lastWasWhitespace = false;
 		}
 	}
 

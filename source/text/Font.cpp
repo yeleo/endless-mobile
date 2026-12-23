@@ -26,6 +26,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Truncate.h"
 #include "Utf8.h"
 
+#include FT_OUTLINE_H
+
 #include <SDL2/SDL_rwops.h>
 #include <SDL2/SDL_timer.h>
 
@@ -90,17 +92,43 @@ namespace {
 	bool isPrewarming = false;
 	uint32_t lazyGlyphMs = 0;
 	uint32_t lazyGlyphCount = 0;
+
+	constexpr float OPTICAL_GAP = 2.f;
+
+	inline bool IsOpticalHanzi(char32_t c) noexcept
+	{
+		return (c >= 0x2E80 && c <= 0x9FFF) || (c >= 0xF900 && c <= 0xFAFF);
+	}
+
+	inline bool IsOpticalAsciiAlnum(char32_t c) noexcept
+	{
+		return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+	}
+
+	inline bool NeedsOpticalGap(char32_t prev, char32_t cur) noexcept
+	{
+		return prev != 0 && ((IsOpticalHanzi(prev) && IsOpticalAsciiAlnum(cur))
+			|| (IsOpticalAsciiAlnum(prev) && IsOpticalHanzi(cur)));
+	}
 }
 
 
 
-void Font::Load(const vector<filesystem::path> &fontPaths, int size)
+void Font::Load(const vector<filesystem::path> &fontPaths, int size, FontWeight weight)
 {
 	InitFreeType();
 
+	this->weight = weight;
+	// Zero-bloat FreeType outline embolden in 26.6 pixel units at renderScale=2:
+	// Regular (+14) prevents OLED dark-bg stroke thinning; Bold (+44) gives crisp headings.
+	emboldenStrength = (weight == FontWeight::Bold) ? 44 : 14;
+
 	int renderSize = size * renderScale;
 
-	atlas = make_unique<TextureAtlas>(ATLAS_WIDTH, ATLAS_HEIGHT);
+	if(weight == FontWeight::Bold)
+		atlas = make_unique<TextureAtlas>(BOLD_ATLAS_WIDTH, BOLD_ATLAS_HEIGHT);
+	else
+		atlas = make_unique<TextureAtlas>(ATLAS_WIDTH, ATLAS_HEIGHT);
 
 	for(const auto &path : fontPaths)
 	{
@@ -140,7 +168,7 @@ void Font::Load(const vector<filesystem::path> &fontPaths, int size)
 	if(spaceIndex)
 	{
 		FT_Load_Glyph(primary, spaceIndex, FT_LOAD_RENDER);
-		space = (primary->glyph->advance.x >> 6) / renderScale;
+		space = max(1, static_cast<int>(round(static_cast<float>(primary->glyph->advance.x) / (64.f * renderScale))));
 	}
 
 	widthEllipses = WidthRawString("...");
@@ -166,17 +194,24 @@ const GlyphCache &Font::GetGlyph(char32_t codepoint) const
 		if(!glyphIndex)
 			continue;
 
-		if(FT_Load_Glyph(face, glyphIndex, FT_LOAD_RENDER))
+		if(FT_Load_Glyph(face, glyphIndex, FT_LOAD_DEFAULT))
 			continue;
 
 		FT_GlyphSlot slot = face->glyph;
+		if(emboldenStrength > 0 && slot->format == FT_GLYPH_FORMAT_OUTLINE)
+		{
+			FT_Outline_Embolden(&slot->outline, emboldenStrength);
+			slot->advance.x += emboldenStrength;
+		}
+		if(FT_Render_Glyph(slot, FT_RENDER_MODE_NORMAL))
+			continue;
 
 		GlyphCache glyph;
-		glyph.advance = (slot->advance.x >> 6) / renderScale;
-		glyph.bearingX = slot->bitmap_left / renderScale;
-		glyph.bearingY = slot->bitmap_top / renderScale;
-		glyph.width = slot->bitmap.width / renderScale;
-		glyph.height = slot->bitmap.rows / renderScale;
+		glyph.advance = static_cast<float>(slot->advance.x) / (64.f * renderScale);
+		glyph.bearingX = static_cast<float>(slot->bitmap_left) / renderScale;
+		glyph.bearingY = static_cast<float>(slot->bitmap_top) / renderScale;
+		glyph.width = static_cast<float>(slot->bitmap.width) / renderScale;
+		glyph.height = static_cast<float>(slot->bitmap.rows) / renderScale;
 		glyph.bitmapW = slot->bitmap.width;
 		glyph.bitmapH = slot->bitmap.rows;
 		glyph.isWhitespace = (slot->bitmap.width == 0 || slot->bitmap.rows == 0);
@@ -368,6 +403,7 @@ void Font::DrawAliased(const string &str, double x, double y, const Color &color
 	float textY = static_cast<float>(y);
 	bool underlineChar = false;
 	bool doubleUnderlineChar = false;
+	char32_t prevChar = 0;
 	uint32_t startGen = atlas ? atlas->Generation() : 0;
 	bool restarted = false;
 
@@ -383,6 +419,7 @@ void Font::DrawAliased(const string &str, double x, double y, const Color &color
 			curPos = 0;
 			underlineChar = false;
 			doubleUnderlineChar = false;
+			prevChar = 0;
 			return true;
 		}
 		return false;
@@ -402,7 +439,10 @@ void Font::DrawAliased(const string &str, double x, double y, const Color &color
 		}
 
 		if(c == '\r' || c == '\n')
+		{
+			prevChar = 0;
 			continue;
+		}
 
 		// Copy by value so a later GetGlyph('_') resetting cache cannot cause UAF.
 		GlyphCache glyph = GetGlyph(c);
@@ -411,8 +451,13 @@ void Font::DrawAliased(const string &str, double x, double y, const Color &color
 		if(glyph.isWhitespace)
 		{
 			textX += space;
+			prevChar = 0;
 			continue;
 		}
+
+		if(NeedsOpticalGap(prevChar, c))
+			textX += OPTICAL_GAP;
+		prevChar = c;
 
 		float gx = textX + glyph.bearingX;
 		float gy = textY + ascender - glyph.bearingY;
@@ -554,8 +599,9 @@ void Font::ShowUnderlines(bool show) noexcept
 
 int Font::WidthRawString(string_view sv, char after) const noexcept
 {
-	int width = 0;
+	float width = 0.f;
 	size_t pos = 0;
+	char32_t prevChar = 0;
 
 	while(pos < sv.length())
 	{
@@ -564,13 +610,24 @@ int Font::WidthRawString(string_view sv, char after) const noexcept
 			continue;
 
 		if(c == '\r' || c == '\n')
+		{
+			prevChar = 0;
 			continue;
+		}
 
 		const GlyphCache &glyph = GetGlyph(c);
 		if(glyph.isWhitespace)
+		{
 			width += space;
+			prevChar = 0;
+		}
 		else
+		{
+			if(NeedsOpticalGap(prevChar, c))
+				width += OPTICAL_GAP;
 			width += glyph.advance;
+			prevChar = c;
+		}
 	}
 
 	// Add advance for the 'after' character if provided.
@@ -582,7 +639,7 @@ int Font::WidthRawString(string_view sv, char after) const noexcept
 			width += afterGlyph.advance;
 	}
 
-	return width;
+	return static_cast<int>(ceil(width));
 }
 
 

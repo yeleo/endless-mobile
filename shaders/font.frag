@@ -27,5 +27,8 @@ out vec4 finalColor;
 
 // Multiply the premultiplied color by the glyph coverage.
 void main() {
-	finalColor = color * texture(tex, texCoord).r;
+	float cov = texture(tex, texCoord).r;
+	// Dark-background optical gamma boost (approximates pow(cov, 0.82) without pow()).
+	cov = cov * (1.22 - 0.22 * cov);
+	finalColor = color * cov;
 }

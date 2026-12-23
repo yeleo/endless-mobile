@@ -658,6 +658,8 @@ bool Interface::TextElement::ParseLine(const DataNode &node)
 	bool hasValue = node.Size() >= 2;
 	if(key == "size" && hasValue)
 		fontSize = node.Value(1);
+	else if(key == "bold")
+		isBold = true;
 	else if(key == "color" && hasValue)
 		color[Element::ACTIVE] = GameData::Colors().Get(node.Token(1));
 	else if(key == "inactive" && hasValue)
@@ -755,7 +757,7 @@ Interface::BasicTextElement::BasicTextElement(const DataNode &node, const Point 
 // Report the actual dimensions of the object that will be drawn.
 Point Interface::BasicTextElement::NativeDimensions(const Information &info, int state) const
 {
-	const Font &font = FontSet::Get(fontSize);
+	const Font &font = isBold ? FontSet::GetBold(fontSize) : FontSet::Get(fontSize);
 	const auto layout = Layout(static_cast<int>(Bounds().Width() - padding.X()), truncate);
 	return Point(font.FormattedWidth({GetString(info), layout}), font.Height());
 }
@@ -770,7 +772,8 @@ void Interface::BasicTextElement::Draw(const Rectangle &rect, const Information 
 		return;
 
 	const auto layout = Layout(static_cast<int>(rect.Width()), truncate);
-	FontSet::Get(fontSize).Draw({GetString(info), layout}, rect.TopLeft(), *color[state]);
+	const Font &font = isBold ? FontSet::GetBold(fontSize) : FontSet::Get(fontSize);
+	font.Draw({GetString(info), layout}, rect.TopLeft(), *color[state]);
 }
 
 void Interface::BasicTextElement::Audit(const Rectangle &box, const Rectangle &rect, const Information &info, int state) const

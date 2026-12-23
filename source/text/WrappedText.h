@@ -64,6 +64,9 @@ public:
 	int ParagraphBreak() const;
 	void SetParagraphBreak(int height);
 
+	// Apply generous Chinese mobile reading metrics (1.48x line height, 0.72x paragraph break).
+	void SetReadingStyle();
+
 	// Wrap the given text. Use Draw() to draw it.
 	void Wrap(const std::string &str);
 	void Wrap(const char *str);

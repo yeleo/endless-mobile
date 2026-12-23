@@ -52,6 +52,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Truncate.h"
 #include "UI.h"
 #include "UiAudit.h"
+#include "UiScissor.h"
 
 #include "opengl.h"
 
@@ -67,40 +68,7 @@ namespace {
 	constexpr double LEFT_BOTTOM_RESERVE = 144.;
 	constexpr double RIGHT_BOTTOM_RESERVE = 152.;
 
-	class ScissorGuard {
-	public:
-		ScissorGuard(double uiLeft, double uiTop, double uiRight, double uiBottom)
-		{
-			const int drawW = GameWindow::DrawWidth();
-			const int drawH = GameWindow::DrawHeight();
-			const int uiW = Screen::Width();
-			const int uiH = Screen::Height();
-			if(drawW <= 0 || drawH <= 0 || uiW <= 0 || uiH <= 0)
-				return;
-			const double scaleX = static_cast<double>(drawW) / uiW;
-			const double scaleY = static_cast<double>(drawH) / uiH;
-			GLint x0 = static_cast<GLint>(floor((uiLeft - Screen::Left()) * scaleX));
-			GLint x1 = static_cast<GLint>(ceil((uiRight - Screen::Left()) * scaleX));
-			GLint y0 = static_cast<GLint>(floor((Screen::Bottom() - uiBottom) * scaleY));
-			GLint y1 = static_cast<GLint>(ceil((Screen::Bottom() - uiTop) * scaleY));
-			x0 = clamp(x0, 0, drawW);
-			x1 = clamp(x1, 0, drawW);
-			y0 = clamp(y0, 0, drawH);
-			y1 = clamp(y1, 0, drawH);
-			glEnable(GL_SCISSOR_TEST);
-			glScissor(x0, y0, max(0, x1 - x0), max(0, y1 - y0));
-			active = true;
-		}
-		~ScissorGuard()
-		{
-			if(active)
-				glDisable(GL_SCISSOR_TEST);
-		}
-		ScissorGuard(const ScissorGuard &) = delete;
-		ScissorGuard &operator=(const ScissorGuard &) = delete;
-	private:
-		bool active = false;
-	};
+	using UiScissor::ScissorGuard;
 
 	// Check if the mission involves the given system,
 	bool Involves(const Mission &mission, const System *system)
@@ -943,12 +911,21 @@ void MissionPanel::Resize()
 
 
 
+Point MissionPanel::ViewportCenterOffset() const
+{
+	return Point(0., (availableIt != available.end() || acceptedIt != accepted.end()) ? -92. : -48.);
+}
+
+
+
 void MissionPanel::InitTextArea()
 {
 	description = make_shared<TextArea>();
-	description->SetFont(FontSet::Get(Preferences::GetFontSize()));
+	const Font &descFont = FontSet::Get(14);
+	description->SetFont(descFont);
+	description->SetLineHeight(descFont.Height() * 136 / 100);
 	description->SetAlignment(Preferences::GetTextAlignment());
-	description->SetColor(*GameData::Colors().Get("bright"));
+	description->SetColor(*GameData::Colors().Get("narrative body"));
 	ResizeTextArea();
 }
 
@@ -956,7 +933,8 @@ void MissionPanel::InitTextArea()
 
 void MissionPanel::ResizeTextArea() const
 {
-	description->SetRect(missionInterface->GetBox("description"));
+	const Rectangle box = missionInterface->GetBox("description");
+	description->SetRect(Rectangle(box.Center(), Point(max(10., box.Width() - 8.), max(10., box.Height() - 8.))));
 }
 
 
@@ -1125,24 +1103,24 @@ Point MissionPanel::DrawPanel(Point pos, const string &label, int entries, bool 
 		// Draw Sorting Columns (shifted left with 32px pitch so 4th arrow is fully inside panel & thumb-friendly)
 		if(entries && sorter)
 		{
-			SpriteShader::Draw(arrow[player.ShouldSortAscending()], pos + Point(SIDE_WIDTH - 32., 7.5));
+			SpriteShader::Draw(arrow[player.ShouldSortAscending()], pos + Point(SIDE_WIDTH - 32., 7.5), 1.25f);
 
-			SpriteShader::Draw(sortIcon[player.GetAvailableSortType()], pos + Point(SIDE_WIDTH - 64., 7.5));
+			SpriteShader::Draw(sortIcon[player.GetAvailableSortType()], pos + Point(SIDE_WIDTH - 64., 7.5), 1.25f);
 
-			SpriteShader::Draw(acceptable[player.ShouldSortSeparatePossible()], pos + Point(SIDE_WIDTH - 96., 7.5));
+			SpriteShader::Draw(acceptable[player.ShouldSortSeparatePossible()], pos + Point(SIDE_WIDTH - 96., 7.5), 1.25f);
 
-			SpriteShader::Draw(rush[player.ShouldSortSeparateDeadline()], pos + Point(SIDE_WIDTH - 128., 7.5));
+			SpriteShader::Draw(rush[player.ShouldSortSeparateDeadline()], pos + Point(SIDE_WIDTH - 128., 7.5), 1.25f);
 
 			if(hoverSort >= 0)
 			{
-				Rectangle zone = Rectangle(pos + Point(SIDE_WIDTH - 128. + 32 * hoverSort, 7.5), Point(28., 24.));
+				Rectangle zone = Rectangle(pos + Point(SIDE_WIDTH - 128. + 32 * hoverSort, 7.5), Point(32., 30.));
 				tooltip.SetZone(zone);
 				FillShader::Fill(zone, highlight);
 			}
 		}
 
 		// Panel title
-		font.Draw(label, pos, title);
+		FontSet::GetBold(14).Draw(label, pos, title);
 		FillShader::Fill(
 			pos + Point(.5 * size.X() - 5., 15.),
 			Point(size.X() - 10., 1.),

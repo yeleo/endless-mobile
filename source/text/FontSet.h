@@ -19,13 +19,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include <vector>
 
 class Font;
+enum class FontWeight;
 
 
 
 // Class for getting the Font object for a given point size. Each font must be
-// based on a glyph image; right now only point sizes 14 and 18 exist.
+// based on a glyph image; point sizes 14, 16, and 18 exist.
 class FontSet {
 public:
 	static void Add(const std::vector<std::filesystem::path> &paths, int size);
 	static const Font &Get(int size);
+	static const Font &Get(int size, FontWeight weight);
+	static const Font &GetBold(int size);
 };

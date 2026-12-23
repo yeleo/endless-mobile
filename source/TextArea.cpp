@@ -75,9 +75,25 @@ void TextArea::SetFont(const Font &f)
 
 
 
+void TextArea::SetLineHeight(int height)
+{
+	wrappedText.SetLineHeight(height);
+	Invalidate();
+}
+
+
+
 void TextArea::SetParagraphBreak(int height)
 {
 	wrappedText.SetParagraphBreak(height);
+	Invalidate();
+}
+
+
+
+void TextArea::SetReadingStyle()
+{
+	wrappedText.SetReadingStyle();
 	Invalidate();
 }
 

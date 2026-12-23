@@ -54,6 +54,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Truncate.h"
 #include "UI.h"
 #include "UiAudit.h"
+#include "UiScissor.h"
 
 #include "opengl.h"
 #include "SDL.h"
@@ -84,40 +85,7 @@ namespace {
 		return true;
 	};
 
-	class ScissorGuard {
-	public:
-		ScissorGuard(double uiLeft, double uiTop, double uiRight, double uiBottom)
-		{
-			const int drawW = GameWindow::DrawWidth();
-			const int drawH = GameWindow::DrawHeight();
-			const int uiW = Screen::Width();
-			const int uiH = Screen::Height();
-			if(drawW <= 0 || drawH <= 0 || uiW <= 0 || uiH <= 0)
-				return;
-			const double scaleX = static_cast<double>(drawW) / uiW;
-			const double scaleY = static_cast<double>(drawH) / uiH;
-			GLint x0 = static_cast<GLint>(floor((uiLeft - Screen::Left()) * scaleX));
-			GLint x1 = static_cast<GLint>(ceil((uiRight - Screen::Left()) * scaleX));
-			GLint y0 = static_cast<GLint>(floor((Screen::Bottom() - uiBottom) * scaleY));
-			GLint y1 = static_cast<GLint>(ceil((Screen::Bottom() - uiTop) * scaleY));
-			x0 = clamp(x0, 0, drawW);
-			x1 = clamp(x1, 0, drawW);
-			y0 = clamp(y0, 0, drawH);
-			y1 = clamp(y1, 0, drawH);
-			glEnable(GL_SCISSOR_TEST);
-			glScissor(x0, y0, max(0, x1 - x0), max(0, y1 - y0));
-			active = true;
-		}
-		~ScissorGuard()
-		{
-			if(active)
-				glDisable(GL_SCISSOR_TEST);
-		}
-		ScissorGuard(const ScissorGuard &) = delete;
-		ScissorGuard &operator=(const ScissorGuard &) = delete;
-	private:
-		bool active = false;
-	};
+	using UiScissor::ScissorGuard;
 }
 
 static const unsigned int LONG_CLICK_DURATION = 500; // milliseconds
@@ -236,8 +204,8 @@ void ShopPanel::Draw()
 	const double sidebarRight = Screen::Right() - Screen::SafeRight();
 	const Point findCenter(sidebarRight - SIDE_WIDTH - 28., Screen::Bottom() - Screen::SafeBottom() - 24.);
 	const Sprite *findIcon = SpriteSet::Get(hoverButton == 'f' ? "ui/find selected" : "ui/find unselected");
-	SpriteShader::Draw(findIcon, findCenter);
-	buttonZones.emplace_back(Rectangle(findCenter, {max<double>(findIcon->Width(), 48.), max<double>(findIcon->Height(), 48.)}), 'f');
+	SpriteShader::Draw(findIcon, findCenter, 1.35f);
+	buttonZones.emplace_back(Rectangle(findCenter, {max<double>(findIcon->Width() * 1.35, 48.), max<double>(findIcon->Height() * 1.35, 48.)}), 'f');
 	static const string FIND = "_Find";
 
 	shipInfo.DrawTooltips();
@@ -1285,6 +1253,10 @@ void ShopPanel::DrawMain()
 	Rectangle bgArea(Point(Screen::Left() + fullMainWidth/2.0, 0), Point(fullMainWidth, Screen::Height()));
 	FillShader::Fill(bgArea.Center(), bgArea.Dimensions(), activePane == ShopPane::Main ? bgSelected : bg);
 
+	const double safeTop = Screen::SafeTop();
+	const double safeBottom = Screen::SafeBottom();
+	const double bottomReserve = BottomClipReserve();
+	const double clipBottom = Screen::Bottom() - safeBottom - bottomReserve;
 	const Point begin(
 		mainLeft + columnWidth / 2.,
 		(Screen::Height() - TILE_SIZE) / -2 - mainScroll.AnimatedValue());
@@ -1292,64 +1264,70 @@ void ShopPanel::DrawMain()
 	const float endX = Screen::Right() - safeRight - (SIDE_WIDTH + 1);
 	double nextY = begin.Y() + TILE_SIZE;
 	zones.clear();
-	for(const auto &cat : categories)
 	{
-		const string &category = cat.Name();
-		map<string, vector<string>>::const_iterator it = catalog.find(category);
-		if(it == catalog.end())
-			continue;
-
-		// This should never happen, but bail out if we don't know what planet
-		// we are on (meaning there's no way to know what items are for sale).
-		if(!planet)
-			break;
-
-		Point side(mainLeft + 5., point.Y() - TILE_SIZE / 2 + 10);
-		point.Y() += bigFont.Height() + 20;
-		nextY += bigFont.Height() + 20;
-
-		bool isCollapsed = collapsed.contains(category);
-		bool isEmpty = true;
-		for(const string &name : it->second)
+		ScissorGuard mainScissor(mainLeft, Screen::Top() + safeTop, endX, clipBottom);
+		for(const auto &cat : categories)
 		{
-			if(!HasItem(name))
+			const string &category = cat.Name();
+			map<string, vector<string>>::const_iterator it = catalog.find(category);
+			if(it == catalog.end())
 				continue;
-			isEmpty = false;
-			if(isCollapsed)
+
+			// This should never happen, but bail out if we don't know what planet
+			// we are on (meaning there's no way to know what items are for sale).
+			if(!planet)
 				break;
 
-			DrawItem(name, point);
+			Point side(mainLeft + 5., point.Y() - TILE_SIZE / 2 + 10);
+			point.Y() += bigFont.Height() + 20;
+			nextY += bigFont.Height() + 20;
 
-			point.X() += columnWidth;
-			if(point.X() >= endX)
+			bool isCollapsed = collapsed.contains(category);
+			bool isEmpty = true;
+			for(const string &name : it->second)
 			{
-				point.X() = begin.X();
-				point.Y() = nextY;
-				nextY += TILE_SIZE;
+				if(!HasItem(name))
+					continue;
+				isEmpty = false;
+				if(isCollapsed)
+					break;
+
+				DrawItem(name, point);
+
+				point.X() += columnWidth;
+				if(point.X() >= endX)
+				{
+					point.X() = begin.X();
+					point.Y() = nextY;
+					nextY += TILE_SIZE;
+				}
 			}
-		}
 
-		if(!isEmpty)
-		{
-			const string displayCategory = CjkDisplay::Label(category);
-			Point size(bigFont.Width(displayCategory) + 25., bigFont.Height());
-			categoryZones.emplace_back(Point(mainLeft, side.Y()) + .5 * size, size, category);
-			SpriteShader::Draw(isCollapsed ? collapsedArrow : expandedArrow, side + Point(10., 10.));
-			bigFont.Draw(displayCategory, side + Point(25., 0.), isCollapsed ? dim : bright);
-
-			if(point.X() != begin.X())
+			if(!isEmpty)
 			{
-				point.X() = begin.X();
-				point.Y() = nextY;
-				nextY += TILE_SIZE;
+				const string displayCategory = CjkDisplay::Label(category);
+				const double rowH = max(36., static_cast<double>(bigFont.Height()) + 12.);
+				const double hitW = max(static_cast<double>(bigFont.Width(displayCategory)) + 32., 220.);
+				Point size(hitW, rowH);
+				if(side.Y() + rowH > Screen::Top() + safeTop && side.Y() < clipBottom)
+					categoryZones.emplace_back(Point(mainLeft, side.Y() - 4.) + .5 * size, size, category);
+				SpriteShader::Draw(isCollapsed ? collapsedArrow : expandedArrow, side + Point(11., 11.), 1.25f);
+				bigFont.Draw(displayCategory, side + Point(28., 0.), isCollapsed ? dim : bright);
+
+				if(point.X() != begin.X())
+				{
+					point.X() = begin.X();
+					point.Y() = nextY;
+					nextY += TILE_SIZE;
+				}
+				point.Y() += 40;
+				nextY += 40;
 			}
-			point.Y() += 40;
-			nextY += 40;
-		}
-		else
-		{
-			point.Y() -= bigFont.Height() + 20;
-			nextY -= bigFont.Height() + 20;
+			else
+			{
+				point.Y() -= bigFont.Height() + 20;
+				nextY -= bigFont.Height() + 20;
+			}
 		}
 	}
 	// This is how much Y space was actually used.
@@ -1359,8 +1337,6 @@ void ShopPanel::DrawMain()
 	// bottom of the screen? (Also leave space for the "key" at the bottom,
 	// and a small (10px) amount of space between the last item and the bottom
 	// of the screen.)
-	const double safeTop = Screen::SafeTop();
-	const double safeBottom = Screen::SafeBottom();
 	const double safeHeight = Screen::SafeHeight();
 	mainScroll.SetDisplaySize(safeHeight);
 	mainScroll.SetMaxValue(max(0., nextY + mainScroll.AnimatedValue() - (Screen::Bottom() - safeBottom) - TILE_SIZE / 2 +

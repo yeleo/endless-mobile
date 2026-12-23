@@ -23,6 +23,8 @@ using namespace std;
 
 namespace {
 	map<int, Font> fonts;
+	map<int, Font> boldFonts;
+	map<int, vector<filesystem::path>> fontPathMap;
 }
 
 
@@ -30,12 +32,40 @@ namespace {
 void FontSet::Add(const vector<filesystem::path> &paths, int size)
 {
 	if(!fonts.contains(size))
-		fonts[size].Load(paths, size);
+	{
+		fontPathMap[size] = paths;
+		fonts[size].Load(paths, size, FontWeight::Regular);
+	}
 }
 
 
 
 const Font &FontSet::Get(int size)
 {
+	return fonts[size];
+}
+
+
+
+const Font &FontSet::Get(int size, FontWeight weight)
+{
+	if(weight == FontWeight::Bold)
+		return GetBold(size);
+	return Get(size);
+}
+
+
+
+const Font &FontSet::GetBold(int size)
+{
+	auto it = boldFonts.find(size);
+	if(it != boldFonts.end())
+		return it->second;
+	auto pit = fontPathMap.find(size);
+	if(pit != fontPathMap.end())
+	{
+		boldFonts[size].Load(pit->second, size, FontWeight::Bold);
+		return boldFonts[size];
+	}
 	return fonts[size];
 }

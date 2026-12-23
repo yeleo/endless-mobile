@@ -29,6 +29,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "GameData.h"
 #include "Information.h"
 #include "Interface.h"
+#include "shader/FillShader.h"
 #include "shader/LineShader.h"
 #include "LogbookPanel.h"
 #include "Messages.h"
@@ -44,6 +45,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Table.h"
 #include "text/Truncate.h"
 #include "UI.h"
+#include "UiScissor.h"
 
 #include <algorithm>
 #include <cmath>
@@ -345,7 +347,24 @@ bool ShipInfoPanel::Hover(int x, int y)
 
 bool ShipInfoPanel::Drag(double dx, double dy)
 {
+	if(hoverStats && maxStatsScroll > 0.)
+	{
+		statsScroll = clamp(statsScroll - dy, 0., maxStatsScroll);
+		return true;
+	}
 	return Hover(hoverPoint + Point(dx, dy));
+}
+
+
+
+bool ShipInfoPanel::Scroll(double /* dx */, double dy)
+{
+	if(hoverStats && maxStatsScroll > 0.)
+	{
+		statsScroll = clamp(statsScroll - dy * 2.5 * Preferences::ScrollSpeed(), 0., maxStatsScroll);
+		return true;
+	}
+	return false;
 }
 
 
@@ -368,6 +387,7 @@ void ShipInfoPanel::UpdateInfo()
 {
 	draggingIndex = -1;
 	hoverIndex = -1;
+	statsScroll = 0.;
 	ClearZones();
 	if(shipIt == panelState.Ships().end())
 		return;
@@ -405,24 +425,45 @@ void ShipInfoPanel::DrawShipStats(const Rectangle &bounds)
 	if(bounds.Width() < WIDTH)
 		return;
 
+	statsBounds = bounds;
+	const double totalH = 28. + info.GetAttributesHeight(false);
+	maxStatsScroll = max(0., totalH - bounds.Height());
+	statsScroll = clamp(statsScroll, 0., maxStatsScroll);
+
 	// Colors to draw with.
 	const Color &dim = *GameData::Colors().Get("medium");
 	const Color &bright = *GameData::Colors().Get("bright");
 	const Color &backColor = *GameData::Colors().Get("faint");
 	const Ship &ship = **shipIt;
 
-	// Two columns of opposite alignment are used to simulate a single visual column.
-	Table table;
-	table.AddColumn(0, {COLUMN_WIDTH, Alignment::LEFT});
-	table.AddColumn(COLUMN_WIDTH, {COLUMN_WIDTH, Alignment::RIGHT, Truncate::MIDDLE});
-	table.SetUnderline(0, COLUMN_WIDTH);
-	table.DrawAt(bounds.TopLeft() + Point(10., 8.));
+	{
+		UiScissor::ScissorGuard scissor(bounds);
 
-	if(table.GetRowBounds().Contains(hoverPoint))
-		table.DrawHighlight(backColor);
-	table.DrawTruncatedPair("ship:", dim, ship.GivenName(), bright, Truncate::MIDDLE, true);
+		// Two columns of opposite alignment are used to simulate a single visual column.
+		Table table;
+		table.AddColumn(0, {COLUMN_WIDTH, Alignment::LEFT});
+		table.AddColumn(COLUMN_WIDTH, {COLUMN_WIDTH, Alignment::RIGHT, Truncate::MIDDLE});
+		table.SetUnderline(0, COLUMN_WIDTH);
+		table.DrawAt(bounds.TopLeft() + Point(10., 8. - statsScroll));
 
-	info.DrawAttributes(table.GetRowBounds().TopLeft() - Point(10., 10.));
+		if(bounds.Contains(hoverPoint) && table.GetRowBounds().Contains(hoverPoint))
+			table.DrawHighlight(backColor);
+		table.DrawTruncatedPair("ship:", dim, ship.GivenName(), bright, Truncate::MIDDLE, true);
+
+		info.DrawAttributes(table.GetRowBounds().TopLeft() - Point(10., 10.));
+	}
+
+	if(maxStatsScroll > 0.)
+	{
+		const double trackX = bounds.Right() - 4.;
+		const double trackTop = bounds.Top() + 4.;
+		const double trackH = max(20., bounds.Height() - 8.);
+		const double thumbH = max(18., trackH * (bounds.Height() / totalH));
+		const double frac = statsScroll / maxStatsScroll;
+		const double thumbY = trackTop + frac * (trackH - thumbH) + 0.5 * thumbH;
+		FillShader::Fill(Point(trackX, trackTop + 0.5 * trackH), Point(3., trackH), Color(.20f, .23f, .28f, .70f));
+		FillShader::Fill(Point(trackX, thumbY), Point(3., thumbH), Color(.65f, .72f, .80f, .90f));
+	}
 }
 
 
@@ -758,6 +799,7 @@ bool ShipInfoPanel::Hover(const Point &point)
 		return true;
 
 	hoverPoint = point;
+	hoverStats = statsBounds.Contains(point);
 
 	hoverIndex = -1;
 	hoverCommodity = "";

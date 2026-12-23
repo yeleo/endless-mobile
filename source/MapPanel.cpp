@@ -399,7 +399,7 @@ void MapPanel::DrawOrbits()
 	const double safeRight = Screen::SafeRightEdge();
 	const double safeTopRight = Screen::SafeTopRightEdge();
 	const double cardBottom = RightCardBottom();
-	const bool compactRight = (Screen::SafeBottomEdge() - safeTopRight < 490.);
+	const bool compactRight = (cardBottom - safeTopRight < 440.);
 	double panelH = orbitSprite->Height();
 	double legendH = 0.;
 	double rowStep = compactRight ? 14. : 20.;
@@ -576,7 +576,7 @@ void MapPanel::DrawKey() const
 
 	const double safeTopRight = Screen::SafeTopRightEdge();
 	const double cardBottom = RightCardBottom();
-	const bool compactRight = (Screen::SafeBottomEdge() - safeTopRight < 490.);
+	const bool compactRight = (cardBottom - safeTopRight < 440.);
 	double rowStep = compactRight ? 14. : 20.;
 	int keyRows = 0;
 	if(commodity >= 0 || commodity == SHOW_DANGER || commodity == SHOW_SHIPYARD
@@ -1422,11 +1422,12 @@ void MapPanel::CenterOnSystem(const System *system, bool immediate)
 {
 	if(!system)
 		return;
+	const Point target = -system->Position() + ViewportCenterOffset() / Zoom();
 	if(immediate)
-		center = -system->Position();
+		center = target;
 	else
 	{
-		recenterVector = -system->Position() - center;
+		recenterVector = target - center;
 		recentering = RECENTER_TIME;
 	}
 }

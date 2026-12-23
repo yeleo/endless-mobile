@@ -32,13 +32,37 @@ REPO_ROOT = SCRIPT_DIR.parent.parent
 WORKSPACE_ROOT = REPO_ROOT.parent
 STATE_DIR = WORKSPACE_ROOT / "state"
 SAVES_DIR = STATE_DIR / "debug_saves"
-DEFAULT_SHOT_DIR = STATE_DIR / "c6a_audit_shots"
-DEFAULT_REPORT = STATE_DIR / "c6a_audit_report.json"
+DEFAULT_SHOT_DIR = STATE_DIR / "c7b_audit_shots"
+DEFAULT_REPORT = STATE_DIR / "c7b_audit_report.json"
 
 sys.path.insert(0, str(SCRIPT_DIR))
 import web_visual_smoke as wvs  # noqa: E402
 
 VIEWPORTS = [
+    {
+        "name": "667x375",
+        "w": 667,
+        "h": 375,
+        "dpr": 2,
+        "safeLeft": 0,
+        "safeRight": 0,
+        "safeTop": 0,
+        "safeBottom": 0,
+        "capsuleAvoidTop": 0,
+        "expectedZoom": 65,
+    },
+    {
+        "name": "792x364",
+        "w": 792,
+        "h": 364,
+        "dpr": 2,
+        "safeLeft": 36,
+        "safeRight": 0,
+        "safeTop": 0,
+        "safeBottom": 16,
+        "capsuleAvoidTop": 44,
+        "expectedZoom": 60,
+    },
     {
         "name": "844x390",
         "w": 844,
@@ -49,17 +73,19 @@ VIEWPORTS = [
         "safeTop": 0,
         "safeBottom": 21,
         "capsuleAvoidTop": 48,
+        "expectedZoom": 65,
     },
     {
-        "name": "792x364",
-        "w": 792,
-        "h": 364,
+        "name": "926x428",
+        "w": 926,
+        "h": 428,
         "dpr": 2,
-        "safeLeft": 36,
-        "safeRight": 24,
+        "safeLeft": 47,
+        "safeRight": 47,
         "safeTop": 0,
-        "safeBottom": 18,
-        "capsuleAvoidTop": 44,
+        "safeBottom": 21,
+        "capsuleAvoidTop": 48,
+        "expectedZoom": 75,
     },
 ]
 
@@ -525,11 +551,26 @@ def capture_viewport(p, server_url: str, vp: dict[str, Any], save_text: str, sho
         page.wait_for_timeout(400)
 
         # 01: Main menu
-        record("01_menu", settle_ms=400)
+        menu_audit = record("01_menu", settle_ms=400)
+        actual_zoom = int(round(float(menu_audit.get("viewport", {}).get("zoom", 0))))
+        audits["_meta"] = {
+            "zoom": actual_zoom,
+            "viewport": menu_audit.get("viewport", {}),
+            "safeRect": menu_audit.get("safeRect", {}),
+        }
+        exp_zoom = vp.get("expectedZoom")
+        if exp_zoom is not None and actual_zoom != exp_zoom:
+            all_issues.append({
+                "viewport": vp_name,
+                "view": "01_menu",
+                "rule": "zoom_mismatch",
+                "detail": f"expected zoom={exp_zoom}%, got {actual_zoom}%",
+            })
 
         # 02: New pilot / StartConditionsPanel
         wvs.press_key(page, "n", 900)
         record("02_new_pilot", settle_ms=500)
+        # Leave StartConditionsPanel cleanly before loading rich save.
         wvs.press_key(page, "Escape", 500)
 
         # Inject rich save & load pilot
@@ -676,16 +717,26 @@ def capture_viewport(p, server_url: str, vp: dict[str, Any], save_text: str, sho
 
         # 18: PlayerInfoPanel
         wvs.press_key(page, "i", 1000)
-        wvs.press_key(page, "Enter", 300)
+        dismiss_dialogs(4)
         record("18_player_info", settle_ms=400)
+
+        # 18b: ShipInfoPanel (verify short-screen stats scissor + scrollbar)
+        wvs.press_key(page, "s", 900)
+        dismiss_dialogs(4)
+        if dump_audit(page).get("topPanel") == "ShipInfoPanel":
+            record("18b_ship_info", settle_ms=400)
+            wvs.press_key(page, "i", 600)
+            dismiss_dialogs(3)
 
         # 19: LogbookPanel
         wvs.press_key(page, "l", 1100)
+        dismiss_dialogs(4)
         record("19_logbook", settle_ms=500)
-        # Close LogbookPanel -> PlayerInfoPanel -> PlanetPanel deterministically.
-        for _ in range(4):
+        # Close LogbookPanel -> PlayerInfoPanel / ShipInfoPanel -> PlanetPanel deterministically.
+        for _ in range(6):
+            dismiss_dialogs(3)
             top = dump_audit(page).get("topPanel", "")
-            if top in ("LogbookPanel", "PlayerInfoPanel"):
+            if top in ("LogbookPanel", "PlayerInfoPanel", "ShipInfoPanel"):
                 wvs.press_key(page, "d", 650)
             else:
                 break
@@ -731,6 +782,21 @@ def capture_viewport(p, server_url: str, vp: dict[str, Any], save_text: str, sho
                 "rule": "wrong_top_panel",
                 "detail": f"Expected MessageLogPanel, got {msg_audit.get('topPanel')}",
             })
+
+        # 22: Clean ConversationPanel reading shot (fresh reload -> New Pilot -> Enter)
+        page.goto(server_url + "?touch=1&mock_ad=1", wait_until="domcontentloaded", timeout=60000)
+        wvs.wait_for_engine_ready(page, timeout_s=90.0)
+        page.evaluate("""() => {
+            if (typeof Module !== 'undefined' && typeof Module._esSetSafeArea === 'function') {
+                const sa = window.__esSafeArea;
+                Module._esSetSafeArea(sa.windowWidth, sa.windowHeight, sa.safeLeft, sa.safeRight, sa.safeTop, sa.safeBottom, sa.capsuleAvoidTop);
+            }
+        }""")
+        wvs.focus_canvas(page)
+        wvs.press_key(page, "n", 900)
+        wvs.press_key(page, "Enter", 1200)
+        if dump_audit(page).get("topPanel") == "ConversationPanel":
+            record("22_conversation", settle_ms=500)
 
     finally:
         browser.close()
@@ -781,8 +847,11 @@ def main() -> int:
                 )
                 all_issues.extend(vp_issues)
                 report_data["viewports"][vp["name"]] = {
+                    "zoom": vp_audits.get("_meta", {}).get("zoom"),
+                    "viewport": vp_audits.get("_meta", {}).get("viewport"),
+                    "safeRect": vp_audits.get("_meta", {}).get("safeRect"),
                     "issues": vp_issues,
-                    "views": vp_audits,
+                    "views": {k: v for k, v in vp_audits.items() if k != "_meta"},
                 }
     finally:
         server.stop()

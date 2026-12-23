@@ -56,6 +56,7 @@ public:
 protected:
 	virtual int TileSize() const override;
 	virtual int VisibilityCheckboxesSize() const override;
+	virtual double BottomClipReserve() const override;
 	virtual bool HasItem(const std::string &name) const override;
 	virtual void DrawItem(const std::string &name, const Point &point) override;
 	virtual double DrawDetails(const Point &center) override;
@@ -104,6 +105,9 @@ private:
 	bool showStorage = true;
 	// Allow toggling whether outfits in cargo are shown.
 	bool showCargo = true;
+	// Compact collapsible filter pill state on touch / short landscape screens.
+	bool filterExpanded = false;
+	bool UseCompactKey() const;
 
 	Sale<Outfit> outfitter;
 

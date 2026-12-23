@@ -335,6 +335,7 @@ void GameData::LoadShaders()
 	);
 
 	FontSet::Add(fontPaths14, 14);
+	FontSet::Add(fontPaths14, 16);
 	FontSet::Add(fontPaths18, 18);
 
 	background.Init(16384, 4096);

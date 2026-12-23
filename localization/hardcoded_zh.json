@@ -35,8 +35,8 @@
     },
     {
       "file": "source/ShipInfoPanel.cpp",
-      "line": "\ttable.DrawTruncatedPair(\"ship:\", dim, ship.GivenName(), bright, Truncate::MIDDLE, true);",
-      "zh": "\ttable.DrawTruncatedPair(\"舰名：\", dim, ship.GivenName(), bright, Truncate::MIDDLE, true);"
+      "line": "\t\ttable.DrawTruncatedPair(\"ship:\", dim, ship.GivenName(), bright, Truncate::MIDDLE, true);",
+      "zh": "\t\ttable.DrawTruncatedPair(\"舰名：\", dim, ship.GivenName(), bright, Truncate::MIDDLE, true);"
     },
     {
       "file": "source/ShipInfoPanel.cpp",

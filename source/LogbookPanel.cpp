@@ -42,15 +42,15 @@ using namespace std;
 
 namespace {
 	const double SIDEBAR_WIDTH = 100.;
-	const double TEXT_WIDTH = 400.;
-	const double PAD = 10.;
-	const double WIDTH = SIDEBAR_WIDTH + TEXT_WIDTH;
+	const double PAD = 16.;
+	double TextWidth() { return Screen::SafeWidth() >= 1060. ? 440. : 400.; }
+	double PanelWidth() { return SIDEBAR_WIDTH + TextWidth(); }
 	const double LINE_HEIGHT = 25.;
 
 	// The minimum distance in pixels between the selected month and the edge of the screen before the month gets centered
 	const double MINIMUM_SELECTION_DISTANCE = LINE_HEIGHT * 3;
 
-	const double GAP = 30.;
+	const double GAP = 36.;
 	const string MONTH[] = {
 		"  January", "  February", "  March", "  April", "  May", "  June",
 		"  July", "  August", "  September", "  October", "  November", "  December"};
@@ -192,7 +192,7 @@ bool LogbookPanel::Click(int x, int y, MouseButton button, int clicks)
 	if(button != MouseButton::LEFT)
 		return false;
 
-	if(x - Screen::Left() > WIDTH)
+	if(x - Screen::Left() > PanelWidth())
 		return MapPanel::Click(x, y, button, clicks);
 
 	Point clickPoint(x, y);
@@ -221,7 +221,7 @@ bool LogbookPanel::Click(int x, int y, MouseButton button, int clicks)
 bool LogbookPanel::Drag(double dx, double dy)
 {
 	double sx = hoverPoint.X() - Screen::Left();
-	if(sx > WIDTH)
+	if(sx > PanelWidth())
 		return MapPanel::Drag(dx, dy);
 	if(sx > SIDEBAR_WIDTH)
 		scroll = max(0., min(maxScroll, scroll - dy));
@@ -235,7 +235,7 @@ bool LogbookPanel::Drag(double dx, double dy)
 
 bool LogbookPanel::Scroll(double dx, double dy)
 {
-	if(hoverPoint.X() - Screen::Left() > WIDTH)
+	if(hoverPoint.X() - Screen::Left() > PanelWidth())
 		return MapPanel::Scroll(dx, dy);
 	return Drag(0., dy * Preferences::ScrollSpeed());
 }
@@ -374,10 +374,12 @@ void LogbookPanel::DrawLogbook()
 		Point(Screen::Left() + .5 * sideBgWidth, 0.),
 		Point(sideBgWidth, Screen::Height()),
 		sideColor);
+	const double textWidth = TextWidth();
+	const double panelWidth = SIDEBAR_WIDTH + textWidth;
 	const Color &backColor = *GameData::Colors().Get("logbook background");
 	FillShader::Fill(
-		Point(safeLeft + SIDEBAR_WIDTH + .5 * TEXT_WIDTH, 0.),
-		Point(TEXT_WIDTH, Screen::Height()),
+		Point(safeLeft + SIDEBAR_WIDTH + .5 * textWidth, 0.),
+		Point(textWidth, Screen::Height()),
 		backColor);
 	const Color &lineColor = *GameData::Colors().Get("logbook line");
 	FillShader::Fill(
@@ -385,14 +387,17 @@ void LogbookPanel::DrawLogbook()
 		Point(1., Screen::Height()),
 		lineColor);
 
-	Panel::DrawEdgeSprite(SpriteSet::Get("ui/right edge"), safeLeft + WIDTH);
+	Panel::DrawEdgeSprite(SpriteSet::Get("ui/right edge"), safeLeft + panelWidth);
 
 	// Colors to be used for drawing the log.
 	const Font &font = FontSet::Get(14);
 	const Font &mainFont = FontSet::Get(Preferences::GetFontSize());
+	const Font &boldMainFont = FontSet::GetBold(Preferences::GetFontSize());
 	const Color &dim = *GameData::Colors().Get("dim");
 	const Color &medium = *GameData::Colors().Get("medium");
+	const Color &bodyColor = *GameData::Colors().Get("narrative body");
 	const Color &bright = *GameData::Colors().Get("bright");
+	const Color dividerColor(.24f, .28f, .34f, .80f);
 	Color entryHover = bright.Transparent(.125);
 	Color entrySelected = medium.Transparent(.125);
 
@@ -446,25 +451,35 @@ void LogbookPanel::DrawLogbook()
 
 	// Parameters for drawing the main text:
 	WrappedText wrap(mainFont);
+	wrap.SetReadingStyle();
 	wrap.SetAlignment(Preferences::GetTextAlignment());
-	wrap.SetWrapWidth(TEXT_WIDTH - 2. * PAD);
+	wrap.SetWrapWidth(textWidth - 2. * PAD);
 
-	// Draw the main text.
-	pos = Point(safeLeft + SIDEBAR_WIDTH + PAD, safeTop + PAD + .5 * (LINE_HEIGHT - mainFont.Height()) - scroll);
+	// Draw the main text below the top-center selected-system banner (~38 UI px tall).
+	const double contentTop = safeTop + 44.;
+	pos = Point(safeLeft + SIDEBAR_WIDTH + PAD, contentTop + .5 * (LINE_HEIGHT - mainFont.Height()) - scroll);
 
-	const auto layout = Layout(static_cast<int>(TEXT_WIDTH - 2. * PAD), Alignment::RIGHT);
+	const auto layout = Layout(static_cast<int>(textWidth - 2. * PAD), Alignment::RIGHT);
+	bool firstEntry = true;
 	for(const Entry &entry : page.entries)
 	{
+		if(!firstEntry)
+			FillShader::Fill(
+				Point(safeLeft + SIDEBAR_WIDTH + .5 * textWidth, pos.Y() - 12.),
+				Point(textWidth - 2. * PAD, 1.),
+				dividerColor);
+		firstEntry = false;
+
 		zoneStart = pos - Point(.5 * PAD, 0);
 
 		if(page.type == PageType::DATE)
-			mainFont.Draw({entry.heading, layout}, pos + Point(0., textOffset.Y()), dim);
+			boldMainFont.Draw({entry.heading, layout}, pos + Point(0., textOffset.Y()), bright);
 		else
-			mainFont.Draw(CjkDisplay::Label(entry.heading), pos + textOffset, bright);
+			boldMainFont.Draw(CjkDisplay::Label(entry.heading), pos + textOffset, bright);
 		pos.Y() += LINE_HEIGHT;
-		pos.Y() += entry.body.Draw(pos, wrap, medium);
+		pos.Y() += entry.body.Draw(pos, wrap, bodyColor);
 
-		zoneSize = Point(TEXT_WIDTH, pos.Y() - zoneStart.Y());
+		zoneSize = Point(textWidth, pos.Y() - zoneStart.Y());
 		if(entry.body.HasSystems())
 		{
 			logZones.emplace_back(Rectangle::FromCorner(zoneStart, zoneSize), &entry.body);

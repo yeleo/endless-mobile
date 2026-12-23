@@ -38,7 +38,9 @@ public:
 
 	void SetText(const std::string &s);
 	void SetFont(const Font &f);
+	void SetLineHeight(int height);
 	void SetParagraphBreak(int height);
+	void SetReadingStyle();
 	void SetColor(const Color &c);
 	void SetAlignment(Alignment a);
 	void SetTruncate(Truncate t);

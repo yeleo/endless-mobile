@@ -27,6 +27,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Format.h"
 #include "GameData.h"
 #include "Hardpoint.h"
+#include "InputMode.h"
 #include "Mission.h"
 #include "Outfit.h"
 #include "Planet.h"
@@ -155,9 +156,25 @@ int OutfitterPanel::TileSize() const
 
 
 
+bool OutfitterPanel::UseCompactKey() const
+{
+	return InputMode::IsTouch() || Screen::SafeHeight() < 640.;
+}
+
+
+
 int OutfitterPanel::VisibilityCheckboxesSize() const
 {
+	if(UseCompactKey())
+		return 36;
 	return 4 * checkboxSize.Y() + 2. * keyPad.Y();
+}
+
+
+
+double OutfitterPanel::BottomClipReserve() const
+{
+	return UseCompactKey() ? 36. : 0.;
 }
 
 
@@ -1037,41 +1054,84 @@ bool OutfitterPanel::ShouldHighlight(const Ship *ship)
 // Draw the display filter selection checkboxes in the lower left of the outfit panel.
 void OutfitterPanel::DrawKey()
 {
-	const Sprite *back = SpriteSet::Get("ui/outfitter key");
+	const Font &font = FontSet::Get(14);
+	const Color color[2] = {*GameData::Colors().Get("medium"), *GameData::Colors().Get("bright")};
+	const Sprite *box[2] = {SpriteSet::Get("ui/unchecked"), SpriteSet::Get("ui/checked")};
 	const double safeLeft = Screen::SafeLeft();
 	const double safeBottom = Screen::SafeBottom();
 	const Point keyOrigin = Screen::BottomLeft() + Point(safeLeft, -safeBottom);
 
-	SpriteShader::Draw(back, keyOrigin + .5 * Point(back->Width(), -back->Height()));
+	const bool compact = UseCompactKey();
+	Point pos;
+	Point labelOffset;
+	Point activeAreaSize;
+	Point checkboxOffset;
+	double rowH = checkboxSize.Y();
 
-	const Font &font = FontSet::Get(14);
-	const Color color[2] = {*GameData::Colors().Get("medium"), *GameData::Colors().Get("bright")};
-	const Sprite *box[2] = {SpriteSet::Get("ui/unchecked"), SpriteSet::Get("ui/checked")};
+	if(compact)
+	{
+		const int activeCount = (showForSale ? 1 : 0) + (showInstalled ? 1 : 0)
+			+ (showCargo ? 1 : 0) + (showStorage ? 1 : 0);
+		const Rectangle pill = Rectangle::FromCorner(keyOrigin + Point(6., -32.), Point(122., 28.));
+		const Color pillBg(.09f, .11f, .14f, .92f);
+		const Color pillBorder(.45f, .52f, .60f, .85f);
+		FillShader::Fill(pill, pillBg);
+		FillShader::Fill(Point(pill.Center().X(), pill.Top()), Point(pill.Width(), 1.2), pillBorder);
+		FillShader::Fill(Point(pill.Center().X(), pill.Bottom()), Point(pill.Width(), 1.2), pillBorder);
+		FillShader::Fill(Point(pill.Left(), pill.Center().Y()), Point(1.2, pill.Height()), pillBorder);
+		FillShader::Fill(Point(pill.Right(), pill.Center().Y()), Point(1.2, pill.Height()), pillBorder);
+		const string pillText = "筛选 (" + to_string(activeCount) + "/4) " + (filterExpanded ? "▼" : "▲");
+		font.Draw({pillText, {static_cast<int>(pill.Width()), Alignment::CENTER}},
+			Point(pill.Left(), pill.Center().Y() - .5 * font.Height()), color[1]);
+		AddZone(pill, [this](){ filterExpanded = !filterExpanded; });
 
-	Point pos = keyOrigin +
-		Point{keyPad.X() + .5 * checkboxSize.X(), -VisibilityCheckboxesSize() + .5 * checkboxSize.Y() + keyPad.Y()};
-	const Point labelOffset{.5 * checkboxSize.X(), -.5 * font.Height()};
-	const Point activeAreaSize{180., checkboxSize.Y()};
-	// Include the label and the sprite (20px) in the active checkbox area.
-	const Point checkboxOffset{.5 * activeAreaSize.X() - .5 * checkboxSize.X(), 0.};
+		if(!filterExpanded)
+			return;
+
+		const double panelW = 196.;
+		rowH = 26.;
+		const double panelH = 4 * rowH + 12.;
+		const Rectangle popRect = Rectangle::FromCorner(Point(pill.Left(), pill.Top() - 4. - panelH), Point(panelW, panelH));
+		FillShader::Fill(popRect, Color(.08f, .10f, .13f, .96f));
+		FillShader::Fill(Point(popRect.Center().X(), popRect.Top()), Point(popRect.Width(), 1.2), pillBorder);
+		FillShader::Fill(Point(popRect.Center().X(), popRect.Bottom()), Point(popRect.Width(), 1.2), pillBorder);
+		FillShader::Fill(Point(popRect.Left(), popRect.Center().Y()), Point(1.2, popRect.Height()), pillBorder);
+		FillShader::Fill(Point(popRect.Right(), popRect.Center().Y()), Point(1.2, popRect.Height()), pillBorder);
+
+		pos = Point(popRect.Left() + 18., popRect.Top() + 6. + .5 * rowH);
+		labelOffset = Point{.5 * checkboxSize.X() + 2., -.5 * font.Height()};
+		activeAreaSize = Point{panelW - 8., rowH};
+		checkboxOffset = Point{.5 * activeAreaSize.X() - 14., 0.};
+	}
+	else
+	{
+		const Sprite *back = SpriteSet::Get("ui/outfitter key");
+		SpriteShader::Draw(back, keyOrigin + .5 * Point(back->Width(), -back->Height()));
+		pos = keyOrigin +
+			Point{keyPad.X() + .5 * checkboxSize.X(), -VisibilityCheckboxesSize() + .5 * checkboxSize.Y() + keyPad.Y()};
+		labelOffset = Point{.5 * checkboxSize.X(), -.5 * font.Height()};
+		activeAreaSize = Point{180., checkboxSize.Y()};
+		// Include the label and the sprite (20px) in the active checkbox area.
+		checkboxOffset = Point{.5 * activeAreaSize.X() - .5 * checkboxSize.X(), 0.};
+	}
 
 	SpriteShader::Draw(box[showForSale], pos);
 	font.Draw("Show outfits for sale", pos + labelOffset, color[showForSale]);
 	AddZone(Rectangle(pos + checkboxOffset, activeAreaSize), [this](){ ToggleForSale(); });
 
-	pos.Y() += checkboxSize.Y();
+	pos.Y() += rowH;
 	SpriteShader::Draw(box[showInstalled], pos);
 	// The text color will be "medium" when no ships are selected, regardless of checkmark state,
 	// indicating that the selection is invalid (invalid context).
 	font.Draw("Show outfits installed", pos + labelOffset, color[showInstalled && playerShip]);
 	AddZone(Rectangle(pos + checkboxOffset, activeAreaSize), [this]() { ToggleInstalled(); });
 
-	pos.Y() += checkboxSize.Y();
+	pos.Y() += rowH;
 	SpriteShader::Draw(box[showCargo], pos);
 	font.Draw("Show outfits in cargo", pos + labelOffset, color[showCargo]);
 	AddZone(Rectangle(pos + checkboxOffset, activeAreaSize), [this](){ ToggleCargo(); });
 
-	pos.Y() += checkboxSize.Y();
+	pos.Y() += rowH;
 	SpriteShader::Draw(box[showStorage], pos);
 	font.Draw("Show outfits in storage", pos + labelOffset, color[showStorage]);
 	AddZone(Rectangle(pos + checkboxOffset, activeAreaSize), [this](){ ToggleStorage(); });
@@ -1081,6 +1141,8 @@ void OutfitterPanel::DrawKey()
 
 optional<Rectangle> OutfitterPanel::KeyArea() const
 {
+	if(UseCompactKey() && !filterExpanded)
+		return Rectangle::FromCorner(Screen::BottomLeft() + Point(Screen::SafeLeft() + 6., -Screen::SafeBottom() - 32.), Point(122., 28.));
 	const Sprite *back = SpriteSet::Get("ui/outfitter key");
 	return Rectangle::FromCorner(Screen::BottomLeft() + Point(Screen::SafeLeft(), -Screen::SafeBottom() - back->Height()),
 		Point(back->Width(), back->Height()));

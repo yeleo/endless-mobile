@@ -75,7 +75,8 @@ PlanetPanel::PlanetPanel(PlayerInfo &player, function<void()> callback)
 
 	description = make_shared<TextArea>();
 	description->SetFont(FontSet::Get(Preferences::GetFontSize()));
-	description->SetColor(*GameData::Colors().Get("bright"));
+	description->SetReadingStyle();
+	description->SetColor(*GameData::Colors().Get("narrative body"));
 	description->SetAlignment(Preferences::GetTextAlignment());
 	AddChild(description);
 
@@ -257,6 +258,7 @@ void PlanetPanel::UpdateTextDisplay()
 {
 	description->SetAlignment(Preferences::GetTextAlignment());
 	description->SetFont(FontSet::Get(Preferences::GetFontSize()));
+	description->SetReadingStyle();
 }
 
 

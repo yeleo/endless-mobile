@@ -142,22 +142,23 @@ void Screen::SetZoom(int percent, bool noEvent)
 
 	USER_ZOOM = clamp(percent, 50, 200);
 
-	// Make sure the zoom factor is not set too high for the full UI to fit.
-	static const int MIN_WIDTH = 1000; // Width of main menu
-	static const int MIN_HEIGHT = 500; // Height of preferences panel
-	int minZoomX = 100 * RAW_WIDTH / MIN_WIDTH;
-	int minZoomY = 100 * RAW_HEIGHT / MIN_HEIGHT;
-	int minZoom = min(minZoomX, minZoomY);
-	// Never go below 50% zoom, no matter how small the window is
-	minZoom = max(minZoom, 50);
-	// Use increments of 5% for comfortable mobile landscape scaling
-	minZoom -= minZoom % 5;
-#if defined(ES_MINIGAME) || defined(__EMSCRIPTEN__)
-	// Restore comfortable mobile landscape scaling: 70% for 844x390+ (RAW_HEIGHT >= 385),
-	// 65% for shorter screens such as 812x375.
-	if(RAW_HEIGHT > 0 && RAW_HEIGHT <= 420)
-		minZoom = min(minZoom, RAW_HEIGHT >= 385 ? 70 : 65);
+	// Make sure the zoom factor is not set too high for the full UI to fit inside SafeRect.
+	static const int MIN_SAFE_WIDTH = 1000;
+	static const int MIN_SAFE_HEIGHT = 540;
+	double rawSafeW = RAW_WIDTH;
+	double rawSafeH = RAW_HEIGHT;
+#ifdef __EMSCRIPTEN__
+	if(SAFE_WIN_W > 0. && RAW_WIDTH > 0)
+		rawSafeW = max(1., RAW_WIDTH - (SAFE_RAW_LEFT + SAFE_RAW_RIGHT) * (static_cast<double>(RAW_WIDTH) / SAFE_WIN_W));
+	if(SAFE_WIN_H > 0. && RAW_HEIGHT > 0)
+		rawSafeH = max(1., RAW_HEIGHT - (SAFE_RAW_TOP + SAFE_RAW_BOTTOM) * (static_cast<double>(RAW_HEIGHT) / SAFE_WIN_H));
 #endif
+	int minZoomX = static_cast<int>(100. * rawSafeW / MIN_SAFE_WIDTH);
+	int minZoomY = static_cast<int>(100. * rawSafeH / MIN_SAFE_HEIGHT);
+	int minZoom = min(minZoomX, minZoomY);
+	// Clamp to [50%, 200%] and quantize in 5% increments.
+	minZoom = clamp(minZoom, 50, 200);
+	minZoom -= minZoom % 5;
 	EFFECTIVE_ZOOM = min(minZoom, UserZoom());
 
 	WIDTH = RAW_WIDTH * 100 / EFFECTIVE_ZOOM;
@@ -264,14 +265,28 @@ Point Screen::BottomRight()
 extern "C" EMSCRIPTEN_KEEPALIVE void esSetSafeArea(double winW, double winH,
 	double safeL, double safeR, double safeT, double safeB, double capTop)
 {
-	SAFE_WIN_W = winW > 0. ? winW : 0.;
-	SAFE_WIN_H = winH > 0. ? winH : 0.;
-	SAFE_RAW_LEFT = safeL > 0. ? safeL : 0.;
-	SAFE_RAW_RIGHT = safeR > 0. ? safeR : 0.;
-	SAFE_RAW_TOP = safeT > 0. ? safeT : 0.;
-	SAFE_RAW_BOTTOM = safeB > 0. ? safeB : 0.;
-	SAFE_RAW_CAP_TOP = capTop > 0. ? capTop : 0.;
-	RecalcSafeArea();
+	const double nWinW = winW > 0. ? winW : 0.;
+	const double nWinH = winH > 0. ? winH : 0.;
+	const double nSafeL = safeL > 0. ? safeL : 0.;
+	const double nSafeR = safeR > 0. ? safeR : 0.;
+	const double nSafeT = safeT > 0. ? safeT : 0.;
+	const double nSafeB = safeB > 0. ? safeB : 0.;
+	const double nCapT = capTop > 0. ? capTop : 0.;
+	const bool changed = (nWinW != SAFE_WIN_W || nWinH != SAFE_WIN_H
+		|| nSafeL != SAFE_RAW_LEFT || nSafeR != SAFE_RAW_RIGHT
+		|| nSafeT != SAFE_RAW_TOP || nSafeB != SAFE_RAW_BOTTOM
+		|| nCapT != SAFE_RAW_CAP_TOP);
+	SAFE_WIN_W = nWinW;
+	SAFE_WIN_H = nWinH;
+	SAFE_RAW_LEFT = nSafeL;
+	SAFE_RAW_RIGHT = nSafeR;
+	SAFE_RAW_TOP = nSafeT;
+	SAFE_RAW_BOTTOM = nSafeB;
+	SAFE_RAW_CAP_TOP = nCapT;
+	if(changed && RAW_WIDTH > 0 && RAW_HEIGHT > 0)
+		Screen::SetZoom(USER_ZOOM, true);
+	else
+		RecalcSafeArea();
 }
 #endif
 

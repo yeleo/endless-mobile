@@ -52,6 +52,9 @@ protected:
 	virtual bool ControllerTriggerPressed(SDL_GameControllerAxis axis, bool positive) override;
 	virtual bool ControllerButtonDown(SDL_GameControllerButton button) override;
 
+	virtual bool SupportsTouchDragScroll() const override { return true; }
+	virtual Point ViewportCenterOffset() const override;
+
 	virtual void Resize() override;
 
 
